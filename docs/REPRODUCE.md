@@ -36,6 +36,12 @@ Every command is sequential, uses one allowed CPU at nice +10, has a 90-second t
 
 The script runs the direct profiler suite, filtered console and frontend tests, a headless Debug build, and eight tiny synthetic CLI scenarios. Counts include Zig's imported declaration-discovery test blocks and overlapping profile tests; do not sum the counts as distinct coverage. This is not the complete upstream test matrix.
 
+## Private game-data handoff
+
+Use Google Drive `My Drive / Projects / romhack-sfc-performance-lab` (folder ID `1qh8GrwPNF6ABCbo09A7gbE5LU8bK2W4H`) for user-owned original ROMs and any required saves or replay inputs. Owner-only, unshared access was verified on 2026-10-07. Start with files directly in this folder; split by title only when needed. See the README's game-data handoff section for the repository/data boundary.
+
+Keep downloaded game data in a private location outside this repository. Do not commit ROMs, saves, save states, or recordings; record input hashes and reproduction steps with the analysis results instead. Receiving an input does not establish replay synchronization or support for it: the Phase 2B movie/state/SRM restrictions in `PHASE2B_CPU_MODEL.md` still apply.
+
 ## Optional user-owned ROM smoke
 
 ```sh
