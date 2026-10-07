@@ -1,0 +1,133 @@
+{
+  "note": "Sequential, one CPU, low priority. Child-process RSS counters are conservative aggregate upper bounds; no zero-impact responsiveness guarantee.",
+  "checks": [
+    {
+      "check": "phase2-unit-final",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 0.8859965589999774,
+      "peak_rss_kib_upper_bound": 133448,
+      "available_memory_before_kib": 8710916,
+      "available_memory_after_kib": 8623596,
+      "exit_code": 0
+    },
+    {
+      "check": "phase2-console-reviewed",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 1.9866202190000877,
+      "peak_rss_kib_upper_bound": 159596,
+      "available_memory_before_kib": 8698160,
+      "available_memory_after_kib": 8614380,
+      "exit_code": 0
+    },
+    {
+      "check": "phase2-frontend-probes",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 1.0644503389999045,
+      "peak_rss_kib_upper_bound": 150620,
+      "available_memory_before_kib": 8706064,
+      "available_memory_after_kib": 8609588,
+      "exit_code": 0
+    },
+    {
+      "check": "phase2-build",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 3.5074575080002433,
+      "peak_rss_kib_upper_bound": 204496,
+      "available_memory_before_kib": 8608680,
+      "available_memory_after_kib": 8610500,
+      "exit_code": 0
+    },
+    {
+      "check": "phase2-fixture-smoke-final",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 0.9955361949996586,
+      "peak_rss_kib_upper_bound": 23456,
+      "available_memory_before_kib": 8707336,
+      "available_memory_after_kib": 8698236,
+      "exit_code": 0
+    },
+    {
+      "check": "phase2-phase1-profile-regression",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 1.0096780229996511,
+      "peak_rss_kib_upper_bound": 137996,
+      "available_memory_before_kib": 8623596,
+      "available_memory_after_kib": 8615444,
+      "exit_code": 0
+    },
+    {
+      "check": "phase2-phase1-console-regression",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 1.9430307109996647,
+      "peak_rss_kib_upper_bound": 160628,
+      "available_memory_before_kib": 8609972,
+      "available_memory_after_kib": 8608748,
+      "exit_code": 0
+    },
+    {
+      "check": "phase2-phase1-smoke-regression",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 0.4391196110000237,
+      "peak_rss_kib_upper_bound": 160628,
+      "available_memory_before_kib": 8616272,
+      "available_memory_after_kib": 8623676,
+      "exit_code": 0
+    }
+  ]
+}

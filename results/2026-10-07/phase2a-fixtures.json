@@ -1,0 +1,754 @@
+{
+  "scope": "source-backed generated fixtures only; no CPU timing intervention, game classification or SA-1 claim",
+  "fixture_source_sha256": "d3d379948e4b2330224e91205876b506bc10ba4eacd8cbd68f1da0a6e954de06",
+  "observations": [
+    {
+      "fixture": "cpu-short",
+      "rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8",
+      "source_backed_expected_result_byte": 232,
+      "recipe": {
+        "schema_version": 1,
+        "start_pc": "008004",
+        "end_pc": "00800c",
+        "result_wram_offset": "0000",
+        "result_bytes": 1,
+        "max_jobs": 8,
+        "loaded_rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8"
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "db696a0b75bfa3522153a404d50b57863eeacbf32bc1cc7bc852854022d52629",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 32772,
+          "end_pc": 32780,
+          "result_wram_offset": 0,
+          "result_bytes": 1,
+          "max_jobs": 8,
+          "loaded_rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8"
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "complete_observations_semantics_unvalidated",
+        "completed_jobs": 1,
+        "incomplete_jobs": 0,
+        "jobs_without_observed_deadline": 0,
+        "complete_job_and_deadline_observations": 1,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": null,
+        "record_count": 1,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": [
+          {
+            "index": 0,
+            "start": {
+              "frame": 0,
+              "master_clock": 66,
+              "cpu_master_cycles": 50,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "end": {
+              "frame": 0,
+              "master_clock": 74084,
+              "cpu_master_cycles": 74068,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "result_sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e",
+            "configured_next_vblank_deadline": {
+              "frame": 0,
+              "scheduled_master_clock": 306916,
+              "observed_master_clock": 306916
+            },
+            "measured_deltas": {
+              "elapsed_master_cycles": 74018,
+              "cpu_master_cycles": 74018,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0,
+              "accounting_residual_master_cycles": 0,
+              "accounting_matches": true
+            },
+            "completion_vs_configured_deadline": "completed_at_or_before_configured_deadline",
+            "configured_deadline_margin_master_cycles": 232832
+          }
+        ]
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 4,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 4,
+        "sampled_intervals": 4,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "requested_frame_cap",
+        "sample_first_emulated_frame": 0,
+        "sample_last_emulated_frame": 3,
+        "sample_start_master_clock": 16,
+        "sample_end_master_clock": 1379020,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      }
+    },
+    {
+      "fixture": "cpu-long",
+      "rom_sha256": "6f4b881a9a96113e0208accecb0f0a0ad85b84de4e17dd7dcf36717c00cb1518",
+      "source_backed_expected_result_byte": 64,
+      "recipe": {
+        "schema_version": 1,
+        "start_pc": "008004",
+        "end_pc": "00800c",
+        "result_wram_offset": "0000",
+        "result_bytes": 1,
+        "max_jobs": 8,
+        "loaded_rom_sha256": "6f4b881a9a96113e0208accecb0f0a0ad85b84de4e17dd7dcf36717c00cb1518"
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "5205b9ddb662bff4f7161586502469d51e12afbdb979eb8f082494422ef7c5a4",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 32772,
+          "end_pc": 32780,
+          "result_wram_offset": 0,
+          "result_bytes": 1,
+          "max_jobs": 8,
+          "loaded_rom_sha256": "6f4b881a9a96113e0208accecb0f0a0ad85b84de4e17dd7dcf36717c00cb1518"
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "complete_observations_semantics_unvalidated",
+        "completed_jobs": 1,
+        "incomplete_jobs": 0,
+        "jobs_without_observed_deadline": 0,
+        "complete_job_and_deadline_observations": 1,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": null,
+        "record_count": 1,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": [
+          {
+            "index": 0,
+            "start": {
+              "frame": 0,
+              "master_clock": 66,
+              "cpu_master_cycles": 50,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "end": {
+              "frame": 1,
+              "master_clock": 592084,
+              "cpu_master_cycles": 592068,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "result_sha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae",
+            "configured_next_vblank_deadline": {
+              "frame": 0,
+              "scheduled_master_clock": 306916,
+              "observed_master_clock": 306932
+            },
+            "measured_deltas": {
+              "elapsed_master_cycles": 592018,
+              "cpu_master_cycles": 592018,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0,
+              "accounting_residual_master_cycles": 0,
+              "accounting_matches": true
+            },
+            "completion_vs_configured_deadline": "completed_after_configured_deadline",
+            "configured_deadline_margin_master_cycles": -285168
+          }
+        ]
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 4,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 4,
+        "sampled_intervals": 4,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "requested_frame_cap",
+        "sample_first_emulated_frame": 0,
+        "sample_last_emulated_frame": 3,
+        "sample_start_master_clock": 16,
+        "sample_end_master_clock": 1379022,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      }
+    },
+    {
+      "fixture": "intentional-two-vblank-wait",
+      "rom_sha256": "fc5d563acfa964db20beaf00708edd1146bd75cb9706dfa54493bbfd1590a45f",
+      "source_backed_expected_result_byte": 165,
+      "recipe": {
+        "schema_version": 1,
+        "start_pc": "008000",
+        "end_pc": "008015",
+        "result_wram_offset": "0000",
+        "result_bytes": 1,
+        "max_jobs": 8,
+        "loaded_rom_sha256": "fc5d563acfa964db20beaf00708edd1146bd75cb9706dfa54493bbfd1590a45f"
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "78dec8f1d07cb95d84723c9392a2ca455240a7dbc30bae66541d4e63db92f914",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 32768,
+          "end_pc": 32789,
+          "result_wram_offset": 0,
+          "result_bytes": 1,
+          "max_jobs": 8,
+          "loaded_rom_sha256": "fc5d563acfa964db20beaf00708edd1146bd75cb9706dfa54493bbfd1590a45f"
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "complete_observations_semantics_unvalidated",
+        "completed_jobs": 1,
+        "incomplete_jobs": 0,
+        "jobs_without_observed_deadline": 0,
+        "complete_job_and_deadline_observations": 1,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": null,
+        "record_count": 1,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": [
+          {
+            "index": 0,
+            "start": {
+              "frame": 0,
+              "master_clock": 16,
+              "cpu_master_cycles": 0,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "end": {
+              "frame": 1,
+              "master_clock": 664412,
+              "cpu_master_cycles": 664396,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "result_sha256": "6922e93e3827642ce4b883c756b31abf80036649d3614bf5fcb3adda43b8ea32",
+            "configured_next_vblank_deadline": {
+              "frame": 0,
+              "scheduled_master_clock": 306916,
+              "observed_master_clock": 306934
+            },
+            "measured_deltas": {
+              "elapsed_master_cycles": 664396,
+              "cpu_master_cycles": 664396,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0,
+              "accounting_residual_master_cycles": 0,
+              "accounting_matches": true
+            },
+            "completion_vs_configured_deadline": "completed_after_configured_deadline",
+            "configured_deadline_margin_master_cycles": -357496
+          }
+        ]
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 4,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 4,
+        "sampled_intervals": 4,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "requested_frame_cap",
+        "sample_first_emulated_frame": 0,
+        "sample_last_emulated_frame": 3,
+        "sample_start_master_clock": 16,
+        "sample_end_master_clock": 1379020,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      }
+    },
+    {
+      "fixture": "dma-64k",
+      "rom_sha256": "cf73f8aa5946f1031c9e77ad2288827d642103d9c7c008c058771c90d017149e",
+      "source_backed_expected_result_byte": 90,
+      "recipe": {
+        "schema_version": 1,
+        "start_pc": "008023",
+        "end_pc": "00802d",
+        "result_wram_offset": "0000",
+        "result_bytes": 1,
+        "max_jobs": 8,
+        "loaded_rom_sha256": "cf73f8aa5946f1031c9e77ad2288827d642103d9c7c008c058771c90d017149e"
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "28803b36cfdd4a56159088bab9935e9a3d585f879c3535b1422c94b80af0749f",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 32803,
+          "end_pc": 32813,
+          "result_wram_offset": 0,
+          "result_bytes": 1,
+          "max_jobs": 8,
+          "loaded_rom_sha256": "cf73f8aa5946f1031c9e77ad2288827d642103d9c7c008c058771c90d017149e"
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "complete_observations_semantics_unvalidated",
+        "completed_jobs": 1,
+        "incomplete_jobs": 0,
+        "jobs_without_observed_deadline": 0,
+        "complete_job_and_deadline_observations": 1,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": null,
+        "record_count": 1,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": [
+          {
+            "index": 0,
+            "start": {
+              "frame": 0,
+              "master_clock": 338,
+              "cpu_master_cycles": 322,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "end": {
+              "frame": 1,
+              "master_clock": 524736,
+              "cpu_master_cycles": 416,
+              "gdma_master_cycles": 524304,
+              "hdma_master_cycles": 0
+            },
+            "result_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+            "configured_next_vblank_deadline": {
+              "frame": 0,
+              "scheduled_master_clock": 306916,
+              "observed_master_clock": 524688
+            },
+            "measured_deltas": {
+              "elapsed_master_cycles": 524398,
+              "cpu_master_cycles": 94,
+              "gdma_master_cycles": 524304,
+              "hdma_master_cycles": 0,
+              "accounting_residual_master_cycles": 0,
+              "accounting_matches": true
+            },
+            "completion_vs_configured_deadline": "completed_after_configured_deadline",
+            "configured_deadline_margin_master_cycles": -217820
+          }
+        ]
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 4,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 4,
+        "sampled_intervals": 4,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "requested_frame_cap",
+        "sample_first_emulated_frame": 0,
+        "sample_last_emulated_frame": 3,
+        "sample_start_master_clock": 16,
+        "sample_end_master_clock": 1379024,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      }
+    },
+    {
+      "fixture": "record-cap",
+      "rom_sha256": "0eb5b8bddb616ca29c95f865f3877ed3d6937510b1ac767c972e2dfd1b264c71",
+      "source_backed_expected_result_byte": null,
+      "recipe": {
+        "schema_version": 1,
+        "start_pc": "008000",
+        "end_pc": "008003",
+        "result_wram_offset": "0000",
+        "result_bytes": 1,
+        "max_jobs": 2,
+        "loaded_rom_sha256": "0eb5b8bddb616ca29c95f865f3877ed3d6937510b1ac767c972e2dfd1b264c71"
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "3c9e92494d8d3e5df4e56ca73f936f6abc74c2c9032fc8c037d6f96a918006a0",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 32768,
+          "end_pc": 32771,
+          "result_wram_offset": 0,
+          "result_bytes": 1,
+          "max_jobs": 2,
+          "loaded_rom_sha256": "0eb5b8bddb616ca29c95f865f3877ed3d6937510b1ac767c972e2dfd1b264c71"
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "invalid",
+        "completed_jobs": 2,
+        "incomplete_jobs": 0,
+        "jobs_without_observed_deadline": 2,
+        "complete_job_and_deadline_observations": 0,
+        "failure": "record_limit",
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": null,
+        "record_count": 2,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": [
+          {
+            "index": 0,
+            "start": {
+              "frame": 0,
+              "master_clock": 16,
+              "cpu_master_cycles": 0,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "end": {
+              "frame": 0,
+              "master_clock": 68,
+              "cpu_master_cycles": 52,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "result_sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+            "configured_next_vblank_deadline": null,
+            "measured_deltas": {
+              "elapsed_master_cycles": 52,
+              "cpu_master_cycles": 52,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0,
+              "accounting_residual_master_cycles": 0,
+              "accounting_matches": true
+            },
+            "completion_vs_configured_deadline": "invalid_observer_evidence",
+            "configured_deadline_margin_master_cycles": null
+          },
+          {
+            "index": 1,
+            "start": {
+              "frame": 0,
+              "master_clock": 104,
+              "cpu_master_cycles": 88,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "end": {
+              "frame": 0,
+              "master_clock": 156,
+              "cpu_master_cycles": 140,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "result_sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+            "configured_next_vblank_deadline": null,
+            "measured_deltas": {
+              "elapsed_master_cycles": 52,
+              "cpu_master_cycles": 52,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0,
+              "accounting_residual_master_cycles": 0,
+              "accounting_matches": true
+            },
+            "completion_vs_configured_deadline": "invalid_observer_evidence",
+            "configured_deadline_margin_master_cycles": null
+          }
+        ]
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 4,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 4,
+        "sampled_intervals": 4,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "requested_frame_cap",
+        "sample_first_emulated_frame": 0,
+        "sample_last_emulated_frame": 3,
+        "sample_start_master_clock": 16,
+        "sample_end_master_clock": 1379028,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      }
+    },
+    {
+      "fixture": "unseen-completion",
+      "rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8",
+      "source_backed_expected_result_byte": null,
+      "recipe": {
+        "schema_version": 1,
+        "start_pc": "008004",
+        "end_pc": "009000",
+        "result_wram_offset": "0000",
+        "result_bytes": 1,
+        "max_jobs": 8,
+        "loaded_rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8"
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "db7827b673adac28e9a47b5d673283b4dc41b5a09a97f57d9904b99e0126f4ad",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 32772,
+          "end_pc": 36864,
+          "result_wram_offset": 0,
+          "result_bytes": 1,
+          "max_jobs": 8,
+          "loaded_rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8"
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "incomplete_jobs",
+        "completed_jobs": 0,
+        "incomplete_jobs": 1,
+        "jobs_without_observed_deadline": 0,
+        "complete_job_and_deadline_observations": 0,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": 0,
+        "record_count": 1,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": [
+          {
+            "index": 0,
+            "start": {
+              "frame": 0,
+              "master_clock": 66,
+              "cpu_master_cycles": 50,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            "end": null,
+            "result_sha256": null,
+            "configured_next_vblank_deadline": {
+              "frame": 0,
+              "scheduled_master_clock": 306916,
+              "observed_master_clock": 306916
+            },
+            "measured_deltas": null,
+            "completion_vs_configured_deadline": "incomplete_job",
+            "configured_deadline_margin_master_cycles": null
+          }
+        ]
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 4,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 4,
+        "sampled_intervals": 4,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "requested_frame_cap",
+        "sample_first_emulated_frame": 0,
+        "sample_last_emulated_frame": 3,
+        "sample_start_master_clock": 16,
+        "sample_end_master_clock": 1379020,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      }
+    },
+    {
+      "fixture": "unused-markers",
+      "rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8",
+      "source_backed_expected_result_byte": null,
+      "recipe": {
+        "schema_version": 1,
+        "start_pc": "009000",
+        "end_pc": "009001",
+        "result_wram_offset": "0000",
+        "result_bytes": 1,
+        "max_jobs": 8,
+        "loaded_rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8"
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "d2b0891d91e25a325b27e55961e9b2724f52b67692c3ab7e9247fc4dfa6c77cf",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 36864,
+          "end_pc": 36865,
+          "result_wram_offset": 0,
+          "result_bytes": 1,
+          "max_jobs": 8,
+          "loaded_rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8"
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "no_jobs_observed",
+        "completed_jobs": 0,
+        "incomplete_jobs": 0,
+        "jobs_without_observed_deadline": 0,
+        "complete_job_and_deadline_observations": 0,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": null,
+        "record_count": 0,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": []
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 4,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 4,
+        "sampled_intervals": 4,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "requested_frame_cap",
+        "sample_first_emulated_frame": 0,
+        "sample_last_emulated_frame": 3,
+        "sample_start_master_clock": 16,
+        "sample_end_master_clock": 1379020,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      }
+    },
+    {
+      "fixture": "boot-work-excluded",
+      "rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8",
+      "source_backed_expected_result_byte": null,
+      "recipe": {
+        "schema_version": 1,
+        "start_pc": "008004",
+        "end_pc": "00800c",
+        "result_wram_offset": "0000",
+        "result_bytes": 1,
+        "max_jobs": 8,
+        "loaded_rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8"
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "db696a0b75bfa3522153a404d50b57863eeacbf32bc1cc7bc852854022d52629",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 32772,
+          "end_pc": 32780,
+          "result_wram_offset": 0,
+          "result_bytes": 1,
+          "max_jobs": 8,
+          "loaded_rom_sha256": "de3e356c830f5e69e2ab5ca10a3eb3f15fb6e05eae6699494060a40fd71131a8"
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "no_jobs_observed",
+        "completed_jobs": 0,
+        "incomplete_jobs": 0,
+        "jobs_without_observed_deadline": 0,
+        "complete_job_and_deadline_observations": 0,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": false,
+        "active_record_index": null,
+        "record_count": 0,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": []
+      },
+      "capture": {
+        "skip_frames_requested": 1,
+        "sample_frame_cap": 4,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 5,
+        "sampled_intervals": 4,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "requested_frame_cap",
+        "sample_first_emulated_frame": 1,
+        "sample_last_emulated_frame": 4,
+        "sample_start_master_clock": 306916,
+        "sample_end_master_clock": 1736392,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      }
+    }
+  ],
+  "source_binding": {
+    "patch_sha256": "f83e0645269269e425bb2cb7ab85e703d060556a2d2e7b6216f66b20be3e71ed",
+    "manifest": "phase2a-source-manifest.json"
+  }
+}

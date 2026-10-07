@@ -1,0 +1,20 @@
+{
+  "upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "phase1_published_commit": "374c6a83405d58eb532ac3ffc3dcc06348ada980",
+  "phase1_local_source_commit": "e0ea80284cd8cfa971c0b00f7ef525d99fad69dc",
+  "prerequisite_patch_sha256": "690013c6aa66bad5c2b92d721bb2befed381332ad92aed98451c39abc52a800a",
+  "patch": "patches/0002-logical-work-probes.patch",
+  "patch_sha256": "f83e0645269269e425bb2cb7ab85e703d060556a2d2e7b6216f66b20be3e71ed",
+  "modified_files_sha256": {
+    "src/core/console.zig": "ba8e88468e32b3ce1d6089ea0ebd81e781cc596214b1be93c7aea1ffe3253ddb",
+    "src/core/core.zig": "1777fba6477bdfcf4f2cfe3a122a43da13c7e49673dea97570df56f40435793d",
+    "src/core/profile.zig": "0faf23ed35a51b546e6bcd4b70874ccc75365fdfcda160e2deea3d96d8123709",
+    "src/core/work_probe.zig": "d3c73a4540d0ab1cb2100163c88e6ee497b091321b977639cb50880ade324553",
+    "src/frontends/headless/cli/args.zig": "3fae95535b27cfebb42dfbaa55fb0e7f7abce97c1e8caafc808f29a4d7bd99ee",
+    "src/frontends/headless/cli/report.zig": "9feb556427c640d2c988f9ff0a08676bef8447d28dd25fc77b692c64cd0895c2",
+    "src/frontends/headless/main.zig": "53e3fecd5216797a24b7ed09016a851e7bbe28277eae7c123855a055fdf90187",
+    "tools/check_work_probes.py": "d3d379948e4b2330224e91205876b506bc10ba4eacd8cbd68f1da0a6e954de06"
+  },
+  "apply_and_reproduce": "Applied to original pinned checkout plus phase1 patch; all modified hashes matched; check-phase2a.sh passed from that applied tree.",
+  "phase2a_local_source_commit": "7e9f076e33510bf09a8358504f52fa2d23bc7e24"
+}

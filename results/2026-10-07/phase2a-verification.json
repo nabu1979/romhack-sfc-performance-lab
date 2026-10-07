@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-07",
+  "patch_sha256": "f83e0645269269e425bb2cb7ab85e703d060556a2d2e7b6216f66b20be3e71ed",
+  "status": "passed focused scope",
+  "tests": {
+    "observer_unit": 7,
+    "console_probe_filter": 19,
+    "frontend_probe_filter": 7,
+    "source_backed_fixture_cases": 8,
+    "rejected_recipe_cases": 3,
+    "phase1_profiler_regression": 67,
+    "phase1_console_evidence_regression": 20,
+    "phase1_cli_scenario_groups": 8
+  },
+  "counts_note": "Counts overlap and include declaration-discovery blocks; do not add as unique coverage.",
+  "build": "headless Debug passed",
+  "clean_patch_apply_and_documented_script": "passed",
+  "independent_review": "clear after actual-opcode/slow-SRAM marker and cross-event monotonicity fixes",
+  "fixed_review_findings": [
+    "Markers no longer depend on opcode peek succeeding",
+    "Clock/counter regression across jobs/VBlank callbacks invalidates evidence"
+  ],
+  "semantic_claims": [
+    "Result digests matched source-generated fixture expectations",
+    "Scheduled and observed VBlank dispatch times both retained",
+    "Probe semantics, CPU cause and SA-1 potential remain unvalidated/unknown"
+  ],
+  "not_performed": [
+    "CPU timing intervention",
+    "Real-game gameplay probe recipes",
+    "SA-1 conversion or benefit classification",
+    "Hardware timing calibration",
+    "Full upstream matrix"
+  ]
+}

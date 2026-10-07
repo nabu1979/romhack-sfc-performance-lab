@@ -1,0 +1,1294 @@
+diff --git a/src/core/console.zig b/src/core/console.zig
+index f0407bd..7bad252 100644
+--- a/src/core/console.zig
++++ b/src/core/console.zig
+@@ -24,6 +24,7 @@ const Cpu = @import("cpu/wdc65816.zig").Cpu;
+ const CpuFlags = @import("cpu/wdc65816.zig").Flags;
+ const Dma = @import("memory/dma.zig").Dma;
+ const profile = @import("profile.zig");
++const WorkProbe = @import("work_probe.zig");
+ const usage_map = @import("usage_map.zig");
+ const PtrBankTracker = @import("ptr_bank_tracker.zig").PtrBankTracker;
+ 
+@@ -61,7 +62,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+         // The cart value is owned here so the whole system is one allocation;
+         // the bus/cpu hold pointers into this struct and must not be moved.
+         // `steps` and `prof` are diagnostics, not machine state.
+-        pub const serialize_skip = .{ "steps", "prof", "usage", "skip_render", "polled_latch", "polled_consumed", "lap_latch", "ptr", "profile_reset_after_frame", "profile_last_boundary_clock", "profile_has_boundary", "profile_last_poll_count", "profile_boundaries_this_run" };
++        pub const serialize_skip = .{ "steps", "prof", "usage", "skip_render", "polled_latch", "polled_consumed", "lap_latch", "ptr", "profile_reset_after_frame", "profile_last_boundary_clock", "profile_has_boundary", "profile_last_poll_count", "profile_boundaries_this_run", "work_probe" };
+ 
+         cart: Cartridge,
+         bus: Bus,
+@@ -77,6 +78,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+         profile_last_poll_count: if (cfg.profile) u64 else void,
+         /// A live overscan change can otherwise silently overwrite a sample.
+         profile_boundaries_this_run: if (cfg.profile) u8 else void,
++        work_probe: if (cfg.profile) ?*WorkProbe.Observer else void,
+         /// Stage-S1 coverage: the bsnes-plus-format usage map the frontend
+         /// attaches when exporting (`--usage-map`); null otherwise. A pointer
+         /// on purpose — the 16 MiB map lives on the frontend's heap, never
+@@ -156,6 +158,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                 self.profile_has_boundary = false;
+                 self.profile_last_poll_count = self.bus.input_poll_count;
+                 self.profile_boundaries_this_run = 0;
++                self.work_probe = null;
+                 self.usage = null;
+                 self.ptr = .init;
+             }
+@@ -178,6 +181,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                 self.profile_has_boundary = false;
+                 self.profile_last_poll_count = self.bus.input_poll_count;
+                 self.profile_boundaries_this_run = 0;
++                self.work_probe = null;
+             }
+         }
+ 
+@@ -277,6 +281,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                 // game's logic actually runs in.
+                 if (cfg.profile) {
+                     self.profile_boundaries_this_run +|= 1;
++                    if (self.work_probe) |probe| probe.onVBlank(self.frame, self.line_start, self.bus.clock);
+                     self.polled_latch = self.polled_latch or self.bus.input_polled;
+                     const poll_reads = self.bus.input_poll_count -% self.profile_last_poll_count;
+                     self.prof.endFrameAt(self.frame, poll_reads != 0, self.profile_last_boundary_clock, self.bus.clock, !self.profile_has_boundary);
+@@ -287,6 +292,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                     if (self.profile_reset_after_frame) |f| {
+                         if (self.frame == f) {
+                             self.prof.beginEpoch();
++                            if (self.work_probe) |probe| probe.beginEpoch(false);
+                             self.profile_reset_after_frame = null;
+                         }
+                     }
+@@ -400,19 +406,25 @@ pub fn Console(comptime cfg: CoreConfig) type {
+             // The opcode about to execute — null when this step is really an
+             // interrupt dispatch (or a WAI), so the usage map marks nothing.
+             var op: ?u8 = null;
++            var executes_opcode = false;
+             if (!waiting) {
+                 if (self.cpu.nmi_pending and !self.cpu.nmi_delay) {
+                     kind = .nmi;
+                 } else if (self.cpu.irq_line and (self.cpu.regs.p & CpuFlags.i) == 0) {
+                     kind = .irq;
+-                } else if (self.bus.peekCode8(pc)) |o| {
+-                    op = o;
+-                    kind = switch (o) {
+-                        0x20, 0x22, 0xFC => .call, // JSR abs / JSL / JSR (abs,X)
+-                        0x60, 0x6B, 0x40 => .ret, // RTS / RTL / RTI
+-                        0x00, 0x02 => .irq, // BRK / COP enter a handler too
+-                        else => .none,
+-                    };
++                } else {
++                    // PC probes do not need an opcode peek. Executable SRAM
++                    // and chip RAM can legitimately live on a slow bus path.
++                    executes_opcode = true;
++                    if (self.bus.peekCode8(pc)) |o| {
++                        op = o;
++                        kind = switch (o) {
++                            0x20, 0x22, 0xFC => .call, // JSR abs / JSL / JSR (abs,X)
++                            0x60, 0x6B, 0x40 => .ret, // RTS / RTL / RTI
++                            0x00, 0x02 => .irq, // BRK / COP enter a handler too
++                            else => .none,
++                        };
++                    }
+                 }
+             }
+             // The widths the instruction will decode with, for the usage
+@@ -422,6 +434,12 @@ pub fn Console(comptime cfg: CoreConfig) type {
+             const x8 = self.cpu.regs.e or (self.cpu.regs.p & CpuFlags.x) != 0;
+             self.bus.last_data_read = Bus.no_data_access;
+             self.bus.last_data_write = Bus.no_data_access;
++            if (executes_opcode) if (self.work_probe) |probe| {
++                if (probe.enabled and probe.failure == null) {
++                    const r = probe.recipe;
++                    probe.onPc(pc, self.workSnapshot(), self.bus.wram.data[r.result_offset..][0..r.result_bytes]);
++                }
++            };
+             self.cpu.step();
+             const elapsed = self.bus.clock -% t0;
+             const gdma = self.bus.dma.gdma_master_cycles_total -% gdma0;
+@@ -511,6 +529,12 @@ pub fn Console(comptime cfg: CoreConfig) type {
+             }
+         }
+ 
++        fn workSnapshot(self: *const Self) WorkProbe.Snapshot {
++            if (cfg.profile) {
++                return .{ .frame = self.frame, .master_clock = self.bus.clock, .cpu_master_cycles = self.prof.observed, .gdma_master_cycles = self.prof.gdma_master_cycles_total, .hdma_master_cycles = self.prof.hdma_master_cycles_total };
++            } else unreachable;
++        }
++
+         fn dataAddr(v: u32) ?u24 {
+             return if (v == Bus.no_data_access) null else @intCast(v);
+         }
+@@ -1765,3 +1789,69 @@ test "evidence: an overscan switch exposes duplicate VBlank closure" {
+     // capture rather than publishing a reconciled but silently lost interval.
+     try std.testing.expect(con.bus.ppu.overscan());
+ }
++
++test "probe: configured completion observes committed result and leaves machine unchanged" {
++    @setEvalBranchQuota(20000);
++    const alloc = std.testing.allocator;
++    const rom = try buildNmiRom(alloc);
++    defer alloc.free(rom);
++    @memcpy(rom[0..5], &[_]u8{ 0xA9, 0x07, 0x85, 0x00, 0xDB });
++    const measured = try alloc.create(ProfilingConsole);
++    defer {
++        measured.cart.deinit(alloc);
++        alloc.destroy(measured);
++    }
++    measured.init(try Cartridge.load(alloc, rom));
++    const plain = try alloc.create(FastConsole);
++    defer {
++        plain.cart.deinit(alloc);
++        alloc.destroy(plain);
++    }
++    plain.init(try Cartridge.load(alloc, rom));
++    var probe = WorkProbe.Observer.init(.{ .start_pc = 0x8000, .end_pc = 0x8004, .result_offset = 0, .result_bytes = 1 });
++    probe.beginEpoch(true);
++    measured.work_probe = &probe;
++    measured.runFrame();
++    plain.runFrame();
++    try std.testing.expect(probe.failure == null);
++    try std.testing.expectEqual(@as(usize, 1), probe.count);
++    try std.testing.expect(probe.records[0].end != null);
++    try std.testing.expect(probe.records[0].deadline != null);
++    var expected: [32]u8 = undefined;
++    std.crypto.hash.sha2.Sha256.hash(&.{7}, &expected, .{});
++    try std.testing.expectEqualSlices(u8, &expected, &probe.records[0].result_sha256.?);
++    const n = comptime serialize.byteSize(FastConsole);
++    const a = try alloc.alloc(u8, n);
++    defer alloc.free(a);
++    const b = try alloc.alloc(u8, n);
++    defer alloc.free(b);
++    _ = serialize.write(FastConsole, plain, a);
++    _ = serialize.write(ProfilingConsole, measured, b);
++    try std.testing.expectEqualSlices(u8, a, b);
++}
++
++test "probe: executable small SRAM markers do not depend on opcode peeking" {
++    const alloc = std.testing.allocator;
++    const rom = try buildNmiRom(alloc);
++    defer alloc.free(rom);
++    rom[0x7FD6] = 2; // ROM + RAM + battery
++    rom[0x7FD8] = 1; // 2 KiB SRAM, too small for an 8 KiB fast page
++    const con = try alloc.create(ProfilingConsole);
++    defer {
++        con.cart.deinit(alloc);
++        alloc.destroy(con);
++    }
++    con.init(try Cartridge.load(alloc, rom));
++    @memcpy(con.cart.sram[0..5], &[_]u8{ 0xA9, 0x23, 0x85, 0x00, 0xDB });
++    con.cpu.regs.pbr = 0x70;
++    con.cpu.regs.pc = 0;
++    try std.testing.expect(con.bus.peekCode8(0x700000) == null);
++    var probe = WorkProbe.Observer.init(.{ .start_pc = 0x700000, .end_pc = 0x700004, .result_offset = 0, .result_bytes = 1 });
++    probe.beginEpoch(true);
++    con.work_probe = &probe;
++    con.runFrame();
++    try std.testing.expect(probe.failure == null);
++    try std.testing.expectEqual(@as(usize, 1), probe.count);
++    try std.testing.expect(probe.records[0].end != null);
++    try std.testing.expectEqual(@as(u8, 0x23), con.bus.wram.data[0]);
++}
+diff --git a/src/core/core.zig b/src/core/core.zig
+index 6858d82..71acbed 100644
+--- a/src/core/core.zig
++++ b/src/core/core.zig
+@@ -36,6 +36,7 @@ pub const sa1 = @import("chips/sa1.zig");
+ pub const cx4 = @import("chips/cx4.zig");
+ pub const console = @import("console.zig");
+ pub const profile = @import("profile.zig");
++pub const work_probe = @import("work_probe.zig");
+ pub const callgraph = @import("callgraph.zig");
+ pub const usage_map = @import("usage_map.zig");
+ pub const sa1_trace = @import("sa1_trace.zig");
+diff --git a/src/core/profile.zig b/src/core/profile.zig
+index 7a89719..4d067f9 100644
+--- a/src/core/profile.zig
++++ b/src/core/profile.zig
+@@ -688,6 +688,8 @@ pub const Profiler = struct {
+     gdma_master_cycles_frame: u64 = 0,
+     hdma_master_cycles_frame: u64 = 0,
+     accounting_errors_frame: u32 = 0,
++    gdma_master_cycles_total: u64 = 0,
++    hdma_master_cycles_total: u64 = 0,
+     /// Active calls crossing the epoch boundary, preserved without inventing
+     /// fresh entries. Their inclusive duration starts at the epoch boundary.
+     epoch_open_calls: u16 = 0,
+@@ -899,8 +901,14 @@ pub const Profiler = struct {
+     /// DMA consumes the same master timeline, but is not CPU execution.
+     pub fn noteDmaCycles(self: *Profiler, kind: DmaKind, cycles: u64) void {
+         switch (kind) {
+-            .gdma => self.gdma_master_cycles_frame += cycles,
+-            .hdma => self.hdma_master_cycles_frame += cycles,
++            .gdma => {
++                self.gdma_master_cycles_frame += cycles;
++                self.gdma_master_cycles_total += cycles;
++            },
++            .hdma => {
++                self.hdma_master_cycles_frame += cycles;
++                self.hdma_master_cycles_total += cycles;
++            },
+         }
+     }
+ 
+diff --git a/src/core/work_probe.zig b/src/core/work_probe.zig
+new file mode 100644
+index 0000000..0500ffc
+--- /dev/null
++++ b/src/core/work_probe.zig
+@@ -0,0 +1,290 @@
++//! Bounded, observer-only logical-work markers. Marker meaning is configured,
++//! never inferred to be a game's real update loop or performance deadline.
++//! SPDX-License-Identifier: GPL-3.0-only
++const std = @import("std");
++
++pub const max_jobs: usize = 128;
++pub const max_result_bytes: u16 = 256;
++
++pub const Recipe = struct {
++    start_pc: u24,
++    end_pc: u24,
++    result_offset: u32,
++    result_bytes: u16,
++    max_jobs: u16 = 64,
++
++    pub fn validate(self: Recipe) !void {
++        if (self.start_pc == self.end_pc) return error.AmbiguousMarker;
++        if (self.result_bytes == 0 or self.result_bytes > max_result_bytes) return error.ResultRange;
++        if (@as(u64, self.result_offset) + self.result_bytes > 0x20000) return error.ResultRange;
++        if (self.max_jobs == 0 or self.max_jobs > 128) return error.RecordLimit;
++    }
++};
++
++pub const Snapshot = struct {
++    frame: u64,
++    master_clock: u64,
++    cpu_master_cycles: u64,
++    gdma_master_cycles: u64,
++    hdma_master_cycles: u64,
++};
++
++pub const Deadline = struct {
++    frame: u64,
++    /// The scheduler's nominal VBlank start, and when it actually dispatched
++    /// that event. Atomic instructions/DMA can delay the latter.
++    scheduled_master_clock: u64,
++    observed_master_clock: u64,
++};
++
++pub const Job = struct {
++    index: u32,
++    start: Snapshot,
++    end: ?Snapshot = null,
++    result_sha256: ?[32]u8 = null,
++    deadline: ?Deadline = null,
++};
++
++pub const Failure = enum {
++    invalid_recipe,
++    nested_start,
++    unmatched_end,
++    record_limit,
++    result_size_mismatch,
++    nonmonotonic_clock,
++    cycle_accounting_mismatch,
++    invalid_deadline_clock,
++};
++
++pub const Observer = struct {
++    recipe: Recipe,
++    records: [max_jobs]Job = undefined,
++    count: usize = 0,
++    active: ?usize = null,
++    failure: ?Failure = null,
++    enabled: bool = false,
++    epoch_initial_partial: bool = false,
++    last_master_clock: ?u64 = null,
++    last_snapshot: ?Snapshot = null,
++    last_deadline_scheduled: ?u64 = null,
++
++    fn observeClock(self: *Observer, clock: u64) bool {
++        if (self.last_master_clock) |last| if (clock < last) {
++            self.failure = .nonmonotonic_clock;
++            return false;
++        };
++        self.last_master_clock = clock;
++        return true;
++    }
++
++    pub fn init(recipe: Recipe) Observer {
++        var out: Observer = .{ .recipe = recipe };
++        recipe.validate() catch {
++            out.failure = .invalid_recipe;
++        };
++        return out;
++    }
++
++    /// Discard warm-up observations at the same boundary as the cycle epoch.
++    /// A completion without a new start remains ambiguous and fails closed.
++    pub fn beginEpoch(self: *Observer, initial_partial: bool) void {
++        self.* = init(self.recipe);
++        self.enabled = true;
++        self.epoch_initial_partial = initial_partial;
++    }
++
++    /// Called immediately before an actual opcode executes. The completion
++    /// marker must follow the result-producing instruction in the recipe.
++    pub fn onPc(self: *Observer, pc: u24, now: Snapshot, result: []const u8) void {
++        if (!self.enabled or self.failure != null) return;
++        if (pc != self.recipe.start_pc and pc != self.recipe.end_pc) return;
++        if (!self.observeClock(now.master_clock)) return;
++        if (self.last_snapshot) |last| {
++            if (now.cpu_master_cycles < last.cpu_master_cycles or now.gdma_master_cycles < last.gdma_master_cycles or now.hdma_master_cycles < last.hdma_master_cycles) {
++                self.failure = .nonmonotonic_clock;
++                return;
++            }
++        }
++        self.last_snapshot = now;
++        if (pc == self.recipe.start_pc) {
++            if (self.active != null) {
++                self.failure = .nested_start;
++                return;
++            }
++            if (self.count >= self.recipe.max_jobs) {
++                self.failure = .record_limit;
++                return;
++            }
++            self.records[self.count] = .{ .index = @intCast(self.count), .start = now };
++            self.active = self.count;
++            self.count += 1;
++        } else if (pc == self.recipe.end_pc) {
++            const index = self.active orelse {
++                self.failure = .unmatched_end;
++                return;
++            };
++            const job = &self.records[index];
++            if (result.len != self.recipe.result_bytes) {
++                self.failure = .result_size_mismatch;
++                return;
++            }
++            if (now.master_clock < job.start.master_clock or
++                now.cpu_master_cycles < job.start.cpu_master_cycles or
++                now.gdma_master_cycles < job.start.gdma_master_cycles or
++                now.hdma_master_cycles < job.start.hdma_master_cycles)
++            {
++                self.failure = .nonmonotonic_clock;
++                return;
++            }
++            const parts: u128 = @as(u128, now.cpu_master_cycles - job.start.cpu_master_cycles) +
++                (now.gdma_master_cycles - job.start.gdma_master_cycles) +
++                (now.hdma_master_cycles - job.start.hdma_master_cycles);
++            if (parts != now.master_clock - job.start.master_clock) {
++                self.failure = .cycle_accounting_mismatch;
++                return;
++            }
++            var hash: [32]u8 = undefined;
++            std.crypto.hash.sha2.Sha256.hash(result, &hash, .{});
++            job.end = now;
++            job.result_sha256 = hash;
++            self.active = null;
++        }
++    }
++
++    /// Every job is assigned its first subsequent VBlank, even if it completed
++    /// before that boundary. No extra execution is added to obtain a deadline;
++    /// a capture ending before it leaves the deadline explicitly unresolved.
++    pub fn onVBlank(self: *Observer, frame: u64, scheduled: u64, observed: u64) void {
++        if (!self.enabled or self.failure != null) return;
++        if (observed < scheduled or (self.last_deadline_scheduled != null and scheduled <= self.last_deadline_scheduled.?)) {
++            self.failure = .invalid_deadline_clock;
++            return;
++        }
++        if (!self.observeClock(observed)) return;
++        self.last_deadline_scheduled = scheduled;
++        for (self.records[0..self.count]) |*job| {
++            if (job.deadline == null and job.start.master_clock < observed) {
++                job.deadline = .{ .frame = frame, .scheduled_master_clock = scheduled, .observed_master_clock = observed };
++            }
++        }
++    }
++};
++
++fn sample(clock: u64, cpu: u64, gdma: u64, hdma: u64) Snapshot {
++    return .{ .frame = 0, .master_clock = clock, .cpu_master_cycles = cpu, .gdma_master_cycles = gdma, .hdma_master_cycles = hdma };
++}
++const test_recipe: Recipe = .{ .start_pc = 0x8000, .end_pc = 0x8010, .result_offset = 0, .result_bytes = 2 };
++
++test "probe: recipe bounds are explicit and reject ambiguous markers" {
++    try test_recipe.validate();
++    var bad = test_recipe;
++    bad.end_pc = bad.start_pc;
++    try std.testing.expectError(error.AmbiguousMarker, bad.validate());
++    bad = test_recipe;
++    bad.result_bytes = 0;
++    try std.testing.expectError(error.ResultRange, bad.validate());
++    bad.result_bytes = 257;
++    try std.testing.expectError(error.ResultRange, bad.validate());
++    bad = test_recipe;
++    bad.result_offset = 0x1FFFF;
++    try std.testing.expectError(error.ResultRange, bad.validate());
++    bad.result_offset = 0xFFFFFFFF;
++    try std.testing.expectError(error.ResultRange, bad.validate());
++    bad = test_recipe;
++    bad.max_jobs = 129;
++    try std.testing.expectError(error.RecordLimit, bad.validate());
++}
++
++test "probe: completed job records independent exclusive time and result digest" {
++    var p = Observer.init(test_recipe);
++    p.beginEpoch(true);
++    p.onPc(0x8000, sample(100, 10, 0, 0), &.{ 1, 2 });
++    p.onPc(0x8010, sample(140, 30, 12, 8), &.{ 3, 4 });
++    try std.testing.expect(p.failure == null);
++    try std.testing.expect(p.active == null);
++    try std.testing.expectEqual(@as(usize, 1), p.count);
++    try std.testing.expect(p.records[0].deadline == null);
++    p.onVBlank(0, 200, 206);
++    try std.testing.expectEqual(@as(u64, 200), p.records[0].deadline.?.scheduled_master_clock);
++    var expected: [32]u8 = undefined;
++    std.crypto.hash.sha2.Sha256.hash(&.{ 3, 4 }, &expected, .{});
++    try std.testing.expectEqualSlices(u8, &expected, &p.records[0].result_sha256.?);
++}
++
++test "probe: deadline can precede completion and is never moved to a later frame" {
++    var p = Observer.init(test_recipe);
++    p.beginEpoch(false);
++    p.onPc(0x8000, sample(100, 0, 0, 0), &.{ 1, 2 });
++    p.onVBlank(1, 200, 206);
++    p.onVBlank(2, 400, 402);
++    p.onPc(0x8010, sample(500, 300, 100, 0), &.{ 1, 2 });
++    try std.testing.expect(p.failure == null);
++    try std.testing.expectEqual(@as(u64, 200), p.records[0].deadline.?.scheduled_master_clock);
++    try std.testing.expect(p.records[0].end.?.master_clock > p.records[0].deadline.?.observed_master_clock);
++}
++
++test "probe: disabled warmup is ignored and a new epoch resets observations" {
++    var p = Observer.init(test_recipe);
++    p.onPc(0x8010, sample(20, 20, 0, 0), &.{ 1, 2 });
++    try std.testing.expect(p.failure == null);
++    try std.testing.expectEqual(@as(usize, 0), p.count);
++    p.beginEpoch(false);
++    p.onPc(0x8010, sample(20, 20, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.unmatched_end, p.failure.?);
++    p.beginEpoch(false);
++    try std.testing.expect(p.failure == null);
++    p.onPc(0x8000, sample(30, 0, 0, 0), &.{ 1, 2 });
++    try std.testing.expect(p.active != null); // an incomplete job is retained
++    try std.testing.expect(p.records[0].end == null);
++}
++
++test "probe: nested start and record limit fail closed" {
++    var p = Observer.init(test_recipe);
++    p.beginEpoch(false);
++    p.onPc(0x8000, sample(10, 0, 0, 0), &.{ 1, 2 });
++    p.onPc(0x8000, sample(20, 10, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.nested_start, p.failure.?);
++    var one = test_recipe;
++    one.max_jobs = 1;
++    p = Observer.init(one);
++    p.beginEpoch(false);
++    p.onPc(0x8000, sample(10, 0, 0, 0), &.{ 1, 2 });
++    p.onPc(0x8010, sample(20, 10, 0, 0), &.{ 1, 2 });
++    p.onPc(0x8000, sample(30, 20, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.record_limit, p.failure.?);
++    try std.testing.expectEqual(@as(usize, 1), p.count);
++}
++
++test "probe: counter mismatch and result size errors cannot produce valid evidence" {
++    var p = Observer.init(test_recipe);
++    p.beginEpoch(false);
++    p.onPc(0x8000, sample(100, 20, 0, 0), &.{ 1, 2 });
++    p.onPc(0x8010, sample(110, 19, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.nonmonotonic_clock, p.failure.?);
++    p.beginEpoch(false);
++    p.onPc(0x8000, sample(100, 20, 0, 0), &.{ 1, 2 });
++    p.onPc(0x8010, sample(110, 21, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.cycle_accounting_mismatch, p.failure.?);
++    p.beginEpoch(false);
++    p.onPc(0x8000, sample(100, 20, 0, 0), &.{ 1, 2 });
++    p.onPc(0x8010, sample(110, 30, 0, 0), &.{1});
++    try std.testing.expectEqual(Failure.result_size_mismatch, p.failure.?);
++}
++
++test "probe: time cannot move backward across jobs or deadline callbacks" {
++    var p = Observer.init(test_recipe);
++    p.beginEpoch(false);
++    p.onPc(0x8000, sample(100, 0, 0, 0), &.{ 1, 2 });
++    p.onVBlank(0, 200, 200);
++    p.onPc(0x8010, sample(150, 50, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.nonmonotonic_clock, p.failure.?);
++    p.beginEpoch(false);
++    p.onPc(0x8000, sample(100, 0, 0, 0), &.{ 1, 2 });
++    p.onPc(0x8010, sample(120, 20, 0, 0), &.{ 1, 2 });
++    p.onPc(0x8000, sample(110, 21, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.nonmonotonic_clock, p.failure.?);
++    p.beginEpoch(false);
++    p.onVBlank(0, 100, 100);
++    p.onVBlank(1, 90, 110);
++    try std.testing.expectEqual(Failure.invalid_deadline_clock, p.failure.?);
++}
+diff --git a/src/frontends/headless/cli/args.zig b/src/frontends/headless/cli/args.zig
+index 094ff07..4614feb 100644
+--- a/src/frontends/headless/cli/args.zig
++++ b/src/frontends/headless/cli/args.zig
+@@ -42,6 +42,8 @@ pub const Args = struct {
+     /// Versioned JSON observations, with no CPU-causality or SA-1 verdict.
+     /// Implies the profiling path and JSON output.
+     bottleneck_report: bool = false,
++    /// Bounded, ROM-bound configured PC/result observation; evidence mode only.
++    work_probe: ?[]const u8 = null,
+     /// Frames to run before the profiler starts counting. Boot is not gameplay:
+     /// the game is decompressing, clearing RAM, and handshaking with the APU,
+     /// and none of that is representative of the frame budget in play.
+@@ -408,6 +410,9 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+             out.sa1_report = true;
+         } else if (std.mem.eql(u8, a, "--bottleneck-report")) {
+             out.bottleneck_report = true;
++        } else if (std.mem.eql(u8, a, "--work-probe")) {
++            if (out.work_probe != null) return error.DuplicateWorkProbe;
++            out.work_probe = it.next() orelse return error.MissingValue;
+         } else if (std.mem.eql(u8, a, "--json")) {
+             out.json = true;
+         } else if (std.mem.eql(u8, a, "--hot")) {
+@@ -717,12 +722,14 @@ fn evidenceOption(a: []const u8) bool {
+         "--bottleneck-report", "--sa1-report",   "--json",      "--frames",   "--skip",
+         "--movie",             "--state",        "--srm",       "--patch",    "--auto-patch",
+         "--patch-dir",         "--auto-fastrom", "--usage-map", "--accurate", "--region",
++        "--work-probe",
+     };
+     for (supported) |option| if (std.mem.eql(u8, a, option)) return true;
+     return false;
+ }
+ 
+ fn validateReportArgs(args: *Args) !void {
++    if (args.work_probe != null and !args.bottleneck_report) return error.WorkProbeNeedsBottleneckReport;
+     if (args.bottleneck_report) {
+         args.sa1_report = true;
+         args.json = true;
+@@ -759,3 +766,17 @@ test "report refuses silently unsupported timing and evidence modifiers" {
+     try std.testing.expect(!evidenceOption("--routines"));
+     try std.testing.expect(!evidenceOption("--movie-ignore-crc"));
+ }
++
++test "work probe requires bottleneck evidence and preserves capture restrictions" {
++    var plain: Args = .{ .rom = "fixture.sfc", .work_probe = "recipe.json" };
++    try std.testing.expectError(error.WorkProbeNeedsBottleneckReport, validateReportArgs(&plain));
++    plain.sa1_report = true;
++    try std.testing.expectError(error.WorkProbeNeedsBottleneckReport, validateReportArgs(&plain));
++    plain.bottleneck_report = true;
++    try validateReportArgs(&plain);
++    try std.testing.expect(plain.sa1_report and plain.json);
++    try std.testing.expect(evidenceOption("--work-probe"));
++    try std.testing.expect(!evidenceOption("--ref-overclock"));
++    plain.accuracy = .accurate;
++    try std.testing.expectError(error.ReportTimingUnsupported, validateReportArgs(&plain));
++}
+diff --git a/src/frontends/headless/cli/report.zig b/src/frontends/headless/cli/report.zig
+index 495ea68..45974b7 100644
+--- a/src/frontends/headless/cli/report.zig
++++ b/src/frontends/headless/cli/report.zig
+@@ -604,6 +604,8 @@ pub fn printOffloadCensus(out: *std.Io.Writer, samples: []const profile.FrameSam
+ /// collector is identical to the upstream checkout.
+ const evidence_source_base_sha = "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843";
+ const evidence_schema_version: u32 = 1;
++const evidence_phase1_base_sha = "e0ea80284cd8cfa971c0b00f7ef525d99fad69dc";
++const work_probe_recipe_max_bytes: usize = 16 * 1024;
+ 
+ const CaptureMetadata = struct {
+     initial_frame: u64,
+@@ -670,6 +672,10 @@ fn classifyPollEvidence(samples: []const profile.FrameSample) PollEvidence {
+ fn sha256Hex(bytes: []const u8) [64]u8 {
+     var digest: [32]u8 = undefined;
+     std.crypto.hash.sha2.Sha256.hash(bytes, &digest, .{});
++    return digestHex(digest);
++}
++
++fn digestHex(digest: [32]u8) [64]u8 {
+     const digits = "0123456789abcdef";
+     var hex: [64]u8 = undefined;
+     for (digest, 0..) |b, i| {
+@@ -679,6 +685,406 @@ fn sha256Hex(bytes: []const u8) [64]u8 {
+     return hex;
+ }
+ 
++const LoadedWorkProbe = struct {
++    recipe: core.work_probe.Recipe,
++    recipe_sha256: [64]u8,
++    loaded_rom_sha256: [64]u8,
++};
++
++fn probeString(object: std.json.ObjectMap, field: []const u8) ![]const u8 {
++    const value = object.get(field) orelse return error.MissingWorkProbeField;
++    return switch (value) {
++        .string => |str| str,
++        else => error.InvalidWorkProbeFieldType,
++    };
++}
++
++fn probeInteger(object: std.json.ObjectMap, field: []const u8, min: i64, max: i64) !u16 {
++    const value = object.get(field) orelse return error.MissingWorkProbeField;
++    const n = switch (value) {
++        .integer => |integer| integer,
++        else => return error.InvalidWorkProbeFieldType,
++    };
++    if (n < min or n > max) return error.WorkProbeIntegerOutOfRange;
++    return @intCast(n);
++}
++
++fn probeHex(comptime T: type, text: []const u8) !T {
++    const digits = if (std.mem.startsWith(u8, text, "0x") or std.mem.startsWith(u8, text, "0X")) text[2..] else text;
++    if (digits.len == 0 or digits.len > @divTrunc(@bitSizeOf(T) + 3, 4))
++        return error.InvalidWorkProbeHex;
++    for (digits) |digit| if (!std.ascii.isHex(digit)) return error.InvalidWorkProbeHex;
++    return std.fmt.parseInt(T, digits, 16) catch return error.InvalidWorkProbeHex;
++}
++
++/// JSON is deliberately a closed schema. In particular, no scene label,
++/// semantic-validation flag or user-provided causal verdict can be accepted.
++/// The digest binds the exact bounded recipe bytes, including whitespace.
++fn parseWorkProbeRecipe(gpa: std.mem.Allocator, bytes: []const u8, loaded_rom_sha256: [64]u8) !LoadedWorkProbe {
++    if (bytes.len > work_probe_recipe_max_bytes) return error.WorkProbeRecipeTooLarge;
++    const parsed = try std.json.parseFromSlice(std.json.Value, gpa, bytes, .{
++        .duplicate_field_behavior = .@"error",
++        .max_value_len = work_probe_recipe_max_bytes,
++    });
++    defer parsed.deinit();
++    const object = switch (parsed.value) {
++        .object => |obj| obj,
++        else => return error.WorkProbeRecipeMustBeObject,
++    };
++    const fields = [_][]const u8{
++        "schema_version", "start_pc", "end_pc",            "result_wram_offset",
++        "result_bytes",   "max_jobs", "loaded_rom_sha256",
++    };
++    for (object.keys()) |key| {
++        var known = false;
++        for (fields) |field| if (std.mem.eql(u8, key, field)) {
++            known = true;
++            break;
++        };
++        if (!known) return error.UnknownWorkProbeField;
++    }
++    if (try probeInteger(object, "schema_version", 1, 1) != 1) unreachable;
++    var expected_sha256: [64]u8 = undefined;
++    const expected = try probeString(object, "loaded_rom_sha256");
++    if (expected.len != expected_sha256.len) return error.InvalidWorkProbeRomHash;
++    for (expected, 0..) |digit, i| {
++        if (!std.ascii.isHex(digit)) return error.InvalidWorkProbeRomHash;
++        expected_sha256[i] = std.ascii.toLower(digit);
++    }
++    if (!std.mem.eql(u8, &expected_sha256, &loaded_rom_sha256)) return error.WorkProbeRomMismatch;
++    const recipe: core.work_probe.Recipe = .{
++        .start_pc = try probeHex(u24, try probeString(object, "start_pc")),
++        .end_pc = try probeHex(u24, try probeString(object, "end_pc")),
++        .result_offset = try probeHex(u32, try probeString(object, "result_wram_offset")),
++        .result_bytes = try probeInteger(object, "result_bytes", 1, 256),
++        .max_jobs = try probeInteger(object, "max_jobs", 1, 128),
++    };
++    try recipe.validate();
++    return .{
++        .recipe = recipe,
++        .recipe_sha256 = sha256Hex(bytes),
++        .loaded_rom_sha256 = expected_sha256,
++    };
++}
++
++const WorkProbeDeltas = struct {
++    elapsed_master_cycles: i128,
++    cpu_master_cycles: i128,
++    gdma_master_cycles: i128,
++    hdma_master_cycles: i128,
++    accounting_residual_master_cycles: i128,
++    accounting_matches: bool,
++};
++
++fn probeDeltas(job: core.work_probe.Job) ?WorkProbeDeltas {
++    const end = job.end orelse return null;
++    const elapsed = @as(i128, end.master_clock) - job.start.master_clock;
++    const cpu = @as(i128, end.cpu_master_cycles) - job.start.cpu_master_cycles;
++    const gdma = @as(i128, end.gdma_master_cycles) - job.start.gdma_master_cycles;
++    const hdma = @as(i128, end.hdma_master_cycles) - job.start.hdma_master_cycles;
++    const residual = elapsed - cpu - gdma - hdma;
++    return .{
++        .elapsed_master_cycles = elapsed,
++        .cpu_master_cycles = cpu,
++        .gdma_master_cycles = gdma,
++        .hdma_master_cycles = hdma,
++        .accounting_residual_master_cycles = residual,
++        .accounting_matches = elapsed >= 0 and cpu >= 0 and gdma >= 0 and hdma >= 0 and residual == 0,
++    };
++}
++
++const ProbeDeadlineObservation = enum {
++    invalid_observer_evidence,
++    incomplete_job,
++    deadline_boundary_not_observed,
++    completed_at_or_before_configured_deadline,
++    completed_after_configured_deadline,
++};
++
++fn probeDeadlineObservation(job: core.work_probe.Job, invalid: bool) ProbeDeadlineObservation {
++    if (invalid) return .invalid_observer_evidence;
++    const end = job.end orelse return .incomplete_job;
++    const deadline = job.deadline orelse return .deadline_boundary_not_observed;
++    return if (end.master_clock <= deadline.scheduled_master_clock)
++        .completed_at_or_before_configured_deadline
++    else
++        .completed_after_configured_deadline;
++}
++
++const WorkProbeJobEvidence = struct {
++    job: core.work_probe.Job,
++    invalid: bool,
++
++    pub fn jsonStringify(self: @This(), jws: anytype) !void {
++        var result_hex: [64]u8 = undefined;
++        if (self.job.result_sha256) |digest| result_hex = digestHex(digest);
++        const margin: ?i128 = if (self.job.end != null and self.job.deadline != null)
++            @as(i128, self.job.deadline.?.scheduled_master_clock) - self.job.end.?.master_clock
++        else
++            null;
++        try jws.write(.{
++            .index = self.job.index,
++            .start = self.job.start,
++            .end = self.job.end,
++            .result_sha256 = if (self.job.result_sha256 != null) @as(?[]const u8, &result_hex) else null,
++            .configured_next_vblank_deadline = self.job.deadline,
++            .measured_deltas = probeDeltas(self.job),
++            .completion_vs_configured_deadline = probeDeadlineObservation(self.job, self.invalid),
++            .configured_deadline_margin_master_cycles = margin,
++        });
++    }
++};
++
++const WorkProbeSummary = struct {
++    evidence_status: []const u8,
++    completed_jobs: usize = 0,
++    incomplete_jobs: usize = 0,
++    jobs_without_observed_deadline: usize = 0,
++    complete_job_and_deadline_observations: usize = 0,
++};
++
++fn summariseWorkProbe(observer: *const core.work_probe.Observer) WorkProbeSummary {
++    var summary: WorkProbeSummary = .{ .evidence_status = undefined };
++    for (observer.records[0..observer.count]) |job| {
++        if (job.end != null) summary.completed_jobs += 1 else summary.incomplete_jobs += 1;
++        if (job.deadline == null) summary.jobs_without_observed_deadline += 1;
++        if (job.end != null and job.deadline != null) summary.complete_job_and_deadline_observations += 1;
++    }
++    summary.evidence_status = if (observer.failure != null)
++        "invalid"
++    else if (!observer.enabled)
++        "epoch_not_started"
++    else if (observer.count == 0)
++        "no_jobs_observed"
++    else if (summary.incomplete_jobs != 0)
++        "incomplete_jobs"
++    else if (summary.jobs_without_observed_deadline != 0)
++        "deadline_boundaries_unobserved"
++    else
++        "complete_observations_semantics_unvalidated";
++    return summary;
++}
++
++const WorkProbeEvidence = struct {
++    config: *const LoadedWorkProbe,
++    observer: *const core.work_probe.Observer,
++
++    pub fn jsonStringify(self: @This(), jws: anytype) !void {
++        const observer = self.observer;
++        const summary = summariseWorkProbe(observer);
++        var jobs: [128]WorkProbeJobEvidence = undefined;
++        for (observer.records[0..observer.count], jobs[0..observer.count]) |job, *record| {
++            record.* = .{ .job = job, .invalid = observer.failure != null };
++        }
++        const recipe = self.config.recipe;
++        try jws.write(.{
++            .schema_version = @as(u32, 1),
++            .recipe_sha256 = @as([]const u8, &self.config.recipe_sha256),
++            .recipe_sha256_scope = "exact recipe file bytes",
++            .effective_config = .{
++                .schema_version = @as(u32, 1),
++                .start_pc = recipe.start_pc,
++                .end_pc = recipe.end_pc,
++                .result_wram_offset = recipe.result_offset,
++                .result_bytes = recipe.result_bytes,
++                .max_jobs = recipe.max_jobs,
++                .loaded_rom_sha256 = @as([]const u8, &self.config.loaded_rom_sha256),
++            },
++            .config_address_encoding = "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
++            .rom_identity_matches = true,
++            .rom_identity_scope = "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
++            .probe_semantics = "unvalidated",
++            .configured_deadline_semantics = "unvalidated",
++            .configured_deadline = "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
++            .pc_observation_boundary = "before instruction execution; end PC denotes arrival, not execution of that instruction",
++            .result_semantics = "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
++            .evidence_status = summary.evidence_status,
++            .completed_jobs = summary.completed_jobs,
++            .incomplete_jobs = summary.incomplete_jobs,
++            .jobs_without_observed_deadline = summary.jobs_without_observed_deadline,
++            .complete_job_and_deadline_observations = summary.complete_job_and_deadline_observations,
++            .failure = if (observer.failure) |failure| @as(?[]const u8, @tagName(failure)) else null,
++            .epoch_enabled = observer.enabled,
++            .epoch_initial_partial = observer.epoch_initial_partial,
++            .active_record_index = observer.active,
++            .record_count = observer.count,
++            .causal_bottleneck = "unknown",
++            .sa1_potential = "unknown",
++            .jobs = jobs[0..observer.count],
++        });
++    }
++};
++
++const probe_test_recipe_json =
++    \\{"schema_version":1,"start_pc":"0x008000","end_pc":"008010","result_wram_offset":"1ff00","result_bytes":256,"max_jobs":128,"loaded_rom_sha256":"0000000000000000000000000000000000000000000000000000000000000000"}
++;
++const probe_test_rom_sha256: [64]u8 = @splat('0');
++
++test "probe recipe accepts only bounded ROM-bound version one configuration" {
++    const gpa = testing.allocator;
++    const config = try parseWorkProbeRecipe(gpa, probe_test_recipe_json, probe_test_rom_sha256);
++    try testing.expectEqual(@as(u24, 0x8000), config.recipe.start_pc);
++    try testing.expectEqual(@as(u24, 0x8010), config.recipe.end_pc);
++    try testing.expectEqual(@as(u32, 0x1ff00), config.recipe.result_offset);
++    try testing.expectEqual(@as(u16, 256), config.recipe.result_bytes);
++    try testing.expectEqual(@as(u16, 128), config.recipe.max_jobs);
++    const recipe_hash = sha256Hex(probe_test_recipe_json);
++    try testing.expectEqualSlices(u8, &recipe_hash, &config.recipe_sha256);
++    try testing.expectError(error.WorkProbeRomMismatch, parseWorkProbeRecipe(gpa, probe_test_recipe_json, @splat('1')));
++
++    const upper = try std.mem.replaceOwned(u8, gpa, probe_test_recipe_json, &probe_test_rom_sha256, "A" ** 64);
++    defer gpa.free(upper);
++    const normalized = try parseWorkProbeRecipe(gpa, upper, @splat('a'));
++    try testing.expectEqualStrings("a" ** 64, &normalized.loaded_rom_sha256);
++
++    const padded = try gpa.alloc(u8, work_probe_recipe_max_bytes + 1);
++    defer gpa.free(padded);
++    @memcpy(padded[0..probe_test_recipe_json.len], probe_test_recipe_json);
++    @memset(padded[probe_test_recipe_json.len..], ' ');
++    _ = try parseWorkProbeRecipe(gpa, padded[0..work_probe_recipe_max_bytes], probe_test_rom_sha256);
++    try testing.expectError(error.WorkProbeRecipeTooLarge, parseWorkProbeRecipe(gpa, padded, probe_test_rom_sha256));
++}
++
++test "probe recipe rejects unknown duplicate missing fields and malformed bounds" {
++    const gpa = testing.allocator;
++    const Case = struct { from: []const u8, to: []const u8, err: anyerror };
++    const cases = [_]Case{
++        .{ .from = "\"schema_version\":1", .to = "\"schema_version\":2", .err = error.WorkProbeIntegerOutOfRange },
++        .{ .from = "\"schema_version\":1", .to = "\"schema_version\":1,\"semantics_validated\":true", .err = error.UnknownWorkProbeField },
++        .{ .from = "\"schema_version\":1", .to = "\"schema_version\":1,\"schema_version\":1", .err = error.DuplicateField },
++        .{ .from = "\"start_pc\":\"0x008000\",", .to = "", .err = error.MissingWorkProbeField },
++        .{ .from = "\"0x008000\"", .to = "32768", .err = error.InvalidWorkProbeFieldType },
++        .{ .from = "0x008000", .to = "1000000", .err = error.InvalidWorkProbeHex },
++        .{ .from = "0x008000", .to = "00_8000", .err = error.InvalidWorkProbeHex },
++        .{ .from = "0x008000", .to = "+8000", .err = error.InvalidWorkProbeHex },
++        .{ .from = "0x008000", .to = "0x", .err = error.InvalidWorkProbeHex },
++        .{ .from = "008010", .to = "008000", .err = error.AmbiguousMarker },
++        .{ .from = "1ff00", .to = "1ffff", .err = error.ResultRange },
++        .{ .from = "1ff00", .to = "ffffffff", .err = error.ResultRange },
++        .{ .from = "\"result_bytes\":256", .to = "\"result_bytes\":0", .err = error.WorkProbeIntegerOutOfRange },
++        .{ .from = "\"result_bytes\":256", .to = "\"result_bytes\":257", .err = error.WorkProbeIntegerOutOfRange },
++        .{ .from = "\"result_bytes\":256", .to = "\"result_bytes\":1.0", .err = error.InvalidWorkProbeFieldType },
++        .{ .from = "\"result_bytes\":256", .to = "\"result_bytes\":\"1\"", .err = error.InvalidWorkProbeFieldType },
++        .{ .from = "\"result_bytes\":256", .to = "\"result_bytes\":true", .err = error.InvalidWorkProbeFieldType },
++        .{ .from = "\"max_jobs\":128", .to = "\"max_jobs\":0", .err = error.WorkProbeIntegerOutOfRange },
++        .{ .from = "\"max_jobs\":128", .to = "\"max_jobs\":129", .err = error.WorkProbeIntegerOutOfRange },
++        .{ .from = "\"max_jobs\":128", .to = "\"max_jobs\":-1", .err = error.WorkProbeIntegerOutOfRange },
++        .{ .from = &probe_test_rom_sha256, .to = "00", .err = error.InvalidWorkProbeRomHash },
++        .{ .from = &probe_test_rom_sha256, .to = "g" ** 64, .err = error.InvalidWorkProbeRomHash },
++    };
++    for (cases) |case| {
++        const bytes = try std.mem.replaceOwned(u8, gpa, probe_test_recipe_json, case.from, case.to);
++        defer gpa.free(bytes);
++        try testing.expectError(case.err, parseWorkProbeRecipe(gpa, bytes, probe_test_rom_sha256));
++    }
++    try testing.expectError(error.WorkProbeRecipeMustBeObject, parseWorkProbeRecipe(gpa, "[]", probe_test_rom_sha256));
++    try testing.expectError(error.MissingWorkProbeField, parseWorkProbeRecipe(gpa, "{}", probe_test_rom_sha256));
++}
++
++fn probeTestSnapshot(clock: u64, cpu: u64, gdma: u64, hdma: u64) core.work_probe.Snapshot {
++    return .{ .frame = 1, .master_clock = clock, .cpu_master_cycles = cpu, .gdma_master_cycles = gdma, .hdma_master_cycles = hdma };
++}
++
++test "probe serialization preserves raw clocks digest signed accounting and incomplete records" {
++    const gpa = testing.allocator;
++    const config = try parseWorkProbeRecipe(gpa, probe_test_recipe_json, probe_test_rom_sha256);
++    var observer = core.work_probe.Observer.init(config.recipe);
++    observer.beginEpoch(true);
++    observer.count = 2;
++    observer.active = 1;
++    observer.records[0] = .{
++        .index = 0,
++        .start = probeTestSnapshot(100, 10, 0, 0),
++        .end = probeTestSnapshot(230, 100, 20, 20),
++        .result_sha256 = @as([32]u8, @splat(0xab)),
++        .deadline = .{ .frame = 1, .scheduled_master_clock = 200, .observed_master_clock = 240 },
++    };
++    observer.records[1] = .{ .index = 1, .start = probeTestSnapshot(250, 120, 20, 20) };
++    const evidence: WorkProbeEvidence = .{ .config = &config, .observer = &observer };
++    const bytes = try std.fmt.allocPrint(gpa, "{f}", .{std.json.fmt(evidence, .{})});
++    defer gpa.free(bytes);
++    const parsed = try std.json.parseFromSlice(std.json.Value, gpa, bytes, .{});
++    defer parsed.deinit();
++    const root = parsed.value.object;
++    try testing.expectEqualStrings("unvalidated", root.get("probe_semantics").?.string);
++    try testing.expectEqualStrings("unvalidated", root.get("configured_deadline_semantics").?.string);
++    try testing.expectEqualStrings("unknown", root.get("causal_bottleneck").?.string);
++    try testing.expectEqualStrings("unknown", root.get("sa1_potential").?.string);
++    try testing.expectEqualStrings(&config.recipe_sha256, root.get("recipe_sha256").?.string);
++    try testing.expectEqualStrings(&probe_test_rom_sha256, root.get("effective_config").?.object.get("loaded_rom_sha256").?.string);
++    const jobs = root.get("jobs").?.array.items;
++    try testing.expectEqual(@as(usize, 2), jobs.len);
++    const completed = jobs[0].object;
++    try testing.expectEqualStrings("ab" ** 32, completed.get("result_sha256").?.string);
++    try testing.expectEqualStrings("completed_after_configured_deadline", completed.get("completion_vs_configured_deadline").?.string);
++    try testing.expectEqual(@as(i64, -30), completed.get("configured_deadline_margin_master_cycles").?.integer);
++    try testing.expectEqual(@as(i64, 240), completed.get("configured_next_vblank_deadline").?.object.get("observed_master_clock").?.integer);
++    const deltas = completed.get("measured_deltas").?.object;
++    try testing.expectEqual(@as(i64, 130), deltas.get("elapsed_master_cycles").?.integer);
++    try testing.expectEqual(@as(i64, 90), deltas.get("cpu_master_cycles").?.integer);
++    try testing.expectEqual(@as(i64, 20), deltas.get("gdma_master_cycles").?.integer);
++    try testing.expectEqual(@as(i64, 20), deltas.get("hdma_master_cycles").?.integer);
++    try testing.expectEqual(@as(i64, 0), deltas.get("accounting_residual_master_cycles").?.integer);
++    try testing.expect(deltas.get("accounting_matches").?.bool);
++    const pending = jobs[1].object;
++    for ([_][]const u8{ "end", "result_sha256", "configured_next_vblank_deadline", "measured_deltas", "configured_deadline_margin_master_cycles" }) |field| {
++        try testing.expect(pending.get(field).? == .null);
++    }
++    try testing.expectEqualStrings("incomplete_job", pending.get("completion_vs_configured_deadline").?.string);
++}
++
++test "probe summary distinguishes absent incomplete and completed observations" {
++    const config = try parseWorkProbeRecipe(testing.allocator, probe_test_recipe_json, probe_test_rom_sha256);
++    var observer = core.work_probe.Observer.init(config.recipe);
++    try testing.expectEqualStrings("epoch_not_started", summariseWorkProbe(&observer).evidence_status);
++    observer.beginEpoch(false);
++    try testing.expectEqualStrings("no_jobs_observed", summariseWorkProbe(&observer).evidence_status);
++    observer.count = 1;
++    observer.records[0] = .{ .index = 0, .start = probeTestSnapshot(100, 10, 0, 0) };
++    const pending = summariseWorkProbe(&observer);
++    try testing.expectEqualStrings("incomplete_jobs", pending.evidence_status);
++    try testing.expectEqual(@as(usize, 1), pending.incomplete_jobs);
++    try testing.expectEqual(@as(usize, 1), pending.jobs_without_observed_deadline);
++    observer.records[0].end = probeTestSnapshot(110, 20, 0, 0);
++    try testing.expectEqualStrings("deadline_boundaries_unobserved", summariseWorkProbe(&observer).evidence_status);
++    observer.records[0].deadline = .{ .frame = 1, .scheduled_master_clock = 110, .observed_master_clock = 120 };
++    const complete = summariseWorkProbe(&observer);
++    try testing.expectEqualStrings("complete_observations_semantics_unvalidated", complete.evidence_status);
++    try testing.expectEqual(@as(usize, 1), complete.complete_job_and_deadline_observations);
++    observer.failure = .nested_start;
++    try testing.expectEqualStrings("invalid", summariseWorkProbe(&observer).evidence_status);
++}
++
++test "probe failure invalidates interpretation while preserving raw evidence" {
++    const gpa = testing.allocator;
++    const config = try parseWorkProbeRecipe(gpa, probe_test_recipe_json, probe_test_rom_sha256);
++    var observer = core.work_probe.Observer.init(config.recipe);
++    observer.beginEpoch(false);
++    observer.failure = .nested_start;
++    observer.count = 1;
++    observer.records[0] = .{ .index = 0, .start = probeTestSnapshot(100, 10, 0, 0), .end = probeTestSnapshot(110, 25, 0, 0) };
++    const raw = probeDeltas(observer.records[0]).?;
++    try testing.expectEqual(@as(i128, -5), raw.accounting_residual_master_cycles);
++    try testing.expect(!raw.accounting_matches);
++    const bytes = try std.fmt.allocPrint(gpa, "{f}", .{std.json.fmt(WorkProbeEvidence{ .config = &config, .observer = &observer }, .{})});
++    defer gpa.free(bytes);
++    const parsed = try std.json.parseFromSlice(std.json.Value, gpa, bytes, .{});
++    defer parsed.deinit();
++    const root = parsed.value.object;
++    try testing.expectEqualStrings("invalid", root.get("evidence_status").?.string);
++    try testing.expectEqualStrings("nested_start", root.get("failure").?.string);
++    try testing.expectEqualStrings("unknown", root.get("causal_bottleneck").?.string);
++    try testing.expectEqualStrings("unknown", root.get("sa1_potential").?.string);
++    try testing.expectEqualStrings("invalid_observer_evidence", root.get("jobs").?.array.items[0].object.get("completion_vs_configured_deadline").?.string);
++    observer.records[0].end = null;
++    try testing.expect(probeDeltas(observer.records[0]) == null);
++    try testing.expectEqual(ProbeDeadlineObservation.incomplete_job, probeDeadlineObservation(observer.records[0], false));
++    observer.records[0].end = probeTestSnapshot(110, 20, 0, 0);
++    try testing.expectEqual(ProbeDeadlineObservation.deadline_boundary_not_observed, probeDeadlineObservation(observer.records[0], false));
++    observer.records[0].deadline = .{ .frame = 1, .scheduled_master_clock = 110, .observed_master_clock = 120 };
++    try testing.expectEqual(ProbeDeadlineObservation.completed_at_or_before_configured_deadline, probeDeadlineObservation(observer.records[0], false));
++}
++
+ /// Exclusive end in runFrame calls, known only after the last entry is
+ /// consumed. A per-poll safety budget is a cap, never an EOF substitute.
+ fn movieEnd(mov: ?util.movie.Movie, input_done: bool, frames_run: u64) ?u64 {
+@@ -717,6 +1123,7 @@ fn writeBottleneckReport(
+     mov: ?util.movie.Movie,
+     samples: []const profile.FrameSample,
+     capture: CaptureMetadata,
++    work_probe_config: ?*const LoadedWorkProbe,
+ ) !void {
+     const frames = try gpa.alloc(EvidenceFrame, samples.len);
+     defer gpa.free(frames);
+@@ -842,7 +1249,8 @@ fn writeBottleneckReport(
+         .source = .{
+             .repository = "https://github.com/oldmachines/yamabuki",
+             .upstream_base_sha = evidence_source_base_sha,
+-            .collector_revision = "bottleneck-evidence-v1-experimental-uncommitted",
++            .phase1_base_sha = evidence_phase1_base_sha,
++            .collector_revision = "logical-work-probes-phase2a-experimental-uncommitted",
+             .exact_modified_tree_revision = @as(?[]const u8, null),
+             .modified_from_upstream = true,
+         },
+@@ -896,6 +1304,10 @@ fn writeBottleneckReport(
+             .coverage = if (args.usage_map_out != null) @as([]const u8, "whole capture including skipped frames; separate from measured epoch") else "not_requested",
+         },
+         .movie = movie_identity,
++        .work_probes = if (work_probe_config) |config| @as(?WorkProbeEvidence, .{
++            .config = config,
++            .observer = con.work_probe.?,
++        }) else null,
+         .summary = .{
+             .measured = totals,
+             .observed_seconds = @as(f64, @floatFromInt(totals.elapsed_master_cycles)) / @as(f64, @floatFromInt(master_hz)),
+@@ -1032,6 +1444,31 @@ pub fn runReport(
+         initial_state_sha256 = sha256Hex(state[0..con.saveState(state)]);
+     }
+ 
++    // The observer is diagnostic-only and attached only after all machine
++    // loading and frame-boundary checks. Warm-up starts its epoch inside the
++    // same Console boundary reset used by the physical profiler.
++    var work_probe_config: ?LoadedWorkProbe = null;
++    var work_probe_observer: ?*core.work_probe.Observer = null;
++    defer if (work_probe_observer) |observer| gpa.destroy(observer);
++    if (args.work_probe) |path| {
++        const bytes = std.Io.Dir.cwd().readFileAlloc(io, path, gpa, .limited(work_probe_recipe_max_bytes)) catch |err| {
++            try out.print("error: cannot read --work-probe recipe '{s}' (maximum 16 KiB): {s}\n", .{ path, @errorName(err) });
++            try out.flush();
++            return err;
++        };
++        defer gpa.free(bytes);
++        work_probe_config = parseWorkProbeRecipe(gpa, bytes, sha256Hex(con.cart.rom)) catch |err| {
++            try out.print("error: invalid --work-probe recipe '{s}': {s}\n", .{ path, @errorName(err) });
++            try out.flush();
++            return err;
++        };
++        const observer = try gpa.create(core.work_probe.Observer);
++        observer.* = core.work_probe.Observer.init(work_probe_config.?.recipe);
++        work_probe_observer = observer;
++        con.work_probe = observer;
++        if (args.skip == 0) observer.beginEpoch(true);
++    }
++
+     // Coverage wants the boot code too, so the map is attached before the
+     // skipped frames run, not after.
+     var umap: core.usage_map.UsageMap = undefined;
+@@ -1161,7 +1598,7 @@ pub fn runReport(
+             .movie_entries_consumed = if (mov) |m| @min(feed.cursor, m.frames.len) else 0,
+             .movie_input_complete = mov != null and feed.done(),
+             .movie_tail_complete = if (movie_end) |end| frames_run >= end else false,
+-        });
++        }, if (work_probe_config) |*config| config else null);
+         return;
+     }
+ 
+diff --git a/src/frontends/headless/main.zig b/src/frontends/headless/main.zig
+index 028f63c..e7774f7 100644
+--- a/src/frontends/headless/main.zig
++++ b/src/frontends/headless/main.zig
+@@ -5,7 +5,7 @@
+ //!   yamabuki-headless <rom.sfc> [--frames N] [--ppm out.ppm] [--wav out.wav]
+ //!                     [--accurate] [--patch p.bps|p.ips] [--save-patched out.sfc] [--wide N]
+ //!   yamabuki-headless <rom.sfc> --sa1-report [--frames N] [--skip N] [--json] [--hot]
+-//!   yamabuki-headless <rom.sfc> --bottleneck-report [--frames N] [--skip N] [--movie take.ymv]
++//!   yamabuki-headless <rom.sfc> --bottleneck-report [--frames N] [--skip N] [--movie take.ymv] [--work-probe recipe.json]
+ //!   yamabuki-headless <rom.sfc> --gen-fastrom-patch [--out p.bps] [--frames N]
+ //!
+ //! This is the primary in-development verification tool: `--ppm`/`--wav` give
+@@ -225,8 +225,12 @@ pub fn run(init: std.process.Init) !void {
+             try out.print("error: --usage-map is a --sa1-report modifier (coverage comes from the profiled run)\n", .{});
+         } else if (e == error.ReportTimingUnsupported) {
+             try out.print("error: report modes currently require the fast core and --region auto; --accurate and region overrides are unsupported\n", .{});
++        } else if (e == error.WorkProbeNeedsBottleneckReport) {
++            try out.print("error: --work-probe requires --bottleneck-report; configured probe semantics remain unvalidated\n", .{});
++        } else if (e == error.DuplicateWorkProbe) {
++            try out.print("error: provide at most one --work-probe recipe\n", .{});
+         } else if (e == error.BottleneckReportConflict) {
+-            try out.print("error: --bottleneck-report supports capture settings only: --frames/--skip, one --movie, --state/--srm, patch settings, --auto-fastrom and --usage-map\n", .{});
++            try out.print("error: --bottleneck-report supports capture settings only: --frames/--skip, one --movie, --state/--srm, patch settings, --auto-fastrom, --usage-map and --work-probe\n", .{});
+         }
+         try out.print(
+             \\usage: yamabuki-headless <rom.sfc> [--frames N] [--ppm out.ppm] [--wav out.wav] [--accurate]
+@@ -235,6 +239,7 @@ pub fn run(init: std.process.Init) !void {
+             \\       yamabuki-headless <rom.sfc> --sa1-report [--frames N] [--skip N] [--json] [--hot]
+             \\                         [--routines] [--plan] [--usage-map out.bin]
+             \\       yamabuki-headless <rom.sfc> --bottleneck-report [--frames N] [--skip N] [--movie f.ymv]
++            \\                         [--work-probe recipe.json]
+             \\       yamabuki-headless <rom.sfc> --gen-fastrom-patch [--out p.bps] [--frames N]
+             \\       yamabuki-headless <rom.sfc> --gen-sa1-patch [--whole-game] [--out p.bps] [--frames N]
+             \\
+@@ -290,6 +295,8 @@ pub fn run(init: std.process.Init) !void {
+             \\  --sa1-report  is this game CPU-bound? (step one of the SA-1 candidacy analyser)
+             \\  --bottleneck-report  versioned JSON of measured cycle buckets and input-poll proxies;
+             \\                CPU cause and SA-1 potential remain unknown; diagnostics go to stderr
++            \\  --work-probe f  observe configured start/end PCs and bounded WRAM result bytes;
++            \\                requires --bottleneck-report; probe/deadline semantics stay unvalidated
+             \\  --skip N      frames to run before profiling starts (default 300 — boot is not gameplay)
+             \\  --hot         also list the loops the frame is spent in, and how each was classified
+             \\  --routines    which routines cost the frame (self/inclusive cycles per call site), and
+diff --git a/tools/check_work_probes.py b/tools/check_work_probes.py
+new file mode 100644
+index 0000000..0622fbc
+--- /dev/null
++++ b/tools/check_work_probes.py
+@@ -0,0 +1,158 @@
++#!/usr/bin/env python3
++"""Small source-backed logical-work fixtures; no games, downloads or speed changes.
++SPDX-License-Identifier: GPL-3.0-only
++"""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import struct
++import subprocess
++import tempfile
++
++
++class Code:
++    def __init__(self):
++        self.data = bytearray()
++        self.labels = {}
++        self.fixups = []
++    def label(self, name):
++        self.labels[name] = len(self.data)
++    def emit(self, *values):
++        self.data.extend(values)
++    def branch(self, opcode, label):
++        self.emit(opcode, 0)
++        self.fixups.append((len(self.data) - 1, label))
++    def store(self, address, value):
++        self.emit(0xA9, value, 0x8D, address & 255, address >> 8)
++    def image(self):
++        for at, label in self.fixups:
++            displacement = self.labels[label] - (at + 1)
++            assert -128 <= displacement < 128
++            self.data[at] = displacement & 255
++        rom = bytearray(0x8000)
++        rom[:len(self.data)] = self.data
++        rom[0x7FC0:0x7FD5] = b"LOGICAL WORK FIXTURE".ljust(21, b" ")
++        rom[0x7FD5:0x7FDB] = bytes([0x20, 0, 5, 0, 0, 0])
++        struct.pack_into("<HH", rom, 0x7FDC, 0x0F0F, 0xF0F0)
++        struct.pack_into("<H", rom, 0x7FFC, 0x8000)
++        return bytes(rom)
++    def pc(self, name):
++        return f"{0x8000 + self.labels[name]:06x}"
++
++
++def cpu_job(iterations):
++    c = Code()
++    c.emit(0x18, 0xFB, 0xC2, 0x10)  # native mode, 16-bit X, 8-bit accumulator
++    c.label("start")
++    c.emit(0xA2, iterations & 255, iterations >> 8)
++    c.label("loop")
++    c.emit(0xE6, 0x00, 0xCA)  # INC $00; DEX
++    c.branch(0xD0, "loop")
++    c.label("end")
++    c.emit(0xDB)
++    return c, iterations & 255
++
++
++def intentional_wait():
++    c = Code(); c.label("start"); c.emit(0xEA)
++    c.label("first"); c.emit(0xAD, 0x12, 0x42); c.branch(0x10, "first")
++    c.label("drain"); c.emit(0xAD, 0x12, 0x42); c.branch(0x30, "drain")
++    c.label("second"); c.emit(0xAD, 0x12, 0x42); c.branch(0x10, "second")
++    c.store(0, 0xA5); c.label("end"); c.emit(0xDB)
++    return c, 0xA5
++
++
++def dma_job():
++    c = Code()
++    for address, value in [(0x4300, 0), (0x4301, 0x22), (0x4302, 0),
++                           (0x4303, 0), (0x4304, 0x7E), (0x4305, 0), (0x4306, 0)]:
++        c.store(address, value)
++    c.label("start"); c.store(0x420B, 1)  # count=0 means 64 KiB
++    c.store(0, 0x5A); c.label("end"); c.emit(0xDB)
++    return c, 0x5A
++
++
++def repeated_job():
++    c = Code(); c.label("start"); c.emit(0xEA, 0xE6, 0)
++    c.label("end"); c.emit(0xEA); c.branch(0x80, "start")
++    return c, None
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("headless", type=Path)
++    ap.add_argument("--output", type=Path)
++    args = ap.parse_args()
++    binary = args.headless.resolve()
++    witnesses = []
++    with tempfile.TemporaryDirectory(prefix="yamabuki-work-probes-") as temp:
++        root = Path(temp)
++        def run(name, code, value=None, changes=None, skip=0, expected_exit=0):
++            rom = code.image(); image = root / f"{name}.sfc"; image.write_bytes(rom)
++            recipe = {"schema_version": 1, "start_pc": code.pc("start"), "end_pc": code.pc("end"),
++                      "result_wram_offset": "0000", "result_bytes": 1, "max_jobs": 8,
++                      "loaded_rom_sha256": hashlib.sha256(rom).hexdigest()}
++            if changes: recipe.update(changes)
++            raw_recipe = json.dumps(recipe, sort_keys=True).encode()
++            config = root / f"{name}.json"; config.write_bytes(raw_recipe)
++            p = subprocess.run([str(binary), str(image), "--bottleneck-report", "--work-probe", str(config),
++                                "--skip", str(skip), "--frames", "4"], text=True, capture_output=True, timeout=15)
++            assert p.returncode == expected_exit, (name, p.returncode, p.stderr)
++            if expected_exit:
++                assert not p.stdout.strip(); return None
++            report = json.loads(p.stdout)
++            probe = report["work_probes"]
++            assert probe["probe_semantics"] == "unvalidated"
++            assert probe["configured_deadline_semantics"] == "unvalidated"
++            assert probe["causal_bottleneck"] == probe["sa1_potential"] == "unknown"
++            assert report["interpretation"]["sa1_potential"] == "unknown"
++            assert probe["recipe_sha256"] == hashlib.sha256(raw_recipe).hexdigest()
++            assert str(root) not in p.stdout
++            if value is not None:
++                job = probe["jobs"][0]
++                assert job["result_sha256"] == hashlib.sha256(bytes([value])).hexdigest()
++                assert job["measured_deltas"]["accounting_matches"]
++                assert job["measured_deltas"]["accounting_residual_master_cycles"] == 0
++            witnesses.append({"fixture": name, "rom_sha256": recipe["loaded_rom_sha256"],
++                              "source_backed_expected_result_byte": value, "recipe": recipe,
++                              "work_probes": probe, "capture": report["capture"]})
++            return probe
++        short_code, value = cpu_job(1000)
++        short = run("cpu-short", short_code, value)
++        assert short["failure"] is None
++        assert short["jobs"][0]["completion_vs_configured_deadline"] == "completed_at_or_before_configured_deadline"
++        long_code, value = cpu_job(8000)
++        long = run("cpu-long", long_code, value)
++        assert long["jobs"][0]["completion_vs_configured_deadline"] == "completed_after_configured_deadline"
++        wait_code, value = intentional_wait()
++        wait = run("intentional-two-vblank-wait", wait_code, value)
++        assert wait["jobs"][0]["completion_vs_configured_deadline"] == "completed_after_configured_deadline"
++        dma_code, value = dma_job()
++        dma = run("dma-64k", dma_code, value)
++        assert dma["jobs"][0]["measured_deltas"]["gdma_master_cycles"] == 524304
++        assert dma["jobs"][0]["completion_vs_configured_deadline"] == "completed_after_configured_deadline"
++        repeat, _ = repeated_job()
++        capped = run("record-cap", repeat, changes={"max_jobs": 2})
++        assert capped["failure"] == "record_limit" and capped["record_count"] == 2
++        incomplete = run("unseen-completion", short_code, changes={"end_pc": "009000"})
++        assert incomplete["jobs"][0]["end"] is None
++        assert incomplete["jobs"][0]["completion_vs_configured_deadline"] == "incomplete_job"
++        absent = run("unused-markers", short_code, changes={"start_pc": "009000", "end_pc": "009001"})
++        assert absent["record_count"] == 0 and absent["evidence_status"] == "no_jobs_observed"
++        warmup = run("boot-work-excluded", short_code, skip=1)
++        assert warmup["record_count"] == 0 and warmup["evidence_status"] == "no_jobs_observed"
++        run("wrong-rom", short_code, changes={"loaded_rom_sha256": "0" * 64}, expected_exit=1)
++        run("bad-range", short_code, changes={"result_bytes": 257}, expected_exit=1)
++        run("untrusted-validation-claim", short_code, changes={"semantics_validated": True}, expected_exit=1)
++    output = {"scope": "source-backed generated fixtures only; no CPU timing intervention, game classification or SA-1 claim",
++              "fixture_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++              "observations": witnesses}
++    if args.output:
++        args.output.parent.mkdir(parents=True, exist_ok=True)
++        args.output.write_text(json.dumps(output, indent=2) + "\n")
++    print("PASS: 8 observed fixture cases and 3 recipe-rejection cases; logical deadline observations remain noncausal.")
++
++
++if __name__ == "__main__":
++    main()

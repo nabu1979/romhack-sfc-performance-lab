@@ -1,0 +1,8 @@
+1/7 main.test_0...OK
+2/7 cli.args.test.work probe requires bottleneck evidence and preserves capture restrictions...OK
+3/7 cli.report.test.probe recipe accepts only bounded ROM-bound version one configuration...OK
+4/7 cli.report.test.probe recipe rejects unknown duplicate missing fields and malformed bounds...OK
+5/7 cli.report.test.probe serialization preserves raw clocks digest signed accounting and incomplete records...OK
+6/7 cli.report.test.probe summary distinguishes absent incomplete and completed observations...OK
+7/7 cli.report.test.probe failure invalidates interpretation while preserving raw evidence...OK
+All 7 tests passed.
