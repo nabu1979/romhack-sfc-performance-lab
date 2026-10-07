@@ -1,0 +1,22 @@
+{
+  "upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "phase2a_published_commit": "1cf0bc01f2bbd3390e73ce617cb754b032b4e0e9",
+  "phase2a_local_source_commit": "7e9f076e33510bf09a8358504f52fa2d23bc7e24",
+  "prerequisite_patches_sha256": [
+    "690013c6aa66bad5c2b92d721bb2befed381332ad92aed98451c39abc52a800a",
+    "f83e0645269269e425bb2cb7ab85e703d060556a2d2e7b6216f66b20be3e71ed"
+  ],
+  "patch": "patches/0003-cpu-timing-counterfactual.patch",
+  "patch_sha256": "4c05f164b955b85401110539d8687cc775d5a639b48986dac1f11220b5c2a6a4",
+  "modified_files_sha256": {
+    "src/core/console.zig": "530f5308df8d3719a473d82a96cb2919fe0bb3a2ca186dd6f79e1edebcdb763f",
+    "src/core/memory/bus.zig": "f75286403ae3cef029661da90d9f8423871ee4802abf0a21fe684ef45290f4c7",
+    "src/core/memory/dma.zig": "045cddf22726c359a373a3936acf467989c2646085ea17e7ce8b2b1a16f5661a",
+    "src/frontends/headless/cli/args.zig": "a8c8b2fdfaaefffd9e76081ad7c8353cfc63984d4eac38b14eb795d89965e796",
+    "src/frontends/headless/cli/report.zig": "207285cd2293b829b66c4e1596edcce62ccc56254c938dbfb8f061f245c7e9d6",
+    "src/frontends/headless/main.zig": "83c2559aad5a48124b0e7a07b8676025b779eba4aea6b12fbf7a1a1e44b54471",
+    "tools/check_cpu_counterfactual.py": "34d0c7ff0b5263d9a55f9d2f07051072a8a4d4ceb6af41ff9adc812bda398649"
+  },
+  "apply_and_reproduce": "Applied to pinned upstream plus0001/0002; all changed source hashes matched; check-phase2b.sh passed with the saved pre0003 phase2A executable as reference.",
+  "phase2b_local_source_commit": "364432694b82100dfcc48c73ad3ffa33111fbffe"
+}

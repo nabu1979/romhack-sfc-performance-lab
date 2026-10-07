@@ -1,0 +1,17 @@
+1/16 console.test_0...OK
+2/16 console.test.counterfactual: fixed-capture HDMA occupancy and PPU output survive 2x CPU timing...OK
+3/16 console.test.counterfactual: APU-directed DMA is observed for experiment refusal...OK
+4/16 memory.bus.test_0...OK
+5/16 memory.bus.test.counterfactual: DMA ownership exempts intermediate bus time from CPU divisor...OK
+6/16 memory.bus.test.counterfactual: DMA APU guard follows real decoded port accesses...OK
+7/16 cpu.wdc65816.test_0...OK
+8/16 memory.cpu_io.test_0...OK
+9/16 ppu.ppu.test_0...OK
+10/16 memory.dma.test_0...OK
+11/16 memory.dma.test.counterfactual: GDMA preserves intermediate MMIO clocks and fixed total at 2x...OK
+12/16 memory.dma.test.counterfactual: HDMA table data and MMIO costs do not use CPU divisor...OK
+13/16 apu.apu.test_0...OK
+14/16 apu.spc700.test_0...OK
+15/16 apu.dsp.test_0...OK
+16/16 ppu.line_render.test_0...OK
+All 16 tests passed.

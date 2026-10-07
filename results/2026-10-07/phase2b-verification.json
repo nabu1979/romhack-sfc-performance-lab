@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-07",
+  "patch_sha256": "4c05f164b955b85401110539d8687cc775d5a639b48986dac1f11220b5c2a6a4",
+  "status": "passed focused scope",
+  "tests": {
+    "timing_counterfactual_filter": 16,
+    "frontend_experiment_filter": 2,
+    "source_backed_A_B_A_fixtures": 5,
+    "pure_fail_closed_mutations": 14,
+    "CLI_and_APU_refusals": 31,
+    "prior_evidence_and_probe_console_regression": 28,
+    "prior_phase2a_observed_fixtures": 8,
+    "prior_phase2a_recipe_refusals": 3,
+    "prior_phase1_CLI_scenario_groups": 8,
+    "DMA_module_and_imported_unit_checks": 30
+  },
+  "counts_note": "Counts overlap and include declaration-discovery blocks; do not sum as unique coverage.",
+  "build": "headless Debug passed",
+  "reference_regression": "Exact selected initial-state/frame/summary/probe fields match the saved phase2A executable at1x; reference collector identity and phase1 base identity required.",
+  "clean_patch_apply_and_documented_script": "passed with preserved phase2A reference executable",
+  "independent_review": "clear for the narrowly scoped generated fixtures; no hardware or real-game claim",
+  "limited_results": {
+    "cpu-short": "unknown",
+    "cpu-long": "high",
+    "intentional-two-vblank-wait": "unknown",
+    "dma-64k": "low",
+    "hdma-plus-cpu": "unknown"
+  },
+  "sa1_potential": "unknown",
+  "restrictions": [
+    "Plain cartridges, fast core, automatic region, power-on",
+    "No movie/state/SRM/patch/autofastrom/other diagnostic knobs",
+    "Explicit1..120 frames and skip0 with ROM-bound probe",
+    "DMA/HDMA accesses to actual APU ports refuse capture before JSON"
+  ],
+  "not_performed": [
+    "Real-game gameplay causal validation",
+    "SA-1 conversion or benefit measurement",
+    "Physical overclock or hardware timing calibration",
+    "Full upstream test matrix"
+  ],
+  "execution_note": "An initial direct DMA unit command used an invalid module root; the corrected temporary scoped import root passed all30 checks. No remaining failure."
+}

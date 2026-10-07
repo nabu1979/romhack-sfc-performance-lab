@@ -1,0 +1,31 @@
+1/30 __phase2b_dma_test.test_0...OK
+2/30 memory.dma.test_0...OK
+3/30 memory.dma.test.dma channel register file roundtrips...OK
+4/30 memory.dma.test.transfer unit patterns cover the documented modes...OK
+5/30 memory.dma.test.gdma arming is snapshotted before the transfer destroys it...OK
+6/30 memory.dma.test.hdma arming reads live registers, indirect bank only in indirect mode...OK
+7/30 memory.dma.test.gdma with count 0 moves the full 64 KiB...OK
+8/30 memory.dma.test.gdma decrement mode walks the source address downward through zero...OK
+9/30 memory.dma.test.gdma mode 3 repeats its 4-byte pattern across the count...OK
+10/30 memory.dma.test.aBusValid guards the B-bus window and the DMA registers in system banks only...OK
+11/30 memory.dma.test.hdma repeat entry transfers every line, a plain entry once, then the table reloads...OK
+12/30 memory.dma.test.loadIndirect reads the address low byte first and advances the table by two...OK
+13/30 memory.dma.test.counterfactual: GDMA preserves intermediate MMIO clocks and fixed total at 2x...OK
+14/30 memory.dma.test.counterfactual: HDMA table data and MMIO costs do not use CPU divisor...OK
+15/30 cpu.wdc65816.test_0...OK
+16/30 cpu.wdc65816.test.reset loads emulation vector...OK
+17/30 cpu.wdc65816.test.native 16-bit LDA/ADC and flags...OK
+18/30 cpu.wdc65816.test.stack push/pull roundtrip in native mode...OK
+19/30 cpu.wdc65816.test.an NMI asserted while running is serviced after exactly one instruction...OK
+20/30 cpu.wdc65816.test.an NMI that wakes WAI is serviced with no grace instruction...OK
+21/30 timing.test.regionFromHeaderByte: NTSC codes...OK
+22/30 timing.test.regionFromHeaderByte: PAL codes...OK
+23/30 timing.test.regionFromHeaderByte: exactly the five NTSC codes over the whole byte...OK
+24/30 timing.test.beam arithmetic: dots x cycles per dot is the scanline, vblank follows the last visible line...OK
+25/30 cpu.ops.test.ADC 8-bit decimal: nibble carry and the $99+$99+1 wrap...OK
+26/30 cpu.ops.test.SBC 16-bit decimal: $0000 - $0001 borrows through every nibble...OK
+27/30 cpu.ops.test.MVN copies C+1 bytes, advances X/Y, and leaves DBR = destination bank...OK
+28/30 cpu.ops.test.abs,X read with 8-bit X pays one cycle only when the index crosses a page...OK
+29/30 cpu.ops.test.TSB/TRB set Z from A & mem before the modify and leave N and V alone...OK
+30/30 cpu.ops.test.a taken branch across a page costs one extra cycle in emulation mode only...OK
+All 30 tests passed.

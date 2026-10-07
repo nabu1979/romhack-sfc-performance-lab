@@ -1,0 +1,996 @@
+diff --git a/src/core/console.zig b/src/core/console.zig
+index 7bad252..b77187d 100644
+--- a/src/core/console.zig
++++ b/src/core/console.zig
+@@ -1855,3 +1855,58 @@ test "probe: executable small SRAM markers do not depend on opcode peeking" {
+     try std.testing.expect(probe.records[0].end != null);
+     try std.testing.expectEqual(@as(u8, 0x23), con.bus.wram.data[0]);
+ }
++
++test "counterfactual: fixed-capture HDMA occupancy and PPU output survive 2x CPU timing" {
++    const alloc = std.testing.allocator;
++    const rom = try buildNmiRom(alloc);
++    defer alloc.free(rom);
++    rom[0] = 0xDB; // halt; DMA runs on its own raster schedule
++    const a = try alloc.create(ProfilingConsole);
++    defer {
++        a.cart.deinit(alloc);
++        alloc.destroy(a);
++    }
++    a.init(try Cartridge.load(alloc, rom));
++    const b = try alloc.create(ProfilingConsole);
++    defer {
++        b.cart.deinit(alloc);
++        alloc.destroy(b);
++    }
++    b.init(try Cartridge.load(alloc, rom));
++    b.bus.overclock = 2;
++    for ([_]*ProfilingConsole{ a, b }) |con| {
++        con.bus.dma.hdmaen = 1;
++        con.bus.dma.channels[0] = .{ .a_bank = 0x7E, .a_addr = 0x100, .b_addr = 0 };
++        @memcpy(con.bus.wram.data[0x100..0x103], &[_]u8{ 0x81, 0x0F, 0 });
++    }
++    for (0..3) |_| {
++        a.runFrame();
++        b.runFrame();
++        const x = a.takeProfile().?;
++        const y = b.takeProfile().?;
++        try std.testing.expect(x.accountingMatches() and y.accountingMatches());
++        try std.testing.expectEqual(x.hdma_master_cycles, y.hdma_master_cycles);
++        try std.testing.expect(x.hdma_master_cycles > 0);
++        try std.testing.expectEqual(x.gdma_master_cycles, y.gdma_master_cycles);
++        try std.testing.expectEqual(a.line_start, b.line_start);
++        try std.testing.expectEqualSlices(u16, a.framebuffer(), b.framebuffer());
++    }
++}
++
++test "counterfactual: APU-directed DMA is observed for experiment refusal" {
++    const alloc = std.testing.allocator;
++    const rom = try buildNmiRom(alloc);
++    defer alloc.free(rom);
++    @memcpy(rom[0..6], &[_]u8{ 0xA9, 1, 0x8D, 0x0B, 0x42, 0xDB });
++    const con = try alloc.create(ProfilingConsole);
++    defer {
++        con.cart.deinit(alloc);
++        alloc.destroy(con);
++    }
++    con.init(try Cartridge.load(alloc, rom));
++    con.bus.overclock = 2;
++    con.bus.dma.channels[0] = .{ .a_bank = 0x7E, .a_addr = 0, .count = 4, .b_addr = 0x40 };
++    con.runFrame();
++    try std.testing.expect(con.bus.dma_apu_touched);
++    try std.testing.expect(!con.bus.dma_timing);
++}
+diff --git a/src/core/memory/bus.zig b/src/core/memory/bus.zig
+index 5a24911..ad3f562 100644
+--- a/src/core/memory/bus.zig
++++ b/src/core/memory/bus.zig
+@@ -52,7 +52,7 @@ pub const Bus = struct {
+     // configuration, set once at startup — it must survive a loadState
+     // (skipped fields keep their in-memory value), so an old save does not
+     // silently turn the option off.
+-    pub const serialize_skip = .{ "page_read", "page_write", "page_speed", "cart", "last_data_read", "last_data_write", "input_polled", "input_poll_count", "tick_snap", "vector_pull", "coproc_irq_line", "auto_fastrom", "mmio_writers" };
++    pub const serialize_skip = .{ "page_read", "page_write", "page_speed", "cart", "last_data_read", "last_data_write", "input_polled", "input_poll_count", "tick_snap", "vector_pull", "coproc_irq_line", "auto_fastrom", "mmio_writers", "dma_timing", "dma_apu_touched" };
+ 
+     /// `last_data_read`/`last_data_write` when there has been none since they
+     /// were cleared. Out of u24 range, so it cannot collide with a real address.
+@@ -178,6 +178,12 @@ pub const Bus = struct {
+     /// image that never lags pairs per poll with a slowdown-removing
+     /// conversion, where the real one forks on every lag difference.
+     overclock: u8 = 1,
++    /// Timing ownership, not machine state. DMA bus accesses retain baseline
++    /// master-clock charges even in the modeled S-CPU timing experiment.
++    dma_timing: bool = false,
++    /// Unsupported counterfactual surface: existing atomic DMA clock rewinds
++    /// can make APU catch-up recount time. Experimental reports refuse it.
++    dma_apu_touched: bool = false,
+     oc_acc: u32 = 0,
+     /// Address of the most recent *data* read / write (`Cpu.read8`/`Cpu.write8`),
+     /// or `no_data_access`. Set by the CPU — never by an instruction fetch, and
+@@ -305,6 +311,8 @@ pub const Bus = struct {
+         self.lap_rec = @splat(.{ 0, 0 });
+         self.lap_rec_n = 0;
+         self.overclock = 1;
++        self.dma_timing = false;
++        self.dma_apu_touched = false;
+         self.oc_acc = 0;
+         self.tick_snap = null;
+         self.mmio_writers = null;
+@@ -444,7 +452,7 @@ pub const Bus = struct {
+         // The overclock is a verification-only divisor (the behavioral
+         // tier's lag-free reference); without the diagnostics knob the test
+         // folds away and this is one add on the innermost accessor.
+-        if (!diag or self.overclock <= 1) {
++        if (!diag or self.overclock <= 1 or self.dma_timing) {
+             self.clock += n;
+             return;
+         }
+@@ -675,7 +683,10 @@ pub const Bus = struct {
+             0x213C, 0x213D => self.ppu.readCounterLatch(a16, self.mdr),
+             0x213F => self.ppu.readStat78(self.mdr),
+             0x2134...0x2136, 0x2138...0x213B, 0x213E => self.ppu.readReg(a16, self.mdr),
+-            0x2140...0x217F => self.apu.cpuRead(self.clock, @truncate(a16 & 3)),
++            0x2140...0x217F => blk: {
++                if (self.dma_timing) self.dma_apu_touched = true;
++                break :blk self.apu.cpuRead(self.clock, @truncate(a16 & 3));
++            },
+             0x2200...0x23FF => if (self.cart.chip == .sa1)
+                 self.sa1.mmioRead(self.clock, a16, self.mdr)
+             else
+@@ -787,7 +798,10 @@ pub const Bus = struct {
+                 if (self.beam_enabled) self.beamCatchUp();
+                 self.ppu.writeReg(a16, value);
+             },
+-            0x2140...0x217F => self.apu.cpuWrite(self.clock, @truncate(a16 & 3), value),
++            0x2140...0x217F => {
++                if (self.dma_timing) self.dma_apu_touched = true;
++                self.apu.cpuWrite(self.clock, @truncate(a16 & 3), value);
++            },
+             0x2200...0x23FF => if (self.cart.chip == .sa1) {
+                 self.sa1.mmioWrite(self.clock, a16, value);
+                 if (self.sa1.mmc_dirty) {
+@@ -1485,3 +1499,36 @@ test "S-DD1 bank selection survives a save state" {
+         other.bus.read8(0xC0_0000),
+     );
+ }
++
++test "counterfactual: DMA ownership exempts intermediate bus time from CPU divisor" {
++    var tc = try TestConsole.create(0x20, 3);
++    defer tc.destroy();
++    tc.bus.overclock = 2;
++    const before = tc.bus.clock;
++    tc.bus.cpuCycles(8);
++    try std.testing.expectEqual(@as(u64, if (diag) 4 else 8), tc.bus.clock - before);
++    tc.bus.dma_timing = true;
++    const dma_before = tc.bus.clock;
++    tc.bus.cpuCycles(8);
++    try std.testing.expectEqual(@as(u64, 8), tc.bus.clock - dma_before);
++    tc.bus.dma_timing = false;
++    tc.bus.overclock = 1;
++    const baseline_before = tc.bus.clock;
++    tc.bus.cpuCycles(8);
++    try std.testing.expectEqual(@as(u64, 8), tc.bus.clock - baseline_before);
++}
++
++test "counterfactual: DMA APU guard follows real decoded port accesses" {
++    var tc = try TestConsole.create(0x20, 3);
++    defer tc.destroy();
++    _ = tc.bus.read8(0x002140); // an ordinary CPU access is not the DMA hazard
++    try std.testing.expect(!tc.bus.dma_apu_touched);
++    tc.bus.dma_timing = true;
++    _ = tc.bus.read8(0x7E2140); // this address is WRAM, not APU MMIO
++    try std.testing.expect(!tc.bus.dma_apu_touched);
++    _ = tc.bus.read8(0x80217F); // mirrored APU read, including B-to-A DMA
++    try std.testing.expect(tc.bus.dma_apu_touched);
++    tc.bus.dma_apu_touched = false;
++    tc.bus.write8(0x002140, 0);
++    try std.testing.expect(tc.bus.dma_apu_touched);
++}
+diff --git a/src/core/memory/dma.zig b/src/core/memory/dma.zig
+index 528008f..ab59aff 100644
+--- a/src/core/memory/dma.zig
++++ b/src/core/memory/dma.zig
+@@ -227,6 +227,14 @@ pub const Dma = struct {
+     /// Run GDMA on every channel selected in `mask`, lowest channel first.
+     /// `bus` is the owning Bus (aliased with `self` — Zig permits it).
+     pub fn startGpDma(self: *Dma, bus: anytype, mask: u8) void {
++        // Preserve the entire transfer's bus-time behavior, not only its final
++        // aggregate cost: MMIO reads/writes can inspect intermediate clocks.
++        const has_owner = @hasField(@TypeOf(bus.*), "dma_timing");
++        const previous_owner = if (has_owner) bus.dma_timing else false;
++        if (has_owner) bus.dma_timing = true;
++        defer if (has_owner) {
++            bus.dma_timing = previous_owner;
++        };
+         if (mask == 0) return;
+         // Snapshot what was asked for before the channel loop destroys it
+         // (see the field comments above).
+@@ -327,6 +335,14 @@ pub const Dma = struct {
+ 
+     /// Reload table pointers and line counters at the top of the frame.
+     pub fn hdmaInit(self: *Dma, bus: anytype) void {
++        // Preserve the entire transfer's bus-time behavior, not only its final
++        // aggregate cost: MMIO reads/writes can inspect intermediate clocks.
++        const has_owner = @hasField(@TypeOf(bus.*), "dma_timing");
++        const previous_owner = if (has_owner) bus.dma_timing else false;
++        if (has_owner) bus.dma_timing = true;
++        defer if (has_owner) {
++            bus.dma_timing = previous_owner;
++        };
+         for (0..8) |i| {
+             const ch = &self.channels[i];
+             if (self.hdmaen & (@as(u8, 1) << @intCast(i)) == 0) continue;
+@@ -339,6 +355,14 @@ pub const Dma = struct {
+ 
+     /// Perform one line of HDMA for every enabled, not-yet-finished channel.
+     pub fn hdmaRunLine(self: *Dma, bus: anytype) void {
++        // Preserve the entire transfer's bus-time behavior, not only its final
++        // aggregate cost: MMIO reads/writes can inspect intermediate clocks.
++        const has_owner = @hasField(@TypeOf(bus.*), "dma_timing");
++        const previous_owner = if (has_owner) bus.dma_timing else false;
++        if (has_owner) bus.dma_timing = true;
++        defer if (has_owner) {
++            bus.dma_timing = previous_owner;
++        };
+         for (0..8) |i| {
+             const ch = &self.channels[i];
+             if (self.hdmaen & (@as(u8, 1) << @intCast(i)) == 0) continue;
+@@ -433,6 +457,10 @@ const ArmTestBus = struct {
+     mem: [0x10000]u8 = @splat(0),
+     clock: u64 = 0,
+     mdr: u8 = 0,
++    overclock: u8 = 1,
++    dma_timing: bool = false,
++    charge_bus_accesses: bool = false,
++    write_clocks: [16]u64 = @splat(0),
+     // The chip enum needs an .sdd1 member (and the sdd1 stub its methods)
+     // for transferGpChannel's decompress path to type-check; it never runs
+     // here because the chip is .none.
+@@ -454,13 +482,16 @@ const ArmTestBus = struct {
+     log_n: usize = 0,
+ 
+     fn read8(self: *ArmTestBus, addr: u24) u8 {
++        if (self.charge_bus_accesses) self.clock += if (self.dma_timing) @as(u64, 8) else 8 / @as(u64, self.overclock);
+         return self.mem[@as(u16, @truncate(addr))];
+     }
+     fn write8(self: *ArmTestBus, addr: u24, value: u8) void {
++        if (self.charge_bus_accesses) self.clock += if (self.dma_timing) @as(u64, 6) else 6 / @as(u64, self.overclock);
+         self.writes += 1;
+         if (self.log_n < self.log_addr.len) {
+             self.log_addr[self.log_n] = @truncate(addr);
+             self.log_val[self.log_n] = value;
++            self.write_clocks[self.log_n] = self.clock;
+             self.log_n += 1;
+         }
+         self.mem[@as(u16, @truncate(addr))] = value;
+@@ -641,3 +672,45 @@ test "loadIndirect reads the address low byte first and advances the table by tw
+     try std.testing.expectEqual(@as(u16, 0x5678), ch.count);
+     try std.testing.expectEqual(@as(u16, 0x4003), ch.table_addr);
+ }
++
++test "counterfactual: GDMA preserves intermediate MMIO clocks and fixed total at 2x" {
++    var expected_clocks: [4]u64 = undefined;
++    for ([_]u8{ 1, 2 }) |divisor| {
++        var bus: ArmTestBus = .{ .overclock = divisor, .charge_bus_accesses = true };
++        var dma: Dma = .init;
++        dma.channels[0] = .{ .a_bank = 0x7E, .a_addr = 0x100, .b_addr = 0x22, .count = 4 };
++        @memcpy(bus.mem[0x100..0x104], &[_]u8{ 1, 2, 3, 4 });
++        dma.startGpDma(&bus, 1);
++        try std.testing.expectEqual(@as(u64, 48), bus.clock);
++        try std.testing.expectEqual(@as(u64, 48), dma.gdma_master_cycles_total);
++        try std.testing.expect(!bus.dma_timing);
++        if (divisor == 1) @memcpy(&expected_clocks, bus.write_clocks[0..4]) else try std.testing.expectEqualSlices(u64, &expected_clocks, bus.write_clocks[0..4]);
++        const after = bus.clock;
++        _ = bus.read8(0x100);
++        try std.testing.expectEqual(@as(u64, 8) / divisor, bus.clock - after);
++    }
++}
++
++test "counterfactual: HDMA table data and MMIO costs do not use CPU divisor" {
++    var expected_clock: u64 = 0;
++    var expected_write: u64 = 0;
++    for ([_]u8{ 1, 2 }) |divisor| {
++        var bus: ArmTestBus = .{ .overclock = divisor, .charge_bus_accesses = true };
++        var dma: Dma = .init;
++        dma.hdmaen = 1;
++        dma.channels[0] = .{ .a_bank = 0x7E, .a_addr = 0x100, .b_addr = 0 };
++        @memcpy(bus.mem[0x100..0x103], &[_]u8{ 0x81, 0x0F, 0 });
++        dma.hdmaInit(&bus);
++        try std.testing.expect(!bus.dma_timing);
++        dma.hdmaRunLine(&bus);
++        try std.testing.expect(!bus.dma_timing);
++        try std.testing.expectEqual(@as(u64, 30), bus.clock);
++        if (divisor == 1) {
++            expected_clock = bus.clock;
++            expected_write = bus.write_clocks[0];
++        } else {
++            try std.testing.expectEqual(expected_clock, bus.clock);
++            try std.testing.expectEqual(expected_write, bus.write_clocks[0]);
++        }
++    }
++}
+diff --git a/src/frontends/headless/cli/args.zig b/src/frontends/headless/cli/args.zig
+index 4614feb..c8d1f97 100644
+--- a/src/frontends/headless/cli/args.zig
++++ b/src/frontends/headless/cli/args.zig
+@@ -44,6 +44,9 @@ pub const Args = struct {
+     bottleneck_report: bool = false,
+     /// Bounded, ROM-bound configured PC/result observation; evidence mode only.
+     work_probe: ?[]const u8 = null,
++    /// Bounded research model: scale only S-CPU-owned instruction/internal
++    /// and bus timing (including memory-access waits). Not a hardware clock.
++    experimental_cpu_speed: ?u8 = null,
+     /// Frames to run before the profiler starts counting. Boot is not gameplay:
+     /// the game is decompressing, clearing RAM, and handshaking with the APU,
+     /// and none of that is representative of the frame budget in play.
+@@ -352,11 +355,13 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+     // The invocation, verbatim, before anything consumes it.
+     var cmd: std.array_list.Managed(u8) = .init(gpa);
+     var evidence_mode = false;
++    var cpu_experiment_mode = false;
+     {
+         var cit = try util.argIterator(init, gpa);
+         var first = true;
+         while (cit.next()) |a| {
+             if (std.mem.eql(u8, a, "--bottleneck-report")) evidence_mode = true;
++            if (std.mem.eql(u8, a, "--experimental-cpu-speed")) cpu_experiment_mode = true;
+             if (!first) try cmd.append(' ');
+             first = false;
+             const quote = std.mem.indexOfAny(u8, a, " \t\"") != null;
+@@ -372,6 +377,8 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+         // Restrict this deliberately small report to implemented capture
+         // settings. Diagnostic/generator options otherwise mutate globals or
+         // get silently ignored by the early report return in main.
++        if (cpu_experiment_mode and std.mem.startsWith(u8, a, "--") and !cpuExperimentOption(a))
++            return error.ExperimentalCpuConflict;
+         if (evidence_mode and std.mem.startsWith(u8, a, "--") and !evidenceOption(a))
+             return error.BottleneckReportConflict;
+         if (std.mem.eql(u8, a, "--frames")) {
+@@ -413,6 +420,10 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+         } else if (std.mem.eql(u8, a, "--work-probe")) {
+             if (out.work_probe != null) return error.DuplicateWorkProbe;
+             out.work_probe = it.next() orelse return error.MissingValue;
++        } else if (std.mem.eql(u8, a, "--experimental-cpu-speed")) {
++            if (out.experimental_cpu_speed != null) return error.DuplicateExperimentalCpuSpeed;
++            const value = it.next() orelse return error.MissingValue;
++            out.experimental_cpu_speed = if (std.mem.eql(u8, value, "1")) 1 else if (std.mem.eql(u8, value, "2")) 2 else return error.ExperimentalCpuSpeed;
+         } else if (std.mem.eql(u8, a, "--json")) {
+             out.json = true;
+         } else if (std.mem.eql(u8, a, "--hot")) {
+@@ -719,16 +730,38 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+ 
+ fn evidenceOption(a: []const u8) bool {
+     const supported = [_][]const u8{
+-        "--bottleneck-report", "--sa1-report",   "--json",      "--frames",   "--skip",
+-        "--movie",             "--state",        "--srm",       "--patch",    "--auto-patch",
+-        "--patch-dir",         "--auto-fastrom", "--usage-map", "--accurate", "--region",
+-        "--work-probe",
++        "--bottleneck-report", "--sa1-report",             "--json",      "--frames",   "--skip",
++        "--movie",             "--state",                  "--srm",       "--patch",    "--auto-patch",
++        "--patch-dir",         "--auto-fastrom",           "--usage-map", "--accurate", "--region",
++        "--work-probe",        "--experimental-cpu-speed",
++    };
++    for (supported) |option| if (std.mem.eql(u8, a, option)) return true;
++    return false;
++}
++
++fn cpuExperimentOption(a: []const u8) bool {
++    // This narrow allowlist is selected before parsing, including when the
++    // experiment flag occurs after a diagnostic option with side effects.
++    const supported = [_][]const u8{
++        "--bottleneck-report", "--work-probe", "--experimental-cpu-speed",
++        "--frames",            "--skip",       "--json",
++        "--sa1-report",        "--region",
+     };
+     for (supported) |option| if (std.mem.eql(u8, a, option)) return true;
+     return false;
+ }
+ 
+ fn validateReportArgs(args: *Args) !void {
++    if (args.experimental_cpu_speed) |speed| {
++        if (speed != 1 and speed != 2) return error.ExperimentalCpuSpeed;
++        if (!args.bottleneck_report or args.work_probe == null) return error.ExperimentalCpuNeedsProbe;
++        if (args.frames == null or args.frames.? == 0 or args.frames.? > 120 or args.skip != 0)
++            return error.ExperimentalCpuCaptureBounds;
++        if (args.accuracy != .fast or args.region != .auto or args.n_movies != 0 or
++            args.state != null or args.srm != null or args.patch != null or
++            args.auto_patch or args.auto_fastrom or args.save_patched != null or args.usage_map_out != null)
++            return error.ExperimentalCpuConflict;
++    }
+     if (args.work_probe != null and !args.bottleneck_report) return error.WorkProbeNeedsBottleneckReport;
+     if (args.bottleneck_report) {
+         args.sa1_report = true;
+@@ -780,3 +813,33 @@ test "work probe requires bottleneck evidence and preserves capture restrictions
+     plain.accuracy = .accurate;
+     try std.testing.expectError(error.ReportTimingUnsupported, validateReportArgs(&plain));
+ }
++
++test "experimental CPU timing requires an explicit bounded power-on probe" {
++    var args: Args = .{ .rom = "fixture.sfc", .experimental_cpu_speed = 2 };
++    try std.testing.expectError(error.ExperimentalCpuNeedsProbe, validateReportArgs(&args));
++    args.bottleneck_report = true;
++    try std.testing.expectError(error.ExperimentalCpuNeedsProbe, validateReportArgs(&args));
++    args.work_probe = "recipe.json";
++    try std.testing.expectError(error.ExperimentalCpuCaptureBounds, validateReportArgs(&args));
++    args.frames = 4;
++    try std.testing.expectError(error.ExperimentalCpuCaptureBounds, validateReportArgs(&args));
++    args.skip = 0;
++    try validateReportArgs(&args);
++    args.frames = 120;
++    try validateReportArgs(&args);
++    args.frames = 121;
++    try std.testing.expectError(error.ExperimentalCpuCaptureBounds, validateReportArgs(&args));
++    args.frames = 0;
++    try std.testing.expectError(error.ExperimentalCpuCaptureBounds, validateReportArgs(&args));
++    args.frames = 4;
++    args.state = "state.bin";
++    try std.testing.expectError(error.ExperimentalCpuConflict, validateReportArgs(&args));
++    args.state = null;
++    args.experimental_cpu_speed = 3;
++    try std.testing.expectError(error.ExperimentalCpuSpeed, validateReportArgs(&args));
++    try std.testing.expect(cpuExperimentOption("--region"));
++    try std.testing.expect(cpuExperimentOption("--work-probe"));
++    try std.testing.expect(evidenceOption("--experimental-cpu-speed"));
++    for ([_][]const u8{ "--movie", "--state", "--srm", "--patch", "--auto-patch", "--auto-fastrom", "--patch-dir", "--accurate", "--usage-map", "--ref-overclock", "--conv-overclock", "--hdma-disable", "--wg-split-shared", "--unknown-knob" }) |option|
++        try std.testing.expect(!cpuExperimentOption(option));
++}
+diff --git a/src/frontends/headless/cli/report.zig b/src/frontends/headless/cli/report.zig
+index 45974b7..5b2f2cf 100644
+--- a/src/frontends/headless/cli/report.zig
++++ b/src/frontends/headless/cli/report.zig
+@@ -605,6 +605,7 @@ pub fn printOffloadCensus(out: *std.Io.Writer, samples: []const profile.FrameSam
+ const evidence_source_base_sha = "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843";
+ const evidence_schema_version: u32 = 1;
+ const evidence_phase1_base_sha = "e0ea80284cd8cfa971c0b00f7ef525d99fad69dc";
++const evidence_phase2a_base_sha = "7e9f076e33510bf09a8358504f52fa2d23bc7e24";
+ const work_probe_recipe_max_bytes: usize = 16 * 1024;
+ 
+ const CaptureMetadata = struct {
+@@ -1250,10 +1251,27 @@ fn writeBottleneckReport(
+             .repository = "https://github.com/oldmachines/yamabuki",
+             .upstream_base_sha = evidence_source_base_sha,
+             .phase1_base_sha = evidence_phase1_base_sha,
+-            .collector_revision = "logical-work-probes-phase2a-experimental-uncommitted",
++            .phase2a_base_sha = evidence_phase2a_base_sha,
++            .collector_revision = "cpu-only-counterfactual-phase2b-experimental-uncommitted",
+             .exact_modified_tree_revision = @as(?[]const u8, null),
+             .modified_from_upstream = true,
+         },
++        .cpu_timing_experiment = .{
++            .requested = args.experimental_cpu_speed != null,
++            .speed_multiplier = args.experimental_cpu_speed,
++            .source_base_sha = evidence_phase2a_base_sha,
++            .model = "modeled S-CPU-owned instruction/internal+bus timing intervention",
++            .cpu_memory_access_waits_scaled = args.experimental_cpu_speed == 2,
++            .gdma_hdma_bus_access_timing_scaled = false,
++            .gdma_hdma_fixed_costs_scaled = false,
++            .nominal_ppu_apu_scheduler_timing_scaled = false,
++            .cartridge_chip_timing_scaled = false,
++            .applied_at = if (args.experimental_cpu_speed != null) @as(?[]const u8, "after power-on console initialization, before initial-state hash and capture") else null,
++            .initial_divisor_remainder = if (args.experimental_cpu_speed != null) @as(?u32, 0) else null,
++            .scope = "CPU-owned memory-access waits also scale; this is neither hardware overclock nor an SA-1 proxy. External events may be observed at different instruction boundaries.",
++            .apu_dma_restriction = "Experimental captures reject DMA/HDMA accesses to APU ports; inherited APU clock rewind behavior is outside this model's verified scope.",
++            .interpretation = "A single report cannot establish a CPU timing response; probe and configured deadline semantics remain unvalidated.",
++        },
+         .rom = .{
+             .sha256 = @as([]const u8, &rom_sha256),
+             .sha256_scope = "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+@@ -1332,7 +1350,7 @@ fn writeBottleneckReport(
+                 "Scene labels, game-logic cadence and visible slowdown have not been validated.",
+                 "Input polling can continue in interrupts during main-loop overload or be absent by design.",
+                 "SA-1 relocation, transfer cost, memory sharing and synchronization feasibility have not been validated.",
+-                "No controlled CPU-only counterfactual or calibrated confidence model is included.",
++                "A single report does not establish a controlled CPU timing response; no calibrated confidence model is included.",
+             },
+         },
+         .measurement_semantics = .{
+@@ -1425,6 +1443,13 @@ pub fn runReport(
+ 
+     const con = try gpa.create(core.ProfilingConsole);
+     con.init(cart);
++    if (args.experimental_cpu_speed) |speed| {
++        // The CLI admits only plain power-on captures. Do not alter SA-1 or
++        // any other chip; DMA-owned accesses bypass this divisor in Bus.
++        if (cart.chip != .none) return error.ExperimentalCpuPlainCartRequired;
++        con.bus.overclock = speed;
++        con.bus.oc_acc = 0;
++    }
+     if (args.auto_fastrom) con.bus.enableAutoFastrom();
+     if (args.state) |spath| try loadStateInto(io, gpa, out, con, spath);
+     try applyStartSave(io, gpa, con, args, mov, out);
+@@ -1498,6 +1523,11 @@ pub fn runReport(
+     var movie_end: ?u64 = movieEnd(mov, feed.done(), frames_run);
+     while (captureContinues(frames_run, run_limit, movie_end)) {
+         con.runFrame();
++        if (args.experimental_cpu_speed != null and con.bus.dma_apu_touched) {
++            try out.print("error: --experimental-cpu-speed encountered unsupported APU-port DMA/HDMA; inherited APU clock rewind behavior is unvalidated, so no evidence JSON is emitted\n", .{});
++            try out.flush();
++            std.process.exit(2);
++        }
+         validateReportBoundaries(con.profile_boundaries_this_run) catch {
+             try out.print("error: report capture encountered {} VBlank boundaries in one runFrame; changing or missing VBlank boundaries are unsupported (for example, a live overscan change).\n", .{con.profile_boundaries_this_run});
+             try out.flush();
+diff --git a/src/frontends/headless/main.zig b/src/frontends/headless/main.zig
+index e7774f7..6b1315e 100644
+--- a/src/frontends/headless/main.zig
++++ b/src/frontends/headless/main.zig
+@@ -229,8 +229,16 @@ pub fn run(init: std.process.Init) !void {
+             try out.print("error: --work-probe requires --bottleneck-report; configured probe semantics remain unvalidated\n", .{});
+         } else if (e == error.DuplicateWorkProbe) {
+             try out.print("error: provide at most one --work-probe recipe\n", .{});
++        } else if (e == error.ExperimentalCpuNeedsProbe) {
++            try out.print("error: --experimental-cpu-speed requires --bottleneck-report and --work-probe\n", .{});
++        } else if (e == error.ExperimentalCpuSpeed or e == error.DuplicateExperimentalCpuSpeed) {
++            try out.print("error: provide --experimental-cpu-speed once, with exactly 1 or 2\n", .{});
++        } else if (e == error.ExperimentalCpuCaptureBounds) {
++            try out.print("error: --experimental-cpu-speed requires explicit --frames 1..120 and --skip 0\n", .{});
++        } else if (e == error.ExperimentalCpuConflict) {
++            try out.print("error: --experimental-cpu-speed requires a fast, automatic-region, power-on plain-cartridge probe; movie/state/SRM/patch/auto-patch/auto-fastrom and other diagnostic modifiers are unsupported\n", .{});
+         } else if (e == error.BottleneckReportConflict) {
+-            try out.print("error: --bottleneck-report supports capture settings only: --frames/--skip, one --movie, --state/--srm, patch settings, --auto-fastrom, --usage-map and --work-probe\n", .{});
++            try out.print("error: --bottleneck-report supports capture settings only: --frames/--skip, one --movie, --state/--srm, patch settings, --auto-fastrom, --usage-map, --work-probe and the bounded --experimental-cpu-speed mode\n", .{});
+         }
+         try out.print(
+             \\usage: yamabuki-headless <rom.sfc> [--frames N] [--ppm out.ppm] [--wav out.wav] [--accurate]
+@@ -240,6 +248,8 @@ pub fn run(init: std.process.Init) !void {
+             \\                         [--routines] [--plan] [--usage-map out.bin]
+             \\       yamabuki-headless <rom.sfc> --bottleneck-report [--frames N] [--skip N] [--movie f.ymv]
+             \\                         [--work-probe recipe.json]
++            \\       yamabuki-headless <plain.sfc> --bottleneck-report --work-probe recipe.json
++            \\                         --experimental-cpu-speed 1|2 --skip 0 --frames 1..120
+             \\       yamabuki-headless <rom.sfc> --gen-fastrom-patch [--out p.bps] [--frames N]
+             \\       yamabuki-headless <rom.sfc> --gen-sa1-patch [--whole-game] [--out p.bps] [--frames N]
+             \\
+@@ -297,6 +307,9 @@ pub fn run(init: std.process.Init) !void {
+             \\                CPU cause and SA-1 potential remain unknown; diagnostics go to stderr
+             \\  --work-probe f  observe configured start/end PCs and bounded WRAM result bytes;
+             \\                requires --bottleneck-report; probe/deadline semantics stay unvalidated
++            \\  --experimental-cpu-speed 1|2  research-only modeled S-CPU-owned timing change,
++            \\                including CPU memory-access waits; not hardware overclock or an SA-1 proxy
++            \\                requires a power-on plain cart, --work-probe, --skip 0 and --frames 1..120
+             \\  --skip N      frames to run before profiling starts (default 300 — boot is not gameplay)
+             \\  --hot         also list the loops the frame is spent in, and how each was classified
+             \\  --routines    which routines cost the frame (self/inclusive cycles per call site), and
+@@ -404,6 +417,12 @@ pub fn run(init: std.process.Init) !void {
+         std.process.exit(1);
+     };
+ 
++    if (args.experimental_cpu_speed != null and cart.chip != .none) {
++        try out.print("error: --experimental-cpu-speed supports plain cartridges only; enhancement chips (including SA-1) are unsupported\n", .{});
++        try out.flush();
++        std.process.exit(2);
++    }
++
+     if (args.sa1_report) {
+         try runReport(io, gpa, out, &stdout_writer.interface, args, cart, mov);
+         try out.flush();
+diff --git a/tools/check_cpu_counterfactual.py b/tools/check_cpu_counterfactual.py
+new file mode 100644
+index 0000000..6401ee8
+--- /dev/null
++++ b/tools/check_cpu_counterfactual.py
+@@ -0,0 +1,444 @@
++#!/usr/bin/env python3
++"""Bounded A1/B2/A1 timing-model controls built entirely from local source.
++
++This is fixture-specific mechanism evidence, not a game classifier, hardware
++overclock benchmark, or SA-1 proxy. Invoke under the same one-core, low-priority,
++memory/time limits as the phase2A checks. Every emulator invocation is sequential.
++SPDX-License-Identifier: GPL-3.0-only
++"""
++import argparse
++import copy
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import tempfile
++
++from check_work_probes import Code, cpu_job, intentional_wait, dma_job
++
++
++SOURCE_BASE = "7e9f076e33510bf09a8358504f52fa2d23bc7e24"
++REFERENCE_PHASE1_BASE = "e0ea80284cd8cfa971c0b00f7ef525d99fad69dc"
++REFERENCE_COLLECTOR = "logical-work-probes-phase2a-experimental-uncommitted"
++MODEL = "modeled S-CPU-owned instruction/internal+bus timing intervention"
++HIT = "completed_at_or_before_configured_deadline"
++MISS = "completed_after_configured_deadline"
++FRAME_COUNT = 4
++REFERENCE_KEYS = ("schema", "schema_version", "rom", "settings", "initial_state",
++                  "capture", "movie", "frames", "summary", "work_probes",
++                  "measurement_semantics")
++
++
++def sha256(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def cpu_job_master_cycles(iterations):
++    # For this source-generated native-mode, 8-bit-A/16-bit-X SlowROM loop:
++    # INC dp = 38, DEX = 14, BNE taken = 22 master cycles per iteration.
++    # The last BNE costs 6 fewer cycles; the initial LDX immediate costs 24.
++    # Start/end markers exclude the mode setup and the final STP instruction.
++    return 74 * iterations + 18
++
++
++def hdma_cpu_job():
++    """A one-line direct HDMA table, reinitialized each frame, plus CPU work.
++
++    Compare full four-frame HDMA totals. The long CPU job can overlap a different
++    number of HDMA events at 1x and 2x, so its job-local HDMA totals need not match.
++    """
++    c = Code()
++    c.emit(0x18, 0xFB, 0xC2, 0x10)
++    for address, value in [(0x4310, 0), (0x4311, 0), (0x4312, 0),
++                           (0x4313, 0x81), (0x4314, 0), (0x420C, 2)]:
++        c.store(address, value)
++    c.label("start")
++    c.emit(0xA2, 8000 & 255, 8000 >> 8)
++    c.label("loop")
++    c.emit(0xE6, 0, 0xCA)
++    c.branch(0xD0, "loop")
++    c.label("end")
++    c.emit(0xDB)
++    assert len(c.data) < 0x100
++    c.data.extend(bytes(0x100 - len(c.data)))
++    c.emit(0x81, 0x0F, 0)
++    return c, 8000 & 255
++
++
++def selected_reference(report):
++    # Compare every value in these existing fields, without normalizing hashes,
++    # clocks, reasons or observations. Only source/new experiment metadata and
++    # the single-report interpretation prose are outside this selection.
++    return {key: report[key] for key in REFERENCE_KEYS}
++
++
++def accounting_valid(report):
++    totals = report["summary"]["measured"]
++    fields = ("cpu_master_cycles", "gdma_master_cycles", "hdma_master_cycles")
++    for frame in report["frames"]:
++        m = frame["measured"]
++        if (not frame["accounting_matches"] or frame["accounting_errors"] != 0 or
++                frame["accounting_residual_master_cycles"] != 0 or
++                any(m[key] < 0 for key in fields) or
++                sum(m[key] for key in fields) != m["elapsed_master_cycles"] or
++                frame["interval_end_master_clock"] - frame["interval_start_master_clock"] != m["elapsed_master_cycles"] or
++                not 0 <= m["stopped_master_cycles"] <= m["halted_master_cycles"] <= m["cpu_master_cycles"]):
++            return False
++    return (report["summary"]["accounting_matches_observed_clock"] and
++            report["summary"]["accounting_errors"] == 0 and
++            report["summary"]["accounting_mismatched_intervals"] == 0 and
++            all(sum(f["measured"][key] for f in report["frames"]) == value
++                for key, value in totals.items()))
++
++
++def observer_valid(report):
++    p = report["work_probes"]
++    if not (p["failure"] is None and p["epoch_enabled"] and
++            p["active_record_index"] is None and p["record_count"] == 1 and
++            p["completed_jobs"] == 1 and p["incomplete_jobs"] == 0 and
++            p["jobs_without_observed_deadline"] == 0 and
++            p["complete_job_and_deadline_observations"] == 1 and
++            p["evidence_status"] == "complete_observations_semantics_unvalidated" and
++            len(p["jobs"]) == 1):
++        return False
++    job = p["jobs"][0]
++    start, end = job["start"], job["end"]
++    delta = job["measured_deltas"]
++    deadline = job["configured_next_vblank_deadline"]
++    if end is None or delta is None or deadline is None:
++        return False
++    parts = ("cpu_master_cycles", "gdma_master_cycles", "hdma_master_cycles")
++    elapsed = end["master_clock"] - start["master_clock"]
++    return (job["index"] == 0 and elapsed >= 0 and delta["accounting_matches"] and
++            delta["accounting_residual_master_cycles"] == 0 and
++            delta["elapsed_master_cycles"] == elapsed and
++            all(delta[key] == end[key] - start[key] >= 0 for key in parts) and
++            sum(delta[key] for key in parts) == elapsed and
++            deadline["observed_master_clock"] >= deadline["scheduled_master_clock"] and
++            job["configured_deadline_margin_master_cycles"] == deadline["scheduled_master_clock"] - end["master_clock"] and
++            job["completion_vs_configured_deadline"] ==
++            (HIT if end["master_clock"] <= deadline["scheduled_master_clock"] else MISS))
++
++
++def evaluate_pair(spec, reports, reference=None):
++    """Pure fail-closed predicate over reports and a source-generated spec."""
++    conditions = {}
++    details = {}
++    try:
++        a, b, again = reports
++        jobs = [r["work_probes"]["jobs"] for r in reports]
++        conditions["baseline_repeatable"] = a == again
++        conditions["observers_complete_exactly_one_job"] = all(observer_valid(r) for r in reports)
++        conditions["exclusive_cycle_accounting_valid"] = all(accounting_valid(r) for r in reports)
++        conditions["exact_source_expected_result_sequence"] = all(
++            [job["result_sha256"] for job in run] == [spec["expected_result_sha256"]]
++            for run in jobs)
++        conditions["same_source_rom_and_recipe"] = all(
++            r["rom"]["sha256"] == spec["rom_sha256"] and r["rom"]["chip"] == "none" and
++            r["work_probes"]["recipe_sha256"] == spec["recipe_sha256"] and
++            r["work_probes"]["effective_config"] == a["work_probes"]["effective_config"] and
++            r["work_probes"]["effective_config"]["loaded_rom_sha256"] == spec["rom_sha256"] and
++            r["work_probes"]["rom_identity_matches"] for r in reports)
++        conditions["single_reports_remain_noncausal_unvalidated"] = all(
++            r["interpretation"]["causal_bottleneck"] == r["interpretation"]["sa1_potential"] ==
++            r["work_probes"]["causal_bottleneck"] == r["work_probes"]["sa1_potential"] == "unknown" and
++            r["work_probes"]["probe_semantics"] == r["work_probes"]["configured_deadline_semantics"] == "unvalidated"
++            for r in reports)
++        normalized_settings = [{k: v for k, v in r["settings"].items()
++                                if k != "cpu_overclock_divisor"} for r in reports]
++        conditions["only_cpu_divisor_setting_differs"] = (
++            normalized_settings[0] == normalized_settings[1] == normalized_settings[2] and
++            [r["settings"]["cpu_overclock_divisor"] for r in reports] == [1, 2, 1] and
++            a["settings"]["core"] == "fast" and a["settings"]["region"] == "ntsc" and
++            a["settings"]["master_clock_hz"] == 21477272 and
++            a["settings"]["nominal_full_frame_master_cycles"] == 262 * 1364 and
++            a["settings"]["rendering"] == "enabled" and
++            not any(a["settings"][key] for key in ("patch_requested", "auto_patch_requested",
++                                                  "auto_fastrom_requested", "auto_fastrom_enabled")))
++        conditions["source_backed_cpu_only_model_declared"] = all(
++            r["source"]["phase2a_base_sha"] == SOURCE_BASE and
++            r["source"]["collector_revision"] == "cpu-only-counterfactual-phase2b-experimental-uncommitted" and
++            r["cpu_timing_experiment"]["source_base_sha"] == SOURCE_BASE and
++            r["cpu_timing_experiment"]["requested"] and
++            r["cpu_timing_experiment"]["model"] == MODEL and
++            r["cpu_timing_experiment"]["speed_multiplier"] == speed and
++            r["cpu_timing_experiment"]["initial_divisor_remainder"] == 0 and
++            r["cpu_timing_experiment"]["cpu_memory_access_waits_scaled"] == (speed == 2) and
++            not any(r["cpu_timing_experiment"][key] for key in (
++                "gdma_hdma_bus_access_timing_scaled", "gdma_hdma_fixed_costs_scaled",
++                "nominal_ppu_apu_scheduler_timing_scaled", "cartridge_chip_timing_scaled"))
++            for r, speed in zip(reports, [1, 2, 1]))
++        conditions["same_bounded_power_on_no_input_capture"] = all(
++            r["movie"] is None and r["initial_state"]["source"] == "power_on" and
++            not r["initial_state"]["explicit_state_requested"] and
++            not r["initial_state"]["explicit_srm_requested"] and
++            all(r["initial_state"][key] == 0 for key in ("emulated_frame_index", "scanline")) and
++            r["initial_state"]["master_clock"] == 16 and
++            r["capture"]["skip_frames_requested"] == 0 and
++            r["capture"]["sample_frame_cap"] == r["capture"]["sampled_intervals"] ==
++            r["capture"]["run_frames_completed"] == len(r["frames"]) == FRAME_COUNT and
++            r["capture"]["frame_cap_explicit"] and r["capture"]["sample_frame_cap_reached"] and
++            [frame["emulated_frame_index"] for frame in r["frames"]] == list(range(FRAME_COUNT)) and
++            r["capture"]["sample_first_emulated_frame"] == 0 and
++            r["capture"]["sample_last_emulated_frame"] == FRAME_COUNT - 1 and
++            r["capture"]["stop_reason"] == "requested_frame_cap" and
++            r["summary"]["input_poll_proxy"]["input_poll_reads"] == 0 for r in reports)
++        conditions["nominal_ppu_job_deadline_unchanged"] = all(
++            len(run) == 1 and run[0]["configured_next_vblank_deadline"]["scheduled_master_clock"] == 225 * 1364 + 16 and
++            run[0]["configured_next_vblank_deadline"]["frame"] == 0 for run in jobs)
++        conditions["fixed_full_capture_gdma_unchanged"] = all(
++            r["summary"]["measured"]["gdma_master_cycles"] == spec["expected_gdma_master_cycles"]
++            for r in reports)
++        hdma_totals = [r["summary"]["measured"]["hdma_master_cycles"] for r in reports]
++        conditions["fixed_full_capture_hdma_unchanged"] = (
++            hdma_totals[0] == hdma_totals[1] == hdma_totals[2] and
++            (hdma_totals[0] > 0 if spec["hdma_control"] else hdma_totals[0] == 0))
++        expected_cpu = spec["expected_cpu_job_master_cycles_1x"]
++        conditions["source_expected_cpu_instruction_timing"] = expected_cpu is None or all(
++            len(run) == 1 and run[0]["measured_deltas"]["cpu_master_cycles"] == expected_cpu // speed and
++            run[0]["measured_deltas"]["gdma_master_cycles"] == run[0]["measured_deltas"]["hdma_master_cycles"] == 0
++            for run, speed in zip(jobs, [1, 2, 1]))
++        # The reference is an optional separate regression, not a substitute
++        # for A/B/A. When supplied, any difference makes the response unknown.
++        conditions["reference_source_is_phase2a_if_requested"] = (
++            reference is None or
++            (reference["source"]["collector_revision"] == REFERENCE_COLLECTOR and
++             reference["source"]["phase1_base_sha"] == REFERENCE_PHASE1_BASE))
++        conditions["unmodified_phase2a_reference_matches_if_requested"] = (
++            reference is None or selected_reference(a) == selected_reference(reference))
++        conditions["report_shape_valid"] = True
++        if not all(conditions.values()):
++            response = "unknown"
++            reasons = [key for key, passed in conditions.items() if not passed]
++        else:
++            aj, bj = jobs[0][0], jobs[1][0]
++            budget = aj["configured_next_vblank_deadline"]["scheduled_master_clock"] - aj["start"]["master_clock"]
++            maximum_budget = aj["configured_next_vblank_deadline"]["scheduled_master_clock"] - a["initial_state"]["master_clock"]
++            details = {
++                "baseline_configured_job_budget_master_cycles": budget,
++                "baseline_missed_configured_deadline": aj["completion_vs_configured_deadline"] == MISS,
++                "modified_met_configured_deadline": bj["completion_vs_configured_deadline"] == HIT,
++                "fixed_gdma_alone_exceeds_baseline_budget": aj["measured_deltas"]["gdma_master_cycles"] > budget,
++                "maximum_budget_from_power_on_master_cycles": maximum_budget,
++                "fixed_gdma_alone_exceeds_maximum_budget": aj["measured_deltas"]["gdma_master_cycles"] > maximum_budget,
++                "job_elapsed_master_cycles_A_B_A": [run[0]["measured_deltas"]["elapsed_master_cycles"] for run in jobs],
++                "full_capture_hdma_master_cycles_A_B_A": hdma_totals,
++            }
++            if (spec["mechanism"] == "cpu_long" and details["baseline_missed_configured_deadline"] and
++                    details["modified_met_configured_deadline"] and
++                    bj["measured_deltas"]["cpu_master_cycles"] < aj["measured_deltas"]["cpu_master_cycles"]):
++                response = "high"
++                reasons = ["Source-generated 8000-iteration CPU work missed the configured nominal deadline at 1x and met it at 2x with the exact same expected result and completed-job sequence."]
++            elif (spec["mechanism"] == "fixed_gdma" and details["baseline_missed_configured_deadline"] and
++                    bj["completion_vs_configured_deadline"] == MISS and
++                    details["fixed_gdma_alone_exceeds_baseline_budget"] and
++                    details["fixed_gdma_alone_exceeds_maximum_budget"] and
++                    aj["measured_deltas"]["gdma_master_cycles"] == bj["measured_deltas"]["gdma_master_cycles"] == spec["expected_gdma_master_cycles"]):
++                response = "low"
++                reasons = ["The unchanged fixed GDMA transfer alone exceeds the configured job budget; reducing CPU-owned timing cannot remove this fixture's deadline miss."]
++            else:
++                response = "unknown"
++                reasons = ["No qualifying source-backed miss-to-hit CPU result or fixed-GDMA lower bound. An unchanged intentional wait is not evidence of low CPU causality."]
++    except (KeyError, TypeError, ValueError, IndexError, AttributeError):
++        conditions["report_shape_valid"] = False
++        response = "unknown"
++        reasons = ["Missing, malformed or incomplete observations cannot support a response classification."]
++    return {"mechanism_limited_cpu_timing_response": response,
++            "sa1_potential": "unknown", "conditions": conditions,
++            "reasons": reasons, "observations": details,
++            "scope": "Fixture-specific evidence under the declared timing model; not arbitrary-game semantics, hardware behavior, a confidence estimate, or an SA-1 claim."}
++
++
++def negative_predicate_tests(spec, reports, reference):
++    """No subprocesses: mutate copies of a known-good CPU-long witness."""
++    assert evaluate_pair(spec, reports, reference)["mechanism_limited_cpu_timing_response"] == "high"
++    cases = {}
++    def check(name, mutate):
++        altered = copy.deepcopy(reports)
++        mutate(altered[1])
++        result = evaluate_pair(spec, altered, reference)
++        assert result["mechanism_limited_cpu_timing_response"] == "unknown", name
++        assert result["sa1_potential"] == "unknown"
++        cases[name] = result
++    check("changed_result", lambda r: r["work_probes"]["jobs"][0].update(result_sha256="0" * 64))
++    check("missing_jobs", lambda r: r["work_probes"].update(jobs=[], record_count=0, completed_jobs=0))
++    check("incomplete_observer", lambda r: r["work_probes"].update(failure="record_limit"))
++    check("incomplete_job", lambda r: r["work_probes"]["jobs"][0].update(end=None, measured_deltas=None))
++    check("changed_gdma", lambda r: r["summary"]["measured"].update(gdma_master_cycles=8))
++    check("changed_hdma", lambda r: r["summary"]["measured"].update(hdma_master_cycles=8))
++    check("changed_nominal_ppu_timing", lambda r: r["settings"].update(nominal_full_frame_master_cycles=1))
++    check("changed_rom", lambda r: r["rom"].update(sha256="0" * 64))
++    check("model_not_cpu_only", lambda r: r["cpu_timing_experiment"].update(gdma_hdma_bus_access_timing_scaled=True))
++    check("wrong_cpu_scale", lambda r: r["work_probes"]["jobs"][0]["measured_deltas"].update(cpu_master_cycles=1))
++    check("malformed_settings", lambda r: r.update(settings=[]))
++    check("missing_probe_object", lambda r: r.update(work_probes=None))
++    altered = copy.deepcopy(reports)
++    altered[2]["work_probes"]["jobs"][0]["result_sha256"] = "0" * 64
++    result = evaluate_pair(spec, altered, reference)
++    assert result["mechanism_limited_cpu_timing_response"] == "unknown"
++    cases["nonrepeatable_baseline"] = result
++    wrong_reference = copy.deepcopy(reference if reference is not None else reports[0])
++    wrong_reference["source"]["collector_revision"] = "not-the-prior-phase2a-collector"
++    result = evaluate_pair(spec, reports, wrong_reference)
++    assert result["mechanism_limited_cpu_timing_response"] == "unknown"
++    assert not result["conditions"]["reference_source_is_phase2a_if_requested"]
++    cases["wrong_reference_source_label"] = result
++    return cases
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("headless", type=Path)
++    parser.add_argument("--reference-headless", type=Path,
++                        help="Prior unmodified phase2A binary for exact 1x observation regression")
++    parser.add_argument("--output", type=Path)
++    args = parser.parse_args()
++    binary = args.headless.resolve()
++    reference_binary = args.reference_headless.resolve() if args.reference_headless else None
++    witnesses, negative_tests, cli_cases = [], {}, []
++    source_root = Path(__file__).resolve().parents[1]
++    sources = ("tools/check_cpu_counterfactual.py", "tools/check_work_probes.py",
++               "src/frontends/headless/cli/args.zig", "src/frontends/headless/cli/report.zig",
++               "src/frontends/headless/main.zig", "src/core/memory/bus.zig",
++               "src/core/memory/dma.zig", "src/core/console.zig", "src/core/work_probe.zig")
++    source_hashes = {name: sha256((source_root / name).read_bytes()) for name in sources}
++    with tempfile.TemporaryDirectory(prefix="yamabuki-cpu-controls-") as temp:
++        root = Path(temp)
++        def invoke(executable, image, flags, expected_exit=0, diagnostic=None):
++            p = subprocess.run([str(executable), str(image), *flags], capture_output=True,
++                               text=True, timeout=20)
++            assert p.returncode == expected_exit, (p.returncode, p.stderr)
++            if expected_exit:
++                assert not p.stdout.strip(), "Failed capture emitted evidence"
++                if diagnostic:
++                    assert diagnostic in p.stderr, (diagnostic, p.stderr)
++                return None
++            report = json.loads(p.stdout)
++            assert str(root) not in p.stdout and str(binary) not in p.stdout, "Local paths leaked"
++            return report
++
++        fixtures = [("cpu-short", "cpu_short", cpu_job(1000), 0, False, "unknown"),
++                    ("cpu-long", "cpu_long", cpu_job(8000), 0, False, "high"),
++                    ("intentional-two-vblank-wait", "intentional_wait", intentional_wait(), 0, False, "unknown"),
++                    ("dma-64k", "fixed_gdma", dma_job(), 524304, False, "low"),
++                    ("hdma-plus-cpu", "hdma_control", hdma_cpu_job(), 0, True, "unknown")]
++        for name, mechanism, (code, value), gdma, hdma, expected in fixtures:
++            rom = code.image()
++            image = root / f"{name}.sfc"
++            image.write_bytes(rom)
++            recipe = {"schema_version": 1, "start_pc": code.pc("start"), "end_pc": code.pc("end"),
++                      "result_wram_offset": "0000", "result_bytes": 1, "max_jobs": 8,
++                      "loaded_rom_sha256": sha256(rom)}
++            recipe_bytes = json.dumps(recipe, sort_keys=True).encode()
++            config = root / f"{name}.json"
++            config.write_bytes(recipe_bytes)
++            spec = {"fixture": name, "mechanism": mechanism, "rom_sha256": sha256(rom),
++                    "recipe": recipe, "recipe_sha256": sha256(recipe_bytes),
++                    "source_backed_expected_result_bytes_hex": bytes([value]).hex(),
++                    "expected_result_sha256": sha256(bytes([value])), "expected_completed_jobs": 1,
++                    "expected_cpu_job_master_cycles_1x": cpu_job_master_cycles(1000) if mechanism == "cpu_short" else cpu_job_master_cycles(8000) if mechanism == "cpu_long" else None,
++                    "expected_gdma_master_cycles": gdma, "hdma_control": hdma}
++            flags = ["--bottleneck-report", "--work-probe", str(config),
++                     "--skip", "0", "--frames", str(FRAME_COUNT)]
++            reports = [invoke(binary, image, flags + ["--experimental-cpu-speed", str(speed)])
++                       for speed in (1, 2, 1)]
++            reference = invoke(reference_binary, image, flags) if reference_binary else None
++            result = evaluate_pair(spec, reports, reference)
++            assert all(result["conditions"].values()), (name, result)
++            assert result["mechanism_limited_cpu_timing_response"] == expected, (name, result)
++            witnesses.append({**spec, "run_order": ["A1", "B2", "A1-repeat"],
++                              "raw_reports": reports, "reference_phase2a_report": reference,
++                              "comparison": result})
++            if mechanism == "cpu_long":
++                negative_tests = negative_predicate_tests(spec, reports, reference)
++
++        # Invalid options use a nonexistent ROM and recipe: usage rejection must
++        # happen before those files are read, even with the mode flag at the end.
++        missing = root / "must-not-be-read.sfc"
++        base = ["--bottleneck-report", "--work-probe", str(root / "must-not-be-read.json"),
++                "--skip", "0", "--frames", "4"]
++        cases = [
++            ("missing_report", ["--work-probe", "missing", "--skip", "0", "--frames", "4", "--experimental-cpu-speed", "2"], "requires --bottleneck-report"),
++            ("missing_probe", ["--bottleneck-report", "--skip", "0", "--frames", "4", "--experimental-cpu-speed", "2"], "requires --bottleneck-report"),
++            ("missing_frames", base[:-2] + ["--experimental-cpu-speed", "2"], "explicit --frames"),
++            ("implicit_skip", base[:3] + ["--frames", "4", "--experimental-cpu-speed", "2"], "explicit --frames"),
++            ("nonzero_skip", base + ["--skip", "1", "--experimental-cpu-speed", "2"], "explicit --frames"),
++        ]
++        for value in ("0", "3", "01", "256"):
++            cases.append((f"invalid_speed_{value}", base + ["--experimental-cpu-speed", value], "exactly 1 or 2"))
++        cases.append(("duplicate_speed", base + ["--experimental-cpu-speed", "1", "--experimental-cpu-speed", "2"], "once"))
++        for value in ("0", "121"):
++            cases.append((f"frames_{value}", base[:-1] + [value, "--experimental-cpu-speed", "2"], "explicit --frames"))
++        for flag, values in [("--movie", ["missing"]), ("--state", ["missing"]),
++                             ("--srm", ["missing"]), ("--patch", ["missing"]),
++                             ("--auto-patch", []), ("--auto-fastrom", []),
++                             ("--accurate", []), ("--region", ["pal"]),
++                             ("--region", ["ntsc"]),
++                             ("--ref-overclock", ["2"]), ("--conv-overclock", ["2"]),
++                             ("--usage-map", ["missing"]), ("--hdma-disable", ["1"]),
++                             ("--code-map", ["missing"]), ("--wg-split-shared", ["missing"]),
++                             ("--unknown-knob", [])]:
++            cases.append((flag[2:], [flag, *values, *base, "--experimental-cpu-speed", "2"], "unsupported"))
++        for name, flags, diagnostic in cases:
++            invoke(binary, missing, flags, expected_exit=2, diagnostic=diagnostic)
++            cli_cases.append({"case": name, "usage_rejected_before_input_read": True})
++        chip_rom = bytearray(cpu_job(1000)[0].image())
++        chip_rom[0x7FD6] = 0x35
++        chip_image = root / "enhancement-chip.sfc"
++        chip_image.write_bytes(chip_rom)
++        invoke(binary, chip_image, base + ["--experimental-cpu-speed", "2"],
++               expected_exit=2, diagnostic="plain cartridges only")
++        cli_cases.append({"case": "enhancement_chip", "rejected_before_recipe_read": True})
++
++        apu_code = Code()
++        for address, value in [(0x4300, 0), (0x4301, 0x40), (0x4302, 0),
++                               (0x4303, 0), (0x4304, 0x7E), (0x4305, 1), (0x4306, 0)]:
++            apu_code.store(address, value)
++        apu_code.label("start")
++        apu_code.store(0x420B, 1)
++        apu_code.label("end")
++        apu_code.emit(0xDB)
++        apu_rom = apu_code.image()
++        apu_image = root / "unsupported-apu-dma.sfc"
++        apu_image.write_bytes(apu_rom)
++        apu_recipe = {"schema_version": 1, "start_pc": apu_code.pc("start"), "end_pc": apu_code.pc("end"),
++                      "result_wram_offset": "0000", "result_bytes": 1, "max_jobs": 8,
++                      "loaded_rom_sha256": sha256(apu_rom)}
++        apu_config = root / "unsupported-apu-dma.json"
++        apu_config.write_text(json.dumps(apu_recipe, sort_keys=True))
++        for speed in (1, 2):
++            invoke(binary, apu_image, ["--bottleneck-report", "--work-probe", str(apu_config),
++                                      "--skip", "0", "--frames", "4", "--experimental-cpu-speed", str(speed)],
++                   expected_exit=2, diagnostic="unsupported APU-port DMA/HDMA")
++            cli_cases.append({"case": f"unsupported_apu_dma_{speed}x", "rejected_without_evidence_json": True,
++                              "rom_sha256": sha256(apu_rom), "recipe": apu_recipe})
++
++    output = {"schema": "yamabuki.cpu-timing-counterfactual-fixtures", "schema_version": 1,
++              "source_base_sha": SOURCE_BASE, "source_sha256": source_hashes,
++              "headless_binary_sha256": sha256(binary.read_bytes()),
++              "reference_headless_binary_sha256": sha256(reference_binary.read_bytes()) if reference_binary else None,
++              "reference_regression": "verified" if reference_binary else "not_requested",
++              "reference_compared_fields": list(REFERENCE_KEYS),
++              "reference_required_source": {"collector_revision": REFERENCE_COLLECTOR,
++                                             "phase1_base_sha": REFERENCE_PHASE1_BASE},
++              "model": MODEL, "sa1_potential": "unknown",
++              "scope": "Source-generated fixtures only, no commercial inputs; CPU memory-access waits are scaled. Fixed DMA costs, DMA-owned intermediate bus/MMIO access timing and nominal scheduler timing are not scaled.",
++              "limitations": ["Configured PCs, result ranges and deadlines remain unvalidated for arbitrary games.",
++                              "Equal sampled results and job counts do not prove full behavioral equivalence.",
++                              "Scheduled PPU deadlines are compared; instruction/DMA overshoot may change observed dispatch clocks.",
++                              "HDMA is compared over the fixed full capture, not across different-length job windows.",
++                              "DMA/HDMA to APU ports is rejected because inherited APU clock-rewind behavior is not validated by this intervention.",
++                              "Bus/DMA unit tests separately establish intermediate DMA/MMIO timing ownership; these end-to-end reports alone cannot see every access."],
++              "fixtures": witnesses, "negative_predicate_tests": negative_tests,
++              "cli_rejections": cli_cases}
++    rendered = json.dumps(output, indent=2) + "\n"
++    if args.output:
++        args.output.parent.mkdir(parents=True, exist_ok=True)
++        args.output.write_text(rendered)
++        print(f"PASS: {len(witnesses)} source-backed A/B/A fixtures, {len(negative_tests)} pure negative predicates, {len(cli_cases)} CLI rejections; SA-1 remains unknown.")
++    else:
++        print(rendered, end="")
++
++
++if __name__ == "__main__":
++    main()
