@@ -1,0 +1,68 @@
+1/67 profile.test.census: registers bucket by context with their sites, and classify for the offload...OK
+2/67 profile.test.a spin on an NMI-set WRAM flag is idle...OK
+3/67 profile.test.a spin polling HVBJOY is idle...OK
+4/67 profile.test.a wait built around a subroutine call is idle...OK
+5/67 profile.test.WAI is idle...OK
+6/67 profile.test.a memory-clear loop is work, not idle...OK
+7/67 profile.test.a checksum loop is work, not idle...OK
+8/67 profile.test.a wait may stir a random seed while it spins...OK
+9/67 profile.test.a loop that pokes hardware is work, however fixed the address...OK
+10/67 profile.test.a wait may watch several places at once...OK
+11/67 profile.test.a loop watching a 16-bit flag is still a wait...OK
+12/67 profile.test.a long loop that changes nothing is still a wait...OK
+13/67 profile.test.a loop reading more places than a wait ever needs is work...OK
+14/67 profile.test.a loop too short to be a wait is work...OK
+15/67 profile.test.straight-line code is work...OK
+16/67 profile.test.work followed by a wait does not condemn the wait...OK
+17/67 profile.test.a wait that straddles the frame boundary is idle on both sides...OK
+18/67 profile.test.utilisation and lag...OK
+19/67 profile.test.an idle frame is near-zero utilisation...OK
+20/67 profile.test.a game that idles half of every frame is not a candidate...OK
+21/67 profile.test.a self-paced game reads CPU-SATURATED rather than merely dropping frames...OK
+22/67 profile.test.a game that never drops a frame but has no slack is at the limit...OK
+23/67 profile.test.a game dropping frames routinely is cpu-bound...OK
+24/67 profile.test.an occasional drop is not the same as being cpu-bound...OK
+25/67 profile.test.a level load is a stall, not slowdown...OK
+26/67 profile.test.slowdown and a stall in the same capture are counted apart...OK
+27/67 profile.test.the worst stall is found in frame order, not in the sorted set...OK
+28/67 profile.test.a run still open at the end of the capture is still counted...OK
+29/67 profile.test.a game that never polls the pad gets no verdict, not a wrong one...OK
+30/67 profile.test.summarising nothing does not divide by zero...OK
+31/67 profile.test.percentiles...OK
+32/67 profile.test.nested calls attribute self and inclusive time exactly...OK
+33/67 profile.test.recursion counts inclusive time once...OK
+34/67 profile.test.interrupt context marks every entry made under the handler...OK
+35/67 profile.test.an interrupt pushes a tagged handler frame...OK
+36/67 profile.test.an unmatched return is a no-op, not a corrupted stack...OK
+37/67 profile.test.a longjmp-style return unwinds every passed frame...OK
+38/67 profile.test.call-stack overflow resets and counts...OK
+39/67 profile.test.an idle spin's cycles land on (waiting), not its routine...OK
+40/67 profile.test.a subroutine-shaped wait credits (waiting), and the callee stays cheap...OK
+41/67 profile.test.a working loop's cycles stay with its routine...OK
+42/67 profile.test.slow-frame correlation follows the lag flag...OK
+43/67 profile.test.a routine's exact WRAM footprint is counted while it is on top of the stack...OK
+44/67 profile.test.accesses at depth zero attribute to no routine...OK
+45/67 profile.test.a WRAM footprint past the cap reports a bound, not a wrong exact count...OK
+46/67 profile.test.two routines sharing a WRAM page are flagged, distant ones are not...OK
+47/67 profile.test.MMIO classification boundaries: $2100-$21FF and $4200-$43FF only...OK
+48/67 profile.test.a routine's MMIO accesses are recorded by register, not just counted...OK
+49/67 profile.test.a routine touching cartridge BW-RAM space is flagged, not counted as WRAM...OK
+50/67 profile.test.the WRAM low-page mirror in system banks counts as WRAM...OK
+51/67 profile.test.MEMSEL stores are recorded by PC, deduplicated, across bank mirrors...OK
+52/67 profile.test.DMA arms land on the routine on top of the stack; depth 0 goes to main_dma...OK
+53/67 profile.test.re-arming the same channel folds; src_wram is sticky; the cap flags overflow...OK
+54/67 profile.test.an HDMA table in WRAM and an indirect bank in WRAM are both blockers...OK
+55/67 profile.test.conversion: concentrated hot set that fits I-RAM, clean, worth attempting...OK
+56/67 profile.test.conversion: not warranted when the step-one verdict says not CPU-bound...OK
+57/67 profile.test.conversion: diffuse when no small set covers the slow work...OK
+58/67 profile.test.conversion: depth-0 slow work reads as diffuse, not flattered...OK
+59/67 profile.test.conversion: a shared WRAM page and a WRAM-sourced DMA surface as blockers...OK
+60/67 profile.test.plan: exact hot set fills I-RAM hottest-first with gap-merged runs...OK
+61/67 profile.test.plan: dp state pins its own I-RAM offsets; DMA-fed state is forced to BW-RAM...OK
+62/67 profile.test.plan: page-bound footprints make page regions and big state spills to BW-RAM...OK
+63/67 profile.test.plan: sharing with resident code is flagged; no plan without a verdict...OK
+64/67 profile.test.evidence: short lag-run storage handles 256, capacity, and truncation...OK
+65/67 profile.test.evidence: physical CPU DMA buckets reconcile independently of heuristic settlement...OK
+66/67 profile.test.evidence: pending loops cannot hide physical execution at a boundary...OK
+67/67 profile.test.evidence: a new epoch removes boot heat and keeps live call context...OK
+All 67 tests passed.

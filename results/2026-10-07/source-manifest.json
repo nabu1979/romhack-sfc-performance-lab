@@ -1,0 +1,18 @@
+{
+  "upstream_repository": "https://github.com/oldmachines/yamabuki",
+  "upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "patch_file": "patches/0001-bottleneck-evidence.patch",
+  "patch_sha256": "690013c6aa66bad5c2b92d721bb2befed381332ad92aed98451c39abc52a800a",
+  "modified_files_sha256": {
+    "docs/BOTTLENECK_EVIDENCE.md": "1c3c16c88f9ceedde8e622b5cbddafb270a5b833fb606719c9b2cc0b400fd311",
+    "src/core/console.zig": "d76f93e222a582a5026aafbfe0439ad3a7dafeaf09eaff47d462e85d7e795831",
+    "src/core/memory/bus.zig": "323374de0766f20af3f1fb5fd54685f137e38dd43c296ab5655686eefd9c1707",
+    "src/core/memory/dma.zig": "01bbcf66a45b7abdea92ea5689d7a44ac892b6cd13a31f04120dd4c3f6c1b279",
+    "src/core/profile.zig": "e30e4adbb66e4211441c7320e74fde4fc70ce2da4c7dbbfc5aa01be712f8d87b",
+    "src/frontends/headless/cli/args.zig": "f5207da693322996a411642bb77735600eb2048447bb8a2d8724cfbf409676a6",
+    "src/frontends/headless/cli/report.zig": "672c1da0741e73366e10277580d513ba4a2b5fefb8ce166031ee79b7ce7c349d",
+    "src/frontends/headless/main.zig": "06c7e8942fa0a348c31e61229851aa6627830a458fb2d33450ab90413d146549",
+    "tools/check_bottleneck_evidence.py": "cfdb5df27938480c17f86ab39c6c92d10b0a76f90dd911e2fe5e2d37f1304777"
+  },
+  "clean_apply_verification": "Patch applied successfully to a separate checkout of the exact upstream commit; every modified file SHA-256 matched the implementation tree."
+}

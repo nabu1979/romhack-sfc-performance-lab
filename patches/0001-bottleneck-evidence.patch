@@ -1,0 +1,1657 @@
+diff --git a/docs/BOTTLENECK_EVIDENCE.md b/docs/BOTTLENECK_EVIDENCE.md
+new file mode 100644
+index 0000000..5a69875
+--- /dev/null
++++ b/docs/BOTTLENECK_EVIDENCE.md
+@@ -0,0 +1,70 @@
++# Bottleneck evidence, first research iteration
++
++This branch is based on Yamabuki `be4edb712f5c7c0f9c9a8688085f1dd39f6f4843` and remains GPL-3.0-only. The scope is measurement, not SA-1 conversion. No commercial ROMs are supplied or fetched.
++
++## What this iteration measures
++
++`--bottleneck-report` emits a JSON evidence record for the captured interval. It retains `unknown` for SA-1 potential because neither input polling nor an inferred wait proves the game's logic deadline or the cost of a proposed SA-1 offload.
++
++The physical accounting is:
++
++- CPU master cycles: exclusive of GDMA and HDMA; includes running, WAI and STP time
++- Halt master cycles: a subset of CPU time, observed when the CPU is not running
++- Stopped master cycles: the STP subset of halt time, not spare CPU headroom
++- GDMA master cycles: the emulator's fixed transfer/setup cost, removed from the triggering CPU instruction
++- HDMA master cycles: observed bus-clock advance during line setup/table/data transfers
++- Elapsed master cycles: independently read from the bus clock between observed VBlank boundaries
++
++CPU + GDMA + HDMA must equal independently observed elapsed cycles. Halt/STP must not be added to that sum. A discrepancy is reported; it is not normalized away. These measurements describe Yamabuki's timing implementation and have not yet established hardware accuracy.
++
++The first interval from power-on or a restored state may be partial. Each sample carries the observed clock boundaries and an explicit partial flag. Instruction execution and GDMA are atomic in this core, so observed boundaries can overshoot the ideal raster deadline. We do not redistribute those cycles across invented sub-instruction timestamps.
++
++The older `work` and `idle` fields remain heuristic annotations. A loop's classification can settle after a frame boundary, so their per-frame sum is not an independent physical budget. Fixed-address arithmetic can resemble a spin. Polling a hardware device is not automatically free headroom. No claim that utilization is a guaranteed upper bound is made by the new evidence mode.
++
++## Warm-up and replay
++
++Warm-up is excluded by beginning a measurement epoch at the VBlank boundary after the last skipped interval. The emulated machine is not reset. Live routine identities and interrupt context survive, while boot heat, footprints and staged loop cycles are cleared. A live call spanning the boundary is not counted as a new call; its inclusive time is only the measured suffix. Coverage collection can still intentionally cover boot and is a separate observation window.
++
++A movie's identity/region/accuracy checks are distinct from synchronization verification. The first evidence iteration records synchronization limitations explicitly; it cannot certify that every supplied movie replayed correctly merely because its ROM CRC matches. Per-poll movie budgets are upper bounds, not durations of verified gameplay. Keep explicit frame limits small and inspect capture-completion metadata.
++
++Mid-frame initial states, per-lap movies, and a runFrame with zero or multiple VBlank closures are refused. The profile path uses the fast core. Unsupported accuracy/region combinations must be rejected rather than silently misrepresented. CPU-overclock experiments are outside this iteration: the existing implementation also affects HDMA accessor time, so it is not a clean CPU-only counterfactual.
++
++## Interpretation rules
++
++- An input-poll gap means no controller register read was observed in the interval. It does not independently establish a missed game-logic update.
++- Short/long gap grouping is a sequence statistic. The legacy 12-frame and 2% thresholds are not validated causal thresholds.
++- PPU output limits, CPU compute, DMA occupancy, APU waits and deliberate pacing need separate evidence. A PPU runs alongside the CPU; its time is not another summand in the CPU bus budget.
++- High SA-1 potential requires validated gameplay deadline misses, evidence of CPU compute on the relevant critical path, and a plausible offload with transfer/synchronization/contention costs accounted for.
++- Low potential requires positive evidence that the target issue would not improve under the proposed CPU/offload change, scoped to the captured scene and proposal.
++- Otherwise the correct result is unknown. Existing chips, incomplete capture, unsynchronized input, uncertain waits or unsupported timing can all force unknown.
++
++## Focused verification inventory
++
++The source contains new bounded synthetic checks for:
++
++1. The 256th short lag run, the full 768-run capacity, and explicit truncation
++2. CPU/GDMA/HDMA conservation against an independent clock interval, including a deliberately mismatched/reversed interval
++3. A fixed-footprint loop whose heuristic idle label cannot hide physical CPU execution
++4. Warm-up epoch clearing with nested main/interrupt call context preserved
++5. A tiny generated ROM performing GDMA and HDMA, then STP; measured and uninstrumented machine state/framebuffer/save bytes must agree
++6. VBlank-aligned epoch reset and exclusion of boot-only MMIO observations
++7. Independent input-register counts, preventing consumed movie-feed latches from duplicating an interval
++8. Detection and rejection of zero/multiple VBlank boundaries caused by unsupported dynamic overscan changes
++9. Frontend evidence arguments/conflicts and cautious report semantics
++
++Test status belongs in the run log. The existence of these tests is not a claim that they have run or passed. The initial source audit was static only; compiler installation and test execution are separate authorized steps.
++
++The smallest test command is direct `zig test src/core/profile.zig -O Debug`, which uses only the Zig standard library and synthetic data. Use the pinned Zig 0.16.0, one allowed CPU, a short timeout and workspace-local caches. Do not run `tools/fetch_test_data.sh`, full ROM libraries, shader builds or conversion campaigns for this first gate.
++
++## Deliberately deferred
++
++- Hardware-calibrated HDMA timing or full event-level raster accounting
++- Complete memory/MMIO access traces and mapper-exact SA-1 relocation proof
++- Game-specific main-loop completion/deadline hooks
++- End-to-end sync certification for every movie type
++- CPU-only clock perturbation with invariant non-CPU timings
++- PPU overflow/VRAM/OAM/CGRAM per-frame evidence export
++- Transfer, mailbox, synchronization and bus-contention models for SA-1
++- Held-out gameplay corpus, independent emulator comparison and real-hardware validation
++
++This is a reusable observation layer and regression fix set. It is not an SA-1 speedup estimator, a proof that a game needs conversion, or a modified game ROM.
+diff --git a/src/core/console.zig b/src/core/console.zig
+index 7ac210c..f0407bd 100644
+--- a/src/core/console.zig
++++ b/src/core/console.zig
+@@ -61,7 +61,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+         // The cart value is owned here so the whole system is one allocation;
+         // the bus/cpu hold pointers into this struct and must not be moved.
+         // `steps` and `prof` are diagnostics, not machine state.
+-        pub const serialize_skip = .{ "steps", "prof", "usage", "skip_render", "polled_latch", "polled_consumed", "lap_latch", "ptr" };
++        pub const serialize_skip = .{ "steps", "prof", "usage", "skip_render", "polled_latch", "polled_consumed", "lap_latch", "ptr", "profile_reset_after_frame", "profile_last_boundary_clock", "profile_has_boundary", "profile_last_poll_count", "profile_boundaries_this_run" };
+ 
+         cart: Cartridge,
+         bus: Bus,
+@@ -69,6 +69,14 @@ pub fn Console(comptime cfg: CoreConfig) type {
+ 
+         /// Zero-sized (and every use of it compiled away) unless `cfg.profile`.
+         prof: if (cfg.profile) profile.Profiler else void,
++        /// Reset observations immediately after closing this skipped VBlank.
++        /// Zero-sized on normal consoles; never part of emulated/save state.
++        profile_reset_after_frame: if (cfg.profile) ?u64 else void,
++        profile_last_boundary_clock: if (cfg.profile) u64 else void,
++        profile_has_boundary: if (cfg.profile) bool else void,
++        profile_last_poll_count: if (cfg.profile) u64 else void,
++        /// A live overscan change can otherwise silently overwrite a sample.
++        profile_boundaries_this_run: if (cfg.profile) u8 else void,
+         /// Stage-S1 coverage: the bsnes-plus-format usage map the frontend
+         /// attaches when exporting (`--usage-map`); null otherwise. A pointer
+         /// on purpose — the 16 MiB map lives on the frontend's heap, never
+@@ -143,6 +151,11 @@ pub fn Console(comptime cfg: CoreConfig) type {
+             self.steps = 0;
+             if (cfg.profile) {
+                 self.prof = .init;
++                self.profile_reset_after_frame = null;
++                self.profile_last_boundary_clock = self.bus.clock;
++                self.profile_has_boundary = false;
++                self.profile_last_poll_count = self.bus.input_poll_count;
++                self.profile_boundaries_this_run = 0;
+                 self.usage = null;
+                 self.ptr = .init;
+             }
+@@ -154,6 +167,18 @@ pub fn Console(comptime cfg: CoreConfig) type {
+             self.bus.cart = &self.cart;
+             self.cpu.bus = &self.bus;
+             self.bus.postLoad();
++            if (cfg.profile) {
++                // The saved machine carries no profiler call stack. An old
++                // live context belongs to the previous machine, not this one.
++                const census_on = self.prof.census_on;
++                self.prof = .init;
++                self.prof.census_on = census_on;
++                self.profile_reset_after_frame = null;
++                self.profile_last_boundary_clock = self.bus.clock;
++                self.profile_has_boundary = false;
++                self.profile_last_poll_count = self.bus.input_poll_count;
++                self.profile_boundaries_this_run = 0;
++            }
+         }
+ 
+         pub fn linesPerFrame(self: *const Self) u32 {
+@@ -171,6 +196,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+ 
+         /// Run the emulation for exactly one video frame.
+         pub fn runFrame(self: *Self) void {
++            if (cfg.profile) self.profile_boundaries_this_run = 0;
+             const lines = self.linesPerFrame();
+             while (self.scanline < lines) : (self.scanline += 1) {
+                 self.stepScanline();
+@@ -250,8 +276,20 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                 // scanline 0, so the window matches the NMI-to-NMI period the
+                 // game's logic actually runs in.
+                 if (cfg.profile) {
++                    self.profile_boundaries_this_run +|= 1;
+                     self.polled_latch = self.polled_latch or self.bus.input_polled;
+-                    self.prof.endFrame(self.frame, self.bus.input_polled or self.polled_consumed);
++                    const poll_reads = self.bus.input_poll_count -% self.profile_last_poll_count;
++                    self.prof.endFrameAt(self.frame, poll_reads != 0, self.profile_last_boundary_clock, self.bus.clock, !self.profile_has_boundary);
++                    self.prof.pending.?.input_poll_reads = poll_reads;
++                    self.profile_last_poll_count = self.bus.input_poll_count;
++                    self.profile_last_boundary_clock = self.bus.clock;
++                    self.profile_has_boundary = true;
++                    if (self.profile_reset_after_frame) |f| {
++                        if (self.frame == f) {
++                            self.prof.beginEpoch();
++                            self.profile_reset_after_frame = null;
++                        }
++                    }
+                     self.polled_consumed = false;
+                     self.bus.input_polled = false;
+                 }
+@@ -274,8 +312,10 @@ pub fn Console(comptime cfg: CoreConfig) type {
+             // HDMA: reload the tables at the top of the frame, then inject one
+             // transfer per visible line before the line is drawn so per-line
+             // register effects (scroll, gradients) apply to this scanline.
++            const hdma_start = if (cfg.profile) self.bus.clock else 0;
+             if (line == 0) self.bus.dma.hdmaInit(&self.bus);
+             if (line < self.vblankLine()) self.bus.dma.hdmaRunLine(&self.bus);
++            if (cfg.profile) self.prof.noteDmaCycles(.hdma, self.bus.clock - hdma_start);
+ 
+             if (cfg.accuracy == .fast) self.runLineCpu() else self.runLineCpuAccurate(line);
+ 
+@@ -347,6 +387,8 @@ pub fn Console(comptime cfg: CoreConfig) type {
+             }
+             const pc = (@as(u24, self.cpu.regs.pbr) << 16) | self.cpu.regs.pc;
+             const t0 = self.bus.clock;
++            const gdma0 = self.bus.dma.gdma_master_cycles_total;
++            const stopped = self.cpu.state == .stopped;
+             const waiting = self.cpu.state != .running;
+             // Classify the control transfer this step will make before it
+             // runs. The interrupt test mirrors `Cpu.step`'s own dispatch; the
+@@ -359,7 +401,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+             // interrupt dispatch (or a WAI), so the usage map marks nothing.
+             var op: ?u8 = null;
+             if (!waiting) {
+-                if (self.cpu.nmi_pending) {
++                if (self.cpu.nmi_pending and !self.cpu.nmi_delay) {
+                     kind = .nmi;
+                 } else if (self.cpu.irq_line and (self.cpu.regs.p & CpuFlags.i) == 0) {
+                     kind = .irq;
+@@ -381,9 +423,20 @@ pub fn Console(comptime cfg: CoreConfig) type {
+             self.bus.last_data_read = Bus.no_data_access;
+             self.bus.last_data_write = Bus.no_data_access;
+             self.cpu.step();
++            const elapsed = self.bus.clock -% t0;
++            const gdma = self.bus.dma.gdma_master_cycles_total -% gdma0;
++            // A failed subtraction is observable, never silently clamped into
++            // a convincing CPU percentage. The independent frame delta will
++            // also fail reconciliation when GDMA exceeds this step's time.
++            const cpu_cycles = std.math.sub(u64, elapsed, gdma) catch blk: {
++                self.prof.accounting_errors_frame += 1;
++                break :blk 0;
++            };
++            self.prof.noteDmaCycles(.gdma, gdma);
++            if (stopped) self.prof.stopped_master_cycles_frame += cpu_cycles;
+             self.prof.step(
+                 pc,
+-                self.bus.clock -% t0,
++                cpu_cycles,
+                 waiting,
+                 dataAddr(self.bus.last_data_read),
+                 dataAddr(self.bus.last_data_write),
+@@ -1555,3 +1608,160 @@ test "usage map records opcode, operand, and data flags through a profiled run"
+     // Nothing marked the header or empty space as executed.
+     try std.testing.expectEqual(@as(u8, 0), bytes[0x00_9000]);
+ }
++
++test "evidence: GDMA HDMA and CPU reconcile without changing emulated state" {
++    @setEvalBranchQuota(20000);
++    const alloc = std.testing.allocator;
++    const rom = try buildNmiRom(alloc);
++    defer alloc.free(rom);
++    // One GDMA trigger, then STP. No commercial ROM, input, or external data.
++    @memcpy(rom[0..6], &[_]u8{ 0xA9, 0x01, 0x8D, 0x0B, 0x42, 0xDB });
++    const fast = try alloc.create(FastConsole);
++    defer {
++        fast.cart.deinit(alloc);
++        alloc.destroy(fast);
++    }
++    fast.init(try Cartridge.load(alloc, rom));
++    const measured = try alloc.create(ProfilingConsole);
++    defer {
++        measured.cart.deinit(alloc);
++        alloc.destroy(measured);
++    }
++    measured.init(try Cartridge.load(alloc, rom));
++    const Setup = struct {
++        fn configure(c: anytype) void {
++            c.bus.dma.channels[0] = .{ .a_bank = 0x7E, .a_addr = 0, .count = 4, .b_addr = 0x22 };
++            @memcpy(c.bus.wram.data[0..4], &[_]u8{ 0, 0x7C, 0xE0, 3 });
++            c.bus.dma.channels[1] = .{ .a_bank = 0x7E, .a_addr = 0x100, .b_addr = 0 };
++            c.bus.dma.hdmaen = 2;
++            @memcpy(c.bus.wram.data[0x100..0x103], &[_]u8{ 0x81, 0x0F, 0 });
++        }
++    };
++    Setup.configure(fast);
++    Setup.configure(measured);
++    var previous_end = measured.bus.clock;
++    for (0..2) |i| {
++        fast.runFrame();
++        measured.runFrame();
++        const sample = measured.takeProfile().?;
++        try std.testing.expect(sample.accountingMatches());
++        try std.testing.expectEqual(previous_end, sample.interval_start_master_clock);
++        previous_end = sample.interval_end_master_clock;
++        try std.testing.expectEqual(i == 0, sample.initial_partial);
++        try std.testing.expect(sample.hdma_master_cycles > 0);
++        try std.testing.expectEqual(if (i == 0) @as(u64, 48) else 0, sample.gdma_master_cycles);
++        try std.testing.expect(sample.stopped_master_cycles > 0);
++        try std.testing.expectEqual(sample.stopped_master_cycles, sample.halted_master_cycles);
++        try std.testing.expectEqual(fast.bus.clock, measured.bus.clock);
++        try std.testing.expectEqualDeep(fast.cpu.regs, measured.cpu.regs);
++        try std.testing.expectEqualSlices(u16, fast.framebuffer(), measured.framebuffer());
++    }
++    // The diagnostic fields do not alter saved machine layout or bytes.
++    const n = comptime serialize.byteSize(FastConsole);
++    try std.testing.expectEqual(n, comptime serialize.byteSize(ProfilingConsole));
++    const a = try alloc.alloc(u8, n);
++    defer alloc.free(a);
++    const b = try alloc.alloc(u8, n);
++    defer alloc.free(b);
++    _ = serialize.write(FastConsole, fast, a);
++    _ = serialize.write(ProfilingConsole, measured, b);
++    try std.testing.expectEqualSlices(u8, a, b);
++}
++
++test "evidence: epoch resets at VBlank and preserves the following complete interval" {
++    const alloc = std.testing.allocator;
++    const rom = try buildNmiRom(alloc);
++    defer alloc.free(rom);
++    const con = try alloc.create(ProfilingConsole);
++    defer {
++        con.cart.deinit(alloc);
++        alloc.destroy(con);
++    }
++    con.init(try Cartridge.load(alloc, rom));
++    con.prof.census_on = true;
++    con.profile_reset_after_frame = 0;
++    con.runFrame();
++    const boot = con.takeProfile().?;
++    try std.testing.expect(boot.initial_partial);
++    try std.testing.expect(con.profile_reset_after_frame == null);
++    con.runFrame();
++    const sample = con.takeProfile().?;
++    try std.testing.expect(!sample.initial_partial);
++    try std.testing.expect(sample.accountingMatches());
++    try std.testing.expectEqual(boot.interval_end_master_clock, sample.interval_start_master_clock);
++    try std.testing.expect(sample.elapsed_master_cycles > 350_000);
++    try std.testing.expect(sample.elapsed_master_cycles < 360_000);
++    // The boot-only enable-NMI store at $8002 is absent from the new census.
++    const nmitimen = profile.Census.bucketOf(0x004200).?;
++    try std.testing.expectEqual(@as(u64, 0), con.prof.census.count[0][nmitimen]);
++}
++
++test "evidence: NMI grace instruction is not a fabricated interrupt frame" {
++    const alloc = std.testing.allocator;
++    const rom = try buildNmiRom(alloc);
++    defer alloc.free(rom);
++    const con = try alloc.create(ProfilingConsole);
++    defer {
++        con.cart.deinit(alloc);
++        alloc.destroy(con);
++    }
++    con.init(try Cartridge.load(alloc, rom));
++    con.cpu.setNmi(); // running CPU grants one ordinary instruction
++    try std.testing.expect(con.cpu.nmi_delay);
++    con.stepCpu();
++    try std.testing.expectEqual(@as(u16, 0), con.prof.depth);
++    try std.testing.expectEqual(@as(u16, 0), con.prof.int_depth);
++    con.stepCpu(); // this step really dispatches to the NMI vector
++    try std.testing.expectEqual(@as(u16, 1), con.prof.depth);
++    try std.testing.expectEqual(@as(u16, 1), con.prof.int_depth);
++    try std.testing.expectEqual(profile.RoutineKind.nmi, con.prof.routineInfo(0x8010).?.kind);
++}
++
++test "evidence: a consumed poll latch cannot duplicate an interval observation" {
++    const alloc = std.testing.allocator;
++    const rom = try buildNmiRom(alloc);
++    defer alloc.free(rom);
++    // One visible-period controller read, then STP for every later interval.
++    @memcpy(rom[0..4], &[_]u8{ 0xAD, 0x18, 0x42, 0xDB });
++    const con = try alloc.create(ProfilingConsole);
++    defer {
++        con.cart.deinit(alloc);
++        alloc.destroy(con);
++    }
++    con.init(try Cartridge.load(alloc, rom));
++    con.runFrame();
++    const first = con.takeProfile().?;
++    try std.testing.expect(!first.lag);
++    try std.testing.expectEqual(@as(u64, 1), first.input_poll_reads);
++    // Exactly what the per-poll movie feed does between runFrame calls.
++    try std.testing.expect(con.takeInputPolled());
++    con.runFrame();
++    const second = con.takeProfile().?;
++    try std.testing.expect(second.lag);
++    try std.testing.expectEqual(@as(u64, 0), second.input_poll_reads);
++    _ = con.takeInputPolled();
++    con.runFrame();
++    const third = con.takeProfile().?;
++    try std.testing.expect(third.lag);
++    try std.testing.expectEqual(@as(u64, 0), third.input_poll_reads);
++}
++
++test "evidence: an overscan switch exposes duplicate VBlank closure" {
++    const alloc = std.testing.allocator;
++    const rom = try buildNmiRom(alloc);
++    defer alloc.free(rom);
++    // The NMI starts after the 224-line boundary, then moves VBlank to 239
++    // lines. Upstream scheduling closes twice; the observer must flag it.
++    @memcpy(rom[0x10..0x16], &[_]u8{ 0xA9, 0x04, 0x8D, 0x33, 0x21, 0x40 });
++    const con = try alloc.create(ProfilingConsole);
++    defer {
++        con.cart.deinit(alloc);
++        alloc.destroy(con);
++    }
++    con.init(try Cartridge.load(alloc, rom));
++    con.runFrame();
++    try std.testing.expectEqual(@as(u8, 2), con.profile_boundaries_this_run);
++    // Timing is not "fixed" by the instrumentation. The report refuses this
++    // capture rather than publishing a reconciled but silently lost interval.
++    try std.testing.expect(con.bus.ppu.overscan());
++}
+diff --git a/src/core/memory/bus.zig b/src/core/memory/bus.zig
+index 6306f89..5a24911 100644
+--- a/src/core/memory/bus.zig
++++ b/src/core/memory/bus.zig
+@@ -52,7 +52,7 @@ pub const Bus = struct {
+     // configuration, set once at startup — it must survive a loadState
+     // (skipped fields keep their in-memory value), so an old save does not
+     // silently turn the option off.
+-    pub const serialize_skip = .{ "page_read", "page_write", "page_speed", "cart", "last_data_read", "last_data_write", "input_polled", "tick_snap", "vector_pull", "coproc_irq_line", "auto_fastrom", "mmio_writers" };
++    pub const serialize_skip = .{ "page_read", "page_write", "page_speed", "cart", "last_data_read", "last_data_write", "input_polled", "input_poll_count", "tick_snap", "vector_pull", "coproc_irq_line", "auto_fastrom", "mmio_writers" };
+ 
+     /// `last_data_read`/`last_data_write` when there has been none since they
+     /// were cleared. Out of u24 range, so it cannot collide with a real address.
+@@ -195,6 +195,9 @@ pub const Bus = struct {
+     /// frame in which it stays false is a frame the main loop never came around:
+     /// a dropped frame. Diagnostic only; nothing in the core reads it.
+     input_polled: bool,
++    /// Independent monotonic observation; feed latch consumption cannot move
++    /// a controller-register read into another VBlank interval.
++    input_poll_count: u64,
+     /// The LAP tick: set when the game's own lap counter (`lap_cell`, a
+     /// low-WRAM address at any of its homes) is written. A game that polls
+     /// the pad every NMI, lag frames included, ticks per FRAME on its
+@@ -290,6 +293,7 @@ pub const Bus = struct {
+         self.last_data_read = no_data_access;
+         self.last_data_write = no_data_access;
+         self.input_polled = false;
++        self.input_poll_count = 0;
+         self.lap_polled = false;
+         // Both arrays are serialized (they are not in `serialize_skip`), so
+         // they must start defined: a Console is `undefined` heap memory
+@@ -601,6 +605,7 @@ pub const Bus = struct {
+     /// behavioral verifier only — the once-per-frame tick snapshot.
+     inline fn notePoll(self: *Bus) void {
+         self.input_polled = true;
++        self.input_poll_count +%= 1;
+         if (diag and wdc65816.lap_cell == 0) self.tickSnap();
+     }
+ 
+diff --git a/src/core/memory/dma.zig b/src/core/memory/dma.zig
+index 387c107..528008f 100644
+--- a/src/core/memory/dma.zig
++++ b/src/core/memory/dma.zig
+@@ -113,8 +113,10 @@ pub const Dma = struct {
+     last_gdma_mask: u8,
+     last_gdma_src: [8]u24,
+     last_gdma_len: [8]u32,
++    /// Observer only, excluded from save states and never used for timing.
++    gdma_master_cycles_total: u64,
+ 
+-    pub const serialize_skip = .{ "last_gdma_mask", "last_gdma_src", "last_gdma_len" };
++    pub const serialize_skip = .{ "last_gdma_mask", "last_gdma_src", "last_gdma_len", "gdma_master_cycles_total" };
+ 
+     pub const init: Dma = .{
+         .channels = [_]Channel{.{}} ** 8,
+@@ -122,6 +124,7 @@ pub const Dma = struct {
+         .last_gdma_mask = 0,
+         .last_gdma_src = @splat(0),
+         .last_gdma_len = @splat(0),
++        .gdma_master_cycles_total = 0,
+     };
+ 
+     /// One channel's arming, as the analyser reports it.
+@@ -245,6 +248,7 @@ pub const Dma = struct {
+         }
+         // Replace the bus accessors' per-access charge with the fixed DMA cost.
+         bus.clock = start + cost;
++        self.gdma_master_cycles_total +%= cost;
+     }
+ 
+     /// Hardware forbids the DMA unit's A-bus side from touching the B-bus
+diff --git a/src/core/profile.zig b/src/core/profile.zig
+index 4d49f37..7a89719 100644
+--- a/src/core/profile.zig
++++ b/src/core/profile.zig
+@@ -371,6 +371,22 @@ pub const max_iter_instrs: u32 = 128;
+ /// One frame's budget, sampled at the vblank boundary — the game's deadline.
+ pub const FrameSample = struct {
+     frame: u64,
++    /// Direct physical counters. CPU includes halts and inferred spins, but
++    /// excludes GDMA/HDMA. Halt/stopped are subsets, never extra buckets.
++    cpu_master_cycles: u64 = 0,
++    halted_master_cycles: u64 = 0,
++    stopped_master_cycles: u64 = 0,
++    gdma_master_cycles: u64 = 0,
++    hdma_master_cycles: u64 = 0,
++    /// Console supplies the independent bus-clock delta at VBlank. Direct
++    /// synthetic Profiler callers have only their accounted-cycle sum.
++    elapsed_master_cycles: u64 = 0,
++    interval_start_master_clock: u64 = 0,
++    interval_end_master_clock: u64 = 0,
++    initial_partial: bool = false,
++    accounting_errors: u32 = 0,
++    input_poll_reads: u64 = 0,
++
+     /// Master cycles spent doing work: everything that is not waiting.
+     work: u64,
+     /// Master cycles spent waiting: `WAI`, or a loop that changed nothing.
+@@ -386,6 +402,14 @@ pub const FrameSample = struct {
+     int_work: u64 = 0,
+     main_work: u64 = 0,
+ 
++    pub fn accountedMasterCycles(self: FrameSample) u64 {
++        return self.cpu_master_cycles + self.gdma_master_cycles + self.hdma_master_cycles;
++    }
++
++    pub fn accountingMatches(self: FrameSample) bool {
++        return self.accounting_errors == 0 and self.accountedMasterCycles() == self.elapsed_master_cycles;
++    }
++
+     /// Fraction of the frame spent working, 0..1. The headline number: a game
+     /// that never approaches 1.0 is not a candidate for a faster CPU.
+     pub fn utilisation(self: FrameSample) f64 {
+@@ -463,6 +487,10 @@ pub const Routine = struct {
+     kind: RoutineKind,
+     /// Times it was entered (calls + interrupt dispatches).
+     calls: u64,
++    /// Calls already active at a measurement epoch boundary, not new entries.
++    epoch_carried_calls: u64 = 0,
++    epoch_carried_int_entries: u64 = 0,
++    epoch_carried_rtl_calls: u64 = 0,
+     /// Of the calls, those made with a 3-byte frame (JSL): the routine's
+     /// return shape, which a split's replay stub has to match.
+     rtl_calls: u64,
+@@ -520,6 +548,14 @@ pub const Routine = struct {
+ 
+     pub const empty: u32 = 0xFFFF_FFFF;
+ 
++    pub fn mostlyInterruptContext(self: *const Routine) bool {
++        return (self.int_entries + self.epoch_carried_int_entries) * 2 > self.calls + self.epoch_carried_calls;
++    }
++
++    pub fn mostlyLongReturn(self: *const Routine) bool {
++        return (self.rtl_calls + self.epoch_carried_rtl_calls) * 2 > self.calls + self.epoch_carried_calls;
++    }
++
+     /// Record a WRAM access at linear offset `off` (0..$1FFFF). Cheap after
+     /// the exact set caps out: just the page bit, no scan.
+     fn noteWram(self: *Routine, off: u32) void {
+@@ -646,6 +682,15 @@ pub const Profiler = struct {
+     // --- accumulators for the frame in progress -------------------------------
+     work: u64,
+     idle: u64,
++    cpu_master_cycles_frame: u64 = 0,
++    halted_master_cycles_frame: u64 = 0,
++    stopped_master_cycles_frame: u64 = 0,
++    gdma_master_cycles_frame: u64 = 0,
++    hdma_master_cycles_frame: u64 = 0,
++    accounting_errors_frame: u32 = 0,
++    /// Active calls crossing the epoch boundary, preserved without inventing
++    /// fresh entries. Their inclusive duration starts at the epoch boundary.
++    epoch_open_calls: u16 = 0,
+ 
+     /// The frame just closed at a vblank boundary, waiting to be collected.
+     pending: ?FrameSample,
+@@ -721,6 +766,7 @@ pub const Profiler = struct {
+         /// This frame was pushed by an interrupt dispatch — everything above
+         /// it runs in interrupt context.
+         is_int: bool = false,
++        is_long_call: bool = false,
+     };
+ 
+     pub const LedgerEntry = struct {
+@@ -809,6 +855,55 @@ pub const Profiler = struct {
+         .memsel_overflow = false,
+     };
+ 
++    /// Start a sampled epoch without resetting the emulated machine. Keep
++    /// the live call stack's identity/context, but no boot heat or footprint.
++    /// Relearn loops so no pre-epoch staged cycles leak into the capture.
++    pub fn beginEpoch(self: *Profiler) void {
++        const OpenCall = struct {
++            frame: StackFrame,
++            entry: u24,
++            kind: RoutineKind,
++            entry_d: u16,
++            d_seen: bool,
++            d_varies: bool,
++        };
++        var open: [call_stack_max]OpenCall = undefined;
++        const depth = self.depth;
++        for (self.stack[0..depth], 0..) |f, i| {
++            const r = &self.routines[f.slot];
++            open[i] = .{ .frame = f, .entry = @intCast(r.entry), .kind = r.kind, .entry_d = r.entry_d, .d_seen = r.d_seen, .d_varies = r.d_varies };
++        }
++        const pending = self.pending;
++        const census_on = self.census_on;
++        self.* = .init;
++        self.pending = pending;
++        self.census_on = census_on;
++        self.epoch_open_calls = depth;
++        for (open[0..depth]) |o| {
++            const slot = self.routineSlot(o.entry).?;
++            const r = &self.routines[slot];
++            r.kind = o.kind;
++            r.entry_d = o.entry_d;
++            r.d_seen = o.d_seen;
++            r.d_varies = o.d_varies;
++            r.on_stack += 1;
++            r.epoch_carried_calls += 1;
++            if (o.frame.is_int) self.int_depth += 1;
++            if (self.int_depth > 0) r.epoch_carried_int_entries += 1;
++            if (o.frame.is_long_call) r.epoch_carried_rtl_calls += 1;
++            self.stack[self.depth] = .{ .slot = slot, .sp_pre = o.frame.sp_pre, .observed_at = 0, .is_int = o.frame.is_int, .is_long_call = o.frame.is_long_call };
++            self.depth += 1;
++        }
++    }
++
++    /// DMA consumes the same master timeline, but is not CPU execution.
++    pub fn noteDmaCycles(self: *Profiler, kind: DmaKind, cycles: u64) void {
++        switch (kind) {
++            .gdma => self.gdma_master_cycles_frame += cycles,
++            .hdma => self.hdma_master_cycles_frame += cycles,
++        }
++    }
++
+     /// Account for one retired instruction.
+     ///
+     ///   pc      program counter (pbr:pc) at the instruction's first fetch
+@@ -828,6 +923,8 @@ pub const Profiler = struct {
+     ) void {
+         self.pages[pc >> 8] += cycles;
+         self.observed += cycles;
++        self.cpu_master_cycles_frame += cycles;
++        if (waiting) self.halted_master_cycles_frame += cycles;
+ 
+         // MEMSEL stores, for the FastROM generator. Checked against the raw
+         // write address so it works whichever bank mirror the store used.
+@@ -1033,7 +1130,7 @@ pub const Profiler = struct {
+                 // and interrupted into keeps whichever it was seen as first.
+                 if (self.depth > 0) {
+                     const r = &self.routines[self.stack[self.depth - 1].slot];
+-                    if (r.calls == 1) r.kind = if (ev.kind == .nmi) .nmi else .irq;
++                    if (r.calls + r.epoch_carried_calls == 1) r.kind = if (ev.kind == .nmi) .nmi else .irq;
+                 }
+             },
+             .ret => {
+@@ -1074,7 +1171,7 @@ pub const Profiler = struct {
+         if (!is_int and sp_pre -% sp_after == 3) r.rtl_calls += 1;
+         if (self.int_depth > 0) r.int_entries += 1;
+         r.on_stack += 1;
+-        self.stack[self.depth] = .{ .slot = slot, .sp_pre = sp_pre, .observed_at = self.observed, .is_int = is_int };
++        self.stack[self.depth] = .{ .slot = slot, .sp_pre = sp_pre, .observed_at = self.observed, .is_int = is_int, .is_long_call = !is_int and sp_pre -% sp_after == 3 };
+         self.depth += 1;
+     }
+ 
+@@ -1299,7 +1396,20 @@ pub const Profiler = struct {
+             .lag = !polled,
+             .int_work = self.int_work_frame,
+             .main_work = self.main_work_frame,
++            .cpu_master_cycles = self.cpu_master_cycles_frame,
++            .halted_master_cycles = self.halted_master_cycles_frame,
++            .stopped_master_cycles = self.stopped_master_cycles_frame,
++            .gdma_master_cycles = self.gdma_master_cycles_frame,
++            .hdma_master_cycles = self.hdma_master_cycles_frame,
++            .elapsed_master_cycles = self.cpu_master_cycles_frame + self.gdma_master_cycles_frame + self.hdma_master_cycles_frame,
++            .accounting_errors = self.accounting_errors_frame,
+         };
++        self.cpu_master_cycles_frame = 0;
++        self.halted_master_cycles_frame = 0;
++        self.stopped_master_cycles_frame = 0;
++        self.gdma_master_cycles_frame = 0;
++        self.hdma_master_cycles_frame = 0;
++        self.accounting_errors_frame = 0;
+         self.int_work_frame = 0;
+         self.main_work_frame = 0;
+         self.total_work += self.work;
+@@ -1320,6 +1430,22 @@ pub const Profiler = struct {
+         self.waiting_frame = 0;
+     }
+ 
++    /// Close against the independently observed bus clock. Instructions and
++    /// GDMA are atomic in this core, so boundaries can include overshoot;
++    /// these timestamps describe the measured interval rather than inventing
++    /// an exact nominal scanline deadline.
++    pub fn endFrameAt(self: *Profiler, frame: u64, polled: bool, start: u64, end: u64, initial_partial: bool) void {
++        self.endFrame(frame, polled);
++        const sample = &self.pending.?;
++        sample.interval_start_master_clock = start;
++        sample.interval_end_master_clock = end;
++        sample.initial_partial = initial_partial;
++        if (end < start) {
++            sample.accounting_errors += 1;
++            sample.elapsed_master_cycles = 0;
++        } else sample.elapsed_master_cycles = end - start;
++    }
++
+     /// Collect the frame closed by the last `endFrame`, if any.
+     pub fn take(self: *Profiler) ?FrameSample {
+         defer self.pending = null;
+@@ -1465,7 +1591,8 @@ pub const Summary = struct {
+     /// first dropped frame, run length), so a 0.1% verdict can be placed
+     /// in the take — a boss burst and a transition are different findings.
+     slow_runs: [768]SlowRun = [_]SlowRun{.{ .start = 0, .len = 0 }} ** 768,
+-    n_slow_runs: u8 = 0,
++    n_slow_runs: u16 = 0,
++    slow_runs_truncated: bool = false,
+     /// Lag in short runs: genuine frame-rate slowdown. This is the number the
+     /// verdict is based on. See `stall_run_max`.
+     slow_frames: u64,
+@@ -1605,7 +1732,7 @@ pub fn assessConversion(prof: *const Profiler, verdict: Verdict) Conversion {
+         if (out.n == conversion_set_max) break;
+         set[out.n] = slot;
+         out.entries[out.n] = @intCast(prof.routines[slot].entry);
+-        out.entry_int[out.n] = prof.routines[slot].int_entries * 2 > prof.routines[slot].calls;
++        out.entry_int[out.n] = prof.routines[slot].mostlyInterruptContext();
+         out.entry_slow[out.n] = prof.routines[slot].slow_cycles;
+         out.n += 1;
+         cum += prof.routines[slot].slow_cycles;
+@@ -2034,7 +2161,8 @@ pub fn summarise(samples: []const FrameSample, util_scratch: []f64) Summary {
+ 
+     // Second pass: place the short runs.
+     var slow_runs: [768]SlowRun = [_]SlowRun{.{ .start = 0, .len = 0 }} ** 768;
+-    var n_slow_runs: u8 = 0;
++    var n_slow_runs: u16 = 0;
++    var slow_runs_truncated = false;
+     {
+         var r: u32 = 0;
+         var r_start: u64 = 0;
+@@ -2044,9 +2172,11 @@ pub fn summarise(samples: []const FrameSample, util_scratch: []f64) Summary {
+                 r += 1;
+             }
+             if (!s.lag or i + 1 == samples.len) {
+-                if (r != 0 and r <= stall_run_max and n_slow_runs < slow_runs.len) {
+-                    slow_runs[n_slow_runs] = .{ .start = r_start, .len = r };
+-                    n_slow_runs += 1;
++                if (r != 0 and r <= stall_run_max) {
++                    if (n_slow_runs < slow_runs.len) {
++                        slow_runs[n_slow_runs] = .{ .start = r_start, .len = r };
++                        n_slow_runs += 1;
++                    } else slow_runs_truncated = true;
+                 }
+                 r = 0;
+             }
+@@ -2058,6 +2188,7 @@ pub fn summarise(samples: []const FrameSample, util_scratch: []f64) Summary {
+         .lag_frames = lag_frames,
+         .slow_runs = slow_runs,
+         .n_slow_runs = n_slow_runs,
++        .slow_runs_truncated = slow_runs_truncated,
+         .slow_frames = slow_frames,
+         .stall_frames = stall_frames,
+         .stalls = stalls,
+@@ -3153,3 +3284,91 @@ test "plan: sharing with resident code is flagged; no plan without a verdict" {
+     try std.testing.expect(!no_plan.viable);
+     try std.testing.expectEqual(@as(usize, 0), no_plan.n);
+ }
++
++test "evidence: short lag-run storage handles 256, capacity, and truncation" {
++    var samples: [1600]FrameSample = undefined;
++    var scratch: [1600]f64 = undefined;
++    for (&samples, 0..) |*s, i| s.* = .{ .frame = i, .work = 10, .idle = 90, .lag = i % 2 == 0 };
++    const former_overflow = summarise(samples[0..512], &scratch);
++    try std.testing.expectEqual(@as(u16, 256), former_overflow.n_slow_runs);
++    try std.testing.expect(!former_overflow.slow_runs_truncated);
++    const full = summarise(samples[0..1536], &scratch);
++    try std.testing.expectEqual(@as(u16, 768), full.n_slow_runs);
++    try std.testing.expect(!full.slow_runs_truncated);
++    const truncated = summarise(&samples, &scratch);
++    try std.testing.expectEqual(@as(u16, 768), truncated.n_slow_runs);
++    try std.testing.expect(truncated.slow_runs_truncated);
++    try std.testing.expectEqual(@as(u64, 800), truncated.slow_frames);
++}
++
++test "evidence: physical CPU DMA buckets reconcile independently of heuristic settlement" {
++    var p: Profiler = .init;
++    p.step(0x8000, 10, false, null, null, .{});
++    p.step(0x8001, 6, true, null, null, .{});
++    p.noteDmaCycles(.gdma, 100);
++    p.noteDmaCycles(.hdma, 8);
++    p.endFrameAt(0, true, 1000, 1124, true);
++    const s = p.take().?;
++    try std.testing.expectEqual(@as(u64, 16), s.cpu_master_cycles);
++    try std.testing.expectEqual(@as(u64, 6), s.halted_master_cycles);
++    try std.testing.expectEqual(@as(u64, 100), s.gdma_master_cycles);
++    try std.testing.expectEqual(@as(u64, 8), s.hdma_master_cycles);
++    try std.testing.expect(s.accountingMatches());
++    try std.testing.expect(s.initial_partial);
++    try std.testing.expectEqual(@as(u64, 10), s.work);
++    try std.testing.expectEqual(@as(u64, 6), s.idle);
++    p.endFrameAt(1, true, 1124, 1130, false); // unobserved time must not disappear
++    try std.testing.expect(!p.take().?.accountingMatches());
++    p.endFrameAt(2, true, 1200, 1190, false); // no unsigned underflow
++    const reversed = p.take().?;
++    try std.testing.expectEqual(@as(u32, 1), reversed.accounting_errors);
++    try std.testing.expect(!reversed.accountingMatches());
++}
++
++test "evidence: pending loops cannot hide physical execution at a boundary" {
++    var t: Trace = .{};
++    // Register-only work and a spin have identical address-only observations.
++    // Preserve that ambiguity rather than calling this guaranteed headroom.
++    for (0..200) |_| {
++        t.run(0x9000, null, null);
++        t.run(0x9001, null, null);
++    }
++    t.p.endFrameAt(0, true, 0, 400 * Trace.cyc, false);
++    const s = t.p.take().?;
++    try std.testing.expect(s.idle > s.work); // demonstrates the heuristic's limitation
++    try std.testing.expectEqual(@as(u64, 400 * Trace.cyc), s.cpu_master_cycles);
++    try std.testing.expect(s.accountingMatches());
++}
++
++test "evidence: a new epoch removes boot heat and keeps live call context" {
++    var t: Trace = .{};
++    t.p.census_on = true;
++    t.call(0x8000, 0x9000, 0x1FF);
++    t.run(0x9000, 0x7E2000, null);
++    t.interrupt(0x9003, 0xA000, 0x1FD, .nmi);
++    t.run(0xA000, 0x2140, null);
++    t.p.noteDmaCycles(.gdma, 99);
++    t.p.beginEpoch();
++    try std.testing.expectEqual(@as(u16, 2), t.p.depth);
++    try std.testing.expectEqual(@as(u16, 1), t.p.int_depth);
++    try std.testing.expectEqual(@as(u16, 2), t.p.epoch_open_calls);
++    try std.testing.expect(t.p.census_on);
++    try std.testing.expectEqual(@as(u64, 0), t.p.observed);
++    try std.testing.expectEqual(@as(u16, 0), t.routine(0x9000).n_wram_addrs);
++    try std.testing.expectEqual(@as(u64, 0), t.routine(0xA000).calls);
++    try std.testing.expectEqual(@as(u64, 1), t.routine(0xA000).epoch_carried_calls);
++    try std.testing.expect(t.routine(0xA000).mostlyInterruptContext());
++    t.run(0xA004, 0x2141, null);
++    t.ret(0xA005, 0x1FD);
++    t.run(0x9004, null, null);
++    t.ret(0x9005, 0x1FF);
++    t.p.endFrameAt(2, true, 100, 100 + 4 * Trace.cyc, false);
++    const s = t.p.take().?;
++    try std.testing.expect(s.accountingMatches());
++    try std.testing.expectEqual(@as(u64, 0), s.gdma_master_cycles);
++    try std.testing.expectEqual(@as(u64, 2 * Trace.cyc), s.int_work);
++    try std.testing.expectEqual(@as(u64, 2 * Trace.cyc), s.main_work);
++    try std.testing.expectEqual(@as(u16, 0), t.p.depth);
++    try std.testing.expectEqual(@as(u64, 2 * Trace.cyc), t.routine(0xA000).incl_cycles);
++    try std.testing.expect(t.p.attributionBalanced());
++}
+diff --git a/src/frontends/headless/cli/args.zig b/src/frontends/headless/cli/args.zig
+index dbf5bba..094ff07 100644
+--- a/src/frontends/headless/cli/args.zig
++++ b/src/frontends/headless/cli/args.zig
+@@ -39,6 +39,9 @@ pub const Args = struct {
+     /// by patches/fastrom-compat.zon: `broken` refuses, unknown warns.
+     auto_fastrom: bool = false,
+     sa1_report: bool = false,
++    /// Versioned JSON observations, with no CPU-causality or SA-1 verdict.
++    /// Implies the profiling path and JSON output.
++    bottleneck_report: bool = false,
+     /// Frames to run before the profiler starts counting. Boot is not gameplay:
+     /// the game is decompressing, clearing RAM, and handshaking with the APU,
+     /// and none of that is representative of the frame budget in play.
+@@ -346,10 +349,12 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+     // process arena.
+     // The invocation, verbatim, before anything consumes it.
+     var cmd: std.array_list.Managed(u8) = .init(gpa);
++    var evidence_mode = false;
+     {
+         var cit = try util.argIterator(init, gpa);
+         var first = true;
+         while (cit.next()) |a| {
++            if (std.mem.eql(u8, a, "--bottleneck-report")) evidence_mode = true;
+             if (!first) try cmd.append(' ');
+             first = false;
+             const quote = std.mem.indexOfAny(u8, a, " \t\"") != null;
+@@ -362,6 +367,11 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+     var out: Args = .{ .rom = undefined, .cmdline = cmd.items };
+     var rom: ?[]const u8 = null;
+     while (it.next()) |a| {
++        // Restrict this deliberately small report to implemented capture
++        // settings. Diagnostic/generator options otherwise mutate globals or
++        // get silently ignored by the early report return in main.
++        if (evidence_mode and std.mem.startsWith(u8, a, "--") and !evidenceOption(a))
++            return error.BottleneckReportConflict;
+         if (std.mem.eql(u8, a, "--frames")) {
+             const v = it.next() orelse return error.MissingValue;
+             out.frames = try std.fmt.parseInt(u32, v, 10);
+@@ -396,6 +406,8 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+             out.save_patched = it.next() orelse return error.MissingValue;
+         } else if (std.mem.eql(u8, a, "--sa1-report")) {
+             out.sa1_report = true;
++        } else if (std.mem.eql(u8, a, "--bottleneck-report")) {
++            out.bottleneck_report = true;
+         } else if (std.mem.eql(u8, a, "--json")) {
+             out.json = true;
+         } else if (std.mem.eql(u8, a, "--hot")) {
+@@ -684,6 +696,7 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+         } else return error.TooManyArgs;
+     }
+     out.rom = rom orelse return error.NoRom;
++    try validateReportArgs(&out);
+     if (out.wide != 0) {
+         if (out.accuracy == .accurate) return error.WideNeedsFast;
+         if (out.wide > core.ppu.wide_margin_max) return error.WideTooBig;
+@@ -698,3 +711,51 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+     if (out.call_graph_out != null and !out.sa1_report) return error.UsageNeedsReport;
+     return out;
+ }
++
++fn evidenceOption(a: []const u8) bool {
++    const supported = [_][]const u8{
++        "--bottleneck-report", "--sa1-report",   "--json",      "--frames",   "--skip",
++        "--movie",             "--state",        "--srm",       "--patch",    "--auto-patch",
++        "--patch-dir",         "--auto-fastrom", "--usage-map", "--accurate", "--region",
++    };
++    for (supported) |option| if (std.mem.eql(u8, a, option)) return true;
++    return false;
++}
++
++fn validateReportArgs(args: *Args) !void {
++    if (args.bottleneck_report) {
++        args.sa1_report = true;
++        args.json = true;
++        if (args.n_movies > 1) return error.BottleneckReportConflict;
++    }
++    if (args.sa1_report and (args.accuracy != .fast or args.region != .auto))
++        return error.ReportTimingUnsupported;
++}
++
++test "bottleneck report implies the JSON profiling path and retains legacy mode" {
++    var evidence: Args = .{ .rom = "fixture.sfc", .bottleneck_report = true, .frames = 12 };
++    try validateReportArgs(&evidence);
++    try std.testing.expect(evidence.sa1_report and evidence.json);
++    try std.testing.expectEqual(@as(?u32, 12), evidence.frames);
++    evidence.frames = 0;
++    try validateReportArgs(&evidence);
++    try std.testing.expectEqual(@as(?u32, 0), evidence.frames);
++    var legacy: Args = .{ .rom = "fixture.sfc", .sa1_report = true };
++    try validateReportArgs(&legacy);
++    try std.testing.expect(!legacy.bottleneck_report and !legacy.json);
++}
++
++test "report refuses silently unsupported timing and evidence modifiers" {
++    var accurate: Args = .{ .rom = "fixture.sfc", .sa1_report = true, .accuracy = .accurate };
++    try std.testing.expectError(error.ReportTimingUnsupported, validateReportArgs(&accurate));
++    var region: Args = .{ .rom = "fixture.sfc", .bottleneck_report = true, .region = .pal };
++    try std.testing.expectError(error.ReportTimingUnsupported, validateReportArgs(&region));
++    var movies: Args = .{ .rom = "fixture.sfc", .bottleneck_report = true, .n_movies = 2 };
++    try std.testing.expectError(error.BottleneckReportConflict, validateReportArgs(&movies));
++    try std.testing.expect(evidenceOption("--movie"));
++    try std.testing.expect(evidenceOption("--bottleneck-report"));
++    try std.testing.expect(!evidenceOption("--gen-sa1-patch"));
++    try std.testing.expect(!evidenceOption("--ref-overclock"));
++    try std.testing.expect(!evidenceOption("--routines"));
++    try std.testing.expect(!evidenceOption("--movie-ignore-crc"));
++}
+diff --git a/src/frontends/headless/cli/report.zig b/src/frontends/headless/cli/report.zig
+index c39faed..495ea68 100644
+--- a/src/frontends/headless/cli/report.zig
++++ b/src/frontends/headless/cli/report.zig
+@@ -566,7 +566,7 @@ pub fn printOffloadCensus(out: *std.Io.Writer, samples: []const profile.FrameSam
+     if (n_ents != 0) {
+         try out.print("    split IO routines (main-loop routines touching hardware; :d = has reads, :l = JSL-called):\n", .{});
+         for (ents[0..n_ents], 0..) |e, k| {
+-            const rtl = if (prof.routineInfo(e)) |r| r.rtl_calls * 2 > r.calls else false;
++            const rtl = if (prof.routineInfo(e)) |r| r.mostlyLongReturn() else false;
+             // Deferred when the routine READS hardware (a handshake) or WRITES
+             // WRAM (a body run on both CPUs would advance that state twice).
+             const wram_w = if (prof.routineInfo(e)) |r| r.writes_wram else false;
+@@ -600,14 +600,412 @@ pub fn printOffloadCensus(out: *std.Io.Writer, samples: []const profile.FrameSam
+     }
+ }
+ 
++/// Identity of the audited upstream base, not a claim that this evidence
++/// collector is identical to the upstream checkout.
++const evidence_source_base_sha = "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843";
++const evidence_schema_version: u32 = 1;
++
++const CaptureMetadata = struct {
++    initial_frame: u64,
++    initial_master_clock: u64,
++    initial_scanline: u32,
++    initial_state_sha256: [64]u8,
++    sample_limit: u32,
++    frames_run: u64,
++    movie_entries_consumed: usize,
++    movie_input_complete: bool,
++    movie_tail_complete: bool,
++};
++
++const CycleBuckets = struct {
++    cpu_master_cycles: u64 = 0,
++    gdma_master_cycles: u64 = 0,
++    hdma_master_cycles: u64 = 0,
++    elapsed_master_cycles: u64 = 0,
++    /// Subsets of CPU time; never add these to the exclusive buckets.
++    halted_master_cycles: u64 = 0,
++    stopped_master_cycles: u64 = 0,
++};
++
++const HeuristicAnnotations = struct {
++    work_master_cycles: u64,
++    idle_master_cycles: u64,
++    interrupt_work_master_cycles: u64,
++    main_work_master_cycles: u64,
++};
++
++const EvidenceFrame = struct {
++    sample_index: usize,
++    emulated_frame_index: u64,
++    interval_start_master_clock: u64,
++    interval_end_master_clock: u64,
++    initial_partial: bool,
++    input_poll_reads: u64,
++    input_poll_observed: bool,
++    measured: CycleBuckets,
++    accounting_residual_master_cycles: i128,
++    accounting_matches: bool,
++    accounting_errors: u32,
++    heuristic_annotations: HeuristicAnnotations,
++};
++
++const PollEvidence = enum {
++    no_samples,
++    no_input_poll_signal,
++    input_poll_gaps_observed,
++    input_poll_every_sampled_interval,
++};
++
++fn classifyPollEvidence(samples: []const profile.FrameSample) PollEvidence {
++    if (samples.len == 0) return .no_samples;
++    var polled: usize = 0;
++    for (samples) |s| if (s.input_poll_reads != 0) {
++        polled += 1;
++    };
++    if (polled == 0) return .no_input_poll_signal;
++    if (polled != samples.len) return .input_poll_gaps_observed;
++    return .input_poll_every_sampled_interval;
++}
++
++fn sha256Hex(bytes: []const u8) [64]u8 {
++    var digest: [32]u8 = undefined;
++    std.crypto.hash.sha2.Sha256.hash(bytes, &digest, .{});
++    const digits = "0123456789abcdef";
++    var hex: [64]u8 = undefined;
++    for (digest, 0..) |b, i| {
++        hex[i * 2] = digits[b >> 4];
++        hex[i * 2 + 1] = digits[b & 15];
++    }
++    return hex;
++}
++
++/// Exclusive end in runFrame calls, known only after the last entry is
++/// consumed. A per-poll safety budget is a cap, never an EOF substitute.
++fn movieEnd(mov: ?util.movie.Movie, input_done: bool, frames_run: u64) ?u64 {
++    const m = mov orelse return null;
++    if (!input_done) return null;
++    return frames_run + if (m.per_poll) @as(u64, m.tail_frames) else 0;
++}
++
++fn captureRunLimit(skip: u32, sample_limit: u32) u64 {
++    // --frames 0 is an explicitly empty capture. Do not run a warm-up
++    // whose samples will all be discarded; still emit metadata + unknown.
++    return if (sample_limit == 0) 0 else @as(u64, skip) + sample_limit;
++}
++
++fn captureContinues(frames_run: u64, run_limit: u64, movie_end: ?u64) bool {
++    return frames_run < run_limit and (movie_end == null or frames_run < movie_end.?);
++}
++
++fn validateEvidenceMovie(mov: ?util.movie.Movie) !void {
++    if (mov) |m| if (m.lap_cell != 0) return error.UnvalidatedPerLapMovie;
++}
++
++fn validateReportStart(scanline: u32) !void {
++    if (scanline != 0) return error.MidFrameReportStart;
++}
++
++fn validateReportBoundaries(count: u8) !void {
++    if (count != 1) return error.UnsupportedReportBoundaries;
++}
++
++fn writeBottleneckReport(
++    gpa: std.mem.Allocator,
++    out: *std.Io.Writer,
++    args: Args,
++    con: *const core.ProfilingConsole,
++    mov: ?util.movie.Movie,
++    samples: []const profile.FrameSample,
++    capture: CaptureMetadata,
++) !void {
++    const frames = try gpa.alloc(EvidenceFrame, samples.len);
++    defer gpa.free(frames);
++    var totals: CycleBuckets = .{};
++    var accounting_errors: u64 = 0;
++    var mismatched_intervals: usize = 0;
++    var initial_partial_intervals: usize = 0;
++    var no_poll_intervals: usize = 0;
++    var input_poll_reads: u64 = 0;
++    var no_poll_runs: usize = 0;
++    var gap: usize = 0;
++    var longest_gap: usize = 0;
++    for (samples, frames, 0..) |s, *frame, i| {
++        const buckets: CycleBuckets = .{
++            .cpu_master_cycles = s.cpu_master_cycles,
++            .gdma_master_cycles = s.gdma_master_cycles,
++            .hdma_master_cycles = s.hdma_master_cycles,
++            .elapsed_master_cycles = s.elapsed_master_cycles,
++            .halted_master_cycles = s.halted_master_cycles,
++            .stopped_master_cycles = s.stopped_master_cycles,
++        };
++        const accounted: i128 = @as(i128, s.cpu_master_cycles) + s.gdma_master_cycles + s.hdma_master_cycles;
++        const residual: i128 = @as(i128, s.elapsed_master_cycles) - accounted;
++        const matches = residual == 0 and s.accounting_errors == 0;
++        frame.* = .{
++            .sample_index = i,
++            .emulated_frame_index = s.frame,
++            .interval_start_master_clock = s.interval_start_master_clock,
++            .interval_end_master_clock = s.interval_end_master_clock,
++            .initial_partial = s.initial_partial,
++            .input_poll_reads = s.input_poll_reads,
++            .input_poll_observed = s.input_poll_reads != 0,
++            .measured = buckets,
++            .accounting_residual_master_cycles = residual,
++            .accounting_matches = matches,
++            .accounting_errors = s.accounting_errors,
++            .heuristic_annotations = .{
++                .work_master_cycles = s.work,
++                .idle_master_cycles = s.idle,
++                .interrupt_work_master_cycles = s.int_work,
++                .main_work_master_cycles = s.main_work,
++            },
++        };
++        inline for (std.meta.fields(CycleBuckets)) |field| {
++            @field(totals, field.name) += @field(buckets, field.name);
++        }
++        accounting_errors += s.accounting_errors;
++        input_poll_reads += s.input_poll_reads;
++        if (!matches) mismatched_intervals += 1;
++        if (s.initial_partial) initial_partial_intervals += 1;
++        if (s.input_poll_reads == 0) {
++            no_poll_intervals += 1;
++            if (gap == 0) no_poll_runs += 1;
++            gap += 1;
++            longest_gap = @max(longest_gap, gap);
++        } else gap = 0;
++    }
++    const rom_sha256 = sha256Hex(con.cart.rom);
++    const master_hz = if (con.region == .pal) core.timing.pal_master_hz else core.timing.ntsc_master_hz;
++    const MovieIdentity = struct {
++        normalized_ymv_sha256: []const u8,
++        identity_scope: []const u8 = "canonical encoded movie including anchor; excludes optional start-save sidecar",
++        input_kind: []const u8,
++        entries: usize,
++        entries_consumed: usize,
++        tail_frames: u32,
++        rom_crc32: u32,
++        core_accuracy_tag: u8,
++        region_tag: u8,
++        lap_cell: u16,
++        anchor_present: bool,
++        start_save_sidecar_sha256: ?[]const u8,
++        end_frame_hash_recorded: bool,
++        end_audio_hash_recorded: bool,
++        input_complete: bool,
++        tail_complete: bool,
++        synchronization: []const u8 = "sync_unverified",
++        synchronization_reason: []const u8 = "Report capture does not compare movie end framebuffer or audio hashes; EOF alone does not verify synchronization.",
++    };
++    var movie_sha256: [64]u8 = undefined;
++    var sidecar_sha256: [64]u8 = undefined;
++    var movie_identity: ?MovieIdentity = null;
++    if (mov) |m| {
++        const encoded = try util.movie.encode(gpa, m);
++        defer gpa.free(encoded);
++        movie_sha256 = sha256Hex(encoded);
++        if (m.start_srm) |save| sidecar_sha256 = sha256Hex(save);
++        movie_identity = .{
++            .normalized_ymv_sha256 = &movie_sha256,
++            .input_kind = if (m.lap_cell != 0) "per_lap" else if (m.per_poll) "per_poll_frame_latch" else "per_frame",
++            .entries = m.frames.len,
++            .entries_consumed = capture.movie_entries_consumed,
++            .tail_frames = m.tail_frames,
++            .rom_crc32 = m.rom_crc,
++            .core_accuracy_tag = m.accuracy,
++            .region_tag = m.region,
++            .lap_cell = m.lap_cell,
++            .anchor_present = m.anchor != null,
++            .start_save_sidecar_sha256 = if (m.start_srm != null) &sidecar_sha256 else null,
++            .end_frame_hash_recorded = m.end_frame_hash != 0,
++            .end_audio_hash_recorded = m.end_audio_hash != 0,
++            .input_complete = capture.movie_input_complete,
++            .tail_complete = capture.movie_tail_complete,
++        };
++    }
++    const initial_source: []const u8 = if (mov != null and mov.?.anchor != null)
++        "movie_anchor"
++    else if (args.state != null)
++        "explicit_save_state"
++    else
++        "power_on";
++    const stop_reason: []const u8 = if (capture.movie_tail_complete)
++        "movie_eof_and_tail"
++    else if (args.frames != null)
++        "requested_frame_cap"
++    else if (mov != null)
++        "movie_safety_budget_exhausted"
++    else
++        "default_frame_cap";
++    const report = .{
++        .schema = "yamabuki.bottleneck-evidence",
++        .schema_version = evidence_schema_version,
++        .source = .{
++            .repository = "https://github.com/oldmachines/yamabuki",
++            .upstream_base_sha = evidence_source_base_sha,
++            .collector_revision = "bottleneck-evidence-v1-experimental-uncommitted",
++            .exact_modified_tree_revision = @as(?[]const u8, null),
++            .modified_from_upstream = true,
++        },
++        .rom = .{
++            .sha256 = @as([]const u8, &rom_sha256),
++            .sha256_scope = "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
++            .crc32 = con.cart.rom_crc,
++            .crc32_scope = "loaded post-patch image after copier-header stripping, before mirror padding",
++            .padded_bytes = con.cart.rom.len,
++            .title = std.mem.trim(u8, &con.cart.header.title, " \x00"),
++            .mapping = @tagName(con.cart.header.mapping),
++            .chip = @tagName(con.cart.chip),
++        },
++        .settings = .{
++            .core = "fast",
++            .region = @tagName(con.region),
++            .master_clock_hz = master_hz,
++            .nominal_full_frame_master_cycles = @as(u64, con.linesPerFrame()) * core.timing.cycles_per_line,
++            .patch_requested = args.patch != null,
++            .auto_patch_requested = args.auto_patch,
++            .auto_fastrom_requested = args.auto_fastrom,
++            .auto_fastrom_enabled = con.bus.auto_fastrom,
++            .cpu_overclock_divisor = con.bus.overclock,
++            .rendering = "enabled",
++        },
++        .initial_state = .{
++            .source = initial_source,
++            .serialized_machine_sha256 = @as([]const u8, &capture.initial_state_sha256),
++            .hash_scope = "effective machine after state, save and movie anchor loading, before input feed",
++            .explicit_state_requested = args.state != null,
++            .explicit_srm_requested = args.srm != null,
++            .emulated_frame_index = capture.initial_frame,
++            .master_clock = capture.initial_master_clock,
++            .scanline = capture.initial_scanline,
++        },
++        .capture = .{
++            .skip_frames_requested = args.skip,
++            .sample_frame_cap = capture.sample_limit,
++            .frame_cap_explicit = args.frames != null,
++            .run_frames_completed = capture.frames_run,
++            .sampled_intervals = samples.len,
++            .sample_frame_cap_reached = samples.len == capture.sample_limit,
++            .skip_completed = capture.frames_run >= args.skip,
++            .stop_reason = stop_reason,
++            .sample_first_emulated_frame = if (samples.len != 0) @as(?u64, samples[0].frame) else null,
++            .sample_last_emulated_frame = if (samples.len != 0) @as(?u64, samples[samples.len - 1].frame) else null,
++            .sample_start_master_clock = if (samples.len != 0) @as(?u64, samples[0].interval_start_master_clock) else null,
++            .sample_end_master_clock = if (samples.len != 0) @as(?u64, samples[samples.len - 1].interval_end_master_clock) else null,
++            .boundary = "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
++            .epoch = "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
++            .coverage = if (args.usage_map_out != null) @as([]const u8, "whole capture including skipped frames; separate from measured epoch") else "not_requested",
++        },
++        .movie = movie_identity,
++        .summary = .{
++            .measured = totals,
++            .observed_seconds = @as(f64, @floatFromInt(totals.elapsed_master_cycles)) / @as(f64, @floatFromInt(master_hz)),
++            .accounting_errors = accounting_errors,
++            .accounting_mismatched_intervals = mismatched_intervals,
++            .accounting_matches_observed_clock = samples.len != 0 and mismatched_intervals == 0,
++            .initial_partial_intervals = initial_partial_intervals,
++            .input_poll_proxy = .{
++                .classification = classifyPollEvidence(samples),
++                .input_poll_reads = input_poll_reads,
++                .intervals_with_poll = samples.len - no_poll_intervals,
++                .intervals_without_poll = no_poll_intervals,
++                .no_poll_runs = no_poll_runs,
++                .longest_no_poll_run = longest_gap,
++                .meaning = "Raw controller-register reads in each measured interval, not unique polls, visible slowdown or game-logic completion.",
++            },
++        },
++        .interpretation = .{
++            .causal_bottleneck = "unknown",
++            .sa1_potential = "unknown",
++            .reasons = [_][]const u8{
++                "Scene labels, game-logic cadence and visible slowdown have not been validated.",
++                "Input polling can continue in interrupts during main-loop overload or be absent by design.",
++                "SA-1 relocation, transfer cost, memory sharing and synchronization feasibility have not been validated.",
++                "No controlled CPU-only counterfactual or calibrated confidence model is included.",
++            },
++        },
++        .measurement_semantics = .{
++            .units = "emulated master cycles, not host CPU time",
++            .exclusive_buckets = "CPU includes running and halted S-CPU time, excludes GDMA; HDMA is measured separately.",
++            .halted_subsets = "halted_master_cycles is a CPU subset; stopped_master_cycles is a halted subset; neither is additive.",
++            .heuristic_annotations = "Work/idle and main/interrupt work are delayed heuristic attribution; not measured per-frame partitions and not additive to exclusive buckets.",
++            .coprocessors = "Only S-CPU and its DMA timing are partitioned; cartridge coprocessor and PPU throughput are not assessed.",
++            .no_poll_runs = "All lengths are retained; no run length is automatically classified as loading, transition or slowdown.",
++            .input_feed = "Per-poll movies use the existing once-per-runFrame poll latch, not an instruction-level input event stream.",
++        },
++        .frames = frames,
++    };
++    try out.print("{f}\n", .{std.json.fmt(report, .{})});
++    try out.flush();
++}
++
++test "evidence reports cadence proxies without a CPU or SA-1 verdict" {
++    const alternating = [_]profile.FrameSample{
++        .{ .frame = 0, .work = 1, .idle = 999, .lag = false, .input_poll_reads = 1 },
++        .{ .frame = 1, .work = 1, .idle = 999, .lag = true },
++        .{ .frame = 2, .work = 1, .idle = 999, .lag = false, .input_poll_reads = 4 },
++    };
++    try testing.expectEqual(PollEvidence.input_poll_gaps_observed, classifyPollEvidence(&alternating));
++    try testing.expectEqual(PollEvidence.no_samples, classifyPollEvidence(&.{}));
++    try testing.expectEqual(PollEvidence.no_input_poll_signal, classifyPollEvidence(alternating[1..2]));
++    try testing.expectEqual(PollEvidence.input_poll_every_sampled_interval, classifyPollEvidence(alternating[0..1]));
++}
++
++test "movie capture stops at consumed EOF plus tail, not the safety budget" {
++    const movie: util.movie.Movie = .{
++        .accuracy = 0,
++        .region = 0,
++        .rom_crc = 0,
++        .end_frame_hash = 0,
++        .end_audio_hash = 0,
++        .frames = &.{},
++        .per_poll = true,
++        .tail_frames = 3,
++    };
++    try testing.expectEqual(@as(?u64, null), movieEnd(movie, false, 8));
++    try testing.expectEqual(@as(?u64, 11), movieEnd(movie, true, 8));
++    try testing.expectEqual(@as(?u64, 3), movieEnd(movie, true, 0));
++    try testing.expectEqual(@as(?u64, null), movieEnd(null, true, 8));
++    try validateEvidenceMovie(movie);
++    var per_lap = movie;
++    per_lap.lap_cell = 0x1234;
++    try testing.expectError(error.UnvalidatedPerLapMovie, validateEvidenceMovie(per_lap));
++}
++
++test "empty capture and movie EOF before skip never extend the movie" {
++    try testing.expectEqual(@as(u64, 0), captureRunLimit(300, 0));
++    try testing.expect(!captureContinues(0, captureRunLimit(300, 0), null));
++    // An EOF at frame 2 must stop even when the requested skip is 300.
++    const limit = captureRunLimit(300, 12);
++    try testing.expect(captureContinues(1, limit, 2));
++    try testing.expect(!captureContinues(2, limit, 2));
++    try testing.expect(!captureContinues(12, 12, 20));
++    // User-controlled u32 skip + frame count must not overflow u32.
++    try testing.expectEqual(@as(u64, 8_589_934_590), captureRunLimit(0xFFFF_FFFF, 0xFFFF_FFFF));
++}
++
++test "report requires frame-boundary starts for a well-defined sample epoch" {
++    try validateReportStart(0);
++    try testing.expectError(error.MidFrameReportStart, validateReportStart(1));
++    try testing.expectError(error.MidFrameReportStart, validateReportStart(250));
++    try validateReportBoundaries(1);
++    try testing.expectError(error.UnsupportedReportBoundaries, validateReportBoundaries(0));
++    try testing.expectError(error.UnsupportedReportBoundaries, validateReportBoundaries(2));
++}
++
+ pub fn runReport(
+     io: std.Io,
+     gpa: std.mem.Allocator,
+     out: *std.Io.Writer,
++    json_out: *std.Io.Writer,
+     args: Args,
+     cart: core.Cartridge,
+     mov: ?util.movie.Movie,
+ ) !void {
++    if (args.bottleneck_report) validateEvidenceMovie(mov) catch {
++        try out.print("error: --bottleneck-report does not support per-lap movies; their input staging and synchronization are unvalidated. Use a per-frame or per-poll movie.\n", .{});
++        try out.flush();
++        std.process.exit(2);
++    };
+     const want = args.frames orelse if (mov != null)
+         @max(1, @as(u32, @intCast(util.movie.Feed.budget(mov))) -| args.skip)
+     else
+@@ -619,6 +1017,20 @@ pub fn runReport(
+     if (args.state) |spath| try loadStateInto(io, gpa, out, con, spath);
+     try applyStartSave(io, gpa, con, args, mov, out);
+     try anchorMovie(con, mov, "movie", out);
++    validateReportStart(con.scanline) catch {
++        try out.print("error: report capture requires a frame-boundary start (scanline 0); mid-frame states and movie anchors are unsupported. Use a frame-boundary save state or movie.\n", .{});
++        try out.flush();
++        std.process.exit(2);
++    };
++    const initial_frame = con.frame;
++    const initial_clock = con.bus.clock;
++    const initial_scanline = con.scanline;
++    var initial_state_sha256: [64]u8 = undefined;
++    if (args.bottleneck_report) {
++        const state = try gpa.alloc(u8, core.ProfilingConsole.state_size);
++        defer gpa.free(state);
++        initial_state_sha256 = sha256Hex(state[0..con.saveState(state)]);
++    }
+ 
+     // Coverage wants the boot code too, so the map is attached before the
+     // skipped frames run, not after.
+@@ -633,15 +1045,34 @@ pub fn runReport(
+     var samples: std.array_list.Managed(profile.FrameSample) = .init(gpa);
+     try samples.ensureTotalCapacity(want);
+     con.prof.census_on = true;
++    // A runFrame ends after VBlank, so resetting here after `skip` calls
++    // would discard the start of the first measured VBlank interval. Reset
++    // at the boundary itself, while retaining emulated state and boot coverage.
++    if (args.skip != 0) con.profile_reset_after_frame = initial_frame + args.skip - 1;
+ 
+     var drain: [4096]i16 = undefined;
+     var feed: util.movie.Feed = .init(mov);
+-    for (0..args.skip + want) |i| {
+-        feed.step(con, i);
++    const run_limit = captureRunLimit(args.skip, want);
++    var frames_run: u64 = 0;
++    // Advance the feed after each frame as well as before the first one.
++    // This accounts for the final poll before deciding whether EOF was
++    // reached, without executing an extra released-input frame.
++    feed.step(con, 0);
++    var movie_end: ?u64 = movieEnd(mov, feed.done(), frames_run);
++    while (captureContinues(frames_run, run_limit, movie_end)) {
+         con.runFrame();
++        validateReportBoundaries(con.profile_boundaries_this_run) catch {
++            try out.print("error: report capture encountered {} VBlank boundaries in one runFrame; changing or missing VBlank boundaries are unsupported (for example, a live overscan change).\n", .{con.profile_boundaries_this_run});
++            try out.flush();
++            std.process.exit(2);
++        };
+         while (con.readAudio(&drain) != 0) {} // keep the ring from backing up
+-        const s = con.takeProfile() orelse continue;
+-        if (i >= args.skip) samples.appendAssumeCapacity(s);
++        if (con.takeProfile()) |s| {
++            if (frames_run >= args.skip) samples.appendAssumeCapacity(s);
++        }
++        frames_run += 1;
++        feed.step(con, @intCast(frames_run));
++        if (movie_end == null) movie_end = movieEnd(mov, feed.done(), frames_run);
+     }
+ 
+     if (args.call_graph_out) |path| {
+@@ -719,6 +1150,21 @@ pub fn runReport(
+         );
+     }
+ 
++    if (args.bottleneck_report) {
++        try writeBottleneckReport(gpa, json_out, args, con, mov, samples.items, .{
++            .initial_frame = initial_frame,
++            .initial_master_clock = initial_clock,
++            .initial_scanline = initial_scanline,
++            .initial_state_sha256 = initial_state_sha256,
++            .sample_limit = want,
++            .frames_run = frames_run,
++            .movie_entries_consumed = if (mov) |m| @min(feed.cursor, m.frames.len) else 0,
++            .movie_input_complete = mov != null and feed.done(),
++            .movie_tail_complete = if (movie_end) |end| frames_run >= end else false,
++        });
++        return;
++    }
++
+     const scratch = try gpa.alloc(f64, samples.items.len);
+     const sum = profile.summarise(samples.items, scratch);
+ 
+diff --git a/src/frontends/headless/main.zig b/src/frontends/headless/main.zig
+index e674d6f..028f63c 100644
+--- a/src/frontends/headless/main.zig
++++ b/src/frontends/headless/main.zig
+@@ -5,6 +5,7 @@
+ //!   yamabuki-headless <rom.sfc> [--frames N] [--ppm out.ppm] [--wav out.wav]
+ //!                     [--accurate] [--patch p.bps|p.ips] [--save-patched out.sfc] [--wide N]
+ //!   yamabuki-headless <rom.sfc> --sa1-report [--frames N] [--skip N] [--json] [--hot]
++//!   yamabuki-headless <rom.sfc> --bottleneck-report [--frames N] [--skip N] [--movie take.ymv]
+ //!   yamabuki-headless <rom.sfc> --gen-fastrom-patch [--out p.bps] [--frames N]
+ //!
+ //! This is the primary in-development verification tool: `--ppm`/`--wav` give
+@@ -206,7 +207,11 @@ pub fn run(init: std.process.Init) !void {
+ 
+     var stdout_buffer: [4096]u8 = undefined;
+     var stdout_writer: std.Io.File.Writer = .init(.stdout(), io, &stdout_buffer);
+-    const out = &stdout_writer.interface;
++    var stderr_buffer: [4096]u8 = undefined;
++    var stderr_writer: std.Io.File.Writer = .init(.stderr(), io, &stderr_buffer);
++    // Usage errors go to stderr. Evidence mode keeps stdout a single JSON
++    // document even when ROM loading, patching, movies or states emit notes.
++    var out = &stderr_writer.interface;
+ 
+     const args = parseArgs(init, gpa) catch |e| {
+         if (e == error.WideNeedsFast) {
+@@ -218,6 +223,10 @@ pub fn run(init: std.process.Init) !void {
+                 "       with --patch/--auto-patch/--save-patched/--auto-fastrom/--accurate/--wide/--sa1-report\n", .{});
+         } else if (e == error.UsageNeedsReport) {
+             try out.print("error: --usage-map is a --sa1-report modifier (coverage comes from the profiled run)\n", .{});
++        } else if (e == error.ReportTimingUnsupported) {
++            try out.print("error: report modes currently require the fast core and --region auto; --accurate and region overrides are unsupported\n", .{});
++        } else if (e == error.BottleneckReportConflict) {
++            try out.print("error: --bottleneck-report supports capture settings only: --frames/--skip, one --movie, --state/--srm, patch settings, --auto-fastrom and --usage-map\n", .{});
+         }
+         try out.print(
+             \\usage: yamabuki-headless <rom.sfc> [--frames N] [--ppm out.ppm] [--wav out.wav] [--accurate]
+@@ -225,6 +234,7 @@ pub fn run(init: std.process.Init) !void {
+             \\                         [--patch-dir DIR] [--save-patched out.sfc] [--wide N]
+             \\       yamabuki-headless <rom.sfc> --sa1-report [--frames N] [--skip N] [--json] [--hot]
+             \\                         [--routines] [--plan] [--usage-map out.bin]
++            \\       yamabuki-headless <rom.sfc> --bottleneck-report [--frames N] [--skip N] [--movie f.ymv]
+             \\       yamabuki-headless <rom.sfc> --gen-fastrom-patch [--out p.bps] [--frames N]
+             \\       yamabuki-headless <rom.sfc> --gen-sa1-patch [--whole-game] [--out p.bps] [--frames N]
+             \\
+@@ -278,6 +288,8 @@ pub fn run(init: std.process.Init) !void {
+             \\                native; the SA-1 never leaves reset. The enabler for resident
+             \\                offloads over the whole working set (composes with --wg-static)
+             \\  --sa1-report  is this game CPU-bound? (step one of the SA-1 candidacy analyser)
++            \\  --bottleneck-report  versioned JSON of measured cycle buckets and input-poll proxies;
++            \\                CPU cause and SA-1 potential remain unknown; diagnostics go to stderr
+             \\  --skip N      frames to run before profiling starts (default 300 — boot is not gameplay)
+             \\  --hot         also list the loops the frame is spent in, and how each was classified
+             \\  --routines    which routines cost the frame (self/inclusive cycles per call site), and
+@@ -293,6 +305,7 @@ pub fn run(init: std.process.Init) !void {
+         try out.flush();
+         std.process.exit(2);
+     };
++    out = if (args.bottleneck_report) &stderr_writer.interface else &stdout_writer.interface;
+     try loadCodeMap(io, gpa, out, args);
+ 
+     var image = util.readRomFile(io, gpa, args.rom, out) orelse std.process.exit(1);
+@@ -385,7 +398,8 @@ pub fn run(init: std.process.Init) !void {
+     };
+ 
+     if (args.sa1_report) {
+-        try runReport(io, gpa, out, args, cart, mov);
++        try runReport(io, gpa, out, &stdout_writer.interface, args, cart, mov);
++        try out.flush();
+         return;
+     }
+     if (args.tick_dump) |path| {
+diff --git a/tools/check_bottleneck_evidence.py b/tools/check_bottleneck_evidence.py
+new file mode 100644
+index 0000000..7508a4f
+--- /dev/null
++++ b/tools/check_bottleneck_evidence.py
+@@ -0,0 +1,153 @@
++#!/usr/bin/env python3
++"""Bounded synthetic checks for --bottleneck-report; no downloads or game ROMs.
++
++Run the supplied headless binary. For resource limits, invoke this script under
++one-CPU affinity, a low scheduling priority, and an outer timeout/memory limit.
++SPDX-License-Identifier: GPL-3.0-only
++"""
++import argparse
++import binascii
++import hashlib
++import json
++from pathlib import Path
++import struct
++import subprocess
++import tempfile
++
++
++def synthetic_rom(polling=False):
++    rom = bytearray(0x8000)
++    if polling:
++        code = bytes([0xAD, 0x18, 0x42, 0x80, 0xFB])  # LDA $4218 / BRA back
++    else:
++        code = bytearray()
++        def store(addr, value):
++            code.extend([0xA9, value, 0x8D, addr & 255, addr >> 8])
++        for addr, value in [(0x2121, 0), (0x4300, 0), (0x4301, 0x22),
++                            (0x4302, 0), (0x4303, 0x81), (0x4304, 0),
++                            (0x4305, 4), (0x4306, 0), (0x420B, 1),
++                            (0x4310, 0), (0x4311, 0), (0x4312, 0x10),
++                            (0x4313, 0x81), (0x4314, 0), (0x420C, 2)]:
++            store(addr, value)
++        code.append(0xDB)  # STP: explicitly not spare headroom
++        rom[0x100:0x104] = bytes([0, 0x7C, 0xE0, 3])
++        rom[0x110:0x113] = bytes([0x81, 0x0F, 0])
++    rom[:len(code)] = code
++    rom[0x7FC0:0x7FD5] = b"EVIDENCE FIXTURE".ljust(21, b" ")
++    rom[0x7FD5:0x7FDB] = bytes([0x20, 0, 5, 0, 0, 0])
++    struct.pack_into("<HH", rom, 0x7FDC, 0x0F0F, 0xF0F0)
++    struct.pack_into("<H", rom, 0x7FFC, 0x8000)
++    return bytes(rom)
++
++
++def movie(rom, entries=2, per_poll=False, tail=0, per_lap=False):
++    version = 4 if per_lap else 3 if per_poll else 1
++    header = struct.pack("<4sHBBIIQQ", b"YMV1", version, 0, 0,
++                         binascii.crc32(rom), entries, 0, 0)
++    if per_poll or per_lap:
++        header += struct.pack("<II", 0, tail)
++    if per_lap:
++        header += struct.pack("<H", 0x80)
++    return header + bytes(entries * 4)
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("headless", type=Path)
++    ap.add_argument("--example", type=Path)
++    args = ap.parse_args()
++    binary = args.headless.resolve()
++    checks = 0
++    with tempfile.TemporaryDirectory(prefix="yamabuki-evidence-") as tmp:
++        root = Path(tmp)
++        rom = synthetic_rom()
++        path = root / "dma-stopped.sfc"
++        path.write_bytes(rom)
++        def run(image, *flags, expected=0):
++            result = subprocess.run([str(binary), str(image), "--bottleneck-report", *flags],
++                                    capture_output=True, text=True, timeout=15)
++            assert result.returncode == expected, (flags, result.returncode, result.stderr)
++            if expected:
++                assert not result.stdout.strip(), result.stdout
++                return result.stderr
++            report = json.loads(result.stdout)  # stdout must contain exactly one JSON document
++            assert report["interpretation"]["sa1_potential"] == "unknown"
++            assert report["interpretation"]["causal_bottleneck"] == "unknown"
++            for sample in report["frames"]:
++                m = sample["measured"]
++                assert m["cpu_master_cycles"] + m["gdma_master_cycles"] + m["hdma_master_cycles"] == m["elapsed_master_cycles"]
++                assert 0 <= m["stopped_master_cycles"] <= m["halted_master_cycles"] <= m["cpu_master_cycles"]
++                assert sample["interval_end_master_clock"] - sample["interval_start_master_clock"] == m["elapsed_master_cycles"]
++                assert sample["accounting_matches"] and sample["accounting_errors"] == 0
++                assert sample["accounting_residual_master_cycles"] == 0
++            assert str(root) not in json.dumps(report), "Local input paths leaked into shared evidence"
++            return report
++        first = run(path, "--skip", "0", "--frames", "3")
++        assert len(first["frames"]) == 3
++        assert first["frames"][0]["initial_partial"]
++        assert all(not f["initial_partial"] for f in first["frames"][1:])
++        assert first["summary"]["measured"]["gdma_master_cycles"] == 48
++        assert first["summary"]["measured"]["hdma_master_cycles"] > 0
++        assert first["summary"]["measured"]["stopped_master_cycles"] > 0
++        assert first["rom"]["sha256"] == hashlib.sha256(rom).hexdigest()
++        again = run(path, "--skip", "0", "--frames", "3")
++        assert first["frames"] == again["frames"]
++        assert first["initial_state"] == again["initial_state"]
++        checks += 1
++        skipped = run(path, "--skip", "1", "--frames", "3")
++        assert len(skipped["frames"]) == 3
++        assert skipped["summary"]["measured"]["gdma_master_cycles"] == 0
++        assert not any(f["initial_partial"] for f in skipped["frames"])
++        checks += 1
++        empty = run(path, "--frames", "0")
++        assert empty["capture"]["run_frames_completed"] == 0 and not empty["frames"]
++        assert not empty["summary"]["accounting_matches_observed_clock"]
++        checks += 1
++        take = root / "two.ymv"
++        take.write_bytes(movie(rom))
++        played = run(path, "--skip", "0", "--frames", "9", "--movie", str(take))
++        assert len(played["frames"]) == 2
++        assert played["movie"]["input_complete"] and played["movie"]["tail_complete"]
++        assert played["movie"]["synchronization"] == "sync_unverified"
++        before_skip = run(path, "--skip", "300", "--frames", "9", "--movie", str(take))
++        assert before_skip["capture"]["run_frames_completed"] == 2 and not before_skip["frames"]
++        checks += 1
++        poll_rom = synthetic_rom(polling=True)
++        poll_path = root / "poll.sfc"
++        poll_path.write_bytes(poll_rom)
++        poll_take = root / "polls.ymv"
++        poll_take.write_bytes(movie(poll_rom, per_poll=True, tail=1))
++        poll_play = run(poll_path, "--skip", "0", "--frames", "9", "--movie", str(poll_take))
++        assert len(poll_play["frames"]) == 3 and poll_play["movie"]["tail_complete"]
++        capped = run(poll_path, "--skip", "0", "--frames", "1", "--movie", str(poll_take))
++        assert len(capped["frames"]) == 1 and not capped["movie"]["input_complete"]
++        checks += 1
++        stall_take = root / "stalled-polls.ymv"
++        stall_take.write_bytes(movie(rom, per_poll=True))
++        stalled = run(path, "--skip", "0", "--frames", "4", "--movie", str(stall_take))
++        assert len(stalled["frames"]) == 4 and not stalled["movie"]["input_complete"]
++        assert stalled["capture"]["stop_reason"] == "requested_frame_cap"
++        checks += 1
++        lap_take = root / "laps.ymv"
++        lap_take.write_bytes(movie(poll_rom, per_lap=True))
++        assert "per-lap" in run(poll_path, "--movie", str(lap_take), expected=2)
++        assert "unsupported" in run(path, "--accurate", expected=2)
++        assert "unsupported" in run(path, "--region", "pal", expected=2)
++        assert "capture settings" in run(path, "--ref-overclock", "2", expected=2)
++        checks += 1
++        overscan_rom = bytearray(rom)
++        overscan_rom[:7] = bytes([0xA9, 0x80, 0x8D, 0x00, 0x42, 0x80, 0xFE])
++        overscan_rom[0x10:0x16] = bytes([0xA9, 0x04, 0x8D, 0x33, 0x21, 0x40])
++        struct.pack_into("<H", overscan_rom, 0x7FFA, 0x8010)
++        overscan_path = root / "overscan-switch.sfc"
++        overscan_path.write_bytes(overscan_rom)
++        assert "VBlank" in run(overscan_path, "--skip", "0", "--frames", "2", expected=2)
++        checks += 1
++        if args.example:
++            args.example.parent.mkdir(parents=True, exist_ok=True)
++            args.example.write_text(json.dumps(first, indent=2) + "\n")
++    print(f"PASS: {checks} bounded synthetic evidence scenarios; no commercial ROMs or downloads.")
++
++
++if __name__ == "__main__":
++    main()

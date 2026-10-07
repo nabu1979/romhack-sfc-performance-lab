@@ -1,0 +1,189 @@
+{
+  "schema": "yamabuki.bottleneck-evidence",
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/oldmachines/yamabuki",
+    "upstream_base_sha": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+    "collector_revision": "bottleneck-evidence-v1-experimental-uncommitted",
+    "exact_modified_tree_revision": null,
+    "modified_from_upstream": true
+  },
+  "rom": {
+    "sha256": "d1ee5366ba4816d9ff024c919bf1a9c9c581d095d66b52004ebda2528bb9488d",
+    "sha256_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+    "crc32": 1111712256,
+    "crc32_scope": "loaded post-patch image after copier-header stripping, before mirror padding",
+    "padded_bytes": 32768,
+    "title": "EVIDENCE FIXTURE",
+    "mapping": "lorom",
+    "chip": "none"
+  },
+  "settings": {
+    "core": "fast",
+    "region": "ntsc",
+    "master_clock_hz": 21477272,
+    "nominal_full_frame_master_cycles": 357368,
+    "patch_requested": false,
+    "auto_patch_requested": false,
+    "auto_fastrom_requested": false,
+    "auto_fastrom_enabled": false,
+    "cpu_overclock_divisor": 1,
+    "rendering": "enabled"
+  },
+  "initial_state": {
+    "source": "power_on",
+    "serialized_machine_sha256": "015385cecfc16010b8a47b78bb79d13f209518d8db79dc69ab0e68045ed5679d",
+    "hash_scope": "effective machine after state, save and movie anchor loading, before input feed",
+    "explicit_state_requested": false,
+    "explicit_srm_requested": false,
+    "emulated_frame_index": 0,
+    "master_clock": 16,
+    "scanline": 0
+  },
+  "capture": {
+    "skip_frames_requested": 0,
+    "sample_frame_cap": 3,
+    "frame_cap_explicit": true,
+    "run_frames_completed": 3,
+    "sampled_intervals": 3,
+    "sample_frame_cap_reached": true,
+    "skip_completed": true,
+    "stop_reason": "requested_frame_cap",
+    "sample_first_emulated_frame": 0,
+    "sample_last_emulated_frame": 2,
+    "sample_start_master_clock": 16,
+    "sample_end_master_clock": 1021656,
+    "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+    "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+    "coverage": "not_requested"
+  },
+  "movie": null,
+  "summary": {
+    "measured": {
+      "cpu_master_cycles": 1021532,
+      "gdma_master_cycles": 48,
+      "hdma_master_cycles": 60,
+      "elapsed_master_cycles": 1021640,
+      "halted_master_cycles": 1020816,
+      "stopped_master_cycles": 1020816
+    },
+    "observed_seconds": 0.04756842489120592,
+    "accounting_errors": 0,
+    "accounting_mismatched_intervals": 0,
+    "accounting_matches_observed_clock": true,
+    "initial_partial_intervals": 1,
+    "input_poll_proxy": {
+      "classification": "no_input_poll_signal",
+      "input_poll_reads": 0,
+      "intervals_with_poll": 0,
+      "intervals_without_poll": 3,
+      "no_poll_runs": 1,
+      "longest_no_poll_run": 3,
+      "meaning": "Raw controller-register reads in each measured interval, not unique polls, visible slowdown or game-logic completion."
+    }
+  },
+  "interpretation": {
+    "causal_bottleneck": "unknown",
+    "sa1_potential": "unknown",
+    "reasons": [
+      "Scene labels, game-logic cadence and visible slowdown have not been validated.",
+      "Input polling can continue in interrupts during main-loop overload or be absent by design.",
+      "SA-1 relocation, transfer cost, memory sharing and synchronization feasibility have not been validated.",
+      "No controlled CPU-only counterfactual or calibrated confidence model is included."
+    ]
+  },
+  "measurement_semantics": {
+    "units": "emulated master cycles, not host CPU time",
+    "exclusive_buckets": "CPU includes running and halted S-CPU time, excludes GDMA; HDMA is measured separately.",
+    "halted_subsets": "halted_master_cycles is a CPU subset; stopped_master_cycles is a halted subset; neither is additive.",
+    "heuristic_annotations": "Work/idle and main/interrupt work are delayed heuristic attribution; not measured per-frame partitions and not additive to exclusive buckets.",
+    "coprocessors": "Only S-CPU and its DMA timing are partitioned; cartridge coprocessor and PPU throughput are not assessed.",
+    "no_poll_runs": "All lengths are retained; no run length is automatically classified as loading, transition or slowdown.",
+    "input_feed": "Per-poll movies use the existing once-per-runFrame poll latch, not an instruction-level input event stream."
+  },
+  "frames": [
+    {
+      "sample_index": 0,
+      "emulated_frame_index": 0,
+      "interval_start_master_clock": 16,
+      "interval_end_master_clock": 306918,
+      "initial_partial": true,
+      "input_poll_reads": 0,
+      "input_poll_observed": false,
+      "measured": {
+        "cpu_master_cycles": 306854,
+        "gdma_master_cycles": 48,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 306902,
+        "halted_master_cycles": 306138,
+        "stopped_master_cycles": 306138
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 716,
+        "idle_master_cycles": 306138,
+        "interrupt_work_master_cycles": 0,
+        "main_work_master_cycles": 716
+      }
+    },
+    {
+      "sample_index": 1,
+      "emulated_frame_index": 1,
+      "interval_start_master_clock": 306918,
+      "interval_end_master_clock": 664284,
+      "initial_partial": false,
+      "input_poll_reads": 0,
+      "input_poll_observed": false,
+      "measured": {
+        "cpu_master_cycles": 357336,
+        "gdma_master_cycles": 0,
+        "hdma_master_cycles": 30,
+        "elapsed_master_cycles": 357366,
+        "halted_master_cycles": 357336,
+        "stopped_master_cycles": 357336
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 0,
+        "idle_master_cycles": 357336,
+        "interrupt_work_master_cycles": 0,
+        "main_work_master_cycles": 0
+      }
+    },
+    {
+      "sample_index": 2,
+      "emulated_frame_index": 2,
+      "interval_start_master_clock": 664284,
+      "interval_end_master_clock": 1021656,
+      "initial_partial": false,
+      "input_poll_reads": 0,
+      "input_poll_observed": false,
+      "measured": {
+        "cpu_master_cycles": 357342,
+        "gdma_master_cycles": 0,
+        "hdma_master_cycles": 30,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 357342,
+        "stopped_master_cycles": 357342
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 0,
+        "idle_master_cycles": 357342,
+        "interrupt_work_master_cycles": 0,
+        "main_work_master_cycles": 0
+      }
+    }
+  ],
+  "research_source_binding": {
+    "patch_sha256": "690013c6aa66bad5c2b92d721bb2befed381332ad92aed98451c39abc52a800a",
+    "source_manifest": "source-manifest.json",
+    "note": "The collector does not embed an exact modified Git revision; this sidecar binding identifies the tested patch/source files."
+  }
+}

@@ -1,0 +1,8 @@
+1/7 main.test_0...OK
+2/7 cli.args.test.bottleneck report implies the JSON profiling path and retains legacy mode...OK
+3/7 cli.args.test.report refuses silently unsupported timing and evidence modifiers...OK
+4/7 cli.report.test.evidence reports cadence proxies without a CPU or SA-1 verdict...OK
+5/7 cli.report.test.movie capture stops at consumed EOF plus tail, not the safety budget...OK
+6/7 cli.report.test.empty capture and movie EOF before skip never extend the movie...OK
+7/7 cli.report.test.report requires frame-boundary starts for a well-defined sample epoch...OK
+All 7 tests passed.

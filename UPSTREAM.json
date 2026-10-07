@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/oldmachines/yamabuki",
+  "commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "license": "GPL-3.0-only",
+  "research_date": "2026-10-07",
+  "scope": "Observation-only bottleneck evidence; no SA-1 conversion or commercial ROM modification",
+  "history_strategy": "Independent patch-and-evidence repository, upstream history remains at original repository; no full upstream import claimed",
+  "patch": {
+    "file": "patches/0001-bottleneck-evidence.patch",
+    "sha256": "690013c6aa66bad5c2b92d721bb2befed381332ad92aed98451c39abc52a800a"
+  },
+  "toolchain": {
+    "tarball": "https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz",
+    "shasum": "70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00",
+    "size": "55478392"
+  },
+  "toolchain_version": "0.16.0",
+  "toolchain_manifest_source": "https://ziglang.org/download/index.json",
+  "modified_files": [
+    "docs/BOTTLENECK_EVIDENCE.md",
+    "src/core/console.zig",
+    "src/core/memory/bus.zig",
+    "src/core/memory/dma.zig",
+    "src/core/profile.zig",
+    "src/frontends/headless/cli/args.zig",
+    "src/frontends/headless/cli/report.zig",
+    "src/frontends/headless/main.zig",
+    "tools/check_bottleneck_evidence.py"
+  ],
+  "excluded_artifacts": [
+    "Commercial ROMs",
+    "user save states",
+    "user input recordings",
+    "large upstream conversion corpus",
+    "compiler and emulator binaries"
+  ]
+}

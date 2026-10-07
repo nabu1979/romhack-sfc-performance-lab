@@ -1,0 +1,101 @@
+{
+  "note": "Checks were sequential. Peak RSS is the child-process resource counter (including descendants); it is conservatively recorded as an upper bound, since descendant accounting can include earlier child executions. CPU affinity and limits were inherited by compiler/test child processes. This is not a guarantee of zero responsiveness impact.",
+  "checks": [
+    {
+      "check": "profile-tests",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 4.837517418000061,
+      "peak_rss_kib_upper_bound": 238804,
+      "available_memory_before_kib": 8718884,
+      "available_memory_after_kib": 8694732,
+      "exit_code": 0
+    },
+    {
+      "check": "console-final",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 2.0277032310000322,
+      "peak_rss_kib_upper_bound": 160524,
+      "available_memory_before_kib": 8716424,
+      "available_memory_after_kib": 8626548,
+      "exit_code": 0
+    },
+    {
+      "check": "frontend-final",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 0.8399989479999022,
+      "peak_rss_kib_upper_bound": 139712,
+      "available_memory_before_kib": 8706656,
+      "available_memory_after_kib": 8615416,
+      "exit_code": 0
+    },
+    {
+      "check": "build-final",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 3.3051554149997173,
+      "peak_rss_kib_upper_bound": 201508,
+      "available_memory_before_kib": 8615188,
+      "available_memory_after_kib": 8618176,
+      "exit_code": 0
+    },
+    {
+      "check": "smoke-final",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 0.5146586609998849,
+      "peak_rss_kib_upper_bound": 201508,
+      "available_memory_before_kib": 8618136,
+      "available_memory_after_kib": 8623608,
+      "exit_code": 0
+    },
+    {
+      "check": "rs1-boot-only",
+      "limits": {
+        "cpu_affinity": [
+          0
+        ],
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648
+      },
+      "wall_seconds": 2.0668274620002194,
+      "peak_rss_kib_upper_bound": 19064,
+      "available_memory_before_kib": 8701120,
+      "available_memory_after_kib": 8709656,
+      "exit_code": 0
+    }
+  ]
+}

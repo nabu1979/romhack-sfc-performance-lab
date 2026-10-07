@@ -1,0 +1,3238 @@
+{
+  "schema": "yamabuki.bottleneck-evidence",
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/oldmachines/yamabuki",
+    "upstream_base_sha": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+    "collector_revision": "bottleneck-evidence-v1-experimental-uncommitted",
+    "exact_modified_tree_revision": null,
+    "modified_from_upstream": true
+  },
+  "rom": {
+    "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "sha256_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+    "crc32": 2525254253,
+    "crc32_scope": "loaded post-patch image after copier-header stripping, before mirror padding",
+    "padded_bytes": 1048576,
+    "title": "ROMANCING SAGA",
+    "mapping": "lorom",
+    "chip": "none"
+  },
+  "settings": {
+    "core": "fast",
+    "region": "ntsc",
+    "master_clock_hz": 21477272,
+    "nominal_full_frame_master_cycles": 357368,
+    "patch_requested": false,
+    "auto_patch_requested": false,
+    "auto_fastrom_requested": false,
+    "auto_fastrom_enabled": false,
+    "cpu_overclock_divisor": 1,
+    "rendering": "enabled"
+  },
+  "initial_state": {
+    "source": "power_on",
+    "serialized_machine_sha256": "a45ad6256463cdb931e513e438f6aaabd859f2ab238e4ca43ee258cc00a713ad",
+    "hash_scope": "effective machine after state, save and movie anchor loading, before input feed",
+    "explicit_state_requested": false,
+    "explicit_srm_requested": false,
+    "emulated_frame_index": 0,
+    "master_clock": 16,
+    "scanline": 0
+  },
+  "capture": {
+    "skip_frames_requested": 60,
+    "sample_frame_cap": 120,
+    "frame_cap_explicit": true,
+    "run_frames_completed": 180,
+    "sampled_intervals": 120,
+    "sample_frame_cap_reached": true,
+    "skip_completed": true,
+    "stop_reason": "requested_frame_cap",
+    "sample_first_emulated_frame": 60,
+    "sample_last_emulated_frame": 179,
+    "sample_start_master_clock": 21391646,
+    "sample_end_master_clock": 64275798,
+    "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+    "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+    "coverage": "not_requested"
+  },
+  "movie": null,
+  "summary": {
+    "measured": {
+      "cpu_master_cycles": 40143328,
+      "gdma_master_cycles": 524160,
+      "hdma_master_cycles": 2216664,
+      "elapsed_master_cycles": 42884152,
+      "halted_master_cycles": 0,
+      "stopped_master_cycles": 0
+    },
+    "observed_seconds": 1.9967224887779045,
+    "accounting_errors": 0,
+    "accounting_mismatched_intervals": 0,
+    "accounting_matches_observed_clock": true,
+    "initial_partial_intervals": 0,
+    "input_poll_proxy": {
+      "classification": "input_poll_every_sampled_interval",
+      "input_poll_reads": 480,
+      "intervals_with_poll": 120,
+      "intervals_without_poll": 0,
+      "no_poll_runs": 0,
+      "longest_no_poll_run": 0,
+      "meaning": "Raw controller-register reads in each measured interval, not unique polls, visible slowdown or game-logic completion."
+    }
+  },
+  "interpretation": {
+    "causal_bottleneck": "unknown",
+    "sa1_potential": "unknown",
+    "reasons": [
+      "Scene labels, game-logic cadence and visible slowdown have not been validated.",
+      "Input polling can continue in interrupts during main-loop overload or be absent by design.",
+      "SA-1 relocation, transfer cost, memory sharing and synchronization feasibility have not been validated.",
+      "No controlled CPU-only counterfactual or calibrated confidence model is included."
+    ]
+  },
+  "measurement_semantics": {
+    "units": "emulated master cycles, not host CPU time",
+    "exclusive_buckets": "CPU includes running and halted S-CPU time, excludes GDMA; HDMA is measured separately.",
+    "halted_subsets": "halted_master_cycles is a CPU subset; stopped_master_cycles is a halted subset; neither is additive.",
+    "heuristic_annotations": "Work/idle and main/interrupt work are delayed heuristic attribution; not measured per-frame partitions and not additive to exclusive buckets.",
+    "coprocessors": "Only S-CPU and its DMA timing are partitioned; cartridge coprocessor and PPU throughput are not assessed.",
+    "no_poll_runs": "All lengths are retained; no run length is automatically classified as loading, transition or slowdown.",
+    "input_feed": "Per-poll movies use the existing once-per-runFrame poll latch, not an instruction-level input event stream."
+  },
+  "frames": [
+    {
+      "sample_index": 0,
+      "emulated_frame_index": 60,
+      "interval_start_master_clock": 21391646,
+      "interval_end_master_clock": 21748996,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352982,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 170202,
+        "idle_master_cycles": 182364,
+        "interrupt_work_master_cycles": 2824,
+        "main_work_master_cycles": 167378
+      }
+    },
+    {
+      "sample_index": 1,
+      "emulated_frame_index": 61,
+      "interval_start_master_clock": 21748996,
+      "interval_end_master_clock": 22106376,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353012,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357380,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 279558,
+        "idle_master_cycles": 73424,
+        "interrupt_work_master_cycles": 3330,
+        "main_work_master_cycles": 276228
+      }
+    },
+    {
+      "sample_index": 2,
+      "emulated_frame_index": 62,
+      "interval_start_master_clock": 22106376,
+      "interval_end_master_clock": 22463740,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352996,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357364,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140242,
+        "idle_master_cycles": 212784,
+        "interrupt_work_master_cycles": 3352,
+        "main_work_master_cycles": 136890
+      }
+    },
+    {
+      "sample_index": 3,
+      "emulated_frame_index": 63,
+      "interval_start_master_clock": 22463740,
+      "interval_end_master_clock": 22821120,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353012,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357380,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 174414,
+        "idle_master_cycles": 178568,
+        "interrupt_work_master_cycles": 3330,
+        "main_work_master_cycles": 171084
+      }
+    },
+    {
+      "sample_index": 4,
+      "emulated_frame_index": 64,
+      "interval_start_master_clock": 22821120,
+      "interval_end_master_clock": 23178470,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352982,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140250,
+        "idle_master_cycles": 212784,
+        "interrupt_work_master_cycles": 3352,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 5,
+      "emulated_frame_index": 65,
+      "interval_start_master_clock": 23178470,
+      "interval_end_master_clock": 23535864,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353026,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357394,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140190,
+        "idle_master_cycles": 212784,
+        "interrupt_work_master_cycles": 3300,
+        "main_work_master_cycles": 136890
+      }
+    },
+    {
+      "sample_index": 6,
+      "emulated_frame_index": 66,
+      "interval_start_master_clock": 23535864,
+      "interval_end_master_clock": 23893214,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352982,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140250,
+        "idle_master_cycles": 212784,
+        "interrupt_work_master_cycles": 3352,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 7,
+      "emulated_frame_index": 67,
+      "interval_start_master_clock": 23893214,
+      "interval_end_master_clock": 24250586,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140198,
+        "idle_master_cycles": 212784,
+        "interrupt_work_master_cycles": 3300,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 8,
+      "emulated_frame_index": 68,
+      "interval_start_master_clock": 24250586,
+      "interval_end_master_clock": 24607958,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 353368,
+        "idle_master_cycles": 0,
+        "interrupt_work_master_cycles": 3330,
+        "main_work_master_cycles": 350038
+      }
+    },
+    {
+      "sample_index": 9,
+      "emulated_frame_index": 69,
+      "interval_start_master_clock": 24607958,
+      "interval_end_master_clock": 24965312,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352986,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357354,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 139912,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 2906,
+        "main_work_master_cycles": 137006
+      }
+    },
+    {
+      "sample_index": 10,
+      "emulated_frame_index": 70,
+      "interval_start_master_clock": 24965312,
+      "interval_end_master_clock": 25322684,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140198,
+        "idle_master_cycles": 212836,
+        "interrupt_work_master_cycles": 3300,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 11,
+      "emulated_frame_index": 71,
+      "interval_start_master_clock": 25322684,
+      "interval_end_master_clock": 25680056,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 353316,
+        "idle_master_cycles": 0,
+        "interrupt_work_master_cycles": 3278,
+        "main_work_master_cycles": 350038
+      }
+    },
+    {
+      "sample_index": 12,
+      "emulated_frame_index": 72,
+      "interval_start_master_clock": 25680056,
+      "interval_end_master_clock": 26037428,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 139856,
+        "idle_master_cycles": 212836,
+        "interrupt_work_master_cycles": 2906,
+        "main_work_master_cycles": 136950
+      }
+    },
+    {
+      "sample_index": 13,
+      "emulated_frame_index": 73,
+      "interval_start_master_clock": 26037428,
+      "interval_end_master_clock": 26394808,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353012,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357380,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 294742,
+        "idle_master_cycles": 58240,
+        "interrupt_work_master_cycles": 3278,
+        "main_work_master_cycles": 291464
+      }
+    },
+    {
+      "sample_index": 14,
+      "emulated_frame_index": 74,
+      "interval_start_master_clock": 26394808,
+      "interval_end_master_clock": 26752150,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352974,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357342,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140190,
+        "idle_master_cycles": 212836,
+        "interrupt_work_master_cycles": 3300,
+        "main_work_master_cycles": 136890
+      }
+    },
+    {
+      "sample_index": 15,
+      "emulated_frame_index": 75,
+      "interval_start_master_clock": 26752150,
+      "interval_end_master_clock": 27109522,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140146,
+        "idle_master_cycles": 212680,
+        "interrupt_work_master_cycles": 3248,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 16,
+      "emulated_frame_index": 76,
+      "interval_start_master_clock": 27109522,
+      "interval_end_master_clock": 27466902,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353012,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357380,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 298746,
+        "idle_master_cycles": 54444,
+        "interrupt_work_master_cycles": 3434,
+        "main_work_master_cycles": 295312
+      }
+    },
+    {
+      "sample_index": 17,
+      "emulated_frame_index": 77,
+      "interval_start_master_clock": 27466902,
+      "interval_end_master_clock": 27824266,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352996,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357364,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140138,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 3248,
+        "main_work_master_cycles": 136890
+      }
+    },
+    {
+      "sample_index": 18,
+      "emulated_frame_index": 78,
+      "interval_start_master_clock": 27824266,
+      "interval_end_master_clock": 28181646,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353012,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357380,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 193550,
+        "idle_master_cycles": 159588,
+        "interrupt_work_master_cycles": 3382,
+        "main_work_master_cycles": 190168
+      }
+    },
+    {
+      "sample_index": 19,
+      "emulated_frame_index": 79,
+      "interval_start_master_clock": 28181646,
+      "interval_end_master_clock": 28538996,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352982,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140146,
+        "idle_master_cycles": 212680,
+        "interrupt_work_master_cycles": 3248,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 20,
+      "emulated_frame_index": 80,
+      "interval_start_master_clock": 28538996,
+      "interval_end_master_clock": 28896360,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352996,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357364,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140294,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 3404,
+        "main_work_master_cycles": 136890
+      }
+    },
+    {
+      "sample_index": 21,
+      "emulated_frame_index": 81,
+      "interval_start_master_clock": 28896360,
+      "interval_end_master_clock": 29253740,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353012,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357380,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 197242,
+        "idle_master_cycles": 155792,
+        "interrupt_work_master_cycles": 3382,
+        "main_work_master_cycles": 193860
+      }
+    },
+    {
+      "sample_index": 22,
+      "emulated_frame_index": 82,
+      "interval_start_master_clock": 29253740,
+      "interval_end_master_clock": 29611112,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140250,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 3352,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 23,
+      "emulated_frame_index": 83,
+      "interval_start_master_clock": 29611112,
+      "interval_end_master_clock": 29968484,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 353420,
+        "idle_master_cycles": 0,
+        "interrupt_work_master_cycles": 3382,
+        "main_work_master_cycles": 350038
+      }
+    },
+    {
+      "sample_index": 24,
+      "emulated_frame_index": 84,
+      "interval_start_master_clock": 29968484,
+      "interval_end_master_clock": 30325834,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352982,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 139856,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 2906,
+        "main_work_master_cycles": 136950
+      }
+    },
+    {
+      "sample_index": 25,
+      "emulated_frame_index": 85,
+      "interval_start_master_clock": 30325834,
+      "interval_end_master_clock": 30683206,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140250,
+        "idle_master_cycles": 212784,
+        "interrupt_work_master_cycles": 3352,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 26,
+      "emulated_frame_index": 86,
+      "interval_start_master_clock": 30683206,
+      "interval_end_master_clock": 31040578,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 353368,
+        "idle_master_cycles": 0,
+        "interrupt_work_master_cycles": 3330,
+        "main_work_master_cycles": 350038
+      }
+    },
+    {
+      "sample_index": 27,
+      "emulated_frame_index": 87,
+      "interval_start_master_clock": 31040578,
+      "interval_end_master_clock": 31397948,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353002,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 141570,
+        "idle_master_cycles": 211484,
+        "interrupt_work_master_cycles": 2906,
+        "main_work_master_cycles": 138664
+      }
+    },
+    {
+      "sample_index": 28,
+      "emulated_frame_index": 88,
+      "interval_start_master_clock": 31397948,
+      "interval_end_master_clock": 31755318,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353002,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 139564,
+        "idle_master_cycles": 212836,
+        "interrupt_work_master_cycles": 2824,
+        "main_work_master_cycles": 136740
+      }
+    },
+    {
+      "sample_index": 29,
+      "emulated_frame_index": 89,
+      "interval_start_master_clock": 31755318,
+      "interval_end_master_clock": 32112682,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352996,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357364,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140398,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 3508,
+        "main_work_master_cycles": 136890
+      }
+    },
+    {
+      "sample_index": 30,
+      "emulated_frame_index": 90,
+      "interval_start_master_clock": 32112682,
+      "interval_end_master_clock": 32470062,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353012,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357380,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 211178,
+        "idle_master_cycles": 141856,
+        "interrupt_work_master_cycles": 3382,
+        "main_work_master_cycles": 207796
+      }
+    },
+    {
+      "sample_index": 31,
+      "emulated_frame_index": 91,
+      "interval_start_master_clock": 32470062,
+      "interval_end_master_clock": 32827412,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352982,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140250,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 3352,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 32,
+      "emulated_frame_index": 92,
+      "interval_start_master_clock": 32827412,
+      "interval_end_master_clock": 33184776,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352996,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357364,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140242,
+        "idle_master_cycles": 212784,
+        "interrupt_work_master_cycles": 3352,
+        "main_work_master_cycles": 136890
+      }
+    },
+    {
+      "sample_index": 33,
+      "emulated_frame_index": 93,
+      "interval_start_master_clock": 33184776,
+      "interval_end_master_clock": 33542156,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353012,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357380,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 214974,
+        "idle_master_cycles": 138008,
+        "interrupt_work_master_cycles": 3330,
+        "main_work_master_cycles": 211644
+      }
+    },
+    {
+      "sample_index": 34,
+      "emulated_frame_index": 94,
+      "interval_start_master_clock": 33542156,
+      "interval_end_master_clock": 33899528,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140250,
+        "idle_master_cycles": 212784,
+        "interrupt_work_master_cycles": 3352,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 35,
+      "emulated_frame_index": 95,
+      "interval_start_master_clock": 33899528,
+      "interval_end_master_clock": 34256898,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353002,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 309166,
+        "idle_master_cycles": 44252,
+        "interrupt_work_master_cycles": 3330,
+        "main_work_master_cycles": 305836
+      }
+    },
+    {
+      "sample_index": 36,
+      "emulated_frame_index": 96,
+      "interval_start_master_clock": 34256898,
+      "interval_end_master_clock": 34614260,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352994,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357362,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 139534,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 2824,
+        "main_work_master_cycles": 136710
+      }
+    },
+    {
+      "sample_index": 37,
+      "emulated_frame_index": 97,
+      "interval_start_master_clock": 34614260,
+      "interval_end_master_clock": 34971632,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 210680,
+        "idle_master_cycles": 143052,
+        "interrupt_work_master_cycles": 3642,
+        "main_work_master_cycles": 207038
+      }
+    },
+    {
+      "sample_index": 38,
+      "emulated_frame_index": 98,
+      "interval_start_master_clock": 34971632,
+      "interval_end_master_clock": 35328986,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352986,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357354,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 139526,
+        "idle_master_cycles": 212836,
+        "interrupt_work_master_cycles": 2824,
+        "main_work_master_cycles": 136702
+      }
+    },
+    {
+      "sample_index": 39,
+      "emulated_frame_index": 99,
+      "interval_start_master_clock": 35328986,
+      "interval_end_master_clock": 35686366,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353012,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357380,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 227766,
+        "idle_master_cycles": 125372,
+        "interrupt_work_master_cycles": 3538,
+        "main_work_master_cycles": 224228
+      }
+    },
+    {
+      "sample_index": 40,
+      "emulated_frame_index": 100,
+      "interval_start_master_clock": 35686366,
+      "interval_end_master_clock": 36043716,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352982,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140302,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 3404,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 41,
+      "emulated_frame_index": 101,
+      "interval_start_master_clock": 36043716,
+      "interval_end_master_clock": 36401110,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353026,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357394,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140242,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 3352,
+        "main_work_master_cycles": 136890
+      }
+    },
+    {
+      "sample_index": 42,
+      "emulated_frame_index": 102,
+      "interval_start_master_clock": 36401110,
+      "interval_end_master_clock": 36758460,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352982,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140302,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 3404,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 43,
+      "emulated_frame_index": 103,
+      "interval_start_master_clock": 36758460,
+      "interval_end_master_clock": 37115832,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 140250,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 3352,
+        "main_work_master_cycles": 136898
+      }
+    },
+    {
+      "sample_index": 44,
+      "emulated_frame_index": 104,
+      "interval_start_master_clock": 37115832,
+      "interval_end_master_clock": 37473204,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 353420,
+        "idle_master_cycles": 0,
+        "interrupt_work_master_cycles": 3382,
+        "main_work_master_cycles": 350038
+      }
+    },
+    {
+      "sample_index": 45,
+      "emulated_frame_index": 105,
+      "interval_start_master_clock": 37473204,
+      "interval_end_master_clock": 37830576,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 139856,
+        "idle_master_cycles": 212732,
+        "interrupt_work_master_cycles": 2906,
+        "main_work_master_cycles": 136950
+      }
+    },
+    {
+      "sample_index": 46,
+      "emulated_frame_index": 106,
+      "interval_start_master_clock": 37830576,
+      "interval_end_master_clock": 38187926,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 352982,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 344142,
+        "idle_master_cycles": 8892,
+        "interrupt_work_master_cycles": 3382,
+        "main_work_master_cycles": 340760
+      }
+    },
+    {
+      "sample_index": 47,
+      "emulated_frame_index": 107,
+      "interval_start_master_clock": 38187926,
+      "interval_end_master_clock": 38545298,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353004,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 353368,
+        "idle_master_cycles": 0,
+        "interrupt_work_master_cycles": 3330,
+        "main_work_master_cycles": 350038
+      }
+    },
+    {
+      "sample_index": 48,
+      "emulated_frame_index": 108,
+      "interval_start_master_clock": 38545298,
+      "interval_end_master_clock": 38902672,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 353006,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 0,
+        "elapsed_master_cycles": 357374,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 65636,
+        "idle_master_cycles": 287368,
+        "interrupt_work_master_cycles": 2906,
+        "main_work_master_cycles": 62730
+      }
+    },
+    {
+      "sample_index": 49,
+      "emulated_frame_index": 109,
+      "interval_start_master_clock": 38902672,
+      "interval_end_master_clock": 39260052,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 346668,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 6344,
+        "elapsed_master_cycles": 357380,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 136036,
+        "idle_master_cycles": 210654,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 133120
+      }
+    },
+    {
+      "sample_index": 50,
+      "emulated_frame_index": 110,
+      "interval_start_master_clock": 39260052,
+      "interval_end_master_clock": 39617402,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321406,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 51,
+      "emulated_frame_index": 111,
+      "interval_start_master_clock": 39617402,
+      "interval_end_master_clock": 39974794,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321448,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357392,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290574,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 52,
+      "emulated_frame_index": 112,
+      "interval_start_master_clock": 39974794,
+      "interval_end_master_clock": 40332144,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321406,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 53,
+      "emulated_frame_index": 113,
+      "interval_start_master_clock": 40332144,
+      "interval_end_master_clock": 40689504,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 54,
+      "emulated_frame_index": 114,
+      "interval_start_master_clock": 40689504,
+      "interval_end_master_clock": 41046890,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321442,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357386,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9614,
+        "idle_master_cycles": 311850,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6698
+      }
+    },
+    {
+      "sample_index": 55,
+      "emulated_frame_index": 115,
+      "interval_start_master_clock": 41046890,
+      "interval_end_master_clock": 41404250,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 56,
+      "emulated_frame_index": 116,
+      "interval_start_master_clock": 41404250,
+      "interval_end_master_clock": 41761632,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321438,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357382,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 57,
+      "emulated_frame_index": 117,
+      "interval_start_master_clock": 41761632,
+      "interval_end_master_clock": 42118992,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 58,
+      "emulated_frame_index": 118,
+      "interval_start_master_clock": 42118992,
+      "interval_end_master_clock": 42476342,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321406,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312012,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 59,
+      "emulated_frame_index": 119,
+      "interval_start_master_clock": 42476342,
+      "interval_end_master_clock": 42833716,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321430,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357374,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 31148,
+        "idle_master_cycles": 290304,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28232
+      }
+    },
+    {
+      "sample_index": 60,
+      "emulated_frame_index": 120,
+      "interval_start_master_clock": 42833716,
+      "interval_end_master_clock": 43191088,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321428,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 61,
+      "emulated_frame_index": 121,
+      "interval_start_master_clock": 43191088,
+      "interval_end_master_clock": 43548458,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321426,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30928,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28012
+      }
+    },
+    {
+      "sample_index": 62,
+      "emulated_frame_index": 122,
+      "interval_start_master_clock": 43548458,
+      "interval_end_master_clock": 43905830,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321428,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 63,
+      "emulated_frame_index": 123,
+      "interval_start_master_clock": 43905830,
+      "interval_end_master_clock": 44263200,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321426,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30928,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28012
+      }
+    },
+    {
+      "sample_index": 64,
+      "emulated_frame_index": 124,
+      "interval_start_master_clock": 44263200,
+      "interval_end_master_clock": 44620554,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321410,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357354,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9560,
+        "idle_master_cycles": 311850,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6676
+      }
+    },
+    {
+      "sample_index": 65,
+      "emulated_frame_index": 125,
+      "interval_start_master_clock": 44620554,
+      "interval_end_master_clock": 44977946,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321448,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357392,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290574,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 66,
+      "emulated_frame_index": 126,
+      "interval_start_master_clock": 44977946,
+      "interval_end_master_clock": 45335296,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321406,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 67,
+      "emulated_frame_index": 127,
+      "interval_start_master_clock": 45335296,
+      "interval_end_master_clock": 45692656,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 68,
+      "emulated_frame_index": 128,
+      "interval_start_master_clock": 45692656,
+      "interval_end_master_clock": 46050038,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321438,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357382,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 69,
+      "emulated_frame_index": 129,
+      "interval_start_master_clock": 46050038,
+      "interval_end_master_clock": 46407402,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321420,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357364,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 31094,
+        "idle_master_cycles": 290304,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 28210
+      }
+    },
+    {
+      "sample_index": 70,
+      "emulated_frame_index": 130,
+      "interval_start_master_clock": 46407402,
+      "interval_end_master_clock": 46764784,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321438,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357382,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 71,
+      "emulated_frame_index": 131,
+      "interval_start_master_clock": 46764784,
+      "interval_end_master_clock": 47122144,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 72,
+      "emulated_frame_index": 132,
+      "interval_start_master_clock": 47122144,
+      "interval_end_master_clock": 47479494,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321406,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312012,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 73,
+      "emulated_frame_index": 133,
+      "interval_start_master_clock": 47479494,
+      "interval_end_master_clock": 47836864,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321426,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30928,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28012
+      }
+    },
+    {
+      "sample_index": 74,
+      "emulated_frame_index": 134,
+      "interval_start_master_clock": 47836864,
+      "interval_end_master_clock": 48194230,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321422,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357366,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9550,
+        "idle_master_cycles": 311850,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6666
+      }
+    },
+    {
+      "sample_index": 75,
+      "emulated_frame_index": 135,
+      "interval_start_master_clock": 48194230,
+      "interval_end_master_clock": 48551600,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321426,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30928,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28012
+      }
+    },
+    {
+      "sample_index": 76,
+      "emulated_frame_index": 136,
+      "interval_start_master_clock": 48551600,
+      "interval_end_master_clock": 48908972,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321428,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 77,
+      "emulated_frame_index": 137,
+      "interval_start_master_clock": 48908972,
+      "interval_end_master_clock": 49266342,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321426,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30928,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28012
+      }
+    },
+    {
+      "sample_index": 78,
+      "emulated_frame_index": 138,
+      "interval_start_master_clock": 49266342,
+      "interval_end_master_clock": 49623714,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321428,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 79,
+      "emulated_frame_index": 139,
+      "interval_start_master_clock": 49623714,
+      "interval_end_master_clock": 49981088,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321430,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357374,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 31148,
+        "idle_master_cycles": 290304,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28232
+      }
+    },
+    {
+      "sample_index": 80,
+      "emulated_frame_index": 140,
+      "interval_start_master_clock": 49981088,
+      "interval_end_master_clock": 50338438,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321406,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 81,
+      "emulated_frame_index": 141,
+      "interval_start_master_clock": 50338438,
+      "interval_end_master_clock": 50695830,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321448,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357392,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290574,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 82,
+      "emulated_frame_index": 142,
+      "interval_start_master_clock": 50695830,
+      "interval_end_master_clock": 51053180,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321406,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 83,
+      "emulated_frame_index": 143,
+      "interval_start_master_clock": 51053180,
+      "interval_end_master_clock": 51410540,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 84,
+      "emulated_frame_index": 144,
+      "interval_start_master_clock": 51410540,
+      "interval_end_master_clock": 51767926,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321442,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357386,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9614,
+        "idle_master_cycles": 311850,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6698
+      }
+    },
+    {
+      "sample_index": 85,
+      "emulated_frame_index": 145,
+      "interval_start_master_clock": 51767926,
+      "interval_end_master_clock": 52125286,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 86,
+      "emulated_frame_index": 146,
+      "interval_start_master_clock": 52125286,
+      "interval_end_master_clock": 52482668,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321438,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357382,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 87,
+      "emulated_frame_index": 147,
+      "interval_start_master_clock": 52482668,
+      "interval_end_master_clock": 52840028,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 88,
+      "emulated_frame_index": 148,
+      "interval_start_master_clock": 52840028,
+      "interval_end_master_clock": 53197410,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321438,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357382,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 89,
+      "emulated_frame_index": 149,
+      "interval_start_master_clock": 53197410,
+      "interval_end_master_clock": 53554752,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321398,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357342,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 31094,
+        "idle_master_cycles": 290304,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 28210
+      }
+    },
+    {
+      "sample_index": 90,
+      "emulated_frame_index": 150,
+      "interval_start_master_clock": 53554752,
+      "interval_end_master_clock": 53912124,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321428,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 91,
+      "emulated_frame_index": 151,
+      "interval_start_master_clock": 53912124,
+      "interval_end_master_clock": 54269494,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321426,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30928,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28012
+      }
+    },
+    {
+      "sample_index": 92,
+      "emulated_frame_index": 152,
+      "interval_start_master_clock": 54269494,
+      "interval_end_master_clock": 54626866,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321428,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 93,
+      "emulated_frame_index": 153,
+      "interval_start_master_clock": 54626866,
+      "interval_end_master_clock": 54984236,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321426,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30928,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28012
+      }
+    },
+    {
+      "sample_index": 94,
+      "emulated_frame_index": 154,
+      "interval_start_master_clock": 54984236,
+      "interval_end_master_clock": 55341590,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321410,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357354,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9560,
+        "idle_master_cycles": 311850,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6676
+      }
+    },
+    {
+      "sample_index": 95,
+      "emulated_frame_index": 155,
+      "interval_start_master_clock": 55341590,
+      "interval_end_master_clock": 55698982,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321448,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357392,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290574,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 96,
+      "emulated_frame_index": 156,
+      "interval_start_master_clock": 55698982,
+      "interval_end_master_clock": 56056332,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321406,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 97,
+      "emulated_frame_index": 157,
+      "interval_start_master_clock": 56056332,
+      "interval_end_master_clock": 56413692,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 98,
+      "emulated_frame_index": 158,
+      "interval_start_master_clock": 56413692,
+      "interval_end_master_clock": 56771074,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321438,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357382,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 99,
+      "emulated_frame_index": 159,
+      "interval_start_master_clock": 56771074,
+      "interval_end_master_clock": 57128438,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321420,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357364,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 31094,
+        "idle_master_cycles": 290304,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 28210
+      }
+    },
+    {
+      "sample_index": 100,
+      "emulated_frame_index": 160,
+      "interval_start_master_clock": 57128438,
+      "interval_end_master_clock": 57485820,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321438,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357382,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 101,
+      "emulated_frame_index": 161,
+      "interval_start_master_clock": 57485820,
+      "interval_end_master_clock": 57843180,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 102,
+      "emulated_frame_index": 162,
+      "interval_start_master_clock": 57843180,
+      "interval_end_master_clock": 58200562,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321438,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357382,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 103,
+      "emulated_frame_index": 163,
+      "interval_start_master_clock": 58200562,
+      "interval_end_master_clock": 58557900,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321394,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357338,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 104,
+      "emulated_frame_index": 164,
+      "interval_start_master_clock": 58557900,
+      "interval_end_master_clock": 58915276,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321432,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357376,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9560,
+        "idle_master_cycles": 311850,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6676
+      }
+    },
+    {
+      "sample_index": 105,
+      "emulated_frame_index": 165,
+      "interval_start_master_clock": 58915276,
+      "interval_end_master_clock": 59272646,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321426,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30928,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28012
+      }
+    },
+    {
+      "sample_index": 106,
+      "emulated_frame_index": 166,
+      "interval_start_master_clock": 59272646,
+      "interval_end_master_clock": 59630018,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321428,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 107,
+      "emulated_frame_index": 167,
+      "interval_start_master_clock": 59630018,
+      "interval_end_master_clock": 59987388,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321426,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357370,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30928,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28012
+      }
+    },
+    {
+      "sample_index": 108,
+      "emulated_frame_index": 168,
+      "interval_start_master_clock": 59987388,
+      "interval_end_master_clock": 60344760,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321428,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 109,
+      "emulated_frame_index": 169,
+      "interval_start_master_clock": 60344760,
+      "interval_end_master_clock": 60702134,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321430,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357374,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 31148,
+        "idle_master_cycles": 290304,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28232
+      }
+    },
+    {
+      "sample_index": 110,
+      "emulated_frame_index": 170,
+      "interval_start_master_clock": 60702134,
+      "interval_end_master_clock": 61059484,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321406,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357350,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 111,
+      "emulated_frame_index": 171,
+      "interval_start_master_clock": 61059484,
+      "interval_end_master_clock": 61416844,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 112,
+      "emulated_frame_index": 172,
+      "interval_start_master_clock": 61416844,
+      "interval_end_master_clock": 61774226,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321438,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357382,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 113,
+      "emulated_frame_index": 173,
+      "interval_start_master_clock": 61774226,
+      "interval_end_master_clock": 62131586,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 114,
+      "emulated_frame_index": 174,
+      "interval_start_master_clock": 62131586,
+      "interval_end_master_clock": 62488972,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321442,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357386,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9614,
+        "idle_master_cycles": 311850,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6698
+      }
+    },
+    {
+      "sample_index": 115,
+      "emulated_frame_index": 175,
+      "interval_start_master_clock": 62488972,
+      "interval_end_master_clock": 62846332,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321416,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357360,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 116,
+      "emulated_frame_index": 176,
+      "interval_start_master_clock": 62846332,
+      "interval_end_master_clock": 63203714,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321438,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357382,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9394,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 6478
+      }
+    },
+    {
+      "sample_index": 117,
+      "emulated_frame_index": 177,
+      "interval_start_master_clock": 63203714,
+      "interval_end_master_clock": 63561052,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321394,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357338,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 30874,
+        "idle_master_cycles": 290520,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 27990
+      }
+    },
+    {
+      "sample_index": 118,
+      "emulated_frame_index": 178,
+      "interval_start_master_clock": 63561052,
+      "interval_end_master_clock": 63918424,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321428,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357372,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 9340,
+        "idle_master_cycles": 312066,
+        "interrupt_work_master_cycles": 2884,
+        "main_work_master_cycles": 6456
+      }
+    },
+    {
+      "sample_index": 119,
+      "emulated_frame_index": 179,
+      "interval_start_master_clock": 63918424,
+      "interval_end_master_clock": 64275798,
+      "initial_partial": false,
+      "input_poll_reads": 4,
+      "input_poll_observed": true,
+      "measured": {
+        "cpu_master_cycles": 321430,
+        "gdma_master_cycles": 4368,
+        "hdma_master_cycles": 31576,
+        "elapsed_master_cycles": 357374,
+        "halted_master_cycles": 0,
+        "stopped_master_cycles": 0
+      },
+      "accounting_residual_master_cycles": 0,
+      "accounting_matches": true,
+      "accounting_errors": 0,
+      "heuristic_annotations": {
+        "work_master_cycles": 31148,
+        "idle_master_cycles": 290304,
+        "interrupt_work_master_cycles": 2916,
+        "main_work_master_cycles": 28232
+      }
+    }
+  ],
+  "research_annotation": {
+    "purpose": "real-ROM evidence-export smoke only",
+    "input": "none",
+    "scope": "first 180 video frames after power-on; first 60 skipped",
+    "representativeness": "boot-only; not validated gameplay",
+    "conclusion": "JSON export and observed-clock reconciliation succeeded; no CPU bottleneck or SA-1 benefit conclusion"
+  },
+  "research_source_binding": {
+    "patch_sha256": "690013c6aa66bad5c2b92d721bb2befed381332ad92aed98451c39abc52a800a",
+    "source_manifest": "source-manifest.json",
+    "note": "The collector does not embed an exact modified Git revision; this sidecar binding identifies the tested patch/source files."
+  }
+}

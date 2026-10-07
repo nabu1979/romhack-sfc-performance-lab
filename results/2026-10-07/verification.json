@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-07",
+  "upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "patch_sha256": "690013c6aa66bad5c2b92d721bb2befed381332ad92aed98451c39abc52a800a",
+  "mode": "focused, sequential, low-load cloud verification",
+  "checks": [
+    {
+      "name": "direct profiler unit suite",
+      "status": "passed",
+      "reported_tests": 67,
+      "note": "63 pre-existing and 4 new tests; source-only stdlib test root"
+    },
+    {
+      "name": "console evidence-filter suite",
+      "status": "passed",
+      "reported_tests": 19,
+      "note": "Includes imported declaration-discovery blocks and overlapping profiler tests"
+    },
+    {
+      "name": "frontend evidence/capture/boundary filters",
+      "status": "passed",
+      "reported_tests": 7,
+      "note": "Includes root declaration-discovery block; 6 focused tests"
+    },
+    {
+      "name": "headless Debug build",
+      "status": "passed"
+    },
+    {
+      "name": "synthetic CLI scenarios",
+      "status": "passed",
+      "scenario_groups": 8,
+      "cases": [
+        "Determinism, exclusive CPU/GDMA/HDMA clock reconciliation and STP subset",
+        "Warm-up excludes boot GDMA",
+        "Zero frames performs no warm-up",
+        "Movie EOF and EOF before skipped interval",
+        "Per-poll EOF plus tail and explicit cap",
+        "Stalled input stops at cap and remains incomplete",
+        "Unsupported per-lap/accuracy/region/overclock inputs rejected",
+        "Dynamic overscan duplicate VBlank rejected"
+      ]
+    },
+    {
+      "name": "independent static review",
+      "status": "passed after fixes",
+      "fixed_findings": [
+        "Duplicated input-feed latch evidence",
+        "Mid-frame state missing epoch boundary",
+        "Dynamic overscan zero/multiple VBlank closure"
+      ]
+    },
+    {
+      "name": "patch applies to clean pinned upstream",
+      "status": "passed",
+      "all_changed_file_hashes_match": true
+    },
+    {
+      "name": "documented reproduction script from applied patch",
+      "status": "passed",
+      "note": "Ran scripts/check.sh on a separate clean pinned checkout after applying the published patch: profiler 67/67, console 19/19, frontend 7/7, headless build and 8 synthetic scenario groups passed."
+    },
+    {
+      "name": "RS1 user-owned original boot-only smoke",
+      "status": "passed",
+      "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "frames_run": 180,
+      "frames_skipped": 60,
+      "frames_measured": 120,
+      "input": "none",
+      "accounting_mismatches": 0,
+      "scope": "Export/timing smoke at boot; not representative gameplay"
+    }
+  ],
+  "non_claims": [
+    "No complete upstream test matrix run",
+    "No commercial ROM corpus downloaded",
+    "No movie synchronization verification",
+    "No actual gameplay slowdown diagnosis",
+    "No high/low SA-1 potential established",
+    "No SA-1 speedup measurement, conversion or hardware validation",
+    "No CI success claim"
+  ],
+  "test_count_note": "Do not sum suite counts as independent coverage; imported discovery blocks and profiler tests overlap."
+}
