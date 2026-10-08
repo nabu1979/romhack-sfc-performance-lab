@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-10-08T15:21:46Z",
+  "target": "Gradius III (Japan), stage 2 bubble area, ordinary shot + missile + four normal options",
+  "rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "applied_patches": [
+    "0001",
+    "0002",
+    "0003"
+  ],
+  "binary_sha256": "a03b8dea79c57b0dfe571bcde851f5e6414fbddbe68239bec3c1160af7e0506d",
+  "cpu_speed_divisor": 1,
+  "scene_reached": true,
+  "visual_evidence": "Multiple large green bubbles and small blue bubbles with blue wavy upper/lower boundaries, stage index 01, checkpoint 04; four options still visible. Private screenshot hashes recorded, screenshots not included.",
+  "cheat_removal": {
+    "hold_stopped": true,
+    "natural_clear_after_120_frames": false,
+    "values_after_hold_stop": {
+      "7e0346": 2,
+      "7e0350": 2
+    },
+    "one_frame_explicit_clear": {
+      "7e0346": 0,
+      "7e0350": 0
+    },
+    "unforced_following_frames": 120,
+    "values_after_unforced_following_frames": {
+      "7e0346": 0,
+      "7e0350": 0
+    },
+    "normal_no_shield_values_match_pre_equipment_baseline": true,
+    "controlled_damage_test": "not established; optional upward-motion branch did not establish a collision and is not evidence of damage immunity",
+    "full_equipment_definition": "four options, missile and ordinary shot; shield removed during cleanup, not laser"
+  },
+  "adopted_anchor_id": "bubble-cleared-120",
+  "adopted_anchor_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+  "protected_arrival_anchor_sha256": "14d5c5bd145fd7a0c81c5e7ef4a584ad6c07772af836f93544f2aa96afbb01bf",
+  "repeatability": "not yet independently replayed for this new anchor",
+  "cpu_cause": "unknown",
+  "sa1_potential": "unknown",
+  "resources": [
+    {
+      "label": "gradius-invincible-stage-two-a-valid",
+      "returncode": 0,
+      "elapsed_seconds": 23.101,
+      "max_child_rss_kib_upper_bound": 18340,
+      "memory_available_kib_before": 6185888,
+      "memory_available_kib_after": 6189520,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "gradius-invincible-stage-two-b",
+      "returncode": 0,
+      "elapsed_seconds": 29.997,
+      "max_child_rss_kib_upper_bound": 18396,
+      "memory_available_kib_before": 6190440,
+      "memory_available_kib_after": 6181472,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "gradius-invincible-stage-two-c",
+      "returncode": 0,
+      "elapsed_seconds": 30.854,
+      "max_child_rss_kib_upper_bound": 18340,
+      "memory_available_kib_before": 6194952,
+      "memory_available_kib_after": 6183892,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "gradius-invincible-stage-two-d",
+      "returncode": 0,
+      "elapsed_seconds": 15.276,
+      "max_child_rss_kib_upper_bound": 18340,
+      "memory_available_kib_before": 6178172,
+      "memory_available_kib_after": 6179364,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "gradius-invincible-stage-two-e",
+      "returncode": 0,
+      "elapsed_seconds": 14.655,
+      "max_child_rss_kib_upper_bound": 18340,
+      "memory_available_kib_before": 6189484,
+      "memory_available_kib_after": 6188396,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "gradius-bubble-cheats-off-120",
+      "returncode": 0,
+      "elapsed_seconds": 3.244,
+      "max_child_rss_kib_upper_bound": 18260,
+      "memory_available_kib_before": 6181764,
+      "memory_available_kib_after": 6171644,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "gradius-bubble-clear-residual",
+      "returncode": 0,
+      "elapsed_seconds": 0.066,
+      "max_child_rss_kib_upper_bound": 18148,
+      "memory_available_kib_before": 6187320,
+      "memory_available_kib_after": 6169104,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "gradius-bubble-cleared-120",
+      "returncode": 0,
+      "elapsed_seconds": 2.949,
+      "max_child_rss_kib_upper_bound": 18260,
+      "memory_available_kib_before": 6166352,
+      "memory_available_kib_after": 6173440,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "gradius-bubble-cleared-collision-check",
+      "returncode": 0,
+      "elapsed_seconds": 2.582,
+      "max_child_rss_kib_upper_bound": 18260,
+      "memory_available_kib_before": 6184012,
+      "memory_available_kib_after": 6178704,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "gradius-bubble-cleared-collision-end",
+      "returncode": 0,
+      "elapsed_seconds": 2.297,
+      "max_child_rss_kib_upper_bound": 18260,
+      "memory_available_kib_before": 6183604,
+      "memory_available_kib_after": 6174396,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    }
+  ],
+  "steps": [
+    {
+      "id": "stage-two-early-setup",
+      "anchor_id": "menu-600",
+      "frames": 780,
+      "holds_zero_based_end_exclusive": [
+        [
+          10,
+          13,
+          4096,
+          0
+        ],
+        [
+          370,
+          373,
+          128,
+          0
+        ],
+        [
+          490,
+          493,
+          128,
+          0
+        ]
+      ],
+      "pokes_after_each_frame": [
+        {
+          "address": "7e0086",
+          "value": 1
+        }
+      ],
+      "state_sha256": "971dbdded8441569bdba5c708534bec172edd0a7ddb66779f9d03beba7dda53b",
+      "movie_sha256": "5b83dc1332296597922746d1b441e5474153123cb0de8deb19ea37aa88fcb7b8",
+      "wram_sha256": "452f45e127803ed3baccdfd953fecc3907d4a2f56f7167827797e01e74303fc1",
+      "ppm_sha256": "bf5b2793a3869df9b02b105e5e2375241da8d6c29ed2a774290f0b12ae4adc75",
+      "end_values_u16_le": {
+        "0086": 1,
+        "0346": 0,
+        "0350": 0,
+        "1b00": 1,
+        "1b07": 0,
+        "00c2": 1,
+        "128a": 8,
+        "0210": 1,
+        "0212": 1,
+        "003a": 993
+      }
+    },
+    {
+      "id": "stage-two-correct-powerup",
+      "anchor_id": "stage-two-early-setup",
+      "frames": 300,
+      "holds_zero_based_end_exclusive": [
+        [
+          0,
+          3,
+          4096,
+          0
+        ],
+        [
+          12,
+          15,
+          2048,
+          0
+        ],
+        [
+          20,
+          23,
+          2048,
+          0
+        ],
+        [
+          28,
+          31,
+          1024,
+          0
+        ],
+        [
+          36,
+          39,
+          1024,
+          0
+        ],
+        [
+          44,
+          47,
+          32,
+          0
+        ],
+        [
+          52,
+          55,
+          16,
+          0
+        ],
+        [
+          60,
+          63,
+          32,
+          0
+        ],
+        [
+          68,
+          71,
+          16,
+          0
+        ],
+        [
+          76,
+          79,
+          32768,
+          0
+        ],
+        [
+          84,
+          87,
+          128,
+          0
+        ],
+        [
+          100,
+          103,
+          4096,
+          0
+        ],
+        [
+          120,
+          170,
+          512,
+          0
+        ],
+        [
+          120,
+          300,
+          32768,
+          0
+        ]
+      ],
+      "pokes_after_each_frame": [],
+      "state_sha256": "bb519c6fea5194a31a4a76f259b38d5ec90feb3b569dd1485dd59a5508ed53ad",
+      "movie_sha256": "14db6d731363ef8fa1b8ff8b88b4b4e9ea97aecc79a77ab51b77cbcc8065b7b7",
+      "wram_sha256": "0314e1454b0cd767a63750233066cfca2cee2f6003a4b6537a0e5d106eed5998",
+      "ppm_sha256": "91252cbdc4003ca66d36b99d7c7379ced43ff18a780baf3622c9626738133b63",
+      "end_values_u16_le": {
+        "0086": 1,
+        "0346": 15,
+        "0350": 1,
+        "1b00": 1,
+        "1b07": 0,
+        "00c2": 1,
+        "128a": 98,
+        "0210": 1,
+        "0212": 1,
+        "003a": 1274
+      }
+    },
+    {
+      "id": "invincible-stage-two-a",
+      "anchor_id": "stage-two-correct-powerup",
+      "frames": 900,
+      "holds_zero_based_end_exclusive": [
+        [
+          0,
+          900,
+          32768,
+          0
+        ]
+      ],
+      "pokes_after_each_frame": [
+        {
+          "address": "7e0346",
+          "value": 2
+        },
+        {
+          "address": "7e0350",
+          "value": 2
+        }
+      ],
+      "state_sha256": "05e69422e5c4cd17faea59788c8d3ccaed47e5a64300d007f310e14e1d945e22",
+      "movie_sha256": "87edb8cbf3ecb9e8024274aa9bb1514fc934eacb4df35266f78e3dbfaa8408eb",
+      "wram_sha256": "65e9cd3254df197b548283333a9af36e8d6ed7f32267eb58d2f05e0542d7e608",
+      "ppm_sha256": "d0f4a347d0df90f5d7ee03264d2210a6d992021b6a74fcd2b5d08c231610a64e",
+      "end_values_u16_le": {
+        "0086": 1,
+        "0346": 2,
+        "0350": 2,
+        "1b00": 1,
+        "1b07": 0,
+        "00c2": 1,
+        "128a": 415,
+        "0210": 1,
+        "0212": 1,
+        "003a": 1908
+      }
+    },
+    {
+      "id": "invincible-stage-two-b",
+      "anchor_id": "invincible-stage-two-a",
+      "frames": 1200,
+      "holds_zero_based_end_exclusive": [
+        [
+          0,
+          1200,
+          32768,
+          0
+        ]
+      ],
+      "pokes_after_each_frame": [
+        {
+          "address": "7e0346",
+          "value": 2
+        },
+        {
+          "address": "7e0350",
+          "value": 2
+        }
+      ],
+      "state_sha256": "4b8e855d5ec05611ada89ed10d054c97314b823827feeb61d77bdadfffb426c3",
+      "movie_sha256": "9471aa014f604d2f395ea8f65e63ead48658bb6436f807317451846826b57d89",
+      "wram_sha256": "f612143a70c664548c17ab125c21ac7989fa3e3034cd7c59e772d844cec75ef7",
+      "ppm_sha256": "24fdc720adcb339cc3edfa5f42d76700be43c8910f1f482067a895135da3c321",
+      "end_values_u16_le": {
+        "0086": 1,
+        "0346": 2,
+        "0350": 2,
+        "1b00": 1,
+        "1b07": 0,
+        "00c2": 1,
+        "128a": 773,
+        "0210": 1,
+        "0212": 1,
+        "003a": 2625
+      }
+    },
+    {
+      "id": "invincible-stage-two-c",
+      "anchor_id": "invincible-stage-two-b",
+      "frames": 1200,
+      "holds_zero_based_end_exclusive": [
+        [
+          0,
+          1200,
+          32768,
+          0
+        ]
+      ],
+      "pokes_after_each_frame": [
+        {
+          "address": "7e0346",
+          "value": 2
+        },
+        {
+          "address": "7e0350",
+          "value": 2
+        }
+      ],
+      "state_sha256": "3dc30b094767da37abe7517d4c3f7db10944b6149d0633e91e7e49658ab608df",
+      "movie_sha256": "37cbdf6565e34b285a24544b45c960ec7a85471898d50b10e15bf01cfc56442d",
+      "wram_sha256": "308c05d82edb269a18be100546903c3b43c1b565fc481913f7991abce0f556e2",
+      "ppm_sha256": "c99e83b1c3f5d775e286fa74bbe25036e87d831c075ffc1c20691af333f21571",
+      "end_values_u16_le": {
+        "0086": 1,
+        "0346": 2,
+        "0350": 2,
+        "1b00": 1,
+        "1b07": 4,
+        "00c2": 1,
+        "128a": 1198,
+        "0210": 1,
+        "0212": 1,
+        "003a": 3474
+      }
+    },
+    {
+      "id": "invincible-stage-two-d",
+      "anchor_id": "invincible-stage-two-c",
+      "frames": 600,
+      "holds_zero_based_end_exclusive": [
+        [
+          0,
+          600,
+          32768,
+          0
+        ]
+      ],
+      "pokes_after_each_frame": [
+        {
+          "address": "7e0346",
+          "value": 2
+        },
+        {
+          "address": "7e0350",
+          "value": 2
+        }
+      ],
+      "state_sha256": "b4dc86ba6e37fc92c0fe91e1887cb97c349cd06ff680e340cc505cbcfaff1303",
+      "movie_sha256": "ba98c7abee7acf724cdfaf106bc724665f3e2c24cbcbfce701b007db8784f0a6",
+      "wram_sha256": "c4054d3a752295f51df2143c9941112f5931320f4401224262b2361c52bc28de",
+      "ppm_sha256": "5a83a9fab70390148112dbf6d0bafa5703d7406f4dc8b68403f33f5f5cbecdf5",
+      "end_values_u16_le": {
+        "0086": 1,
+        "0346": 2,
+        "0350": 2,
+        "1b00": 1,
+        "1b07": 4,
+        "00c2": 1,
+        "128a": 1354,
+        "0210": 1,
+        "0212": 1,
+        "003a": 3785
+      }
+    },
+    {
+      "id": "invincible-stage-two-e",
+      "anchor_id": "invincible-stage-two-d",
+      "frames": 600,
+      "holds_zero_based_end_exclusive": [
+        [
+          0,
+          600,
+          32768,
+          0
+        ]
+      ],
+      "pokes_after_each_frame": [
+        {
+          "address": "7e0346",
+          "value": 2
+        },
+        {
+          "address": "7e0350",
+          "value": 2
+        }
+      ],
+      "state_sha256": "14d5c5bd145fd7a0c81c5e7ef4a584ad6c07772af836f93544f2aa96afbb01bf",
+      "movie_sha256": "f9faf85950da827b542ebc6f296ec1f8901d727a1e8f4693e90fb2b83461e1e5",
+      "wram_sha256": "c56b6dfaf960293f9afd75a135c47d51d09d78cd1304322b0c653f49afa84683",
+      "ppm_sha256": "e25c5cc6c27bcfec0247c399260376506ee589769e29ccecbaeb9a5f2e916e45",
+      "end_values_u16_le": {
+        "0086": 1,
+        "0346": 2,
+        "0350": 2,
+        "1b00": 1,
+        "1b07": 4,
+        "00c2": 1,
+        "128a": 1506,
+        "0210": 1,
+        "0212": 1,
+        "003a": 4089
+      }
+    },
+    {
+      "id": "bubble-cheats-off-120",
+      "anchor_id": "invincible-stage-two-e",
+      "frames": 120,
+      "holds_zero_based_end_exclusive": [
+        [
+          0,
+          120,
+          32768,
+          0
+        ]
+      ],
+      "pokes_after_each_frame": [],
+      "state_sha256": "cfe61908a9fb9fe8db52d41f75e560b4a473058ffba339c9bcda5331544e7d93",
+      "movie_sha256": "8b02b7c6b24e7a2ce3899172239f788651ed18475d2befa33a099007b8f08643",
+      "wram_sha256": "014271a661a6981ee291965a237499f6d3a626399c2fd4d89c5cefe65cfc307f",
+      "ppm_sha256": "88abe00d6fe12cb03055e799390bb05f6abd942d78c2f35f1c67cb3d54fd7808",
+      "end_values_u16_le": {
+        "0086": 1,
+        "0346": 2,
+        "0350": 2,
+        "1b00": 1,
+        "1b07": 4,
+        "00c2": 1,
+        "128a": 1536,
+        "0210": 1,
+        "0212": 1,
+        "003a": 4149
+      }
+    },
+    {
+      "id": "bubble-clear-residual",
+      "anchor_id": "bubble-cheats-off-120",
+      "frames": 1,
+      "holds_zero_based_end_exclusive": [
+        [
+          0,
+          1,
+          32768,
+          0
+        ]
+      ],
+      "pokes_after_each_frame": [
+        {
+          "address": "7e0346",
+          "value": 0
+        },
+        {
+          "address": "7e0350",
+          "value": 0
+        }
+      ],
+      "state_sha256": "0eb95301e4fa037b45ce453ca95d3c241b3d43c5fb4faf1666f4287abdf3de68",
+      "movie_sha256": "85397491d34136e91a03e4e6c6df77592a1e4483ad4f2de82d3260a9b57fd0e7",
+      "wram_sha256": "9830d4d4a8259aaf93861cb44173a52c1b76e2b718e7487b13b106b49ed3153f",
+      "ppm_sha256": "88abe00d6fe12cb03055e799390bb05f6abd942d78c2f35f1c67cb3d54fd7808",
+      "end_values_u16_le": {
+        "0086": 1,
+        "0346": 0,
+        "0350": 0,
+        "1b00": 1,
+        "1b07": 4,
+        "00c2": 1,
+        "128a": 1536,
+        "0210": 1,
+        "0212": 1,
+        "003a": 4149
+      }
+    },
+    {
+      "id": "bubble-cleared-120",
+      "anchor_id": "bubble-clear-residual",
+      "frames": 120,
+      "holds_zero_based_end_exclusive": [
+        [
+          0,
+          120,
+          32768,
+          0
+        ]
+      ],
+      "pokes_after_each_frame": [],
+      "state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "movie_sha256": "ccd42c8d596162aa4a3714bb71148e4b9e36d10591c922cf498b2e67fc28b12b",
+      "wram_sha256": "ea67b612b03f5ba4b8b0c0f0b26afdbab8797782ed456f1551934262ec3b4781",
+      "ppm_sha256": "a013090f3ffa178273b6fc9bdded31e8bc99f8d693015d54c6ee92151d83c56e",
+      "end_values_u16_le": {
+        "0086": 1,
+        "0346": 0,
+        "0350": 0,
+        "1b00": 1,
+        "1b07": 4,
+        "00c2": 1,
+        "128a": 1563,
+        "0210": 1,
+        "0212": 1,
+        "003a": 4204
+      }
+    }
+  ],
+  "sources": [
+    "https://wikiwiki.jp/snes007/グラディウスⅢ",
+    "https://github.com/VitorVilela7/SA1-Root/blob/master/Gradius-III/README.md"
+  ]
+}
