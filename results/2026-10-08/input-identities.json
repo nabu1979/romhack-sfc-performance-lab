@@ -1,0 +1,113 @@
+{
+  "schema": "sfc-private-input-intake-v1",
+  "checked_utc_date": "2026-10-08",
+  "research_repo_commit": "bc344d09422cccd180707fbf064861e3404eca6c",
+  "governance_reference_commit": "66539d563b62300f54733e90c75c0573b6c798ba",
+  "yamabuki_upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "scope": "static identification only; no emulator or ROM execution",
+  "inputs": [
+    {
+      "archive": "Chou Makai-Mura (J).zip",
+      "archive_size": 669595,
+      "archive_sha256": "b44f183cbd09049e3f137cf590a2d4f3d38b566aada9547d974eac04b6802f43",
+      "members": [
+        {
+          "name": "Chohmakaimura (J).smc",
+          "size": 1048576,
+          "zip_crc32": "cf8a8dba",
+          "sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+          "sha1": "35025845c2d54d262218ebe50161705b207c7f3d",
+          "md5": "3e049d7632b49ca2d1cd231fa805a9a6",
+          "copier_header_size": 0,
+          "normalized_size": 1048576,
+          "normalized_sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+          "normalized_sha1": "35025845c2d54d262218ebe50161705b207c7f3d",
+          "normalized_crc32": "cf8a8dba",
+          "internal_header": {
+            "offset": "0x7fc0",
+            "title": "CHOHMAKAIMURA",
+            "map_mode": "0x20",
+            "cartridge_type": "0x0",
+            "rom_size_code": 10,
+            "ram_size_code": 0,
+            "region": 0,
+            "licensee": 8,
+            "revision": 0,
+            "checksum_complement": "0x1f0",
+            "checksum": "0xfe0f",
+            "checksum_complement_valid": true,
+            "reset_vector": "0x8108",
+            "computed_full_rom_sum16": "fe0f",
+            "full_rom_sum_matches_header": true
+          },
+          "archive_crc_verification": "passed Python zipfile read CRC verification",
+          "loaded_rom_padding_bytes": 0,
+          "revision_interpretation": "Header revision byte is 0; no external known-good-dump database comparison has been performed.",
+          "header_inference": {
+            "mapping": "LoROM",
+            "timing": "SlowROM",
+            "cartridge": "ROM only; no enhancement chip",
+            "region": "Japan",
+            "sram_bytes": 0
+          }
+        }
+      ],
+      "source_modified_time": "2026-10-08T12:51:36.646Z"
+    },
+    {
+      "archive": "Gradius III (J).zip",
+      "archive_size": 434487,
+      "archive_sha256": "76799f483beadaa2b110d094d505e7be280114414494dde6b5a56af5aa5089d4",
+      "members": [
+        {
+          "name": "Gradius III (J).smc",
+          "size": 524800,
+          "zip_crc32": "b4825184",
+          "sha256": "934ed75cc9138bac92a96338e7addbdce545903661aa6262fb4c2add9df38814",
+          "sha1": "79408408604c7509a917bcd50091c53c55cfbc55",
+          "md5": "121281122027777b8749e6bee74c473a",
+          "copier_header_size": 512,
+          "normalized_size": 524288,
+          "normalized_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+          "normalized_sha1": "e5119c731c9de5f942565ab0d752cb50abf4f32c",
+          "normalized_crc32": "bca9ab02",
+          "internal_header": {
+            "offset": "0x7fc0",
+            "title": "GRADIUS 3",
+            "map_mode": "0x20",
+            "cartridge_type": "0x0",
+            "rom_size_code": 9,
+            "ram_size_code": 0,
+            "region": 0,
+            "licensee": 164,
+            "revision": 0,
+            "checksum_complement": "0x906f",
+            "checksum": "0x6f90",
+            "checksum_complement_valid": true,
+            "reset_vector": "0x8000",
+            "computed_full_rom_sum16": "6f90",
+            "full_rom_sum_matches_header": true
+          },
+          "archive_crc_verification": "passed Python zipfile read CRC verification",
+          "loaded_rom_padding_bytes": 0,
+          "revision_interpretation": "Header revision byte is 0; no external known-good-dump database comparison has been performed.",
+          "header_inference": {
+            "mapping": "LoROM",
+            "timing": "SlowROM",
+            "cartridge": "ROM only; no enhancement chip",
+            "region": "Japan",
+            "sram_bytes": 0
+          }
+        }
+      ],
+      "source_modified_time": "2026-10-08T12:51:36.561Z"
+    }
+  ],
+  "scene_supplied": false,
+  "save_state_supplied": false,
+  "input_movie_supplied": false,
+  "description_supplied": false,
+  "real_game_cause": "unknown",
+  "sa1_potential": "unknown",
+  "input_source": "User-provided private Drive folder; retrieval procedure is documented in README.md."
+}
