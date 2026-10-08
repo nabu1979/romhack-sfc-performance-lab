@@ -1,0 +1,2322 @@
+{
+  "causal_bottleneck": "unknown",
+  "comparison": {
+    "alignment_status": "same_first_counter_and_contiguous_common_complete_jobs",
+    "causal_bottleneck": "unknown",
+    "conditions": {
+      "A1_repeat_report_valid": true,
+      "A1_report_valid": true,
+      "B2_report_valid": true,
+      "baseline_report_bytes_equal": true,
+      "baseline_reports_equal": true,
+      "common_complete_sequence_exists": true,
+      "common_job_dma_zero": true,
+      "initial_clock_and_frame_unchanged": true,
+      "movie_and_measurement_semantics_unchanged": true,
+      "ordinary_reference_physical_data_match": true,
+      "same_first_measured_counter": true,
+      "settings_only_cpu_divisor_differs": true
+    },
+    "deadline_recovered_for_matching_projection": true,
+    "failed_conditions": [],
+    "observations": {
+      "common_complete_sequences": [
+        4204,
+        4205,
+        4206,
+        4207,
+        4208,
+        4209,
+        4210,
+        4211,
+        4212,
+        4213,
+        4214,
+        4215,
+        4216,
+        4217,
+        4218,
+        4219,
+        4220,
+        4221,
+        4222,
+        4223,
+        4224,
+        4225,
+        4226,
+        4227,
+        4228,
+        4229,
+        4230,
+        4231,
+        4232,
+        4233,
+        4234,
+        4235,
+        4236,
+        4237,
+        4238,
+        4239,
+        4240,
+        4241,
+        4242,
+        4243,
+        4244,
+        4245,
+        4246,
+        4247,
+        4248,
+        4249,
+        4250,
+        4251,
+        4252,
+        4253,
+        4254,
+        4255,
+        4256,
+        4257,
+        4258,
+        4259,
+        4260,
+        4261
+      ],
+      "complete_jobs_A_B_A": [
+        58,
+        115,
+        58
+      ],
+      "first_measured_sequence_A_B": [
+        4204,
+        4204
+      ],
+      "full_capture_dma_A_B_A": [
+        {
+          "gdma_master_cycles": 691216,
+          "hdma_master_cycles": 0
+        },
+        {
+          "gdma_master_cycles": 1381288,
+          "hdma_master_cycles": 0
+        },
+        {
+          "gdma_master_cycles": 691216,
+          "hdma_master_cycles": 0
+        }
+      ],
+      "hit_to_miss_sequences": [],
+      "job_dma_interpretation": "zero_in_common_logic_jobs",
+      "miss_to_hit_sequences": [
+        4204,
+        4205,
+        4206,
+        4207,
+        4208,
+        4209,
+        4210,
+        4211,
+        4213,
+        4214,
+        4215,
+        4217,
+        4218,
+        4219,
+        4220,
+        4221,
+        4222,
+        4223,
+        4224,
+        4225,
+        4226,
+        4227,
+        4229,
+        4230,
+        4231,
+        4232,
+        4233,
+        4234,
+        4235,
+        4237,
+        4238,
+        4239,
+        4240,
+        4241,
+        4242,
+        4243,
+        4244,
+        4245,
+        4246,
+        4247,
+        4248,
+        4249,
+        4250,
+        4251,
+        4252,
+        4253,
+        4254,
+        4255,
+        4256,
+        4257,
+        4258,
+        4259,
+        4260,
+        4261
+      ],
+      "paired_jobs": [
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -298976,
+            23344
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 631178,
+              "elapsed_master_cycles": 631178,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 315125,
+              "elapsed_master_cycles": 315125,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+            "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93"
+          ],
+          "sequence_at_start": 4204
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -183116,
+            83118
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 521596,
+              "elapsed_master_cycles": 521596,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 260334,
+              "elapsed_master_cycles": 260334,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "fce498e1b07d23c6dbd0c4cf014a5dd7780941f7dd98c4c212715a1bf937f922",
+            "fce498e1b07d23c6dbd0c4cf014a5dd7780941f7dd98c4c212715a1bf937f922"
+          ],
+          "sequence_at_start": 4205
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -285600,
+            25551
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 607124,
+              "elapsed_master_cycles": 607124,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 303098,
+              "elapsed_master_cycles": 303098,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "8f14b8b3d2bbda17253c89869b65bf6623b77b84e7a68e3d3236d370f21a8615",
+            "8f14b8b3d2bbda17253c89869b65bf6623b77b84e7a68e3d3236d370f21a8615"
+          ],
+          "sequence_at_start": 4206
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -168702,
+            90469
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 507478,
+              "elapsed_master_cycles": 507478,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 253275,
+              "elapsed_master_cycles": 253275,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "cf2253ca727bc00aef315911ac7420880f8a2c8af7432887e4fce3fcfb2d111d",
+            "cf2253ca727bc00aef315911ac7420880f8a2c8af7432887e4fce3fcfb2d111d"
+          ],
+          "sequence_at_start": 4207
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -298906,
+            23274
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 630092,
+              "elapsed_master_cycles": 630092,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 314582,
+              "elapsed_master_cycles": 314582,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "1e226bc4f31ffc4262750cdedaac703dc5267d6f2a87dcbb693d8d54df5b229f",
+            "1e226bc4f31ffc4262750cdedaac703dc5267d6f2a87dcbb693d8d54df5b229f"
+          ],
+          "sequence_at_start": 4208
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -158896,
+            95217
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 497380,
+              "elapsed_master_cycles": 497380,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 248226,
+              "elapsed_master_cycles": 248226,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "bd12202ae22dd591ee21ca9bcecd66ba02ab1608570be78ced3f380f8496db88",
+            "bd12202ae22dd591ee21ca9bcecd66ba02ab1608570be78ced3f380f8496db88"
+          ],
+          "sequence_at_start": 4209
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -278116,
+            33769
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 610338,
+              "elapsed_master_cycles": 610338,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 304705,
+              "elapsed_master_cycles": 304705,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "602131a1afe468768c9d679d7b617b4127e686d7dea2e3580fa3634f9a7716d9",
+            "602131a1afe468768c9d679d7b617b4127e686d7dea2e3580fa3634f9a7716d9"
+          ],
+          "sequence_at_start": 4210
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -165424,
+            91952
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 503868,
+              "elapsed_master_cycles": 503868,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 251470,
+              "elapsed_master_cycles": 251470,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "9f14b9724188225225e8e5ce1bcb2dc041ddfa1369cd75032b14ee6a5f11c0e7",
+            "9f14b9724188225225e8e5ce1bcb2dc041ddfa1369cd75032b14ee6a5f11c0e7"
+          ],
+          "sequence_at_start": 4211
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -391618,
+            -23053
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_after_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 722768,
+              "elapsed_master_cycles": 722768,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 360920,
+              "elapsed_master_cycles": 360920,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "ea019dd9badd34ba8e19ad5e66ab6dee94e134c8616aad9f29676d4e290af592",
+            "ea019dd9badd34ba8e19ad5e66ab6dee94e134c8616aad9f29676d4e290af592"
+          ],
+          "sequence_at_start": 4212
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -182044,
+            83049
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 516680,
+              "elapsed_master_cycles": 516680,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 257876,
+              "elapsed_master_cycles": 257876,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "1adf9f38034f0d2d99444b84bd74a3aaefda8e64240f5e1940e6a2670132eaeb",
+            "1adf9f38034f0d2d99444b84bd74a3aaefda8e64240f5e1940e6a2670132eaeb"
+          ],
+          "sequence_at_start": 4213
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -277782,
+            29724
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 600634,
+              "elapsed_master_cycles": 600634,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 299853,
+              "elapsed_master_cycles": 299853,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "cdf28e02635ea5264125862658126aeae47f653fb7baf26b60f6dcc12dbf867a",
+            "cdf28e02635ea5264125862658126aeae47f653fb7baf26b60f6dcc12dbf867a"
+          ],
+          "sequence_at_start": 4214
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -157656,
+            96076
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 497478,
+              "elapsed_master_cycles": 497478,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 248275,
+              "elapsed_master_cycles": 248275,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "4d0a8370693d774a07ee9c3a1f64e45afadbb5e263fc6463c898ef322f78ec5a",
+            "4d0a8370693d774a07ee9c3a1f64e45afadbb5e263fc6463c898ef322f78ec5a"
+          ],
+          "sequence_at_start": 4215
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -346718,
+            -1243
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_after_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 677572,
+              "elapsed_master_cycles": 677572,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 338786,
+              "elapsed_master_cycles": 338786,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "6089dc90a435043a1fc9aec7ffcda3b33a7fc5a95d0c1b1c19b2e90446f45315",
+            "6089dc90a435043a1fc9aec7ffcda3b33a7fc5a95d0c1b1c19b2e90446f45315"
+          ],
+          "sequence_at_start": 4216
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -171574,
+            88793
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 509022,
+              "elapsed_master_cycles": 509022,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 254047,
+              "elapsed_master_cycles": 254047,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "6ce45c9c17aa604dc63097a53b52f60919e3f0098c3d22196260e131e8e291d4",
+            "6ce45c9c17aa604dc63097a53b52f60919e3f0098c3d22196260e131e8e291d4"
+          ],
+          "sequence_at_start": 4217
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -268640,
+            38440
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 599778,
+              "elapsed_master_cycles": 599778,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 299425,
+              "elapsed_master_cycles": 299425,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "9fad117510b0af81e6288890526b1609ff41d3ce9e3446ff02656ae928ee1c35",
+            "9fad117510b0af81e6288890526b1609ff41d3ce9e3446ff02656ae928ee1c35"
+          ],
+          "sequence_at_start": 4218
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -138640,
+            105578
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 478454,
+              "elapsed_master_cycles": 478454,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 238763,
+              "elapsed_master_cycles": 238763,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "925067f979eefe418d56a1bae21b980d2fb78a7111942fc5fceb0da7e87cfd1d",
+            "925067f979eefe418d56a1bae21b980d2fb78a7111942fc5fceb0da7e87cfd1d"
+          ],
+          "sequence_at_start": 4219
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -332738,
+            6468
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 664938,
+              "elapsed_master_cycles": 664938,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 332005,
+              "elapsed_master_cycles": 332005,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "ab715ec725228da8e7b89b8eb6d0ddd4a5512958956cd9f965cc07bdf0d87458",
+            "ab715ec725228da8e7b89b8eb6d0ddd4a5512958956cd9f965cc07bdf0d87458"
+          ],
+          "sequence_at_start": 4220
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -197968,
+            75443
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 535108,
+              "elapsed_master_cycles": 535108,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 267090,
+              "elapsed_master_cycles": 267090,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "1080e5fecc5acbc7a4067df402dbbaa2fd9889bd9c1e6032d92fe0370d9e06d4",
+            "1080e5fecc5acbc7a4067df402dbbaa2fd9889bd9c1e6032d92fe0370d9e06d4"
+          ],
+          "sequence_at_start": 4221
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -286024,
+            25507
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 607848,
+              "elapsed_master_cycles": 607848,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 303460,
+              "elapsed_master_cycles": 303460,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "5e67cd26a4483b2e56b09704d51d4d567f77b36124c1b830604f970a9d9cfd0c",
+            "5e67cd26a4483b2e56b09704d51d4d567f77b36124c1b830604f970a9d9cfd0c"
+          ],
+          "sequence_at_start": 4222
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -173568,
+            88034
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 512332,
+              "elapsed_master_cycles": 512332,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 255702,
+              "elapsed_master_cycles": 255702,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "e29cd2e5886adbf6f4144117733aca978c41ce44b9501f25b584d03ba4d563c6",
+            "e29cd2e5886adbf6f4144117733aca978c41ce44b9501f25b584d03ba4d563c6"
+          ],
+          "sequence_at_start": 4223
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -340680,
+            2511
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 672852,
+              "elapsed_master_cycles": 672852,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 335962,
+              "elapsed_master_cycles": 335962,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "d84be2b74162685fa5a252d189684ebc59da42cb323a2fb2557ac86cafb83752",
+            "d84be2b74162685fa5a252d189684ebc59da42cb323a2fb2557ac86cafb83752"
+          ],
+          "sequence_at_start": 4224
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -181260,
+            84055
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 519746,
+              "elapsed_master_cycles": 519746,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 259409,
+              "elapsed_master_cycles": 259409,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "a6428ed2256567129669ca81ea43f5a1620803da3a327afe2ea62f22cd3d485e",
+            "a6428ed2256567129669ca81ea43f5a1620803da3a327afe2ea62f22cd3d485e"
+          ],
+          "sequence_at_start": 4225
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -290042,
+            27575
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 620872,
+              "elapsed_master_cycles": 620872,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 309972,
+              "elapsed_master_cycles": 309972,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "8001f917b93f7d4db9de181f2bc45f87ba59b7a0afd17793dc3b32f3df70d807",
+            "8001f917b93f7d4db9de181f2bc45f87ba59b7a0afd17793dc3b32f3df70d807"
+          ],
+          "sequence_at_start": 4226
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -165012,
+            92319
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 503770,
+              "elapsed_master_cycles": 503770,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 251421,
+              "elapsed_master_cycles": 251421,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "d6a00bc76586503ef346b6f20a3712adfb51599827df1096d62835047f17c4ab",
+            "d6a00bc76586503ef346b6f20a3712adfb51599827df1096d62835047f17c4ab"
+          ],
+          "sequence_at_start": 4227
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -378680,
+            -16595
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_after_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 709844,
+              "elapsed_master_cycles": 709844,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 354458,
+              "elapsed_master_cycles": 354458,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "fc57de47e0b9efa6d061cdf339189a2bba96475d65c11d721c5b10f6acee1341",
+            "fc57de47e0b9efa6d061cdf339189a2bba96475d65c11d721c5b10f6acee1341"
+          ],
+          "sequence_at_start": 4228
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -176114,
+            86355
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 513222,
+              "elapsed_master_cycles": 513222,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 256147,
+              "elapsed_master_cycles": 256147,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "3cc67e33b92507c970f19eb6a33444d457fd36414faee4eda800797b8df0a51d",
+            "3cc67e33b92507c970f19eb6a33444d457fd36414faee4eda800797b8df0a51d"
+          ],
+          "sequence_at_start": 4229
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -312442,
+            12376
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 635310,
+              "elapsed_master_cycles": 635310,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 317191,
+              "elapsed_master_cycles": 317191,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "0903c27342cce59ed6e8c9accc52984007a94954c8ea3e8019a867a6a7b2d7c1",
+            "0903c27342cce59ed6e8c9accc52984007a94954c8ea3e8019a867a6a7b2d7c1"
+          ],
+          "sequence_at_start": 4230
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -170030,
+            89632
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 508494,
+              "elapsed_master_cycles": 508494,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 253783,
+              "elapsed_master_cycles": 253783,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "f359927846ce343ebc0fe64dfb0b80fdb5ee1fbbe1a1e2bd98ead3ff47770589",
+            "f359927846ce343ebc0fe64dfb0b80fdb5ee1fbbe1a1e2bd98ead3ff47770589"
+          ],
+          "sequence_at_start": 4231
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -344606,
+            445
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 675792,
+              "elapsed_master_cycles": 675792,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 337432,
+              "elapsed_master_cycles": 337432,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "11d7fff75a2f1529a20970c24fc11fd1a07af9b75b90790b1134516bfbe33291",
+            "11d7fff75a2f1529a20970c24fc11fd1a07af9b75b90790b1134516bfbe33291"
+          ],
+          "sequence_at_start": 4232
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -148080,
+            100557
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 485508,
+              "elapsed_master_cycles": 485508,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 242290,
+              "elapsed_master_cycles": 242290,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "253e68ba18b1eb3dc6722543aa4133ada326ac5190ad375bf664b0545ff116f3",
+            "253e68ba18b1eb3dc6722543aa4133ada326ac5190ad375bf664b0545ff116f3"
+          ],
+          "sequence_at_start": 4233
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -251122,
+            47254
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 583344,
+              "elapsed_master_cycles": 583344,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 291208,
+              "elapsed_master_cycles": 291208,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "b34cec8037d3b12e3dc184f494d79e037f50209bda2d0ad81de7c1023b9c153b",
+            "b34cec8037d3b12e3dc184f494d79e037f50209bda2d0ad81de7c1023b9c153b"
+          ],
+          "sequence_at_start": 4234
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -157148,
+            96333
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 496958,
+              "elapsed_master_cycles": 496958,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 248015,
+              "elapsed_master_cycles": 248015,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "264081df3d206207bbb0718f7d15a2c623bec930e15873bd2d216dc745c96bd8",
+            "264081df3d206207bbb0718f7d15a2c623bec930e15873bd2d216dc745c96bd8"
+          ],
+          "sequence_at_start": 4235
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -363052,
+            -8929
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_after_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 693894,
+              "elapsed_master_cycles": 693894,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 346483,
+              "elapsed_master_cycles": 346483,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "1340ba4db29462ea0967e2789dbc8291f6aea75a9072f6498f6451ca2ce47d55",
+            "1340ba4db29462ea0967e2789dbc8291f6aea75a9072f6498f6451ca2ce47d55"
+          ],
+          "sequence_at_start": 4236
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -171116,
+            89024
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 508558,
+              "elapsed_master_cycles": 508558,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 253815,
+              "elapsed_master_cycles": 253815,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "41e2dd965eea7a375a0bdfdc49ca0a70a5f4b26da960a82c0f742896f0bfa2a1",
+            "41e2dd965eea7a375a0bdfdc49ca0a70a5f4b26da960a82c0f742896f0bfa2a1"
+          ],
+          "sequence_at_start": 4237
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -262584,
+            37220
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 584440,
+              "elapsed_master_cycles": 584440,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 291756,
+              "elapsed_master_cycles": 291756,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "d47480b19eec508bfa9ffe100afcb26f7b99684ff80d8516516ec2123229abbf",
+            "d47480b19eec508bfa9ffe100afcb26f7b99684ff80d8516516ec2123229abbf"
+          ],
+          "sequence_at_start": 4238
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -143732,
+            103030
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 483550,
+              "elapsed_master_cycles": 483550,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 241311,
+              "elapsed_master_cycles": 241311,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "1bc361907d6c142d0ecfa180ba6241a4592ef2ecd74515c49553c8a4b003bf40",
+            "1bc361907d6c142d0ecfa180ba6241a4592ef2ecd74515c49553c8a4b003bf40"
+          ],
+          "sequence_at_start": 4239
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -339658,
+            2999
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 671876,
+              "elapsed_master_cycles": 671876,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 335474,
+              "elapsed_master_cycles": 335474,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "3a92916ed123f7a6c3d722b53c536ebab0b56dd3f2383cdfae77b3f5f7167e6a",
+            "3a92916ed123f7a6c3d722b53c536ebab0b56dd3f2383cdfae77b3f5f7167e6a"
+          ],
+          "sequence_at_start": 4240
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -162500,
+            93174
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 499620,
+              "elapsed_master_cycles": 499620,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 249346,
+              "elapsed_master_cycles": 249346,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "8d88d46a65090dd8df9b409ab5be7a75da99b8ee4760b8d1f79605f3f2629df5",
+            "8d88d46a65090dd8df9b409ab5be7a75da99b8ee4760b8d1f79605f3f2629df5"
+          ],
+          "sequence_at_start": 4241
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -215330,
+            65074
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 546496,
+              "elapsed_master_cycles": 546496,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 272784,
+              "elapsed_master_cycles": 272784,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "75d04a8934794ad1a64ee49dd1220370ef3b5ea54d3d1d74f1e57ffdd978c42f",
+            "75d04a8934794ad1a64ee49dd1220370ef3b5ea54d3d1d74f1e57ffdd978c42f"
+          ],
+          "sequence_at_start": 4242
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -111084,
+            119295
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 449838,
+              "elapsed_master_cycles": 449838,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 224455,
+              "elapsed_master_cycles": 224455,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "5a80731978cdc929bcdf754470150fcaedf9929af34c5ccaf49cdbc72c38860f",
+            "5a80731978cdc929bcdf754470150fcaedf9929af34c5ccaf49cdbc72c38860f"
+          ],
+          "sequence_at_start": 4243
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -312012,
+            16850
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 644176,
+              "elapsed_master_cycles": 644176,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 321624,
+              "elapsed_master_cycles": 321624,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "639d238952863b80be96a8a9c1236d592625b64ec00b5d57512d1cc594d31185",
+            "639d238952863b80be96a8a9c1236d592625b64ec00b5d57512d1cc594d31185"
+          ],
+          "sequence_at_start": 4244
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -148482,
+            99913
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 484192,
+              "elapsed_master_cycles": 484192,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 241632,
+              "elapsed_master_cycles": 241632,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "c994be0a1e44f47b8988cfe763264eac7bc3b606582b4cb1df7cbdfe49e3780f",
+            "c994be0a1e44f47b8988cfe763264eac7bc3b606582b4cb1df7cbdfe49e3780f"
+          ],
+          "sequence_at_start": 4245
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -223090,
+            56775
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 544642,
+              "elapsed_master_cycles": 544642,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 271857,
+              "elapsed_master_cycles": 271857,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "d90ed17daf81ec642dd48ccacb127d8e6f5ea12a75ebd75683c5c8c188e0ccac",
+            "d90ed17daf81ec642dd48ccacb127d8e6f5ea12a75ebd75683c5c8c188e0ccac"
+          ],
+          "sequence_at_start": 4246
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -119578,
+            115034
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 458346,
+              "elapsed_master_cycles": 458346,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 228709,
+              "elapsed_master_cycles": 228709,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "0891dcf5b615f91e934f6c21296ead4c836d519d52b9435a1e27cac7a71d3cdf",
+            "0891dcf5b615f91e934f6c21296ead4c836d519d52b9435a1e27cac7a71d3cdf"
+          ],
+          "sequence_at_start": 4247
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -338734,
+            3381
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 669914,
+              "elapsed_master_cycles": 669914,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 334493,
+              "elapsed_master_cycles": 334493,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "3bb0981d6fc22d29f41f4c6f8038cd65da7c7f08bd88dd95bb2568c4e4c22a50",
+            "3bb0981d6fc22d29f41f4c6f8038cd65da7c7f08bd88dd95bb2568c4e4c22a50"
+          ],
+          "sequence_at_start": 4248
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -149412,
+            99973
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 487886,
+              "elapsed_master_cycles": 487886,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 243479,
+              "elapsed_master_cycles": 243479,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "691aae9c862052e8b0e6767e9d4c395604c5c4a022d9b0da0d20e01777a4ed87",
+            "691aae9c862052e8b0e6767e9d4c395604c5c4a022d9b0da0d20e01777a4ed87"
+          ],
+          "sequence_at_start": 4249
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -251492,
+            47086
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 583706,
+              "elapsed_master_cycles": 583706,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 291389,
+              "elapsed_master_cycles": 291389,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "40200e6e5defbdbb7fb66fd6a495e14df699a178c236f1da8c2db4381bd1927f",
+            "40200e6e5defbdbb7fb66fd6a495e14df699a178c236f1da8c2db4381bd1927f"
+          ],
+          "sequence_at_start": 4250
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -148940,
+            100190
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 487400,
+              "elapsed_master_cycles": 487400,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 243236,
+              "elapsed_master_cycles": 243236,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "6dd77f2ab37ba548f04a10ad3d2c7e6b69e84cd8d4e0677f01bd0815784e1946",
+            "6dd77f2ab37ba548f04a10ad3d2c7e6b69e84cd8d4e0677f01bd0815784e1946"
+          ],
+          "sequence_at_start": 4251
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -327386,
+            9071
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 658520,
+              "elapsed_master_cycles": 658520,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 328796,
+              "elapsed_master_cycles": 328796,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "ba115e705cc45bb9be451cba7483e621f9ff896ff0827aedd2c1094f432d7712",
+            "ba115e705cc45bb9be451cba7483e621f9ff896ff0827aedd2c1094f432d7712"
+          ],
+          "sequence_at_start": 4252
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -163034,
+            93063
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 500500,
+              "elapsed_master_cycles": 500500,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 249786,
+              "elapsed_master_cycles": 249786,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "1b14502bb686b2a64198888ca51132483d76d18655d9a696cb48c1be88995320",
+            "1b14502bb686b2a64198888ca51132483d76d18655d9a696cb48c1be88995320"
+          ],
+          "sequence_at_start": 4253
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -236368,
+            50419
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 559262,
+              "elapsed_master_cycles": 559262,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 279167,
+              "elapsed_master_cycles": 279167,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "371e82c879ca2a41710b1b8db4690a2dcc4d099cf986f5cabaceb4d91739a597",
+            "371e82c879ca2a41710b1b8db4690a2dcc4d099cf986f5cabaceb4d91739a597"
+          ],
+          "sequence_at_start": 4254
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -139290,
+            105258
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 479094,
+              "elapsed_master_cycles": 479094,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 239083,
+              "elapsed_master_cycles": 239083,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "a16a2376948eab27657471653845485fa0ba5eb976641a002e895fad2efcb88f",
+            "a16a2376948eab27657471653845485fa0ba5eb976641a002e895fad2efcb88f"
+          ],
+          "sequence_at_start": 4255
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -271586,
+            36812
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 602414,
+              "elapsed_master_cycles": 602414,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 300743,
+              "elapsed_master_cycles": 300743,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "2b4af8ed0711129b57384254f9195e1dbe3c1a5ee0937b71f686b55d84d22546",
+            "2b4af8ed0711129b57384254f9195e1dbe3c1a5ee0937b71f686b55d84d22546"
+          ],
+          "sequence_at_start": 4256
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -145776,
+            101690
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 483228,
+              "elapsed_master_cycles": 483228,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 241150,
+              "elapsed_master_cycles": 241150,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "3299c7874a8b63652a96d6f82cd47dcf7ca7560262b96c3e977db4b1e6d4679a",
+            "3299c7874a8b63652a96d6f82cd47dcf7ca7560262b96c3e977db4b1e6d4679a"
+          ],
+          "sequence_at_start": 4257
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -191842,
+            76827
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 522992,
+              "elapsed_master_cycles": 522992,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 261032,
+              "elapsed_master_cycles": 261032,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "e35c69c6a006f79da266ccf4aa5bccdbb5fb8b82bcf5c9edf7601caecb549a27",
+            "e35c69c6a006f79da266ccf4aa5bccdbb5fb8b82bcf5c9edf7601caecb549a27"
+          ],
+          "sequence_at_start": 4258
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -133110,
+            108363
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 472912,
+              "elapsed_master_cycles": 472912,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 235992,
+              "elapsed_master_cycles": 235992,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "362422e8d30b5d1d984050aed92983d11b7498a9f99d6b4ac630f74c4eb9cbdb",
+            "362422e8d30b5d1d984050aed92983d11b7498a9f99d6b4ac630f74c4eb9cbdb"
+          ],
+          "sequence_at_start": 4259
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -340200,
+            2732
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 672408,
+              "elapsed_master_cycles": 672408,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 335740,
+              "elapsed_master_cycles": 335740,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "7a1cfa1ca1982dc2ff7b6b3993efc16f2f28974b1cf2d6ccfc4f5835f1cafbb8",
+            "7a1cfa1ca1982dc2ff7b6b3993efc16f2f28974b1cf2d6ccfc4f5835f1cafbb8"
+          ],
+          "sequence_at_start": 4260
+        },
+        {
+          "deadline_margin_master_cycles_A_B": [
+            -176032,
+            86148
+          ],
+          "deadline_status_A_B": [
+            "completed_after_configured_deadline",
+            "completed_at_or_before_configured_deadline"
+          ],
+          "measured_deltas_A_B": [
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 511776,
+              "elapsed_master_cycles": 511776,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            },
+            {
+              "accounting_matches": true,
+              "accounting_residual_master_cycles": 0,
+              "cpu_master_cycles": 255424,
+              "elapsed_master_cycles": 255424,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0
+            }
+          ],
+          "projection_equal": true,
+          "result_sha256_A_B": [
+            "c5346c057eaa72763bf44fffaf9d4bb77c700b147384a95935f4d1caf3eed0d3",
+            "c5346c057eaa72763bf44fffaf9d4bb77c700b147384a95935f4d1caf3eed0d3"
+          ],
+          "sequence_at_start": 4261
+        }
+      ],
+      "same_first_measured_sequence": true,
+      "trailing_incomplete_sequences_A_B_A": [
+        [
+          4262
+        ],
+        [
+          4319
+        ],
+        [
+          4262
+        ]
+      ],
+      "unmatched_complete_A": {
+        "prefix": [],
+        "tail": []
+      },
+      "unmatched_complete_B": {
+        "prefix": [],
+        "tail": [
+          4262,
+          4263,
+          4264,
+          4265,
+          4266,
+          4267,
+          4268,
+          4269,
+          4270,
+          4271,
+          4272,
+          4273,
+          4274,
+          4275,
+          4276,
+          4277,
+          4278,
+          4279,
+          4280,
+          4281,
+          4282,
+          4283,
+          4284,
+          4285,
+          4286,
+          4287,
+          4288,
+          4289,
+          4290,
+          4291,
+          4292,
+          4293,
+          4294,
+          4295,
+          4296,
+          4297,
+          4298,
+          4299,
+          4300,
+          4301,
+          4302,
+          4303,
+          4304,
+          4305,
+          4306,
+          4307,
+          4308,
+          4309,
+          4310,
+          4311,
+          4312,
+          4313,
+          4314,
+          4315,
+          4316,
+          4317,
+          4318
+        ]
+      }
+    },
+    "projection_match": true,
+    "report_shape_valid": true,
+    "sa1_potential": "unknown",
+    "scope": "Only the configured bounded WRAM projection and modeled timing response. Even an exact 160-byte projection match cannot prove whole-game equivalence.",
+    "whole_game_equivalence": "unknown"
+  },
+  "configuration": {
+    "config": {
+      "end_pc": 33466,
+      "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+      "max_jobs": 128,
+      "result_bytes": 160,
+      "result_wram_offset": 50,
+      "schema_version": 1,
+      "sequence_u16_offset": 8,
+      "start_pc": 33436
+    },
+    "expected_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+    "movie": {
+      "anchor_bytes": 668940,
+      "anchor_file_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "end_audio_hash_recorded": true,
+      "end_frame_hash_recorded": true,
+      "input_masks": [
+        32768,
+        0
+      ],
+      "input_masks_sha256": "066ce159d5172e4880b8c3729249dd7d006fbb3161886892110696254cb4a76f",
+      "region": "ntsc",
+      "region_tag": 0,
+      "rom_crc32": 3165235970,
+      "sha256": "2fb9875e0ee7faed07c01c25494bf56e7dda2b70baeccd0d350fc6d295a4d92f"
+    },
+    "recipe_sha256": "d65d5b5541ab9508c4ddf9a4ed2683c38d03c35a98cd56828100d93e3a8937bb"
+  },
+  "inputs": {
+    "checker.py": {
+      "bytes": 33452,
+      "sha256": "8f856f3e61aa227e42f2b30bfe841b956f355e045956aa7904822cc4e41ec6b4"
+    },
+    "headless": {
+      "bytes": 70515488,
+      "sha256": "c13b9573f12286b4d42ed3db1b67b61ef8d9cb32750fbe08030a79827debe877"
+    },
+    "probe.json": {
+      "bytes": 265,
+      "sha256": "d65d5b5541ab9508c4ddf9a4ed2683c38d03c35a98cd56828100d93e3a8937bb"
+    },
+    "reference-headless": {
+      "bytes": 70237258,
+      "sha256": "a03b8dea79c57b0dfe571bcde851f5e6414fbddbe68239bec3c1160af7e0506d"
+    },
+    "reference-probe.json": {
+      "bytes": 208,
+      "sha256": "a4d23318e89acf9ac109eb200846e6dc9abcf68dedd35dfe1cf85e3d8d91d5b2"
+    },
+    "rom.sfc": {
+      "bytes": 524288,
+      "sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+    },
+    "scene.ymv": {
+      "bytes": 669456,
+      "sha256": "2fb9875e0ee7faed07c01c25494bf56e7dda2b70baeccd0d350fc6d295a4d92f"
+    }
+  },
+  "limits": {
+    "address_space_bytes_per_run": 2147483648,
+    "cpu_count": 1,
+    "cpu_seconds_per_run": 90,
+    "file_size_bytes_per_run": 67108864,
+    "nice_increment": 10,
+    "parallel_runs": 1,
+    "wall_seconds_per_run": 90
+  },
+  "pinned_cpu": 0,
+  "processes": [
+    {
+      "report_sha256": "eae55a858d8eb42bb96981a7927736260475470853d083858a71b082d2f790c0",
+      "returncode": 0,
+      "run": "A1",
+      "wall_milliseconds": 4008
+    },
+    {
+      "report_sha256": "b997768847e61dd970089c021ad6b8c3ff214631ccdd61e73a4bdad7bde94543",
+      "returncode": 0,
+      "run": "B2",
+      "wall_milliseconds": 4914
+    },
+    {
+      "report_sha256": "eae55a858d8eb42bb96981a7927736260475470853d083858a71b082d2f790c0",
+      "returncode": 0,
+      "run": "A1-repeat",
+      "wall_milliseconds": 4107
+    },
+    {
+      "report_sha256": "7229f04968e2345617743f92002a49ed1b08158ed166ef959db212699453aca0",
+      "returncode": 0,
+      "run": "ordinary-reference",
+      "wall_milliseconds": 4652
+    }
+  ],
+  "sa1_potential": "unknown",
+  "schema_version": 1,
+  "source_binary_build_link_independently_verified": false,
+  "status": "pass"
+}

@@ -1,0 +1,40 @@
+{
+  "upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "prerequisite_research_commit": "960dd3967b71859a78a172259968edfa543b9673",
+  "source_parent_commit": "0c1b0d75f7a1f24c4db5f541d0752881539fc1d3",
+  "source_commit": "644ee02bac01e7666a451b9a61a0e59f1a1fe713",
+  "source_tree": "e09fe4680b73aeaffc17dd7f1f9c7b134727c1f7",
+  "patch": "patches/0004-anchored-cpu-counterfactual.patch",
+  "patch_sha256": "3065270b4df469ea73d20a0cb4da12ac94e58a89bbf6d1acd59e467cd25ef207",
+  "modified_files_sha256": {
+    "src/core/work_probe.zig": "ca36e27303318837a5cb014340b36e9e90975c2935cb23f2109c60f849763f0d",
+    "src/frontends/headless/cli/args.zig": "4ae9ca74f7e84a19cf9a166e9b07852097309dfc8efc24d987d9121d17024e4f",
+    "src/frontends/headless/cli/report.zig": "4e98575246eb5948c456525e90e6eef22d422027ef71801968ec6aac07bd812a",
+    "src/frontends/headless/main.zig": "79af5ce4e292749ad6689f15c31ec5d9e436fb00c4e2e52b3e5588976fed3255",
+    "tools/check_anchored_cpu_counterfactual.py": "8f856f3e61aa227e42f2b30bfe841b956f355e045956aa7904822cc4e41ec6b4",
+    "tools/test_check_anchored_cpu_counterfactual.py": "913814ac5866974333a1432e3705a0bf9d3ec09b4898158400ada49203e5a86e"
+  },
+  "binary_sha256": "c13b9573f12286b4d42ed3db1b67b61ef8d9cb32750fbe08030a79827debe877",
+  "reference_binary_sha256": "a03b8dea79c57b0dfe571bcde851f5e6414fbddbe68239bec3c1160af7e0506d",
+  "toolchain": "official Zig0.16.0, Debug",
+  "apply_check": "git apply --check succeeded on unchanged upstream+0001+0002+0003 source; modified source tree was compiled and exercised before patch export",
+  "verification": {
+    "observer_tests": 9,
+    "frontend_tests": 7,
+    "comparator_tests": 20,
+    "legacy": "5A/B/A fixtures,14negative,31refusals pass",
+    "real_trial": "A1/B2/A1 repeat plus ordinary reference, all comparison conditions pass",
+    "common_complete_counter_aligned_jobs": 106,
+    "paired_elapsed_master_cycles": [
+      30385968,
+      15186952
+    ],
+    "common_scheduled_vblank_frames_checked": 106,
+    "scheduled_vblank_disagreements": 0,
+    "anchor_master_clock": 557494138,
+    "anchor_line_start": 557494096,
+    "anchor_timing_debt_preserved_master_cycles": 42,
+    "independent_review": "read-only source and result review; no remaining blocker within diagnostic scope"
+  },
+  "scope": "CPU-owned instruction/internal and memory-access timing model from one verified anchor; configured160B WRAM projection only; globalCPU/SA1unknown"
+}

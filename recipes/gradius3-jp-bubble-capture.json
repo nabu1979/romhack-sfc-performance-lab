@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "anchor_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+  "region": "ntsc",
+  "accuracy": "fast",
+  "frames": 120,
+  "holds": [
+    {
+      "start": 0,
+      "end": 120,
+      "port0": 32768,
+      "port1": 0
+    }
+  ]
+}

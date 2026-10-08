@@ -1,0 +1,86 @@
+[
+  {
+    "label": "anchored-observer-tests",
+    "returncode": 0,
+    "elapsed_seconds": 1.402,
+    "max_child_rss_kib_upper_bound": 134996,
+    "memory_available_kib_before": 6170296,
+    "memory_available_kib_after": 6089352,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "anchored-frontend-tests",
+    "returncode": 0,
+    "elapsed_seconds": 2.801,
+    "max_child_rss_kib_upper_bound": 172472,
+    "memory_available_kib_before": 6175124,
+    "memory_available_kib_after": 6089212,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "anchored-debug-build",
+    "returncode": 0,
+    "elapsed_seconds": 7.613,
+    "max_child_rss_kib_upper_bound": 206896,
+    "memory_available_kib_before": 6184584,
+    "memory_available_kib_after": 6106560,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "anchored-legacy-regression",
+    "returncode": 0,
+    "elapsed_seconds": 6.396,
+    "max_child_rss_kib_upper_bound": 83072,
+    "memory_available_kib_before": 6184484,
+    "memory_available_kib_after": 6106656,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "anchored-comparator-tests",
+    "returncode": 0,
+    "elapsed_seconds": 0.505,
+    "max_child_rss_kib_upper_bound": 15360,
+    "memory_available_kib_before": 6176552,
+    "memory_available_kib_after": 6166068,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "anchored-real-aba",
+    "returncode": 0,
+    "elapsed_seconds": 15.519,
+    "max_child_rss_kib_upper_bound": 223152,
+    "memory_available_kib_before": 6182316,
+    "memory_available_kib_after": 6049716,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  }
+]

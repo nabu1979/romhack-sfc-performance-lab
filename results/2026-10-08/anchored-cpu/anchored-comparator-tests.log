@@ -1,0 +1,25 @@
+test_movie_constant_both_ports_exact_bound_and_no_extra_data (test_check_anchored_cpu_counterfactual.ParserTests.test_movie_constant_both_ports_exact_bound_and_no_extra_data) ... ok
+test_recipe_rejects_duplicates_boolean_sequence_and_unbounded_slice (test_check_anchored_cpu_counterfactual.ParserTests.test_recipe_rejects_duplicates_boolean_sequence_and_unbounded_slice) ... ok
+test_baseline_equal_json_but_different_raw_bytes (test_check_anchored_cpu_counterfactual.PredicateTests.test_baseline_equal_json_but_different_raw_bytes) ... ok
+test_baseline_repeat_structural_difference (test_check_anchored_cpu_counterfactual.PredicateTests.test_baseline_repeat_structural_difference) ... ok
+test_duplicate_gapped_nonunit_and_out_of_range_counters (test_check_anchored_cpu_counterfactual.PredicateTests.test_duplicate_gapped_nonunit_and_out_of_range_counters) ... ok
+test_entire_capture_dma_can_change_without_being_a_condition (test_check_anchored_cpu_counterfactual.PredicateTests.test_entire_capture_dma_can_change_without_being_a_condition) ... ok
+test_frame_accounting_and_clock_failures (test_check_anchored_cpu_counterfactual.PredicateTests.test_frame_accounting_and_clock_failures) ... ok
+test_job_accounting_and_clock_failures (test_check_anchored_cpu_counterfactual.PredicateTests.test_job_accounting_and_clock_failures) ... ok
+test_malformed_report_fails_closed (test_check_anchored_cpu_counterfactual.PredicateTests.test_malformed_report_fails_closed) ... ok
+test_misaligned_warmup_despite_same_reset_indices_is_unknown (test_check_anchored_cpu_counterfactual.PredicateTests.test_misaligned_warmup_despite_same_reset_indices_is_unknown) ... ok
+test_missing_complete_deadline_fails (test_check_anchored_cpu_counterfactual.PredicateTests.test_missing_complete_deadline_fails) ... ok
+test_missing_overlap_is_unknown (test_check_anchored_cpu_counterfactual.PredicateTests.test_missing_overlap_is_unknown) ... ok
+test_missing_partial_and_partial_fabrication (test_check_anchored_cpu_counterfactual.PredicateTests.test_missing_partial_and_partial_fabrication) ... ok
+test_model_state_and_nominal_clock_failures (test_check_anchored_cpu_counterfactual.PredicateTests.test_model_state_and_nominal_clock_failures) ... ok
+test_projection_mismatch_blocks_recovery_claim (test_check_anchored_cpu_counterfactual.PredicateTests.test_projection_mismatch_blocks_recovery_claim) ... ok
+test_raw_report_object_substitution_rejected (test_check_anchored_cpu_counterfactual.PredicateTests.test_raw_report_object_substitution_rejected) ... ok
+test_reference_never_normalizes_clocks_machine_hash_or_projection (test_check_anchored_cpu_counterfactual.PredicateTests.test_reference_never_normalizes_clocks_machine_hash_or_projection) ... ok
+test_reference_recipe_identity_and_semantics_are_checked (test_check_anchored_cpu_counterfactual.PredicateTests.test_reference_recipe_identity_and_semantics_are_checked) ... ok
+test_valid_extra_updates_and_trailing_partial_are_explicit (test_check_anchored_cpu_counterfactual.PredicateTests.test_valid_extra_updates_and_trailing_partial_are_explicit) ... ok
+test_valid_u16_wrap_is_contiguous (test_check_anchored_cpu_counterfactual.PredicateTests.test_valid_u16_wrap_is_contiguous) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.381s
+
+OK

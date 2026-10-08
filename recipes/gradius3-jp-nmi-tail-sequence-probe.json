@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "start_pc": "00829c",
+  "end_pc": "0082ba",
+  "result_wram_offset": "0032",
+  "result_bytes": 160,
+  "max_jobs": 128,
+  "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "sequence_u16_offset": 8
+}

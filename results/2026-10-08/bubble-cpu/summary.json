@@ -1,0 +1,19 @@
+{
+  "common_jobs": 58,
+  "complete_jobs_A_B_A": [
+    58,
+    115,
+    58
+  ],
+  "deadline_misses_common_A_B": [
+    58,
+    4
+  ],
+  "deadline_miss_to_hit_count": 54,
+  "common_elapsed_A_B": [
+    32619018,
+    16283061
+  ],
+  "causal_bottleneck": "unknown",
+  "sa1_potential": "unknown"
+}
