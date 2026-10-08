@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "expected_work_probe_config": {
+    "schema_version": 1,
+    "start_pc": 33436,
+    "end_pc": 33466,
+    "result_wram_offset": 50,
+    "result_bytes": 160,
+    "max_jobs": 128,
+    "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "sequence_u16_offset": 8
+  },
+  "guard_bus_address": "00003c",
+  "pc_observation_boundary": "advanced_pc_at_write_hook",
+  "writers": [
+    {
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "pc": "008252",
+      "value": "01"
+    },
+    {
+      "kind": "busy_reject",
+      "label": "NMI rejects active or sync busy guard",
+      "pc": "00824a",
+      "value": "01"
+    },
+    {
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "pc": "0082bc",
+      "value": "00"
+    },
+    {
+      "kind": "intentional_sync",
+      "label": "intentional wait for NMI normalization",
+      "pc": "0086da",
+      "value": "80"
+    }
+  ],
+  "max_post_capture_master_cycles": 357368
+}

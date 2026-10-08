@@ -1,0 +1,2376 @@
+{
+  "analysis_kind": "schedule_pruning_not_offload_implementation",
+  "causal_bottleneck": "unknown",
+  "failed_conditions": [],
+  "inputs": {
+    "guard_observations": {
+      "sha256": "cbed511e8882f16b10640d9646ce695500a671c2875d54328a5f03bbbbe411c0",
+      "size_bytes": 131273
+    },
+    "inner_report": {
+      "sha256": "989987f0a7dcd0da80b9d2be2222343c5b845f88c73394223f33e24903945d22",
+      "size_bytes": 127946
+    },
+    "outer_report": {
+      "sha256": "eae55a858d8eb42bb96981a7927736260475470853d083858a71b082d2f790c0",
+      "size_bytes": 128177
+    }
+  },
+  "interpretation": "For each observed activation, holding its start time, preceding execution schedule, work and call order fixed, speeding this candidate alone cannot undo a busy rejection that already occurred before its start.",
+  "limitations": [
+    "Strictly before means reject_clock < candidate_start; equality is not a preceding rejection.",
+    "Equal supplied identities and physical frames support alignment, not authenticated same-run provenance.",
+    "Guard labels and probe meanings remain recipe supplied. Missing whole watch lines may be undetectable.",
+    "No rejection prevention, predicted speedup, CPU bottleneck, or SA-1 suitability follows from these counts.",
+    "This is per-observed-activation schedule pruning, not a lower bound on skips in an optimized rerun; earlier changes may alter later activation start times, NMI acceptance and scheduling.",
+    "Intervals use the configured entry/end-PC observations exactly; end denotes arrival before execution.",
+    "CPU master cycles are inclusive accounting within each interval; nested interrupts may contribute. They are not exclusive routine CPU cycles.",
+    "Offload execution, memory/MMIO access, transfer and synchronization costs are unmeasured.",
+    "Initial partial job count and final partial duration may be unknown; only complete pairs enter totals."
+  ],
+  "pairs": [
+    {
+      "actual_busy_reject_master_clocks": [
+        2295324892
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2295324892
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.3577437743394098,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2295618420,
+        "index": 0,
+        "measured_deltas": {
+          "cpu_master_cycles": 225800,
+          "elapsed_master_cycles": 225800,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4205,
+        "sequence_at_start": 4205,
+        "start_master_clock": 2295392620
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2295623188,
+        "index": 0,
+        "measured_deltas": {
+          "cpu_master_cycles": 631178,
+          "elapsed_master_cycles": 631178,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4205,
+        "sequence_at_start": 4204,
+        "start_master_clock": 2294992010
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2296039602
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.43014133543968897,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2296212418,
+        "index": 1,
+        "measured_deltas": {
+          "cpu_master_cycles": 224360,
+          "elapsed_master_cycles": 224360,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4206,
+        "sequence_at_start": 4206,
+        "start_master_clock": 2295988058
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2296222064,
+        "index": 1,
+        "measured_deltas": {
+          "cpu_master_cycles": 521596,
+          "elapsed_master_cycles": 521596,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4206,
+        "sequence_at_start": 4205,
+        "start_master_clock": 2295700468
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2296754338
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2296754338
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.36867592122861226,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2297034516,
+        "index": 2,
+        "measured_deltas": {
+          "cpu_master_cycles": 223832,
+          "elapsed_master_cycles": 223832,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4207,
+        "sequence_at_start": 4207,
+        "start_master_clock": 2296810684
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2297039284,
+        "index": 2,
+        "measured_deltas": {
+          "cpu_master_cycles": 607124,
+          "elapsed_master_cycles": 607124,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4207,
+        "sequence_at_start": 4206,
+        "start_master_clock": 2296432160
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2297469060
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.44201324983546086,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2297628882,
+        "index": 3,
+        "measured_deltas": {
+          "cpu_master_cycles": 224312,
+          "elapsed_master_cycles": 224312,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4208,
+        "sequence_at_start": 4208,
+        "start_master_clock": 2297404570
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2297637122,
+        "index": 3,
+        "measured_deltas": {
+          "cpu_master_cycles": 507478,
+          "elapsed_master_cycles": 507478,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4208,
+        "sequence_at_start": 4207,
+        "start_master_clock": 2297129644
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2298183802
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2298183802
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.35643048951581674,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2298477294,
+        "index": 4,
+        "measured_deltas": {
+          "cpu_master_cycles": 224584,
+          "elapsed_master_cycles": 224584,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4209,
+        "sequence_at_start": 4209,
+        "start_master_clock": 2298252710
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2298482062,
+        "index": 4,
+        "measured_deltas": {
+          "cpu_master_cycles": 630092,
+          "elapsed_master_cycles": 630092,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4209,
+        "sequence_at_start": 4208,
+        "start_master_clock": 2297851970
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2298898578
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.45098717278539546,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2299048548,
+        "index": 5,
+        "measured_deltas": {
+          "cpu_master_cycles": 224312,
+          "elapsed_master_cycles": 224312,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4210,
+        "sequence_at_start": 4210,
+        "start_master_clock": 2298824236
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2299056788,
+        "index": 5,
+        "measured_deltas": {
+          "cpu_master_cycles": 497380,
+          "elapsed_master_cycles": 497380,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4210,
+        "sequence_at_start": 4209,
+        "start_master_clock": 2298559408
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2299613274
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2299613274
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.36665585298637804,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2299885976,
+        "index": 6,
+        "measured_deltas": {
+          "cpu_master_cycles": 223784,
+          "elapsed_master_cycles": 223784,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4211,
+        "sequence_at_start": 4211,
+        "start_master_clock": 2299662192
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2299890744,
+        "index": 6,
+        "measured_deltas": {
+          "cpu_master_cycles": 610338,
+          "elapsed_master_cycles": 610338,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4211,
+        "sequence_at_start": 4210,
+        "start_master_clock": 2299280406
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2300328018
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.43614200544587073,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2300484548,
+        "index": 7,
+        "measured_deltas": {
+          "cpu_master_cycles": 219758,
+          "elapsed_master_cycles": 219758,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4212,
+        "sequence_at_start": 4212,
+        "start_master_clock": 2300264790
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2300492788,
+        "index": 7,
+        "measured_deltas": {
+          "cpu_master_cycles": 503868,
+          "elapsed_master_cycles": 503868,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4212,
+        "sequence_at_start": 4211,
+        "start_master_clock": 2299988920
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2301042784,
+        2301400132
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2301042784
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.31100712815177206,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2301428950,
+        "index": 8,
+        "measured_deltas": {
+          "cpu_master_cycles": 224786,
+          "elapsed_master_cycles": 224786,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4213,
+        "sequence_at_start": 4213,
+        "start_master_clock": 2301204164
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2301433718,
+        "index": 8,
+        "measured_deltas": {
+          "cpu_master_cycles": 722768,
+          "elapsed_master_cycles": 722768,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4213,
+        "sequence_at_start": 4212,
+        "start_master_clock": 2300710950
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2302114862
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4340481535960362,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2302286142,
+        "index": 9,
+        "measured_deltas": {
+          "cpu_master_cycles": 224264,
+          "elapsed_master_cycles": 224264,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4214,
+        "sequence_at_start": 4214,
+        "start_master_clock": 2302061878
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2302296248,
+        "index": 9,
+        "measured_deltas": {
+          "cpu_master_cycles": 516680,
+          "elapsed_master_cycles": 516680,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4214,
+        "sequence_at_start": 4213,
+        "start_master_clock": 2301779568
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2302829598
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2302829598
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.36499765248054555,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2303101954,
+        "index": 10,
+        "measured_deltas": {
+          "cpu_master_cycles": 219230,
+          "elapsed_master_cycles": 219230,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4215,
+        "sequence_at_start": 4215,
+        "start_master_clock": 2302882724
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2303106722,
+        "index": 10,
+        "measured_deltas": {
+          "cpu_master_cycles": 600634,
+          "elapsed_master_cycles": 600634,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4215,
+        "sequence_at_start": 4214,
+        "start_master_clock": 2302506088
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2303544332
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4418084819831229,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2303693092,
+        "index": 11,
+        "measured_deltas": {
+          "cpu_master_cycles": 219790,
+          "elapsed_master_cycles": 219790,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4216,
+        "sequence_at_start": 4216,
+        "start_master_clock": 2303473302
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2303701332,
+        "index": 11,
+        "measured_deltas": {
+          "cpu_master_cycles": 497478,
+          "elapsed_master_cycles": 497478,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4216,
+        "sequence_at_start": 4215,
+        "start_master_clock": 2303203854
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2304259046
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2304259046
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.33143046052670416,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2304600362,
+        "index": 12,
+        "measured_deltas": {
+          "cpu_master_cycles": 224568,
+          "elapsed_master_cycles": 224568,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4217,
+        "sequence_at_start": 4217,
+        "start_master_clock": 2304375794
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2304605130,
+        "index": 12,
+        "measured_deltas": {
+          "cpu_master_cycles": 677572,
+          "elapsed_master_cycles": 677572,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4217,
+        "sequence_at_start": 4216,
+        "start_master_clock": 2303927558
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2304973794
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.44070393814019826,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2305136482,
+        "index": 13,
+        "measured_deltas": {
+          "cpu_master_cycles": 224328,
+          "elapsed_master_cycles": 224328,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4218,
+        "sequence_at_start": 4218,
+        "start_master_clock": 2304912154
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2305144722,
+        "index": 13,
+        "measured_deltas": {
+          "cpu_master_cycles": 509022,
+          "elapsed_master_cycles": 509022,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4218,
+        "sequence_at_start": 4217,
+        "start_master_clock": 2304635700
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2305688548
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2305688548
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.365625281354101,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2305951756,
+        "index": 14,
+        "measured_deltas": {
+          "cpu_master_cycles": 219294,
+          "elapsed_master_cycles": 219294,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4219,
+        "sequence_at_start": 4219,
+        "start_master_clock": 2305732462
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2305956524,
+        "index": 14,
+        "measured_deltas": {
+          "cpu_master_cycles": 599778,
+          "elapsed_master_cycles": 599778,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4219,
+        "sequence_at_start": 4218,
+        "start_master_clock": 2305356746
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2306403274
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.45950916911552625,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2306533020,
+        "index": 15,
+        "measured_deltas": {
+          "cpu_master_cycles": 219854,
+          "elapsed_master_cycles": 219854,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4220,
+        "sequence_at_start": 4220,
+        "start_master_clock": 2306313166
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2306541260,
+        "index": 15,
+        "measured_deltas": {
+          "cpu_master_cycles": 478454,
+          "elapsed_master_cycles": 478454,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4220,
+        "sequence_at_start": 4219,
+        "start_master_clock": 2306062806
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2307118018
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2307118018
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.342979345442733,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2307445208,
+        "index": 16,
+        "measured_deltas": {
+          "cpu_master_cycles": 228060,
+          "elapsed_master_cycles": 228060,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4221,
+        "sequence_at_start": 4221,
+        "start_master_clock": 2307217148
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2307450094,
+        "index": 16,
+        "measured_deltas": {
+          "cpu_master_cycles": 664938,
+          "elapsed_master_cycles": 664938,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4221,
+        "sequence_at_start": 4220,
+        "start_master_clock": 2306785156
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2307832764
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.41307175373943206,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2308020232,
+        "index": 17,
+        "measured_deltas": {
+          "cpu_master_cycles": 221038,
+          "elapsed_master_cycles": 221038,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4222,
+        "sequence_at_start": 4222,
+        "start_master_clock": 2307799194
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2308030060,
+        "index": 17,
+        "measured_deltas": {
+          "cpu_master_cycles": 535108,
+          "elapsed_master_cycles": 535108,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4222,
+        "sequence_at_start": 4221,
+        "start_master_clock": 2307494952
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2308547524
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2308547524
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.3627716139561206,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2308828020,
+        "index": 18,
+        "measured_deltas": {
+          "cpu_master_cycles": 220510,
+          "elapsed_master_cycles": 220510,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4223,
+        "sequence_at_start": 4223,
+        "start_master_clock": 2308607510
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2308832852,
+        "index": 18,
+        "measured_deltas": {
+          "cpu_master_cycles": 607848,
+          "elapsed_master_cycles": 607848,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4223,
+        "sequence_at_start": 4222,
+        "start_master_clock": 2308225004
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2309262218
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.44042534918763615,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2309426892,
+        "index": 19,
+        "measured_deltas": {
+          "cpu_master_cycles": 225644,
+          "elapsed_master_cycles": 225644,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4224,
+        "sequence_at_start": 4224,
+        "start_master_clock": 2309201248
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2309435132,
+        "index": 19,
+        "measured_deltas": {
+          "cpu_master_cycles": 512332,
+          "elapsed_master_cycles": 512332,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4224,
+        "sequence_at_start": 4223,
+        "start_master_clock": 2308922800
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2309976952
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2309976952
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.33575882957916453,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2310312212,
+        "index": 20,
+        "measured_deltas": {
+          "cpu_master_cycles": 225916,
+          "elapsed_master_cycles": 225916,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4225,
+        "sequence_at_start": 4225,
+        "start_master_clock": 2310086296
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2310316980,
+        "index": 20,
+        "measured_deltas": {
+          "cpu_master_cycles": 672852,
+          "elapsed_master_cycles": 672852,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4225,
+        "sequence_at_start": 4224,
+        "start_master_clock": 2309644128
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2310691694
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4297599211922747,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2310864056,
+        "index": 21,
+        "measured_deltas": {
+          "cpu_master_cycles": 223366,
+          "elapsed_master_cycles": 223366,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4226,
+        "sequence_at_start": 4226,
+        "start_master_clock": 2310640690
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2310872296,
+        "index": 21,
+        "measured_deltas": {
+          "cpu_master_cycles": 519746,
+          "elapsed_master_cycles": 519746,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4226,
+        "sequence_at_start": 4225,
+        "start_master_clock": 2310352550
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2311406486
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2311406486
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.3553228362689894,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2311691046,
+        "index": 22,
+        "measured_deltas": {
+          "cpu_master_cycles": 220610,
+          "elapsed_master_cycles": 220610,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4227,
+        "sequence_at_start": 4227,
+        "start_master_clock": 2311470436
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2311695814,
+        "index": 22,
+        "measured_deltas": {
+          "cpu_master_cycles": 620872,
+          "elapsed_master_cycles": 620872,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4227,
+        "sequence_at_start": 4226,
+        "start_master_clock": 2311074942
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2312121174
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.43883915278797864,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2312277280,
+        "index": 23,
+        "measured_deltas": {
+          "cpu_master_cycles": 221074,
+          "elapsed_master_cycles": 221074,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4228,
+        "sequence_at_start": 4228,
+        "start_master_clock": 2312056206
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2312285520,
+        "index": 23,
+        "measured_deltas": {
+          "cpu_master_cycles": 503770,
+          "elapsed_master_cycles": 503770,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4228,
+        "sequence_at_start": 4227,
+        "start_master_clock": 2311781750
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2312835926,
+        2313193310
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2312835926
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.3185235065732753,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2313209038,
+        "index": 24,
+        "measured_deltas": {
+          "cpu_master_cycles": 226102,
+          "elapsed_master_cycles": 226102,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4229,
+        "sequence_at_start": 4229,
+        "start_master_clock": 2312982936
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2313213924,
+        "index": 24,
+        "measured_deltas": {
+          "cpu_master_cycles": 709844,
+          "elapsed_master_cycles": 709844,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4229,
+        "sequence_at_start": 4228,
+        "start_master_clock": 2312504080
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2313908016
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.43509826157101605,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2314073752,
+        "index": 25,
+        "measured_deltas": {
+          "cpu_master_cycles": 223302,
+          "elapsed_master_cycles": 223302,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4230,
+        "sequence_at_start": 4230,
+        "start_master_clock": 2313850450
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2314083462,
+        "index": 25,
+        "measured_deltas": {
+          "cpu_master_cycles": 513222,
+          "elapsed_master_cycles": 513222,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4230,
+        "sequence_at_start": 4229,
+        "start_master_clock": 2313570240
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2314622756
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2314622756
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.3506540114274921,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2314929758,
+        "index": 26,
+        "measured_deltas": {
+          "cpu_master_cycles": 222774,
+          "elapsed_master_cycles": 222774,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4231,
+        "sequence_at_start": 4231,
+        "start_master_clock": 2314706984
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2314934526,
+        "index": 26,
+        "measured_deltas": {
+          "cpu_master_cycles": 635310,
+          "elapsed_master_cycles": 635310,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4231,
+        "sequence_at_start": 4230,
+        "start_master_clock": 2314299216
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2315337472
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4347937242130684,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2315498610,
+        "index": 27,
+        "measured_deltas": {
+          "cpu_master_cycles": 221090,
+          "elapsed_master_cycles": 221090,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4232,
+        "sequence_at_start": 4232,
+        "start_master_clock": 2315277520
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2315506850,
+        "index": 27,
+        "measured_deltas": {
+          "cpu_master_cycles": 508494,
+          "elapsed_master_cycles": 508494,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4232,
+        "sequence_at_start": 4231,
+        "start_master_clock": 2314998356
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2316052194
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2316052194
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.3209656225584203,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2316391394,
+        "index": 28,
+        "measured_deltas": {
+          "cpu_master_cycles": 216906,
+          "elapsed_master_cycles": 216906,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4233,
+        "sequence_at_start": 4233,
+        "start_master_clock": 2316174488
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2316396162,
+        "index": 28,
+        "measured_deltas": {
+          "cpu_master_cycles": 675792,
+          "elapsed_master_cycles": 675792,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4233,
+        "sequence_at_start": 4232,
+        "start_master_clock": 2315720370
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2316766946
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4462665908697694,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2316906132,
+        "index": 29,
+        "measured_deltas": {
+          "cpu_master_cycles": 216666,
+          "elapsed_master_cycles": 216666,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4234,
+        "sequence_at_start": 4234,
+        "start_master_clock": 2316689466
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2316914372,
+        "index": 29,
+        "measured_deltas": {
+          "cpu_master_cycles": 485508,
+          "elapsed_master_cycles": 485508,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4234,
+        "sequence_at_start": 4233,
+        "start_master_clock": 2316428864
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2317481684
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2317481684
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.37051551057352095,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2317727382,
+        "index": 30,
+        "measured_deltas": {
+          "cpu_master_cycles": 216138,
+          "elapsed_master_cycles": 216138,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4235,
+        "sequence_at_start": 4235,
+        "start_master_clock": 2317511244
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2317732150,
+        "index": 30,
+        "measured_deltas": {
+          "cpu_master_cycles": 583344,
+          "elapsed_master_cycles": 583344,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4235,
+        "sequence_at_start": 4234,
+        "start_master_clock": 2317148806
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2318196408
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.43601672575952094,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2318344672,
+        "index": 31,
+        "measured_deltas": {
+          "cpu_master_cycles": 216682,
+          "elapsed_master_cycles": 216682,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4236,
+        "sequence_at_start": 4236,
+        "start_master_clock": 2318127990
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2318352912,
+        "index": 31,
+        "measured_deltas": {
+          "cpu_master_cycles": 496958,
+          "elapsed_master_cycles": 496958,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4236,
+        "sequence_at_start": 4235,
+        "start_master_clock": 2317855954
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2318911182,
+        2319268560
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2318911182
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.31760182390970376,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2319267856,
+        "index": 32,
+        "measured_deltas": {
+          "cpu_master_cycles": 220382,
+          "elapsed_master_cycles": 220382,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4237,
+        "sequence_at_start": 4237,
+        "start_master_clock": 2319047474
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2319273552,
+        "index": 32,
+        "measured_deltas": {
+          "cpu_master_cycles": 693894,
+          "elapsed_master_cycles": 693894,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4237,
+        "sequence_at_start": 4236,
+        "start_master_clock": 2318579658
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2319983276
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.43051530012309314,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2320144074,
+        "index": 33,
+        "measured_deltas": {
+          "cpu_master_cycles": 218942,
+          "elapsed_master_cycles": 218942,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4238,
+        "sequence_at_start": 4238,
+        "start_master_clock": 2319925132
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2320153720,
+        "index": 33,
+        "measured_deltas": {
+          "cpu_master_cycles": 508558,
+          "elapsed_master_cycles": 508558,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4238,
+        "sequence_at_start": 4237,
+        "start_master_clock": 2319645162
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2320698000
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2320698000
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.373715009239614,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2320955156,
+        "index": 34,
+        "measured_deltas": {
+          "cpu_master_cycles": 218414,
+          "elapsed_master_cycles": 218414,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4239,
+        "sequence_at_start": 4239,
+        "start_master_clock": 2320736742
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2320959924,
+        "index": 34,
+        "measured_deltas": {
+          "cpu_master_cycles": 584440,
+          "elapsed_master_cycles": 584440,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4239,
+        "sequence_at_start": 4238,
+        "start_master_clock": 2320375484
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2321412724
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4479040430152001,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2321547450,
+        "index": 35,
+        "measured_deltas": {
+          "cpu_master_cycles": 216584,
+          "elapsed_master_cycles": 216584,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4240,
+        "sequence_at_start": 4240,
+        "start_master_clock": 2321330866
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2321555808,
+        "index": 35,
+        "measured_deltas": {
+          "cpu_master_cycles": 483550,
+          "elapsed_master_cycles": 483550,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4240,
+        "sequence_at_start": 4239,
+        "start_master_clock": 2321072258
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2322127492
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2322127492
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.32607802630247246,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2322461638,
+        "index": 36,
+        "measured_deltas": {
+          "cpu_master_cycles": 219084,
+          "elapsed_master_cycles": 219084,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4241,
+        "sequence_at_start": 4241,
+        "start_master_clock": 2322242554
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2322466470,
+        "index": 36,
+        "measured_deltas": {
+          "cpu_master_cycles": 671876,
+          "elapsed_master_cycles": 671876,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4241,
+        "sequence_at_start": 4240,
+        "start_master_clock": 2321794594
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2322842190
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4398262679636524,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2322995808,
+        "index": 37,
+        "measured_deltas": {
+          "cpu_master_cycles": 219746,
+          "elapsed_master_cycles": 219746,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4242,
+        "sequence_at_start": 4242,
+        "start_master_clock": 2322776062
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2323004048,
+        "index": 37,
+        "measured_deltas": {
+          "cpu_master_cycles": 499620,
+          "elapsed_master_cycles": 499620,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4242,
+        "sequence_at_start": 4241,
+        "start_master_clock": 2322504428
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2323556930
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.39461953975875397,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2323766846,
+        "index": 38,
+        "measured_deltas": {
+          "cpu_master_cycles": 215658,
+          "elapsed_master_cycles": 215658,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4243,
+        "sequence_at_start": 4243,
+        "start_master_clock": 2323551188
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2323771614,
+        "index": 38,
+        "measured_deltas": {
+          "cpu_master_cycles": 546496,
+          "elapsed_master_cycles": 546496,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4243,
+        "sequence_at_start": 4242,
+        "start_master_clock": 2323225118
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2324271696
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.47841667444724545,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2324373864,
+        "index": 39,
+        "measured_deltas": {
+          "cpu_master_cycles": 215210,
+          "elapsed_master_cycles": 215210,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4244,
+        "sequence_at_start": 4244,
+        "start_master_clock": 2324158654
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2324382104,
+        "index": 39,
+        "measured_deltas": {
+          "cpu_master_cycles": 449838,
+          "elapsed_master_cycles": 449838,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4244,
+        "sequence_at_start": 4243,
+        "start_master_clock": 2323932266
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2324986400
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2324986400
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.3439091180050173,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2325292882,
+        "index": 40,
+        "measured_deltas": {
+          "cpu_master_cycles": 221538,
+          "elapsed_master_cycles": 221538,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4245,
+        "sequence_at_start": 4245,
+        "start_master_clock": 2325071344
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2325297768,
+        "index": 40,
+        "measured_deltas": {
+          "cpu_master_cycles": 644176,
+          "elapsed_master_cycles": 644176,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4245,
+        "sequence_at_start": 4244,
+        "start_master_clock": 2324653592
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2325701148
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.45367540149362234,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2325839264,
+        "index": 41,
+        "measured_deltas": {
+          "cpu_master_cycles": 219666,
+          "elapsed_master_cycles": 219666,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4246,
+        "sequence_at_start": 4246,
+        "start_master_clock": 2325619598
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2325848974,
+        "index": 41,
+        "measured_deltas": {
+          "cpu_master_cycles": 484192,
+          "elapsed_master_cycles": 484192,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4246,
+        "sequence_at_start": 4245,
+        "start_master_clock": 2325364782
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2326415882
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2326415882
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.39820285618810153,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2326633550,
+        "index": 42,
+        "measured_deltas": {
+          "cpu_master_cycles": 216878,
+          "elapsed_master_cycles": 216878,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4247,
+        "sequence_at_start": 4247,
+        "start_master_clock": 2326416672
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2326638318,
+        "index": 42,
+        "measured_deltas": {
+          "cpu_master_cycles": 544642,
+          "elapsed_master_cycles": 544642,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4247,
+        "sequence_at_start": 4246,
+        "start_master_clock": 2326093676
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2327130628
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.47436216308203843,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2327241302,
+        "index": 43,
+        "measured_deltas": {
+          "cpu_master_cycles": 217422,
+          "elapsed_master_cycles": 217422,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4248,
+        "sequence_at_start": 4248,
+        "start_master_clock": 2327023880
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2327249542,
+        "index": 43,
+        "measured_deltas": {
+          "cpu_master_cycles": 458346,
+          "elapsed_master_cycles": 458346,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4248,
+        "sequence_at_start": 4247,
+        "start_master_clock": 2326791196
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2327845344
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2327845344
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.3352490021107187,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2328178548,
+        "index": 44,
+        "measured_deltas": {
+          "cpu_master_cycles": 224588,
+          "elapsed_master_cycles": 224588,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4249,
+        "sequence_at_start": 4249,
+        "start_master_clock": 2327953960
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2328183434,
+        "index": 44,
+        "measured_deltas": {
+          "cpu_master_cycles": 669914,
+          "elapsed_master_cycles": 669914,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4249,
+        "sequence_at_start": 4248,
+        "start_master_clock": 2327513520
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2328560086
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.45983692911868757,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2328700544,
+        "index": 45,
+        "measured_deltas": {
+          "cpu_master_cycles": 224348,
+          "elapsed_master_cycles": 224348,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4250,
+        "sequence_at_start": 4250,
+        "start_master_clock": 2328476196
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2328708848,
+        "index": 45,
+        "measured_deltas": {
+          "cpu_master_cycles": 487886,
+          "elapsed_master_cycles": 487886,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4250,
+        "sequence_at_start": 4249,
+        "start_master_clock": 2328220962
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2329274814
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2329274814
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.3795438114393205,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2329520896,
+        "index": 46,
+        "measured_deltas": {
+          "cpu_master_cycles": 221542,
+          "elapsed_master_cycles": 221542,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4251,
+        "sequence_at_start": 4251,
+        "start_master_clock": 2329299354
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2329525664,
+        "index": 46,
+        "measured_deltas": {
+          "cpu_master_cycles": 583706,
+          "elapsed_master_cycles": 583706,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4251,
+        "sequence_at_start": 4250,
+        "start_master_clock": 2328941958
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2329989566
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4509150594993845,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2330129490,
+        "index": 47,
+        "measured_deltas": {
+          "cpu_master_cycles": 219776,
+          "elapsed_master_cycles": 219776,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4252,
+        "sequence_at_start": 4252,
+        "start_master_clock": 2329909714
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2330137848,
+        "index": 47,
+        "measured_deltas": {
+          "cpu_master_cycles": 487400,
+          "elapsed_master_cycles": 487400,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4252,
+        "sequence_at_start": 4251,
+        "start_master_clock": 2329650448
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2330704300
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2330704300
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.34277166980501733,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2331026198,
+        "index": 48,
+        "measured_deltas": {
+          "cpu_master_cycles": 225722,
+          "elapsed_master_cycles": 225722,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4253,
+        "sequence_at_start": 4253,
+        "start_master_clock": 2330800476
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2331031030,
+        "index": 48,
+        "measured_deltas": {
+          "cpu_master_cycles": 658520,
+          "elapsed_master_cycles": 658520,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4253,
+        "sequence_at_start": 4252,
+        "start_master_clock": 2330372510
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2331419066
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4590769230769231,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2331571768,
+        "index": 49,
+        "measured_deltas": {
+          "cpu_master_cycles": 229768,
+          "elapsed_master_cycles": 229768,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4254,
+        "sequence_at_start": 4254,
+        "start_master_clock": 2331342000
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2331581414,
+        "index": 49,
+        "measured_deltas": {
+          "cpu_master_cycles": 500500,
+          "elapsed_master_cycles": 500500,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4254,
+        "sequence_at_start": 4253,
+        "start_master_clock": 2331080914
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2332133812
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2332133812
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.39794586437126067,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2332364716,
+        "index": 50,
+        "measured_deltas": {
+          "cpu_master_cycles": 222556,
+          "elapsed_master_cycles": 222556,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4255,
+        "sequence_at_start": 4255,
+        "start_master_clock": 2332142160
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2332369484,
+        "index": 50,
+        "measured_deltas": {
+          "cpu_master_cycles": 559262,
+          "elapsed_master_cycles": 559262,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4255,
+        "sequence_at_start": 4254,
+        "start_master_clock": 2331810222
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2332848518
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.46078222645242894,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2332978902,
+        "index": 51,
+        "measured_deltas": {
+          "cpu_master_cycles": 220758,
+          "elapsed_master_cycles": 220758,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4256,
+        "sequence_at_start": 4256,
+        "start_master_clock": 2332758144
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2332987142,
+        "index": 51,
+        "measured_deltas": {
+          "cpu_master_cycles": 479094,
+          "elapsed_master_cycles": 479094,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4256,
+        "sequence_at_start": 4255,
+        "start_master_clock": 2332508048
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2333563282
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2333563282
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.37808550266096075,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2333829288,
+        "index": 52,
+        "measured_deltas": {
+          "cpu_master_cycles": 227764,
+          "elapsed_master_cycles": 227764,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4257,
+        "sequence_at_start": 4257,
+        "start_master_clock": 2333601524
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2333834174,
+        "index": 52,
+        "measured_deltas": {
+          "cpu_master_cycles": 602414,
+          "elapsed_master_cycles": 602414,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4257,
+        "sequence_at_start": 4256,
+        "start_master_clock": 2333231760
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2334277978
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.461384687973379,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2334414678,
+        "index": 53,
+        "measured_deltas": {
+          "cpu_master_cycles": 222954,
+          "elapsed_master_cycles": 222954,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4258,
+        "sequence_at_start": 4258,
+        "start_master_clock": 2334191724
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2334423100,
+        "index": 53,
+        "measured_deltas": {
+          "cpu_master_cycles": 483228,
+          "elapsed_master_cycles": 483228,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4258,
+        "sequence_at_start": 4257,
+        "start_master_clock": 2333939872
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2334992768
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4270696301281855,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2335179070,
+        "index": 54,
+        "measured_deltas": {
+          "cpu_master_cycles": 223354,
+          "elapsed_master_cycles": 223354,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4259,
+        "sequence_at_start": 4259,
+        "start_master_clock": 2334955716
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2335183902,
+        "index": 54,
+        "measured_deltas": {
+          "cpu_master_cycles": 522992,
+          "elapsed_master_cycles": 522992,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4259,
+        "sequence_at_start": 4258,
+        "start_master_clock": 2334660910
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2335707482
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.4829482017796123,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2335831666,
+        "index": 55,
+        "measured_deltas": {
+          "cpu_master_cycles": 228392,
+          "elapsed_master_cycles": 228392,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4260,
+        "sequence_at_start": 4260,
+        "start_master_clock": 2335603274
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2335839906,
+        "index": 55,
+        "measured_deltas": {
+          "cpu_master_cycles": 472912,
+          "elapsed_master_cycles": 472912,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4260,
+        "sequence_at_start": 4259,
+        "start_master_clock": 2335366994
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2336422196
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [
+        2336422196
+      ],
+      "busy_rejects_strictly_before_candidate_start": 1,
+      "candidate_elapsed_share_of_outer": 0.3557007055240271,
+      "first_busy_reject_precedes_candidate": true,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2336756846,
+        "index": 56,
+        "measured_deltas": {
+          "cpu_master_cycles": 239176,
+          "elapsed_master_cycles": 239176,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4261,
+        "sequence_at_start": 4261,
+        "start_master_clock": 2336517670
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2336761732,
+        "index": 56,
+        "measured_deltas": {
+          "cpu_master_cycles": 672408,
+          "elapsed_master_cycles": 672408,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4261,
+        "sequence_at_start": 4260,
+        "start_master_clock": 2336089324
+      }
+    },
+    {
+      "actual_busy_reject_master_clocks": [
+        2337136934
+      ],
+      "busy_reject_master_clocks_strictly_before_candidate_start": [],
+      "busy_rejects_strictly_before_candidate_start": 0,
+      "candidate_elapsed_share_of_outer": 0.45933377102482337,
+      "first_busy_reject_precedes_candidate": false,
+      "inner": {
+        "complete": true,
+        "end_master_clock": 2337302130,
+        "index": 57,
+        "measured_deltas": {
+          "cpu_master_cycles": 235076,
+          "elapsed_master_cycles": 235076,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4262,
+        "sequence_at_start": 4262,
+        "start_master_clock": 2337067054
+      },
+      "outer": {
+        "complete": true,
+        "end_master_clock": 2337312300,
+        "index": 57,
+        "measured_deltas": {
+          "cpu_master_cycles": 511776,
+          "elapsed_master_cycles": 511776,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4262,
+        "sequence_at_start": 4261,
+        "start_master_clock": 2336800524
+      }
+    }
+  ],
+  "partials": {
+    "guard": {
+      "epoch_initial_partial_reported": false,
+      "final_guard_state": "unknown",
+      "final_incomplete_job_indices": [
+        58
+      ],
+      "final_unassigned_events": [],
+      "initial_guard_state": "unknown",
+      "initial_unassigned_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "pre_capture",
+          "kind": "clear",
+          "label": "work tail clears busy guard",
+          "line": 1,
+          "master_clock": 2294766354,
+          "pc": "0082bc",
+          "region": "before_first_job",
+          "relative_to_capture_start": -200492,
+          "value": "00"
+        },
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "accepted",
+          "label": "accepted NMI work",
+          "line": 2,
+          "master_clock": 2294967516,
+          "pc": "008252",
+          "region": "before_first_job",
+          "relative_to_capture_start": 670,
+          "value": "01"
+        }
+      ]
+    },
+    "guard_incomplete_outer_jobs": [
+      {
+        "actual_busy_count": 0,
+        "actual_busy_master_clocks": [],
+        "end_master_clock": null,
+        "index": 58,
+        "start_master_clock": 2337529200
+      }
+    ],
+    "guard_outside_job_event_count": 118,
+    "inner": {
+      "completed_jobs": 58,
+      "epoch_initial_partial_reported": false,
+      "final_incomplete_jobs": [],
+      "final_partial_duration_master_cycles": null,
+      "incomplete_jobs": 0,
+      "initial_partial_job_count": 0,
+      "record_count": 58
+    },
+    "outer": {
+      "completed_jobs": 58,
+      "epoch_initial_partial_reported": false,
+      "final_incomplete_jobs": [
+        {
+          "complete": false,
+          "end_master_clock": null,
+          "index": 58,
+          "sequence_at_end": null,
+          "sequence_at_start": 4262,
+          "start_master_clock": 2337529200
+        }
+      ],
+      "final_partial_duration_master_cycles": null,
+      "incomplete_jobs": 1,
+      "initial_partial_job_count": 0,
+      "record_count": 59
+    },
+    "unpaired_inner_jobs": []
+  },
+  "predicted_speedup": null,
+  "sa1_potential": "unknown",
+  "schema": "yamabuki.candidate-partition-observations",
+  "schema_version": 1,
+  "sequence_offset_u16": 1,
+  "sequence_relation": "inner.start == inner.end == (outer.start + offset) modulo 65536",
+  "source_binding": {
+    "identity_and_physical_frames_equal": true,
+    "inner_probe_config": {
+      "end_pc": 33446,
+      "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+      "max_jobs": 128,
+      "result_bytes": 160,
+      "result_wram_offset": 50,
+      "schema_version": 1,
+      "sequence_u16_offset": 8,
+      "start_pc": 36593
+    },
+    "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "outer_probe_config": {
+      "end_pc": 33466,
+      "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+      "max_jobs": 128,
+      "result_bytes": 160,
+      "result_wram_offset": 50,
+      "schema_version": 1,
+      "sequence_u16_offset": 8,
+      "start_pc": 33436
+    },
+    "probe_pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction"
+  },
+  "status": "observed",
+  "summary": {
+    "actual_busy_rejects_in_paired_jobs": 61,
+    "busy_rejects_strictly_before_candidate_start": 27,
+    "candidate_elapsed_share_of_outer": 0.39541447875592084,
+    "jobs_where_first_busy_reject_precedes_candidate": 27,
+    "measured_totals": {
+      "inner": {
+        "cpu_master_cycles": 12898032,
+        "elapsed_master_cycles": 12898032,
+        "gdma_master_cycles": 0,
+        "hdma_master_cycles": 0
+      },
+      "outer": {
+        "cpu_master_cycles": 32619018,
+        "elapsed_master_cycles": 32619018,
+        "gdma_master_cycles": 0,
+        "hdma_master_cycles": 0
+      }
+    },
+    "paired_complete_jobs": 58,
+    "paired_jobs_without_busy_reject": 0,
+    "unpaired_inner_complete_jobs": 0,
+    "unpaired_inner_incomplete_jobs": 0
+  },
+  "trace_completeness": "unknown",
+  "trace_report_same_run": "not_proven_from_plain_logs",
+  "unmeasured": [
+    "candidate_offload_cost",
+    "memory_access_cost",
+    "MMIO_transfer_cost",
+    "data_transfer_cost",
+    "synchronization_cost"
+  ]
+}

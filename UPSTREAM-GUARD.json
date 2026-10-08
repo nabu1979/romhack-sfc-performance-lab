@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "parent_source_commit": "644ee02bac01e7666a451b9a61a0e59f1a1fe713",
+  "local_source_commit": "e2b45bd1a66bfce312a920f5bc187aab471138c2",
+  "local_source_tree": "91a465b62cbf384fa8536e790789b90cc5771f40",
+  "source_binary_sha256": "fb0ef87ab64df9cf867fddc975cdd83e373a34f5f529a8d741386a585efc1466",
+  "patch_applies_to_parent": "git apply --check passed",
+  "independent_review": "No blocking findings; final candidate hardening reviewed from supplied code after reviewer shell transport disconnected. Main then ran21 tests and actual artifact regeneration.",
+  "execution_safety": "one core nice+10 timeout90 seconds address-space2GiB sequential",
+  "private_rom_state_movie_or_image_bodies_included": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 16756,
+      "sha256": "f1572cfd6226bc1c063ac4d196cae98cdd5e4573caa334d23eed0df0621508c7"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 9008,
+      "sha256": "aa8aa2f29f928699e4d9a32310f5ed3216f964ba7b8cbeb92487b0d5ea0a9157"
+    },
+    {
+      "path": "docs/GRADIUS3_JP_PROBE_SEMANTICS.md",
+      "bytes": 8411,
+      "sha256": "d1bd2725e299ba4dc323a63f9378f7c073928271a7544bb1ae575fdff0482242"
+    },
+    {
+      "path": "docs/GRADIUS3_OAM_OFFLOAD_DEPENDENCIES.md",
+      "bytes": 10601,
+      "sha256": "ddf522bf7b2f4f5c57f4efb8b1308e73945ad5d1ab425fd3d3c4853626374154"
+    },
+    {
+      "path": "docs/GUARD_AND_CANDIDATE_EVIDENCE_2026-10-08.md",
+      "bytes": 6511,
+      "sha256": "ea2147bb600d474ed48ca2c86cfb50819c4753b5b52ebdae514abd0a50544bd2"
+    },
+    {
+      "path": "patches/0005-guard-and-candidate-evidence.patch",
+      "bytes": 115299,
+      "sha256": "8c0de8e1ba92f5dd9bf366fbb2991cf560eb517460eeb8951bd832ca336d2d55"
+    },
+    {
+      "path": "recipes/gradius3-jp-nmi-guard.json",
+      "bytes": 1104,
+      "sha256": "5c7ee93b38e756bd1c62a8e17626faf9771174c192ecb86dbc454996186812eb"
+    },
+    {
+      "path": "recipes/gradius3-jp-oam-build-probe.json",
+      "bytes": 265,
+      "sha256": "53c7069063e53df0129f86e37377169197dc178c2ee437234180a1e4290103bf"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/anchored-1x.stderr",
+      "bytes": 13068,
+      "sha256": "11ad2d1cb9fdf2b2bb1a9d8bb262ba742c2e62477217acedac6d1a416bc92dd9"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/anchored-2x.stderr",
+      "bytes": 20592,
+      "sha256": "d1cb1017c38ce52c494b90b842512e454bf71aacc9c38ceeb29ee73c9388fb11"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/candidate-partition-unit-tests.log",
+      "bytes": 3457,
+      "sha256": "17ba9e66ca24c2fb780ae43ffc780bcb145adbeba61f2af78227f474876cbd8c"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/candidate-partition.json",
+      "bytes": 73928,
+      "sha256": "3d362253298cbcfc63b81a9c983084fc1561c9a46b515179ed5a73c2c0b2ac67"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/guard-1x.json",
+      "bytes": 131273,
+      "sha256": "cbed511e8882f16b10640d9646ce695500a671c2875d54328a5f03bbbbe411c0"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/guard-2x.json",
+      "bytes": 206001,
+      "sha256": "9396cbbc422d5477abfc10ba81b583405eb12a26da12a21c998e9fa198452179"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/guard-checker-unit-tests.log",
+      "bytes": 4109,
+      "sha256": "4abaf46e941027c0ecf1b31f21e00809309e17b7b7043de87a52bfc707f3877e"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/guard-cli-tests.log",
+      "bytes": 560,
+      "sha256": "c189eba4c2c1fbb443280d08b7dfc351b11fa0540eda264ce165529c8983b241"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/oam-call-probe.json",
+      "bytes": 127946,
+      "sha256": "989987f0a7dcd0da80b9d2be2222343c5b845f88c73394223f33e24903945d22"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/rejected-merged-log.json",
+      "bytes": 2210,
+      "sha256": "1cce39e8aaba6d09028de8f2900b59c48c674d3e81f5a53bc9d01e1ec40fda9e"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/resources.json",
+      "bytes": 5153,
+      "sha256": "b0dd8b8cdfe6a1183f53d32621134c14a228b9939facd5a1961b3f4beb16b9cd"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/six-frame-markers.json",
+      "bytes": 10054,
+      "sha256": "c0b248f6fecff45f717b71a8de93e0bafe8143630cab52204f8ec00c56bf8e68"
+    },
+    {
+      "path": "results/2026-10-08/guard-validation/summary.json",
+      "bytes": 1891,
+      "sha256": "60622900ea72c68d0f172a910a3314ca67108a8e0fc65a24211a777a20451fdd"
+    },
+    {
+      "path": "tools/check_candidate_partition.py",
+      "bytes": 27754,
+      "sha256": "ccc417f465163318d63bfb055e43cfc658e132af901329b222a6c36d8da32929"
+    },
+    {
+      "path": "tools/check_guard_trace.py",
+      "bytes": 27205,
+      "sha256": "2129785a50f062955166e05ef50b5fbad3b5542e419ab8478f820aa50ed8892a"
+    },
+    {
+      "path": "tools/test_check_candidate_partition.py",
+      "bytes": 16059,
+      "sha256": "d4f2b97405d1cd8530548f1c54d9e3b83d8627d59092c9cd73f448be7a535bac"
+    },
+    {
+      "path": "tools/test_check_guard_trace.py",
+      "bytes": 18243,
+      "sha256": "bf0fb1862dde99976a708e4d1611021e6120885bcbcca673ae29e8ca57c3d8bb"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+1/6 main.test_0...OK
+2/6 cli.args.test.anchored CPU parser accepts only explicit speed and lowercase state SHA...OK
+3/6 cli.args.test.anchored CPU arguments require an explicit bounded probe and one movie...OK
+4/6 cli.report.test.anchored CPU initial-state JSON keeps legacy shape outside anchored mode...OK
+5/6 cli.report.test.anchored CPU movie refuses missing anchor polling changing inputs sidecars and budget mismatch...OK
+6/6 cli.report.test.anchored CPU state guards precede mutation and loaded 1x preserves serialized identity...OK
+All 6 tests passed.

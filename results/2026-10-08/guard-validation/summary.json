@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "common_completed_probe_jobs": 58,
+  "actual_busy_rejected_jobs_1x_2x": [
+    58,
+    4
+  ],
+  "actual_busy_rejection_events_1x_2x": [
+    61,
+    4
+  ],
+  "paired_counter_range_inclusive": [
+    4204,
+    4261
+  ],
+  "remaining_2x_busy_counters": [
+    4212,
+    4216,
+    4228,
+    4236
+  ],
+  "nominal_deadline_vs_guard_disagreements_in_common_jobs": 0,
+  "watched_reports_byte_identical_to_published_1x_2x": true,
+  "published_1x_report_sha256": "eae55a858d8eb42bb96981a7927736260475470853d083858a71b082d2f790c0",
+  "published_2x_report_sha256": "b997768847e61dd970089c021ad6b8c3ff214631ccdd61e73a4bdad7bde94543",
+  "oam_probe_full_physical_frames_equal_outer": true,
+  "oam_paired_calls": 58,
+  "oam_elapsed_cycles": 12898032,
+  "outer_elapsed_cycles": 32619018,
+  "oam_elapsed_share": 0.39541447875592084,
+  "jobs_with_first_refusal_before_oam_start": 27,
+  "candidate_scope": "For each measured activation, fixing its observed start time and entire pre-candidate schedule means speeding only its later candidate cannot undo an earlier rejection. Not a lower bound on skips in an optimized whole replay, where preceding activations may shift later schedules.",
+  "generic_cpu_cause": "unknown",
+  "sa1_potential": "unknown",
+  "tests": {
+    "frontend_anchored_tests": 6,
+    "guard_pure_tests": 26,
+    "candidate_partition_pure_tests": 21,
+    "actual_guard_checks": "1x and2x passed",
+    "actual_candidate_partition": "passed",
+    "corrupted_merged_trace": "rejected as malformed_or_truncated_watch_line"
+  },
+  "interpretation": "Source and bounded trace corroborate active unpaused gameplay/render preparation rejecting later NMI work in this case. Recipes and plain logs alone do not independently certify arbitrary-game semantics or complete output equivalence."
+}

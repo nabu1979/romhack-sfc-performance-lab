@@ -1,0 +1,1776 @@
+diff --git a/docs/GRADIUS3_JP_PROBE_SEMANTICS.md b/docs/GRADIUS3_JP_PROBE_SEMANTICS.md
+new file mode 100644
+index 0000000..def98d3
+--- /dev/null
++++ b/docs/GRADIUS3_JP_PROBE_SEMANTICS.md
+@@ -0,0 +1,66 @@
++# Gradius III Japan: probe and busy-guard semantics
++
++Audited 2026-10-08. The `$00829C`–`$0082BA` probe measures an accepted NMI's mode/game update and rendering preparation. It excludes the preceding PPU/DMA commit and ends before the busy guard is cleared. Direct observation of the intervening NMI's guard decision is stronger evidence of a skipped update than crossing a configured VBlank timestamp alone.
++
++## Identity and reproducibility
++
++- Headerless LoROM, 524,288 bytes; SHA-256 `47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043`.
++- Static inspection used `tools/dis65816.py` from source commit `644ee02bac01e7666a451b9a61a0e59f1a1fe713`. The inspected timing, console, CPU, probe and disassembler files were unmodified in that checkout.
++- For a CPU address `bank:address`, the inspected LoROM file offset is `(bank & $7F) * $8000 + (address - $8000)`. Begin at the entrypoints below and follow control flow; embedded dispatch tables are data, and instruction lengths depend on M/X flags. No ROM bytes or broad disassembly are included here.
++- Trace corroboration uses the clean private `semantics-traces/six-frame.stderr`, SHA-256 `32f3ce734b3c4680d8b17393d418115143d506aef3e57cd0c0c312f37629554d`. It supersedes the earlier merged stdout/stderr trace. Raw ROM and trace remain private.
++
++For example, the existing disassembler can inspect the handler using `python3 tools/dis65816.py "$ROM" 00 8223 A3 ''`. Its initial REP instructions establish both 16-bit widths. Inspect other entrypoints with the widths established by their callers, rather than treating a linear decode across tables or returns as executable code.
++
++## Handler and measurement boundaries
++
++All addresses below are CPU bus addresses; omitted banks are `$00`.
++
++1. NMI `$8223` saves registers, establishes direct page `$0000` and data bank `$01`, and acknowledges `$4210`.
++2. `$823C` reads `$1F2A`. Nonzero branches directly to the shared return path `$82BC`.
++3. `$8241` reads the 16-bit `$003C`. Zero accepts the update; `$8250` writes `$0001`. Nonzero instead executes `$8245`–`$8248`, normalizing the guard to `$0001`, then jumps through `$824A` to `$82BC`. This rejected path does not execute the probe or increment its sequence.
++4. Accepted entry updates scroll state (`$864B`), enters forced blank, applies remaining register state (`$85C1`), performs transfer work (`$97DC`, `$8554`, `$8E00`), configures HDMA (`$82C6`), restores display control, and reads joypads (`$892B`).
++5. Start `$829C` is observed before STZ `$005C`. The call at `$829E` enters `$878E`; `$8792` increments 16-bit `$003A`, then `$87A1` dispatches on `$0032`.
++6. Subsequent calls are `$8EF1`, `$9D7E`, `$9768`, `$9F19`, `$9265`, and `$86E1`.
++7. End `$82BA` is observed before STZ `$003C`, not after it. Register restoration follows at `$82BC`; RTI is `$82C5`.
++
++`$003A` therefore counts accepted mode dispatches modulo 65,536, including non-gameplay modes and paused gameplay. It is not independently a count of simulation steps. In the clean six-frame trace, all three observed starts have `$0032=4`, follow `$88DD` → `$B97B`, read pause flag `$0066=0`, and reach `$B984` (INC `$0078`), corroborating unpaused gameplay for those starts. The trace begins and ends inside work: it contains only two fully bracketed jobs, not three complete jobs.
++
++## Rendering preparation versus commit
++
++`$8554` configures OAM DMA from `$7E:3C00` (544 bytes) and CGRAM DMA from the WRAM buffer selected by `$0048` (512 bytes), then starts both channels at `$8596`. `$8E00` drains queued VRAM work, including DMA initiated at `$8E47`. These are before start `$829C`.
++
++Inside the probe, `$8EF1` constructs the next OAM buffer at `$7E:3C00`/`$7E:3E00`. Its contents are consumed by the next accepted handler's OAM transfer. A busy-guard rejection occurs before that commit preamble as well as before the next gameplay dispatch.
++
++The two fully bracketed jobs in the clean trace give these elapsed master-clock intervals:
++
++| Interval | First complete job | Second complete job |
++|---|---:|---:|
++| `$829E` → `$82A2`: mode/game dispatch call | 400,516 | 287,496 |
++| `$82A2` → `$82A6`: OAM preparation call | 225,862 | 224,422 |
++| `$829C` → `$82BA`: complete probe | 631,178 | 521,596 |
++
++These caller-PC intervals include call/return costs and any nested interrupt overhead; they are not exclusive function cycle totals. In the first job, the OAM interval is approximately 35.8% of the bracket. Describing the entire bracket as pure simulation logic would be misleading.
++
++Other tail descriptions are inferred from operations, not original symbol names: `$9D7E` processes indexed animation/copy state machines; `$9768` performs incremental data preparation; `$9F19` processes alternating indexed slots; `$9265` transforms buffer data; `$86E1` services the SPC command queue without spinning on an unacknowledged command. These are not claims of exhaustive semantic reconstruction. Some subwork intentionally alternates or cycles across ticks; accepted-NMI cadence does not establish every subsystem's intended cadence.
++
++## Alternative skip and wait causes
++
++- `$003C=$80` is an intentional synchronization state. `$86D7` stores it; `$86DA`–`$86DD` loops while its sign bit remains set. The next NMI's nonzero-guard path changes it to `$0001`, releasing the wait. A nonzero-guard observation alone must not classify this path as computational overrun.
++- `$1F2A` protects a short main-loop queue-claim operation. `$9995` sets direct page `$1F00`; `$99B0` writes `$2A=1`, and `$99B8` clears it after claiming/clearing `$2C`. This is distinct from the active NMI's `$003C` guard.
++- Auto-joypad busy polling at `$892F`–`$8934` is before the probe. Main-loop SPC acknowledgement polls at `$9A6C` and `$9A91` are also separate from the usual bracket.
++- The clean six-frame trace reaches none of `$86D7`, `$86DA`, `$99B0`, `$9A6C`, or `$9A91`. After completed handlers, execution returns through `$81C3`/`$81C7` to `$9995`, finds no queued `$1F2C`, and returns at `$9A49`. That idle polling is outside the completed probe intervals.
++
++## Timebase and actual readiness test
++
++See [`timing.zig`](../src/core/timing.zig), [`console.zig`](../src/core/console.zig), [`wdc65816.zig`](../src/core/cpu/wdc65816.zig), and [`work_probe.zig`](../src/core/work_probe.zig).
++
++- The inspected NTSC model uses 21,477,272 master cycles/second, 1,364 cycles/scanline, and 262 lines/frame: 357,368 cycles, approximately 16.639 ms, per scheduled frame. With 224-line output, VBlank begins at scheduler line 225. This is the emulator's timebase, not a claim of measured hardware timing.
++- `Observer.onPc` runs immediately before an actual opcode executes. `Observer.onVBlank` assigns the first subsequent VBlank using its scheduled `line_start`, while retaining the later observed CPU clock. Whole-instruction/DMA overshoot remains observable.
++- `Console.stepScanline` records that boundary before setting NMI pending. `Cpu.setNmi` grants a running CPU one further instruction before interrupt service. The handler then executes its prologue before reading `$003C` at `$8241`.
++- Consequently, completion at `$82BA` before the nominal edge is not exactly equivalent to clearing the guard before the next handler checks it. Near-edge results require the guard/interrupt trace: the marker is before STZ and interrupt delivery is delayed.
++
++For the first complete trace job, start clock is 2,294,992,010 and end clock is 2,295,623,188: 631,178 cycles, approximately 29.388 ms. The intervening NMI reaches `$8243` with A=`$0001` at clock 2,295,324,836 and takes the rejected path. The old update is still active; that NMI performs neither the commit preamble nor another gameplay dispatch. This directly establishes busy-guard update skipping for the observed job, beyond a configured-deadline comparison.
++
++## Scope of the conclusion
++
++The static control flow and clean trace support accepted gameplay/render-preparation work overrunning an intervening NMI acceptance opportunity in this scene and emulator. The companion longer guard/probe comparison can establish the count and association of refusals across its own observation window. This note does not extrapolate two complete trace jobs to every reported job, equate the 160-byte result projection with all object/render/audio state, validate every mode or wait path, calibrate real hardware, or establish SA-1 conversion feasibility.
+diff --git a/docs/GRADIUS3_OAM_OFFLOAD_DEPENDENCIES.md b/docs/GRADIUS3_OAM_OFFLOAD_DEPENDENCIES.md
+new file mode 100644
+index 0000000..67ffe11
+--- /dev/null
++++ b/docs/GRADIUS3_OAM_OFFLOAD_DEPENDENCIES.md
+@@ -0,0 +1,74 @@
++# Gradius III Japan: OAM preparation dependencies
++
++Audited 2026-10-08, without conversion or new emulator execution. `$00:8EF1` is a useful candidate for a dependency measurement: it has a compact rendering-preparation call tree and a known DMA consumer. This is not an SA-1 suitability verdict. Shared WRAM, persistent OAM state, transfer cost, and synchronization remain material dependencies.
++
++## Evidence identity and limits
++
++- Source: `644ee02bac01e7666a451b9a61a0e59f1a1fe713`; the existing worktree has separate uncommitted research changes. The CPU, profiler, SA-1, and disassembler files inspected here match that source.
++- Headerless 524,288-byte Japan ROM SHA-256: `47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043`.
++- Existing private six-frame trace SHA-256: `32f3ce734b3c4680d8b17393d418115143d506aef3e57cd0c0c312f37629554d`.
++- Existing private 120-frame legacy routine report SHA-256: `d8e8b01c3018d4190470ad5980da1cf16ca59c6902bc13639bb8db42f828b6bb`.
++- Static inspection used the repository's `tools/dis65816.py`. Address derivation used the ROM operands, executed PCs, pre-instruction D/DB/X/Y/P, and actual M/X widths from the existing trace. It did not execute the ROM. Derived byte sets below exclude instruction fetches, call-stack traffic, and asynchronous interrupt execution. They describe two complete calls, not all game modes or valid inputs.
++
++See [probe semantics](GRADIUS3_JP_PROBE_SEMANTICS.md) for accepted-NMI boundaries, busy-guard behavior, and the timebase. No ROM bytes, disassembly listing, or raw machine state accompany this note.
++
++## Call tree and memory roles
++
++`$8EF1` calls `$9020` and `$9028`, with their order selected by a bit of accepted-update counter `$003A`. Both paths enter `$9080` and use the shared body through `$9194`. `$9028` can call `$9080` for separate slot ranges when its type checks at `$00:0ED0` / `$00:11D0` match. These are distinct entry paths into overlapping code, not disjoint function-size ranges to sum. No further callee outside this closure was found.
++
++The closure has no explicit PPU/APU/DMA-register operand or register-service callee. No effective MMIO or cartridge-RAM data access occurs in either complete observed call. The second call is interrupted by a rejected NMI, whose `$4210` access belongs to that interrupt, not the rendering call tree. A universal MMIO-free proof would still require valid sprite-pointer bounds: indexed bank-$03 reads are ROM in the observed calls, but an arbitrary corrupted index can address a different region.
++
++| Region | Role and evidence |
++|---|---|
++| WRAM `$0200–11FF` | 64 object slots, stride `$40`. `$9084` reads each slot's word at `+0`; nonzero entries also read words at `+2`, `+4`, `+$0A`, `+$0E`. The closure does not write these records in the observed calls. `$9028` separately reads type words at `$0ED0` and `$11D0`. |
++| WRAM `$003A`, `$0066`, `$0078`, `$0092`, `$0094`, `$12F8` | Counter/flag inputs, read as words on the observed path. `$0094` selects the tail-building behavior; `$003A` also controls object-range ordering. These names describe usage, not original symbols. |
++| WRAM `$0000–001F`, `$00FC–00FD` | 34 distinct bytes written as temporary pointers, coordinates, loop limits, and attributes. D is `$0000` in the observed calls. Their caller-visible liveness after return is not proved by this audit; do not automatically discard their copy-back or ABI obligations. |
++| ROM, bank `$03` | Indexed sprite descriptors and chained descriptor pointers. `$90AE`, `$90BA`, `$90C4`, `$90DF`, `$911D`, `$9155` are relevant data-read sites. `$90DF` uses `$02:FFFF,X`, including a bank carry, so operand bank alone is not the effective-address classification. |
++| ROM, bank `$01` | Small effect/attribute tables read on the `$0094` tail path, beginning at `$80AA`, `$80AC`, `$80CA`, `$80D2`. |
++| WRAM `$3C00–3DFF` and `$3E00–3E1F` | 512-byte low OAM table and 32-byte high table. DB is set to `$7E` for construction, then to `$01` before return. Both complete calls write all 544 bytes. Read-modify-write operations build the high table. |
++| WRAM `$3D80–3DFF` | Crucially, the observed `$0094` path reads these 128 prior-frame bytes before first overwriting them. `$8F93–$901F` updates this part of the buffer using prior contents and effect state. The OAM result is not a function of current object records alone. |
++
++Each observed call has the same distinct WRAM dependency counts:
++
++- 641 bytes read and 578 bytes written, with substantial overlap. These are distinct-address counts, not bus traffic totals.
++- 576 bytes read before that invocation's first write: 432 object-field bytes, 16 other input bytes (including the two type-check words within the object range), and 128 prior OAM bytes.
++- 578 written bytes: 544 OAM bytes plus the 34 temporary bytes above.
++- The 432 object-field bytes comprise 64 two-byte slot-presence/pointer reads and 38 active slots with four additional two-byte fields each.
++
++These counts are an observed semantic working set, not a universal transfer budget. Packed inputs, an unchanged-address shadow, or persistent shared storage have different placement and transport requirements. Snapshotting only active fields requires preserving the activity/ordering decisions. Keeping prior OAM resident requires proving its other writers and consumers.
++
++## Consumer, ownership, and deadline
++
++`$8554` programs S-CPU DMA channel 0 to read `$7E:3C00`, length `$0220` (544 bytes), to `$2104`. It launches OAM and palette DMA at `$8596`. This commit precedes the next accepted probe. The 120-frame report independently records 59 channel-0 arms at that source/size. This establishes a consumer outside the candidate even though the candidate itself has an empty DMA list.
++
++The stock busy guard prevents the next NMI's commit preamble while the prior update is active. A synchronous offload must finish its required return/copy-back before the guard is cleared. An asynchronous design needs an explicit ready/generation protocol before that DMA reads the buffer, a stable object-state snapshot, preservation of the old OAM input, and a policy for scratch/register state used by the S-CPU. Relocating output without updating or feeding the S-CPU consumer would break the existing source-address contract. Double buffering is a design option, not an established property of this routine.
++
++The first observed deadline miss cannot be repaired by accelerating only this call at its current position:
++
++- Intervening busy-guard refusal: clock `2,295,324,836`.
++- OAM caller marker `$82A2`: clock `2,295,392,558`, already 67,722 cycles later.
++- OAM caller interval: 225,862 cycles of the 631,178-cycle probe. Removing the entire interval still leaves 405,316 cycles, exceeding the model's 357,368-cycle nominal frame.
++
++The second call starts before its intervening refusal and lasts 224,422 caller-interval cycles; it includes nested NMI overhead. Its deadline relationship is different. Neither call interval is a calibrated SA-1 compute estimate or an exclusive function-time total.
++
++## Existing evidence that can be reused
++
++The legacy 120-frame report has 58 calls each to `$8EF1`, `$9020`, and `$9028`, empty own MMIO/DMA lists, and shared WRAM annotations. Their own footprint upper bounds are respectively 1,280, 2,816, and 3,584 bytes. These are overlapping page bounds, not quantities to add. The own-time values are 2,875,148, 3,804,952, and 6,189,288 cycles; `$8EF1` inclusive time is 12,898,032. Treat them as legacy ranking/attribution evidence, not substitute physical job timing. Zero reported stack resets and dropped routines help interpretation but do not remove these semantic limits.
++
++Reusable source components:
++
++- `work_probe.zig` and the console's before-opcode boundary: activation/return clocks and association with actual guard decisions.
++- `profile.zig`: live call/interrupt context, own MMIO registers, DMA arming provenance, WRAM canonicalization, page unions, overflow flags, and entry direct-page context.
++- `usage_map.zig`: executed instruction widths and per-site effective-address classes. Its final-target width marking helps decode direct accesses; it still omits pointer-fetch accesses.
++- `console.zig`: separate CPU/GDMA/HDMA counters, plus DMA source, target register, direction, and byte length at arm time.
++- `sa1gen/offload.zig`: explicit shadow placement, mailbox, and call-tree constraints can become named candidate blockers without invoking conversion.
++
++Two existing report limitations matter. `Profiler.noteAccess` attributes only to the top call frame and receives only the last data-read/write address retained for each instruction. Thus an `exact` footprint is exact for that retained-address set, not necessarily every accessed byte. Also, `wramShared` detects page overlap among code rows with self time; it is neither a producer/consumer proof nor an exhaustive DMA/other-core sharing analysis. The `$8554` row's single counted WRAM byte and high-byte-only MMIO entries illustrate why these cannot supply byte-accurate transfer sizes.
++
++## Smallest useful next measurement
++
++Add one bounded, read-only activation observer for `$8EF1` and its actual return, using the same anchored scene. Record complete data-access bytes with read/write direction and ancestry, distinguish interrupts from descendants, and canonicalize through the actual mapper. Collect first-read-before-write sets, written sets, output hashes, and first subsequent outside readers/writers. Correlate the 544-byte DMA source read and actual guard decisions to the producing invocation. Keep ROM/state payloads private; emit counts, regions, site addresses, hashes, coverage limits, and overflow flags.
++
++The existing two-call trace derivation is a useful expected check: 576 first-read bytes, 578 written bytes, persistent `$3D80–3DFF`, no candidate MMIO, and one interrupted call. Extend the observer through the next accepted commit to resolve temporary-byte liveness and output ownership. Cover the alternative `$0094` and `$9028` branches before claiming a complete dependency manifest.
++
++Only after the dependency contract is stable should an SA-1 cost experiment measure input gathering/copying, dispatch and register marshaling, placement-specific compute, output publication/copy-back, and waiting. The generator's hard-coded marshal heuristic is not such a measurement. The current `sa1.zig` explicitly omits bus-conflict arbitration for shared ROM/BW-RAM/I-RAM, so an emulator result also needs that limitation attached and cannot alone establish hardware benefit. `sa1_potential` remains `unknown`.
+diff --git a/recipes/gradius3-jp-nmi-guard.json b/recipes/gradius3-jp-nmi-guard.json
+new file mode 100644
+index 0000000..8202dcc
+--- /dev/null
++++ b/recipes/gradius3-jp-nmi-guard.json
+@@ -0,0 +1,43 @@
++{
++  "schema_version": 1,
++  "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
++  "expected_work_probe_config": {
++    "schema_version": 1,
++    "start_pc": 33436,
++    "end_pc": 33466,
++    "result_wram_offset": 50,
++    "result_bytes": 160,
++    "max_jobs": 128,
++    "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
++    "sequence_u16_offset": 8
++  },
++  "guard_bus_address": "00003c",
++  "pc_observation_boundary": "advanced_pc_at_write_hook",
++  "writers": [
++    {
++      "kind": "accepted",
++      "label": "accepted NMI work",
++      "pc": "008252",
++      "value": "01"
++    },
++    {
++      "kind": "busy_reject",
++      "label": "NMI rejects active or sync busy guard",
++      "pc": "00824a",
++      "value": "01"
++    },
++    {
++      "kind": "clear",
++      "label": "work tail clears busy guard",
++      "pc": "0082bc",
++      "value": "00"
++    },
++    {
++      "kind": "intentional_sync",
++      "label": "intentional wait for NMI normalization",
++      "pc": "0086da",
++      "value": "80"
++    }
++  ],
++  "max_post_capture_master_cycles": 357368
++}
+diff --git a/recipes/gradius3-jp-oam-build-probe.json b/recipes/gradius3-jp-oam-build-probe.json
+new file mode 100644
+index 0000000..4c5655e
+--- /dev/null
++++ b/recipes/gradius3-jp-oam-build-probe.json
+@@ -0,0 +1,10 @@
++{
++  "schema_version": 1,
++  "start_pc": "008ef1",
++  "end_pc": "0082a6",
++  "result_wram_offset": "0032",
++  "result_bytes": 160,
++  "max_jobs": 128,
++  "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
++  "sequence_u16_offset": 8
++}
+diff --git a/src/frontends/headless/cli/args.zig b/src/frontends/headless/cli/args.zig
+index 3f5ba3c..bff142f 100644
+--- a/src/frontends/headless/cli/args.zig
++++ b/src/frontends/headless/cli/args.zig
+@@ -751,6 +751,9 @@ fn evidenceOption(a: []const u8) bool {
+         "--patch-dir",         "--auto-fastrom",           "--usage-map", "--accurate", "--region",
+         "--work-probe",        "--experimental-cpu-speed",
+         "--experimental-anchored-cpu-speed", "--experimental-anchor-state-sha256",
++        // Existing passive RAM-write diagnostic; it neither pokes nor changes
++        // timing. Its fixed 4096-record cap is checked by the trace consumer.
++        "--watch",
+     };
+     for (supported) |option| if (std.mem.eql(u8, a, option)) return true;
+     return false;
+@@ -773,6 +776,7 @@ fn anchoredCpuExperimentOption(a: []const u8) bool {
+         "--bottleneck-report", "--work-probe", "--experimental-anchored-cpu-speed",
+         "--experimental-anchor-state-sha256", "--movie", "--frames", "--skip",
+         "--json", "--sa1-report", "--region",
++        "--watch",
+     };
+     for (supported) |option| if (std.mem.eql(u8, a, option)) return true;
+     return false;
+@@ -906,6 +910,12 @@ test "anchored CPU parser accepts only explicit speed and lowercase state SHA" {
+         try std.testing.expectError(error.ExperimentalAnchorHash, validateAnchorHash(value));
+     try std.testing.expect(anchoredCpuExperimentOption("--movie"));
+     try std.testing.expect(evidenceOption("--experimental-anchored-cpu-speed"));
++    try std.testing.expect(anchoredCpuExperimentOption("--watch"));
++    try std.testing.expect(evidenceOption("--watch"));
++    // Only the passive, capped write observer is admitted. Timing changes,
++    // RAM pokes and unrestricted instruction traces remain excluded.
++    for ([_][]const u8{ "--poke", "--trace-clk", "--watch-min", "--watch-from" }) |option|
++        try std.testing.expect(!anchoredCpuExperimentOption(option));
+     for ([_][]const u8{ "--experimental-cpu-speed", "--state", "--srm", "--patch", "--auto-patch", "--auto-fastrom", "--accurate", "--usage-map", "--ref-overclock", "--conv-overclock", "--movie-ignore-crc", "--evidence-movie", "--hdma-disable", "--unknown-knob" }) |option|
+         try std.testing.expect(!anchoredCpuExperimentOption(option));
+ }
+diff --git a/tools/check_candidate_partition.py b/tools/check_candidate_partition.py
+new file mode 100644
+index 0000000..e400663
+--- /dev/null
++++ b/tools/check_candidate_partition.py
+@@ -0,0 +1,444 @@
++#!/usr/bin/env python3
++"""Bounded offline candidate partition of two work-probe reports.
++
++Usage: check_candidate_partition.py --outer-report outer.json
++    --inner-report candidate.json --guard-observations guard.json
++    --sequence-offset 1 [--output partition.json]
++
++The modulo-u16 offset is required; neither PCs nor an outer counter increment
++are hardcoded. Guard observations must be successful check_guard_trace.py v1
++output bound to the exact outer-report bytes. All three inputs are limited to
++8 MiB, and each probe to 128 records. This is schedule pruning, not an offload
++implementation, speedup prediction, or proof of trace provenance/completeness.
++No emulator, ROM, state, subprocess, or network access is used.
++SPDX-License-Identifier: GPL-3.0-only
++"""
++import argparse
++import json
++from pathlib import Path
++import sys
++
++import check_guard_trace as guard
++
++
++LIMIT = 8 * 1024**2
++JOB_LIMIT = 128
++METRICS = ('elapsed_master_cycles', *guard.CYCLE_FIELDS)
++IDENTITY_FIELDS = ('rom', 'initial_state', 'settings', 'capture', 'frames')
++OPTIONAL_IDENTITY_FIELDS = ('source', 'movie', 'cpu_timing_experiment',
++                            'measurement_semantics', 'summary')
++CheckError = guard.CheckError
++require, integer, fields = guard.require, guard.integer, guard.fields
++
++
++def canonical(value):
++    """Type-sensitive equality: Python's True == 1 must not hide a change."""
++    try:
++        return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
++    except (ValueError, TypeError, RecursionError) as exc:
++        raise CheckError('invalid_json_value') from exc
++
++
++def same(left, right):
++    return canonical(left) == canonical(right)
++
++
++def validate_frames(report):
++    capture = report['capture']
++    rows = report['frames']
++    require(type(rows) is list and rows, 'physical_frames_missing')
++    if 'sampled_intervals' in capture:
++        require(integer(capture['sampled_intervals'], 'sampled_intervals') == len(rows),
++                'physical_frame_count_mismatch')
++    previous = capture['sample_start_master_clock']
++    previous_frame = None
++    for index, row in enumerate(rows):
++        fields(row, ('sample_index', 'emulated_frame_index', 'interval_start_master_clock',
++            'interval_end_master_clock', 'initial_partial', 'measured', 'accounting_matches',
++            'accounting_errors', 'accounting_residual_master_cycles'), 'physical_frame_fields')
++        integer(row['sample_index'], 'physical_frame_index', index, index)
++        frame = integer(row['emulated_frame_index'], 'physical_emulated_frame')
++        require(previous_frame is None or frame == previous_frame + 1, 'physical_frame_order')
++        previous_frame = frame
++        start = integer(row['interval_start_master_clock'], 'physical_frame_clock')
++        end = integer(row['interval_end_master_clock'], 'physical_frame_clock')
++        require(start == previous and start < end, 'physical_frame_clock_order')
++        previous = end
++        require(type(row['initial_partial']) is bool, 'physical_frame_partial')
++        measured = fields(row['measured'], METRICS, 'physical_frame_measured_fields')
++        for key in METRICS:
++            integer(measured[key], 'physical_frame_measured_integer')
++        require(measured['elapsed_master_cycles'] == end - start
++                == sum(measured[k] for k in guard.CYCLE_FIELDS), 'physical_frame_accounting')
++        for key in ('halted_master_cycles', 'stopped_master_cycles'):
++            if key in measured:
++                integer(measured[key], 'physical_frame_measured_integer', 0,
++                        measured['cpu_master_cycles'])
++        if 'halted_master_cycles' in measured and 'stopped_master_cycles' in measured:
++            require(measured['stopped_master_cycles'] <= measured['halted_master_cycles'],
++                    'physical_frame_stopped_order')
++        require(row['accounting_matches'] is True, 'physical_frame_accounting_not_matched')
++        integer(row['accounting_errors'], 'physical_frame_accounting_errors', 0, 0)
++        integer(row['accounting_residual_master_cycles'], 'physical_frame_residual', 0, 0)
++        if 'input_poll_reads' in row:
++            integer(row['input_poll_reads'], 'physical_frame_input_poll_reads')
++        if 'input_poll_observed' in row:
++            require(type(row['input_poll_observed']) is bool, 'physical_frame_input_poll_observed')
++    require(previous == capture['sample_end_master_clock'], 'physical_frame_capture_end')
++
++
++def parse_inputs(outer_bytes, inner_bytes, guard_bytes):
++    outer, inner, observed = (guard.parse_json(data) for data in
++                              (outer_bytes, inner_bytes, guard_bytes))
++    canonical(observed)  # Reject overflowed float literals even in copied partial metadata.
++    for report in (outer, inner):
++        fields(report, (*IDENTITY_FIELDS, 'work_probes'), 'report_identity_fields')
++    for key in IDENTITY_FIELDS:
++        require(same(outer[key], inner[key]), key + '_mismatch')
++    for key in OPTIONAL_IDENTITY_FIELDS:
++        require((key in outer) == (key in inner), key + '_presence_mismatch')
++        if key in outer:
++            require(same(outer[key], inner[key]), key + '_mismatch')
++    fields(outer['initial_state'], ('serialized_machine_sha256',), 'initial_state_identity_missing')
++    guard.digest(outer['initial_state']['serialized_machine_sha256'], 'initial_state_sha256')
++    fields(outer['capture'], ('sample_start_master_clock', 'sample_end_master_clock'), 'capture_fields')
++    fields(observed, ('schema', 'schema_version', 'status', 'failed_conditions', 'inputs',
++        'source_binding', 'jobs', 'partials', 'outside_job_events'), 'guard_output_fields')
++    require(observed['schema'] == 'yamabuki.guard-trace-observations', 'guard_schema')
++    integer(observed['schema_version'], 'guard_schema_version', 1, 1)
++    require(observed['status'] == 'observed' and observed['failed_conditions'] == [],
++            'guard_output_not_successful')
++    fields(observed['inputs'], ('report',), 'guard_input_fields')
++    report_input = fields(observed['inputs']['report'], ('sha256', 'size_bytes'), 'guard_report_input')
++    require(guard.digest(report_input['sha256'], 'guard_report_sha256') == guard.sha(outer_bytes),
++            'guard_outer_report_fingerprint_mismatch')
++    require(integer(report_input['size_bytes'], 'guard_report_size', 1, LIMIT) == len(outer_bytes),
++            'guard_outer_report_size_mismatch')
++    binding = fields(observed['source_binding'], ('loaded_rom_sha256', 'expected_work_probe_config',
++        'report_probe_recipe_sha256', 'report_rom_and_config_match', 'declared_time_envelope',
++        'watch_pc_observation_boundary', 'probe_pc_observation_boundary', 'guard_bus_address', 'writers'),
++        'guard_binding_fields')
++    require(binding['watch_pc_observation_boundary'] == 'advanced_pc_at_write_hook'
++            and binding['probe_pc_observation_boundary'] == guard.PROBE_BOUNDARY,
++            'guard_observation_boundary_mismatch')
++    fields(outer['rom'], ('sha256',), 'outer_rom_fields')
++    rom = guard.digest(outer['rom']['sha256'], 'outer_rom_sha256')
++    require(binding['loaded_rom_sha256'] == rom and binding['report_rom_and_config_match'] is True,
++            'guard_rom_binding_mismatch')
++    for report in (outer, inner):
++        fields(report['work_probes'], ('effective_config', 'recipe_sha256'), 'probe_binding_fields')
++    require(same(binding['expected_work_probe_config'], outer['work_probes']['effective_config']),
++            'guard_probe_config_mismatch')
++    require(binding['report_probe_recipe_sha256'] == outer['work_probes']['recipe_sha256'],
++            'guard_probe_recipe_mismatch')
++    envelope = fields(binding['declared_time_envelope'], ('start_master_clock',
++        'sample_end_master_clock', 'max_post_capture_master_cycles', 'end_master_clock_inclusive',
++        'actual_execution_end_master_clock'), 'guard_time_envelope_fields')
++    for key in ('start_master_clock', 'sample_end_master_clock', 'max_post_capture_master_cycles',
++                'end_master_clock_inclusive'):
++        integer(envelope[key], 'guard_time_envelope_integer')
++    require(envelope['start_master_clock'] == outer['initial_state'].get('master_clock')
++            and envelope['sample_end_master_clock'] == outer['capture'].get('sample_end_master_clock')
++            and envelope['end_master_clock_inclusive'] == envelope['sample_end_master_clock']
++                + envelope['max_post_capture_master_cycles']
++            and envelope['actual_execution_end_master_clock'] is None, 'guard_time_envelope_mismatch')
++    # Reuse strict bounded probe/snapshot/count validation. This does not assume
++    # a counter increment or validate caller-supplied PC/game semantics.
++    reports = []
++    for data, report in ((outer_bytes, outer), (inner_bytes, inner)):
++        reports.append(guard.parse_report(data, {'loaded_rom_sha256': rom,
++            'expected_work_probe_config': report['work_probes']['effective_config'],
++            'max_post_capture_master_cycles': envelope['max_post_capture_master_cycles']}))
++    outer, inner = reports
++    _, address, writers = guard.parse_recipe(canonical({'schema_version': 1,
++        'loaded_rom_sha256': rom, 'expected_work_probe_config': binding['expected_work_probe_config'],
++        'guard_bus_address': binding['guard_bus_address'],
++        'pc_observation_boundary': binding['watch_pc_observation_boundary'],
++        'max_post_capture_master_cycles': envelope['max_post_capture_master_cycles'],
++        'writers': binding['writers']}).encode())
++    a, b = (r['work_probes']['effective_config'] for r in reports)
++    require(a['result_wram_offset'] + a['sequence_u16_offset']
++            == b['result_wram_offset'] + b['sequence_u16_offset'], 'sequence_storage_mismatch')
++    validate_frames(outer)
++    return outer, inner, observed, address, writers
++
++
++def validate_guard_rows(observed, outer, address, writers):
++    jobs = outer['work_probes']['jobs']
++    rows = observed['jobs']
++    require(type(rows) is list and len(rows) == len(jobs) <= JOB_LIMIT, 'guard_job_count_mismatch')
++    total_events = 0
++    lines = set()
++    envelope = observed['source_binding']['declared_time_envelope']
++
++    def validate_event(event, unique=True):
++        fields(event, ('line', 'pc', 'bus_address', 'value', 'master_clock', 'kind', 'label'),
++               'guard_event_identity_fields')
++        line = integer(event['line'], 'guard_event_line', 1)
++        if unique:
++            require(line not in lines, 'guard_duplicate_event_line')
++            lines.add(line)
++        pc = guard.hex_value(event['pc'], 6, 'guard_event_pc')
++        bus = guard.hex_value(event['bus_address'], 6, 'guard_event_address')
++        value = guard.hex_value(event['value'], 2, 'guard_event_value')
++        writer = writers.get((pc, value))
++        require(bus == address and writer is not None
++                and event['kind'] == writer['kind'] and event['label'] == writer['label'],
++                'guard_event_writer_mismatch')
++        integer(event['master_clock'], 'guard_event_clock', envelope['start_master_clock'],
++                envelope['end_master_clock_inclusive'])
++
++    for job, row in zip(jobs, rows):
++        fields(row, ('index', 'sequence_at_start', 'sequence_at_end', 'complete', 'start_master_clock',
++            'end_master_clock', 'actual_busy_count', 'actual_busy_master_clocks',
++            'actual_busy_relative_master_clocks', 'guard_events', 'guard_event_counts'), 'guard_job_fields')
++        integer(row['index'], 'guard_job_index', job['index'], job['index'])
++        integer(row['sequence_at_start'], 'guard_job_sequence_start', 0, 65535)
++        if row['sequence_at_end'] is not None:
++            integer(row['sequence_at_end'], 'guard_job_sequence_end', 0, 65535)
++        start = job['start']['master_clock']
++        end = None if job['end'] is None else job['end']['master_clock']
++        require(row['complete'] is (end is not None), 'guard_job_complete_mismatch')
++        integer(row['start_master_clock'], 'guard_job_clock')
++        if end is not None:
++            integer(row['end_master_clock'], 'guard_job_clock')
++        require(row['start_master_clock'] == start and row['end_master_clock'] == end
++                and row['sequence_at_start'] == job['sequence_at_start']
++                and row['sequence_at_end'] == job['sequence_at_end'], 'guard_job_identity_mismatch')
++        busy, events = row['actual_busy_master_clocks'], row['guard_events']
++        require(type(busy) is list and type(events) is list, 'guard_job_event_lists')
++        total_events += len(events)
++        require(total_events < guard.EVENT_LIMIT, 'guard_event_limit')
++        require(integer(row['actual_busy_count'], 'guard_busy_count', 0, guard.EVENT_LIMIT)
++                == len(busy), 'guard_busy_count_mismatch')
++        previous = start
++        for clock in busy:
++            integer(clock, 'guard_busy_clock')
++            require(previous <= clock and start <= clock and (end is None or clock < end),
++                    'guard_busy_clock_outside_or_unsorted')
++            previous = clock
++        require(same(row['actual_busy_relative_master_clocks'], [clock - start for clock in busy]),
++                'guard_busy_relative_mismatch')
++        event_busy = []
++        event_counts = {kind: 0 for kind in guard.KINDS}
++        previous = start
++        for event in events:
++            validate_event(event)
++            fields(event, ('kind', 'master_clock', 'relative_master_clock'), 'guard_event_fields')
++            require(type(event['kind']) is str and event['kind'] in guard.KINDS, 'guard_event_kind')
++            clock = integer(event['master_clock'], 'guard_event_clock')
++            relative = integer(event['relative_master_clock'], 'guard_event_relative')
++            require(previous <= clock and (end is None or clock < end) and relative == clock - start,
++                    'guard_event_clock_mismatch')
++            previous = clock
++            event_counts[event['kind']] += 1
++            if event['kind'] == 'busy_reject':
++                event_busy.append(clock)
++        require(same(event_busy, busy) and same(event_counts, row['guard_event_counts']),
++                'guard_busy_events_mismatch')
++    partials = fields(observed['partials'], ('epoch_initial_partial_reported',
++        'initial_unassigned_events', 'final_incomplete_job_indices', 'final_unassigned_events'),
++        'guard_partials_fields')
++    require(partials['epoch_initial_partial_reported'] is outer['work_probes']['epoch_initial_partial']
++            and same(partials['final_incomplete_job_indices'],
++                     [j['index'] for j in jobs if j['end'] is None]), 'guard_partials_mismatch')
++    for events in (partials['initial_unassigned_events'], partials['final_unassigned_events'],
++                   observed['outside_job_events']):
++        require(type(events) is list and len(events) < guard.EVENT_LIMIT, 'guard_outside_events')
++    require(total_events + len(observed['outside_job_events']) < guard.EVENT_LIMIT, 'guard_event_limit')
++    for event in observed['outside_job_events']:
++        validate_event(event)
++        clock = event['master_clock']
++        require(not any(job['start']['master_clock'] <= clock and
++                        (job['end'] is None or clock < job['end']['master_clock']) for job in jobs),
++                'guard_outside_event_inside_job')
++        expected_region = ('before_first_job' if clock < jobs[0]['start']['master_clock']
++            else 'after_last_job_window' if jobs[-1]['end'] is not None
++                and clock >= jobs[-1]['end']['master_clock'] else 'between_job_windows')
++        require(event.get('region') == expected_region, 'guard_outside_region_mismatch')
++    require(same(partials['initial_unassigned_events'],
++                 [e for e in observed['outside_job_events'] if e['region'] == 'before_first_job'])
++            and same(partials['final_unassigned_events'],
++                     [e for e in observed['outside_job_events'] if e['region'] == 'after_last_job_window']),
++            'guard_partial_events_mismatch')
++    return rows
++
++
++def job_window(job):
++    return {'index': job['index'], 'sequence_at_start': job['sequence_at_start'],
++        'sequence_at_end': job['sequence_at_end'], 'start_master_clock': job['start']['master_clock'],
++        'end_master_clock': None if job['end'] is None else job['end']['master_clock'],
++        'complete': job['end'] is not None}
++
++
++def partials(probe):
++    return {'epoch_initial_partial_reported': probe['epoch_initial_partial'],
++        'initial_partial_job_count': None if probe['epoch_initial_partial'] else 0,
++        'record_count': probe['record_count'], 'completed_jobs': probe['completed_jobs'],
++        'incomplete_jobs': probe['incomplete_jobs'],
++        'final_incomplete_jobs': [job_window(j) for j in probe['jobs'] if j['end'] is None],
++        'final_partial_duration_master_cycles': None}
++
++
++def partition(outer, inner, guard_rows, offset):
++    outer_jobs, inner_jobs = (r['work_probes']['jobs'] for r in (outer, inner))
++    complete = [job for job in outer_jobs if job['end'] is not None]
++    paired, used = [], set()
++    for job in complete:
++        start, end = job['start']['master_clock'], job['end']['master_clock']
++        matches = []
++        for candidate in inner_jobs:
++            a = candidate['start']['master_clock']
++            b = None if candidate['end'] is None else candidate['end']['master_clock']
++            if a < end and (b is None or b > start):
++                require(b is not None and start <= a < b <= end, 'candidate_crosses_outer_boundary')
++                matches.append(candidate)
++        require(len(matches) == 1, 'missing_or_multiple_candidate_jobs')
++        candidate = matches[0]
++        require(candidate['index'] not in used, 'candidate_paired_multiple_times')
++        used.add(candidate['index'])
++        expected = (job['sequence_at_start'] + offset) % 65536
++        require(candidate['sequence_at_start'] == candidate['sequence_at_end'] == expected,
++                'candidate_sequence_offset_mismatch')
++        for key in guard.SNAPSHOT_FIELDS:
++            require(job['start'][key] <= candidate['start'][key]
++                    <= candidate['end'][key] <= job['end'][key], 'candidate_snapshot_not_contained')
++        busy = guard_rows[job['index']]['actual_busy_master_clocks']
++        before = [clock for clock in busy if clock < candidate['start']['master_clock']]
++        outer_deltas = {key: job['measured_deltas'][key] for key in METRICS}
++        inner_deltas = {key: candidate['measured_deltas'][key] for key in METRICS}
++        paired.append({'outer': {**job_window(job), 'measured_deltas': outer_deltas},
++            'inner': {**job_window(candidate), 'measured_deltas': inner_deltas},
++            'candidate_elapsed_share_of_outer': inner_deltas['elapsed_master_cycles']
++                / outer_deltas['elapsed_master_cycles'],
++            'actual_busy_reject_master_clocks': list(busy),
++            'busy_rejects_strictly_before_candidate_start': len(before),
++            'busy_reject_master_clocks_strictly_before_candidate_start': before,
++            'first_busy_reject_precedes_candidate': busy[0] < candidate['start']['master_clock']
++                if busy else None})
++    # An unpaired observed candidate is allowed only in an explicitly partial
++    # outer region. Never silently drop a middle job or count a partial as paired.
++    unpaired = []
++    final = outer_jobs[-1] if outer_jobs[-1]['end'] is None else None
++    for candidate in inner_jobs:
++        if candidate['index'] in used:
++            continue
++        window = job_window(candidate)
++        if (outer['work_probes']['epoch_initial_partial'] and window['end_master_clock'] is not None
++                and window['end_master_clock'] <= outer_jobs[0]['start']['master_clock']):
++            reason = 'inside_unobserved_initial_outer_partial'
++        elif final is not None and window['start_master_clock'] >= final['start']['master_clock']:
++            expected = (final['sequence_at_start'] + offset) % 65536
++            require(candidate['sequence_at_start'] == expected and
++                    (candidate['sequence_at_end'] is None or candidate['sequence_at_end'] == expected),
++                    'partial_candidate_sequence_offset_mismatch')
++            reason = 'inside_final_incomplete_outer_job'
++        else:
++            raise CheckError('unmatched_candidate_outside_partial_regions')
++        unpaired.append({**window, 'reason': reason})
++    require(sum(r['reason'] == 'inside_final_incomplete_outer_job' for r in unpaired) <= 1,
++            'multiple_candidates_in_final_outer_partial')
++    totals = {name: {key: sum(row[name]['measured_deltas'][key] for row in paired) for key in METRICS}
++              for name in ('outer', 'inner')}
++    summary = {'paired_complete_jobs': len(paired), 'measured_totals': totals,
++        'candidate_elapsed_share_of_outer': totals['inner']['elapsed_master_cycles']
++            / totals['outer']['elapsed_master_cycles'],
++        'actual_busy_rejects_in_paired_jobs': sum(len(r['actual_busy_reject_master_clocks']) for r in paired),
++        'busy_rejects_strictly_before_candidate_start': sum(r['busy_rejects_strictly_before_candidate_start']
++                                                         for r in paired),
++        'jobs_where_first_busy_reject_precedes_candidate': sum(r['first_busy_reject_precedes_candidate'] is True
++                                                             for r in paired),
++        'paired_jobs_without_busy_reject': sum(r['first_busy_reject_precedes_candidate'] is None for r in paired),
++        'unpaired_inner_complete_jobs': sum(r['complete'] for r in unpaired),
++        'unpaired_inner_incomplete_jobs': sum(not r['complete'] for r in unpaired)}
++    return paired, unpaired, summary
++
++
++def evaluate(outer_bytes, inner_bytes, guard_bytes, sequence_offset):
++    """Pure bytes-to-observations entry point; rejects without partial results."""
++    result = {'schema': 'yamabuki.candidate-partition-observations', 'schema_version': 1,
++        'status': 'rejected', 'failed_conditions': [], 'inputs': {},
++        'causal_bottleneck': 'unknown', 'sa1_potential': 'unknown',
++        'analysis_kind': 'schedule_pruning_not_offload_implementation',
++        'trace_completeness': 'unknown', 'trace_report_same_run': 'not_proven_from_plain_logs',
++        'predicted_speedup': None,
++        'unmeasured': ['candidate_offload_cost', 'memory_access_cost', 'MMIO_transfer_cost',
++                       'data_transfer_cost', 'synchronization_cost'],
++        'interpretation': 'For each observed activation, holding its start time, preceding execution '
++                          'schedule, work and call order fixed, speeding this candidate alone cannot '
++                          'undo a busy rejection that already occurred before its start.',
++        'limitations': [
++            'Strictly before means reject_clock < candidate_start; equality is not a preceding rejection.',
++            'Equal supplied identities and physical frames support alignment, not authenticated same-run provenance.',
++            'Guard labels and probe meanings remain recipe supplied. Missing whole watch lines may be undetectable.',
++            'No rejection prevention, predicted speedup, CPU bottleneck, or SA-1 suitability follows from these counts.',
++            'This is per-observed-activation schedule pruning, not a lower bound on skips in an optimized rerun; '
++            'earlier changes may alter later activation start times, NMI acceptance and scheduling.',
++            'Intervals use the configured entry/end-PC observations exactly; end denotes arrival before execution.',
++            'CPU master cycles are inclusive accounting within each interval; nested interrupts may contribute. '
++            'They are not exclusive routine CPU cycles.',
++            'Offload execution, memory/MMIO access, transfer and synchronization costs are unmeasured.',
++            'Initial partial job count and final partial duration may be unknown; only complete pairs enter totals.'
++        ]}
++    try:
++        integer(sequence_offset, 'sequence_offset_u16', 0, 65535)
++        for name, data in (('outer_report', outer_bytes), ('inner_report', inner_bytes),
++                           ('guard_observations', guard_bytes)):
++            require(type(data) is bytes and 0 < len(data) <= LIMIT, name + '_size_limit')
++            result['inputs'][name] = {'sha256': guard.sha(data), 'size_bytes': len(data)}
++        outer, inner, observed, address, writers = parse_inputs(outer_bytes, inner_bytes, guard_bytes)
++        guard_rows = validate_guard_rows(observed, outer, address, writers)
++        pairs, unpaired, summary = partition(outer, inner, guard_rows, sequence_offset)
++        result.update({'status': 'observed', 'sequence_offset_u16': sequence_offset,
++            'sequence_relation': 'inner.start == inner.end == (outer.start + offset) modulo 65536',
++            'source_binding': {'loaded_rom_sha256': outer['rom']['sha256'],
++                'outer_probe_config': outer['work_probes']['effective_config'],
++                'inner_probe_config': inner['work_probes']['effective_config'],
++                'probe_pc_observation_boundary': guard.PROBE_BOUNDARY,
++                'identity_and_physical_frames_equal': True},
++            'pairs': pairs, 'summary': summary,
++            'partials': {'outer': partials(outer['work_probes']), 'inner': partials(inner['work_probes']),
++                'unpaired_inner_jobs': unpaired, 'guard': observed['partials'],
++                'guard_incomplete_outer_jobs': [
++                    {'index': row['index'], 'start_master_clock': row['start_master_clock'],
++                     'end_master_clock': None, 'actual_busy_count': row['actual_busy_count'],
++                     'actual_busy_master_clocks': row['actual_busy_master_clocks']}
++                    for row in guard_rows if not row['complete']],
++                'guard_outside_job_event_count': len(observed['outside_job_events'])}})
++    except CheckError as exc:
++        result['failed_conditions'].append(str(exc))
++    return result
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--outer-report', type=Path, required=True)
++    parser.add_argument('--inner-report', type=Path, required=True)
++    parser.add_argument('--guard-observations', type=Path, required=True)
++    parser.add_argument('--sequence-offset', type=int, required=True)
++    parser.add_argument('--output', type=Path)
++    args = parser.parse_args()
++    paths = (args.outer_report, args.inner_report, args.guard_observations)
++    try:
++        result = evaluate(*(guard.read_bounded(path, LIMIT) for path in paths), args.sequence_offset)
++    except (OSError, CheckError) as exc:
++        result = {'schema': 'yamabuki.candidate-partition-observations', 'schema_version': 1,
++            'status': 'rejected', 'failed_conditions': [str(exc) if isinstance(exc, CheckError)
++                                                       else 'input_read_failure'],
++            'causal_bottleneck': 'unknown', 'sa1_potential': 'unknown'}
++    output = json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + '\n'
++    if args.output:
++        try:
++            require(all(args.output.resolve() != path.resolve() for path in paths), 'output_overwrites_input')
++            with args.output.open('x', encoding='utf-8') as stream:
++                stream.write(output)
++        except (OSError, CheckError):
++            print('candidate checker: output unavailable (existing files are not overwritten)', file=sys.stderr)
++            return 2
++    else:
++        sys.stdout.write(output)
++    return 0 if result['status'] == 'observed' else 2
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/tools/check_guard_trace.py b/tools/check_guard_trace.py
+new file mode 100644
+index 0000000..8a351b0
+--- /dev/null
++++ b/tools/check_guard_trace.py
+@@ -0,0 +1,462 @@
++#!/usr/bin/env python3
++"""Bounded offline observations from Yamabuki --watch stderr and work probes.
++
++Usage: check_guard_trace.py --trace run.stderr --report report.json
++                           --recipe guard-recipe.json [--output observations.json]
++
++Recipe v1 has exactly: schema_version=1, loaded_rom_sha256,
++expected_work_probe_config (the full numeric effective_config from the report,
++including sequence_u16_offset), guard_bus_address (six hex digits),
++pc_observation_boundary="advanced_pc_at_write_hook", max_post_capture_master_cycles
++(a declared envelope, at most one nominal report frame), and writers. Each writer contains
++kind, label, pc (six hex digits), value (two hex digits). The four required kinds
++are accepted, busy_reject, clear, intentional_sync; multiple writers may share a
++kind. Labels and kinds are caller-supplied interpretations, never game validation.
++
++No ROM, emulator, subprocess, network, or game-name-specific logic is used.
++Plain logs do not establish trace completeness or same-run provenance. A valid
++result describes observed writes, not CPU causality or SA-1 suitability.
++SPDX-License-Identifier: GPL-3.0-only
++"""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import re
++import sys
++
++
++TRACE_LIMIT = 64 * 1024**2
++REPORT_LIMIT = 8 * 1024**2
++RECIPE_LIMIT = 16 * 1024
++EVENT_LIMIT = 4096
++JOB_LIMIT = 128
++KINDS = ('accepted', 'busy_reject', 'clear', 'intentional_sync')
++SNAPSHOT_FIELDS = ('frame', 'master_clock', 'cpu_master_cycles',
++                   'gdma_master_cycles', 'hdma_master_cycles')
++CYCLE_FIELDS = SNAPSHOT_FIELDS[2:]
++HIT = 'completed_at_or_before_configured_deadline'
++MISS = 'completed_after_configured_deadline'
++PROBE_BOUNDARY = 'before instruction execution; end PC denotes arrival, not execution of that instruction'
++WATCH = re.compile(rb'\[ww\] pc=([0-9a-fA-F]{2}):([0-9a-fA-F]{4}) '
++                   rb'([0-9a-fA-F]{6}) <= ([0-9a-fA-F]{2}) clk=([0-9]+)\r?\n')
++
++
++class CheckError(Exception):
++    """Fixed error labels only; do not expose private lines or input paths."""
++
++
++def require(condition, label):
++    if not condition:
++        raise CheckError(label)
++
++
++def integer(value, label, low=0, high=2**64 - 1):
++    require(type(value) is int and low <= value <= high, label)
++    return value
++
++
++def fields(value, required, label, exact=False):
++    require(type(value) is dict and set(required) <= value.keys(), label)
++    if exact:
++        require(set(value) == set(required), label)
++    return value
++
++
++def digest(value, label):
++    require(type(value) is str and re.fullmatch('[0-9a-f]{64}', value), label)
++    return value
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def unique_object(pairs):
++    result = {}
++    for key, value in pairs:
++        require(key not in result, 'duplicate_json_key')
++        result[key] = value
++    return result
++
++
++def parse_json(data):
++    def reject_constant(_):
++        raise CheckError('nonfinite_json')
++    try:
++        return json.loads(data, object_pairs_hook=unique_object,
++                          parse_constant=reject_constant)
++    except (ValueError, UnicodeError, RecursionError) as exc:
++        raise CheckError('invalid_json') from exc
++
++
++def hex_value(value, digits, label):
++    require(type(value) is str and re.fullmatch('[0-9a-fA-F]{%d}' % digits, value), label)
++    return int(value, 16)
++
++
++def probe_config(value):
++    keys = ('schema_version', 'start_pc', 'end_pc', 'result_wram_offset',
++            'result_bytes', 'max_jobs', 'loaded_rom_sha256', 'sequence_u16_offset')
++    fields(value, keys, 'probe_config_fields', exact=True)
++    integer(value['schema_version'], 'probe_config_version', 1, 1)
++    for key in ('start_pc', 'end_pc'):
++        integer(value[key], 'probe_config_pc', 0, 0xffffff)
++    require(value['start_pc'] != value['end_pc'], 'probe_config_ambiguous_pc')
++    offset = integer(value['result_wram_offset'], 'probe_config_result_offset', 0, 0x1ffff)
++    size = integer(value['result_bytes'], 'probe_config_result_size', 2, 256)
++    require(offset + size <= 0x20000, 'probe_config_result_range')
++    integer(value['max_jobs'], 'probe_config_max_jobs', 1, JOB_LIMIT)
++    integer(value['sequence_u16_offset'], 'probe_config_sequence_offset', 0, size - 2)
++    digest(value['loaded_rom_sha256'], 'probe_config_rom_sha256')
++    return value
++
++
++def parse_recipe(data):
++    require(0 < len(data) <= RECIPE_LIMIT, 'recipe_size_limit')
++    recipe = fields(parse_json(data), ('schema_version', 'loaded_rom_sha256',
++        'expected_work_probe_config', 'guard_bus_address', 'pc_observation_boundary',
++        'max_post_capture_master_cycles', 'writers'), 'recipe_fields', exact=True)
++    integer(recipe['schema_version'], 'recipe_version', 1, 1)
++    rom = digest(recipe['loaded_rom_sha256'], 'recipe_rom_sha256')
++    config = probe_config(recipe['expected_work_probe_config'])
++    require(config['loaded_rom_sha256'] == rom, 'recipe_rom_binding_mismatch')
++    address = hex_value(recipe['guard_bus_address'], 6, 'recipe_guard_address')
++    require(recipe['pc_observation_boundary'] == 'advanced_pc_at_write_hook', 'recipe_pc_boundary')
++    integer(recipe['max_post_capture_master_cycles'], 'recipe_post_capture_limit', 0, 1000000)
++    writers = recipe['writers']
++    require(type(writers) is list and 4 <= len(writers) <= 32, 'recipe_writers')
++    lookup, labels, kinds = {}, set(), set()
++    for writer in writers:
++        fields(writer, ('kind', 'label', 'pc', 'value'), 'recipe_writer_fields', exact=True)
++        kind, label = writer['kind'], writer['label']
++        require(type(kind) is str and kind in KINDS, 'recipe_writer_kind')
++        require(type(label) is str and 1 <= len(label) <= 96 and label.isprintable()
++                and label.strip() == label, 'recipe_writer_label')
++        require(label not in labels, 'recipe_duplicate_label')
++        pc = hex_value(writer['pc'], 6, 'recipe_writer_pc')
++        value = hex_value(writer['value'], 2, 'recipe_writer_value')
++        require((pc, value) not in lookup, 'recipe_ambiguous_writer')
++        lookup[pc, value] = {'kind': kind, 'label': label}
++        labels.add(label)
++        kinds.add(kind)
++    require(kinds == set(KINDS), 'recipe_missing_writer_kind')
++    return recipe, address, lookup
++
++
++def parse_trace(data, address, lookup):
++    require(0 < len(data) <= TRACE_LIMIT, 'trace_size_limit')
++    events, watch_count, ignored_lines, first_clock, last_clock = [], 0, 0, None, None
++    # Splitting on LF preserves CRLF and detects a missing final watch newline.
++    # Inspect embedded prefixes too: merged stdout/stderr must never be ignored.
++    lines = data.split(b'\n')
++    for line_number, content in enumerate(lines, 1):
++        line = content + b'\n' if line_number < len(lines) else content
++        if not line:
++            continue
++        if b'[ww' not in line and not line.lstrip().startswith(b'[w'):
++            ignored_lines += 1
++            continue
++        match = WATCH.fullmatch(line)
++        require(match is not None, 'malformed_or_truncated_watch_line')
++        watch_count += 1
++        require(watch_count < EVENT_LIMIT, 'watch_event_cap_reached')
++        bank, offset, bus, value, clock_text = match.groups()
++        require(len(clock_text) <= 20, 'watch_clock_range')
++        clock = integer(int(clock_text), 'watch_clock_range')
++        require(last_clock is None or clock >= last_clock, 'nonmonotonic_watch_clock')
++        if first_clock is None:
++            first_clock = clock
++        last_clock = clock
++        pc, bus, value = int(bank + offset, 16), int(bus, 16), int(value, 16)
++        # Validate every watch line first. Adjacent sequence/high-byte writes
++        # (including at the same PC) are outside this recipe's guard address.
++        if bus != address:
++            continue
++        writer = lookup.get((pc, value))
++        require(writer is not None, 'unknown_guard_writer_or_value')
++        events.append({'line': line_number, 'pc': f'{pc:06x}',
++            'bus_address': f'{bus:06x}', 'value': f'{value:02x}',
++            'master_clock': clock, **writer})
++    require(events, 'no_guard_events_for_configured_address')
++    require(any(e['kind'] in ('accepted', 'clear') for e in events), 'no_accepted_or_clear_guard_event')
++    return events, {'watch_events': watch_count, 'other_address_watch_events': watch_count - len(events),
++                    'ignored_nonwatch_lines': ignored_lines,
++                    'first_watch_master_clock': first_clock, 'last_watch_master_clock': last_clock}
++
++
++def snapshot(value):
++    fields(value, SNAPSHOT_FIELDS, 'job_snapshot_fields', exact=True)
++    for key in SNAPSHOT_FIELDS:
++        integer(value[key], 'job_snapshot_integer')
++    return value
++
++
++def parse_report(data, recipe):
++    require(0 < len(data) <= REPORT_LIMIT, 'report_size_limit')
++    report = fields(parse_json(data), ('schema', 'schema_version', 'rom', 'capture',
++        'initial_state', 'settings', 'work_probes'), 'report_fields')
++    require(report['schema'] == 'yamabuki.bottleneck-evidence', 'report_schema')
++    integer(report['schema_version'], 'report_schema_version', 1, 1)
++    rom = fields(report['rom'], ('sha256',), 'report_rom_fields')
++    require(digest(rom['sha256'], 'report_rom_sha256') == recipe['loaded_rom_sha256'], 'rom_binding_mismatch')
++    initial = fields(report['initial_state'], ('master_clock',), 'report_initial_state')
++    initial_clock = integer(initial['master_clock'], 'report_initial_clock')
++    capture = fields(report['capture'], ('sample_start_master_clock', 'sample_end_master_clock'), 'report_capture')
++    epoch = integer(capture['sample_start_master_clock'], 'report_capture_clock')
++    limit = integer(capture['sample_end_master_clock'], 'report_capture_clock')
++    require(initial_clock <= epoch < limit, 'report_capture_clock_order')
++    settings = fields(report['settings'], ('nominal_full_frame_master_cycles',), 'report_settings')
++    nominal = integer(settings['nominal_full_frame_master_cycles'], 'report_nominal_frame_cycles', 1, 1000000)
++    tail = recipe['max_post_capture_master_cycles']
++    require(tail <= nominal, 'post_capture_envelope_exceeds_nominal_frame')
++    envelope_end = integer(limit + tail, 'report_time_envelope_overflow')
++    probe = fields(report['work_probes'], ('schema_version', 'effective_config', 'recipe_sha256',
++        'rom_identity_matches', 'pc_observation_boundary', 'failure', 'epoch_enabled',
++        'epoch_initial_partial', 'active_record_index', 'record_count', 'completed_jobs',
++        'incomplete_jobs', 'jobs_without_observed_deadline', 'complete_job_and_deadline_observations',
++        'evidence_status', 'jobs'), 'report_probe_fields')
++    integer(probe['schema_version'], 'report_probe_version', 1, 1)
++    config = probe_config(probe['effective_config'])
++    require(config == recipe['expected_work_probe_config'], 'probe_binding_mismatch')
++    digest(probe['recipe_sha256'], 'report_probe_recipe_sha256')
++    require(probe['rom_identity_matches'] is True, 'report_rom_identity_not_matched')
++    require(probe['pc_observation_boundary'] == PROBE_BOUNDARY, 'report_probe_pc_boundary')
++    require(probe['failure'] is None and probe['epoch_enabled'] is True, 'report_probe_failure_or_disabled')
++    require(type(probe['epoch_initial_partial']) is bool, 'report_epoch_initial_partial')
++    jobs = probe['jobs']
++    require(type(jobs) is list and 1 <= len(jobs) <= min(JOB_LIMIT, config['max_jobs']), 'report_job_count')
++    integer(probe['record_count'], 'report_record_count', 1, JOB_LIMIT)
++    require(probe['record_count'] == len(jobs), 'report_record_count_mismatch')
++    completed, incomplete, missing_deadline, comparable = 0, 0, 0, 0
++    previous = None
++    for index, job in enumerate(jobs):
++        fields(job, ('index', 'start', 'end', 'sequence_at_start', 'sequence_at_end',
++            'configured_next_vblank_deadline', 'completion_vs_configured_deadline',
++            'configured_deadline_margin_master_cycles', 'result_sha256', 'measured_deltas'), 'job_fields')
++        integer(job['index'], 'job_index', index, index)
++        integer(job['sequence_at_start'], 'job_sequence_start', 0, 65535)
++        start, end = snapshot(job['start']), job['end']
++        for point in (start, end):
++            if point is None:
++                continue
++            snapshot(point)
++            require(epoch <= point['master_clock'] <= envelope_end, 'job_outside_declared_envelope')
++            require(point['master_clock'] - epoch == sum(point[k] for k in CYCLE_FIELDS), 'job_snapshot_accounting')
++            if previous is not None:
++                require(all(point[k] >= previous[k] for k in SNAPSHOT_FIELDS), 'nonmonotonic_job_snapshot')
++            previous = point
++        deadline = job['configured_next_vblank_deadline']
++        if deadline is None:
++            missing_deadline += 1
++        else:
++            fields(deadline, ('frame', 'scheduled_master_clock', 'observed_master_clock'), 'job_deadline_fields', exact=True)
++            for key in deadline:
++                integer(deadline[key], 'job_deadline_integer')
++            require(deadline['scheduled_master_clock'] <= deadline['observed_master_clock'] <= envelope_end
++                    and start['master_clock'] < deadline['observed_master_clock'], 'job_deadline_clock_order')
++        if end is None:
++            incomplete += 1
++            require(index == len(jobs) - 1, 'nonfinal_incomplete_job')
++            require(job['sequence_at_end'] is None and job['result_sha256'] is None
++                    and job['measured_deltas'] is None, 'incomplete_job_result_fields')
++            expected_state, margin = 'incomplete_job', None
++        else:
++            completed += 1
++            require(start['master_clock'] < end['master_clock'], 'job_empty_or_reversed_interval')
++            integer(job['sequence_at_end'], 'job_sequence_end', 0, 65535)
++            digest(job['result_sha256'], 'job_result_sha256')
++            measured = fields(job['measured_deltas'], (*CYCLE_FIELDS, 'elapsed_master_cycles',
++                'accounting_residual_master_cycles', 'accounting_matches'), 'job_measured_fields', exact=True)
++            duration = end['master_clock'] - start['master_clock']
++            for key in CYCLE_FIELDS:
++                require(integer(measured[key], 'job_measured_integer') == end[key] - start[key], 'job_measured_delta')
++            require(integer(measured['elapsed_master_cycles'], 'job_elapsed') == duration
++                    == sum(measured[k] for k in CYCLE_FIELDS), 'job_elapsed_accounting')
++            integer(measured['accounting_residual_master_cycles'], 'job_accounting_residual', 0, 0)
++            require(measured['accounting_matches'] is True, 'job_accounting_not_matched')
++            margin = None if deadline is None else deadline['scheduled_master_clock'] - end['master_clock']
++            expected_state = 'deadline_boundary_not_observed' if margin is None else (HIT if margin >= 0 else MISS)
++            comparable += deadline is not None
++        require(job['completion_vs_configured_deadline'] == expected_state, 'job_deadline_status_mismatch')
++        if margin is not None:
++            integer(job['configured_deadline_margin_master_cycles'], 'job_deadline_margin', -(2**64 - 1), 2**64 - 1)
++        require(job['configured_deadline_margin_master_cycles'] == margin, 'job_deadline_margin_mismatch')
++    counts = {'completed_jobs': completed, 'incomplete_jobs': incomplete,
++              'jobs_without_observed_deadline': missing_deadline,
++              'complete_job_and_deadline_observations': comparable}
++    for key, value in counts.items():
++        require(integer(probe[key], 'report_job_summary_integer', 0, JOB_LIMIT) == value, 'report_job_summary_mismatch')
++    active = len(jobs) - 1 if incomplete else None
++    if active is not None:
++        integer(probe['active_record_index'], 'report_active_index', active, active)
++    require(probe['active_record_index'] == active, 'report_active_index_mismatch')
++    status = ('incomplete_jobs' if incomplete else 'deadline_boundaries_unobserved' if missing_deadline
++              else 'complete_observations_semantics_unvalidated')
++    require(probe['evidence_status'] == status, 'report_probe_status_mismatch')
++    require(completed > 0, 'no_complete_probe_jobs')
++    return report
++
++
++def counts(events):
++    return {kind: sum(e['kind'] == kind for e in events) for kind in KINDS}
++
++
++def observe(events, report, recipe, trace_summary):
++    probe, capture = report['work_probes'], report['capture']
++    epoch, limit = capture['sample_start_master_clock'], capture['sample_end_master_clock']
++    envelope_end = limit + recipe['max_post_capture_master_cycles']
++    require(report['initial_state']['master_clock'] <= trace_summary['first_watch_master_clock']
++            <= trace_summary['last_watch_master_clock'] <= envelope_end, 'watch_clock_outside_declared_envelope')
++    events = [{**event, 'capture_region': 'pre_capture' if event['master_clock'] < epoch
++               else 'post_capture' if event['master_clock'] >= limit else 'inside_sample_capture'}
++              for event in events]
++    rows, outside, disagreement = [], [], []
++    assigned = set()
++    for job in probe['jobs']:
++        start = job['start']['master_clock']
++        complete = job['end'] is not None
++        end = job['end']['master_clock'] if complete else None
++        inside = []
++        for event in events:
++            if start <= event['master_clock'] and (end is None or event['master_clock'] < end):
++                assigned.add(event['line'])
++                inside.append({**event, 'relative_master_clock': event['master_clock'] - start})
++        busy = [e for e in inside if e['kind'] == 'busy_reject']
++        state = job['completion_vs_configured_deadline']
++        missed = state == MISS if state in (HIT, MISS) else None
++        agrees = (missed == bool(busy)) if missed is not None else None
++        row = {'index': job['index'], 'sequence_at_start': job['sequence_at_start'],
++            'sequence_at_end': job['sequence_at_end'], 'complete': complete,
++            'start_master_clock': start, 'end_master_clock': job['end']['master_clock'] if complete else None,
++            'observed_window_end_master_clock': end,
++            'interval_scope': 'complete_probe_[start,end)' if complete else 'incomplete_probe_start_through_supplied_trace',
++            'last_supplied_watch_master_clock': trace_summary['last_watch_master_clock'],
++            'configured_deadline': job['configured_next_vblank_deadline'],
++            'configured_deadline_status': state, 'configured_deadline_missed': missed,
++            'configured_deadline_margin_master_cycles': job['configured_deadline_margin_master_cycles'],
++            'actual_busy_count': len(busy), 'actual_busy_master_clocks': [e['master_clock'] for e in busy],
++            'actual_busy_relative_master_clocks': [e['relative_master_clock'] for e in busy],
++            'guard_event_counts': counts(inside), 'guard_events': inside,
++            'configured_deadline_agrees_with_busy_observation': agrees}
++        rows.append(row)
++        if agrees is False:
++            disagreement.append({'index': row['index'], 'sequence_at_start': row['sequence_at_start'],
++                                 'configured_deadline_missed': missed, 'actual_busy_count': len(busy)})
++    first_start = rows[0]['start_master_clock']
++    last_end = rows[-1]['observed_window_end_master_clock']
++    for event in events:
++        if event['line'] not in assigned:
++            region = ('before_first_job' if event['master_clock'] < first_start
++                      else 'after_last_job_window' if last_end is not None and event['master_clock'] >= last_end
++                      else 'between_job_windows')
++            outside.append({**event, 'region': region, 'relative_to_capture_start': event['master_clock'] - epoch})
++    complete_rows = [row for row in rows if row['complete']]
++    return {'jobs': rows, 'outside_job_events': outside,
++        'partials': {'epoch_initial_partial_reported': probe['epoch_initial_partial'],
++            'initial_unassigned_events': [e for e in outside if e['region'] == 'before_first_job'],
++            'initial_guard_state': 'unknown',
++            'final_incomplete_job_indices': [r['index'] for r in rows if not r['complete']],
++            'final_unassigned_events': [e for e in outside if e['region'] == 'after_last_job_window'],
++            'final_guard_state': 'unknown'},
++        'summary': {'guard_events': len(events), 'guard_event_counts': counts(events),
++            'complete_jobs': len(complete_rows), 'incomplete_jobs': len(rows) - len(complete_rows),
++            'complete_jobs_with_observed_busy': sum(r['actual_busy_count'] > 0 for r in complete_rows),
++            'busy_events_in_complete_jobs': sum(r['actual_busy_count'] for r in complete_rows),
++            'busy_events_in_incomplete_jobs': sum(r['actual_busy_count'] for r in rows if not r['complete']),
++            'outside_job_events': len(outside), 'outside_job_event_counts': counts(outside),
++            'post_capture_guard_events': sum(e['capture_region'] == 'post_capture' for e in events),
++            'comparable_jobs': sum(r['configured_deadline_missed'] is not None for r in rows),
++            'configured_deadline_agreements': sum(r['configured_deadline_agrees_with_busy_observation'] is True for r in rows),
++            'configured_deadline_disagreements': len(disagreement)},
++        'disagreements': disagreement}
++
++
++def evaluate(trace_bytes, report_bytes, recipe_bytes):
++    """Pure entry point: return observations or a fail-closed rejection object."""
++    result = {'schema': 'yamabuki.guard-trace-observations', 'schema_version': 1,
++        'status': 'rejected', 'failed_conditions': [], 'inputs': {},
++        'causal_bottleneck': 'unknown', 'sa1_potential': 'unknown',
++        'guard_semantics': 'recipe_supplied_not_independently_validated',
++        'trace_completeness': 'unknown', 'trace_report_same_run': 'not_proven_from_plain_logs',
++        'limitations': [
++            'Plain watch logs cannot prove completeness: missing whole lines, uncaptured writes, and a cleanly cut log may be undetectable.',
++            'Input hashes identify supplied bytes; ROM/config agreement and clock ranges do not authenticate the trace or prove the trace and report came from one run.',
++            'Writer kinds/labels are supplied by the recipe. Busy-reject observations and configured deadlines do not establish game semantics, CPU causality, or SA-1 suitability.',
++            'Watch PC is the advanced register PC at the write hook, not proof of completed instruction execution; the clock is sampled before this byte write completes.',
++            'Only complete probe intervals [start,end) enter deadline comparisons; this is not the full accepted-write-to-clear interval. Pre-start, post-end, and final partial observations remain explicit.',
++            'A reject at or after the end marker, including before a later guard clear, is excluded from that job actual_busy_count and retained outside its interval.',
++            'The guard address matches the exact raw CPU bus address. Mirrored aliases and adjacent high/sequence bytes are outside this one-byte recipe scope, after strict watch-line parsing.',
++            'Report sample_end is the last sampled VBlank boundary, not the execution endpoint. The recipe bounds permitted later clocks; the actual endpoint and final partial duration remain unknown.'
++        ]}
++    try:
++        for name, data, cap in (('trace', trace_bytes, TRACE_LIMIT), ('report', report_bytes, REPORT_LIMIT),
++                                ('recipe', recipe_bytes, RECIPE_LIMIT)):
++            require(type(data) is bytes and 0 < len(data) <= cap, name + '_size_limit')
++            result['inputs'][name] = {'sha256': sha(data), 'size_bytes': len(data)}
++        recipe, address, lookup = parse_recipe(recipe_bytes)
++        report = parse_report(report_bytes, recipe)
++        events, trace_summary = parse_trace(trace_bytes, address, lookup)
++        observations = observe(events, report, recipe, trace_summary)
++        result.update(observations)
++        result['summary'].update(trace_summary)
++        result['source_binding'] = {'loaded_rom_sha256': recipe['loaded_rom_sha256'],
++            'expected_work_probe_config': recipe['expected_work_probe_config'],
++            'report_probe_recipe_sha256': report['work_probes']['recipe_sha256'],
++            'guard_bus_address': recipe['guard_bus_address'].lower(),
++            'watch_pc_observation_boundary': recipe['pc_observation_boundary'],
++            'probe_pc_observation_boundary': report['work_probes']['pc_observation_boundary'],
++            'writers': recipe['writers'], 'report_rom_and_config_match': True,
++            'declared_time_envelope': {
++                'start_master_clock': report['initial_state']['master_clock'],
++                'sample_end_master_clock': report['capture']['sample_end_master_clock'],
++                'max_post_capture_master_cycles': recipe['max_post_capture_master_cycles'],
++                'end_master_clock_inclusive': report['capture']['sample_end_master_clock'] + recipe['max_post_capture_master_cycles'],
++                'actual_execution_end_master_clock': None},
++            'binding_scope': 'recipe-to-report; trace has no embedded ROM/run identity'}
++        result['status'] = 'observed'
++    except CheckError as exc:
++        result['failed_conditions'].append(str(exc))
++    return result
++
++
++def read_bounded(path, limit):
++    with path.open('rb') as stream:
++        data = stream.read(limit + 1)
++    require(len(data) <= limit, 'input_size_limit')
++    return data
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--trace', type=Path, required=True)
++    parser.add_argument('--report', type=Path, required=True)
++    parser.add_argument('--recipe', type=Path, required=True)
++    parser.add_argument('--output', type=Path)
++    args = parser.parse_args()
++    try:
++        result = evaluate(read_bounded(args.trace, TRACE_LIMIT), read_bounded(args.report, REPORT_LIMIT),
++                          read_bounded(args.recipe, RECIPE_LIMIT))
++    except (OSError, CheckError) as exc:
++        label = str(exc) if isinstance(exc, CheckError) else 'input_read_failure'
++        result = {'schema': 'yamabuki.guard-trace-observations', 'schema_version': 1,
++                  'status': 'rejected', 'failed_conditions': [label],
++                  'causal_bottleneck': 'unknown', 'sa1_potential': 'unknown'}
++    text = json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + '\n'
++    if args.output:
++        try:
++            # Refuse replacing any input, including through a symlink alias.
++            require(all(args.output.resolve() != path.resolve() for path in
++                        (args.trace, args.report, args.recipe)), 'output_overwrites_input')
++            with args.output.open('x', encoding='utf-8') as stream:
++                stream.write(text)
++        except (OSError, CheckError):
++            print('guard-trace checker: output unavailable (existing files are not overwritten)', file=sys.stderr)
++            return 2
++    else:
++        sys.stdout.write(text)
++    return 0 if result['status'] == 'observed' else 2
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/tools/test_check_candidate_partition.py b/tools/test_check_candidate_partition.py
+new file mode 100644
+index 0000000..a2d5d80
+--- /dev/null
++++ b/tools/test_check_candidate_partition.py
+@@ -0,0 +1,282 @@
++#!/usr/bin/env python3
++"""Pure synthetic partition tests; no emulator, private reports, or network."""
++import copy
++import unittest
++
++import check_candidate_partition as c
++import check_guard_trace as guard
++from test_check_guard_trace import encoded, fixture as guard_fixture
++
++
++def snapshot(clock):
++    return {'frame': 1, 'master_clock': clock, 'cpu_master_cycles': clock - 100,
++            'gdma_master_cycles': 0, 'hdma_master_cycles': 0}
++
++
++def candidate(index, start, end, sequence):
++    duration = None if end is None else end - start
++    return {'index': index, 'start': snapshot(start), 'end': None if end is None else snapshot(end),
++        'sequence_at_start': sequence, 'sequence_at_end': None if end is None else sequence,
++        'configured_next_vblank_deadline': None,
++        'completion_vs_configured_deadline': 'incomplete_job' if end is None else 'deadline_boundary_not_observed',
++        'configured_deadline_margin_master_cycles': None,
++        'result_sha256': None if end is None else '2' * 64,
++        'measured_deltas': None if end is None else {'elapsed_master_cycles': duration,
++            'cpu_master_cycles': duration, 'gdma_master_cycles': 0, 'hdma_master_cycles': 0,
++            'accounting_residual_master_cycles': 0, 'accounting_matches': True}}
++
++
++def recount(probe):
++    jobs = probe['jobs']
++    for index, job in enumerate(jobs):
++        job['index'] = index
++    incomplete = sum(job['end'] is None for job in jobs)
++    missing = sum(job['configured_next_vblank_deadline'] is None for job in jobs)
++    probe.update(record_count=len(jobs), completed_jobs=len(jobs) - incomplete,
++        incomplete_jobs=incomplete, jobs_without_observed_deadline=missing,
++        complete_job_and_deadline_observations=sum(job['end'] is not None
++            and job['configured_next_vblank_deadline'] is not None for job in jobs),
++        active_record_index=len(jobs) - 1 if incomplete else None,
++        evidence_status='incomplete_jobs' if incomplete else 'deadline_boundaries_unobserved'
++            if missing else 'complete_observations_semantics_unvalidated')
++
++
++class CandidatePartitionTests(unittest.TestCase):
++    def setUp(self):
++        self.trace, self.outer, self.recipe = guard_fixture()
++        self.outer['initial_state']['serialized_machine_sha256'] = '4' * 64
++        self.outer.update(source={'collector_revision': 'synthetic'},
++            movie={'normalized_ymv_sha256': '5' * 64}, cpu_timing_experiment={'requested': False},
++            measurement_semantics={'units': 'master cycles'})
++        self.outer['capture']['sampled_intervals'] = 1
++        self.outer['frames'] = [{'sample_index': 0, 'emulated_frame_index': 1,
++            'interval_start_master_clock': 100, 'interval_end_master_clock': 1000,
++            'initial_partial': False, 'measured': {'elapsed_master_cycles': 900,
++                'cpu_master_cycles': 900, 'gdma_master_cycles': 0, 'hdma_master_cycles': 0,
++                'halted_master_cycles': 0, 'stopped_master_cycles': 0},
++            'accounting_matches': True, 'accounting_errors': 0, 'accounting_residual_master_cycles': 0}]
++        self.inner = copy.deepcopy(self.outer)
++        self.inner['work_probes']['recipe_sha256'] = '6' * 64
++        self.inner['work_probes']['effective_config'].update(start_pc=0x8ef1, end_pc=0x82a6)
++        self.inner['work_probes']['jobs'] = [candidate(0, 300, 350, 11), candidate(1, 600, 650, 12)]
++        recount(self.inner['work_probes'])
++
++    def evaluate(self, offset=1, observed=None):
++        if observed is None:
++            observed = guard.evaluate(self.trace, encoded(self.outer), encoded(self.recipe))
++        return c.evaluate(encoded(self.outer), encoded(self.inner), encoded(observed), offset)
++
++    def accepted(self, **kwargs):
++        result = self.evaluate(**kwargs)
++        self.assertEqual(result['failed_conditions'], [])
++        self.assertEqual(result['status'], 'observed')
++        self.assertEqual(result['causal_bottleneck'], 'unknown')
++        self.assertEqual(result['sa1_potential'], 'unknown')
++        self.assertIsNone(result['predicted_speedup'])
++        return result
++
++    def rejected(self, label=None, **kwargs):
++        result = self.evaluate(**kwargs)
++        self.assertEqual(result['status'], 'rejected')
++        self.assertTrue(result['failed_conditions'])
++        self.assertNotIn('pairs', result)
++        if label is not None:
++            self.assertIn(label, result['failed_conditions'])
++        return result
++
++    def test_pair_totals_and_rejections_use_guard_clocks(self):
++        result = self.accepted()
++        self.assertEqual(result['summary']['paired_complete_jobs'], 2)
++        self.assertEqual(result['summary']['measured_totals']['outer']['elapsed_master_cycles'], 400)
++        self.assertEqual(result['summary']['measured_totals']['inner']['elapsed_master_cycles'], 100)
++        self.assertEqual(result['summary']['candidate_elapsed_share_of_outer'], 0.25)
++        self.assertEqual(result['summary']['busy_rejects_strictly_before_candidate_start'], 2)
++        self.assertEqual(result['summary']['jobs_where_first_busy_reject_precedes_candidate'], 2)
++        self.assertEqual(result['pairs'][0]['actual_busy_reject_master_clocks'], [250, 350])
++        self.assertEqual(result['pairs'][0]['inner']['measured_deltas']['gdma_master_cycles'], 0)
++
++    def test_sequence_wrap_is_modulo_u16(self):
++        for i, sequence in enumerate((65535, 0)):
++            outer = self.outer['work_probes']['jobs'][i]
++            outer['sequence_at_start'], outer['sequence_at_end'] = sequence, (sequence + 1) % 65536
++            inner = self.inner['work_probes']['jobs'][i]
++            inner['sequence_at_start'] = inner['sequence_at_end'] = (sequence + 1) % 65536
++        self.accepted()
++
++    def test_zero_and_non_one_offsets_are_explicit(self):
++        for offset in (0, 9, 65535):
++            with self.subTest(offset=offset):
++                for a, b in zip(self.outer['work_probes']['jobs'], self.inner['work_probes']['jobs']):
++                    b['sequence_at_start'] = b['sequence_at_end'] = (a['sequence_at_start'] + offset) % 65536
++                self.accepted(offset=offset)
++
++    def test_outer_end_does_not_impose_hardcoded_increment(self):
++        self.outer['work_probes']['jobs'][0]['sequence_at_end'] = 42
++        result = self.accepted()
++        self.assertEqual(result['pairs'][0]['outer']['sequence_at_end'], 42)
++
++    def test_wrong_offset_and_changed_inner_counter_fail(self):
++        self.rejected('candidate_sequence_offset_mismatch', offset=2)
++        self.inner['work_probes']['jobs'][0]['sequence_at_end'] = 12
++        self.rejected('candidate_sequence_offset_mismatch')
++
++    def test_reject_at_candidate_start_is_not_before(self):
++        self.inner['work_probes']['jobs'][0] = candidate(0, 250, 350, 11)
++        result = self.accepted()
++        self.assertEqual(result['pairs'][0]['busy_rejects_strictly_before_candidate_start'], 0)
++        self.assertIs(result['pairs'][0]['first_busy_reject_precedes_candidate'], False)
++        self.assertEqual(result['summary']['jobs_where_first_busy_reject_precedes_candidate'], 1)
++
++    def test_none_and_all_rejections_before(self):
++        for start1, start2, expected in ((200, 500, 0), (375, 675, 4)):
++            with self.subTest(expected=expected):
++                self.inner['work_probes']['jobs'] = [candidate(0, start1, 390, 11),
++                                                     candidate(1, start2, 690, 12)]
++                result = self.accepted()
++                self.assertEqual(result['summary']['busy_rejects_strictly_before_candidate_start'], expected)
++
++    def test_no_busy_observation_remains_none(self):
++        self.trace = b''.join(line for line in self.trace.splitlines(keepends=True) if b'pc=00:824a' not in line)
++        result = self.accepted()
++        self.assertEqual(result['summary']['paired_jobs_without_busy_reject'], 2)
++        self.assertIsNone(result['pairs'][0]['first_busy_reject_precedes_candidate'])
++
++    def test_initial_and_final_partial_counts_retained(self):
++        self.outer['work_probes']['epoch_initial_partial'] = True
++        self.inner['work_probes']['epoch_initial_partial'] = True
++        self.inner['work_probes']['jobs'].insert(0, candidate(0, 120, 180, 10))
++        self.inner['work_probes']['jobs'].append(candidate(3, 850, None, 13))
++        recount(self.inner['work_probes'])
++        result = self.accepted()
++        self.assertEqual(result['summary']['paired_complete_jobs'], 2)
++        self.assertEqual(result['summary']['unpaired_inner_complete_jobs'], 1)
++        self.assertEqual(result['summary']['unpaired_inner_incomplete_jobs'], 1)
++        self.assertIsNone(result['partials']['outer']['initial_partial_job_count'])
++        self.assertEqual(result['partials']['outer']['incomplete_jobs'], 1)
++        self.assertEqual(result['partials']['inner']['record_count'], 4)
++        self.assertEqual([r['reason'] for r in result['partials']['unpaired_inner_jobs']],
++            ['inside_unobserved_initial_outer_partial', 'inside_final_incomplete_outer_job'])
++
++    def test_complete_candidate_in_final_partial_not_counted_as_pair(self):
++        self.inner['work_probes']['jobs'].append(candidate(2, 850, 950, 13))
++        recount(self.inner['work_probes'])
++        result = self.accepted()
++        self.assertEqual(result['summary']['paired_complete_jobs'], 2)
++        self.assertEqual(result['summary']['unpaired_inner_complete_jobs'], 1)
++        self.assertEqual(result['summary']['measured_totals']['inner']['elapsed_master_cycles'], 100)
++
++    def test_unmarked_initial_or_middle_extra_candidate_rejected(self):
++        for start, end in ((120, 180), (410, 490)):
++            with self.subTest(start=start):
++                self.inner['work_probes']['jobs'] = sorted(
++                    [candidate(0, 300, 350, 11), candidate(1, 600, 650, 12), candidate(2, start, end, 10)],
++                    key=lambda job: job['start']['master_clock'])
++                recount(self.inner['work_probes'])
++                self.rejected('unmatched_candidate_outside_partial_regions')
++
++    def test_missing_and_multiple_matches_rejected(self):
++        saved = copy.deepcopy(self.inner)
++        self.inner['work_probes']['jobs'].pop(0)
++        recount(self.inner['work_probes'])
++        self.rejected('missing_or_multiple_candidate_jobs')
++        self.inner = saved
++        self.inner['work_probes']['jobs'].insert(1, candidate(1, 360, 380, 11))
++        recount(self.inner['work_probes'])
++        self.rejected('missing_or_multiple_candidate_jobs')
++
++    def test_overlap_duplicate_and_crossing_boundaries_rejected(self):
++        saved = copy.deepcopy(self.inner)
++        for extra in (candidate(1, 325, 375, 11), copy.deepcopy(self.inner['work_probes']['jobs'][0])):
++            self.inner = copy.deepcopy(saved)
++            self.inner['work_probes']['jobs'].insert(1, extra)
++            recount(self.inner['work_probes'])
++            self.rejected('nonmonotonic_job_snapshot')
++        self.inner = saved
++        self.inner['work_probes']['jobs'][0] = candidate(0, 190, 250, 11)
++        self.rejected('candidate_crosses_outer_boundary')
++
++    def test_physical_frame_and_provenance_changes_rejected(self):
++        saved = copy.deepcopy(self.inner)
++        changes = [('frames', lambda r: r['frames'][0].update(interval_end_master_clock=999)),
++            ('initial_state', lambda r: r['initial_state'].update(serialized_machine_sha256='7' * 64)),
++            ('rom', lambda r: r['rom'].update(sha256='8' * 64)),
++            ('settings', lambda r: r['settings'].update(nominal_full_frame_master_cycles=1001)),
++            ('capture', lambda r: r['capture'].update(sample_end_master_clock=999)),
++            ('source', lambda r: r['source'].update(collector_revision='other')),
++            ('movie', lambda r: r['movie'].update(normalized_ymv_sha256='8' * 64))]
++        for field, change in changes:
++            with self.subTest(field=field):
++                self.inner = copy.deepcopy(saved)
++                change(self.inner)
++                self.rejected(field + '_mismatch')
++
++    def test_guard_failure_and_fingerprints_rejected(self):
++        observed = guard.evaluate(self.trace, encoded(self.outer), encoded(self.recipe))
++        changes = [('guard_output_not_successful', lambda g: g.update(failed_conditions=['fixture_failure'])),
++            ('guard_outer_report_fingerprint_mismatch', lambda g: g['inputs']['report'].update(sha256='0' * 64)),
++            ('guard_rom_binding_mismatch', lambda g: g['source_binding'].update(loaded_rom_sha256='0' * 64)),
++            ('guard_job_identity_mismatch', lambda g: g['jobs'][0].update(start_master_clock=201)),
++            ('guard_event_writer_mismatch', lambda g: g['jobs'][0]['guard_events'][0].update(kind='clear'))]
++        for label, change in changes:
++            with self.subTest(label=label):
++                changed = copy.deepcopy(observed)
++                change(changed)
++                self.rejected(label, observed=changed)
++
++    def test_guard_boundaries_and_writer_identity_rejected(self):
++        observed = guard.evaluate(self.trace, encoded(self.outer), encoded(self.recipe))
++        for key in ('watch_pc_observation_boundary', 'probe_pc_observation_boundary'):
++            changed = copy.deepcopy(observed)
++            changed['source_binding'][key] = 'after_execution'
++            self.rejected('guard_observation_boundary_mismatch', observed=changed)
++        for key, value in (('pc', '008252'), ('value', '00'), ('bus_address', '00003d')):
++            changed = copy.deepcopy(observed)
++            changed['jobs'][0]['guard_events'][0][key] = value
++            self.rejected('guard_event_writer_mismatch', observed=changed)
++
++    def test_nonfinite_partial_metadata_fails_closed(self):
++        observed = guard.evaluate(self.trace, encoded(self.outer), encoded(self.recipe))
++        observed['partials']['unused_extra'] = float('inf')
++        raw = encoded(observed).replace(b'Infinity', b'1e999')
++        result = c.evaluate(encoded(self.outer), encoded(self.inner), raw, 1)
++        self.assertEqual(result['failed_conditions'], ['invalid_json_value'])
++        self.assertNotIn('partials', result)
++
++    def test_equal_numeric_bool_does_not_hide_identity_change(self):
++        self.inner['frames'][0]['sample_index'] = False
++        self.rejected('frames_mismatch')
++
++    def test_sequence_storage_must_be_same_physical_counter(self):
++        self.inner['work_probes']['effective_config']['sequence_u16_offset'] += 1
++        self.rejected('sequence_storage_mismatch')
++
++    def test_invalid_offsets_integer_bounds_and_caps(self):
++        for offset in (-1, 65536, True, 1.0):
++            self.rejected('sequence_offset_u16', offset=offset)
++        saved = copy.deepcopy(self.inner)
++        for invalid in (-1, 65536, True, 1.0):
++            self.inner = copy.deepcopy(saved)
++            self.inner['work_probes']['jobs'][0]['sequence_at_start'] = invalid
++            self.rejected('job_sequence_start')
++        self.inner = saved
++        self.inner['work_probes']['jobs'][0]['start']['master_clock'] = 2**64
++        self.rejected('job_snapshot_integer')
++        self.inner['work_probes']['jobs'] = [candidate(i, 200, 250, 11) for i in range(129)]
++        recount(self.inner['work_probes'])
++        self.rejected('report_job_count')
++        result = c.evaluate(b' ' * (c.LIMIT + 1), b'{}', b'{}', 1)
++        self.assertEqual(result['failed_conditions'], ['outer_report_size_limit'])
++
++    def test_duplicate_json_keys_and_nonfinite_values_rejected(self):
++        for raw in (b'{"a":1,"a":2}', b'{"a":NaN}'):
++            result = c.evaluate(raw, b'{}', b'{}', 1)
++            self.assertEqual(result['status'], 'rejected')
++        self.inner['frames'][0]['measured']['elapsed_master_cycles'] = float('inf')
++        # An overflowed numeric literal also becomes infinity in Python's parser.
++        raw = encoded(self.inner).replace(b'Infinity', b'1e999')
++        result = c.evaluate(encoded(self.outer), raw, b'{}', 1)
++        self.assertEqual(result['failed_conditions'], ['invalid_json_value'])
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tools/test_check_guard_trace.py b/tools/test_check_guard_trace.py
+new file mode 100644
+index 0000000..e63f84e
+--- /dev/null
++++ b/tools/test_check_guard_trace.py
+@@ -0,0 +1,312 @@
++#!/usr/bin/env python3
++"""Pure synthetic guard-log/parser tests; no emulator, private inputs, or network."""
++import copy
++import json
++import unittest
++
++import check_guard_trace as c
++
++
++ROM = '1' * 64
++
++
++def encoded(obj):
++    return json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()
++
++
++def watch(pc, clock, value=1, address=0x3c):
++    return f'[ww] pc={pc >> 16:02x}:{pc & 65535:04x} {address:06x} <= {value:02x} clk={clock}\n'.encode()
++
++
++def fixture():
++    config = {'schema_version': 1, 'start_pc': 0x829c, 'end_pc': 0x82ba,
++        'result_wram_offset': 0x32, 'result_bytes': 160, 'max_jobs': 128,
++        'loaded_rom_sha256': ROM, 'sequence_u16_offset': 8}
++    recipe = {'schema_version': 1, 'loaded_rom_sha256': ROM,
++        'expected_work_probe_config': copy.deepcopy(config), 'guard_bus_address': '00003c',
++        'pc_observation_boundary': 'advanced_pc_at_write_hook',
++        'max_post_capture_master_cycles': 100,
++        'writers': [{'kind': kind, 'label': label, 'pc': pc, 'value': value} for kind, label, pc, value in (
++            ('accepted', 'accepted_write', '008252', '01'),
++            ('busy_reject', 'guard_busy_write', '00824a', '01'),
++            ('clear', 'guard_clear', '0082bc', '00'),
++            ('intentional_sync', 'intentional_sync_write', '0086da', '80'))]}
++    def snapshot(clock):
++        return {'frame': 1, 'master_clock': clock, 'cpu_master_cycles': clock - 100,
++                'gdma_master_cycles': 0, 'hdma_master_cycles': 0}
++    def job(index, start, end, scheduled):
++        duration = end - start if end is not None else None
++        return {'index': index, 'start': snapshot(start), 'end': None if end is None else snapshot(end),
++            'sequence_at_start': 10 + index, 'sequence_at_end': None if end is None else 11 + index,
++            'configured_next_vblank_deadline': None if scheduled is None else
++                {'frame': 2, 'scheduled_master_clock': scheduled, 'observed_master_clock': scheduled + 2},
++            'completion_vs_configured_deadline': 'incomplete_job' if end is None else
++                ('deadline_boundary_not_observed' if scheduled is None else c.MISS if end > scheduled else c.HIT),
++            'configured_deadline_margin_master_cycles': None if end is None or scheduled is None else scheduled - end,
++            'result_sha256': None if end is None else '2' * 64,
++            'measured_deltas': None if end is None else {'elapsed_master_cycles': duration,
++                'cpu_master_cycles': duration, 'gdma_master_cycles': 0, 'hdma_master_cycles': 0,
++                'accounting_residual_master_cycles': 0, 'accounting_matches': True}}
++    jobs = [job(0, 200, 400, 300), job(1, 500, 700, 600), job(2, 800, None, None)]
++    report = {'schema': 'yamabuki.bottleneck-evidence', 'schema_version': 1,
++        'rom': {'sha256': ROM}, 'initial_state': {'master_clock': 0},
++        'settings': {'nominal_full_frame_master_cycles': 1000},
++        'capture': {'sample_start_master_clock': 100, 'sample_end_master_clock': 1000},
++        'work_probes': {'schema_version': 1, 'recipe_sha256': '3' * 64,
++            'effective_config': config, 'rom_identity_matches': True,
++            'pc_observation_boundary': c.PROBE_BOUNDARY, 'failure': None, 'epoch_enabled': True,
++            'epoch_initial_partial': False, 'active_record_index': 2, 'record_count': 3,
++            'completed_jobs': 2, 'incomplete_jobs': 1, 'jobs_without_observed_deadline': 1,
++            'complete_job_and_deadline_observations': 2, 'evidence_status': 'incomplete_jobs', 'jobs': jobs}}
++    trace = b''.join((watch(0x82bc, 50, 0), watch(0x8252, 190),
++        watch(0x8794, 201, 0x10, 0x3b), watch(0x8794, 209, 0x0b, 0x3a),
++        watch(0x824a, 250), watch(0x824a, 350), watch(0x82bc, 410, 0),
++        watch(0x86da, 450, 0x80), watch(0x8252, 490),
++        watch(0x824a, 550), watch(0x824a, 650), watch(0x82bc, 710, 0),
++        watch(0x8252, 790), watch(0x824a, 850)))
++    return trace, report, recipe
++
++
++class GuardTraceTests(unittest.TestCase):
++    def setUp(self):
++        self.trace, self.report, self.recipe = fixture()
++
++    def evaluate(self, trace=None):
++        return c.evaluate(self.trace if trace is None else trace, encoded(self.report), encoded(self.recipe))
++
++    def observed(self, trace=None):
++        result = self.evaluate(trace)
++        self.assertEqual(result['status'], 'observed', result['failed_conditions'])
++        self.assertEqual(result['failed_conditions'], [])
++        self.assertEqual(result['causal_bottleneck'], 'unknown')
++        self.assertEqual(result['sa1_potential'], 'unknown')
++        return result
++
++    def rejected(self, label, trace=None):
++        result = self.evaluate(trace)
++        self.assertEqual(result['status'], 'rejected')
++        self.assertIn(label, result['failed_conditions'])
++        self.assertNotIn('jobs', result)
++        return result
++
++    def test_two_busy_events_per_complete_job_with_relative_clocks(self):
++        result = self.observed()
++        self.assertEqual([r['actual_busy_count'] for r in result['jobs']], [2, 2, 1])
++        self.assertEqual(result['jobs'][0]['actual_busy_relative_master_clocks'], [50, 150])
++        self.assertEqual(result['summary']['busy_events_in_complete_jobs'], 4)
++        self.assertEqual(result['summary']['configured_deadline_agreements'], 2)
++        self.assertEqual(result['disagreements'], [])
++        self.assertEqual(result['jobs'][0]['sequence_at_start'], 10)
++
++    def test_busy_events_elsewhere_do_not_satisfy_same_job(self):
++        trace = self.trace.replace(watch(0x824a, 550), b'').replace(watch(0x824a, 650), b'')
++        result = self.observed(trace)
++        self.assertEqual(result['jobs'][1]['actual_busy_count'], 0)
++        self.assertEqual(result['disagreements'], [{'index': 1, 'sequence_at_start': 11,
++            'configured_deadline_missed': True, 'actual_busy_count': 0}])
++
++    def test_intentional_80_inside_job_is_counted_separately(self):
++        trace = self.trace.replace(watch(0x824a, 250), watch(0x86da, 250, 0x80)).replace(watch(0x824a, 350), b'')
++        result = self.observed(trace)
++        row = result['jobs'][0]
++        self.assertEqual(row['actual_busy_count'], 0)
++        self.assertEqual(row['guard_event_counts']['intentional_sync'], 1)
++        self.assertFalse(row['configured_deadline_agrees_with_busy_observation'])
++
++    def test_deadline_false_and_actual_busy_true_disagreement_is_retained(self):
++        job = self.report['work_probes']['jobs'][0]
++        job['configured_next_vblank_deadline'].update(scheduled_master_clock=420, observed_master_clock=422)
++        job['completion_vs_configured_deadline'] = c.HIT
++        job['configured_deadline_margin_master_cycles'] = 20
++        result = self.observed()
++        self.assertFalse(result['jobs'][0]['configured_deadline_missed'])
++        self.assertFalse(result['jobs'][0]['configured_deadline_agrees_with_busy_observation'])
++        self.assertEqual(result['disagreements'][0]['actual_busy_count'], 2)
++
++    def test_no_busy_and_deadline_false_agree(self):
++        job = self.report['work_probes']['jobs'][0]
++        job['configured_next_vblank_deadline'].update(scheduled_master_clock=420, observed_master_clock=422)
++        job['completion_vs_configured_deadline'] = c.HIT
++        job['configured_deadline_margin_master_cycles'] = 20
++        trace = self.trace.replace(watch(0x824a, 250), b'').replace(watch(0x824a, 350), b'')
++        result = self.observed(trace)
++        self.assertTrue(result['jobs'][0]['configured_deadline_agrees_with_busy_observation'])
++
++    def test_half_open_intervals_and_outside_events(self):
++        trace = b''.join((watch(0x82bc, 50, 0), watch(0x8252, 190), watch(0x824a, 200),
++            watch(0x824a, 400), watch(0x824a, 500), watch(0x82bc, 700, 0),
++            watch(0x824a, 800), watch(0x82bc, 1000, 0)))
++        result = self.observed(trace)
++        self.assertEqual([r['actual_busy_count'] for r in result['jobs']], [1, 1, 1])
++        self.assertEqual([r['actual_busy_relative_master_clocks'] for r in result['jobs']], [[0], [0], [0]])
++        self.assertEqual([e['master_clock'] for e in result['outside_job_events']], [50, 190, 400, 700])
++        self.assertEqual(result['jobs'][2]['guard_event_counts']['clear'], 1)
++        self.assertEqual(result['summary']['post_capture_guard_events'], 1)
++
++    def test_reject_between_probe_end_and_guard_clear_is_outside(self):
++        trace = self.trace.replace(watch(0x82bc, 410, 0), watch(0x824a, 405) + watch(0x82bc, 410, 0))
++        result = self.observed(trace)
++        self.assertEqual(result['jobs'][0]['actual_busy_count'], 2)
++        outside = [e for e in result['outside_job_events'] if e['kind'] == 'busy_reject']
++        self.assertEqual([e['master_clock'] for e in outside], [405])
++        self.assertEqual(outside[0]['region'], 'between_job_windows')
++
++    def test_initial_and_final_partials_remain_explicit(self):
++        self.report['work_probes']['epoch_initial_partial'] = True
++        result = self.observed()
++        self.assertTrue(result['partials']['epoch_initial_partial_reported'])
++        self.assertEqual(len(result['partials']['initial_unassigned_events']), 2)
++        self.assertEqual(result['partials']['final_incomplete_job_indices'], [2])
++        self.assertEqual(result['summary']['busy_events_in_incomplete_jobs'], 1)
++        self.assertIsNone(result['jobs'][2]['configured_deadline_missed'])
++        self.assertIsNone(result['jobs'][2]['configured_deadline_agrees_with_busy_observation'])
++
++    def test_post_capture_report_job_and_trace_are_retained_with_unknown_end(self):
++        self.report['work_probes']['jobs'][2]['start'].update(master_clock=1040, cpu_master_cycles=940)
++        trace = self.trace.replace(watch(0x8252, 790), b'').replace(watch(0x824a, 850), b'')
++        trace += watch(0x8252, 1010) + watch(0x8794, 1060, 0x0d, 0x3a) + watch(0x824a, 1070)
++        result = self.observed(trace)
++        self.assertEqual(result['jobs'][2]['actual_busy_count'], 1)
++        self.assertIsNone(result['jobs'][2]['observed_window_end_master_clock'])
++        self.assertEqual(result['jobs'][2]['guard_events'][0]['capture_region'], 'post_capture')
++        self.assertEqual(result['summary']['post_capture_guard_events'], 2)
++        self.assertEqual(result['outside_job_events'][-1]['master_clock'], 1010)
++        self.rejected('watch_clock_outside_declared_envelope', trace + watch(0x8794, 1101, 0, 0x3a))
++
++    def test_declared_tail_bound_cannot_exceed_a_nominal_frame(self):
++        self.recipe['max_post_capture_master_cycles'] = 1001
++        self.rejected('post_capture_envelope_exceeds_nominal_frame')
++
++    def test_printable_labels_with_spaces_are_allowed(self):
++        self.recipe['writers'][0]['label'] = 'Accepted guard write ($01)'
++        result = self.observed()
++        self.assertEqual(result['source_binding']['writers'][0]['label'], 'Accepted guard write ($01)')
++
++    def test_adjacent_sequence_and_high_bytes_ignored_only_after_strict_parse(self):
++        result = self.observed()
++        self.assertEqual(result['summary']['other_address_watch_events'], 2)
++        # A known guard writer PC writing another byte is still outside guard scope.
++        result = self.observed(watch(0x8252, 1, 0xff, 0x3b) + self.trace)
++        self.assertEqual(result['summary']['other_address_watch_events'], 3)
++        self.rejected('malformed_or_truncated_watch_line', self.trace.replace(b'00003b <= 10', b'00003b <= xx'))
++
++    def test_corruption_truncation_and_embedded_prefix_fail_closed(self):
++        for bad in (b'[ww]\n', b'[ww] pc=00:824a 00003c <= 01 clk=',
++                    b'[w', b'prefix' + watch(0x824a, 900),
++                    watch(0x824a, 900).rstrip(b'\n'),
++                    b'[ww] pc=00:8{\"schema\":42}24a 00003c <= 01 clk=900\n',
++                    watch(0x824a, 900).rstrip(b'\n') + b' junk\n'):
++            with self.subTest(bad=bad):
++                self.rejected('malformed_or_truncated_watch_line', self.trace + bad)
++
++    def test_nonwatch_stderr_and_crlf_are_supported(self):
++        result = self.observed(b'Loading movie\n' + self.trace.replace(b'\n', b'\r\n') + b'Finished.\n')
++        self.assertEqual(result['summary']['ignored_nonwatch_lines'], 2)
++
++    def test_all_watch_clocks_are_checked_including_other_addresses(self):
++        self.rejected('nonmonotonic_watch_clock', self.trace + watch(0x8794, 100, 1, 0x3a))
++        self.rejected('watch_clock_range', self.trace + b'[ww] pc=00:824a 00003c <= 01 clk=18446744073709551616\n')
++
++    def test_4096_watch_events_is_rejected_even_for_other_addresses(self):
++        trace = watch(0x82bc, 100, 0) + watch(0x8794, 200, 0, 0x3a) * 4094
++        self.observed(trace)
++        self.rejected('watch_event_cap_reached', trace + watch(0x8794, 200, 0, 0x3a))
++
++    def test_unknown_guard_writer_or_value_is_rejected(self):
++        self.rejected('unknown_guard_writer_or_value', self.trace + watch(0x9999, 900))
++        self.rejected('unknown_guard_writer_or_value', self.trace + watch(0x824a, 900, 0x80))
++
++    def test_empty_wrong_address_and_no_guard_anchor_rejected(self):
++        self.rejected('trace_size_limit', b'')
++        self.rejected('no_guard_events_for_configured_address', b'Loaded.\n')
++        self.rejected('no_guard_events_for_configured_address', watch(0x824a, 200, 1, 0x3b))
++        self.rejected('no_accepted_or_clear_guard_event', watch(0x824a, 250))
++        self.recipe['guard_bus_address'] = '00003d'
++        self.rejected('no_guard_events_for_configured_address')
++
++    def test_rom_and_every_probe_config_field_are_bound(self):
++        self.report['rom']['sha256'] = '4' * 64
++        self.rejected('rom_binding_mismatch')
++        for key in ('start_pc', 'end_pc', 'sequence_u16_offset', 'result_bytes', 'result_wram_offset'):
++            with self.subTest(key=key):
++                self.setUp()
++                self.report['work_probes']['effective_config'][key] += 1
++                self.rejected('probe_binding_mismatch')
++        self.setUp()
++        self.report['work_probes']['effective_config']['max_jobs'] = 127
++        self.rejected('probe_binding_mismatch')
++
++    def test_required_records_summary_and_order_are_checked(self):
++        for mutation, label in (
++            (lambda p: p['jobs'][0].pop('sequence_at_start'), 'job_fields'),
++            (lambda p: p.update(record_count=2), 'report_record_count_mismatch'),
++            (lambda p: p.update(completed_jobs=3), 'report_job_summary_mismatch'),
++            (lambda p: p.update(active_record_index=1), 'report_active_index'),
++            (lambda p: p.update(failure='record_limit'), 'report_probe_failure_or_disabled'),
++            (lambda p: p['jobs'][0].update(index=True), 'job_index'),
++            (lambda p: p['jobs'][0]['end'].update(master_clock=199), 'job_snapshot_accounting'),
++            (lambda p: p['jobs'][0].update(completion_vs_configured_deadline=c.HIT), 'job_deadline_status_mismatch'),
++            (lambda p: p['jobs'][0].update(configured_deadline_margin_master_cycles=1), 'job_deadline_margin_mismatch')):
++            with self.subTest(label=label):
++                self.setUp()
++                mutation(self.report['work_probes'])
++                self.rejected(label)
++
++    def test_report_job_cap_and_input_caps(self):
++        self.report['work_probes']['jobs'] *= 43
++        self.rejected('report_job_count')
++        # Exercise the same hard cap branches without allocating 64 MiB in tests.
++        for name, attr in (('trace', 'TRACE_LIMIT'), ('report', 'REPORT_LIMIT'), ('recipe', 'RECIPE_LIMIT')):
++            self.setUp()
++            old = getattr(c, attr)
++            try:
++                setattr(c, attr, 1)
++                self.rejected(name + '_size_limit')
++            finally:
++                setattr(c, attr, old)
++
++    def test_duplicate_json_keys_and_nonfinite_numbers_rejected(self):
++        result = c.evaluate(self.trace, encoded(self.report), b'{"schema_version":1,"schema_version":1}')
++        self.assertEqual(result['failed_conditions'], ['duplicate_json_key'])
++        result = c.evaluate(self.trace, b'{"bad": NaN}', encoded(self.recipe))
++        self.assertEqual(result['failed_conditions'], ['nonfinite_json'])
++
++    def test_recipe_cannot_claim_semantics_or_ambiguous_writers(self):
++        self.recipe['semantics_validated'] = True
++        self.rejected('recipe_fields')
++        self.setUp()
++        self.recipe['writers'][1].update(pc='008252', value='01')
++        self.rejected('recipe_ambiguous_writer')
++        self.setUp()
++        self.recipe['pc_observation_boundary'] = 'post_instruction'
++        self.rejected('recipe_pc_boundary')
++
++    def test_no_assumed_unit_counter_progression(self):
++        self.report['work_probes']['jobs'][0].update(sequence_at_start=65535, sequence_at_end=3)
++        result = self.observed()
++        self.assertEqual(result['jobs'][0]['sequence_at_end'], 3)
++
++    def test_completed_job_without_deadline_stays_unresolved(self):
++        probe = self.report['work_probes']
++        probe['jobs'][1].update(configured_next_vblank_deadline=None,
++            completion_vs_configured_deadline='deadline_boundary_not_observed',
++            configured_deadline_margin_master_cycles=None)
++        probe.update(jobs_without_observed_deadline=2, complete_job_and_deadline_observations=1)
++        result = self.observed()
++        self.assertIsNone(result['jobs'][1]['configured_deadline_missed'])
++        self.assertIsNone(result['jobs'][1]['configured_deadline_agrees_with_busy_observation'])
++        self.assertEqual(result['summary']['comparable_jobs'], 1)
++
++    def test_fingerprints_and_completeness_limitations_are_explicit(self):
++        result = self.observed()
++        self.assertEqual(result['inputs']['trace'], {'sha256': c.sha(self.trace), 'size_bytes': len(self.trace)})
++        self.assertEqual(result['inputs']['report']['sha256'], c.sha(encoded(self.report)))
++        self.assertEqual(result['inputs']['recipe']['sha256'], c.sha(encoded(self.recipe)))
++        self.assertEqual(result['trace_completeness'], 'unknown')
++        self.assertEqual(result['trace_report_same_run'], 'not_proven_from_plain_logs')
++        self.assertEqual(result['source_binding']['watch_pc_observation_boundary'], 'advanced_pc_at_write_hook')
++        self.assertGreaterEqual(len(result['limitations']), 4)
++
++
++if __name__ == '__main__':
++    unittest.main()

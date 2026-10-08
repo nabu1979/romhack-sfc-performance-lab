@@ -1,0 +1,37 @@
+{
+  "causal_bottleneck": "unknown",
+  "failed_conditions": [
+    "malformed_or_truncated_watch_line"
+  ],
+  "guard_semantics": "recipe_supplied_not_independently_validated",
+  "inputs": {
+    "recipe": {
+      "sha256": "5c7ee93b38e756bd1c62a8e17626faf9771174c192ecb86dbc454996186812eb",
+      "size_bytes": 1104
+    },
+    "report": {
+      "sha256": "eae55a858d8eb42bb96981a7927736260475470853d083858a71b082d2f790c0",
+      "size_bytes": 128177
+    },
+    "trace": {
+      "sha256": "a183ed2722b3e64120d6c3eea366943e0ca8ead381407c12a05453c2a580583b",
+      "size_bytes": 13209
+    }
+  },
+  "limitations": [
+    "Plain watch logs cannot prove completeness: missing whole lines, uncaptured writes, and a cleanly cut log may be undetectable.",
+    "Input hashes identify supplied bytes; ROM/config agreement and clock ranges do not authenticate the trace or prove the trace and report came from one run.",
+    "Writer kinds/labels are supplied by the recipe. Busy-reject observations and configured deadlines do not establish game semantics, CPU causality, or SA-1 suitability.",
+    "Watch PC is the advanced register PC at the write hook, not proof of completed instruction execution; the clock is sampled before this byte write completes.",
+    "Only complete probe intervals [start,end) enter deadline comparisons; this is not the full accepted-write-to-clear interval. Pre-start, post-end, and final partial observations remain explicit.",
+    "A reject at or after the end marker, including before a later guard clear, is excluded from that job actual_busy_count and retained outside its interval.",
+    "The guard address matches the exact raw CPU bus address. Mirrored aliases and adjacent high/sequence bytes are outside this one-byte recipe scope, after strict watch-line parsing.",
+    "Report sample_end is the last sampled VBlank boundary, not the execution endpoint. The recipe bounds permitted later clocks; the actual endpoint and final partial duration remain unknown."
+  ],
+  "sa1_potential": "unknown",
+  "schema": "yamabuki.guard-trace-observations",
+  "schema_version": 1,
+  "status": "rejected",
+  "trace_completeness": "unknown",
+  "trace_report_same_run": "not_proven_from_plain_logs"
+}

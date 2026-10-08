@@ -1,0 +1,4306 @@
+{
+  "causal_bottleneck": "unknown",
+  "disagreements": [],
+  "failed_conditions": [],
+  "guard_semantics": "recipe_supplied_not_independently_validated",
+  "inputs": {
+    "recipe": {
+      "sha256": "5c7ee93b38e756bd1c62a8e17626faf9771174c192ecb86dbc454996186812eb",
+      "size_bytes": 1104
+    },
+    "report": {
+      "sha256": "eae55a858d8eb42bb96981a7927736260475470853d083858a71b082d2f790c0",
+      "size_bytes": 128177
+    },
+    "trace": {
+      "sha256": "11ad2d1cb9fdf2b2bb1a9d8bb262ba742c2e62477217acedac6d1a416bc92dd9",
+      "size_bytes": 13068
+    }
+  },
+  "jobs": [
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2295324892
+      ],
+      "actual_busy_relative_master_clocks": [
+        332882
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6422,
+        "observed_master_clock": 2295324226,
+        "scheduled_master_clock": 2295324212
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -298976,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2295623188,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 5,
+          "master_clock": 2295324892,
+          "pc": "00824a",
+          "relative_master_clock": 332882,
+          "value": "01"
+        }
+      ],
+      "index": 0,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2295623188,
+      "sequence_at_end": 4205,
+      "sequence_at_start": 4204,
+      "start_master_clock": 2294992010
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2296039602
+      ],
+      "actual_busy_relative_master_clocks": [
+        339134
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6424,
+        "observed_master_clock": 2296038950,
+        "scheduled_master_clock": 2296038948
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -183116,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2296222064,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 10,
+          "master_clock": 2296039602,
+          "pc": "00824a",
+          "relative_master_clock": 339134,
+          "value": "01"
+        }
+      ],
+      "index": 1,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2296222064,
+      "sequence_at_end": 4206,
+      "sequence_at_start": 4205,
+      "start_master_clock": 2295700468
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2296754338
+      ],
+      "actual_busy_relative_master_clocks": [
+        322178
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6426,
+        "observed_master_clock": 2296753686,
+        "scheduled_master_clock": 2296753684
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -285600,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2297039284,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 15,
+          "master_clock": 2296754338,
+          "pc": "00824a",
+          "relative_master_clock": 322178,
+          "value": "01"
+        }
+      ],
+      "index": 2,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2297039284,
+      "sequence_at_end": 4207,
+      "sequence_at_start": 4206,
+      "start_master_clock": 2296432160
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2297469060
+      ],
+      "actual_busy_relative_master_clocks": [
+        339416
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6428,
+        "observed_master_clock": 2297468426,
+        "scheduled_master_clock": 2297468420
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -168702,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2297637122,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 20,
+          "master_clock": 2297469060,
+          "pc": "00824a",
+          "relative_master_clock": 339416,
+          "value": "01"
+        }
+      ],
+      "index": 3,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2297637122,
+      "sequence_at_end": 4208,
+      "sequence_at_start": 4207,
+      "start_master_clock": 2297129644
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2298183802
+      ],
+      "actual_busy_relative_master_clocks": [
+        331832
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6430,
+        "observed_master_clock": 2298183160,
+        "scheduled_master_clock": 2298183156
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -298906,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2298482062,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 25,
+          "master_clock": 2298183802,
+          "pc": "00824a",
+          "relative_master_clock": 331832,
+          "value": "01"
+        }
+      ],
+      "index": 4,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2298482062,
+      "sequence_at_end": 4209,
+      "sequence_at_start": 4208,
+      "start_master_clock": 2297851970
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2298898578
+      ],
+      "actual_busy_relative_master_clocks": [
+        339170
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6432,
+        "observed_master_clock": 2298897904,
+        "scheduled_master_clock": 2298897892
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -158896,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2299056788,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 30,
+          "master_clock": 2298898578,
+          "pc": "00824a",
+          "relative_master_clock": 339170,
+          "value": "01"
+        }
+      ],
+      "index": 5,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2299056788,
+      "sequence_at_end": 4210,
+      "sequence_at_start": 4209,
+      "start_master_clock": 2298559408
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2299613274
+      ],
+      "actual_busy_relative_master_clocks": [
+        332868
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6434,
+        "observed_master_clock": 2299612632,
+        "scheduled_master_clock": 2299612628
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -278116,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2299890744,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 35,
+          "master_clock": 2299613274,
+          "pc": "00824a",
+          "relative_master_clock": 332868,
+          "value": "01"
+        }
+      ],
+      "index": 6,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2299890744,
+      "sequence_at_end": 4211,
+      "sequence_at_start": 4210,
+      "start_master_clock": 2299280406
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2300328018
+      ],
+      "actual_busy_relative_master_clocks": [
+        339098
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6436,
+        "observed_master_clock": 2300327366,
+        "scheduled_master_clock": 2300327364
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -165424,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2300492788,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 40,
+          "master_clock": 2300328018,
+          "pc": "00824a",
+          "relative_master_clock": 339098,
+          "value": "01"
+        }
+      ],
+      "index": 7,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2300492788,
+      "sequence_at_end": 4212,
+      "sequence_at_start": 4211,
+      "start_master_clock": 2299988920
+    },
+    {
+      "actual_busy_count": 2,
+      "actual_busy_master_clocks": [
+        2301042784,
+        2301400132
+      ],
+      "actual_busy_relative_master_clocks": [
+        331834,
+        689182
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6438,
+        "observed_master_clock": 2301042142,
+        "scheduled_master_clock": 2301042100
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -391618,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2301433718,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 2,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 45,
+          "master_clock": 2301042784,
+          "pc": "00824a",
+          "relative_master_clock": 331834,
+          "value": "01"
+        },
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 46,
+          "master_clock": 2301400132,
+          "pc": "00824a",
+          "relative_master_clock": 689182,
+          "value": "01"
+        }
+      ],
+      "index": 8,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2301433718,
+      "sequence_at_end": 4213,
+      "sequence_at_start": 4212,
+      "start_master_clock": 2300710950
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2302114862
+      ],
+      "actual_busy_relative_master_clocks": [
+        335294
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6441,
+        "observed_master_clock": 2302114210,
+        "scheduled_master_clock": 2302114204
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -182044,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2302296248,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 51,
+          "master_clock": 2302114862,
+          "pc": "00824a",
+          "relative_master_clock": 335294,
+          "value": "01"
+        }
+      ],
+      "index": 9,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2302296248,
+      "sequence_at_end": 4214,
+      "sequence_at_start": 4213,
+      "start_master_clock": 2301779568
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2302829598
+      ],
+      "actual_busy_relative_master_clocks": [
+        323510
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6443,
+        "observed_master_clock": 2302828954,
+        "scheduled_master_clock": 2302828940
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -277782,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2303106722,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 56,
+          "master_clock": 2302829598,
+          "pc": "00824a",
+          "relative_master_clock": 323510,
+          "value": "01"
+        }
+      ],
+      "index": 10,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2303106722,
+      "sequence_at_end": 4215,
+      "sequence_at_start": 4214,
+      "start_master_clock": 2302506088
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2303544332
+      ],
+      "actual_busy_relative_master_clocks": [
+        340478
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6445,
+        "observed_master_clock": 2303543680,
+        "scheduled_master_clock": 2303543676
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -157656,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2303701332,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 61,
+          "master_clock": 2303544332,
+          "pc": "00824a",
+          "relative_master_clock": 340478,
+          "value": "01"
+        }
+      ],
+      "index": 11,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2303701332,
+      "sequence_at_end": 4216,
+      "sequence_at_start": 4215,
+      "start_master_clock": 2303203854
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2304259046
+      ],
+      "actual_busy_relative_master_clocks": [
+        331488
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6447,
+        "observed_master_clock": 2304258412,
+        "scheduled_master_clock": 2304258412
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -346718,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2304605130,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 66,
+          "master_clock": 2304259046,
+          "pc": "00824a",
+          "relative_master_clock": 331488,
+          "value": "01"
+        }
+      ],
+      "index": 12,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2304605130,
+      "sequence_at_end": 4217,
+      "sequence_at_start": 4216,
+      "start_master_clock": 2303927558
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2304973794
+      ],
+      "actual_busy_relative_master_clocks": [
+        338094
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6449,
+        "observed_master_clock": 2304973150,
+        "scheduled_master_clock": 2304973148
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -171574,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2305144722,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 71,
+          "master_clock": 2304973794,
+          "pc": "00824a",
+          "relative_master_clock": 338094,
+          "value": "01"
+        }
+      ],
+      "index": 13,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2305144722,
+      "sequence_at_end": 4218,
+      "sequence_at_start": 4217,
+      "start_master_clock": 2304635700
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2305688548
+      ],
+      "actual_busy_relative_master_clocks": [
+        331802
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6451,
+        "observed_master_clock": 2305687904,
+        "scheduled_master_clock": 2305687884
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -268640,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2305956524,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 76,
+          "master_clock": 2305688548,
+          "pc": "00824a",
+          "relative_master_clock": 331802,
+          "value": "01"
+        }
+      ],
+      "index": 14,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2305956524,
+      "sequence_at_end": 4219,
+      "sequence_at_start": 4218,
+      "start_master_clock": 2305356746
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2306403274
+      ],
+      "actual_busy_relative_master_clocks": [
+        340468
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6453,
+        "observed_master_clock": 2306402632,
+        "scheduled_master_clock": 2306402620
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -138640,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2306541260,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 81,
+          "master_clock": 2306403274,
+          "pc": "00824a",
+          "relative_master_clock": 340468,
+          "value": "01"
+        }
+      ],
+      "index": 15,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2306541260,
+      "sequence_at_end": 4220,
+      "sequence_at_start": 4219,
+      "start_master_clock": 2306062806
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2307118018
+      ],
+      "actual_busy_relative_master_clocks": [
+        332862
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6455,
+        "observed_master_clock": 2307117360,
+        "scheduled_master_clock": 2307117356
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -332738,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2307450094,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 86,
+          "master_clock": 2307118018,
+          "pc": "00824a",
+          "relative_master_clock": 332862,
+          "value": "01"
+        }
+      ],
+      "index": 16,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2307450094,
+      "sequence_at_end": 4221,
+      "sequence_at_start": 4220,
+      "start_master_clock": 2306785156
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2307832764
+      ],
+      "actual_busy_relative_master_clocks": [
+        337812
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6457,
+        "observed_master_clock": 2307832120,
+        "scheduled_master_clock": 2307832092
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -197968,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2308030060,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 91,
+          "master_clock": 2307832764,
+          "pc": "00824a",
+          "relative_master_clock": 337812,
+          "value": "01"
+        }
+      ],
+      "index": 17,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2308030060,
+      "sequence_at_end": 4222,
+      "sequence_at_start": 4221,
+      "start_master_clock": 2307494952
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2308547524
+      ],
+      "actual_busy_relative_master_clocks": [
+        322520
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6459,
+        "observed_master_clock": 2308546872,
+        "scheduled_master_clock": 2308546828
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -286024,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2308832852,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 96,
+          "master_clock": 2308547524,
+          "pc": "00824a",
+          "relative_master_clock": 322520,
+          "value": "01"
+        }
+      ],
+      "index": 18,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2308832852,
+      "sequence_at_end": 4223,
+      "sequence_at_start": 4222,
+      "start_master_clock": 2308225004
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2309262218
+      ],
+      "actual_busy_relative_master_clocks": [
+        339418
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6461,
+        "observed_master_clock": 2309261566,
+        "scheduled_master_clock": 2309261564
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -173568,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2309435132,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 101,
+          "master_clock": 2309262218,
+          "pc": "00824a",
+          "relative_master_clock": 339418,
+          "value": "01"
+        }
+      ],
+      "index": 19,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2309435132,
+      "sequence_at_end": 4224,
+      "sequence_at_start": 4223,
+      "start_master_clock": 2308922800
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2309976952
+      ],
+      "actual_busy_relative_master_clocks": [
+        332824
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6463,
+        "observed_master_clock": 2309976318,
+        "scheduled_master_clock": 2309976300
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -340680,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2310316980,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 106,
+          "master_clock": 2309976952,
+          "pc": "00824a",
+          "relative_master_clock": 332824,
+          "value": "01"
+        }
+      ],
+      "index": 20,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2310316980,
+      "sequence_at_end": 4225,
+      "sequence_at_start": 4224,
+      "start_master_clock": 2309644128
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2310691694
+      ],
+      "actual_busy_relative_master_clocks": [
+        339144
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6465,
+        "observed_master_clock": 2310691052,
+        "scheduled_master_clock": 2310691036
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -181260,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2310872296,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 111,
+          "master_clock": 2310691694,
+          "pc": "00824a",
+          "relative_master_clock": 339144,
+          "value": "01"
+        }
+      ],
+      "index": 21,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2310872296,
+      "sequence_at_end": 4226,
+      "sequence_at_start": 4225,
+      "start_master_clock": 2310352550
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2311406486
+      ],
+      "actual_busy_relative_master_clocks": [
+        331544
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6467,
+        "observed_master_clock": 2311405820,
+        "scheduled_master_clock": 2311405772
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -290042,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2311695814,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 116,
+          "master_clock": 2311406486,
+          "pc": "00824a",
+          "relative_master_clock": 331544,
+          "value": "01"
+        }
+      ],
+      "index": 22,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2311695814,
+      "sequence_at_end": 4227,
+      "sequence_at_start": 4226,
+      "start_master_clock": 2311074942
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2312121174
+      ],
+      "actual_busy_relative_master_clocks": [
+        339424
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6469,
+        "observed_master_clock": 2312120508,
+        "scheduled_master_clock": 2312120508
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -165012,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2312285520,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 121,
+          "master_clock": 2312121174,
+          "pc": "00824a",
+          "relative_master_clock": 339424,
+          "value": "01"
+        }
+      ],
+      "index": 23,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2312285520,
+      "sequence_at_end": 4228,
+      "sequence_at_start": 4227,
+      "start_master_clock": 2311781750
+    },
+    {
+      "actual_busy_count": 2,
+      "actual_busy_master_clocks": [
+        2312835926,
+        2313193310
+      ],
+      "actual_busy_relative_master_clocks": [
+        331846,
+        689230
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6471,
+        "observed_master_clock": 2312835274,
+        "scheduled_master_clock": 2312835244
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -378680,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2313213924,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 2,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 126,
+          "master_clock": 2312835926,
+          "pc": "00824a",
+          "relative_master_clock": 331846,
+          "value": "01"
+        },
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 127,
+          "master_clock": 2313193310,
+          "pc": "00824a",
+          "relative_master_clock": 689230,
+          "value": "01"
+        }
+      ],
+      "index": 24,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2313213924,
+      "sequence_at_end": 4229,
+      "sequence_at_start": 4228,
+      "start_master_clock": 2312504080
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2313908016
+      ],
+      "actual_busy_relative_master_clocks": [
+        337776
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6474,
+        "observed_master_clock": 2313907372,
+        "scheduled_master_clock": 2313907348
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -176114,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2314083462,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 132,
+          "master_clock": 2313908016,
+          "pc": "00824a",
+          "relative_master_clock": 337776,
+          "value": "01"
+        }
+      ],
+      "index": 25,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2314083462,
+      "sequence_at_end": 4230,
+      "sequence_at_start": 4229,
+      "start_master_clock": 2313570240
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2314622756
+      ],
+      "actual_busy_relative_master_clocks": [
+        323540
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6476,
+        "observed_master_clock": 2314622090,
+        "scheduled_master_clock": 2314622084
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -312442,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2314934526,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 137,
+          "master_clock": 2314622756,
+          "pc": "00824a",
+          "relative_master_clock": 323540,
+          "value": "01"
+        }
+      ],
+      "index": 26,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2314934526,
+      "sequence_at_end": 4231,
+      "sequence_at_start": 4230,
+      "start_master_clock": 2314299216
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2315337472
+      ],
+      "actual_busy_relative_master_clocks": [
+        339116
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6478,
+        "observed_master_clock": 2315336820,
+        "scheduled_master_clock": 2315336820
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -170030,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2315506850,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 142,
+          "master_clock": 2315337472,
+          "pc": "00824a",
+          "relative_master_clock": 339116,
+          "value": "01"
+        }
+      ],
+      "index": 27,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2315506850,
+      "sequence_at_end": 4232,
+      "sequence_at_start": 4231,
+      "start_master_clock": 2314998356
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2316052194
+      ],
+      "actual_busy_relative_master_clocks": [
+        331824
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6480,
+        "observed_master_clock": 2316051560,
+        "scheduled_master_clock": 2316051556
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -344606,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2316396162,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 147,
+          "master_clock": 2316052194,
+          "pc": "00824a",
+          "relative_master_clock": 331824,
+          "value": "01"
+        }
+      ],
+      "index": 28,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2316396162,
+      "sequence_at_end": 4233,
+      "sequence_at_start": 4232,
+      "start_master_clock": 2315720370
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2316766946
+      ],
+      "actual_busy_relative_master_clocks": [
+        338082
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6482,
+        "observed_master_clock": 2316766304,
+        "scheduled_master_clock": 2316766292
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -148080,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2316914372,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 152,
+          "master_clock": 2316766946,
+          "pc": "00824a",
+          "relative_master_clock": 338082,
+          "value": "01"
+        }
+      ],
+      "index": 29,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2316914372,
+      "sequence_at_end": 4234,
+      "sequence_at_start": 4233,
+      "start_master_clock": 2316428864
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2317481684
+      ],
+      "actual_busy_relative_master_clocks": [
+        332878
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6484,
+        "observed_master_clock": 2317481032,
+        "scheduled_master_clock": 2317481028
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -251122,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2317732150,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 157,
+          "master_clock": 2317481684,
+          "pc": "00824a",
+          "relative_master_clock": 332878,
+          "value": "01"
+        }
+      ],
+      "index": 30,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2317732150,
+      "sequence_at_end": 4235,
+      "sequence_at_start": 4234,
+      "start_master_clock": 2317148806
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2318196408
+      ],
+      "actual_busy_relative_master_clocks": [
+        340454
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6486,
+        "observed_master_clock": 2318195772,
+        "scheduled_master_clock": 2318195764
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -157148,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2318352912,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 162,
+          "master_clock": 2318196408,
+          "pc": "00824a",
+          "relative_master_clock": 340454,
+          "value": "01"
+        }
+      ],
+      "index": 31,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2318352912,
+      "sequence_at_end": 4236,
+      "sequence_at_start": 4235,
+      "start_master_clock": 2317855954
+    },
+    {
+      "actual_busy_count": 2,
+      "actual_busy_master_clocks": [
+        2318911182,
+        2319268560
+      ],
+      "actual_busy_relative_master_clocks": [
+        331524,
+        688902
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6488,
+        "observed_master_clock": 2318910540,
+        "scheduled_master_clock": 2318910500
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -363052,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2319273552,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 2,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 167,
+          "master_clock": 2318911182,
+          "pc": "00824a",
+          "relative_master_clock": 331524,
+          "value": "01"
+        },
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 168,
+          "master_clock": 2319268560,
+          "pc": "00824a",
+          "relative_master_clock": 688902,
+          "value": "01"
+        }
+      ],
+      "index": 32,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2319273552,
+      "sequence_at_end": 4237,
+      "sequence_at_start": 4236,
+      "start_master_clock": 2318579658
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2319983276
+      ],
+      "actual_busy_relative_master_clocks": [
+        338114
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6491,
+        "observed_master_clock": 2319982624,
+        "scheduled_master_clock": 2319982604
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -171116,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2320153720,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 173,
+          "master_clock": 2319983276,
+          "pc": "00824a",
+          "relative_master_clock": 338114,
+          "value": "01"
+        }
+      ],
+      "index": 33,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2320153720,
+      "sequence_at_end": 4238,
+      "sequence_at_start": 4237,
+      "start_master_clock": 2319645162
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2320698000
+      ],
+      "actual_busy_relative_master_clocks": [
+        322516
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6493,
+        "observed_master_clock": 2320697348,
+        "scheduled_master_clock": 2320697340
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -262584,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2320959924,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 178,
+          "master_clock": 2320698000,
+          "pc": "00824a",
+          "relative_master_clock": 322516,
+          "value": "01"
+        }
+      ],
+      "index": 34,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2320959924,
+      "sequence_at_end": 4239,
+      "sequence_at_start": 4238,
+      "start_master_clock": 2320375484
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2321412724
+      ],
+      "actual_busy_relative_master_clocks": [
+        340466
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6495,
+        "observed_master_clock": 2321412090,
+        "scheduled_master_clock": 2321412076
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -143732,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2321555808,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 183,
+          "master_clock": 2321412724,
+          "pc": "00824a",
+          "relative_master_clock": 340466,
+          "value": "01"
+        }
+      ],
+      "index": 35,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2321555808,
+      "sequence_at_end": 4240,
+      "sequence_at_start": 4239,
+      "start_master_clock": 2321072258
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2322127492
+      ],
+      "actual_busy_relative_master_clocks": [
+        332898
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6497,
+        "observed_master_clock": 2322126856,
+        "scheduled_master_clock": 2322126812
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -339658,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2322466470,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 188,
+          "master_clock": 2322127492,
+          "pc": "00824a",
+          "relative_master_clock": 332898,
+          "value": "01"
+        }
+      ],
+      "index": 36,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2322466470,
+      "sequence_at_end": 4241,
+      "sequence_at_start": 4240,
+      "start_master_clock": 2321794594
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2322842190
+      ],
+      "actual_busy_relative_master_clocks": [
+        337762
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6499,
+        "observed_master_clock": 2322841556,
+        "scheduled_master_clock": 2322841548
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -162500,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2323004048,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 193,
+          "master_clock": 2322842190,
+          "pc": "00824a",
+          "relative_master_clock": 337762,
+          "value": "01"
+        }
+      ],
+      "index": 37,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2323004048,
+      "sequence_at_end": 4242,
+      "sequence_at_start": 4241,
+      "start_master_clock": 2322504428
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2323556930
+      ],
+      "actual_busy_relative_master_clocks": [
+        331812
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6501,
+        "observed_master_clock": 2323556294,
+        "scheduled_master_clock": 2323556284
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -215330,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2323771614,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 198,
+          "master_clock": 2323556930,
+          "pc": "00824a",
+          "relative_master_clock": 331812,
+          "value": "01"
+        }
+      ],
+      "index": 38,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2323771614,
+      "sequence_at_end": 4243,
+      "sequence_at_start": 4242,
+      "start_master_clock": 2323225118
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2324271696
+      ],
+      "actual_busy_relative_master_clocks": [
+        339430
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6503,
+        "observed_master_clock": 2324271044,
+        "scheduled_master_clock": 2324271020
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -111084,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2324382104,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 203,
+          "master_clock": 2324271696,
+          "pc": "00824a",
+          "relative_master_clock": 339430,
+          "value": "01"
+        }
+      ],
+      "index": 39,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2324382104,
+      "sequence_at_end": 4244,
+      "sequence_at_start": 4243,
+      "start_master_clock": 2323932266
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2324986400
+      ],
+      "actual_busy_relative_master_clocks": [
+        332808
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6505,
+        "observed_master_clock": 2324985766,
+        "scheduled_master_clock": 2324985756
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -312012,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2325297768,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 208,
+          "master_clock": 2324986400,
+          "pc": "00824a",
+          "relative_master_clock": 332808,
+          "value": "01"
+        }
+      ],
+      "index": 40,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2325297768,
+      "sequence_at_end": 4245,
+      "sequence_at_start": 4244,
+      "start_master_clock": 2324653592
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2325701148
+      ],
+      "actual_busy_relative_master_clocks": [
+        336366
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6507,
+        "observed_master_clock": 2325700512,
+        "scheduled_master_clock": 2325700492
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -148482,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2325848974,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 213,
+          "master_clock": 2325701148,
+          "pc": "00824a",
+          "relative_master_clock": 336366,
+          "value": "01"
+        }
+      ],
+      "index": 41,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2325848974,
+      "sequence_at_end": 4246,
+      "sequence_at_start": 4245,
+      "start_master_clock": 2325364782
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2326415882
+      ],
+      "actual_busy_relative_master_clocks": [
+        322206
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6509,
+        "observed_master_clock": 2326415248,
+        "scheduled_master_clock": 2326415228
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -223090,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2326638318,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 218,
+          "master_clock": 2326415882,
+          "pc": "00824a",
+          "relative_master_clock": 322206,
+          "value": "01"
+        }
+      ],
+      "index": 42,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2326638318,
+      "sequence_at_end": 4247,
+      "sequence_at_start": 4246,
+      "start_master_clock": 2326093676
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2327130628
+      ],
+      "actual_busy_relative_master_clocks": [
+        339432
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6511,
+        "observed_master_clock": 2327129976,
+        "scheduled_master_clock": 2327129964
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -119578,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2327249542,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 223,
+          "master_clock": 2327130628,
+          "pc": "00824a",
+          "relative_master_clock": 339432,
+          "value": "01"
+        }
+      ],
+      "index": 43,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2327249542,
+      "sequence_at_end": 4248,
+      "sequence_at_start": 4247,
+      "start_master_clock": 2326791196
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2327845344
+      ],
+      "actual_busy_relative_master_clocks": [
+        331824
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6513,
+        "observed_master_clock": 2327844708,
+        "scheduled_master_clock": 2327844700
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -338734,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2328183434,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 228,
+          "master_clock": 2327845344,
+          "pc": "00824a",
+          "relative_master_clock": 331824,
+          "value": "01"
+        }
+      ],
+      "index": 44,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2328183434,
+      "sequence_at_end": 4249,
+      "sequence_at_start": 4248,
+      "start_master_clock": 2327513520
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2328560086
+      ],
+      "actual_busy_relative_master_clocks": [
+        339124
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6515,
+        "observed_master_clock": 2328559452,
+        "scheduled_master_clock": 2328559436
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -149412,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2328708848,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 233,
+          "master_clock": 2328560086,
+          "pc": "00824a",
+          "relative_master_clock": 339124,
+          "value": "01"
+        }
+      ],
+      "index": 45,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2328708848,
+      "sequence_at_end": 4250,
+      "sequence_at_start": 4249,
+      "start_master_clock": 2328220962
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2329274814
+      ],
+      "actual_busy_relative_master_clocks": [
+        332856
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6517,
+        "observed_master_clock": 2329274172,
+        "scheduled_master_clock": 2329274172
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -251492,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2329525664,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 238,
+          "master_clock": 2329274814,
+          "pc": "00824a",
+          "relative_master_clock": 332856,
+          "value": "01"
+        }
+      ],
+      "index": 46,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2329525664,
+      "sequence_at_end": 4251,
+      "sequence_at_start": 4250,
+      "start_master_clock": 2328941958
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2329989566
+      ],
+      "actual_busy_relative_master_clocks": [
+        339118
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6519,
+        "observed_master_clock": 2329988922,
+        "scheduled_master_clock": 2329988908
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -148940,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2330137848,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 243,
+          "master_clock": 2329989566,
+          "pc": "00824a",
+          "relative_master_clock": 339118,
+          "value": "01"
+        }
+      ],
+      "index": 47,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2330137848,
+      "sequence_at_end": 4252,
+      "sequence_at_start": 4251,
+      "start_master_clock": 2329650448
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2330704300
+      ],
+      "actual_busy_relative_master_clocks": [
+        331790
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6521,
+        "observed_master_clock": 2330703664,
+        "scheduled_master_clock": 2330703644
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -327386,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2331031030,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 248,
+          "master_clock": 2330704300,
+          "pc": "00824a",
+          "relative_master_clock": 331790,
+          "value": "01"
+        }
+      ],
+      "index": 48,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2331031030,
+      "sequence_at_end": 4253,
+      "sequence_at_start": 4252,
+      "start_master_clock": 2330372510
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2331419066
+      ],
+      "actual_busy_relative_master_clocks": [
+        338152
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6523,
+        "observed_master_clock": 2331418414,
+        "scheduled_master_clock": 2331418380
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -163034,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2331581414,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 253,
+          "master_clock": 2331419066,
+          "pc": "00824a",
+          "relative_master_clock": 338152,
+          "value": "01"
+        }
+      ],
+      "index": 49,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2331581414,
+      "sequence_at_end": 4254,
+      "sequence_at_start": 4253,
+      "start_master_clock": 2331080914
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2332133812
+      ],
+      "actual_busy_relative_master_clocks": [
+        323590
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6525,
+        "observed_master_clock": 2332133160,
+        "scheduled_master_clock": 2332133116
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -236368,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2332369484,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 258,
+          "master_clock": 2332133812,
+          "pc": "00824a",
+          "relative_master_clock": 323590,
+          "value": "01"
+        }
+      ],
+      "index": 50,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2332369484,
+      "sequence_at_end": 4255,
+      "sequence_at_start": 4254,
+      "start_master_clock": 2331810222
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2332848518
+      ],
+      "actual_busy_relative_master_clocks": [
+        340470
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6527,
+        "observed_master_clock": 2332847882,
+        "scheduled_master_clock": 2332847852
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -139290,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2332987142,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 263,
+          "master_clock": 2332848518,
+          "pc": "00824a",
+          "relative_master_clock": 340470,
+          "value": "01"
+        }
+      ],
+      "index": 51,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2332987142,
+      "sequence_at_end": 4256,
+      "sequence_at_start": 4255,
+      "start_master_clock": 2332508048
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2333563282
+      ],
+      "actual_busy_relative_master_clocks": [
+        331522
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6529,
+        "observed_master_clock": 2333562630,
+        "scheduled_master_clock": 2333562588
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -271586,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2333834174,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 268,
+          "master_clock": 2333563282,
+          "pc": "00824a",
+          "relative_master_clock": 331522,
+          "value": "01"
+        }
+      ],
+      "index": 52,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2333834174,
+      "sequence_at_end": 4257,
+      "sequence_at_start": 4256,
+      "start_master_clock": 2333231760
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2334277978
+      ],
+      "actual_busy_relative_master_clocks": [
+        338106
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6531,
+        "observed_master_clock": 2334277334,
+        "scheduled_master_clock": 2334277324
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -145776,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2334423100,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 273,
+          "master_clock": 2334277978,
+          "pc": "00824a",
+          "relative_master_clock": 338106,
+          "value": "01"
+        }
+      ],
+      "index": 53,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2334423100,
+      "sequence_at_end": 4258,
+      "sequence_at_start": 4257,
+      "start_master_clock": 2333939872
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2334992768
+      ],
+      "actual_busy_relative_master_clocks": [
+        331858
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6533,
+        "observed_master_clock": 2334992080,
+        "scheduled_master_clock": 2334992060
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -191842,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2335183902,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 278,
+          "master_clock": 2334992768,
+          "pc": "00824a",
+          "relative_master_clock": 331858,
+          "value": "01"
+        }
+      ],
+      "index": 54,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2335183902,
+      "sequence_at_end": 4259,
+      "sequence_at_start": 4258,
+      "start_master_clock": 2334660910
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2335707482
+      ],
+      "actual_busy_relative_master_clocks": [
+        340488
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6535,
+        "observed_master_clock": 2335706816,
+        "scheduled_master_clock": 2335706796
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -133110,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2335839906,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 283,
+          "master_clock": 2335707482,
+          "pc": "00824a",
+          "relative_master_clock": 340488,
+          "value": "01"
+        }
+      ],
+      "index": 55,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2335839906,
+      "sequence_at_end": 4260,
+      "sequence_at_start": 4259,
+      "start_master_clock": 2335366994
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2336422196
+      ],
+      "actual_busy_relative_master_clocks": [
+        332872
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6537,
+        "observed_master_clock": 2336421554,
+        "scheduled_master_clock": 2336421532
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -340200,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2336761732,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 288,
+          "master_clock": 2336422196,
+          "pc": "00824a",
+          "relative_master_clock": 332872,
+          "value": "01"
+        }
+      ],
+      "index": 56,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2336761732,
+      "sequence_at_end": 4261,
+      "sequence_at_start": 4260,
+      "start_master_clock": 2336089324
+    },
+    {
+      "actual_busy_count": 1,
+      "actual_busy_master_clocks": [
+        2337136934
+      ],
+      "actual_busy_relative_master_clocks": [
+        336410
+      ],
+      "complete": true,
+      "configured_deadline": {
+        "frame": 6539,
+        "observed_master_clock": 2337136282,
+        "scheduled_master_clock": 2337136268
+      },
+      "configured_deadline_agrees_with_busy_observation": true,
+      "configured_deadline_margin_master_cycles": -176032,
+      "configured_deadline_missed": true,
+      "configured_deadline_status": "completed_after_configured_deadline",
+      "end_master_clock": 2337312300,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 1,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [
+        {
+          "bus_address": "00003c",
+          "capture_region": "inside_sample_capture",
+          "kind": "busy_reject",
+          "label": "NMI rejects active or sync busy guard",
+          "line": 293,
+          "master_clock": 2337136934,
+          "pc": "00824a",
+          "relative_master_clock": 336410,
+          "value": "01"
+        }
+      ],
+      "index": 57,
+      "interval_scope": "complete_probe_[start,end)",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": 2337312300,
+      "sequence_at_end": 4262,
+      "sequence_at_start": 4261,
+      "start_master_clock": 2336800524
+    },
+    {
+      "actual_busy_count": 0,
+      "actual_busy_master_clocks": [],
+      "actual_busy_relative_master_clocks": [],
+      "complete": false,
+      "configured_deadline": null,
+      "configured_deadline_agrees_with_busy_observation": null,
+      "configured_deadline_margin_master_cycles": null,
+      "configured_deadline_missed": null,
+      "configured_deadline_status": "incomplete_job",
+      "end_master_clock": null,
+      "guard_event_counts": {
+        "accepted": 0,
+        "busy_reject": 0,
+        "clear": 0,
+        "intentional_sync": 0
+      },
+      "guard_events": [],
+      "index": 58,
+      "interval_scope": "incomplete_probe_start_through_supplied_trace",
+      "last_supplied_watch_master_clock": 2337529384,
+      "observed_window_end_master_clock": null,
+      "sequence_at_end": null,
+      "sequence_at_start": 4262,
+      "start_master_clock": 2337529200
+    }
+  ],
+  "limitations": [
+    "Plain watch logs cannot prove completeness: missing whole lines, uncaptured writes, and a cleanly cut log may be undetectable.",
+    "Input hashes identify supplied bytes; ROM/config agreement and clock ranges do not authenticate the trace or prove the trace and report came from one run.",
+    "Writer kinds/labels are supplied by the recipe. Busy-reject observations and configured deadlines do not establish game semantics, CPU causality, or SA-1 suitability.",
+    "Watch PC is the advanced register PC at the write hook, not proof of completed instruction execution; the clock is sampled before this byte write completes.",
+    "Only complete probe intervals [start,end) enter deadline comparisons; this is not the full accepted-write-to-clear interval. Pre-start, post-end, and final partial observations remain explicit.",
+    "A reject at or after the end marker, including before a later guard clear, is excluded from that job actual_busy_count and retained outside its interval.",
+    "The guard address matches the exact raw CPU bus address. Mirrored aliases and adjacent high/sequence bytes are outside this one-byte recipe scope, after strict watch-line parsing.",
+    "Report sample_end is the last sampled VBlank boundary, not the execution endpoint. The recipe bounds permitted later clocks; the actual endpoint and final partial duration remain unknown."
+  ],
+  "outside_job_events": [
+    {
+      "bus_address": "00003c",
+      "capture_region": "pre_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 1,
+      "master_clock": 2294766354,
+      "pc": "0082bc",
+      "region": "before_first_job",
+      "relative_to_capture_start": -200492,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 2,
+      "master_clock": 2294967516,
+      "pc": "008252",
+      "region": "before_first_job",
+      "relative_to_capture_start": 670,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 6,
+      "master_clock": 2295623204,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 656358,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 7,
+      "master_clock": 2295682250,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 715404,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 11,
+      "master_clock": 2296222080,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 1255234,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 12,
+      "master_clock": 2296396986,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 1430140,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 16,
+      "master_clock": 2297039300,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 2072454,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 17,
+      "master_clock": 2297111714,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 2144868,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 21,
+      "master_clock": 2297637138,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 2670292,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 22,
+      "master_clock": 2297826440,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 2859594,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 26,
+      "master_clock": 2298482078,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 3515232,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 27,
+      "master_clock": 2298541190,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 3574344,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 31,
+      "master_clock": 2299056804,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 4089958,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 32,
+      "master_clock": 2299255912,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 4289066,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 36,
+      "master_clock": 2299890760,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 4923914,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 37,
+      "master_clock": 2299970670,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 5003824,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 41,
+      "master_clock": 2300492804,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 5525958,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 42,
+      "master_clock": 2300685420,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 5718574,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 47,
+      "master_clock": 2301433734,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 6466888,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 48,
+      "master_clock": 2301757538,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 6790692,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 52,
+      "master_clock": 2302296264,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 7329418,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 53,
+      "master_clock": 2302472270,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 7505424,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 57,
+      "master_clock": 2303106738,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 8139892,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 58,
+      "master_clock": 2303186960,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 8220114,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 62,
+      "master_clock": 2303701348,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 8734502,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 63,
+      "master_clock": 2303901708,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 8934862,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 67,
+      "master_clock": 2304605146,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 9638300,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 68,
+      "master_clock": 2304616446,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 9649600,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 72,
+      "master_clock": 2305144738,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 10177892,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 73,
+      "master_clock": 2305331216,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 10364370,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 77,
+      "master_clock": 2305956540,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 10989694,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 78,
+      "master_clock": 2306045912,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 11079066,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 82,
+      "master_clock": 2306541276,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 11574430,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 83,
+      "master_clock": 2306760662,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 11793816,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 87,
+      "master_clock": 2307450110,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 12483264,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 88,
+      "master_clock": 2307475378,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 12508532,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 92,
+      "master_clock": 2308030076,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 13063230,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 93,
+      "master_clock": 2308190150,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 13223304,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 97,
+      "master_clock": 2308832868,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 13866022,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 98,
+      "master_clock": 2308904870,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 13938024,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 102,
+      "master_clock": 2309435148,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 14468302,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 103,
+      "master_clock": 2309619634,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 14652788,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 107,
+      "master_clock": 2310316996,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 15350150,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 108,
+      "master_clock": 2310334332,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 15367486,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 112,
+      "master_clock": 2310872312,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 15905466,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 113,
+      "master_clock": 2311049092,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 16082246,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 117,
+      "master_clock": 2311695830,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 16728984,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 118,
+      "master_clock": 2311763820,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 16796974,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 122,
+      "master_clock": 2312285536,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 17318690,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 123,
+      "master_clock": 2312478550,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 17511704,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 128,
+      "master_clock": 2313213940,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 18247094,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 129,
+      "master_clock": 2313550634,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 18583788,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 133,
+      "master_clock": 2314083478,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 19116632,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 134,
+      "master_clock": 2314265398,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 19298552,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 138,
+      "master_clock": 2314934542,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 19967696,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 139,
+      "master_clock": 2314980106,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 20013260,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 143,
+      "master_clock": 2315506866,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 20540020,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 144,
+      "master_clock": 2315694840,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 20727994,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 148,
+      "master_clock": 2316396178,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 21429332,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 149,
+      "master_clock": 2316409610,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 21442764,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 153,
+      "master_clock": 2316914388,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 21947542,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 154,
+      "master_clock": 2317124312,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 22157466,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 158,
+      "master_clock": 2317732166,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 22765320,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 159,
+      "master_clock": 2317839060,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 22872214,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 163,
+      "master_clock": 2318352928,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 23386082,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 164,
+      "master_clock": 2318553808,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 23586962,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 169,
+      "master_clock": 2319273568,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 24306722,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 170,
+      "master_clock": 2319625908,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 24659062,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 174,
+      "master_clock": 2320153736,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 25186890,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 175,
+      "master_clock": 2320340630,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 25373784,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 179,
+      "master_clock": 2320959940,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 25993094,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 180,
+      "master_clock": 2321055364,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 26088518,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 184,
+      "master_clock": 2321555824,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 26588978,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 185,
+      "master_clock": 2321770100,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 26803254,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 189,
+      "master_clock": 2322466486,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 27499640,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 190,
+      "master_clock": 2322484854,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 27518008,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 194,
+      "master_clock": 2323004064,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 28037218,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 195,
+      "master_clock": 2323199588,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 28232742,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 199,
+      "master_clock": 2323771630,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 28804784,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 200,
+      "master_clock": 2323914336,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 28947490,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 204,
+      "master_clock": 2324382120,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 29415274,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 205,
+      "master_clock": 2324629098,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 29662252,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 209,
+      "master_clock": 2325297784,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 30330938,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 210,
+      "master_clock": 2325343788,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 30376942,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 214,
+      "master_clock": 2325848990,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 30882144,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 215,
+      "master_clock": 2326058502,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 31091656,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 219,
+      "master_clock": 2326638334,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 31671488,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 220,
+      "master_clock": 2326773266,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 31806420,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 224,
+      "master_clock": 2327249558,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 32282712,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 225,
+      "master_clock": 2327487990,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 32521144,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 229,
+      "master_clock": 2328183450,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 33216604,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 230,
+      "master_clock": 2328202744,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 33235898,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 234,
+      "master_clock": 2328708864,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 33742018,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 235,
+      "master_clock": 2328917464,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 33950618,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 239,
+      "master_clock": 2329525680,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 34558834,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 240,
+      "master_clock": 2329632198,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 34665352,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 244,
+      "master_clock": 2330137864,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 35171018,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 245,
+      "master_clock": 2330346980,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 35380134,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 249,
+      "master_clock": 2331031046,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 36064200,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 250,
+      "master_clock": 2331061660,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 36094814,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 254,
+      "master_clock": 2331581430,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 36614584,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 255,
+      "master_clock": 2331776404,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 36809558,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 259,
+      "master_clock": 2332369500,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 37402654,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 260,
+      "master_clock": 2332491154,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 37524308,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 264,
+      "master_clock": 2332987158,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 38020312,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 265,
+      "master_clock": 2333205910,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 38239064,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 269,
+      "master_clock": 2333834190,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 38867344,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 270,
+      "master_clock": 2333920618,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 38953772,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 274,
+      "master_clock": 2334423116,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 39456270,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 275,
+      "master_clock": 2334635380,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 39668534,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 279,
+      "master_clock": 2335183918,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 40217072,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 280,
+      "master_clock": 2335350100,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 40383254,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 284,
+      "master_clock": 2335839922,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 40873076,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 285,
+      "master_clock": 2336064830,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 41097984,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 289,
+      "master_clock": 2336761748,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 41794902,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 290,
+      "master_clock": 2336779562,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 41812716,
+      "value": "01"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "inside_sample_capture",
+      "kind": "clear",
+      "label": "work tail clears busy guard",
+      "line": 294,
+      "master_clock": 2337312316,
+      "pc": "0082bc",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 42345470,
+      "value": "00"
+    },
+    {
+      "bus_address": "00003c",
+      "capture_region": "post_capture",
+      "kind": "accepted",
+      "label": "accepted NMI work",
+      "line": 295,
+      "master_clock": 2337494346,
+      "pc": "008252",
+      "region": "between_job_windows",
+      "relative_to_capture_start": 42527500,
+      "value": "01"
+    }
+  ],
+  "partials": {
+    "epoch_initial_partial_reported": false,
+    "final_guard_state": "unknown",
+    "final_incomplete_job_indices": [
+      58
+    ],
+    "final_unassigned_events": [],
+    "initial_guard_state": "unknown",
+    "initial_unassigned_events": [
+      {
+        "bus_address": "00003c",
+        "capture_region": "pre_capture",
+        "kind": "clear",
+        "label": "work tail clears busy guard",
+        "line": 1,
+        "master_clock": 2294766354,
+        "pc": "0082bc",
+        "region": "before_first_job",
+        "relative_to_capture_start": -200492,
+        "value": "00"
+      },
+      {
+        "bus_address": "00003c",
+        "capture_region": "inside_sample_capture",
+        "kind": "accepted",
+        "label": "accepted NMI work",
+        "line": 2,
+        "master_clock": 2294967516,
+        "pc": "008252",
+        "region": "before_first_job",
+        "relative_to_capture_start": 670,
+        "value": "01"
+      }
+    ]
+  },
+  "sa1_potential": "unknown",
+  "schema": "yamabuki.guard-trace-observations",
+  "schema_version": 1,
+  "source_binding": {
+    "binding_scope": "recipe-to-report; trace has no embedded ROM/run identity",
+    "declared_time_envelope": {
+      "actual_execution_end_master_clock": null,
+      "end_master_clock_inclusive": 2337851064,
+      "max_post_capture_master_cycles": 357368,
+      "sample_end_master_clock": 2337493696,
+      "start_master_clock": 2294659996
+    },
+    "expected_work_probe_config": {
+      "end_pc": 33466,
+      "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+      "max_jobs": 128,
+      "result_bytes": 160,
+      "result_wram_offset": 50,
+      "schema_version": 1,
+      "sequence_u16_offset": 8,
+      "start_pc": 33436
+    },
+    "guard_bus_address": "00003c",
+    "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "probe_pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+    "report_probe_recipe_sha256": "d65d5b5541ab9508c4ddf9a4ed2683c38d03c35a98cd56828100d93e3a8937bb",
+    "report_rom_and_config_match": true,
+    "watch_pc_observation_boundary": "advanced_pc_at_write_hook",
+    "writers": [
+      {
+        "kind": "accepted",
+        "label": "accepted NMI work",
+        "pc": "008252",
+        "value": "01"
+      },
+      {
+        "kind": "busy_reject",
+        "label": "NMI rejects active or sync busy guard",
+        "pc": "00824a",
+        "value": "01"
+      },
+      {
+        "kind": "clear",
+        "label": "work tail clears busy guard",
+        "pc": "0082bc",
+        "value": "00"
+      },
+      {
+        "kind": "intentional_sync",
+        "label": "intentional wait for NMI normalization",
+        "pc": "0086da",
+        "value": "80"
+      }
+    ]
+  },
+  "status": "observed",
+  "summary": {
+    "busy_events_in_complete_jobs": 61,
+    "busy_events_in_incomplete_jobs": 0,
+    "comparable_jobs": 58,
+    "complete_jobs": 58,
+    "complete_jobs_with_observed_busy": 58,
+    "configured_deadline_agreements": 58,
+    "configured_deadline_disagreements": 0,
+    "first_watch_master_clock": 2294766354,
+    "guard_event_counts": {
+      "accepted": 59,
+      "busy_reject": 61,
+      "clear": 59,
+      "intentional_sync": 0
+    },
+    "guard_events": 179,
+    "ignored_nonwatch_lines": 0,
+    "incomplete_jobs": 1,
+    "last_watch_master_clock": 2337529384,
+    "other_address_watch_events": 118,
+    "outside_job_event_counts": {
+      "accepted": 59,
+      "busy_reject": 0,
+      "clear": 59,
+      "intentional_sync": 0
+    },
+    "outside_job_events": 118,
+    "post_capture_guard_events": 1,
+    "watch_events": 297
+  },
+  "trace_completeness": "unknown",
+  "trace_report_same_run": "not_proven_from_plain_logs"
+}

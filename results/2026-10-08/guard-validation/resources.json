@@ -1,0 +1,198 @@
+[
+  {
+    "label": "gradius-bubble-semantics-separated-6",
+    "returncode": 0,
+    "elapsed_seconds": 0.441,
+    "max_child_rss_kib_upper_bound": 17620,
+    "memory_available_kib_before": 6332160,
+    "memory_available_kib_after": 6329244,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "gradius-bubble-semantics-separated-120",
+    "returncode": 0,
+    "elapsed_seconds": 2.922,
+    "max_child_rss_kib_upper_bound": 17572,
+    "memory_available_kib_before": 6323708,
+    "memory_available_kib_after": 6324224,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "guard-cli-tests",
+    "returncode": 0,
+    "elapsed_seconds": 8.097,
+    "max_child_rss_kib_upper_bound": 247004,
+    "memory_available_kib_before": 6333444,
+    "memory_available_kib_after": 6187888,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "guard-headless-build",
+    "returncode": 0,
+    "elapsed_seconds": 4.875,
+    "max_child_rss_kib_upper_bound": 206964,
+    "memory_available_kib_before": 6313744,
+    "memory_available_kib_after": 6202892,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "guard-anchored-1x",
+    "returncode": 0,
+    "elapsed_seconds": 3.686,
+    "max_child_rss_kib_upper_bound": 20532,
+    "memory_available_kib_before": 6340060,
+    "memory_available_kib_after": 6334504,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "guard-anchored-2x",
+    "returncode": 0,
+    "elapsed_seconds": 4.148,
+    "max_child_rss_kib_upper_bound": 20532,
+    "memory_available_kib_before": 6336160,
+    "memory_available_kib_after": 6323176,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "guard-checker-unit-tests",
+    "returncode": 0,
+    "elapsed_seconds": 0.162,
+    "max_child_rss_kib_upper_bound": 15104,
+    "memory_available_kib_before": 6335228,
+    "memory_available_kib_after": 6329272,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "guard-checker-real-1x",
+    "returncode": 0,
+    "elapsed_seconds": 0.06,
+    "max_child_rss_kib_upper_bound": 12800,
+    "memory_available_kib_before": 6345016,
+    "memory_available_kib_after": 6336468,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "guard-checker-real-2x",
+    "returncode": 0,
+    "elapsed_seconds": 0.063,
+    "max_child_rss_kib_upper_bound": 13192,
+    "memory_available_kib_before": 6339648,
+    "memory_available_kib_after": 6339200,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "guard-checker-reject-merged-log",
+    "returncode": 2,
+    "elapsed_seconds": 0.062,
+    "max_child_rss_kib_upper_bound": 12160,
+    "memory_available_kib_before": 6347456,
+    "memory_available_kib_after": 6341300,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "gradius-bubble-routine-footprint",
+    "returncode": 0,
+    "elapsed_seconds": 3.515,
+    "max_child_rss_kib_upper_bound": 37292,
+    "memory_available_kib_before": 6318700,
+    "memory_available_kib_after": 6308404,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "gradius-bubble-oam-call-probe",
+    "returncode": 0,
+    "elapsed_seconds": 3.859,
+    "max_child_rss_kib_upper_bound": 20532,
+    "memory_available_kib_before": 6333936,
+    "memory_available_kib_after": 6322108,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "candidate-partition-unit-tests-v2",
+    "returncode": 0,
+    "elapsed_seconds": 0.197,
+    "max_child_rss_kib_upper_bound": 23040,
+    "memory_available_kib_before": 6351836,
+    "memory_available_kib_after": 6326756,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  {
+    "label": "candidate-partition-real-v2",
+    "returncode": 0,
+    "elapsed_seconds": 0.079,
+    "max_child_rss_kib_upper_bound": 13440,
+    "memory_available_kib_before": 6350624,
+    "memory_available_kib_after": 6341500,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  }
+]
