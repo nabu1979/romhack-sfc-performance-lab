@@ -1,10 +1,10 @@
 {
   "schema": "sfc-private-input-intake-v1",
   "checked_utc_date": "2026-10-08",
-  "research_repo_commit": "bc344d09422cccd180707fbf064861e3404eca6c",
+  "research_repo_commit": "5d6573a02ef69bfd7da4582f969b6178a7e5566d",
   "governance_reference_commit": "66539d563b62300f54733e90c75c0573b6c798ba",
   "yamabuki_upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
-  "scope": "static identification only; no emulator or ROM execution",
+  "scope": "static identification of four private inputs; gameplay experiments are recorded separately",
   "inputs": [
     {
       "archive": "Chou Makai-Mura (J).zip",
@@ -101,13 +101,112 @@
         }
       ],
       "source_modified_time": "2026-10-08T12:51:36.561Z"
+    },
+    {
+      "archive": "Contra Spirits (Japan).zip",
+      "archive_size": 758597,
+      "archive_sha256": "21777db3392ee49786a40f92605a6e2ca01bce7a12f10c04dc7c0afcfd5c6269",
+      "members": [
+        {
+          "name": "Contra Spirits (Japan).sfc",
+          "size": 1048576,
+          "sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+          "zip_crc32": "b8cfe377",
+          "copier_header_size": 0,
+          "normalized_size": 1048576,
+          "normalized_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+          "normalized_sha1": "78cf6d00f1147be6dd4e8053c8143d39b24a97b3",
+          "normalized_crc32": "b8cfe377",
+          "internal_header": {
+            "offset": "0x7fc0",
+            "title": "CONTRA SPIRITS",
+            "map_mode": "0x20",
+            "cartridge_type": "0x0",
+            "rom_size_code": 10,
+            "ram_size_code": 0,
+            "region": 0,
+            "revision": 0,
+            "checksum": "0x9ea9",
+            "checksum_complement": "0x6156",
+            "checksum_complement_valid": true,
+            "full_rom_sum16": "0x9ea9",
+            "full_rom_sum_matches_header": true
+          },
+          "archive_crc_verification": "passed Python zipfile read CRC verification",
+          "revision_interpretation": "Header revision byte is 0; no external known-good-dump database comparison has been performed.",
+          "loaded_rom_padding_bytes": 0
+        }
+      ],
+      "source_modified_time": "2026-10-08T13:02:10.557Z"
+    },
+    {
+      "archive": "Akumajou Dracula (Japan).zip",
+      "archive_size": 846883,
+      "archive_sha256": "6c922010cfbe9850df13afe91bebbf8615a358ecc353023d7bab8f876ed31392",
+      "members": [
+        {
+          "name": "Akumajou Dracula (Japan).sfc",
+          "size": 1048576,
+          "sha256": "3cb1bb56e18ccea0edf6fbe3b52868272ab47bae3665506a5c055808d282225b",
+          "zip_crc32": "eda59a2a",
+          "copier_header_size": 0,
+          "normalized_size": 1048576,
+          "normalized_sha256": "3cb1bb56e18ccea0edf6fbe3b52868272ab47bae3665506a5c055808d282225b",
+          "normalized_sha1": "9df4028bc19ee63de884c26921135c721c882e34",
+          "normalized_crc32": "eda59a2a",
+          "internal_header": {
+            "offset": "0x7fc0",
+            "title": "AKUMAJO DRACULA",
+            "map_mode": "0x20",
+            "cartridge_type": "0x0",
+            "rom_size_code": 10,
+            "ram_size_code": 0,
+            "region": 0,
+            "revision": 0,
+            "checksum": "0x9324",
+            "checksum_complement": "0x6cdb",
+            "checksum_complement_valid": true,
+            "full_rom_sum16": "0x9324",
+            "full_rom_sum_matches_header": true
+          },
+          "archive_crc_verification": "passed Python zipfile read CRC verification",
+          "revision_interpretation": "Header revision byte is 0; no external known-good-dump database comparison has been performed.",
+          "loaded_rom_padding_bytes": 0
+        }
+      ],
+      "source_modified_time": "2026-10-08T13:02:10.442Z"
     }
   ],
-  "scene_supplied": false,
+  "scene_supplied": true,
   "save_state_supplied": false,
   "input_movie_supplied": false,
   "description_supplied": false,
   "real_game_cause": "unknown",
   "sa1_potential": "unknown",
-  "input_source": "User-provided private Drive folder; retrieval procedure is documented in README.md."
+  "input_source": "User-provided private Drive folder; retrieval procedure is documented in README.md.",
+  "scene_description_source": "User observation received 2026-10-08; supplied in conversation, not in archives",
+  "archive_contains_scene_description": false,
+  "requested_scenes": [
+    {
+      "title": "Gradius III (Japan)",
+      "user_observation": "Frequent slowdown while shooting with full power; particularly stage2 dense bubbles.",
+      "priority_for_first_case": true,
+      "observation_status": "user_reported_hypothesis_not_measurement"
+    },
+    {
+      "title": "Chou Makai-Mura (Japan)",
+      "user_observation": "Slowdown with dense enemies, large sprites, or background effects.",
+      "observation_status": "user_reported_hypothesis_not_measurement"
+    },
+    {
+      "title": "Akumajou Dracula (Japan)",
+      "user_observation": "Specific heavy scenes including the waterside boss fight and rotating passage.",
+      "observation_status": "user_reported_hypothesis_not_measurement"
+    },
+    {
+      "title": "Contra Spirits (Japan)",
+      "user_observation": "Some slowdown during elaborate effects, with comparatively low frequency.",
+      "observation_status": "user_reported_hypothesis_not_measurement"
+    }
+  ]
 }

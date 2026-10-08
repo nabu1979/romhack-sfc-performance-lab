@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "accuracy": "fast",
+  "region": "ntsc",
+  "frames": 1560,
+  "holds": [
+    {
+      "start": 240,
+      "end": 243,
+      "port0": 4096,
+      "port1": 0
+    },
+    {
+      "start": 500,
+      "end": 503,
+      "port0": 4096,
+      "port1": 0
+    },
+    {
+      "start": 610,
+      "end": 613,
+      "port0": 4096,
+      "port1": 0
+    },
+    {
+      "start": 970,
+      "end": 973,
+      "port0": 128,
+      "port1": 0
+    },
+    {
+      "start": 1090,
+      "end": 1093,
+      "port0": 128,
+      "port1": 0
+    },
+    {
+      "start": 1380,
+      "end": 1383,
+      "port0": 4096,
+      "port1": 0
+    },
+    {
+      "start": 1392,
+      "end": 1395,
+      "port0": 2048,
+      "port1": 0
+    },
+    {
+      "start": 1400,
+      "end": 1403,
+      "port0": 2048,
+      "port1": 0
+    },
+    {
+      "start": 1408,
+      "end": 1411,
+      "port0": 1024,
+      "port1": 0
+    },
+    {
+      "start": 1416,
+      "end": 1419,
+      "port0": 1024,
+      "port1": 0
+    },
+    {
+      "start": 1424,
+      "end": 1427,
+      "port0": 32,
+      "port1": 0
+    },
+    {
+      "start": 1432,
+      "end": 1435,
+      "port0": 16,
+      "port1": 0
+    },
+    {
+      "start": 1440,
+      "end": 1443,
+      "port0": 32,
+      "port1": 0
+    },
+    {
+      "start": 1448,
+      "end": 1451,
+      "port0": 16,
+      "port1": 0
+    },
+    {
+      "start": 1456,
+      "end": 1459,
+      "port0": 32768,
+      "port1": 0
+    },
+    {
+      "start": 1464,
+      "end": 1467,
+      "port0": 128,
+      "port1": 0
+    },
+    {
+      "start": 1480,
+      "end": 1483,
+      "port0": 4096,
+      "port1": 0
+    },
+    {
+      "start": 1500,
+      "end": 1560,
+      "port0": 32768,
+      "port1": 0
+    }
+  ]
+}

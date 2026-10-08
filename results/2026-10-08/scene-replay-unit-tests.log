@@ -1,0 +1,17 @@
+test_collect_and_bytewise_comparison (test_check_scene_replay.CheckerTests.test_collect_and_bytewise_comparison) ... ok
+test_duplicate_and_nonfinite_json (test_check_scene_replay.CheckerTests.test_duplicate_and_nonfinite_json) ... ok
+test_exact_ymv_headers_and_anchor_position (test_check_scene_replay.CheckerTests.test_exact_ymv_headers_and_anchor_position) ... ok
+test_existing_output_is_never_reused (test_check_scene_replay.CheckerTests.test_existing_output_is_never_reused) ... ok
+test_invalid_recipes (test_check_scene_replay.CheckerTests.test_invalid_recipes) ... ok
+test_missing_verification_or_wrong_audio (test_check_scene_replay.CheckerTests.test_missing_verification_or_wrong_audio) ... ok
+test_overlapping_or_unbounded_holds (test_check_scene_replay.CheckerTests.test_overlapping_or_unbounded_holds) ... ok
+test_ppu_truncation_and_missing_hdma (test_check_scene_replay.CheckerTests.test_ppu_truncation_and_missing_hdma) ... ok
+test_process_failure_and_timeout_fail_closed (test_check_scene_replay.CheckerTests.test_process_failure_and_timeout_fail_closed) ... ok
+test_recipe_modes (test_check_scene_replay.CheckerTests.test_recipe_modes) ... ok
+test_state_validation (test_check_scene_replay.CheckerTests.test_state_validation) ... ok
+test_truncated_or_missing_artifacts (test_check_scene_replay.CheckerTests.test_truncated_or_missing_artifacts) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.095s
+
+OK
