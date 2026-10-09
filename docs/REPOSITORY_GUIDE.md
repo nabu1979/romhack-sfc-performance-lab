@@ -68,3 +68,12 @@ A1とA1-repeatの同じ内容、空ログ、前後の同一hashは、反復一�
 ## 今後の保存先
 
 新しい共通機能は `tools/`、設定は `recipes/`、対応説明は `docs/` に置き、保存結果は `results/<日付>/<実験名>/` にまとめる。独立した保存パッケージが必要な場合のみ `checkpoints/<名前>/` を使い、現役コピーとの関係をここに一度案内する。READMEへ全経緯を積み上げず、現状はROADMAP、証拠は各資料、経緯は履歴へ分ける。
+
+## 常駐状態と再利用できる受渡しの追加検証
+
+- [値の寿命・具体的配置・残るABI](SA1_RESIDENT_CONTRACT_2026-10-09.md)
+- [0013 private ordered trace差分](../patches/0013-private-live-contract-observer.patch)
+- [再現用コードと手順](../experiments/sa1-resident/README.md)
+- [集計とmanifest](../results/2026-10-09/sa1-resident/manifest.json)
+
+raw traceには値が含まれるためrepoへ入れない。観測した二つのgame jobと、それぞれの形だけを使った自作SA-1試験を区別する。旧recipe名を参照していたbudget regression testは実在する3 recipeへ修正し、118 testsを通した。

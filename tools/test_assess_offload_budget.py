@@ -380,19 +380,19 @@ class ValidatedArtifactRegression(unittest.TestCase):
     def test_bound_example_recipes(self):
         raw = budget.read_bounded(ARTIFACT, budget.COMPARISON_LIMIT)
         recipes = Path(__file__).resolve().parents[1] / 'recipes'
-        for name in ('all-costs-unknown', 'optimistic-zero-replacement', 'illustrative-cost-interval'):
+        for name in ('gradius3-jp-offload-costs-unknown', 'gradius3-jp-offload-zero-scenario', 'gradius3-jp-offload-illustrative-range'):
             with self.subTest(recipe=name):
                 result = budget.assess(raw, expected_comparison_sha256=ARTIFACT_SHA,
                     recipe_raw=budget.read_bounded(recipes / (name + '.json'), budget.RECIPE_LIMIT))
                 self.assertEqual(result['status'], 'assessed', result)
                 self.assertEqual(result['sa1_potential'], 'unknown')
-                if name == 'all-costs-unknown':
+                if name == 'gradius3-jp-offload-costs-unknown':
                     self.assertEqual(result['conditional_classification_counts'], {'unknown_missing_costs': 58})
-                if name == 'optimistic-zero-replacement':
+                if name == 'gradius3-jp-offload-zero-scenario':
                     self.assertEqual(result['conditional_classification_counts'], {
                         'within_configured_deadline_at_frozen_A1_start': 30,
                         'exceeds_configured_deadline_at_frozen_A1_start': 28})
-                if name == 'illustrative-cost-interval':
+                if name == 'gradius3-jp-offload-illustrative-range':
                     self.assertNotIn('within_configured_deadline_at_frozen_A1_start',
                                      result['conditional_classification_counts'])
 

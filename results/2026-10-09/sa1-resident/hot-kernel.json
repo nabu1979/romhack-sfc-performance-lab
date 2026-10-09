@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "start": "00ed71",
+  "end_inclusive": "00edb4",
+  "source_bytes": 68,
+  "entries": [
+    "00ed71",
+    "00ed7e"
+  ],
+  "native_16bit_instructions": 34,
+  "relative_branches": [
+    {
+      "at": "00ed73",
+      "target": "00ed7e"
+    },
+    {
+      "at": "00ed7c",
+      "target": "00ed88"
+    },
+    {
+      "at": "00ed95",
+      "target": "00ed9b"
+    },
+    {
+      "at": "00ed9d",
+      "target": "00edb4"
+    },
+    {
+      "at": "00edac",
+      "target": "00edb2"
+    }
+  ],
+  "branches_stay_within_inspected_kernel": true,
+  "complete_sampled_calls": [
+    {
+      "wide_call_index": 1,
+      "observed_return_count": 210,
+      "instructions": 4053,
+      "original_cpu_master_cycles": 121670
+    },
+    {
+      "wide_call_index": 2,
+      "observed_return_count": 0,
+      "instructions": 0,
+      "original_cpu_master_cycles": 0
+    }
+  ],
+  "relocation_status": "not implemented; indexed WRAM operands must be changed; register/flag and return ABI not validated on SA1",
+  "game_bytes_published": false
+}

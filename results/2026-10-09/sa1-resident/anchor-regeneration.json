@@ -1,0 +1,79 @@
+[
+  {
+    "id": "menu-600",
+    "state_sha256": "7f18912ecda2c799bb34a37c9b8ed53a73d21a14ad3fb3ac54d0b6047e1949d3",
+    "state_bytes": 668940,
+    "movie_sha256": "611c4211dd0cb8d030e0a83a2cedb91e80ef43edd006607a7554d130a62487a9",
+    "canonical_state_matches": true
+  },
+  {
+    "id": "stage-two-early-setup",
+    "state_sha256": "971dbdded8441569bdba5c708534bec172edd0a7ddb66779f9d03beba7dda53b",
+    "state_bytes": 668940,
+    "movie_sha256": "5b83dc1332296597922746d1b441e5474153123cb0de8deb19ea37aa88fcb7b8",
+    "canonical_state_matches": true
+  },
+  {
+    "id": "stage-two-correct-powerup",
+    "state_sha256": "bb519c6fea5194a31a4a76f259b38d5ec90feb3b569dd1485dd59a5508ed53ad",
+    "state_bytes": 668940,
+    "movie_sha256": "14db6d731363ef8fa1b8ff8b88b4b4e9ea97aecc79a77ab51b77cbcc8065b7b7",
+    "canonical_state_matches": true
+  },
+  {
+    "id": "invincible-stage-two-a",
+    "state_sha256": "05e69422e5c4cd17faea59788c8d3ccaed47e5a64300d007f310e14e1d945e22",
+    "state_bytes": 668940,
+    "movie_sha256": "87edb8cbf3ecb9e8024274aa9bb1514fc934eacb4df35266f78e3dbfaa8408eb",
+    "canonical_state_matches": true
+  },
+  {
+    "id": "invincible-stage-two-b",
+    "state_sha256": "4b8e855d5ec05611ada89ed10d054c97314b823827feeb61d77bdadfffb426c3",
+    "state_bytes": 668940,
+    "movie_sha256": "9471aa014f604d2f395ea8f65e63ead48658bb6436f807317451846826b57d89",
+    "canonical_state_matches": true
+  },
+  {
+    "id": "invincible-stage-two-c",
+    "state_sha256": "3dc30b094767da37abe7517d4c3f7db10944b6149d0633e91e7e49658ab608df",
+    "state_bytes": 668940,
+    "movie_sha256": "37cbdf6565e34b285a24544b45c960ec7a85471898d50b10e15bf01cfc56442d",
+    "canonical_state_matches": true
+  },
+  {
+    "id": "invincible-stage-two-d",
+    "state_sha256": "b4dc86ba6e37fc92c0fe91e1887cb97c349cd06ff680e340cc505cbcfaff1303",
+    "state_bytes": 668940,
+    "movie_sha256": "ba98c7abee7acf724cdfaf106bc724665f3e2c24cbcbfce701b007db8784f0a6",
+    "canonical_state_matches": true
+  },
+  {
+    "id": "invincible-stage-two-e",
+    "state_sha256": "14d5c5bd145fd7a0c81c5e7ef4a584ad6c07772af836f93544f2aa96afbb01bf",
+    "state_bytes": 668940,
+    "movie_sha256": "f9faf85950da827b542ebc6f296ec1f8901d727a1e8f4693e90fb2b83461e1e5",
+    "canonical_state_matches": true
+  },
+  {
+    "id": "bubble-cheats-off-120",
+    "state_sha256": "cfe61908a9fb9fe8db52d41f75e560b4a473058ffba339c9bcda5331544e7d93",
+    "state_bytes": 668940,
+    "movie_sha256": "8b02b7c6b24e7a2ce3899172239f788651ed18475d2befa33a099007b8f08643",
+    "canonical_state_matches": true
+  },
+  {
+    "id": "bubble-clear-residual",
+    "state_sha256": "0eb95301e4fa037b45ce453ca95d3c241b3d43c5fb4faf1666f4287abdf3de68",
+    "state_bytes": 668940,
+    "movie_sha256": "85397491d34136e91a03e4e6c6df77592a1e4483ad4f2de82d3260a9b57fd0e7",
+    "canonical_state_matches": true
+  },
+  {
+    "id": "bubble-cleared-120",
+    "state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+    "state_bytes": 668940,
+    "movie_sha256": "ccd42c8d596162aa4a3714bb71148e4b9e36d10591c922cf498b2e67fc28b12b",
+    "canonical_state_matches": true
+  }
+]

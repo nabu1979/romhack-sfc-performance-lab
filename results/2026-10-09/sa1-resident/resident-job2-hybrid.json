@@ -1,0 +1,458 @@
+[
+  {
+    "name": "resident-job2-hybrid-bw-only",
+    "input_bytes": 8,
+    "input_shape": "second sampled job outside-produced liveins; resident initialization assumed",
+    "output_shape": "second sampled job",
+    "small_copy_strategy": "CPU long words",
+    "input_spans": [
+      [
+        32,
+        33
+      ],
+      [
+        40,
+        41
+      ],
+      [
+        78,
+        81
+      ]
+    ],
+    "output_bytes": 634,
+    "output_spans": [
+      [
+        48,
+        49
+      ],
+      [
+        78,
+        79
+      ],
+      [
+        120,
+        121
+      ],
+      [
+        534,
+        535
+      ],
+      [
+        4736,
+        4737
+      ],
+      [
+        4760,
+        4761
+      ],
+      [
+        4800,
+        4801
+      ],
+      [
+        4824,
+        4825
+      ],
+      [
+        7814,
+        7814
+      ],
+      [
+        8976,
+        8977
+      ],
+      [
+        10240,
+        10250
+      ],
+      [
+        11264,
+        11323
+      ],
+      [
+        15360,
+        15903
+      ]
+    ],
+    "iram_roundtrip_bytes_each_way": 0,
+    "computation": "absent; synthetic resident state preinitialized; prior game outputs only define address spans",
+    "handoff_mc": 8866,
+    "hypothetical_2x_remainder_mc": 4821,
+    "assertions_pass": true,
+    "whole_wram_non_output_equals_marker1": true,
+    "variants": [
+      {
+        "variant": "on1",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              9630
+            ],
+            [
+              255,
+              9676
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 1406,
+          "sa1_end": 1418
+        },
+        "handoff_mc": 8866,
+        "memory_sha256": "abe0213dd41fc35324862854829be49eede255a3b8f2ad81a583169e9d84c93d",
+        "full_state_sha256": "40ade3ac50789e16ad78b42357d741f9b6076c90b3fa091c9bb3c54442d23065",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-final-on1.bin",
+            "layout-rom"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 1.2571581780002816,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147352,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              9630
+            ],
+            [
+              255,
+              9676
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "handoff_mc": 8866,
+        "memory_sha256": "abe0213dd41fc35324862854829be49eede255a3b8f2ad81a583169e9d84c93d",
+        "full_state_sha256": "40ade3ac50789e16ad78b42357d741f9b6076c90b3fa091c9bb3c54442d23065",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-final-off.bin",
+            "layout-rom",
+            "observer-off"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.7235187209998912,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147416,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              9630
+            ],
+            [
+              255,
+              9676
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 1406,
+          "sa1_end": 1418
+        },
+        "handoff_mc": 8866,
+        "memory_sha256": "abe0213dd41fc35324862854829be49eede255a3b8f2ad81a583169e9d84c93d",
+        "full_state_sha256": "40ade3ac50789e16ad78b42357d741f9b6076c90b3fa091c9bb3c54442d23065",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-final-on2.bin",
+            "layout-rom"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 1.2013665819995367,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147416,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ],
+    "budget_example_scope": "13687 MC belongs to the overloaded first A1 job assuming exact2x; subtraction is a conditional cross-shape sensitivity only, not the measured second-job deadline or an SA1 feasibility result",
+    "actual_sa1_feasibility": "unknown"
+  },
+  {
+    "name": "resident-job2-hybrid-dp256",
+    "input_bytes": 8,
+    "input_shape": "second sampled job outside-produced liveins; resident initialization assumed",
+    "output_shape": "second sampled job",
+    "small_copy_strategy": "CPU long words",
+    "input_spans": [
+      [
+        32,
+        33
+      ],
+      [
+        40,
+        41
+      ],
+      [
+        78,
+        81
+      ]
+    ],
+    "output_bytes": 634,
+    "output_spans": [
+      [
+        48,
+        49
+      ],
+      [
+        78,
+        79
+      ],
+      [
+        120,
+        121
+      ],
+      [
+        534,
+        535
+      ],
+      [
+        4736,
+        4737
+      ],
+      [
+        4760,
+        4761
+      ],
+      [
+        4800,
+        4801
+      ],
+      [
+        4824,
+        4825
+      ],
+      [
+        7814,
+        7814
+      ],
+      [
+        8976,
+        8977
+      ],
+      [
+        10240,
+        10250
+      ],
+      [
+        11264,
+        11323
+      ],
+      [
+        15360,
+        15903
+      ]
+    ],
+    "iram_roundtrip_bytes_each_way": 256,
+    "computation": "absent; synthetic resident state preinitialized; prior game outputs only define address spans",
+    "handoff_mc": 11130,
+    "hypothetical_2x_remainder_mc": 2557,
+    "assertions_pass": true,
+    "whole_wram_non_output_equals_marker1": true,
+    "variants": [
+      {
+        "variant": "on1",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              11894
+            ],
+            [
+              255,
+              11940
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 1406,
+          "sa1_end": 3670
+        },
+        "handoff_mc": 11130,
+        "memory_sha256": "551b6b8b23a7727525d12fc5c7bf22db79a0c7ffea6f7cf901e56f2a80cd8b24",
+        "full_state_sha256": "dca03ac7c5e4b20bfb205f8816e385a8db7685000bb52368d1289aace7a71dd4",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-final-on1.bin",
+            "layout-rom"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.9323483240004862,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147344,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              11894
+            ],
+            [
+              255,
+              11940
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "handoff_mc": 11130,
+        "memory_sha256": "551b6b8b23a7727525d12fc5c7bf22db79a0c7ffea6f7cf901e56f2a80cd8b24",
+        "full_state_sha256": "dca03ac7c5e4b20bfb205f8816e385a8db7685000bb52368d1289aace7a71dd4",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-final-off.bin",
+            "layout-rom",
+            "observer-off"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.5783890450002218,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147336,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              11894
+            ],
+            [
+              255,
+              11940
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 1406,
+          "sa1_end": 3670
+        },
+        "handoff_mc": 11130,
+        "memory_sha256": "551b6b8b23a7727525d12fc5c7bf22db79a0c7ffea6f7cf901e56f2a80cd8b24",
+        "full_state_sha256": "dca03ac7c5e4b20bfb205f8816e385a8db7685000bb52368d1289aace7a71dd4",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-final-on2.bin",
+            "layout-rom"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.5486777180003628,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147340,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ],
+    "budget_example_scope": "13687 MC belongs to the overloaded first A1 job assuming exact2x; subtraction is a conditional cross-shape sensitivity only, not the measured second-job deadline or an SA1 feasibility result",
+    "actual_sa1_feasibility": "unknown"
+  }
+]

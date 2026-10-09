@@ -1,0 +1,3242 @@
+[
+  {
+    "record": "6f-oam-A1-run7.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-6.ymv",
+      "--frames",
+      "6",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-oam-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+    "wall_seconds": 2.9310037630002626,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61504,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "6f-oam-A1-run8.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-6.ymv",
+      "--frames",
+      "6",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-oam-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "f27d3074aa50edc62e0f6545fbced9f008261b818951ca27211e6ad5b98bd8dc",
+    "wall_seconds": 3.0188950739993743,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61604,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "6f-wide-A1-run7.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-6.ymv",
+      "--frames",
+      "6",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+    "wall_seconds": 2.811610005000148,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61500,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "6f-wide-A1-run8.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-6.ymv",
+      "--frames",
+      "6",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "f27d3074aa50edc62e0f6545fbced9f008261b818951ca27211e6ad5b98bd8dc",
+    "wall_seconds": 3.5778086579994124,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61604,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "6f-wide-A2-run7.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-6.ymv",
+      "--frames",
+      "6",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+    "wall_seconds": 2.02998072399987,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61504,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "6f-wide-A2-run8.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-6.ymv",
+      "--frames",
+      "6",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "f27d3074aa50edc62e0f6545fbced9f008261b818951ca27211e6ad5b98bd8dc",
+    "wall_seconds": 2.782773539000118,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61604,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "6f-wide-off-run7.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-6.ymv",
+      "--frames",
+      "6",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access"
+    ],
+    "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+    "wall_seconds": 1.7370561860007,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 23724,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "6f-wide-off-run8.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-6.ymv",
+      "--frames",
+      "6",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access"
+    ],
+    "executable_sha256": "f27d3074aa50edc62e0f6545fbced9f008261b818951ca27211e6ad5b98bd8dc",
+    "wall_seconds": 1.6293338049999875,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 23744,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "analyze-live-1.json",
+    "argv": [
+      "python3",
+      "sfc-live-contract-20261009/analyze_contract.py"
+    ],
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "wall_seconds": 1.4584749209998336,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 137608,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "analyze-live-2.json",
+    "argv": [
+      "python3",
+      "sfc-live-contract-20261009/analyze_contract.py"
+    ],
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "wall_seconds": 1.6838608800007933,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 142544,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "analyze-residency-1.json",
+    "argv": [
+      "python3",
+      "sfc-live-contract-20261009/analyze_residency.py"
+    ],
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "wall_seconds": 5.582536530000652,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 278164,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "analyze-residency-2.json",
+    "argv": [
+      "python3",
+      "sfc-live-contract-20261009/analyze_residency.py"
+    ],
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "wall_seconds": 4.853631883000162,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 304728,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "analyze-residency-final.json",
+    "argv": [
+      "python3",
+      "sfc-live-contract-20261009/analyze_residency.py"
+    ],
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "wall_seconds": 6.067902998000136,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 304732,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-bubble-cheats-off-120.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-cheats-off-120.ymv",
+      "--frames",
+      "120",
+      "--save-state-at",
+      "120=${WORKSPACE}/sfc-live-contract-20261009/private/bubble-cheats-off-120.state"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 4.749629275999723,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18496,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-bubble-clear-residual.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-clear-residual.ymv",
+      "--frames",
+      "1",
+      "--save-state-at",
+      "1=${WORKSPACE}/sfc-live-contract-20261009/private/bubble-clear-residual.state",
+      "--poke",
+      "7e0346=00",
+      "--poke",
+      "7e0350=00"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 0.24674541500007763,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18240,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-bubble-cleared-120.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-cleared-120.ymv",
+      "--frames",
+      "120",
+      "--save-state-at",
+      "120=${WORKSPACE}/sfc-live-contract-20261009/private/bubble-cleared-120.state"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 4.587632879000012,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18496,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-invincible-stage-two-a.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/invincible-stage-two-a.ymv",
+      "--frames",
+      "900",
+      "--save-state-at",
+      "900=${WORKSPACE}/sfc-live-contract-20261009/private/invincible-stage-two-a.state",
+      "--poke",
+      "7e0346=02",
+      "--poke",
+      "7e0350=02"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 36.90279158799967,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18504,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-invincible-stage-two-b.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/invincible-stage-two-b.ymv",
+      "--frames",
+      "1200",
+      "--save-state-at",
+      "1200=${WORKSPACE}/sfc-live-contract-20261009/private/invincible-stage-two-b.state",
+      "--poke",
+      "7e0346=02",
+      "--poke",
+      "7e0350=02"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 39.47806004100039,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18624,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-invincible-stage-two-c.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/invincible-stage-two-c.ymv",
+      "--frames",
+      "1200",
+      "--save-state-at",
+      "1200=${WORKSPACE}/sfc-live-contract-20261009/private/invincible-stage-two-c.state",
+      "--poke",
+      "7e0346=02",
+      "--poke",
+      "7e0350=02"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 44.11443773799965,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18624,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-invincible-stage-two-d.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/invincible-stage-two-d.ymv",
+      "--frames",
+      "600",
+      "--save-state-at",
+      "600=${WORKSPACE}/sfc-live-contract-20261009/private/invincible-stage-two-d.state",
+      "--poke",
+      "7e0346=02",
+      "--poke",
+      "7e0350=02"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 23.603261231000033,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18624,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-invincible-stage-two-e.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/invincible-stage-two-e.ymv",
+      "--frames",
+      "600",
+      "--save-state-at",
+      "600=${WORKSPACE}/sfc-live-contract-20261009/private/invincible-stage-two-e.state",
+      "--poke",
+      "7e0346=02",
+      "--poke",
+      "7e0350=02"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 22.376156560999334,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18624,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-menu-600.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/menu-600.ymv",
+      "--frames",
+      "600",
+      "--save-state-at",
+      "600=${WORKSPACE}/sfc-live-contract-20261009/private/menu-600.state"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 14.117507592000038,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 16960,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-stage-two-correct-powerup.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/stage-two-correct-powerup.ymv",
+      "--frames",
+      "300",
+      "--save-state-at",
+      "300=${WORKSPACE}/sfc-live-contract-20261009/private/stage-two-correct-powerup.state"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 9.16025647800052,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18496,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "anchor-stage-two-early-setup.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-restored",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/stage-two-early-setup.ymv",
+      "--frames",
+      "780",
+      "--save-state-at",
+      "780=${WORKSPACE}/sfc-live-contract-20261009/private/stage-two-early-setup.state",
+      "--poke",
+      "7e0086=01"
+    ],
+    "executable_sha256": "3d2281dc331064d2165df2e4ab1299057cd9030dd82013fcab87b87f8abbaf1b",
+    "wall_seconds": 20.230820851000317,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18496,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "build-layout-harness-2.json",
+    "argv": [
+      "g++",
+      "-c",
+      "sfc-live-contract-20261009/synthetic/layout-harness.cpp",
+      "-o",
+      "sfc-live-contract-20261009/synthetic/layout-harness.o",
+      "-std=c++17",
+      "-O0",
+      "-fno-strict-aliasing",
+      "-fwrapv",
+      "-Wno-multichar",
+      "-Wno-narrowing",
+      "-DGB_INTERNAL",
+      "-DGB_DISABLE_DEBUGGER",
+      "-DGB_DISABLE_CHEATS",
+      "-D_GNU_SOURCE",
+      "-DGB_VERSION=\"1.0.2\"",
+      "-DNDEBUG",
+      "-Isfc-bsnes-20261009/upstream",
+      "-Isfc-bsnes-20261009/upstream/bsnes"
+    ],
+    "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "wall_seconds": 4.728529582000192,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 181472,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "build-layout-harness-3.json",
+    "argv": [
+      "g++",
+      "-c",
+      "sfc-live-contract-20261009/synthetic/layout-harness.cpp",
+      "-o",
+      "sfc-live-contract-20261009/synthetic/layout-harness.o",
+      "-std=c++17",
+      "-O0",
+      "-fno-strict-aliasing",
+      "-fwrapv",
+      "-Wno-multichar",
+      "-Wno-narrowing",
+      "-DGB_INTERNAL",
+      "-DGB_DISABLE_DEBUGGER",
+      "-DGB_DISABLE_CHEATS",
+      "-D_GNU_SOURCE",
+      "-DGB_VERSION=\"1.0.2\"",
+      "-DNDEBUG",
+      "-Isfc-bsnes-20261009/upstream",
+      "-Isfc-bsnes-20261009/upstream/bsnes"
+    ],
+    "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "wall_seconds": 5.756413673999305,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 185164,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "build-layout-harness.json",
+    "argv": [
+      "g++",
+      "-c",
+      "sfc-live-contract-20261009/synthetic/layout-harness.cpp",
+      "-o",
+      "sfc-live-contract-20261009/synthetic/layout-harness.o",
+      "-std=c++17",
+      "-O0",
+      "-fno-strict-aliasing",
+      "-fwrapv",
+      "-Wno-multichar",
+      "-Wno-narrowing",
+      "-DGB_INTERNAL",
+      "-DGB_DISABLE_DEBUGGER",
+      "-DGB_DISABLE_CHEATS",
+      "-D_GNU_SOURCE",
+      "-DGB_VERSION=\"1.0.2\"",
+      "-DNDEBUG",
+      "-Isfc-bsnes-20261009/upstream",
+      "-Isfc-bsnes-20261009/upstream/bsnes"
+    ],
+    "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "wall_seconds": 3.2031368830002975,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 179956,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "build-live-1.json",
+    "argv": [
+      "../toolchain/zig-x86_64-linux-0.16.0/zig",
+      "build-exe",
+      "-O",
+      "Debug",
+      "-femit-bin=.research-check/yamabuki-headless",
+      "--cache-dir",
+      ".research-check/local",
+      "--global-cache-dir",
+      ".research-check/global",
+      "--dep",
+      "snes_core",
+      "--dep",
+      "util",
+      "-Mroot=src/frontends/headless/main.zig",
+      "--dep",
+      "perf_options",
+      "--dep",
+      "patch_registry.zon",
+      "--dep",
+      "fastrom_compat.zon",
+      "-Msnes_core=src/core/core.zig",
+      "--dep",
+      "snes_core",
+      "-Mutil=src/frontends/util.zig",
+      "-Mperf_options=.research-check/perf_options.zig",
+      "-Mpatch_registry.zon=patches/registry.zon",
+      "-Mfastrom_compat.zon=patches/fastrom-compat.zon"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 11.097923524999715,
+    "returncode": 1,
+    "timed_out": false,
+    "max_rss_kib": 193244,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "build-live-2.json",
+    "argv": [
+      "../toolchain/zig-x86_64-linux-0.16.0/zig",
+      "build-exe",
+      "-O",
+      "Debug",
+      "-femit-bin=.research-check/yamabuki-headless",
+      "--cache-dir",
+      ".research-check/local",
+      "--global-cache-dir",
+      ".research-check/global",
+      "--dep",
+      "snes_core",
+      "--dep",
+      "util",
+      "-Mroot=src/frontends/headless/main.zig",
+      "--dep",
+      "perf_options",
+      "--dep",
+      "patch_registry.zon",
+      "--dep",
+      "fastrom_compat.zon",
+      "-Msnes_core=src/core/core.zig",
+      "--dep",
+      "snes_core",
+      "-Mutil=src/frontends/util.zig",
+      "-Mperf_options=.research-check/perf_options.zig",
+      "-Mpatch_registry.zon=patches/registry.zon",
+      "-Mfastrom_compat.zon=patches/fastrom-compat.zon"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 9.54084090499964,
+    "returncode": 1,
+    "timed_out": false,
+    "max_rss_kib": 192768,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "build-live-3.json",
+    "argv": [
+      "../toolchain/zig-x86_64-linux-0.16.0/zig",
+      "build-exe",
+      "-O",
+      "Debug",
+      "-femit-bin=.research-check/yamabuki-headless",
+      "--cache-dir",
+      ".research-check/local",
+      "--global-cache-dir",
+      ".research-check/global",
+      "--dep",
+      "snes_core",
+      "--dep",
+      "util",
+      "-Mroot=src/frontends/headless/main.zig",
+      "--dep",
+      "perf_options",
+      "--dep",
+      "patch_registry.zon",
+      "--dep",
+      "fastrom_compat.zon",
+      "-Msnes_core=src/core/core.zig",
+      "--dep",
+      "snes_core",
+      "-Mutil=src/frontends/util.zig",
+      "-Mperf_options=.research-check/perf_options.zig",
+      "-Mpatch_registry.zon=patches/registry.zon",
+      "-Mfastrom_compat.zon=patches/fastrom-compat.zon"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 10.62302846899911,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 223512,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "build-live-4.json",
+    "argv": [
+      "../toolchain/zig-x86_64-linux-0.16.0/zig",
+      "build-exe",
+      "-O",
+      "Debug",
+      "-femit-bin=.research-check/yamabuki-headless",
+      "--cache-dir",
+      ".research-check/local",
+      "--global-cache-dir",
+      ".research-check/global",
+      "--dep",
+      "snes_core",
+      "--dep",
+      "util",
+      "-Mroot=src/frontends/headless/main.zig",
+      "--dep",
+      "perf_options",
+      "--dep",
+      "patch_registry.zon",
+      "--dep",
+      "fastrom_compat.zon",
+      "-Msnes_core=src/core/core.zig",
+      "--dep",
+      "snes_core",
+      "-Mutil=src/frontends/util.zig",
+      "-Mperf_options=.research-check/perf_options.zig",
+      "-Mpatch_registry.zon=patches/registry.zon",
+      "-Mfastrom_compat.zon=patches/fastrom-compat.zon"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 10.999003259999881,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 222980,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "build-live-5.json",
+    "argv": [
+      "../toolchain/zig-x86_64-linux-0.16.0/zig",
+      "build-exe",
+      "-O",
+      "Debug",
+      "-femit-bin=.research-check/yamabuki-headless",
+      "--cache-dir",
+      ".research-check/local",
+      "--global-cache-dir",
+      ".research-check/global",
+      "--dep",
+      "snes_core",
+      "--dep",
+      "util",
+      "-Mroot=src/frontends/headless/main.zig",
+      "--dep",
+      "perf_options",
+      "--dep",
+      "patch_registry.zon",
+      "--dep",
+      "fastrom_compat.zon",
+      "-Msnes_core=src/core/core.zig",
+      "--dep",
+      "snes_core",
+      "-Mutil=src/frontends/util.zig",
+      "-Mperf_options=.research-check/perf_options.zig",
+      "-Mpatch_registry.zon=patches/registry.zon",
+      "-Mfastrom_compat.zon=patches/fastrom-compat.zon"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 9.713530894000542,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 223432,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "build-live-final.json",
+    "argv": [
+      "../toolchain/zig-x86_64-linux-0.16.0/zig",
+      "build-exe",
+      "-O",
+      "Debug",
+      "-femit-bin=.research-check/yamabuki-headless",
+      "--cache-dir",
+      ".research-check/local",
+      "--global-cache-dir",
+      ".research-check/global",
+      "--dep",
+      "snes_core",
+      "--dep",
+      "util",
+      "-Mroot=src/frontends/headless/main.zig",
+      "--dep",
+      "perf_options",
+      "--dep",
+      "patch_registry.zon",
+      "--dep",
+      "fastrom_compat.zon",
+      "-Msnes_core=src/core/core.zig",
+      "--dep",
+      "snes_core",
+      "-Mutil=src/frontends/util.zig",
+      "-Mperf_options=.research-check/perf_options.zig",
+      "-Mpatch_registry.zon=patches/registry.zon",
+      "-Mfastrom_compat.zon=patches/fastrom-compat.zon"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 13.522306408000077,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 222996,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "build-restored.json",
+    "argv": [
+      "../toolchain/zig-x86_64-linux-0.16.0/zig",
+      "build-exe",
+      "-O",
+      "Debug",
+      "-femit-bin=.research-check/yamabuki-headless",
+      "--cache-dir",
+      ".research-check/local",
+      "--global-cache-dir",
+      ".research-check/global",
+      "--dep",
+      "snes_core",
+      "--dep",
+      "util",
+      "-Mroot=src/frontends/headless/main.zig",
+      "--dep",
+      "perf_options",
+      "--dep",
+      "patch_registry.zon",
+      "--dep",
+      "fastrom_compat.zon",
+      "-Msnes_core=src/core/core.zig",
+      "--dep",
+      "snes_core",
+      "-Mutil=src/frontends/util.zig",
+      "-Mperf_options=.research-check/perf_options.zig",
+      "-Mpatch_registry.zon=patches/registry.zon",
+      "-Mfastrom_compat.zon=patches/fastrom-compat.zon"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 21.337545854000382,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 290980,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "extract-zig.json",
+    "argv": [
+      "python3",
+      "-c",
+      "import tarfile; t=tarfile.open('/opt/codex/downloads/a3f1ef0c-9f5e-4607-8765-c200edb37bca/9041d308-ea5b-43f4-b0e4-e08d33da1863'); t.extractall('sfc-live-contract-20261009/toolchain',filter='data')"
+    ],
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "wall_seconds": 14.302678036000543,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 89216,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "inspect-hot-kernel.json",
+    "argv": [
+      "python3",
+      "sfc-live-contract-20261009/inspect_hot_kernel.py"
+    ],
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "wall_seconds": 4.085269033000259,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 102060,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "link-layout-harness-2.json",
+    "argv": [
+      "g++",
+      "-o",
+      "sfc-live-contract-20261009/synthetic/layout-probe",
+      "sfc-bsnes-20261009/build/0.o",
+      "sfc-bsnes-20261009/build/1.o",
+      "sfc-bsnes-20261009/build/2.o",
+      "sfc-bsnes-20261009/build/3.o",
+      "sfc-bsnes-20261009/build/4.o",
+      "sfc-bsnes-20261009/build/5.o",
+      "sfc-bsnes-20261009/build/6.o",
+      "sfc-bsnes-20261009/build/7.o",
+      "sfc-bsnes-20261009/build/8.o",
+      "sfc-bsnes-20261009/build/9.o",
+      "sfc-bsnes-20261009/build/10.o",
+      "sfc-bsnes-20261009/build/11.o",
+      "sfc-bsnes-20261009/build/12.o",
+      "sfc-bsnes-20261009/build/13.o",
+      "sfc-bsnes-20261009/build/14.o",
+      "sfc-bsnes-20261009/build/15.o",
+      "sfc-bsnes-20261009/build/16.o",
+      "sfc-bsnes-20261009/build/17.o",
+      "sfc-bsnes-20261009/build/18.o",
+      "sfc-bsnes-20261009/build/19.o",
+      "sfc-bsnes-20261009/build/20.o",
+      "sfc-bsnes-20261009/build/21.o",
+      "sfc-bsnes-20261009/build/22.o",
+      "sfc-bsnes-20261009/build/23.o",
+      "sfc-bsnes-20261009/build/24.o",
+      "sfc-bsnes-20261009/build/25.o",
+      "sfc-bsnes-20261009/build/26.o",
+      "sfc-bsnes-20261009/build/27.o",
+      "sfc-bsnes-20261009/build/28.o",
+      "sfc-bsnes-20261009/build/29.o",
+      "sfc-bsnes-20261009/build/30.o",
+      "sfc-bsnes-20261009/build/31.o",
+      "sfc-bsnes-20261009/build/32.o",
+      "sfc-live-contract-20261009/synthetic/layout-harness.o",
+      "-ldl",
+      "-lm",
+      "-pthread"
+    ],
+    "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "wall_seconds": 0.48092899299990677,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 39460,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "link-layout-harness-3.json",
+    "argv": [
+      "g++",
+      "-o",
+      "sfc-live-contract-20261009/synthetic/layout-probe",
+      "sfc-bsnes-20261009/build/0.o",
+      "sfc-bsnes-20261009/build/1.o",
+      "sfc-bsnes-20261009/build/2.o",
+      "sfc-bsnes-20261009/build/3.o",
+      "sfc-bsnes-20261009/build/4.o",
+      "sfc-bsnes-20261009/build/5.o",
+      "sfc-bsnes-20261009/build/6.o",
+      "sfc-bsnes-20261009/build/7.o",
+      "sfc-bsnes-20261009/build/8.o",
+      "sfc-bsnes-20261009/build/9.o",
+      "sfc-bsnes-20261009/build/10.o",
+      "sfc-bsnes-20261009/build/11.o",
+      "sfc-bsnes-20261009/build/12.o",
+      "sfc-bsnes-20261009/build/13.o",
+      "sfc-bsnes-20261009/build/14.o",
+      "sfc-bsnes-20261009/build/15.o",
+      "sfc-bsnes-20261009/build/16.o",
+      "sfc-bsnes-20261009/build/17.o",
+      "sfc-bsnes-20261009/build/18.o",
+      "sfc-bsnes-20261009/build/19.o",
+      "sfc-bsnes-20261009/build/20.o",
+      "sfc-bsnes-20261009/build/21.o",
+      "sfc-bsnes-20261009/build/22.o",
+      "sfc-bsnes-20261009/build/23.o",
+      "sfc-bsnes-20261009/build/24.o",
+      "sfc-bsnes-20261009/build/25.o",
+      "sfc-bsnes-20261009/build/26.o",
+      "sfc-bsnes-20261009/build/27.o",
+      "sfc-bsnes-20261009/build/28.o",
+      "sfc-bsnes-20261009/build/29.o",
+      "sfc-bsnes-20261009/build/30.o",
+      "sfc-bsnes-20261009/build/31.o",
+      "sfc-bsnes-20261009/build/32.o",
+      "sfc-live-contract-20261009/synthetic/layout-harness.o",
+      "-ldl",
+      "-lm",
+      "-pthread"
+    ],
+    "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "wall_seconds": 0.4744437850004033,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 185164,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "link-layout-harness.json",
+    "argv": [
+      "g++",
+      "-o",
+      "sfc-live-contract-20261009/synthetic/layout-probe",
+      "sfc-bsnes-20261009/build/0.o",
+      "sfc-bsnes-20261009/build/1.o",
+      "sfc-bsnes-20261009/build/2.o",
+      "sfc-bsnes-20261009/build/3.o",
+      "sfc-bsnes-20261009/build/4.o",
+      "sfc-bsnes-20261009/build/5.o",
+      "sfc-bsnes-20261009/build/6.o",
+      "sfc-bsnes-20261009/build/7.o",
+      "sfc-bsnes-20261009/build/8.o",
+      "sfc-bsnes-20261009/build/9.o",
+      "sfc-bsnes-20261009/build/10.o",
+      "sfc-bsnes-20261009/build/11.o",
+      "sfc-bsnes-20261009/build/12.o",
+      "sfc-bsnes-20261009/build/13.o",
+      "sfc-bsnes-20261009/build/14.o",
+      "sfc-bsnes-20261009/build/15.o",
+      "sfc-bsnes-20261009/build/16.o",
+      "sfc-bsnes-20261009/build/17.o",
+      "sfc-bsnes-20261009/build/18.o",
+      "sfc-bsnes-20261009/build/19.o",
+      "sfc-bsnes-20261009/build/20.o",
+      "sfc-bsnes-20261009/build/21.o",
+      "sfc-bsnes-20261009/build/22.o",
+      "sfc-bsnes-20261009/build/23.o",
+      "sfc-bsnes-20261009/build/24.o",
+      "sfc-bsnes-20261009/build/25.o",
+      "sfc-bsnes-20261009/build/26.o",
+      "sfc-bsnes-20261009/build/27.o",
+      "sfc-bsnes-20261009/build/28.o",
+      "sfc-bsnes-20261009/build/29.o",
+      "sfc-bsnes-20261009/build/30.o",
+      "sfc-bsnes-20261009/build/31.o",
+      "sfc-bsnes-20261009/build/32.o",
+      "sfc-live-contract-20261009/synthetic/layout-harness.o",
+      "-ldl",
+      "-lm",
+      "-pthread"
+    ],
+    "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "wall_seconds": 0.5312855459997081,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 39428,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "oam-A1-run5.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-3.ymv",
+      "--frames",
+      "3",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-oam-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "171e2f0f028001dc84cccdfb19d867d92c9523bbf26be4bfe611f13afced8e5e",
+    "wall_seconds": 1.8111451679997117,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61252,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "oam-A1-run6.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-3.ymv",
+      "--frames",
+      "3",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-oam-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+    "wall_seconds": 1.677213952000784,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61572,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "repository-python-tests-fixed.json",
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "wall_seconds": 3.5175388600000588,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 37212,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-dma-bw-only-final-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-bw-only-final-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6265705870000602,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147348,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-dma-bw-only-final-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-bw-only-final-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 1.138446961000227,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147388,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-dma-bw-only-final-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-bw-only-final-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6389182129996698,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147336,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-dma-dp256-final-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-dp256-final-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6260362339999119,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147336,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-dma-dp256-final-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-dp256-final-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6259367679995194,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147344,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-dma-dp256-final-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-dma-dp256-final-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6275079910001296,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147416,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-bw-only-final-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only-final-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 3.39556076900044,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147416,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-bw-only-final-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only-final-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6596261370004868,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147332,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-bw-only-final-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only-final-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.737207123999724,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147336,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-bw-only-v2-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only-v2-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.6457098090004365,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147084,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-bw-only-v2-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only-v2-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 2.663345961000232,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147152,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-bw-only-v2-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-bw-only-v2-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.7933442610001293,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147076,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-dp256-final-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256-final-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6276302930000384,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147352,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-dp256-final-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256-final-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.5807540400001017,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147352,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-dp256-final-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256-final-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6806794240001182,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147340,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-dp256-v2-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256-v2-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.6340348749999976,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147092,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-dp256-v2-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256-v2-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.5967384719997426,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147092,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job1-hybrid-dp256-v2-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job1-hybrid-dp256-v2-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.6804133469995577,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147028,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-bw-only-final-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-final-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.7235187209998912,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147416,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-bw-only-final-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-final-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 1.2571581780002816,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147352,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-bw-only-final-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-final-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 1.2013665819995367,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147416,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-bw-only-v2-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-v2-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.6763069830003587,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147156,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-bw-only-v2-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-v2-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 1.141219266999542,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147080,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-bw-only-v2-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-v2-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.5797999830001572,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147160,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-bw-only-verified-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-verified-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "7a859106b14046af176bf2fa46bd5ab14a712cb1622b5e66077581a46b1c1d2c",
+    "wall_seconds": 0.6990881440005978,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147224,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-bw-only-verified-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-verified-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "7a859106b14046af176bf2fa46bd5ab14a712cb1622b5e66077581a46b1c1d2c",
+    "wall_seconds": 0.5811496750002334,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147200,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-bw-only-verified-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-bw-only-verified-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "7a859106b14046af176bf2fa46bd5ab14a712cb1622b5e66077581a46b1c1d2c",
+    "wall_seconds": 0.624655827999959,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147240,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-dp256-final-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-final-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.5783890450002218,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147336,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-dp256-final-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-final-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.9323483240004862,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147344,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-dp256-final-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-final-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.5486777180003628,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147340,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-dp256-v2-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-v2-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.5310157740004797,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147152,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-dp256-v2-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-v2-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.5831919120000748,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147136,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-dp256-v2-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-v2-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.525726236999617,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147092,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-dp256-verified-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-verified-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "7a859106b14046af176bf2fa46bd5ab14a712cb1622b5e66077581a46b1c1d2c",
+    "wall_seconds": 1.1464443229997414,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147216,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-dp256-verified-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-verified-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "7a859106b14046af176bf2fa46bd5ab14a712cb1622b5e66077581a46b1c1d2c",
+    "wall_seconds": 0.5975148950001312,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147292,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-job2-hybrid-dp256-verified-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-job2-hybrid-dp256-verified-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "7a859106b14046af176bf2fa46bd5ab14a712cb1622b5e66077581a46b1c1d2c",
+    "wall_seconds": 0.6152243370006545,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147244,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-spans-bw-only-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-bw-only-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.8282198280003286,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147096,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-spans-bw-only-v2-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-bw-only-v2-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.6322921060000226,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147168,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-spans-bw-only-v2-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-bw-only-v2-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 1.0953897500003222,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147088,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-spans-bw-only-v2-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-bw-only-v2-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.5773604680007338,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147088,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-spans-dp256-v2-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-dp256-v2-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.5969217580004624,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147068,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-spans-dp256-v2-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-dp256-v2-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.5798871209999561,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147088,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "resident-spans-dp256-v2-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/resident-spans-dp256-v2-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "5e9ca341263e282d830160f25cae0f015326213034f1e72fa1cc0a3cb523d29a",
+    "wall_seconds": 0.5821397390000129,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147096,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-bw-only-final-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only-final-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.5804067349999968,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147480,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-bw-only-final-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only-final-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.9775431810003283,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147604,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-bw-only-final-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only-final-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6299575829998503,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147456,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-bw-only-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.678323404999901,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147480,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-bw-only-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 1.146775477999654,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147108,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-bw-only-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.679078858000139,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147544,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-dp256-final-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-final-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.580971774000318,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147464,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-dp256-final-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-final-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.7623858650003967,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147460,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-dp256-final-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-final-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6727954859998135,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147480,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-dp256-off.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-off.bin",
+      "layout-rom",
+      "observer-off"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.9817884919993958,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147484,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-dp256-omit-return-final-negative.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-omit-return.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-omit-return-final-negative.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6788863599995238,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147544,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-dp256-omit-return-negative.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-omit-return.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-omit-return-negative.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.6259145280000666,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147480,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-dp256-on1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-on1.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.628710281000167,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147544,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "reuse-dp256-on2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256.sfc",
+      "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-on2.bin",
+      "layout-rom"
+    ],
+    "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+    "wall_seconds": 0.7760832189997018,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 147468,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "syntax-check.json",
+    "argv": [
+      "python3",
+      "-m",
+      "py_compile",
+      "sfc-live-contract-20261009/analyze_contract.py",
+      "sfc-live-contract-20261009/analyze_residency.py",
+      "sfc-live-contract-20261009/synthetic/check_resident_handoff.py",
+      "sfc-live-contract-20261009/synthetic/check_reusable_handoff.py"
+    ],
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "wall_seconds": 0.336532717999944,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 10368,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "test-live-dma-core.json",
+    "argv": [
+      "../toolchain/zig-x86_64-linux-0.16.0/zig",
+      "test",
+      "-O",
+      "Debug",
+      "--test-filter",
+      "live contract:",
+      "--cache-dir",
+      ".research-check/local",
+      "--global-cache-dir",
+      ".research-check/global",
+      "--dep",
+      "perf_options",
+      "--dep",
+      "patch_registry.zon",
+      "--dep",
+      "fastrom_compat.zon",
+      "-Mroot=src/core/core.zig",
+      "-Mperf_options=.research-check/perf_options.zig",
+      "-Mpatch_registry.zon=patches/registry.zon",
+      "-Mfastrom_compat.zon=patches/fastrom-compat.zon"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 8.281337218000772,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 179640,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "test-live-frontend.json",
+    "argv": [
+      "../toolchain/zig-x86_64-linux-0.16.0/zig",
+      "test",
+      "-O",
+      "Debug",
+      "--test-filter",
+      "live contract",
+      "--cache-dir",
+      ".research-check/local",
+      "--global-cache-dir",
+      ".research-check/global",
+      "--dep",
+      "snes_core",
+      "--dep",
+      "util",
+      "-Mroot=src/frontends/headless/main.zig",
+      "--dep",
+      "perf_options",
+      "--dep",
+      "patch_registry.zon",
+      "--dep",
+      "fastrom_compat.zon",
+      "-Msnes_core=src/core/core.zig",
+      "--dep",
+      "snes_core",
+      "-Mutil=src/frontends/util.zig",
+      "-Mperf_options=.research-check/perf_options.zig",
+      "-Mpatch_registry.zon=patches/registry.zon",
+      "-Mfastrom_compat.zon=patches/fastrom-compat.zon"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 6.440475489000164,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 139728,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "test-live-unit.json",
+    "argv": [
+      "sfc-live-contract-20261009/toolchain/zig-x86_64-linux-0.16.0/zig",
+      "test",
+      "sfc-live-contract-20261009/yamabuki/src/core/live_contract.zig",
+      "--cache-dir",
+      "sfc-live-contract-20261009/yamabuki/.research-check/local",
+      "--global-cache-dir",
+      "sfc-live-contract-20261009/yamabuki/.research-check/global"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 4.969554160999905,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 148776,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "test-observer-core.json",
+    "argv": [
+      "../toolchain/zig-x86_64-linux-0.16.0/zig",
+      "test",
+      "-O",
+      "Debug",
+      "--test-filter",
+      "candidate access: normal1x",
+      "--cache-dir",
+      ".research-check/local",
+      "--global-cache-dir",
+      ".research-check/global",
+      "--dep",
+      "perf_options",
+      "--dep",
+      "patch_registry.zon",
+      "--dep",
+      "fastrom_compat.zon",
+      "-Mroot=src/core/core.zig",
+      "-Mperf_options=.research-check/perf_options.zig",
+      "-Mpatch_registry.zon=patches/registry.zon",
+      "-Mfastrom_compat.zon=patches/fastrom-compat.zon"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 6.311152504000347,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 179632,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "wide-A1-run2.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-120.ymv",
+      "--frames",
+      "3",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "60af0f00a3446d779b760d67fa6be55b8f7674c17d1cc5ce73b90c65369c55a5",
+    "wall_seconds": 2.0097373520002293,
+    "returncode": 2,
+    "timed_out": false,
+    "max_rss_kib": 7608,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "wide-A1-run3.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-120.ymv",
+      "--frames",
+      "3",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "60af0f00a3446d779b760d67fa6be55b8f7674c17d1cc5ce73b90c65369c55a5",
+    "wall_seconds": 1.2127199850001489,
+    "returncode": 1,
+    "timed_out": false,
+    "max_rss_kib": 21828,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "wide-A1-run4.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-3.ymv",
+      "--frames",
+      "3",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "60af0f00a3446d779b760d67fa6be55b8f7674c17d1cc5ce73b90c65369c55a5",
+    "wall_seconds": 2.9855407029999697,
+    "returncode": -6,
+    "timed_out": false,
+    "max_rss_kib": 139596,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "wide-A1-run5.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-3.ymv",
+      "--frames",
+      "3",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "171e2f0f028001dc84cccdfb19d867d92c9523bbf26be4bfe611f13afced8e5e",
+    "wall_seconds": 2.1498413039998923,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61316,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "wide-A1-run6.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-3.ymv",
+      "--frames",
+      "3",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+    "wall_seconds": 2.4475022189999436,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61572,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "wide-A1.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-120.ymv",
+      "--frames",
+      "3",
+      "--bottleneck-report",
+      "--json",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/wide-A1.json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "60af0f00a3446d779b760d67fa6be55b8f7674c17d1cc5ce73b90c65369c55a5",
+    "wall_seconds": 0.7625346189997799,
+    "returncode": 2,
+    "timed_out": false,
+    "max_rss_kib": 7620,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "wide-A2-run5.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-3.ymv",
+      "--frames",
+      "3",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "171e2f0f028001dc84cccdfb19d867d92c9523bbf26be4bfe611f13afced8e5e",
+    "wall_seconds": 1.9080415239996,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61316,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "wide-A2-run6.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-3.ymv",
+      "--frames",
+      "3",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access",
+      "--experimental-live-contract"
+    ],
+    "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+    "wall_seconds": 1.8188967590003813,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 61572,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "wide-off-run5.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-3.ymv",
+      "--frames",
+      "3",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access"
+    ],
+    "executable_sha256": "171e2f0f028001dc84cccdfb19d867d92c9523bbf26be4bfe611f13afced8e5e",
+    "wall_seconds": 1.8204844789997878,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 23488,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "wide-off-run6.json",
+    "argv": [
+      "${WORKSPACE}/sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/gradius3-jp.sfc",
+      "--movie",
+      "${WORKSPACE}/sfc-live-contract-20261009/private/bubble-capture-3.ymv",
+      "--frames",
+      "3",
+      "--skip",
+      "0",
+      "--bottleneck-report",
+      "--json",
+      "--work-probe",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/checkpoints/oam-output-equivalence-2026-10-09/recipes/probe-initial-prefix.json",
+      "--experimental-anchored-cpu-speed",
+      "1",
+      "--experimental-anchor-state-sha256",
+      "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "--experimental-candidate-window",
+      "${WORKSPACE}/sfc-live-contract-20261009/lab/recipes/gradius3-jp-update-clock-window.json",
+      "--experimental-candidate-access"
+    ],
+    "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+    "wall_seconds": 1.6358189829998082,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 23712,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "record": "zig-format.json",
+    "argv": [
+      "sfc-live-contract-20261009/toolchain/zig-x86_64-linux-0.16.0/zig",
+      "fmt",
+      "sfc-live-contract-20261009/yamabuki/src/core/live_contract.zig"
+    ],
+    "executable_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "wall_seconds": 1.3977787009998792,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 41344,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  }
+]

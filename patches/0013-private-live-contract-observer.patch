@@ -1,0 +1,448 @@
+--- a/src/core/candidate_access.zig
++++ b/src/core/candidate_access.zig
+@@ -101,6 +101,7 @@
+     wram_port_2180: bool = false,
+ };
+ pub const Observer = struct {
++    live: ?*@import("live_contract.zig").Observer = null,
+     footprints: [2][3]Footprint = .{ @splat(.{}), @splat(.{}) },
+     any_cpu_write: WramBits = .{},
+     summaries: [6]Summary = undefined,
+@@ -261,6 +262,7 @@
+     pub fn jsonStringify(self: *const Observer, jws: anytype) !void {
+         try jws.write(.{
+             .schema_version = @as(u32, 1),
++            .private_live_contract = if (self.live) |live| live.view() else null,
+             .complete = self.complete(),
+             .cpu_byte_capture_complete = self.cpuByteCaptureComplete(),
+             .range_output_complete = self.summarized and !self.problems.range_capacity,
+--- a/src/core/cpu/wdc65816.zig
++++ b/src/core/cpu/wdc65816.zig
+@@ -348,7 +348,9 @@
+             if (diag and dbg_stale != 0) self.noteStale(addr, 'r');
+             if (@hasField(BusT, "last_data_read")) self.bus.last_data_read = addr;
+             if (diag and @hasDecl(BusT, "noteTickRead")) self.bus.noteTickRead(addr);
+-            return self.bus.read8(addr);
++            const value = self.bus.read8(addr);
++            self.observeValue(.data, false, addr, value);
++            return value;
+         }
+ 
+         /// A *data* write. Stack pushes deliberately do not come through here
+@@ -434,8 +436,13 @@
+             if (diag) if (self.candidate_access) |observer| observer.access(kind, write, addr);
+         }
+ 
++        inline fn observeValue(self: *Self, kind: CandidateAccess.Kind, write: bool, addr: u24, value: u8) void {
++            if (diag) if (self.candidate_access) |observer| if (observer.live) |live| live.access(@intCast(@intFromEnum(kind)), write, addr, value);
++        }
++
+         pub inline fn write8(self: *Self, addr: u24, value: u8) void {
+             self.observeAccess(.data, true, addr);
++            self.observeValue(.data, true, addr, value);
+             // Every hook but `last_data_write` (the profiler's, which the
+             // player's FastROM offer uses) is conversion tooling: seven
+             // tests per data write, gone without the `diagnostics` knob.
+@@ -448,6 +455,9 @@
+             }
+             if (@hasField(BusT, "last_data_write")) self.bus.last_data_write = addr;
+             if (diag and @hasDecl(BusT, "noteTickWrite")) self.bus.noteTickWrite(addr);
++            if (diag and @hasField(BusT, "dma")) if (self.candidate_access) |observer| if (observer.live) |live| {
++                if (((addr >> 16) & 0x7f) < 0x40 and @as(u16, @truncate(addr)) == 0x420b) live.noteDma(value, self.bus.dma.channels);
++            };
+             self.bus.write8(addr, value);
+         }
+ 
+@@ -462,8 +472,10 @@
+             if (!@hasDecl(BusT, "vectorRead8")) return self.read16(addr);
+             self.observeAccess(.data, false, addr);
+             const lo: u16 = self.bus.vectorRead8(addr);
++            self.observeValue(.data, false, addr, @intCast(lo));
+             self.observeAccess(.data, false, addr +% 1);
+             const hi: u16 = self.bus.vectorRead8(addr +% 1);
++            self.observeValue(.data, false, addr +% 1, @intCast(hi));
+             return lo | hi << 8;
+         }
+ 
+@@ -527,6 +539,7 @@
+         pub fn push8(self: *Self, value: u8) void {
+             if (diag and dbg_watch_lo != 0) self.dbgWatchWrite(self.regs.s, value);
+             self.observeAccess(.stack, true, self.regs.s);
++            self.observeValue(.stack, true, self.regs.s, value);
+             self.bus.write8(self.regs.s, value);
+             if (self.regs.e) {
+                 self.regs.s = 0x0100 | ((self.regs.s -% 1) & 0xFF);
+@@ -542,11 +555,14 @@
+                 self.regs.s +%= 1;
+             }
+             self.observeAccess(.stack, false, self.regs.s);
+-            return self.bus.read8(self.regs.s);
++            const value = self.bus.read8(self.regs.s);
++            self.observeValue(.stack, false, self.regs.s, value);
++            return value;
+         }
+ 
+         pub fn push8n(self: *Self, value: u8) void {
+             self.observeAccess(.stack, true, self.regs.s);
++            self.observeValue(.stack, true, self.regs.s, value);
+             self.bus.write8(self.regs.s, value);
+             self.regs.s -%= 1;
+         }
+@@ -554,7 +570,9 @@
+         pub fn pull8n(self: *Self) u8 {
+             self.regs.s +%= 1;
+             self.observeAccess(.stack, false, self.regs.s);
+-            return self.bus.read8(self.regs.s);
++            const value = self.bus.read8(self.regs.s);
++            self.observeValue(.stack, false, self.regs.s, value);
++            return value;
+         }
+ 
+         pub fn push16(self: *Self, value: u16) void {
+--- a/src/core/console.zig
++++ b/src/core/console.zig
+@@ -473,12 +473,25 @@
+                     observer.stopped = true;
+                 }
+             };
++            if (diagnostics) if (self.cpu.candidate_access) |observer| if (observer.live) |live| {
++                const event: u8 = if (stopped) 4 else if (waiting) 3 else if (kind == .nmi) 1 else if (kind == .irq and !executes_opcode) 2 else 0;
++                var live_owner: u8 = 0;
++                var call_index: u32 = 0;
++                if (self.candidate_timing) |controller| if (controller.current_record) |index| {
++                    call_index = @intCast(index + 1);
++                    if (controller.pending) |pending| if (!pending.root_caller) { live_owner = if (pending.owner == .candidate) 1 else 2; };
++                };
++                live.before(t0, self.cpu.regs, op, event, live_owner);
++                if (live.in_step) live.steps[live.step_count - 1].call_index = call_index;
++                if (self.bus.dma.hdmaen != 0) live.hdma_enabled_observed = true;
++            };
+             self.cpu.step();
+             // Do not reset oc_acc: a half-master-cycle carry belongs to the
+             // CPU model and survives interrupts, DMA, and later invocations.
+             if (self.candidate_timing != null) self.bus.overclock = baseline_divisor;
+             const elapsed = self.bus.clock -% t0;
+             const gdma = self.bus.dma.gdma_master_cycles_total -% gdma0;
++            if (diagnostics) if (self.cpu.candidate_access) |observer| if (observer.live) |live| live.after(self.bus.clock, gdma, self.cpu.regs);
+             if (self.candidate_timing) |controller| controller.afterStep(.{
+                 .pc = (@as(u24, self.cpu.regs.pbr) << 16) | self.cpu.regs.pc,
+                 .sp = self.cpu.regs.s,
+@@ -2363,6 +2376,10 @@
+         const observer = try alloc.create(CandidateAccess.Observer);
+         defer alloc.destroy(observer);
+         observer.* = .{};
++        const live = try alloc.create(@import("live_contract.zig").Observer);
++        defer alloc.destroy(live);
++        live.* = .{};
++        observer.live = live;
+         var controller = try CandidateTiming.Controller.init(.{ .caller_pc = 0x8009, .entry_pc = 0x8100, .return_pc = 0x800d, .divisor = 1 });
+         measured.candidate_timing = &controller;
+         measured.cpu.candidate_access = observer;
+@@ -2377,6 +2394,23 @@
+             measured.stepCpu();
+             plain.stepCpu();
+         }
++        try std.testing.expect(!live.overflow);
++        try std.testing.expectEqual(@as(usize, live.step_count), steps);
++        var interrupt_steps: usize = 0;
++        var saw_candidate_value = false;
++        for (live.steps[0..live.step_count]) |step| {
++            try std.testing.expect(step.end_clock >= step.clock);
++            if (step.owner == 2) interrupt_steps += 1;
++        }
++        try std.testing.expectEqual(with_interrupt, interrupt_steps != 0);
++        for (live.events[0..live.event_count]) |event| {
++            try std.testing.expect(event.step < live.step_count);
++            if (event.addr == 0x0200 and event.write) {
++                saw_candidate_value = true;
++                try std.testing.expectEqual(measured.bus.wram.data[0x200], event.value);
++            }
++        }
++        try std.testing.expect(saw_candidate_value);
+         controller.finish();
+         observer.finish(&controller);
+         try std.testing.expectEqual(@as(u64, 1), controller.counters.completed_calls);
+@@ -2410,3 +2444,35 @@
+         try std.testing.expect(measured.cpu.candidate_access == null);
+     }
+ }
++
++test "live contract: DMA descriptor precedes next CPU access and WRAM port is read once" {
++    if (!diagnostics) return;
++    @setEvalBranchQuota(20000);
++    const alloc = std.testing.allocator;
++    const rom = try buildNmiRom(alloc); defer alloc.free(rom);
++    @memcpy(rom[0..12], &[_]u8{0xa9,1,0x8d,0x0b,0x42,0xad,0x80,0x21,0x8d,0,3,0xdb});
++    const plain = try alloc.create(FastConsole); defer { plain.cart.deinit(alloc); alloc.destroy(plain); }
++    plain.init(try Cartridge.load(alloc,rom));
++    const measured = try alloc.create(ProfilingConsole); defer { measured.cart.deinit(alloc); alloc.destroy(measured); }
++    measured.init(try Cartridge.load(alloc,rom));
++    plain.bus.wram.data[0]=0x7b; measured.bus.wram.data[0]=0x7b;
++    plain.bus.dma.channels[0]=.{.a_bank=0x7e,.a_addr=0x200,.count=4,.b_addr=4};
++    measured.bus.dma.channels[0]=plain.bus.dma.channels[0];
++    const observer=try alloc.create(CandidateAccess.Observer); defer alloc.destroy(observer); observer.*=.{};
++    const live=try alloc.create(@import("live_contract.zig").Observer); defer alloc.destroy(live); live.*=.{}; observer.live=live;
++    measured.cpu.candidate_access=observer;
++    for (0..6) |_| { measured.stepCpu(); plain.stepCpu(); }
++    try std.testing.expect(!live.overflow);
++    try std.testing.expectEqual(@as(u32,1),live.dma_count);
++    const d=live.dma[0];
++    try std.testing.expectEqual(@as(u24,0x7e0200),d.source);
++    try std.testing.expectEqual(@as(u32,4),d.bytes);
++    try std.testing.expectEqual(@as(u24,0x420b),live.events[d.after_event_count-1].addr);
++    try std.testing.expectEqual(@as(u24,0x2180),live.events[d.after_event_count].addr);
++    try std.testing.expectEqual(@as(u8,0x7b),live.events[d.after_event_count].value);
++    try std.testing.expect(live.steps[d.step].dma_cycles>0);
++    const n=comptime serialize.byteSize(FastConsole);
++    const a=try alloc.alloc(u8,n); defer alloc.free(a); const b=try alloc.alloc(u8,n); defer alloc.free(b);
++    _=serialize.write(FastConsole,plain,a); _=serialize.write(ProfilingConsole,measured,b);
++    try std.testing.expectEqualSlices(u8,a,b);
++}
+--- a/src/frontends/headless/cli/args.zig
++++ b/src/frontends/headless/cli/args.zig
+@@ -54,6 +54,7 @@
+     /// Restrict the anchored divisor to a verified native JSL-root window.
+     experimental_candidate_window: ?[]const u8 = null,
+     experimental_candidate_access: bool = false,
++    experimental_live_contract: bool = false,
+     /// Frames to run before the profiler starts counting. Boot is not gameplay:
+     /// the game is decompressing, clearing RAM, and handshaking with the APU,
+     /// and none of that is representative of the frame budget in play.
+@@ -443,6 +444,9 @@
+             const value = it.next() orelse return error.MissingValue;
+             try validateAnchorHash(value);
+             out.experimental_anchor_state_sha256 = value;
++        } else if (std.mem.eql(u8, a, "--experimental-live-contract")) {
++            if (out.experimental_live_contract) return error.DuplicateExperimentalCandidateAccess;
++            out.experimental_live_contract = true;
+         } else if (std.mem.eql(u8, a, "--experimental-candidate-access")) {
+             if (out.experimental_candidate_access) return error.DuplicateExperimentalCandidateAccess;
+             out.experimental_candidate_access = true;
+@@ -760,7 +764,7 @@
+         "--patch-dir",         "--auto-fastrom",           "--usage-map", "--accurate", "--region",
+         "--work-probe",        "--experimental-cpu-speed",
+         "--experimental-anchored-cpu-speed", "--experimental-anchor-state-sha256",
+-        "--experimental-candidate-window", "--experimental-candidate-access",
++        "--experimental-candidate-window", "--experimental-candidate-access", "--experimental-live-contract",
+         // Existing passive RAM-write diagnostic; it neither pokes nor changes
+         // timing. Its fixed 4096-record cap is checked by the trace consumer.
+         "--watch",
+@@ -785,7 +789,7 @@
+     const supported = [_][]const u8{
+         "--bottleneck-report", "--work-probe", "--experimental-anchored-cpu-speed",
+         "--experimental-anchor-state-sha256", "--movie", "--frames", "--skip",
+-        "--experimental-candidate-window", "--experimental-candidate-access",
++        "--experimental-candidate-window", "--experimental-candidate-access", "--experimental-live-contract",
+         "--json", "--sa1-report", "--region",
+         "--watch",
+     };
+@@ -804,6 +808,7 @@
+ }
+ 
+ fn validateReportArgs(args: *Args) !void {
++    if (args.experimental_live_contract and !args.experimental_candidate_access) return error.ExperimentalCandidateAccessNeedsNormalWindow;
+     if (args.experimental_candidate_access and (args.experimental_candidate_window == null or args.experimental_anchored_cpu_speed != 1))
+         return error.ExperimentalCandidateAccessNeedsNormalWindow;
+     if (args.experimental_candidate_window != null and args.experimental_anchored_cpu_speed == null)
+@@ -1010,3 +1015,15 @@
+     try std.testing.expect(anchoredCpuExperimentOption("--experimental-candidate-access"));
+     try std.testing.expect(!cpuExperimentOption("--experimental-candidate-access"));
+ }
++
++test "live contract requires explicit normal candidate access and remains opt in" {
++    var a: Args = .{ .rom = "fixture.sfc", .experimental_live_contract = true };
++    try std.testing.expectError(error.ExperimentalCandidateAccessNeedsNormalWindow, validateReportArgs(&a));
++    a.experimental_candidate_access = true;
++    try std.testing.expectError(error.ExperimentalCandidateAccessNeedsNormalWindow, validateReportArgs(&a));
++    try std.testing.expect(evidenceOption("--experimental-live-contract"));
++    try std.testing.expect(anchoredCpuExperimentOption("--experimental-live-contract"));
++    try std.testing.expect(!cpuExperimentOption("--experimental-live-contract"));
++    const defaults: Args = .{ .rom = "fixture.sfc" };
++    try std.testing.expect(!defaults.experimental_live_contract);
++}
+--- a/src/frontends/headless/cli/report.zig
++++ b/src/frontends/headless/cli/report.zig
+@@ -985,6 +985,7 @@
+     loaded: *const LoadedCandidateWindow,
+     controller: *const core.candidate_timing.Controller,
+     end_divisor_remainder: u32,
++    final_state_sha256: [64]u8 = @splat('0'),
+     access_observer: ?*const core.candidate_access.Observer = null,
+ 
+     pub fn jsonStringify(self: @This(), jws: anytype) !void {
+@@ -1004,6 +1005,7 @@
+             .outside_divisor = @as(u8, 1),
+             .initial_divisor_remainder = @as(u32, 0),
+             .end_divisor_remainder = self.end_divisor_remainder,
++            .final_serialized_machine_sha256 = @as([]const u8, &self.final_state_sha256),
+             .failure = controller.failure,
+             .counters = controller.counters,
+             .unobserved_prefix = controller.unobserved_prefix,
+@@ -1945,6 +1947,9 @@
+         .frames = frames,
+     };
+     if (candidate_config) |config| {
++        const final_state = try gpa.alloc(u8, core.ProfilingConsole.state_size);
++        defer gpa.free(final_state);
++        const final_hash = sha256Hex(final_state[0..con.saveState(final_state)]);
+         const extended: CandidateReportEvidence(@TypeOf(report)) = .{
+             .base = report,
+             .candidate = .{
+@@ -1952,6 +1957,7 @@
+                 .controller = con.candidate_timing.?,
+                 .access_observer = con.cpu.candidate_access,
+                 .end_divisor_remainder = con.bus.oc_acc,
++                .final_state_sha256 = final_hash,
+             },
+         };
+         try out.print("{f}\n", .{std.json.fmt(extended, .{})});
+@@ -2255,6 +2261,7 @@
+     var candidate_access_observer: ?*core.candidate_access.Observer = null;
+     defer if (candidate_access_observer) |observer| {
+         con.cpu.candidate_access = null;
++        if (observer.live) |live| gpa.destroy(live);
+         gpa.destroy(observer);
+     };
+     if (args.experimental_candidate_access) {
+@@ -2263,6 +2270,11 @@
+         const observer = try gpa.create(core.candidate_access.Observer);
+         observer.* = .{};
+         candidate_access_observer = observer;
++        if (args.experimental_live_contract) {
++            const live = try gpa.create(@typeInfo(@TypeOf(observer.live.?)).pointer.child);
++            live.* = .{};
++            observer.live = live;
++        }
+         con.cpu.candidate_access = observer;
+     }
+ 
+@@ -3283,6 +3295,7 @@
+         loaded: *const LoadedCandidateWindow,
+         controller: *const core.candidate_timing.Controller,
+         end_divisor_remainder: u32,
++    final_state_sha256: [64]u8 = @splat('0'),
+ 
+         pub fn jsonStringify(self: @This(), jws: anytype) !void {
+             const controller = self.controller;
+@@ -3301,6 +3314,7 @@
+                 .outside_divisor = @as(u8, 1),
+                 .initial_divisor_remainder = @as(u32, 0),
+                 .end_divisor_remainder = self.end_divisor_remainder,
++            .final_serialized_machine_sha256 = @as([]const u8, &self.final_state_sha256),
+                 .failure = controller.failure,
+                 .counters = controller.counters,
+                 .unobserved_prefix = controller.unobserved_prefix,
+--- a/src/frontends/headless/main.zig
++++ b/src/frontends/headless/main.zig
+@@ -333,6 +333,7 @@
+             \\  --experimental-anchored-cpu-speed 1|2  apply that model after verified movie-anchor loading;
+             \\                requires --experimental-anchor-state-sha256 HEX64 of the effective baseline state,
+             \\                constant per-frame inputs, exactly skip+frames movie entries, and total <=120
++            \\  --experimental-live-contract     PRIVATE bounded ordered values/registers; requires candidate-access; never publish raw output
+             \\  --experimental-candidate-access  passive, bounded first-call byte census; candidate window at 1x only
+             \\  --experimental-candidate-window f  optional schema-1 ROM-bound native JSL-root recipe;
+             \\                requires anchored mode; its requested divisor applies only inside that window
+--- /dev/null
++++ b/src/core/live_contract.zig
+@@ -0,0 +1,101 @@
++//! Opt-in private ordered CPU value trace. No extra bus operations.
++//! A bounded run witness, not global liveness or DMA/HDMA coverage.
++//! SPDX-License-Identifier: GPL-3.0-only
++const std = @import("std");
++pub const max_steps = 250_000;
++pub const max_events = 600_000;
++pub const Registers = struct { a: u16, x: u16, y: u16, s: u16, d: u16, pc: u16, p: u8, pbr: u8, dbr: u8, e: bool };
++pub const Step = struct { clock: u64, end_clock: u64 = 0, dma_cycles: u64 = 0, regs: Registers, opcode: ?u8, event: u8, owner: u8, call_index: u32 = 0 };
++pub const Event = struct { step: u32, addr: u24, value: u8, kind: u8, write: bool };
++pub const Dma = struct { step: u32, after_event_count: u32, channel: u8, control: u8, source: u24, bytes: u32, b_addr: u8 };
++pub const Observer = struct {
++    dma: [128]Dma = undefined,
++    dma_count: u32 = 0,
++    hdma_enabled_observed: bool = false,
++    steps: [max_steps]Step = undefined,
++    events: [max_events]Event = undefined,
++    step_count: u32 = 0,
++    event_count: u32 = 0,
++    overflow: bool = false,
++    in_step: bool = false,
++    final_regs: ?Registers = null,
++    pub fn snapshot(r: anytype) Registers {
++        return .{ .a = if (@hasField(@TypeOf(r), "c")) r.c else r.a, .x = r.x, .y = r.y, .s = r.s, .d = r.d, .pc = r.pc, .p = r.p, .pbr = r.pbr, .dbr = r.dbr, .e = r.e };
++    }
++    pub fn before(self: *@This(), clock: u64, r: anytype, opcode: ?u8, event: u8, owner: u8) void {
++        self.in_step = false;
++        if (self.overflow) return;
++        if (self.step_count == max_steps) {
++            self.overflow = true;
++            return;
++        }
++        self.steps[self.step_count] = .{ .clock = clock, .regs = snapshot(r), .opcode = opcode, .event = event, .owner = owner };
++        self.step_count += 1;
++        self.in_step = true;
++    }
++    pub fn after(self: *@This(), clock: u64, dma: u64, r: anytype) void {
++        if (!self.in_step) return;
++        self.steps[self.step_count - 1].end_clock = clock;
++        self.steps[self.step_count - 1].dma_cycles = dma;
++        self.final_regs = snapshot(r);
++        self.in_step = false;
++    }
++    pub fn access(self: *@This(), kind: u8, write: bool, addr: u24, value: u8) void {
++        if (!self.in_step or self.overflow) return;
++        if (self.event_count == max_events) {
++            self.overflow = true;
++            return;
++        }
++        self.events[self.event_count] = .{ .step = self.step_count - 1, .addr = addr, .value = value, .kind = kind, .write = write };
++        self.event_count += 1;
++    }
++    pub fn noteDma(self: *@This(), mask: u8, channels: anytype) void {
++        if (!self.in_step or self.overflow) return;
++        for (channels, 0..) |c, i| {
++            if (mask & (@as(u8, 1) << @as(u3, @intCast(i))) == 0) continue;
++            if (self.dma_count == self.dma.len) {
++                self.overflow = true;
++                return;
++            }
++            self.dma[self.dma_count] = .{ .step = self.step_count - 1, .after_event_count = self.event_count, .channel = @intCast(i), .control = c.control, .source = (@as(u24, c.a_bank) << 16) | c.a_addr, .bytes = if (c.count == 0) 65536 else c.count, .b_addr = c.b_addr };
++            self.dma_count += 1;
++        }
++    }
++    pub const View = struct {
++        schema_version: u8 = 1,
++        overflow: bool,
++        cpu_only: bool = true,
++        instruction_bytes_excluded: bool = true,
++        access_order: []const u8 = "array order within step; actual data/stack calls; reads captured from sole bus read",
++        owner_codes: []const u8 = "0 outside witnessed call (interrupt context unknown); 1 candidate; 2 interrupt",
++        event_codes: []const u8 = "0 opcode; 1 NMI; 2 IRQ; 3 waiting; 4 stopped",
++        kind_codes: []const u8 = "0 data; 2 stack",
++        steps: []const Step,
++        events: []const Event,
++        final_regs: ?Registers,
++        dma: []const Dma,
++        hdma_enabled_observed: bool,
++    };
++    pub fn view(self: *const @This()) View {
++        return .{ .overflow = self.overflow, .steps = self.steps[0..self.step_count], .events = self.events[0..self.event_count], .final_regs = self.final_regs, .dma = self.dma[0..self.dma_count], .hdma_enabled_observed = self.hdma_enabled_observed };
++    }
++};
++test "fixed caps and completed step metadata" {
++    const o = try std.testing.allocator.create(Observer);
++    defer std.testing.allocator.destroy(o);
++    o.* = .{};
++    const r = Registers{ .a = 0, .x = 0, .y = 0, .s = 0, .d = 0, .pc = 0, .p = 0, .pbr = 0, .dbr = 0, .e = false };
++    o.before(10, r, 0xea, 0, 1);
++    o.access(0, false, 0x7e0000, 42);
++    o.after(18, 0, r);
++    try std.testing.expectEqual(@as(u8, 42), o.events[0].value);
++    try std.testing.expectEqual(@as(u64, 18), o.steps[0].end_clock);
++    o.event_count = max_events;
++    o.before(18, r, 0xea, 0, 1);
++    o.access(0, true, 0, 0);
++    try std.testing.expect(o.overflow);
++    o.* = .{};
++    o.step_count = max_steps;
++    o.before(0, r, 0, 0, 0);
++    try std.testing.expect(o.overflow);
++}

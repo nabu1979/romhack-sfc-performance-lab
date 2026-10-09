@@ -1,0 +1,14 @@
+1/13 core.test_0...OK
+2/13 cart.sa1gen.test_0...OK
+3/13 memory.bus.test_0...OK
+4/13 memory.dma.test_0...OK
+5/13 cpu.wdc65816.test_0...OK
+6/13 apu.spc700.test_0...OK
+7/13 apu.dsp.test_0...OK
+8/13 apu.apu.test_0...OK
+9/13 memory.cpu_io.test_0...OK
+10/13 ppu.ppu.test_0...OK
+11/13 ppu.line_render.test_0...OK
+12/13 console.test_0...OK
+13/13 console.test.candidate access: normal1x full machine identity complete bytes and separate interrupt writes...OK
+All 13 tests passed.

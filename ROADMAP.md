@@ -27,7 +27,13 @@
 
 公式bsnes固定版で69ケースの転送・同期・競合matrixと、9ケースのA/off/A時計・全serialized state一致を確認した。結合した空計算の受渡しはBW-RAM直接利用10,530 MC、I-RAM往復追加15,266 MC。共有ROMの競合はI-RAMコード配置で減らせたが、I-RAMへのS-CPUアクセスでは別の競合が生じる。[詳細と再現](docs/BSNES_SA1_COSTS_2026-10-09.md)を参照。
 
-次はBW-RAMへ保持する値と小さなI-RAMコードの配置を、実ゲームの値の寿命・所有権・register/stack依存へ結び付ける。合成試験の576/544 byteや以前の2,135アドレス集合を、完全なゲーム入力や最小RAMと読み替えない。実機校正、計算Tと追加費用Hを同じ実装で測ること、通常の入力/描画/音の同等性は未完了。
+## 常駐契約の追加到達点
+
+通常1倍6フレームで2つの結合処理を完了まで観測し、外部CPU/DMAの消費、入力version、register/stack境界を記録した。2回目の入力は、先の候補が作った454 bytes、以前の状態1,244 bytes、外で更新された8 bytes。ただし初期配置と他場面の所有権は未証明。出力は1回目633/2回目634 bytesで、以前の544-byte OAMテンプレートをそのまま適用できない。
+
+小spanをCPU word copyにする手順とDP256 stagingを試し、さらにsequence mailboxで合成2ジョブを連続実行。変更値の公開と、戻しを省いたnegative controlを検証した。既存Python118 testsもpass。詳細・shapeごとの費用・限界は[常駐契約](docs/SA1_RESIDENT_CONTRACT_2026-10-09.md)、[再現入口](experiments/sa1-resident/README.md)を参照。
+
+次の有限な実装単位は、過負荷の1回目で約19.5%を占める68-byte kernelの二entryについて、明示的なBW/I-RAM再配置、全論理出力・register契約、同じSA-1実装の費用を確かめること。成功しても全選択処理のTや全ゲームの同等性とはしない。失敗・非対応・資源上限超過はその条件を結果に残し、無制限な移植へ広げない。
 
 ## 次に必要な検証
 

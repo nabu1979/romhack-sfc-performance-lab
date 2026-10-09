@@ -1,0 +1,461 @@
+[
+  {
+    "name": "reuse-bw-only",
+    "two_actual_synthetic_jobs": true,
+    "game_computation": "absent; one-byte increment plus two-byte dependency/sequence witness only",
+    "input_shape": "second sampled game job, 8 bytes across 3 spans",
+    "output_shape": "second sampled game job, 634 bytes across 13 spans",
+    "cold_initialization_and_ready_handshake": "excluded before marker1",
+    "caller_context_preservation": "not implemented or included",
+    "job_intervals_mc": [
+      8966,
+      8934
+    ],
+    "negative_control_detected": false,
+    "whole_wram_non_output_guard": true,
+    "variants": [
+      {
+        "variant": "on1",
+        "observations": {
+          "events": [
+            [
+              1,
+              1156
+            ],
+            [
+              2,
+              10122
+            ],
+            [
+              3,
+              10224
+            ],
+            [
+              4,
+              19158
+            ],
+            [
+              255,
+              19204
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "job_intervals_mc": [
+          8966,
+          8934
+        ],
+        "memory_sha256": "3cb299a7876462b80541f2ddb564c66ab04473c02f55bd84c2c516f1288e6058",
+        "state_sha256": "4da25497e5309ac36c3c587217c8852395b7eb791cecbec78ba4fa70bc881d4e",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only-final-on1.bin",
+            "layout-rom"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.9775431810003283,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147604,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observations": {
+          "events": [
+            [
+              1,
+              1156
+            ],
+            [
+              2,
+              10122
+            ],
+            [
+              3,
+              10224
+            ],
+            [
+              4,
+              19158
+            ],
+            [
+              255,
+              19204
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "job_intervals_mc": [
+          8966,
+          8934
+        ],
+        "memory_sha256": "3cb299a7876462b80541f2ddb564c66ab04473c02f55bd84c2c516f1288e6058",
+        "state_sha256": "4da25497e5309ac36c3c587217c8852395b7eb791cecbec78ba4fa70bc881d4e",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only-final-off.bin",
+            "layout-rom",
+            "observer-off"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.5804067349999968,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147480,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observations": {
+          "events": [
+            [
+              1,
+              1156
+            ],
+            [
+              2,
+              10122
+            ],
+            [
+              3,
+              10224
+            ],
+            [
+              4,
+              19158
+            ],
+            [
+              255,
+              19204
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "job_intervals_mc": [
+          8966,
+          8934
+        ],
+        "memory_sha256": "3cb299a7876462b80541f2ddb564c66ab04473c02f55bd84c2c516f1288e6058",
+        "state_sha256": "4da25497e5309ac36c3c587217c8852395b7eb791cecbec78ba4fa70bc881d4e",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-bw-only-final-on2.bin",
+            "layout-rom"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.6299575829998503,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147456,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "reuse-dp256",
+    "two_actual_synthetic_jobs": true,
+    "game_computation": "absent; one-byte increment plus two-byte dependency/sequence witness only",
+    "input_shape": "second sampled game job, 8 bytes across 3 spans",
+    "output_shape": "second sampled game job, 634 bytes across 13 spans",
+    "cold_initialization_and_ready_handshake": "excluded before marker1",
+    "caller_context_preservation": "not implemented or included",
+    "job_intervals_mc": [
+      11182,
+      11250
+    ],
+    "negative_control_detected": false,
+    "whole_wram_non_output_guard": true,
+    "variants": [
+      {
+        "variant": "on1",
+        "observations": {
+          "events": [
+            [
+              1,
+              1156
+            ],
+            [
+              2,
+              12338
+            ],
+            [
+              3,
+              12440
+            ],
+            [
+              4,
+              23690
+            ],
+            [
+              255,
+              23776
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "job_intervals_mc": [
+          11182,
+          11250
+        ],
+        "memory_sha256": "c763c76b3b44d6aa2beec77c85cd09581063aab2785d2413eedc6498feae51da",
+        "state_sha256": "c7aade2d47b0b60cc47f39cc8adb6e84cea522b7ea4a4e46c5bf2f17cc417208",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-final-on1.bin",
+            "layout-rom"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.7623858650003967,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147460,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observations": {
+          "events": [
+            [
+              1,
+              1156
+            ],
+            [
+              2,
+              12338
+            ],
+            [
+              3,
+              12440
+            ],
+            [
+              4,
+              23690
+            ],
+            [
+              255,
+              23776
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "job_intervals_mc": [
+          11182,
+          11250
+        ],
+        "memory_sha256": "c763c76b3b44d6aa2beec77c85cd09581063aab2785d2413eedc6498feae51da",
+        "state_sha256": "c7aade2d47b0b60cc47f39cc8adb6e84cea522b7ea4a4e46c5bf2f17cc417208",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-final-off.bin",
+            "layout-rom",
+            "observer-off"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.580971774000318,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147464,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observations": {
+          "events": [
+            [
+              1,
+              1156
+            ],
+            [
+              2,
+              12338
+            ],
+            [
+              3,
+              12440
+            ],
+            [
+              4,
+              23690
+            ],
+            [
+              255,
+              23776
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "job_intervals_mc": [
+          11182,
+          11250
+        ],
+        "memory_sha256": "c763c76b3b44d6aa2beec77c85cd09581063aab2785d2413eedc6498feae51da",
+        "state_sha256": "c7aade2d47b0b60cc47f39cc8adb6e84cea522b7ea4a4e46c5bf2f17cc417208",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-final-on2.bin",
+            "layout-rom"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.6727954859998135,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147480,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "reuse-dp256-omit-return",
+    "two_actual_synthetic_jobs": true,
+    "game_computation": "absent; one-byte increment plus two-byte dependency/sequence witness only",
+    "input_shape": "second sampled game job, 8 bytes across 3 spans",
+    "output_shape": "second sampled game job, 634 bytes across 13 spans",
+    "cold_initialization_and_ready_handshake": "excluded before marker1",
+    "caller_context_preservation": "not implemented or included",
+    "job_intervals_mc": [
+      10054,
+      10102
+    ],
+    "negative_control_detected": true,
+    "whole_wram_non_output_guard": true,
+    "variants": [
+      {
+        "variant": "negative",
+        "observations": {
+          "events": [
+            [
+              1,
+              1156
+            ],
+            [
+              2,
+              11210
+            ],
+            [
+              3,
+              11312
+            ],
+            [
+              4,
+              21414
+            ],
+            [
+              255,
+              21460
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "job_intervals_mc": [
+          10054,
+          10102
+        ],
+        "memory_sha256": "5d44d8a9c6727ab82640d203a9f33085cb1e29c0f3714ef817758e77149a3919",
+        "state_sha256": "30ac3fe17a59a723feab03c0a002c90b1cd318eee474040ac39991f9ec354f37",
+        "resources": {
+          "argv": [
+            "${WORKSPACE}/sfc-live-contract-20261009/synthetic/layout-probe",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-omit-return.sfc",
+            "${WORKSPACE}/sfc-bsnes-20261009/research/manifest.bml",
+            "${WORKSPACE}/sfc-live-contract-20261009/private/reuse-dp256-omit-return-final-negative.bin",
+            "layout-rom"
+          ],
+          "executable_sha256": "c0fe66b6ee7ca9c1ca05676761c5095b9d94372307a1ffe485c2e4b8181f8b98",
+          "wall_seconds": 0.6788863599995238,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147544,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  }
+]

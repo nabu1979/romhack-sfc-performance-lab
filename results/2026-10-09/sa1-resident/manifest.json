@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "base_research_commit": "215acbef683c3a40eb6b346014b89433f3cb6387",
+  "yamabuki_pin": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "patch_sequence": "0001-0013; patch0013 applies exactly to all seven changed/added files",
+  "bsnes_pin": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "zig_version": "0.16.0",
+  "zig_official_archive_sha256": "70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00",
+  "zig_source": "https://ziglang.org/download/index.json",
+  "game_rom_normalized_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "anchor_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+  "private_trace_identities": [
+    {
+      "dataset": "wide-A1",
+      "private_report_sha256": "6262b81769c8fdf4e58d9ec2a976059b7149877d3d15f297a14011f904c864ba",
+      "private_report_bytes": 9623559,
+      "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+      "resource_record": "wide-A1-run6.json"
+    },
+    {
+      "dataset": "wide-off",
+      "private_report_sha256": "35cc76572e1b9da20517aa938f5f0b1418051a47748bcd04e23bcacae9eef83c",
+      "private_report_bytes": 44744,
+      "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+      "resource_record": "wide-off-run6.json"
+    },
+    {
+      "dataset": "wide-A2",
+      "private_report_sha256": "6262b81769c8fdf4e58d9ec2a976059b7149877d3d15f297a14011f904c864ba",
+      "private_report_bytes": 9623559,
+      "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+      "resource_record": "wide-A2-run6.json"
+    },
+    {
+      "dataset": "oam-A1",
+      "private_report_sha256": "6ffde6f9b3a9054aa0f4a84ea228445c22252ed194b34d7c7067d683c30293cd",
+      "private_report_bytes": 9612012,
+      "executable_sha256": "6a103a5988ba4220eb309404d6644d13b3fb254312e0586a4680f0229b335f63",
+      "resource_record": "oam-A1-run6.json"
+    },
+    {
+      "dataset": "6f-wide-A1",
+      "private_report_sha256": "a34cee52c2fe62260311541df7a31a666145921b8d32fdb318ef6265133cff00",
+      "private_report_bytes": 19248436,
+      "executable_sha256": "f27d3074aa50edc62e0f6545fbced9f008261b818951ca27211e6ad5b98bd8dc",
+      "resource_record": "6f-wide-A1-run8.json"
+    },
+    {
+      "dataset": "6f-wide-off",
+      "private_report_sha256": "12a067ddc00f69ce2dd39544ef3f2bee66a8c03b8adfc6daf761929477e25fb9",
+      "private_report_bytes": 48114,
+      "executable_sha256": "f27d3074aa50edc62e0f6545fbced9f008261b818951ca27211e6ad5b98bd8dc",
+      "resource_record": "6f-wide-off-run8.json"
+    },
+    {
+      "dataset": "6f-wide-A2",
+      "private_report_sha256": "a34cee52c2fe62260311541df7a31a666145921b8d32fdb318ef6265133cff00",
+      "private_report_bytes": 19248436,
+      "executable_sha256": "f27d3074aa50edc62e0f6545fbced9f008261b818951ca27211e6ad5b98bd8dc",
+      "resource_record": "6f-wide-A2-run8.json"
+    },
+    {
+      "dataset": "6f-oam-A1",
+      "private_report_sha256": "a08cd45275ee05afecfc727e4e147eb261beb1c23c3531f5270c6314a4e4c9c2",
+      "private_report_bytes": 19236886,
+      "executable_sha256": "f27d3074aa50edc62e0f6545fbced9f008261b818951ca27211e6ad5b98bd8dc",
+      "resource_record": "6f-oam-A1-run8.json"
+    }
+  ],
+  "fixed_limits": {
+    "cores": 1,
+    "nice": 10,
+    "wall_seconds_per_process": 90,
+    "address_space_bytes_per_process": 2147483648,
+    "runtime_network": "not used",
+    "gui": "not used",
+    "limit_expansion": false
+  },
+  "resource_summary": {
+    "process_records": 115,
+    "maximum_recorded_wall_seconds": 44.11443773799965,
+    "maximum_individual_child_rss_kib": 304732,
+    "timed_out_records": [],
+    "nonzero_return_records": [
+      {
+        "record": "build-live-1.json",
+        "returncode": 1
+      },
+      {
+        "record": "build-live-2.json",
+        "returncode": 1
+      },
+      {
+        "record": "wide-A1-run2.json",
+        "returncode": 2
+      },
+      {
+        "record": "wide-A1-run3.json",
+        "returncode": 1
+      },
+      {
+        "record": "wide-A1-run4.json",
+        "returncode": -6
+      },
+      {
+        "record": "wide-A1.json",
+        "returncode": 2
+      }
+    ]
+  },
+  "tests": {
+    "repository_python_tests": 118,
+    "repository_python_result": "pass",
+    "trace_three_and_six_frame_A_off_A": "pass",
+    "wide_oam_underlying_six_frame_trace_identity": "pass",
+    "observer_synthetic_normal_and_NMI_full_state": "pass",
+    "observer_DMA_order_and_single_WRAM_port_read": "pass",
+    "one_shot_synthetic_payload_and_full_state_A_off_A": "pass",
+    "two_actual_synthetic_jobs_changed_value_and_full_state_A_off_A": "pass",
+    "omitted_IRAM_return_negative_control": "contract failure correctly detected"
+  },
+  "scope": {
+    "game_jobs_completed": 2,
+    "following_game_job": "partial, no complete claim",
+    "actual_game_SA1_compute": "not measured",
+    "actual_game_SA1_feasibility": "unknown",
+    "reusable_synthetic_jobs": "2 per positive run; one-byte increment and two-byte dependency/sequence witness, no game logic",
+    "omitted_costs": [
+      "cold residency/ready setup",
+      "caller context preservation",
+      "actual relocated game computation",
+      "arithmetic/MMIO replacement",
+      "full game behavior equivalence"
+    ],
+    "not_published": [
+      "ROM/archive",
+      "savestates",
+      "input movies",
+      "raw RAM/register value traces",
+      "generated synthetic ROMs",
+      "executables",
+      "credentials"
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "fae0b57405c827d2ab3e423715e7c8c1d5fd8f918254e69e869ba6d748f77eb5",
+      "bytes": 6279
+    },
+    {
+      "path": "ROADMAP.md",
+      "sha256": "6cb1e46f1ebdcbfe1eee6d9d880c19087b5dee2359a3360107d75617167d3c7f",
+      "bytes": 7205
+    },
+    {
+      "path": "docs/REPOSITORY_GUIDE.md",
+      "sha256": "b24d1d058480560917b4d25fd8573c837b94373ca4016e49e5bca316208b64c1",
+      "bytes": 13016
+    },
+    {
+      "path": "docs/SA1_RESIDENT_CONTRACT_2026-10-09.md",
+      "sha256": "78af461de6f9a18887cc640f30b690682771ad973652c0846b72780fbd8d5266",
+      "bytes": 12043
+    },
+    {
+      "path": "experiments/sa1-resident/README.md",
+      "sha256": "4b894b96efda593650164f6c0815dbf038950c5794b3d280079e71ee2a6baed9",
+      "bytes": 4838
+    },
+    {
+      "path": "experiments/sa1-resident/analyze_contract.py",
+      "sha256": "5ba2ab4f7f70b9a6bf59b5a66f284ef072c81914605ccf737edb587d12d9aaa8",
+      "bytes": 5600
+    },
+    {
+      "path": "experiments/sa1-resident/analyze_residency.py",
+      "sha256": "6463d0e09ca50a36f20af326faa64387577117549c231f1f90f7ce711b85e33a",
+      "bytes": 5597
+    },
+    {
+      "path": "experiments/sa1-resident/build_layout_harness.py",
+      "sha256": "cf3a0101716a932fdd1b1d9061a6c52cc630fb83f67798da332e2eb0035eb351",
+      "bytes": 1271
+    },
+    {
+      "path": "experiments/sa1-resident/build_yamabuki.sh",
+      "sha256": "dc172f6282ef5e2fcc71e730e9de12849c9bebba9695c744bcc4baa38a0ac06a",
+      "bytes": 927
+    },
+    {
+      "path": "experiments/sa1-resident/inspect_hot_kernel.py",
+      "sha256": "9bb7478e241cd860650b0fe83e2561a4007d3e709488602c571b35f9becda2ce",
+      "bytes": 2371
+    },
+    {
+      "path": "experiments/sa1-resident/regenerate_anchor.py",
+      "sha256": "48fac92403340cc98ec1243b7df7d33682c5c7c024c26ee898df9bb98544ac09",
+      "bytes": 2244
+    },
+    {
+      "path": "experiments/sa1-resident/run_contract.py",
+      "sha256": "00906da103a45a1e2f017c74b1900650bf84dba8801cb7ba87175ab84f1da6dd",
+      "bytes": 1736
+    },
+    {
+      "path": "experiments/sa1-resident/synthetic/check_resident_handoff.py",
+      "sha256": "79500cc91fd8469c33bdc5945036f5117360e1eed4ce171a587ed74b6176e311",
+      "bytes": 5949
+    },
+    {
+      "path": "experiments/sa1-resident/synthetic/check_reusable_handoff.py",
+      "sha256": "88992268e3180be4a59eceec3b77ffabbbfa0f28fede09d7b422c72171d5cd80",
+      "bytes": 5885
+    },
+    {
+      "path": "experiments/sa1-resident/synthetic/layout-harness.cpp",
+      "sha256": "ab25f722522d2d24530f8111d8055a92f3d99e1521c154e57ea0ec64ed6bd9c9",
+      "bytes": 4297
+    },
+    {
+      "path": "patches/0013-private-live-contract-observer.patch",
+      "sha256": "922a6a86ebbffc6d07f98a5e3eabb172a637a94f0b317560ccd374b9e8f233ed",
+      "bytes": 23567
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/anchor-regeneration.json",
+      "sha256": "4c523f6a167e3a1f1cc3b3cf4da83e8ea4b2a29a1e94b33154c2f43c64557eb7",
+      "bytes": 3109
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/hot-kernel.json",
+      "sha256": "3f3424613c7f7116263d571a499be645732049749ac4330107725379d5e81843",
+      "bytes": 1127
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/live-contract-analysis.json",
+      "sha256": "ecbe85c1c53383723ffc42c03348e014d381ff5c4783a666cc24d069e74463a1",
+      "bytes": 87988
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/repository-python-tests-fixed.log",
+      "sha256": "ea33ff46e8517875d60db3de088a9c6c8e304a5ed3f9dc17d5c973b6f086fee2",
+      "bytes": 18242
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/residency-analysis.json",
+      "sha256": "5d9be27a9ad2932c2259b50f7bba0fdda44b825f0285b09f54b36dc72d500cb3",
+      "bytes": 81985
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/resident-job1-dma.json",
+      "sha256": "655c0710f84313805a7aef8268bc5e27a10a98d74afa004f06ea9cbeaeb7a08d",
+      "bytes": 12350
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/resident-job1-hybrid.json",
+      "sha256": "dbcf69df2d7f39aef1723440699b6ff21d9dcaad71dceda857482b7b095f7391",
+      "bytes": 12382
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/resident-job2-hybrid.json",
+      "sha256": "e7196b145b97b14bbb18c6ccd31ce018b38e674c1bc11ca712e7b1bc3fc10c39",
+      "bytes": 12471
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/resources.json",
+      "sha256": "50ee40d35792996150d66f0c2010382d0af849784e0a8d3082010a0ee9f3edf0",
+      "bytes": 109090
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/reusable-handoff.json",
+      "sha256": "ddbdd2b3123207878729d7a5450bb4c55dd51363b280ad4fced7da5a628e3526",
+      "bytes": 13658
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/test-live-dma-core.log",
+      "sha256": "84f057e1b6bb106106291a31988ea9ed4d880746d5f2777a23d96fbac26529c0",
+      "bytes": 459
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/test-live-frontend.log",
+      "sha256": "5b144dfbe6d95e43d6b7ec3e0f3d2dd7ff337f77abe82f8418e86aac8f05a73f",
+      "bytes": 139
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/test-live-unit.log",
+      "sha256": "3ed8f5f60af24011ce1516953d41fdaecf618bd7faea3f857c28b426b3f5afe7",
+      "bytes": 87
+    },
+    {
+      "path": "results/2026-10-09/sa1-resident/test-observer-core.log",
+      "sha256": "1080712bd15c41457a0fddfb42d739f0a1eaed6a866dff13e4e15fc812f20c81",
+      "bytes": 471
+    },
+    {
+      "path": "tools/test_assess_offload_budget.py",
+      "sha256": "e6a098dc0ae21ccf70f9c2a447ca950f08d77b7560953602065584c8933a0afd",
+      "bytes": 24761
+    }
+  ]
+}
