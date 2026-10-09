@@ -1,0 +1,1721 @@
+{
+  "schema": "sfc-performance-lab.alternate-candidate-short-comparison",
+  "schema_version": 1,
+  "source_revision": "0935ea513107b8e59db31f8d5bbc7817ae986147",
+  "binary_sha256": "a993966b25faa75bd7a21e7ab8450b082965cb2b849ae20627ecd89042493c35",
+  "candidate_config": {
+    "schema_version": 1,
+    "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "caller_pc": "00bc89",
+    "entry_pc": "00ea7a",
+    "return_pc": "00bc8d"
+  },
+  "selection_basis": "Two complete calls in original six-frame trace, no controller stack mismatch, substantial CPU time; no existing conversion source used to select this window.",
+  "larger_window_failure_diagnosis": {
+    "root_boundary": "00829e -> 00878e -> 0082a2",
+    "reason": "deliberate nonlocal return; observer assumes innermost return",
+    "reconstructed_from_original_trace_not_failed_controller_log": true,
+    "rtl_pc": "02842b",
+    "clock": 2295817438,
+    "actual_sp": "1de6",
+    "observer_expected_sp": "1de3",
+    "expected_inner_return": "028aa1",
+    "actual_outer_return": "00f425",
+    "actual_returned_sp": "1de9",
+    "preceding_stack_operations": [
+      "PHB",
+      "PLA",
+      "PLA"
+    ],
+    "net_discarded_return_bytes": 3,
+    "no_controller_change_made": true
+  },
+  "normal_1x_control": {
+    "compared_to_original_six_frame_ordinary_1x": true,
+    "ordinary_report_sha256": "37e01cb3cfeb81ce10afc8458f6bd0f08ed552a1d6e57c0304dc1f3c6f2ce415",
+    "six_frame_A1_repeat_bytes_equal": true,
+    "scope": "physical report and probe equality, not an independent whole-state serialization comparison",
+    "equal_common_fields": [
+      "schema",
+      "schema_version",
+      "rom",
+      "settings",
+      "initial_state",
+      "capture",
+      "movie",
+      "work_probes",
+      "summary",
+      "interpretation",
+      "measurement_semantics",
+      "frames"
+    ],
+    "excluded_common_fields": [
+      "source",
+      "cpu_timing_experiment"
+    ],
+    "source_difference": "collector_revision label differs"
+  },
+  "six_frame_observations": {
+    "A1-six": {
+      "report_sha256": "ba040bf7aea146a762df130881389d41d2cfa8fd4330a665bed5c45edcfc1436",
+      "controller": {
+        "schema_version": 1,
+        "config": {
+          "schema_version": 1,
+          "caller_pc": 48265,
+          "entry_pc": 60026,
+          "return_pc": 48269,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+        },
+        "input_recipe_sha256": "88e40a9c05ccee7ca74c36968aab72d9e38be54b894ae880246691308126a56d",
+        "controller_config": {
+          "caller_pc": 48265,
+          "entry_pc": 60026,
+          "return_pc": 48269,
+          "divisor": 1
+        },
+        "requested_inside_divisor": 1,
+        "outside_divisor": 1,
+        "initial_divisor_remainder": 0,
+        "end_divisor_remainder": 0,
+        "failure": null,
+        "counters": {
+          "observed_steps": 71823,
+          "caller_hits": 2,
+          "validated_calls": 2,
+          "entries": 2,
+          "completed_calls": 2,
+          "partial_calls": 0,
+          "unarmed_entry_hits": 0,
+          "candidate_steps": 18151,
+          "interrupt_steps": 64,
+          "interrupt_dispatches": 2,
+          "matched_interrupt_returns": 2,
+          "failures": 0,
+          "peak_depth": 3
+        },
+        "unobserved_prefix": {
+          "begin_pc": 37230,
+          "begin_clock": 2294659996,
+          "end_clock": 2295106906,
+          "steps": 14483,
+          "entry_hits": 0,
+          "coverage_claimed": false
+        },
+        "record_count": 2,
+        "records": [
+          {
+            "call_index": 1,
+            "caller_pc": 48265,
+            "entry_pc": 60026,
+            "return_pc": 48269,
+            "caller_sp": 7660,
+            "entry_sp": 7657,
+            "requested_divisor": 1,
+            "arm_clock": 2295106906,
+            "begin_clock": 2295106906,
+            "end_clock": 2295363600,
+            "observed_through_clock": 2295363600,
+            "candidate_cpu_master_cycles": 255766,
+            "interrupt_cpu_master_cycles": 928,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 9054,
+            "interrupt_steps": 32,
+            "descendant_calls": 210,
+            "interrupt_dispatches": 1,
+            "matched_interrupt_returns": 1,
+            "peak_depth": 3,
+            "complete": true,
+            "partial_reason": null,
+            "failure": null,
+            "phase_at_end": "idle",
+            "depth_at_end": 0,
+            "interrupt_depth_at_end": 0
+          },
+          {
+            "call_index": 2,
+            "caller_pc": 48265,
+            "entry_pc": 60026,
+            "return_pc": 48269,
+            "caller_sp": 7657,
+            "entry_sp": 7654,
+            "requested_divisor": 1,
+            "arm_clock": 2296539748,
+            "begin_clock": 2296539748,
+            "end_clock": 2296797872,
+            "observed_through_clock": 2296797872,
+            "candidate_cpu_master_cycles": 257196,
+            "interrupt_cpu_master_cycles": 928,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 9097,
+            "interrupt_steps": 32,
+            "descendant_calls": 210,
+            "interrupt_dispatches": 1,
+            "matched_interrupt_returns": 1,
+            "peak_depth": 2,
+            "complete": true,
+            "partial_reason": null,
+            "failure": null,
+            "phase_at_end": "idle",
+            "depth_at_end": 0,
+            "interrupt_depth_at_end": 0
+          }
+        ],
+        "capture_scope": "Whole bounded run including skipped frames; controller context, counters and remainder persist across the profiling epoch reset.",
+        "window_semantics": "A validated native JSL at caller_pc arms a root; entry_pc begins the candidate window; only a validated root RTL returning to return_pc closes it. Nested calls stay inside. Initial unobserved execution and unclosed final windows have no inferred completion.",
+        "interrupts": "Nested interrupts entered after candidate-call arming remain 1x, including dispatch, handlers, their callees and RTI. A candidate root inside an already-running outer NMI/IRQ remains eligible; pre-anchor outer context is not reconstructed.",
+        "fixed_peripherals": "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
+        "remainder_semantics": "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
+        "interpretation": "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck."
+      },
+      "complete_jobs": [
+        {
+          "index": 0,
+          "start": {
+            "frame": 6421,
+            "master_clock": 2294992010,
+            "cpu_master_cycles": 319382,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "end": {
+            "frame": 6423,
+            "master_clock": 2295623188,
+            "cpu_master_cycles": 950560,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "result_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+          "configured_next_vblank_deadline": {
+            "frame": 6422,
+            "scheduled_master_clock": 2295324212,
+            "observed_master_clock": 2295324226
+          },
+          "measured_deltas": {
+            "elapsed_master_cycles": 631178,
+            "cpu_master_cycles": 631178,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "accounting_residual_master_cycles": 0,
+            "accounting_matches": true
+          },
+          "completion_vs_configured_deadline": "completed_after_configured_deadline",
+          "configured_deadline_margin_master_cycles": -298976,
+          "sequence_at_start": 4204,
+          "sequence_at_end": 4205
+        },
+        {
+          "index": 1,
+          "start": {
+            "frame": 6423,
+            "master_clock": 2295700468,
+            "cpu_master_cycles": 1018904,
+            "gdma_master_cycles": 21568,
+            "hdma_master_cycles": 0
+          },
+          "end": {
+            "frame": 6425,
+            "master_clock": 2296222064,
+            "cpu_master_cycles": 1540500,
+            "gdma_master_cycles": 21568,
+            "hdma_master_cycles": 0
+          },
+          "result_sha256": "fce498e1b07d23c6dbd0c4cf014a5dd7780941f7dd98c4c212715a1bf937f922",
+          "configured_next_vblank_deadline": {
+            "frame": 6424,
+            "scheduled_master_clock": 2296038948,
+            "observed_master_clock": 2296038950
+          },
+          "measured_deltas": {
+            "elapsed_master_cycles": 521596,
+            "cpu_master_cycles": 521596,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "accounting_residual_master_cycles": 0,
+            "accounting_matches": true
+          },
+          "completion_vs_configured_deadline": "completed_after_configured_deadline",
+          "configured_deadline_margin_master_cycles": -183116,
+          "sequence_at_start": 4205,
+          "sequence_at_end": 4206
+        }
+      ]
+    },
+    "B2-six": {
+      "report_sha256": "d41b0d8442cf3351f15e234ab5f3f5c423687257ee6e4a9a4941c9b655d781b2",
+      "controller": {
+        "schema_version": 1,
+        "config": {
+          "schema_version": 1,
+          "caller_pc": 48265,
+          "entry_pc": 60026,
+          "return_pc": 48269,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+        },
+        "input_recipe_sha256": "88e40a9c05ccee7ca74c36968aab72d9e38be54b894ae880246691308126a56d",
+        "controller_config": {
+          "caller_pc": 48265,
+          "entry_pc": 60026,
+          "return_pc": 48269,
+          "divisor": 2
+        },
+        "requested_inside_divisor": 2,
+        "outside_divisor": 1,
+        "initial_divisor_remainder": 0,
+        "end_divisor_remainder": 0,
+        "failure": null,
+        "counters": {
+          "observed_steps": 80560,
+          "caller_hits": 2,
+          "validated_calls": 2,
+          "entries": 2,
+          "completed_calls": 2,
+          "partial_calls": 0,
+          "unarmed_entry_hits": 0,
+          "candidate_steps": 18151,
+          "interrupt_steps": 0,
+          "interrupt_dispatches": 0,
+          "matched_interrupt_returns": 0,
+          "failures": 0,
+          "peak_depth": 2
+        },
+        "unobserved_prefix": {
+          "begin_pc": 37230,
+          "begin_clock": 2294659996,
+          "end_clock": 2295106906,
+          "steps": 14483,
+          "entry_hits": 0,
+          "coverage_claimed": false
+        },
+        "record_count": 2,
+        "records": [
+          {
+            "call_index": 1,
+            "caller_pc": 48265,
+            "entry_pc": 60026,
+            "return_pc": 48269,
+            "caller_sp": 7660,
+            "entry_sp": 7657,
+            "requested_divisor": 2,
+            "arm_clock": 2295106906,
+            "begin_clock": 2295106906,
+            "end_clock": 2295234789,
+            "observed_through_clock": 2295234789,
+            "candidate_cpu_master_cycles": 127883,
+            "interrupt_cpu_master_cycles": 0,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 9054,
+            "interrupt_steps": 0,
+            "descendant_calls": 210,
+            "interrupt_dispatches": 0,
+            "matched_interrupt_returns": 0,
+            "peak_depth": 2,
+            "complete": true,
+            "partial_reason": null,
+            "failure": null,
+            "phase_at_end": "idle",
+            "depth_at_end": 0,
+            "interrupt_depth_at_end": 0
+          },
+          {
+            "call_index": 2,
+            "caller_pc": 48265,
+            "entry_pc": 60026,
+            "return_pc": 48269,
+            "caller_sp": 7657,
+            "entry_sp": 7654,
+            "requested_divisor": 2,
+            "arm_clock": 2296539763,
+            "begin_clock": 2296539763,
+            "end_clock": 2296668361,
+            "observed_through_clock": 2296668361,
+            "candidate_cpu_master_cycles": 128598,
+            "interrupt_cpu_master_cycles": 0,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 9097,
+            "interrupt_steps": 0,
+            "descendant_calls": 210,
+            "interrupt_dispatches": 0,
+            "matched_interrupt_returns": 0,
+            "peak_depth": 2,
+            "complete": true,
+            "partial_reason": null,
+            "failure": null,
+            "phase_at_end": "idle",
+            "depth_at_end": 0,
+            "interrupt_depth_at_end": 0
+          }
+        ],
+        "capture_scope": "Whole bounded run including skipped frames; controller context, counters and remainder persist across the profiling epoch reset.",
+        "window_semantics": "A validated native JSL at caller_pc arms a root; entry_pc begins the candidate window; only a validated root RTL returning to return_pc closes it. Nested calls stay inside. Initial unobserved execution and unclosed final windows have no inferred completion.",
+        "interrupts": "Nested interrupts entered after candidate-call arming remain 1x, including dispatch, handlers, their callees and RTI. A candidate root inside an already-running outer NMI/IRQ remains eligible; pre-anchor outer context is not reconstructed.",
+        "fixed_peripherals": "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
+        "remainder_semantics": "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
+        "interpretation": "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck."
+      },
+      "complete_jobs": [
+        {
+          "index": 0,
+          "start": {
+            "frame": 6421,
+            "master_clock": 2294992010,
+            "cpu_master_cycles": 319382,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "end": {
+            "frame": 6423,
+            "master_clock": 2295495305,
+            "cpu_master_cycles": 822677,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "result_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+          "configured_next_vblank_deadline": {
+            "frame": 6422,
+            "scheduled_master_clock": 2295324212,
+            "observed_master_clock": 2295324261
+          },
+          "measured_deltas": {
+            "elapsed_master_cycles": 503295,
+            "cpu_master_cycles": 503295,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "accounting_residual_master_cycles": 0,
+            "accounting_matches": true
+          },
+          "completion_vs_configured_deadline": "completed_after_configured_deadline",
+          "configured_deadline_margin_master_cycles": -171093,
+          "sequence_at_start": 4204,
+          "sequence_at_end": 4205
+        },
+        {
+          "index": 1,
+          "start": {
+            "frame": 6423,
+            "master_clock": 2295700469,
+            "cpu_master_cycles": 1018905,
+            "gdma_master_cycles": 21568,
+            "hdma_master_cycles": 0
+          },
+          "end": {
+            "frame": 6425,
+            "master_clock": 2296222065,
+            "cpu_master_cycles": 1540501,
+            "gdma_master_cycles": 21568,
+            "hdma_master_cycles": 0
+          },
+          "result_sha256": "fce498e1b07d23c6dbd0c4cf014a5dd7780941f7dd98c4c212715a1bf937f922",
+          "configured_next_vblank_deadline": {
+            "frame": 6424,
+            "scheduled_master_clock": 2296038948,
+            "observed_master_clock": 2296038951
+          },
+          "measured_deltas": {
+            "elapsed_master_cycles": 521596,
+            "cpu_master_cycles": 521596,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "accounting_residual_master_cycles": 0,
+            "accounting_matches": true
+          },
+          "completion_vs_configured_deadline": "completed_after_configured_deadline",
+          "configured_deadline_margin_master_cycles": -183117,
+          "sequence_at_start": 4205,
+          "sequence_at_end": 4206
+        }
+      ]
+    },
+    "A1-repeat-six": {
+      "report_sha256": "ba040bf7aea146a762df130881389d41d2cfa8fd4330a665bed5c45edcfc1436",
+      "controller": {
+        "schema_version": 1,
+        "config": {
+          "schema_version": 1,
+          "caller_pc": 48265,
+          "entry_pc": 60026,
+          "return_pc": 48269,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+        },
+        "input_recipe_sha256": "88e40a9c05ccee7ca74c36968aab72d9e38be54b894ae880246691308126a56d",
+        "controller_config": {
+          "caller_pc": 48265,
+          "entry_pc": 60026,
+          "return_pc": 48269,
+          "divisor": 1
+        },
+        "requested_inside_divisor": 1,
+        "outside_divisor": 1,
+        "initial_divisor_remainder": 0,
+        "end_divisor_remainder": 0,
+        "failure": null,
+        "counters": {
+          "observed_steps": 71823,
+          "caller_hits": 2,
+          "validated_calls": 2,
+          "entries": 2,
+          "completed_calls": 2,
+          "partial_calls": 0,
+          "unarmed_entry_hits": 0,
+          "candidate_steps": 18151,
+          "interrupt_steps": 64,
+          "interrupt_dispatches": 2,
+          "matched_interrupt_returns": 2,
+          "failures": 0,
+          "peak_depth": 3
+        },
+        "unobserved_prefix": {
+          "begin_pc": 37230,
+          "begin_clock": 2294659996,
+          "end_clock": 2295106906,
+          "steps": 14483,
+          "entry_hits": 0,
+          "coverage_claimed": false
+        },
+        "record_count": 2,
+        "records": [
+          {
+            "call_index": 1,
+            "caller_pc": 48265,
+            "entry_pc": 60026,
+            "return_pc": 48269,
+            "caller_sp": 7660,
+            "entry_sp": 7657,
+            "requested_divisor": 1,
+            "arm_clock": 2295106906,
+            "begin_clock": 2295106906,
+            "end_clock": 2295363600,
+            "observed_through_clock": 2295363600,
+            "candidate_cpu_master_cycles": 255766,
+            "interrupt_cpu_master_cycles": 928,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 9054,
+            "interrupt_steps": 32,
+            "descendant_calls": 210,
+            "interrupt_dispatches": 1,
+            "matched_interrupt_returns": 1,
+            "peak_depth": 3,
+            "complete": true,
+            "partial_reason": null,
+            "failure": null,
+            "phase_at_end": "idle",
+            "depth_at_end": 0,
+            "interrupt_depth_at_end": 0
+          },
+          {
+            "call_index": 2,
+            "caller_pc": 48265,
+            "entry_pc": 60026,
+            "return_pc": 48269,
+            "caller_sp": 7657,
+            "entry_sp": 7654,
+            "requested_divisor": 1,
+            "arm_clock": 2296539748,
+            "begin_clock": 2296539748,
+            "end_clock": 2296797872,
+            "observed_through_clock": 2296797872,
+            "candidate_cpu_master_cycles": 257196,
+            "interrupt_cpu_master_cycles": 928,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 9097,
+            "interrupt_steps": 32,
+            "descendant_calls": 210,
+            "interrupt_dispatches": 1,
+            "matched_interrupt_returns": 1,
+            "peak_depth": 2,
+            "complete": true,
+            "partial_reason": null,
+            "failure": null,
+            "phase_at_end": "idle",
+            "depth_at_end": 0,
+            "interrupt_depth_at_end": 0
+          }
+        ],
+        "capture_scope": "Whole bounded run including skipped frames; controller context, counters and remainder persist across the profiling epoch reset.",
+        "window_semantics": "A validated native JSL at caller_pc arms a root; entry_pc begins the candidate window; only a validated root RTL returning to return_pc closes it. Nested calls stay inside. Initial unobserved execution and unclosed final windows have no inferred completion.",
+        "interrupts": "Nested interrupts entered after candidate-call arming remain 1x, including dispatch, handlers, their callees and RTI. A candidate root inside an already-running outer NMI/IRQ remains eligible; pre-anchor outer context is not reconstructed.",
+        "fixed_peripherals": "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
+        "remainder_semantics": "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
+        "interpretation": "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck."
+      },
+      "complete_jobs": [
+        {
+          "index": 0,
+          "start": {
+            "frame": 6421,
+            "master_clock": 2294992010,
+            "cpu_master_cycles": 319382,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "end": {
+            "frame": 6423,
+            "master_clock": 2295623188,
+            "cpu_master_cycles": 950560,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "result_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+          "configured_next_vblank_deadline": {
+            "frame": 6422,
+            "scheduled_master_clock": 2295324212,
+            "observed_master_clock": 2295324226
+          },
+          "measured_deltas": {
+            "elapsed_master_cycles": 631178,
+            "cpu_master_cycles": 631178,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "accounting_residual_master_cycles": 0,
+            "accounting_matches": true
+          },
+          "completion_vs_configured_deadline": "completed_after_configured_deadline",
+          "configured_deadline_margin_master_cycles": -298976,
+          "sequence_at_start": 4204,
+          "sequence_at_end": 4205
+        },
+        {
+          "index": 1,
+          "start": {
+            "frame": 6423,
+            "master_clock": 2295700468,
+            "cpu_master_cycles": 1018904,
+            "gdma_master_cycles": 21568,
+            "hdma_master_cycles": 0
+          },
+          "end": {
+            "frame": 6425,
+            "master_clock": 2296222064,
+            "cpu_master_cycles": 1540500,
+            "gdma_master_cycles": 21568,
+            "hdma_master_cycles": 0
+          },
+          "result_sha256": "fce498e1b07d23c6dbd0c4cf014a5dd7780941f7dd98c4c212715a1bf937f922",
+          "configured_next_vblank_deadline": {
+            "frame": 6424,
+            "scheduled_master_clock": 2296038948,
+            "observed_master_clock": 2296038950
+          },
+          "measured_deltas": {
+            "elapsed_master_cycles": 521596,
+            "cpu_master_cycles": 521596,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "accounting_residual_master_cycles": 0,
+            "accounting_matches": true
+          },
+          "completion_vs_configured_deadline": "completed_after_configured_deadline",
+          "configured_deadline_margin_master_cycles": -183116,
+          "sequence_at_start": 4205,
+          "sequence_at_end": 4206
+        }
+      ]
+    }
+  },
+  "discarded_output_comparison": {
+    "capture": "B2-six",
+    "reason": "watch cap4096 reached; full-buffer reconstruction refused",
+    "trace_sha256": "2176362a834314c54417021f485489efc8ce046cccfe036494ee6b1247f849f2",
+    "valid_json_timing_report_retained": true,
+    "response": "use existing shorter3-frame input without changing caps or observer"
+  },
+  "three_frame_reports": {
+    "A1": {
+      "schema": "yamabuki.bottleneck-evidence",
+      "schema_version": 1,
+      "source": {
+        "repository": "https://github.com/oldmachines/yamabuki",
+        "upstream_base_sha": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+        "phase1_base_sha": "e0ea80284cd8cfa971c0b00f7ef525d99fad69dc",
+        "phase2a_base_sha": "7e9f076e33510bf09a8358504f52fa2d23bc7e24",
+        "collector_revision": "candidate-window-counterfactual-experimental-uncommitted",
+        "exact_modified_tree_revision": null,
+        "modified_from_upstream": true
+      },
+      "cpu_timing_experiment": {
+        "requested": true,
+        "speed_multiplier": 1,
+        "actual_speed_multiplier": 1,
+        "phase": "after_verified_movie_anchor",
+        "expected_pre_intervention_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "pre_intervention_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "effective_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "constant_movie_inputs_required": true,
+        "source_base_sha": "7e9f076e33510bf09a8358504f52fa2d23bc7e24",
+        "model": "modeled candidate-window S-CPU-owned instruction/internal+bus timing intervention",
+        "cpu_memory_access_waits_scaled": false,
+        "gdma_hdma_bus_access_timing_scaled": false,
+        "gdma_hdma_fixed_costs_scaled": false,
+        "nominal_ppu_apu_scheduler_timing_scaled": false,
+        "cartridge_chip_timing_scaled": false,
+        "applied_at": "controller attached after verified movie anchor; divisor selected only after a validated native JSL root entry and before its next CPU step",
+        "initial_divisor_remainder": 0,
+        "scope": "Only validated candidate-window CPU steps and their memory-access waits scale. Nested interrupts entered after candidate-call arming, outside CPU steps, DMA/HDMA and nominal peripherals stay at baseline timing. A witnessed candidate root inside an already-running outer interrupt remains eligible. This is neither hardware overclock nor an SA-1 proxy.",
+        "apu_dma_restriction": "Experimental captures reject DMA/HDMA accesses to APU ports; inherited APU clock rewind behavior is outside this model's verified scope.",
+        "interpretation": "A single report cannot establish a CPU timing response; probe and configured deadline semantics remain unvalidated.",
+        "requested_mode": "candidate_window",
+        "requested_inside_divisor": 1,
+        "outside_divisor": 1,
+        "initial_bus_divisor": 1,
+        "actual_speed_multiplier_scope": "initial baseline Bus divisor; per-step candidate selection is recorded in candidate_timing_experiment"
+      },
+      "rom": {
+        "sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+        "sha256_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "crc32": 3165235970,
+        "crc32_scope": "loaded post-patch image after copier-header stripping, before mirror padding",
+        "padded_bytes": 524288,
+        "title": "GRADIUS 3",
+        "mapping": "lorom",
+        "chip": "none"
+      },
+      "settings": {
+        "core": "fast",
+        "region": "ntsc",
+        "master_clock_hz": 21477272,
+        "nominal_full_frame_master_cycles": 357368,
+        "patch_requested": false,
+        "auto_patch_requested": false,
+        "auto_fastrom_requested": false,
+        "auto_fastrom_enabled": false,
+        "cpu_overclock_divisor": 1,
+        "rendering": "enabled"
+      },
+      "initial_state": {
+        "source": "movie_anchor",
+        "serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "hash_scope": "effective machine after state, save and movie anchor loading, before input feed",
+        "explicit_state_requested": false,
+        "explicit_srm_requested": false,
+        "emulated_frame_index": 6421,
+        "master_clock": 2294659996,
+        "scanline": 0,
+        "pre_intervention_serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d"
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 3,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 3,
+        "sampled_intervals": 3,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "movie_eof_and_tail",
+        "sample_first_emulated_frame": 6421,
+        "sample_last_emulated_frame": 6423,
+        "sample_start_master_clock": 2294659996,
+        "sample_end_master_clock": 2295681580,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      },
+      "movie": {
+        "normalized_ymv_sha256": "d079786662406ed6553f518edf0b371e084ad17570ff8d4bb97de07e7c1c7cb8",
+        "identity_scope": "canonical encoded movie including anchor; excludes optional start-save sidecar",
+        "input_kind": "per_frame",
+        "entries": 3,
+        "entries_consumed": 3,
+        "tail_frames": 0,
+        "rom_crc32": 3165235970,
+        "core_accuracy_tag": 0,
+        "region_tag": 0,
+        "lap_cell": 0,
+        "anchor_present": true,
+        "start_save_sidecar_sha256": null,
+        "end_frame_hash_recorded": false,
+        "end_audio_hash_recorded": false,
+        "input_complete": true,
+        "tail_complete": true,
+        "synchronization": "sync_unverified",
+        "synchronization_reason": "Report capture does not compare movie end framebuffer or audio hashes; EOF alone does not verify synchronization."
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "e64b888a112cf399004db491f18d5d7bd47c89d1d7c9cd282560453cbeb86ebb",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 33436,
+          "end_pc": 33466,
+          "result_wram_offset": 50,
+          "result_bytes": 160,
+          "max_jobs": 128,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+          "sequence_u16_offset": 8,
+          "allow_initial_unmatched_end": true
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "incomplete_jobs",
+        "completed_jobs": 1,
+        "incomplete_jobs": 1,
+        "jobs_without_observed_deadline": 1,
+        "complete_job_and_deadline_observations": 1,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": 1,
+        "record_count": 2,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": [
+          {
+            "index": 0,
+            "start": {
+              "frame": 6421,
+              "master_clock": 2294992010,
+              "cpu_master_cycles": 319382,
+              "gdma_master_cycles": 12632,
+              "hdma_master_cycles": 0
+            },
+            "end": {
+              "frame": 6423,
+              "master_clock": 2295623188,
+              "cpu_master_cycles": 950560,
+              "gdma_master_cycles": 12632,
+              "hdma_master_cycles": 0
+            },
+            "result_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+            "configured_next_vblank_deadline": {
+              "frame": 6422,
+              "scheduled_master_clock": 2295324212,
+              "observed_master_clock": 2295324226
+            },
+            "measured_deltas": {
+              "elapsed_master_cycles": 631178,
+              "cpu_master_cycles": 631178,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0,
+              "accounting_residual_master_cycles": 0,
+              "accounting_matches": true
+            },
+            "completion_vs_configured_deadline": "completed_after_configured_deadline",
+            "configured_deadline_margin_master_cycles": -298976,
+            "sequence_at_start": 4204,
+            "sequence_at_end": 4205
+          },
+          {
+            "index": 1,
+            "start": {
+              "frame": 6423,
+              "master_clock": 2295700468,
+              "cpu_master_cycles": 1018904,
+              "gdma_master_cycles": 21568,
+              "hdma_master_cycles": 0
+            },
+            "end": null,
+            "result_sha256": null,
+            "configured_next_vblank_deadline": null,
+            "measured_deltas": null,
+            "completion_vs_configured_deadline": "incomplete_job",
+            "configured_deadline_margin_master_cycles": null,
+            "sequence_at_start": 4205,
+            "sequence_at_end": null
+          }
+        ],
+        "initial_unmatched_end_policy": "exclude_one_unknown_start_prefix_before_any_start",
+        "excluded_initial_prefix": {
+          "end": {
+            "frame": 6421,
+            "master_clock": 2294766338,
+            "cpu_master_cycles": 106342,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0
+          },
+          "sequence_at_end": 4204
+        }
+      },
+      "summary": {
+        "measured": {
+          "cpu_master_cycles": 1008952,
+          "gdma_master_cycles": 12632,
+          "hdma_master_cycles": 0,
+          "elapsed_master_cycles": 1021584,
+          "halted_master_cycles": 0,
+          "stopped_master_cycles": 0
+        },
+        "observed_seconds": 0.04756581748371022,
+        "accounting_errors": 0,
+        "accounting_mismatched_intervals": 0,
+        "accounting_matches_observed_clock": true,
+        "initial_partial_intervals": 1,
+        "input_poll_proxy": {
+          "classification": "input_poll_gaps_observed",
+          "input_poll_reads": 8,
+          "intervals_with_poll": 1,
+          "intervals_without_poll": 2,
+          "no_poll_runs": 2,
+          "longest_no_poll_run": 1,
+          "meaning": "Raw controller-register reads in each measured interval, not unique polls, visible slowdown or game-logic completion."
+        }
+      },
+      "interpretation": {
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "reasons": [
+          "Scene labels, game-logic cadence and visible slowdown have not been validated.",
+          "Input polling can continue in interrupts during main-loop overload or be absent by design.",
+          "SA-1 relocation, transfer cost, memory sharing and synchronization feasibility have not been validated.",
+          "A single report does not establish a controlled CPU timing response; no calibrated confidence model is included."
+        ]
+      },
+      "measurement_semantics": {
+        "units": "emulated master cycles, not host CPU time",
+        "exclusive_buckets": "CPU includes running and halted S-CPU time, excludes GDMA; HDMA is measured separately.",
+        "halted_subsets": "halted_master_cycles is a CPU subset; stopped_master_cycles is a halted subset; neither is additive.",
+        "heuristic_annotations": "Work/idle and main/interrupt work are delayed heuristic attribution; not measured per-frame partitions and not additive to exclusive buckets.",
+        "coprocessors": "Only S-CPU and its DMA timing are partitioned; cartridge coprocessor and PPU throughput are not assessed.",
+        "no_poll_runs": "All lengths are retained; no run length is automatically classified as loading, transition or slowdown.",
+        "input_feed": "Per-poll movies use the existing once-per-runFrame poll latch, not an instruction-level input event stream."
+      },
+      "frames": [
+        {
+          "sample_index": 0,
+          "emulated_frame_index": 6421,
+          "interval_start_master_clock": 2294659996,
+          "interval_end_master_clock": 2294966846,
+          "initial_partial": true,
+          "input_poll_reads": 0,
+          "input_poll_observed": false,
+          "measured": {
+            "cpu_master_cycles": 306850,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 306850,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 106986,
+            "idle_master_cycles": 199520,
+            "interrupt_work_master_cycles": 0,
+            "main_work_master_cycles": 106986
+          }
+        },
+        {
+          "sample_index": 1,
+          "emulated_frame_index": 6422,
+          "interval_start_master_clock": 2294966846,
+          "interval_end_master_clock": 2295324226,
+          "initial_partial": false,
+          "input_poll_reads": 8,
+          "input_poll_observed": true,
+          "measured": {
+            "cpu_master_cycles": 344748,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 357380,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 344748,
+            "idle_master_cycles": 344,
+            "interrupt_work_master_cycles": 344748,
+            "main_work_master_cycles": 0
+          }
+        },
+        {
+          "sample_index": 2,
+          "emulated_frame_index": 6423,
+          "interval_start_master_clock": 2295324226,
+          "interval_end_master_clock": 2295681580,
+          "initial_partial": false,
+          "input_poll_reads": 0,
+          "input_poll_observed": false,
+          "measured": {
+            "cpu_master_cycles": 357354,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 357354,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 299882,
+            "idle_master_cycles": 57448,
+            "interrupt_work_master_cycles": 299262,
+            "main_work_master_cycles": 620
+          }
+        }
+      ],
+      "candidate_timing_experiment": {
+        "schema_version": 1,
+        "config": {
+          "schema_version": 1,
+          "caller_pc": 48265,
+          "entry_pc": 60026,
+          "return_pc": 48269,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+        },
+        "input_recipe_sha256": "88e40a9c05ccee7ca74c36968aab72d9e38be54b894ae880246691308126a56d",
+        "controller_config": {
+          "caller_pc": 48265,
+          "entry_pc": 60026,
+          "return_pc": 48269,
+          "divisor": 1
+        },
+        "requested_inside_divisor": 1,
+        "outside_divisor": 1,
+        "initial_divisor_remainder": 0,
+        "end_divisor_remainder": 0,
+        "failure": null,
+        "counters": {
+          "observed_steps": 36009,
+          "caller_hits": 1,
+          "validated_calls": 1,
+          "entries": 1,
+          "completed_calls": 1,
+          "partial_calls": 0,
+          "unarmed_entry_hits": 0,
+          "candidate_steps": 9054,
+          "interrupt_steps": 32,
+          "interrupt_dispatches": 1,
+          "matched_interrupt_returns": 1,
+          "failures": 0,
+          "peak_depth": 3
+        },
+        "unobserved_prefix": {
+          "begin_pc": 37230,
+          "begin_clock": 2294659996,
+          "end_clock": 2295106906,
+          "steps": 14483,
+          "entry_hits": 0,
+          "coverage_claimed": false
+        },
+        "record_count": 1,
+        "records": [
+          {
+            "call_index": 1,
+            "caller_pc": 48265,
+            "entry_pc": 60026,
+            "return_pc": 48269,
+            "caller_sp": 7660,
+            "entry_sp": 7657,
+            "requested_divisor": 1,
+            "arm_clock": 2295106906,
+            "begin_clock": 2295106906,
+            "end_clock": 2295363600,
+            "observed_through_clock": 2295363600,
+            "candidate_cpu_master_cycles": 255766,
+            "interrupt_cpu_master_cycles": 928,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 9054,
+            "interrupt_steps": 32,
+            "descendant_calls": 210,
+            "interrupt_dispatches": 1,
+            "matched_interrupt_returns": 1,
+            "peak_depth": 3,
+            "complete": true,
+            "partial_reason": null,
+            "failure": null,
+            "phase_at_end": "idle",
+            "depth_at_end": 0,
+            "interrupt_depth_at_end": 0
+          }
+        ],
+        "capture_scope": "Whole bounded run including skipped frames; controller context, counters and remainder persist across the profiling epoch reset.",
+        "window_semantics": "A validated native JSL at caller_pc arms a root; entry_pc begins the candidate window; only a validated root RTL returning to return_pc closes it. Nested calls stay inside. Initial unobserved execution and unclosed final windows have no inferred completion.",
+        "interrupts": "Nested interrupts entered after candidate-call arming remain 1x, including dispatch, handlers, their callees and RTI. A candidate root inside an already-running outer NMI/IRQ remains eligible; pre-anchor outer context is not reconstructed.",
+        "fixed_peripherals": "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
+        "remainder_semantics": "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
+        "interpretation": "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck."
+      }
+    },
+    "B2": {
+      "schema": "yamabuki.bottleneck-evidence",
+      "schema_version": 1,
+      "source": {
+        "repository": "https://github.com/oldmachines/yamabuki",
+        "upstream_base_sha": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+        "phase1_base_sha": "e0ea80284cd8cfa971c0b00f7ef525d99fad69dc",
+        "phase2a_base_sha": "7e9f076e33510bf09a8358504f52fa2d23bc7e24",
+        "collector_revision": "candidate-window-counterfactual-experimental-uncommitted",
+        "exact_modified_tree_revision": null,
+        "modified_from_upstream": true
+      },
+      "cpu_timing_experiment": {
+        "requested": true,
+        "speed_multiplier": 2,
+        "actual_speed_multiplier": 1,
+        "phase": "after_verified_movie_anchor",
+        "expected_pre_intervention_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "pre_intervention_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "effective_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "constant_movie_inputs_required": true,
+        "source_base_sha": "7e9f076e33510bf09a8358504f52fa2d23bc7e24",
+        "model": "modeled candidate-window S-CPU-owned instruction/internal+bus timing intervention",
+        "cpu_memory_access_waits_scaled": true,
+        "gdma_hdma_bus_access_timing_scaled": false,
+        "gdma_hdma_fixed_costs_scaled": false,
+        "nominal_ppu_apu_scheduler_timing_scaled": false,
+        "cartridge_chip_timing_scaled": false,
+        "applied_at": "controller attached after verified movie anchor; divisor selected only after a validated native JSL root entry and before its next CPU step",
+        "initial_divisor_remainder": 0,
+        "scope": "Only validated candidate-window CPU steps and their memory-access waits scale. Nested interrupts entered after candidate-call arming, outside CPU steps, DMA/HDMA and nominal peripherals stay at baseline timing. A witnessed candidate root inside an already-running outer interrupt remains eligible. This is neither hardware overclock nor an SA-1 proxy.",
+        "apu_dma_restriction": "Experimental captures reject DMA/HDMA accesses to APU ports; inherited APU clock rewind behavior is outside this model's verified scope.",
+        "interpretation": "A single report cannot establish a CPU timing response; probe and configured deadline semantics remain unvalidated.",
+        "requested_mode": "candidate_window",
+        "requested_inside_divisor": 2,
+        "outside_divisor": 1,
+        "initial_bus_divisor": 1,
+        "actual_speed_multiplier_scope": "initial baseline Bus divisor; per-step candidate selection is recorded in candidate_timing_experiment"
+      },
+      "rom": {
+        "sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+        "sha256_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "crc32": 3165235970,
+        "crc32_scope": "loaded post-patch image after copier-header stripping, before mirror padding",
+        "padded_bytes": 524288,
+        "title": "GRADIUS 3",
+        "mapping": "lorom",
+        "chip": "none"
+      },
+      "settings": {
+        "core": "fast",
+        "region": "ntsc",
+        "master_clock_hz": 21477272,
+        "nominal_full_frame_master_cycles": 357368,
+        "patch_requested": false,
+        "auto_patch_requested": false,
+        "auto_fastrom_requested": false,
+        "auto_fastrom_enabled": false,
+        "cpu_overclock_divisor": 1,
+        "rendering": "enabled"
+      },
+      "initial_state": {
+        "source": "movie_anchor",
+        "serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "hash_scope": "effective machine after state, save and movie anchor loading, before input feed",
+        "explicit_state_requested": false,
+        "explicit_srm_requested": false,
+        "emulated_frame_index": 6421,
+        "master_clock": 2294659996,
+        "scanline": 0,
+        "pre_intervention_serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d"
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 3,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 3,
+        "sampled_intervals": 3,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "movie_eof_and_tail",
+        "sample_first_emulated_frame": 6421,
+        "sample_last_emulated_frame": 6423,
+        "sample_start_master_clock": 2294659996,
+        "sample_end_master_clock": 2295681593,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      },
+      "movie": {
+        "normalized_ymv_sha256": "d079786662406ed6553f518edf0b371e084ad17570ff8d4bb97de07e7c1c7cb8",
+        "identity_scope": "canonical encoded movie including anchor; excludes optional start-save sidecar",
+        "input_kind": "per_frame",
+        "entries": 3,
+        "entries_consumed": 3,
+        "tail_frames": 0,
+        "rom_crc32": 3165235970,
+        "core_accuracy_tag": 0,
+        "region_tag": 0,
+        "lap_cell": 0,
+        "anchor_present": true,
+        "start_save_sidecar_sha256": null,
+        "end_frame_hash_recorded": false,
+        "end_audio_hash_recorded": false,
+        "input_complete": true,
+        "tail_complete": true,
+        "synchronization": "sync_unverified",
+        "synchronization_reason": "Report capture does not compare movie end framebuffer or audio hashes; EOF alone does not verify synchronization."
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "e64b888a112cf399004db491f18d5d7bd47c89d1d7c9cd282560453cbeb86ebb",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 33436,
+          "end_pc": 33466,
+          "result_wram_offset": 50,
+          "result_bytes": 160,
+          "max_jobs": 128,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+          "sequence_u16_offset": 8,
+          "allow_initial_unmatched_end": true
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "incomplete_jobs",
+        "completed_jobs": 1,
+        "incomplete_jobs": 1,
+        "jobs_without_observed_deadline": 1,
+        "complete_job_and_deadline_observations": 1,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": 1,
+        "record_count": 2,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": [
+          {
+            "index": 0,
+            "start": {
+              "frame": 6421,
+              "master_clock": 2294992010,
+              "cpu_master_cycles": 319382,
+              "gdma_master_cycles": 12632,
+              "hdma_master_cycles": 0
+            },
+            "end": {
+              "frame": 6423,
+              "master_clock": 2295495305,
+              "cpu_master_cycles": 822677,
+              "gdma_master_cycles": 12632,
+              "hdma_master_cycles": 0
+            },
+            "result_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+            "configured_next_vblank_deadline": {
+              "frame": 6422,
+              "scheduled_master_clock": 2295324212,
+              "observed_master_clock": 2295324261
+            },
+            "measured_deltas": {
+              "elapsed_master_cycles": 503295,
+              "cpu_master_cycles": 503295,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0,
+              "accounting_residual_master_cycles": 0,
+              "accounting_matches": true
+            },
+            "completion_vs_configured_deadline": "completed_after_configured_deadline",
+            "configured_deadline_margin_master_cycles": -171093,
+            "sequence_at_start": 4204,
+            "sequence_at_end": 4205
+          },
+          {
+            "index": 1,
+            "start": {
+              "frame": 6423,
+              "master_clock": 2295700469,
+              "cpu_master_cycles": 1018905,
+              "gdma_master_cycles": 21568,
+              "hdma_master_cycles": 0
+            },
+            "end": null,
+            "result_sha256": null,
+            "configured_next_vblank_deadline": null,
+            "measured_deltas": null,
+            "completion_vs_configured_deadline": "incomplete_job",
+            "configured_deadline_margin_master_cycles": null,
+            "sequence_at_start": 4205,
+            "sequence_at_end": null
+          }
+        ],
+        "initial_unmatched_end_policy": "exclude_one_unknown_start_prefix_before_any_start",
+        "excluded_initial_prefix": {
+          "end": {
+            "frame": 6421,
+            "master_clock": 2294766338,
+            "cpu_master_cycles": 106342,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0
+          },
+          "sequence_at_end": 4204
+        }
+      },
+      "summary": {
+        "measured": {
+          "cpu_master_cycles": 1008965,
+          "gdma_master_cycles": 12632,
+          "hdma_master_cycles": 0,
+          "elapsed_master_cycles": 1021597,
+          "halted_master_cycles": 0,
+          "stopped_master_cycles": 0
+        },
+        "observed_seconds": 0.04756642277473601,
+        "accounting_errors": 0,
+        "accounting_mismatched_intervals": 0,
+        "accounting_matches_observed_clock": true,
+        "initial_partial_intervals": 1,
+        "input_poll_proxy": {
+          "classification": "input_poll_gaps_observed",
+          "input_poll_reads": 8,
+          "intervals_with_poll": 1,
+          "intervals_without_poll": 2,
+          "no_poll_runs": 2,
+          "longest_no_poll_run": 1,
+          "meaning": "Raw controller-register reads in each measured interval, not unique polls, visible slowdown or game-logic completion."
+        }
+      },
+      "interpretation": {
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "reasons": [
+          "Scene labels, game-logic cadence and visible slowdown have not been validated.",
+          "Input polling can continue in interrupts during main-loop overload or be absent by design.",
+          "SA-1 relocation, transfer cost, memory sharing and synchronization feasibility have not been validated.",
+          "A single report does not establish a controlled CPU timing response; no calibrated confidence model is included."
+        ]
+      },
+      "measurement_semantics": {
+        "units": "emulated master cycles, not host CPU time",
+        "exclusive_buckets": "CPU includes running and halted S-CPU time, excludes GDMA; HDMA is measured separately.",
+        "halted_subsets": "halted_master_cycles is a CPU subset; stopped_master_cycles is a halted subset; neither is additive.",
+        "heuristic_annotations": "Work/idle and main/interrupt work are delayed heuristic attribution; not measured per-frame partitions and not additive to exclusive buckets.",
+        "coprocessors": "Only S-CPU and its DMA timing are partitioned; cartridge coprocessor and PPU throughput are not assessed.",
+        "no_poll_runs": "All lengths are retained; no run length is automatically classified as loading, transition or slowdown.",
+        "input_feed": "Per-poll movies use the existing once-per-runFrame poll latch, not an instruction-level input event stream."
+      },
+      "frames": [
+        {
+          "sample_index": 0,
+          "emulated_frame_index": 6421,
+          "interval_start_master_clock": 2294659996,
+          "interval_end_master_clock": 2294966846,
+          "initial_partial": true,
+          "input_poll_reads": 0,
+          "input_poll_observed": false,
+          "measured": {
+            "cpu_master_cycles": 306850,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 306850,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 106986,
+            "idle_master_cycles": 199520,
+            "interrupt_work_master_cycles": 0,
+            "main_work_master_cycles": 106986
+          }
+        },
+        {
+          "sample_index": 1,
+          "emulated_frame_index": 6422,
+          "interval_start_master_clock": 2294966846,
+          "interval_end_master_clock": 2295324261,
+          "initial_partial": false,
+          "input_poll_reads": 8,
+          "input_poll_observed": true,
+          "measured": {
+            "cpu_master_cycles": 344783,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 357415,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 344783,
+            "idle_master_cycles": 344,
+            "interrupt_work_master_cycles": 344783,
+            "main_work_master_cycles": 0
+          }
+        },
+        {
+          "sample_index": 2,
+          "emulated_frame_index": 6423,
+          "interval_start_master_clock": 2295324261,
+          "interval_end_master_clock": 2295681593,
+          "initial_partial": false,
+          "input_poll_reads": 0,
+          "input_poll_observed": false,
+          "measured": {
+            "cpu_master_cycles": 357332,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 357332,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 171964,
+            "idle_master_cycles": 185072,
+            "interrupt_work_master_cycles": 171344,
+            "main_work_master_cycles": 620
+          }
+        }
+      ],
+      "candidate_timing_experiment": {
+        "schema_version": 1,
+        "config": {
+          "schema_version": 1,
+          "caller_pc": 48265,
+          "entry_pc": 60026,
+          "return_pc": 48269,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+        },
+        "input_recipe_sha256": "88e40a9c05ccee7ca74c36968aab72d9e38be54b894ae880246691308126a56d",
+        "controller_config": {
+          "caller_pc": 48265,
+          "entry_pc": 60026,
+          "return_pc": 48269,
+          "divisor": 2
+        },
+        "requested_inside_divisor": 2,
+        "outside_divisor": 1,
+        "initial_divisor_remainder": 0,
+        "end_divisor_remainder": 0,
+        "failure": null,
+        "counters": {
+          "observed_steps": 40098,
+          "caller_hits": 1,
+          "validated_calls": 1,
+          "entries": 1,
+          "completed_calls": 1,
+          "partial_calls": 0,
+          "unarmed_entry_hits": 0,
+          "candidate_steps": 9054,
+          "interrupt_steps": 0,
+          "interrupt_dispatches": 0,
+          "matched_interrupt_returns": 0,
+          "failures": 0,
+          "peak_depth": 2
+        },
+        "unobserved_prefix": {
+          "begin_pc": 37230,
+          "begin_clock": 2294659996,
+          "end_clock": 2295106906,
+          "steps": 14483,
+          "entry_hits": 0,
+          "coverage_claimed": false
+        },
+        "record_count": 1,
+        "records": [
+          {
+            "call_index": 1,
+            "caller_pc": 48265,
+            "entry_pc": 60026,
+            "return_pc": 48269,
+            "caller_sp": 7660,
+            "entry_sp": 7657,
+            "requested_divisor": 2,
+            "arm_clock": 2295106906,
+            "begin_clock": 2295106906,
+            "end_clock": 2295234789,
+            "observed_through_clock": 2295234789,
+            "candidate_cpu_master_cycles": 127883,
+            "interrupt_cpu_master_cycles": 0,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 9054,
+            "interrupt_steps": 0,
+            "descendant_calls": 210,
+            "interrupt_dispatches": 0,
+            "matched_interrupt_returns": 0,
+            "peak_depth": 2,
+            "complete": true,
+            "partial_reason": null,
+            "failure": null,
+            "phase_at_end": "idle",
+            "depth_at_end": 0,
+            "interrupt_depth_at_end": 0
+          }
+        ],
+        "capture_scope": "Whole bounded run including skipped frames; controller context, counters and remainder persist across the profiling epoch reset.",
+        "window_semantics": "A validated native JSL at caller_pc arms a root; entry_pc begins the candidate window; only a validated root RTL returning to return_pc closes it. Nested calls stay inside. Initial unobserved execution and unclosed final windows have no inferred completion.",
+        "interrupts": "Nested interrupts entered after candidate-call arming remain 1x, including dispatch, handlers, their callees and RTI. A candidate root inside an already-running outer NMI/IRQ remains eligible; pre-anchor outer context is not reconstructed.",
+        "fixed_peripherals": "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
+        "remainder_semantics": "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
+        "interpretation": "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck."
+      }
+    }
+  },
+  "three_frame_runs": {
+    "A1-three": {
+      "report_sha256": "19aeba896ad6edda1219ccb47edd74ba7ae145500baefe603387b8fa9567262f",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5",
+      "trace_records": 2228
+    },
+    "B2-three": {
+      "report_sha256": "9f7a3197c5a57bebb8ba0d0c9898a587f16d11fd3409db07d8c4609b500be031",
+      "trace_sha256": "5dbde061ce29acbbd3b9c0031e123f04d294dd081f342c9df81d67efc2b541fb",
+      "trace_records": 2228
+    },
+    "A1-repeat-three": {
+      "report_sha256": "19aeba896ad6edda1219ccb47edd74ba7ae145500baefe603387b8fa9567262f",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5",
+      "trace_records": 2228
+    }
+  },
+  "A1_repeat_report_bytes_equal": true,
+  "A1_repeat_watch_bytes_equal": true,
+  "qualified_OAM_rows": {
+    "A1-three": {
+      "index": 0,
+      "sequence_start": 4204,
+      "sequence_end": 4205,
+      "start": {
+        "frame": 6421,
+        "master_clock": 2294992010,
+        "cpu_master_cycles": 319382,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "end": {
+        "frame": 6423,
+        "master_clock": 2295623188,
+        "cpu_master_cycles": 950560,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "management_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+      "oam_writes": 1304,
+      "distinct_oam_bytes": 544,
+      "missing_addresses": [],
+      "port_writes": 0,
+      "gdma_delta": 0,
+      "hdma_delta": 0,
+      "qualified": true,
+      "rejection_reasons": [],
+      "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+    },
+    "B2-three": {
+      "index": 0,
+      "sequence_start": 4204,
+      "sequence_end": 4205,
+      "start": {
+        "frame": 6421,
+        "master_clock": 2294992010,
+        "cpu_master_cycles": 319382,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "end": {
+        "frame": 6423,
+        "master_clock": 2295495305,
+        "cpu_master_cycles": 822677,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "management_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+      "oam_writes": 1304,
+      "distinct_oam_bytes": 544,
+      "missing_addresses": [],
+      "port_writes": 0,
+      "gdma_delta": 0,
+      "hdma_delta": 0,
+      "qualified": true,
+      "rejection_reasons": [],
+      "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+    },
+    "A1-repeat-three": {
+      "index": 0,
+      "sequence_start": 4204,
+      "sequence_end": 4205,
+      "start": {
+        "frame": 6421,
+        "master_clock": 2294992010,
+        "cpu_master_cycles": 319382,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "end": {
+        "frame": 6423,
+        "master_clock": 2295623188,
+        "cpu_master_cycles": 950560,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "management_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+      "oam_writes": 1304,
+      "distinct_oam_bytes": 544,
+      "missing_addresses": [],
+      "port_writes": 0,
+      "gdma_delta": 0,
+      "hdma_delta": 0,
+      "qualified": true,
+      "rejection_reasons": [],
+      "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+    }
+  },
+  "all544_OAM_bytes_equal": true,
+  "mismatching_OAM_bytes": 0,
+  "matched_sequence": [
+    4204,
+    4205
+  ],
+  "elapsed_master_cycles": [
+    631178,
+    503295,
+    631178
+  ],
+  "candidate_cpu_master_cycles": [
+    255766,
+    127883,
+    255766
+  ],
+  "configured_deadline_margins_master_cycles": [
+    -298976,
+    -171093,
+    -298976
+  ],
+  "resources": [
+    {
+      "label": "alternate-candidate-six-a1",
+      "returncode": 0,
+      "elapsed_seconds": 1.352,
+      "max_child_rss_kib_upper_bound": 20412,
+      "memory_available_kib_before": 6328296,
+      "memory_available_kib_after": 6319948,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "alternate-candidate-six-b2",
+      "returncode": 0,
+      "elapsed_seconds": 0.869,
+      "max_child_rss_kib_upper_bound": 20444,
+      "memory_available_kib_before": 6330968,
+      "memory_available_kib_after": 6321268,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "alternate-candidate-six-a1-repeat",
+      "returncode": 0,
+      "elapsed_seconds": 0.808,
+      "max_child_rss_kib_upper_bound": 20444,
+      "memory_available_kib_before": 6327252,
+      "memory_available_kib_after": 6326548,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "alternate-candidate-a1-three",
+      "returncode": 0,
+      "elapsed_seconds": 0.819,
+      "max_child_rss_kib_upper_bound": 20444,
+      "memory_available_kib_before": 6335192,
+      "memory_available_kib_after": 6315304,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "alternate-candidate-b2-three",
+      "returncode": 0,
+      "elapsed_seconds": 0.648,
+      "max_child_rss_kib_upper_bound": 20444,
+      "memory_available_kib_before": 6308396,
+      "memory_available_kib_after": 6312528,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    },
+    {
+      "label": "alternate-candidate-a1-repeat-three",
+      "returncode": 0,
+      "elapsed_seconds": 0.698,
+      "max_child_rss_kib_upper_bound": 20444,
+      "memory_available_kib_before": 6321196,
+      "memory_available_kib_after": 6304556,
+      "cpu_affinity": [
+        0
+      ],
+      "nice_increment": 10,
+      "timeout_seconds": 90,
+      "address_space_limit_bytes": 2147483648
+    }
+  ],
+  "limitations": [
+    "Only one complete short job has full544-byte OAM equality.",
+    "The function is called on alternating updates in this trace; its gameplay purpose is not yet established.",
+    "One160-byte management projection and one OAM output do not establish whole-game equivalence.",
+    "Aggregate counters support relocation of928 interrupt cycles outside the candidate: post-candidate suffix259588->260516, noncandidate-plus-interrupt375412 in both. B2 interrupt/guard handling is not independently traced here.",
+    "No direct new guard-read capture was made for these runs; reported misses are configured deadlines.",
+    "2x changes candidate CPU-owned timing including memory waits, not actual SA-1 hardware.",
+    "Actual SA-1 suitability, compute/placement/sync/bus costs remainunknown.",
+    "Controller/watch lifetime extends through runFrame tail beyond the final VBlank sample. A1-six second candidate ends2296797872 after sample_end2296753686. Do not add controller totals to sampled-frame totals. The complete short matched job lies within both envelopes."
+  ],
+  "sa1_potential": "unknown",
+  "window_boundaries": "Caller JSL remains1x; entry00EA7A begins scaled region; validated rootRTL00EC3C->00BC8D is included; opcodeat00BC8D is outside.",
+  "management_comparison_scope": "SHA-256 equality only; unlike reconstructed full544-byte OAM comparison, raw160-byte management values were not independently compared.",
+  "following_update_same_duration_and_management_hash": {
+    "sequence": [
+      4205,
+      4206
+    ],
+    "candidate_calls": 0,
+    "A1_elapsed": 521596,
+    "B2_elapsed": 521596,
+    "management_hash_equal": true,
+    "OAM_equality_not_claimed_for_this_pair": true,
+    "scope": "Same duration and management hash only; start/end absolute clocks differ by1 cycle."
+  },
+  "independent_read_review": {
+    "all_report_hashes_and_selected_data": "matched",
+    "three_short_full_OAM_reconstructions": "matched544bytes",
+    "cap_rejection": "confirmed",
+    "accounting_and_boundaries": "consistent; caveats recorded",
+    "reviewer_executed_no_emulator_or_tests": true
+  }
+}

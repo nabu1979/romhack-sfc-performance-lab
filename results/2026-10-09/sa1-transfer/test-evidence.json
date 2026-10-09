@@ -1,0 +1,206 @@
+{
+  "schema": "sfc-performance-lab.synthetic-transfer-evidence",
+  "schema_version": 1,
+  "date_utc": "2026-10-09",
+  "source_commit": "ba51a1ae7d7d2d11ec3d1d699fa5405543e189f5",
+  "source_tree": "54a6209c0cb43d4da2de9a4fd59e4b1bdac3d712",
+  "parent_source_commit": "e40c2e78b2cb47e551764ddfa59de9f9895aef87",
+  "source_console_sha256": "8a1feededacede9cefd883546ee6e1a92f1fc32228b071cf008fb84eabcbef72",
+  "source_doc_sha256": "50fc744869df9eb7f4168863a14c3528cdc6678dbbc2f5c2f94df3833849722e",
+  "compiler": "official Zig 0.16.0 already installed for the approved research",
+  "test_filter": "SA-1 transfer model:",
+  "test_log_sha256": "6b441f22f63a973ddecdfe21875ad158bbff2938e3fca4754986fa46edd593f3",
+  "test_log_utf8": "1/11 console.test_0...OK\n2/11 console.test.SA-1 transfer model: original MVN round trip, guards, observer parity and SIWP control...SA1_TRANSFER_MODEL bytes=16 direction=out siwp=255 elapsed=886 cpu=886 gdma=0 hdma=0 marker=14 setup=72 source_sha256=3ba97212696509337e83b2e2be94593303a3ee893f5307c6808cf6b0a6f8e43d iram_sha256=3ba97212696509337e83b2e2be94593303a3ee893f5307c6808cf6b0a6f8e43d return_sha256=3ba97212696509337e83b2e2be94593303a3ee893f5307c6808cf6b0a6f8e43d state_equal=true\nSA1_TRANSFER_MODEL bytes=16 direction=in siwp=255 elapsed=886 cpu=886 gdma=0 hdma=0 marker=14 setup=72 source_sha256=3ba97212696509337e83b2e2be94593303a3ee893f5307c6808cf6b0a6f8e43d iram_sha256=3ba97212696509337e83b2e2be94593303a3ee893f5307c6808cf6b0a6f8e43d return_sha256=3ba97212696509337e83b2e2be94593303a3ee893f5307c6808cf6b0a6f8e43d state_equal=true\nSA1_TRANSFER_MODEL bytes=64 direction=out siwp=255 elapsed=3286 cpu=3286 gdma=0 hdma=0 marker=14 setup=72 source_sha256=cb6862268ca7c02e7b6af558f0e3d236ce9ec7ff41cc746b2848c04c582da94e iram_sha256=cb6862268ca7c02e7b6af558f0e3d236ce9ec7ff41cc746b2848c04c582da94e return_sha256=cb6862268ca7c02e7b6af558f0e3d236ce9ec7ff41cc746b2848c04c582da94e state_equal=true\nSA1_TRANSFER_MODEL bytes=64 direction=in siwp=255 elapsed=3286 cpu=3286 gdma=0 hdma=0 marker=14 setup=72 source_sha256=cb6862268ca7c02e7b6af558f0e3d236ce9ec7ff41cc746b2848c04c582da94e iram_sha256=cb6862268ca7c02e7b6af558f0e3d236ce9ec7ff41cc746b2848c04c582da94e return_sha256=cb6862268ca7c02e7b6af558f0e3d236ce9ec7ff41cc746b2848c04c582da94e state_equal=true\nSA1_TRANSFER_MODEL bytes=256 direction=out siwp=255 elapsed=12886 cpu=12886 gdma=0 hdma=0 marker=14 setup=72 source_sha256=8e5ed1e6474d39bf1594411085e7a50c15aabaa768e633ebf0960ce20e84e336 iram_sha256=8e5ed1e6474d39bf1594411085e7a50c15aabaa768e633ebf0960ce20e84e336 return_sha256=8e5ed1e6474d39bf1594411085e7a50c15aabaa768e633ebf0960ce20e84e336 state_equal=true\nSA1_TRANSFER_MODEL bytes=256 direction=in siwp=255 elapsed=12886 cpu=12886 gdma=0 hdma=0 marker=14 setup=72 source_sha256=8e5ed1e6474d39bf1594411085e7a50c15aabaa768e633ebf0960ce20e84e336 iram_sha256=8e5ed1e6474d39bf1594411085e7a50c15aabaa768e633ebf0960ce20e84e336 return_sha256=8e5ed1e6474d39bf1594411085e7a50c15aabaa768e633ebf0960ce20e84e336 state_equal=true\nSA1_TRANSFER_MODEL bytes=544 direction=out siwp=255 elapsed=27286 cpu=27286 gdma=0 hdma=0 marker=14 setup=72 source_sha256=8656fae3727287f3b070fb7e63abead4df9317332d61f9b7ceaffebd7b665de0 iram_sha256=8656fae3727287f3b070fb7e63abead4df9317332d61f9b7ceaffebd7b665de0 return_sha256=8656fae3727287f3b070fb7e63abead4df9317332d61f9b7ceaffebd7b665de0 state_equal=true\nSA1_TRANSFER_MODEL bytes=544 direction=in siwp=255 elapsed=27286 cpu=27286 gdma=0 hdma=0 marker=14 setup=72 source_sha256=8656fae3727287f3b070fb7e63abead4df9317332d61f9b7ceaffebd7b665de0 iram_sha256=8656fae3727287f3b070fb7e63abead4df9317332d61f9b7ceaffebd7b665de0 return_sha256=8656fae3727287f3b070fb7e63abead4df9317332d61f9b7ceaffebd7b665de0 state_equal=true\nSA1_TRANSFER_MODEL bytes=576 direction=out siwp=255 elapsed=28886 cpu=28886 gdma=0 hdma=0 marker=14 setup=72 source_sha256=a9c71efeb945da632d296b9612b49e5f9d1d4609a0a8565f19bba09e89cb8c02 iram_sha256=a9c71efeb945da632d296b9612b49e5f9d1d4609a0a8565f19bba09e89cb8c02 return_sha256=a9c71efeb945da632d296b9612b49e5f9d1d4609a0a8565f19bba09e89cb8c02 state_equal=true\nSA1_TRANSFER_MODEL bytes=576 direction=in siwp=255 elapsed=28886 cpu=28886 gdma=0 hdma=0 marker=14 setup=72 source_sha256=a9c71efeb945da632d296b9612b49e5f9d1d4609a0a8565f19bba09e89cb8c02 iram_sha256=a9c71efeb945da632d296b9612b49e5f9d1d4609a0a8565f19bba09e89cb8c02 return_sha256=a9c71efeb945da632d296b9612b49e5f9d1d4609a0a8565f19bba09e89cb8c02 state_equal=true\nSA1_TRANSFER_MODEL bytes=256 direction=out siwp=0 elapsed=12886 cpu=12886 gdma=0 hdma=0 marker=14 setup=72 source_sha256=8e5ed1e6474d39bf1594411085e7a50c15aabaa768e633ebf0960ce20e84e336 iram_sha256=04e6003138b0493df4d5786ebd119fc9161eceffa9db5425aac73220920f13ce return_sha256=04e6003138b0493df4d5786ebd119fc9161eceffa9db5425aac73220920f13ce state_equal=true\nOK\n3/11 memory.bus.test_0...OK\n4/11 cpu.wdc65816.test_0...OK\n5/11 memory.cpu_io.test_0...OK\n6/11 ppu.ppu.test_0...OK\n7/11 memory.dma.test_0...OK\n8/11 apu.apu.test_0...OK\n9/11 apu.spc700.test_0...OK\n10/11 apu.dsp.test_0...OK\n11/11 ppu.line_render.test_0...OK\nAll 11 tests passed.\n",
+  "resources": {
+    "label": "sa1-transfer-model-console-v1",
+    "returncode": 0,
+    "elapsed_seconds": 8.26,
+    "max_child_rss_kib_upper_bound": 241772,
+    "memory_available_kib_before": 6298780,
+    "memory_available_kib_after": 6235932,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  "positive_parameter_cases": 10,
+  "negative_parameter_cases": 1,
+  "reported_test_declarations": 11,
+  "method": "Original synthetic ROM; SA-1 reset held, both divisors1, no GDMA/HDMA/interrupts; contiguous S-CPU MVN to/from I-RAM; observer versus plain serialized-state parity.",
+  "scope": "Yamabuki-specific procedure costs. No arbitration calibration, concurrent SA-1 compute, game code relocation or real hardware run.",
+  "parameter_rows": [
+    {
+      "bytes": 16,
+      "outbound_master_cycles": 886,
+      "inbound_master_cycles": 886,
+      "fixed_marker_and_setup_cycles": 86
+    },
+    {
+      "bytes": 64,
+      "outbound_master_cycles": 3286,
+      "inbound_master_cycles": 3286,
+      "fixed_marker_and_setup_cycles": 86
+    },
+    {
+      "bytes": 256,
+      "outbound_master_cycles": 12886,
+      "inbound_master_cycles": 12886,
+      "fixed_marker_and_setup_cycles": 86
+    },
+    {
+      "bytes": 544,
+      "outbound_master_cycles": 27286,
+      "inbound_master_cycles": 27286,
+      "fixed_marker_and_setup_cycles": 86
+    },
+    {
+      "bytes": 576,
+      "outbound_master_cycles": 28886,
+      "inbound_master_cycles": 28886,
+      "fixed_marker_and_setup_cycles": 86
+    }
+  ],
+  "scenario_assumptions": [
+    "Every common A1 job uses the same contiguous576-byte inbound and544-byte outbound copy procedure.",
+    "Actual game input is not known to be contiguous; observed576 first-read inputs came from two calls, not a completeness proof for all58.",
+    "Moving existing data/output into shared memory could avoid copying; this procedure is not a universal lower bound.",
+    "A1 starts, retained work and peripheral time are frozen; no scheduling or actual busy count is simulated."
+  ],
+  "scenario_runs": [
+    {
+      "label": "sa1-transfer-copy-cost-scenario",
+      "resources": {
+        "label": "sa1-transfer-copy-cost-scenario",
+        "returncode": 0,
+        "elapsed_seconds": 0.14,
+        "max_child_rss_kib_upper_bound": 14720,
+        "memory_available_kib_before": 6327300,
+        "memory_available_kib_after": 6318456,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "recipe_sha256": "5b1b8f4822d4a08473608d24fe2bd7ccb9e2feef56a7bd540843a4947f5cf379",
+      "result_sha256": "489e5a3069600f31160115acac0e37e361814eda19b2afc2fb3833a88278f7b8"
+    },
+    {
+      "label": "sa1-transfer-copy-cost-unknown",
+      "resources": {
+        "label": "sa1-transfer-copy-cost-unknown",
+        "returncode": 2,
+        "elapsed_seconds": 0.14,
+        "max_child_rss_kib_upper_bound": 14720,
+        "memory_available_kib_before": 6322464,
+        "memory_available_kib_after": 6319328,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "recipe_sha256": "a593565cf5029daed04d3046f0ce662081a4f2307d077276721895ceb77ecce0",
+      "result_sha256": "691f283924685aa70e3d84c86dac848db2cb32007caadd4114bcb04a5bde240f"
+    },
+    {
+      "label": "sa1-transfer-copy-cost-partial",
+      "resources": {
+        "label": "sa1-transfer-copy-cost-partial",
+        "returncode": 0,
+        "elapsed_seconds": 0.125,
+        "max_child_rss_kib_upper_bound": 14720,
+        "memory_available_kib_before": 6319524,
+        "memory_available_kib_after": 6311284,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "recipe_sha256": "13fc95f26de5c780a2cecedb82200ca55f7d03afaac6d1c9d66a31ed7899a530",
+      "result_sha256": "e011fddd395ed50e068a37a2cda49b474f70220aa62897a6a2bfd6863289d2ba"
+    }
+  ],
+  "invalid_preceding_recipe": {
+    "reason": "mixed known/unknown terms require recipe-level scenario_assumption; initial all-unknown template retained basis=unknown",
+    "recipe": {
+      "schema": "yamabuki.offload-cost-recipe",
+      "schema_version": 1,
+      "comparison_sha256": "987c53f4e52cc5e83941a46c0bbf8b334357adab76ef15941a881febbd6049b6",
+      "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+      "candidate_config": {
+        "schema_version": 1,
+        "caller_pc": 33442,
+        "entry_pc": 36593,
+        "return_pc": 33446,
+        "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+      },
+      "projection_config": {
+        "schema_version": 1,
+        "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+        "start_pc": 33436,
+        "end_pc": 33466,
+        "sequence_u16_offset": 8,
+        "result_wram_offset": 50,
+        "result_bytes": 160,
+        "max_jobs": 128
+      },
+      "basis": "unknown",
+      "applies_to": "each_common_A1_job",
+      "accounting": "serial_non_overlapping_additive_no_overlap_credit",
+      "cost_scope": "replacement_only_excludes_retained_A1_work",
+      "synchronization_scope": "protocol_handshake_only_excludes_compute_and_copies",
+      "cost_terms": {
+        "launch": {
+          "basis": "unknown"
+        },
+        "copy_in": {
+          "basis": "scenario_assumption",
+          "lower_master_cycles": 28886,
+          "upper_master_cycles": 28886
+        },
+        "candidate_compute": {
+          "basis": "unknown"
+        },
+        "copy_out": {
+          "basis": "scenario_assumption",
+          "lower_master_cycles": 27286,
+          "upper_master_cycles": 27286
+        },
+        "synchronization": {
+          "basis": "unknown"
+        }
+      }
+    },
+    "result": {
+      "actual_busy_reject_prediction": "unknown",
+      "conditional_budget": "unknown",
+      "failed_conditions": [
+        "recipe_basis_mismatch"
+      ],
+      "sa1_potential": "unknown",
+      "schema": "yamabuki.conditional-offload-budget",
+      "schema_version": 1,
+      "status": "refused",
+      "whole_game_equivalence": "unknown"
+    },
+    "corrected_recipe_sha256": "13fc95f26de5c780a2cecedb82200ca55f7d03afaac6d1c9d66a31ed7899a530"
+  },
+  "independent_read_review": {
+    "fixture_isolation_and_boundaries": "clear",
+    "all58_scenario_row_arithmetic": "clear;17 within41 exceeding",
+    "all58_partial_cost_rows": "unknown; no duration invented",
+    "no_execution_by_reviewer": true
+  },
+  "patch_application_check": {
+    "parent_clean_source_commit": "e40c2e78b2cb47e551764ddfa59de9f9895aef87",
+    "git_apply_check": "passed"
+  },
+  "real_game_data_payloads_included": false
+}

@@ -1,0 +1,117 @@
+{
+  "scope": "One NORMAL1x job and following OAM consumer; cross-capture/source derivation.",
+  "new_emulator_runs": 0,
+  "source_revision": "0935ea513107b8e59db31f8d5bbc7817ae986147",
+  "rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "source_files": {
+    "src/core/memory/dma.zig": {
+      "sha256": "045cddf22726c359a373a3936acf467989c2646085ea17e7ce8b2b1a16f5661a",
+      "unchanged_from_644ee02": true
+    },
+    "src/core/memory/bus.zig": {
+      "sha256": "1e7050fb7407bf9278c1e360a34ba2ee101bbeaaf94f9def0cf03a4ed0fd9e4e",
+      "unchanged_from_644ee02": false,
+      "change": "One test appended; runtime prefix byte-identical."
+    },
+    "src/core/cpu/wdc65816.zig": {
+      "sha256": "63d1df6ceee6cbd82ae5585bf470efbcb7ebfebbc147e2a82d19eac7272d6fd0",
+      "unchanged_from_644ee02": true
+    },
+    "src/core/cpu/ops.zig": {
+      "sha256": "ce88005256cfcad5b6d7803c47aa0def4b395ca0bc1a52153a18904d5861e2bf",
+      "unchanged_from_644ee02": true
+    },
+    "src/core/ppu/ppu.zig": {
+      "sha256": "252cfd38f1f66841c4b91fde348614b3cef05648c1cf4625ea125bd5795bf6e4",
+      "unchanged_from_644ee02": true
+    },
+    "src/core/console.zig": {
+      "sha256": "f8debcf1a48f64fbc2696fd564728f9cac76067c14ecc28d93425b732165c84a",
+      "unchanged_from_644ee02": false,
+      "change": "Optional candidate observer code added; inactive in these captures. Matching absolute clocks checked."
+    },
+    "src/core/timing.zig": {
+      "sha256": "18b2505b72b0b91556da134dfd5893387eee171a2dc3231e18f712b7edf9fb5a",
+      "unchanged_from_644ee02": true
+    }
+  },
+  "evidence_sha256": {
+    "six_frame_instruction_trace": "32f3ce734b3c4680d8b17393d418115143d506aef3e57cd0c0c312f37629554d",
+    "A1_prefix_report": "37e01cb3cfeb81ce10afc8458f6bd0f08ed552a1d6e57c0304dc1f3c6f2ce415",
+    "A1_prefix_watch": "5f95301e24b91e1d920789565f1044ef4d65f5e24edfe0bcd4913ab07b41a495",
+    "byte_identical_six_frame_movies": "c29c32d25cdb0d5e571463d5ac9457625aad64823837769c7f41c052260e577c",
+    "anchor": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d"
+  },
+  "producer": {
+    "sequence": [
+      4204,
+      4205
+    ],
+    "start_master_clock": 2294992010,
+    "end_master_clock": 2295623188,
+    "bytes": 544,
+    "cpu_writes": 1304,
+    "output_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+  },
+  "consumer": {
+    "accepted_guard_master_clock": 2295682188,
+    "accepted_guard_a": 0,
+    "trigger_pc": "008596",
+    "trigger_pre_instruction_clock": 2295687620,
+    "cpu_cycles_before_dma_entry": 30,
+    "dma_entry_clock_derived": 2295687650,
+    "combined_dma_return_clock": 2295696122,
+    "producer_completion_to_dma_entry_cycles": 64462,
+    "channel": 0,
+    "source_range": "7e3c00-7e3e1f",
+    "destination": "2104",
+    "oam_initial_byte_address": 0,
+    "bytes": 544,
+    "control": 0,
+    "a_bus_step": 1,
+    "combined_channel_mask": 3,
+    "cgram": {
+      "channel": 1,
+      "source": "7e2200",
+      "destination": "2122",
+      "bytes": 512
+    }
+  },
+  "fixed_cost_master_cycles": {
+    "oam_bytes": 4352,
+    "oam_channel_overhead": 8,
+    "cgram_bytes": 4096,
+    "cgram_channel_overhead": 8,
+    "shared_setup": 8,
+    "combined_dma": 8472,
+    "trigger_instruction_span": 8502,
+    "engine_alignment_charge": 0,
+    "separate_oam_completion_measured": false
+  },
+  "stability_checks": {
+    "watch_records": 3637,
+    "watch_cap": 4096,
+    "watch_writes_end_through_dma_return": 0,
+    "decoded_store_instructions_before_consumer_trigger": 59,
+    "decoded_store_instructions_end_to_next_job": 79,
+    "decoded_store_bytes_end_to_next_job": 119,
+    "unresolved_store_modes": 0,
+    "indirect_store_instructions": 0,
+    "memory_rmw_or_block_move_instructions": 0,
+    "earlier_gdma_triggers": 0,
+    "hdma_cycles_all_six_frames": 0,
+    "coprocessor": "none",
+    "consumer_dma_wram_writes": false,
+    "next_job_start_clock": 2295700468,
+    "next_cpu_oam_write_clock": 2295988372,
+    "consumer_buffer_sha256_inferred": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae",
+    "observed_cpu_stack_pointer_range": "1dea-1dff",
+    "stack_write_coverage": "Passive watch also covers pushes; native stack stays in low WRAM, away from $420B, $2180 and OAM."
+  },
+  "limitations": [
+    "Independent captures correlated by identical movie and matching absolute job clocks, not a simultaneous all-bus capture.",
+    "Byte dispatch and PPU OAM equality are source-derived; no DMA-read-byte or PPU-OAM hash capture.",
+    "DMA replaces accumulated per-access clocks with aggregate fixed cost at return; per-channel completion, byte timing, and hardware alignment are not validated.",
+    "One update only; no SA-1 placement/cost, actual hardware performance, rendered-pixel or whole-game equivalence claim."
+  ]
+}

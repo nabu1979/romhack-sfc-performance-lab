@@ -1,0 +1,96 @@
+{
+  "schema": "sfc-performance-lab.source-and-evidence-manifest",
+  "schema_version": 1,
+  "date_utc": "2026-10-09",
+  "upstream_repository": "https://github.com/oldmachines/yamabuki",
+  "upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "license": "GPL-3.0-only",
+  "parent_source_commit": "e40c2e78b2cb47e551764ddfa59de9f9895aef87",
+  "modified_source_commit": "ba51a1ae7d7d2d11ec3d1d699fa5405543e189f5",
+  "modified_source_tree": "54a6209c0cb43d4da2de9a4fd59e4b1bdac3d712",
+  "research_repo_base_commit": "2506e802568857924ae598bb61a62299158f1966",
+  "patch_application": "0009 after0001..0008; git apply --check passed on clean parent source",
+  "changes": "193 synthetic fixture/helper lines and standalone source documentation; production emulation unchanged",
+  "evidence": "Original synthetic transfer procedure; two conditional cost recipes/results; one normal-speed game OAM producer-to-DMA handoff derivation; separate configuration-only alternate CPU candidate A/B/A with one complete544-byte output comparison.",
+  "verification": "One bounded filtered Zig test passed; independent fixture/58-row review clear; independent alternate-case read review confirmed raw reports, all544-byte comparisons and caps, with hash-vs-byte/scope/accounting qualifications applied. Actual CLI applications passed after one retained recipe-basis refusal.",
+  "not_claimed": [
+    "real hardware transfer cost",
+    "actual SA-1 compute or bus arbitration",
+    "rescheduled-game busy counts",
+    "whole-game equivalence",
+    "universal candidate suitability"
+  ],
+  "excluded_payloads": [
+    "ROM",
+    "save state",
+    "input movie",
+    "screenshots",
+    "raw game memory",
+    "credentials",
+    "private filesystem paths"
+  ],
+  "files": [
+    {
+      "path": "docs/SA1_TRANSFER_COST_2026-10-09.md",
+      "bytes": 11822,
+      "sha256": "d872013351d48ba78d347434502cf43651fb8daa277d6093b037ce4b91a0d6c2",
+      "git_blob_sha": "6d5cff0b394e37a69b699064700d1b1fae79c2c2"
+    },
+    {
+      "path": "patches/0009-sa1-shared-ram-transfer-fixture.patch",
+      "bytes": 18434,
+      "sha256": "c1a8d9d9425de7ccaec98ef954637160034ca7e6aca86561da36d34d794c0c9b",
+      "git_blob_sha": "fc89e3680bd6de19212535d954f15cc750dc89f6"
+    },
+    {
+      "path": "recipes/gradius3-jp-alternate-work-clock-window.json",
+      "bytes": 191,
+      "sha256": "88e40a9c05ccee7ca74c36968aab72d9e38be54b894ae880246691308126a56d",
+      "git_blob_sha": "13c0f08905b3af8eaff5f30d11841f907985e1f9"
+    },
+    {
+      "path": "recipes/gradius3-jp-contiguous-copy-partial-costs.json",
+      "bytes": 1504,
+      "sha256": "13fc95f26de5c780a2cecedb82200ca55f7d03afaac6d1c9d66a31ed7899a530",
+      "git_blob_sha": "194b5ad70a211cbf5d0e683d68ed8437d0b638f6"
+    },
+    {
+      "path": "recipes/gradius3-jp-contiguous-copy-zero-other-costs.json",
+      "bytes": 1732,
+      "sha256": "5b1b8f4822d4a08473608d24fe2bd7ccb9e2feef56a7bd540843a4947f5cf379",
+      "git_blob_sha": "f1124446097eb2a5c40a48e31fd7b37b324c0fec"
+    },
+    {
+      "path": "results/2026-10-09/sa1-transfer/alternate-candidate-comparison.json",
+      "bytes": 71386,
+      "sha256": "7a4d6cd4e8d526a2dd0295a46b755582b84099e4d9c98273d171e2e0fee7939c",
+      "git_blob_sha": "89613b924d033ea5a9710817283f1da4a048965e"
+    },
+    {
+      "path": "results/2026-10-09/sa1-transfer/normal-oam-handoff.json",
+      "bytes": 4828,
+      "sha256": "95bf1fe38404a8d872b29524b0b7cb5db987ea5034e99cfbf8da2936f7eccafd",
+      "git_blob_sha": "dbbd31b6c308765b3eaabd3a098392613e8f5e5d"
+    },
+    {
+      "path": "results/2026-10-09/sa1-transfer/partial-costs.json",
+      "bytes": 75061,
+      "sha256": "e011fddd395ed50e068a37a2cda49b474f70220aa62897a6a2bfd6863289d2ba",
+      "git_blob_sha": "96059b95dec39adeb8ce8c3e52759352ed9b5998"
+    },
+    {
+      "path": "results/2026-10-09/sa1-transfer/test-evidence.json",
+      "bytes": 12078,
+      "sha256": "9a7912c1cc35497d9b189daaee9ff28385bd4d3569e8cc63dae7a96e40b46ced",
+      "git_blob_sha": "a7f92db7e428f7022e544910cb8fc3fff4b76c62"
+    },
+    {
+      "path": "results/2026-10-09/sa1-transfer/zero-other-costs.json",
+      "bytes": 81842,
+      "sha256": "489e5a3069600f31160115acac0e37e361814eda19b2afc2fb3833a88278f7b8",
+      "git_blob_sha": "eb9502c8d1235e0b3ad0a36954b3d9127f39d3c6"
+    }
+  ],
+  "alternate_case_source_revision": "0935ea513107b8e59db31f8d5bbc7817ae986147",
+  "alternate_case_scope": "Existing binary and model only, no new emulator implementation; one matched complete job, not whole-game equivalence."
+}

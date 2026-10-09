@@ -16,6 +16,7 @@
 | 移設費用の条件付き算術 | [費用評価](OFFLOAD_COST_ASSESSMENT_2026-10-08.md)、[依存関係](GRADIUS3_OAM_OFFLOAD_DEPENDENCIES.md) | [評価器](../tools/assess_offload_budget.py)、[テスト](../tools/test_assess_offload_budget.py) | [保存パッケージ](../checkpoints/offload-cost-2026-10-08/results/2026-10-08/offload-budget) |
 | 超魔界村への計測移植 | [要約](../checkpoints/second-title-portability-2026-10-08/README.ja.md)、[再現条件](../checkpoints/second-title-portability-2026-10-08/REPRODUCE.ja.md) | [保存レシピ](../checkpoints/second-title-portability-2026-10-08/recipes) | [数値結果](../checkpoints/second-title-portability-2026-10-08/NUMERICAL-RESULTS.json) |
 | OAM出力一致の限定検査 | [要約・制限](../checkpoints/oam-output-equivalence-2026-10-09/README.ja.md) | [保存checker](../checkpoints/oam-output-equivalence-2026-10-09/check_oam_trace.py) | [比較](../checkpoints/oam-output-equivalence-2026-10-09/comparison.json) |
+| 通常OAM引渡し・転送費用・別候補 | [範囲・再現条件](SA1_TRANSFER_COST_2026-10-09.md) | [合成fixture差分0009](../patches/0009-sa1-shared-ram-transfer-fixture.patch)、[転送設定](../recipes/gradius3-jp-contiguous-copy-partial-costs.json)、[別候補設定](../recipes/gradius3-jp-alternate-work-clock-window.json) | [出典・ファイルmanifest](../results/2026-10-09/sa1-transfer/manifest.json)、[別候補比較](../results/2026-10-09/sa1-transfer/alternate-candidate-comparison.json) |
 
 ## どのコピーを使うか
 
@@ -41,8 +42,9 @@
 | [0006](../patches/0006-candidate-only-cpu-clock.patch) | 親ソース `e2b45bd1a66bfce312a920f5bc187aab471138c2`、出力 `e67555b2464f17886a357d5770d73928974f1877`。[段階manifest](../SOURCE-LICENSE-MANIFEST.json) |
 | [0007](../patches/0007-explicit-unknown-initial-probe-prefix.patch) | 上記 `e67555b...` が親。出力 `0935ea513107b8e59db31f8d5bbc7817ae986147`。[第二タイトル再現](../checkpoints/second-title-portability-2026-10-08/REPRODUCE.ja.md) |
 | [0008](../patches/0008-conditional-offload-budget.patch) | 上記 `0935ea...` が親。Python費用評価器の追加。[費用manifest](../checkpoints/offload-cost-2026-10-08/SOURCE-AND-EVIDENCE-MANIFEST.json) |
+| [0009](../patches/0009-sa1-shared-ram-transfer-fixture.patch) | 親ソース `e40c2e78b2cb47e551764ddfa59de9f9895aef87`、出力 `ba51a1ae7d7d2d11ec3d1d699fa5405543e189f5`。合成転送fixtureと説明文書のみ。[manifest](../results/2026-10-09/sa1-transfer/manifest.json) |
 
-これは保存済み識別情報の対応表であり、今回の整理で0001–0008の全連結buildを再実行したという意味ではない。復元先で `git apply --check`、対応manifestのハッシュ、必要な段階の試験を確認する。ローカル研究ソースのcommitと、証拠を保存したこのrepoのcommitは別物である。
+これは保存済み識別情報の対応表であり、今回の保存で0001–0009の全連結buildを再実行したという意味ではない。復元先で `git apply --check`、対応manifestのハッシュ、必要な段階の試験を確認する。ローカル研究ソースのcommitと、証拠を保存したこのrepoのcommitは別物である。0009の合成試験ソースは `ba51a1ae...`、通常OAM引渡しと別候補の既存実ゲーム記録は資料に示す `0935ea513107b8e59db31f8d5bbc7817ae986147` で、同じ実行buildとは扱わない。
 
 `scripts/check.sh`、`check-phase2a.sh`、`check-phase2b.sh` は各段階の限定試験用。最新成果を全部保証する統一コマンドではない。時間・CPU・メモリ上限を保ち、対応する再現資料の条件に従う。
 

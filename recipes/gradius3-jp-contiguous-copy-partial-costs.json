@@ -1,0 +1,49 @@
+{
+  "schema": "yamabuki.offload-cost-recipe",
+  "schema_version": 1,
+  "comparison_sha256": "987c53f4e52cc5e83941a46c0bbf8b334357adab76ef15941a881febbd6049b6",
+  "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "candidate_config": {
+    "schema_version": 1,
+    "caller_pc": 33442,
+    "entry_pc": 36593,
+    "return_pc": 33446,
+    "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+  },
+  "projection_config": {
+    "schema_version": 1,
+    "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "start_pc": 33436,
+    "end_pc": 33466,
+    "sequence_u16_offset": 8,
+    "result_wram_offset": 50,
+    "result_bytes": 160,
+    "max_jobs": 128
+  },
+  "basis": "scenario_assumption",
+  "applies_to": "each_common_A1_job",
+  "accounting": "serial_non_overlapping_additive_no_overlap_credit",
+  "cost_scope": "replacement_only_excludes_retained_A1_work",
+  "synchronization_scope": "protocol_handshake_only_excludes_compute_and_copies",
+  "cost_terms": {
+    "launch": {
+      "basis": "unknown"
+    },
+    "copy_in": {
+      "basis": "scenario_assumption",
+      "lower_master_cycles": 28886,
+      "upper_master_cycles": 28886
+    },
+    "candidate_compute": {
+      "basis": "unknown"
+    },
+    "copy_out": {
+      "basis": "scenario_assumption",
+      "lower_master_cycles": 27286,
+      "upper_master_cycles": 27286
+    },
+    "synchronization": {
+      "basis": "unknown"
+    }
+  }
+}
