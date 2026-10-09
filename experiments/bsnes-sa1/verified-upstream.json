@@ -1,0 +1,2807 @@
+[
+  {
+    "path": "LICENSE.txt",
+    "git_blob_sha1": "c2f5a63b4980b85fd39486ad4862275b6f003588",
+    "sha256": "0f054caebeba5dd03fb38f520008d3bd9ebf1a1ac02d3ddffee27a4194c3679a"
+  },
+  {
+    "path": "bsnes/emulator/audio/audio.cpp",
+    "git_blob_sha1": "8fc279cc1dbb85683b53f06a83797dab5062d852",
+    "sha256": "04f43dbef6ad01eb532be8b9d133d745ea448ed330e823ca39658206fcf4cf4d"
+  },
+  {
+    "path": "bsnes/emulator/audio/audio.hpp",
+    "git_blob_sha1": "d1705523172d6c5c74e43370bd999ef32afb466c",
+    "sha256": "282125581f6439de879001b91be016d276a9759d68f1c6af3a093aedd2123379"
+  },
+  {
+    "path": "bsnes/emulator/audio/stream.cpp",
+    "git_blob_sha1": "3fe659f8d38f96d3a766789ad71320a40748568e",
+    "sha256": "fc77092a2329bbb262a0ede1234f2e7ae796fd6b8d539b33d89f56c3a2e64dfc"
+  },
+  {
+    "path": "bsnes/emulator/cheat.hpp",
+    "git_blob_sha1": "20f194b703942fc74606b303e3e25fd7ffee492f",
+    "sha256": "e26b54849dd3a4932e9ebb09b39762c3a8f3016d48ab13f0caaaad45058369fc"
+  },
+  {
+    "path": "bsnes/emulator/emulator.cpp",
+    "git_blob_sha1": "ce4b705577cd5869e665f3b4b76a3121f4684e09",
+    "sha256": "0dcfbb27d678424a3b7afdca5d46c7f38c5c89da5810592be221877334d593ed"
+  },
+  {
+    "path": "bsnes/emulator/emulator.hpp",
+    "git_blob_sha1": "af96880aa09ff14f6b62513669cf8f13ef8e1f45",
+    "sha256": "9cb2716f9f3b43c831c8dc383c8f91acd531599dedeb47f284f720d01ccdf0fa"
+  },
+  {
+    "path": "bsnes/emulator/game.hpp",
+    "git_blob_sha1": "cad2141d07d913e3ae0bd9d9a91dc1bfc25fd540",
+    "sha256": "d426ab37f600507479ba7a23ea2d750f6f6edacd77d7e00afe2df12b7707b912"
+  },
+  {
+    "path": "bsnes/emulator/interface.hpp",
+    "git_blob_sha1": "f21399fe4fe0a6ea36ec9e2cc3d2514e2d06df39",
+    "sha256": "a907d90cfcce93caa7e01a1ade6147fae0b43456ad8d3a856d52029461641b5b"
+  },
+  {
+    "path": "bsnes/emulator/memory/memory.hpp",
+    "git_blob_sha1": "8e6ce4b2337f6b86b012ff1c5cfbe1282a935d24",
+    "sha256": "8729a66397ee54f556c70b022247c4831ebc2c6534b87ad50081e34b0d1c4403"
+  },
+  {
+    "path": "bsnes/emulator/memory/readable.hpp",
+    "git_blob_sha1": "688a2df69449baf0ab8fabd314547945aabc8d81",
+    "sha256": "c2f305013309e2f1d064c82f6868724fed1dd9c8bada25205c5a23a3e5d28392"
+  },
+  {
+    "path": "bsnes/emulator/memory/writable.hpp",
+    "git_blob_sha1": "8ae5bd984f35e01af412f95d19e9d843cfb08698",
+    "sha256": "6873ca4e15316ca4bfc8f0a2bd347d3e9cb57b985fcad8fbf13d9f37d81c5be0"
+  },
+  {
+    "path": "bsnes/emulator/platform.hpp",
+    "git_blob_sha1": "8eae0c0fa984584dcbec0cf65e5c6de95d51caf3",
+    "sha256": "5d40e4106ba8fbad41d75499f3357e8733728e77ae3c806f48907ef41d71f918"
+  },
+  {
+    "path": "bsnes/emulator/random.hpp",
+    "git_blob_sha1": "b6228877f0059c7a24b2aebac88be251bdad9849",
+    "sha256": "dc6b149fbdef30d3f76880b0eb2f4e561e89fc53af9973775c74e88ef19ec0e1"
+  },
+  {
+    "path": "bsnes/emulator/types.hpp",
+    "git_blob_sha1": "6c1fcda851b3ae136ba3a01742b5f0bf06f2b335",
+    "sha256": "f2c975cbc4a1dea8034843481fcf5852727cfdd46282ad3c754b2b743158bbbe"
+  },
+  {
+    "path": "bsnes/gb/Core/apu.c",
+    "git_blob_sha1": "acb7337636bab39ad5ef2d2f2c64c7ee87b5b721",
+    "sha256": "b33f5dc404fe5df5531ac5b952562d23762142303df00337dd36a6ed53a02971"
+  },
+  {
+    "path": "bsnes/gb/Core/apu.h",
+    "git_blob_sha1": "e2ba7d7e4885e49b90d2d409171f31622de279cf",
+    "sha256": "4985156a5ea94f340a5193a0f49b49f37a52f62f3485ce4306c9f1fa68cd05a7"
+  },
+  {
+    "path": "bsnes/gb/Core/camera.c",
+    "git_blob_sha1": "d6e61447d07e2524d08c12209819708c09c67a0f",
+    "sha256": "ba0bf52c29af72ed8ede0fa927442a54b119f307afbbf15e9a8765b402201eca"
+  },
+  {
+    "path": "bsnes/gb/Core/camera.h",
+    "git_blob_sha1": "3811140aa78a8eb8d97eb50d3f826655c785ada2",
+    "sha256": "785d2d580d9666fe39b84b4b2c90d2f65cbafa335fe69400d45b242d48ef36a5"
+  },
+  {
+    "path": "bsnes/gb/Core/cheat_search.c",
+    "git_blob_sha1": "a38d60e425e2bf4f0b2dce49bf0d58f2424b7678",
+    "sha256": "1c8a9d3b2763417aef330d8d90c4177f711019c798b32bebb95c47fd855d433c"
+  },
+  {
+    "path": "bsnes/gb/Core/cheat_search.h",
+    "git_blob_sha1": "ea7ccd89546ab1c20782c0acd5a660e6941cadc7",
+    "sha256": "78c409310f99583d3207a33c8b674b1c2e577436a25e73b05912456bb0401a62"
+  },
+  {
+    "path": "bsnes/gb/Core/cheats.c",
+    "git_blob_sha1": "4eaf31d3e17fd9b85fc123072a5f3cb9bebfbda5",
+    "sha256": "22573492c429aa17dadd714528ddb120c1f25fc0f737e7961b00843a5bc83b90"
+  },
+  {
+    "path": "bsnes/gb/Core/cheats.h",
+    "git_blob_sha1": "976f4c8add98d07b5b75ea96ac248729a681c4c5",
+    "sha256": "f72d10d74ed5bf920f5a8b364bc0f56d13e1ad410e51a6c08a89e1bb9b6f1657"
+  },
+  {
+    "path": "bsnes/gb/Core/debugger.c",
+    "git_blob_sha1": "2a003e720dcd80cd12f4829373d7979b92a4ec2d",
+    "sha256": "1daeebefc8d4ab84abf5712df4b833e163d5982a9ddf0fc3865737e467a3196a"
+  },
+  {
+    "path": "bsnes/gb/Core/debugger.h",
+    "git_blob_sha1": "16ab4239a0c83112bbcaa311e02b4b167785eeaf",
+    "sha256": "855d7687e3060e87d6885318460e32b1d98272d1a8ab8d36960b24ba58e5e836"
+  },
+  {
+    "path": "bsnes/gb/Core/defs.h",
+    "git_blob_sha1": "5f279e23fbc6bc6ce5791f9c030794ad8fa2083e",
+    "sha256": "29648dcf86e4ba406b92552d4a97779dd8045667fa3b0ba5eff3a0c784a4ae82"
+  },
+  {
+    "path": "bsnes/gb/Core/display.c",
+    "git_blob_sha1": "a9c530eda30076ec44b02d357dd96e144acadf15",
+    "sha256": "5d35749716708ff4dc3088b0065ff225c0f84fba83d69e4d667768915ea555fb"
+  },
+  {
+    "path": "bsnes/gb/Core/display.h",
+    "git_blob_sha1": "b333df0d148910611bcc4f7d2ca9cfb8365e3758",
+    "sha256": "54e1d7d0ad4c9b10a99459017921bad1b4e072c04328f1cc3f6f20e76864bea6"
+  },
+  {
+    "path": "bsnes/gb/Core/gb.c",
+    "git_blob_sha1": "8d115d117766e7a860baf4593cc8e866bec2b1e3",
+    "sha256": "4b9da1f7dc36040be0a7e3100e5a970df4dfafb9879c31982df758e26eacda54"
+  },
+  {
+    "path": "bsnes/gb/Core/gb.h",
+    "git_blob_sha1": "447a1676174886edbeaf5b8c02f491ce0e18e757",
+    "sha256": "034d8886a0cadcd9d045f431eba3b20a209946bab095fc1ffcef723c79412693"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/agb_border.inc",
+    "git_blob_sha1": "dd4ebbe88f88b3065f59bf616ac4e981808e244e",
+    "sha256": "2164973302a694e838dfa734cbfd3b04aa2f074c5afb053883a92683a5f90b0d"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/cgb_border.inc",
+    "git_blob_sha1": "755312a434b526e3b292a07aee52dc643ade882b",
+    "sha256": "7f059387ffac22b9bd300129903afb0e25983834cc8c4d10d16860dda0c019d7"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/dmg_border.inc",
+    "git_blob_sha1": "7db0673a4dae935545d593930490101e1f76d5c7",
+    "sha256": "5b322d9ad2cf5f263ea565df1cc713dcb482450847aaec001ff38fd2ad4d2cba"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/mgb_border.inc",
+    "git_blob_sha1": "f19ed8a1b9a4ea11cc14b6d5c1a54fc045fcf949",
+    "sha256": "7edb6bc19bccdd169421dca468164e35b8792d53b9544de8016ab28735ad1ab1"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/sgb_animation_logo.inc",
+    "git_blob_sha1": "75075f4921168df08ba51ad6e237de8d05a5205a",
+    "sha256": "3a712834037e90bde4265e471b783dbe26753589547efded2d9f0176acba8368"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/sgb_border.inc",
+    "git_blob_sha1": "d7d0a5c980615984f106102b3d1d1fd5e65a9242",
+    "sha256": "ce9166cd3a40debabdfb4c1cee6564202f196f6fed07e0ae07aa4d33dfc551d4"
+  },
+  {
+    "path": "bsnes/gb/Core/joypad.c",
+    "git_blob_sha1": "66263a986637bec34937a721de03ec69b21d5d70",
+    "sha256": "973bd7a0224924c4aae82b8ddc7587e0162432f18ec4de2f2a6f23121da4abca"
+  },
+  {
+    "path": "bsnes/gb/Core/joypad.h",
+    "git_blob_sha1": "160f5f871327e4d69bcf3ce1d900e6452377ae81",
+    "sha256": "f880ce4021dfd694a0690bfdacc1e06504f424a6709cee28dfd1e052f97386c6"
+  },
+  {
+    "path": "bsnes/gb/Core/mbc.c",
+    "git_blob_sha1": "0e7f1baefa8c6d6d13fffe5a614723e0f108b2d1",
+    "sha256": "a4f913cb8dae922e94c438e8e950b4699785cc77bd4ae5f05f576ef627fa9aa7"
+  },
+  {
+    "path": "bsnes/gb/Core/mbc.h",
+    "git_blob_sha1": "78dd09df9d48eb4c9500a7ca56b289a517c16678",
+    "sha256": "5c7de956e583e348eace870295ca1c2ace29a1c97cf9f8d1db5d9d7fec5f03d5"
+  },
+  {
+    "path": "bsnes/gb/Core/memory.c",
+    "git_blob_sha1": "0c872db30fc18bcf5bf9a05d773efe3ce5d55ad8",
+    "sha256": "b393043ea7ba4fb4806cdedd4bbcbbf5632e91e3d9b2718dd9f0ea9d6fdc6ed5"
+  },
+  {
+    "path": "bsnes/gb/Core/memory.h",
+    "git_blob_sha1": "0bd8a435fedb9493b29378ec34278891225e2040",
+    "sha256": "19743fbccce66c74b8338c1f1da13197d4eef684a8de1ebdeb9965bfac55de0a"
+  },
+  {
+    "path": "bsnes/gb/Core/model.h",
+    "git_blob_sha1": "fac525c638ea0384248f6fb16e1ad2d47568d9de",
+    "sha256": "55073a6aca591a4aefa1511745d8cf1c95d476708879a0b3c8f13752a9822024"
+  },
+  {
+    "path": "bsnes/gb/Core/printer.c",
+    "git_blob_sha1": "3b86b5c01f9112116ea69f1ccea66d58b3e58e85",
+    "sha256": "44523bde28ed6e329a4924a90de8cad57f8f268a94e06d3557b49fd3c8e3defc"
+  },
+  {
+    "path": "bsnes/gb/Core/printer.h",
+    "git_blob_sha1": "2a76f309328bd5e6202fd7679f993dde24135577",
+    "sha256": "e9562b4824c8de83985bea3ab795579f0209df1d8c5492db00427d5a039c07d1"
+  },
+  {
+    "path": "bsnes/gb/Core/random.c",
+    "git_blob_sha1": "cc4d4d3a6c41a3c4e3a18c884361c1c8e560935a",
+    "sha256": "ec660edda3868dd54d747cba9ca974696a37e0077b8e083151c77db88d3257b6"
+  },
+  {
+    "path": "bsnes/gb/Core/random.h",
+    "git_blob_sha1": "28676f0da3eb52657d192649802f7865e83271af",
+    "sha256": "856c29ee36ca3acfceda786a5454546dddee3d9ca78078b5394e7d84f6ee9e3b"
+  },
+  {
+    "path": "bsnes/gb/Core/rewind.c",
+    "git_blob_sha1": "9a1038ffc46d9a75fdd4d58e60ced667ed1bbcf3",
+    "sha256": "f503fe18251bd11b33ce2f86a3ad751fdadedd192a03e1fe9ea178619c6f7fe7"
+  },
+  {
+    "path": "bsnes/gb/Core/rewind.h",
+    "git_blob_sha1": "c0fb702657c15be2e4d76add9317deb1f526cf15",
+    "sha256": "33e2f16e6d02bb506fe6bfb5141f43a543e924801bd09d62bbca19ce0beaebb5"
+  },
+  {
+    "path": "bsnes/gb/Core/rumble.c",
+    "git_blob_sha1": "5f83c479f7ba84fb5f318fd9b908cddbaa921a5a",
+    "sha256": "22fe499722a77cddf599883fb0b2f66c67062657d8f66f36aff9f66690a5df82"
+  },
+  {
+    "path": "bsnes/gb/Core/rumble.h",
+    "git_blob_sha1": "78a3da7f115cb60786b2b0fc64a46c3ab75008ba",
+    "sha256": "c39fb36974d8ad1399a0c06e1d94e1bd3f43304136634aafa0e7a0e598f8d560"
+  },
+  {
+    "path": "bsnes/gb/Core/save_state.c",
+    "git_blob_sha1": "cc0330d2d50fb2cd9d5793d6924f9bb12ccc9fc4",
+    "sha256": "f1df185ac5f265de947d3b64c78effc7662f708c049ee9de8c6b31996ae802fb"
+  },
+  {
+    "path": "bsnes/gb/Core/save_state.h",
+    "git_blob_sha1": "ceb89c2521a519066478f371a6ad66d912955f97",
+    "sha256": "a4b9fdc40bb5b50c7daf5af87d26eaa6cbed84e33ea32c0377e22f37b297ae8c"
+  },
+  {
+    "path": "bsnes/gb/Core/sgb.c",
+    "git_blob_sha1": "16f9aa397025fa30a5038010d47f571794a6cd3c",
+    "sha256": "d90efdd38dcfe4159242b67ccfbf2ae6368a8c724d516e15b03acf81a0bb8781"
+  },
+  {
+    "path": "bsnes/gb/Core/sgb.h",
+    "git_blob_sha1": "598b1b17f796a5d2794b10791807e8825d8a3af4",
+    "sha256": "92fe97d08693b58f5905dcd311552a1c29b060e64cdb1b8905139b52d778de23"
+  },
+  {
+    "path": "bsnes/gb/Core/sm83_cpu.c",
+    "git_blob_sha1": "77bc99261899ef3c4a93dc3e09931081b84cffcc",
+    "sha256": "380a19c6ca32cdbd6c22735b54e4cb9a017cee3a3e949499abd8733977bb2b4f"
+  },
+  {
+    "path": "bsnes/gb/Core/sm83_cpu.h",
+    "git_blob_sha1": "7c188dfb888e3107b7e23a2d505e5888d26f8a7b",
+    "sha256": "9385df10ee0d796ad694d806069dcd2f1f924c8f483af5c4a9a92faddbe96079"
+  },
+  {
+    "path": "bsnes/gb/Core/sm83_disassembler.c",
+    "git_blob_sha1": "0e14a77c9aadd3bdeb0c8ecae1156a6d8a844b5b",
+    "sha256": "ea8642011eacd57411be8e0d2ed7c3b3e400ffb6ae7df1271a9672ede8b7a654"
+  },
+  {
+    "path": "bsnes/gb/Core/symbol_hash.c",
+    "git_blob_sha1": "995ad2d9805ad1025f7b0e0928016c481e812a20",
+    "sha256": "80b7175d52ea467f18ed351928220e25bc1d4c73c6a5be4f7bf572ae2be880c1"
+  },
+  {
+    "path": "bsnes/gb/Core/symbol_hash.h",
+    "git_blob_sha1": "bdc4a38b59e5ec767f429c24c8a0a73d9dff448b",
+    "sha256": "202dbb0552ab4edf6120bc3da0b9b06f7c5466103460c554f460bebbcc4b9dfa"
+  },
+  {
+    "path": "bsnes/gb/Core/timing.c",
+    "git_blob_sha1": "8a88e3cc8ff805556b526bfd9174f9f1356399e0",
+    "sha256": "84967f1e00bf7515a7588a281ecb1645617ed61b0a859a091a4c873ee818ce5d"
+  },
+  {
+    "path": "bsnes/gb/Core/timing.h",
+    "git_blob_sha1": "b89bf1619e9fb7e6c018aa3c1de1d143001d471f",
+    "sha256": "1aa6cfc50cb5c052e16487a46bf55506a1005a2dc03c170b48b876f0d5d085da"
+  },
+  {
+    "path": "bsnes/gb/Core/workboy.c",
+    "git_blob_sha1": "2315c840202a52217e7a0aebd0b1e08ae572c265",
+    "sha256": "0dc74ba1f5137153b70cf29d344704983a168131269ffb403c5177ca5ccdfd94"
+  },
+  {
+    "path": "bsnes/gb/Core/workboy.h",
+    "git_blob_sha1": "c09a5990d571237e8afc629d442d2c9464f89f11",
+    "sha256": "326b02ed71e4a1bca6cdfbe96ecc7fb4c039147db1eb14ec886e9b43223811ef"
+  },
+  {
+    "path": "bsnes/gb/LICENSE",
+    "git_blob_sha1": "7c45dc1938f2ac2faa275f1cf40cea5b85fe4f30",
+    "sha256": "0cd679b37b3a975fdb95c32783b8e8878bce2a2ec03aa9706318df96cfee475b"
+  },
+  {
+    "path": "bsnes/gb/version.mk",
+    "git_blob_sha1": "9a3b395a10474b95dfaf03f501e6f53a695057c4",
+    "sha256": "9d1b95065d380df708555af4d8fd73361af4b87274bad9006a77e36d5848ab01"
+  },
+  {
+    "path": "bsnes/processor/GNUmakefile",
+    "git_blob_sha1": "e8928ebf5772f11eaf7aeea8b3ba1bff6b42b6b3",
+    "sha256": "ed42ad3cccf386fc496edd3b40c34def0849c239e9641ab376ca9447beaef48b"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/algorithms.cpp",
+    "git_blob_sha1": "d646e17ec154f658c3a02cde6e077831b1a3bf96",
+    "sha256": "89f7e8cf0a51513d2c4c3b648f68bb838a74501832e7ea9969bd2b55d04f6246"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/arm7tdmi.cpp",
+    "git_blob_sha1": "e3dc0d2827666aefb3e9b36bfeb9bff4034fcd3b",
+    "sha256": "931cf4d0dd260528266bb0bbf9a092a1c362e24a1ab13183b2883b8aeb43f26d"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/arm7tdmi.hpp",
+    "git_blob_sha1": "314077549eba0a4fe1ee1b17a567cfc708fa1874",
+    "sha256": "5ec698f24aa2fb0e33f3c482b5386e2207f23e8787ac59f3063244f58e1a1022"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/disassembler.cpp",
+    "git_blob_sha1": "6f70097d73dbfd3a9c9cc6a4e3092de01465be23",
+    "sha256": "4129c2c0c3889fc6d7eefc0b8676a9129aa2f5817fce436ae05a2e29009e2890"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/instruction.cpp",
+    "git_blob_sha1": "f622b0e1813a697466f6eeff3c476ef5977786e3",
+    "sha256": "a965f654fb41305c3ff43c86f545fd9858f7318687665089e7dbf7d1dc043cea"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/instructions-arm.cpp",
+    "git_blob_sha1": "bdafc5e1c96c3106a0a0ea3de6fd5bcd96993d4a",
+    "sha256": "4ed3a9b67c1c8da52dd0040af9512f8809a227caaa72ea5d64ce62072b85bc64"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/instructions-thumb.cpp",
+    "git_blob_sha1": "1dc1f5ef80ba41ff7050f95b21a73b2b3b86830f",
+    "sha256": "310781db6ccbbe48735f53f4be4c44d253f6a140e2eb94f738b98b02f2250e70"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/memory.cpp",
+    "git_blob_sha1": "aaeb73b010c3d127ac7c4f2e3d62d8b65cac1fac",
+    "sha256": "838690198e8b38da8277e42a11d808ce0ec1c0745a0082e6e1783f7b632cc690"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/registers.cpp",
+    "git_blob_sha1": "848f08835957ab467cd2166e3c122ca496d26566",
+    "sha256": "8d6d67df810cc3e37993cc596fdb735b4eb06aa9ae81c4ddfe212ca013a669c5"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/serialization.cpp",
+    "git_blob_sha1": "b80a2e8ec424a65193c4d6bd0966ba1b176ca962",
+    "sha256": "e2eecdfbb635f2f05ae6378ebf2c2572d0fca54f48fdff4103e8d027b79483b4"
+  },
+  {
+    "path": "bsnes/processor/gsu/disassembler.cpp",
+    "git_blob_sha1": "75254b4f518ffaa4aa8b0497fc988480c4c72097",
+    "sha256": "1e2d80d26d49d88b1b328760375903be9dfdcbb1cd029ff222c6636eea7b6c2e"
+  },
+  {
+    "path": "bsnes/processor/gsu/gsu.cpp",
+    "git_blob_sha1": "78a255c6cc0a439d89d383ae103d3daa2844f6a7",
+    "sha256": "71c1c1e94b212b1ac11a92ebfda80f2ad349c00e328f8041618a6080508453b3"
+  },
+  {
+    "path": "bsnes/processor/gsu/gsu.hpp",
+    "git_blob_sha1": "61fbe4c367cb7662313977997935497f1e973566",
+    "sha256": "bb5a5b5f59bcea4f89e14d6ae5df98dd7ee6ea88af9dda978297ed90d6cc654a"
+  },
+  {
+    "path": "bsnes/processor/gsu/instruction.cpp",
+    "git_blob_sha1": "969e611823d9e7cf62996986a5ab4bae0732a762",
+    "sha256": "0d8b2c3009fe6e1eacddddf9b3d7e42acc1e52831be5520980319c524375a1b6"
+  },
+  {
+    "path": "bsnes/processor/gsu/instructions.cpp",
+    "git_blob_sha1": "56e89d411fe6307112661b867c26f84ee08d0027",
+    "sha256": "dafeb32cc4bc38698a61b02174c18e41c4d59a40fc5431135398208877ba8927"
+  },
+  {
+    "path": "bsnes/processor/gsu/registers.hpp",
+    "git_blob_sha1": "60492c90a8f3aece14f6ba6e9044a5103eaaff42",
+    "sha256": "8e60b9f3ce4207948d388357d8244b728bc5ca24c0f0ce03597fd3197e1a1fd0"
+  },
+  {
+    "path": "bsnes/processor/gsu/serialization.cpp",
+    "git_blob_sha1": "816b22bbf990c2ae0803adeb5c718767c8498603",
+    "sha256": "44cac51a3f7743845ca63f7dde477e13c740f59317eec3ac8b09f0d2d7c77d1b"
+  },
+  {
+    "path": "bsnes/processor/hg51b/hg51b.cpp",
+    "git_blob_sha1": "c0ab9d10e7cdcb68ec6ffa76b82c3529bf2333a4",
+    "sha256": "fcde5b9ec45917a0891ed7cdfaff1406f4e16d549e28ba9b0dc8a00c4c4f7a63"
+  },
+  {
+    "path": "bsnes/processor/hg51b/hg51b.hpp",
+    "git_blob_sha1": "dec6e5f2f2f1c432dfbc2f9e10fd96a8093ea653",
+    "sha256": "9e8b021f5d3f787629b3a716d6f04c33cd7cb922e878abda2919973e7e7ce31a"
+  },
+  {
+    "path": "bsnes/processor/hg51b/instruction.cpp",
+    "git_blob_sha1": "f3e51d023289d355b8e65de390a583e7f37d7598",
+    "sha256": "2a4dfdaa6f403448224a5220e2b6c93ae6448548afe226bf0d9dc32ba0f1ace7"
+  },
+  {
+    "path": "bsnes/processor/hg51b/instructions.cpp",
+    "git_blob_sha1": "f855fdd40f839548b1dee2a397dabe5e4bda5fb1",
+    "sha256": "4f7eaec39bc355776f507fa512c3f72b5fcbb513eb77747c1058d5a168683e1e"
+  },
+  {
+    "path": "bsnes/processor/hg51b/registers.cpp",
+    "git_blob_sha1": "1f12bf4f2aaa857788c607a55b4684e9591a4300",
+    "sha256": "733157037b60e791472103b55043c7b283985ee7f0a9ae89fa0284d3385a0116"
+  },
+  {
+    "path": "bsnes/processor/hg51b/serialization.cpp",
+    "git_blob_sha1": "d8fd4eeb6e0af22c5821b7df49596353a671cad5",
+    "sha256": "f22a830cb7a9481de32238a9e469d7ea1142573f83f4c7fc3fb7b9d1ea3b427b"
+  },
+  {
+    "path": "bsnes/processor/processor.hpp",
+    "git_blob_sha1": "b549982c6389bc5358e730f171ee9f75f627ccb6",
+    "sha256": "e54e20d4bd00ded2ad5cd28e7f329d3ea64b07362d8c9000b63a5d35f8187c58"
+  },
+  {
+    "path": "bsnes/processor/sm83/algorithms.cpp",
+    "git_blob_sha1": "1b2a5df2475f78baf7254f0f986eee3ba716bf69",
+    "sha256": "36d74fbd2e17eba8ea869bca30e39993d78b4b3e0dba766a9e4c2b359f3f0b28"
+  },
+  {
+    "path": "bsnes/processor/sm83/disassembler.cpp",
+    "git_blob_sha1": "ed081644b5f90d7fd775f2af866961343a67dc7a",
+    "sha256": "7f16a2d177f915c37e45336592807bcda6356ae740a59797485133f316269b6b"
+  },
+  {
+    "path": "bsnes/processor/sm83/instruction.cpp",
+    "git_blob_sha1": "0a424be34de3a1ac20a163e8aa765039cd919c4b",
+    "sha256": "a716656397a74236e0587e3c6bce16e231b27390205238cfc4eeb0bfe86f16e2"
+  },
+  {
+    "path": "bsnes/processor/sm83/instructions.cpp",
+    "git_blob_sha1": "df96d94f6869ed58a0e82734726dc38e981cda8d",
+    "sha256": "11bebc1c4c25ff006397184700ab41074c78aaed1012465752af7d767e1054eb"
+  },
+  {
+    "path": "bsnes/processor/sm83/memory.cpp",
+    "git_blob_sha1": "2833f4d0656d4f44c51a2604fc7e4f511b37cf4d",
+    "sha256": "84901776d4e0bd8b96de975c22e3530a4c938b2a44af4f427e635886b25c79c6"
+  },
+  {
+    "path": "bsnes/processor/sm83/registers.cpp",
+    "git_blob_sha1": "a46a557fd06ffc404b86df318a71fb6a9d81a59b",
+    "sha256": "365a89c2ff4fd5e66548cbafa1e3fdb641d88f371f67a32d2876a7635a065dfd"
+  },
+  {
+    "path": "bsnes/processor/sm83/serialization.cpp",
+    "git_blob_sha1": "e75cd8b35dd7d0d56955a95b56e95893f58751b4",
+    "sha256": "bc58277b9653772b65f3a12cb1170903fc19ef070cb9266e53d587dcb6eb8ea7"
+  },
+  {
+    "path": "bsnes/processor/sm83/sm83.cpp",
+    "git_blob_sha1": "7ecf53389f02de52c1fff0485311fc92bae439e7",
+    "sha256": "29116da12decb102e0067581f40f1a92283868c54b6005a45763092318539fec"
+  },
+  {
+    "path": "bsnes/processor/sm83/sm83.hpp",
+    "git_blob_sha1": "28da1a355a82a9babe0bb67313350ab45ab33b17",
+    "sha256": "93e0a9e546ae1bb3fee68b30a5643ddfe060fb269551ae71077958abb5efa5ab"
+  },
+  {
+    "path": "bsnes/processor/spc700/algorithms.cpp",
+    "git_blob_sha1": "d7e3745ef811e0875ad83063a328d2bb21d3aedc",
+    "sha256": "9e84bdd3e1cd876674965c7504b4f09a7259af436773a392837ce5dae262ff57"
+  },
+  {
+    "path": "bsnes/processor/spc700/disassembler.cpp",
+    "git_blob_sha1": "1251cb755ecb79006bebb5f5a8f380203783a37f",
+    "sha256": "55ed784b2f6226d2ad676b5c2b70ad591ba383c567cec271da96e291a3355e21"
+  },
+  {
+    "path": "bsnes/processor/spc700/instruction.cpp",
+    "git_blob_sha1": "4d04d88db6ef0595f88cda19b880b14e2f0596f8",
+    "sha256": "8c3359cfc5539238482539a3aaf9cc7fc99e60234d17ebe01a03082802516258"
+  },
+  {
+    "path": "bsnes/processor/spc700/instructions.cpp",
+    "git_blob_sha1": "d7844893e27549ae9acd3c6cc8ee5b07b29bbda4",
+    "sha256": "ae6df932989566a387751a550ac3463d7caa7f5cc745f2046dae7cc867ed8789"
+  },
+  {
+    "path": "bsnes/processor/spc700/memory.cpp",
+    "git_blob_sha1": "3c0f92a74f1791475fe1c20c65b5b49eb0cf69c5",
+    "sha256": "ec018fc27dea1b5e880a330edb778c931f698e43ff67f935c89a81de0297936a"
+  },
+  {
+    "path": "bsnes/processor/spc700/serialization.cpp",
+    "git_blob_sha1": "2c258f562665b79fb0eba237ef0b10949a240e03",
+    "sha256": "2b44cc7b9bf1e427d03113c2f149092bd0b8654cc324f256c445a00a3f6ae05b"
+  },
+  {
+    "path": "bsnes/processor/spc700/spc700.cpp",
+    "git_blob_sha1": "69ec693cadb8779c3cc9a5903861505ddcdb7f00",
+    "sha256": "738fbeb8ec7d506dfd4454824d496747f38e0fdb89633dc64d7594c7630bf230"
+  },
+  {
+    "path": "bsnes/processor/spc700/spc700.hpp",
+    "git_blob_sha1": "788e0365883f6951acc17e487da1dc24bf034e3a",
+    "sha256": "5af40a731c0e88db10b7b801e82bc06fe93b57b3be3a3c9ac89d9b759bf74d75"
+  },
+  {
+    "path": "bsnes/processor/upd96050/disassembler.cpp",
+    "git_blob_sha1": "8fb645201bd410a8a34cd441e8ef2a2da6dee09a",
+    "sha256": "bc87d89729f36c373b4917d94d18eb9d4e586be07828ff61f437a3862ea1bcc0"
+  },
+  {
+    "path": "bsnes/processor/upd96050/instructions.cpp",
+    "git_blob_sha1": "5ac63a84482b5c44fedac6ac7175d45c0f087e99",
+    "sha256": "002e769cf653d20ffade48425e94744a1dedf9d21884d015511bd120f05ddb3e"
+  },
+  {
+    "path": "bsnes/processor/upd96050/memory.cpp",
+    "git_blob_sha1": "1d3df9a2442d0088e1a8daec377d7ff23a10049a",
+    "sha256": "af60d135a091e9951754d815fa902ed9c06720bff2a5d196e779b12ebacb02b4"
+  },
+  {
+    "path": "bsnes/processor/upd96050/serialization.cpp",
+    "git_blob_sha1": "43dac5f3f129678ca5128111736d81366c5b4b34",
+    "sha256": "6c640be51c757c4f5bef4b6b4ac983707c4901c0838d22890ea589255ddfe045"
+  },
+  {
+    "path": "bsnes/processor/upd96050/upd96050.cpp",
+    "git_blob_sha1": "e6cf261359e6db4c19c8fe4145bc1a2cdc94192d",
+    "sha256": "c7fee65923167aa154136bb824e2ecab6cec80a21d790e8d19b2b2ab14954e9f"
+  },
+  {
+    "path": "bsnes/processor/upd96050/upd96050.hpp",
+    "git_blob_sha1": "fe99d7aa38ba9babfa7a694967efa2bec04c2346",
+    "sha256": "abbe368889d58b97820acd99fdcc6641351e152b12a85bca3cfeb953a6eb226c"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/algorithms.cpp",
+    "git_blob_sha1": "f4eacc34f3872c1c7896a57f3ec81af351395ba2",
+    "sha256": "ef53fce769788cf3b11d8e6b841951a14665d3617c16adc4269b47df339ddfec"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/disassembler.cpp",
+    "git_blob_sha1": "8d8a9c0febeb46c3d6f0a15c03f0f0745c801b49",
+    "sha256": "db11bedff7edc1617c4ff9ce66b1ecb0993f932db64f1a9d2aaa9a0047bc568e"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instruction.cpp",
+    "git_blob_sha1": "1d39fa2c1a7b97e8a89f51ce07b54338afdee78c",
+    "sha256": "85347645e455e01c46e91d0156620a04249d89351a970d8c0a6b60f0f17cd112"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instruction.hpp",
+    "git_blob_sha1": "34693105d9d42a059bea95ab49bce5a9a81042b6",
+    "sha256": "abbfa5d9a717fe445ea6bead8bbc8158bbe818ff2f2165a533b485c31d00ff1f"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instructions-modify.cpp",
+    "git_blob_sha1": "9359352a22a98a4a2f260c79bbe4b58d4ba9cb7d",
+    "sha256": "8847634aa5b8ce85b177bab822d2d686e1b95d5f45c16cc2321d864b4c85e1fc"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instructions-other.cpp",
+    "git_blob_sha1": "01fb5cc4cb91065c29470f1dd2839606e58f2a19",
+    "sha256": "ec5cdc58cbe241a1a096120610b36f9701cedbc1a2244a97fe6a8ba1662cab16"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instructions-pc.cpp",
+    "git_blob_sha1": "beb6f7c1d35e8ff543cf2cc5d1868109237956f7",
+    "sha256": "aa222d8229d24b4f8ae033b3b23120831c6615c6a700c6f5602383605c3b0796"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instructions-read.cpp",
+    "git_blob_sha1": "957223d2469c4db658d267f9bce0709c973f2d10",
+    "sha256": "d55b3a9d986c6740c0954cf18efe35317548560a8f09e9d7f5b2717e25fea6b5"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instructions-write.cpp",
+    "git_blob_sha1": "a3042d86260579123a754a3097796cc423e224da",
+    "sha256": "31e897c2ecc09d8c03252c6fb2f5f867a54baa50759c8789266b06832b71cbdc"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/memory.cpp",
+    "git_blob_sha1": "7cfb2cc05cc933a2c1d3a863ca66f0aa1da3e52e",
+    "sha256": "6b0e91e88d8cecb9f4d0605358e71ec5c224064e95a1f3c67aaad03cb2fc7549"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/registers.hpp",
+    "git_blob_sha1": "4b07a534f0a063f3970be38b4df56f2271cf1da4",
+    "sha256": "0c85e8b4cdd4bbf0bfb876c85dd11f3b1f0c74159dc607f9c1a8f3c25878ac02"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/serialization.cpp",
+    "git_blob_sha1": "2b9ae935191c42bf08447215d1ca0834c4996ef5",
+    "sha256": "1894efab8b03260ed19a008dd0129390dd813202c3b92f8458101aa7afef870f"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/wdc65816.cpp",
+    "git_blob_sha1": "5481693b6db95d5299e647fcb679b3d9cb7061ac",
+    "sha256": "e13db25f1fbc76d459a6f581baed0f1018fd076a62b482dae5f13502b7a238dd"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/wdc65816.hpp",
+    "git_blob_sha1": "102bd512bc582b30f62d7fe1a922dcf36927a8f4",
+    "sha256": "f510783d073bdfd231cf6d7d91da3814a61be0fc30805c2e08238e014d6bfa7f"
+  },
+  {
+    "path": "bsnes/sfc/GNUmakefile",
+    "git_blob_sha1": "3bbd74832d4f75e0ed6c0a24d557d30c6a0896bc",
+    "sha256": "70847c984857551d6819257a3ba421b3fa5a37fe9e5be1cf108079f74acd9e13"
+  },
+  {
+    "path": "bsnes/sfc/cartridge/cartridge.cpp",
+    "git_blob_sha1": "b39ceb66bb5f562d529c8ff05261857be7a86e0d",
+    "sha256": "c0e3eeb2ffac9b9287e3846c0414bb900063332dccc67e3567efb92e26cc3d6a"
+  },
+  {
+    "path": "bsnes/sfc/cartridge/cartridge.hpp",
+    "git_blob_sha1": "b975c19be7bc3c3988e1b255cc1925c8972b39a6",
+    "sha256": "2cd6aeefa44715b93dde6dafd9b89a51aa1c4ae8c08ec75f1c21c0b08f80831d"
+  },
+  {
+    "path": "bsnes/sfc/cartridge/load.cpp",
+    "git_blob_sha1": "21b50de9fd8094071fe163112a60f45fdb2318a5",
+    "sha256": "ff6067b0e6eeffe2427203d85319c115861c71972be2aa8c593531146a80d23f"
+  },
+  {
+    "path": "bsnes/sfc/cartridge/save.cpp",
+    "git_blob_sha1": "89ef772935f5609ce3c59729e62b231f5f8d5572",
+    "sha256": "04e8939ad369e8ff28d5d766152defd86778f3db43ea3d271cedb8d94b5a4005"
+  },
+  {
+    "path": "bsnes/sfc/cartridge/serialization.cpp",
+    "git_blob_sha1": "1509ab4977e7a6fb6223cd5d11483094ec67538c",
+    "sha256": "7adaa5f7be4d4e525495e7b18d7fef5ef6b3011ad3291457b1de10d3b3008d5d"
+  },
+  {
+    "path": "bsnes/sfc/controller/controller.cpp",
+    "git_blob_sha1": "a68a03785d4e6e0ac991577a8e24214aaa16d6ab",
+    "sha256": "0028c5986430b4002f6df6a829cc241d8c5f12f1226a4decc3fcbec1eb87d71b"
+  },
+  {
+    "path": "bsnes/sfc/controller/controller.hpp",
+    "git_blob_sha1": "96bc7c2e1392cb68a595f15ff6fc40399ef3c001",
+    "sha256": "31409c35884b216d344193ee9d7b727b318faca1a558391ec0ab45a4fdd69b06"
+  },
+  {
+    "path": "bsnes/sfc/controller/gamepad/gamepad.cpp",
+    "git_blob_sha1": "bdef37e744baa9f6da95e580dac4557db83f57dc",
+    "sha256": "5370669bdc1e098f48b8e7f64e0787a216a1e1e479d8a4c2d93058e5b736782b"
+  },
+  {
+    "path": "bsnes/sfc/controller/gamepad/gamepad.hpp",
+    "git_blob_sha1": "b28c7ba274116f2dc975f37660a0a810732af74a",
+    "sha256": "d96eeddb3e2170c48c7507ef9962790f35d38ff56efef10933c41ee098668886"
+  },
+  {
+    "path": "bsnes/sfc/controller/justifier/justifier.cpp",
+    "git_blob_sha1": "b8955a02d10ac7b585ce41b8ea702081a0f430bf",
+    "sha256": "35f0e54c89aae00f800505eec51492d815006762a762290863be778bf7daf0c3"
+  },
+  {
+    "path": "bsnes/sfc/controller/justifier/justifier.hpp",
+    "git_blob_sha1": "b5923b7e2453add59a4af0ccaf12910e19ec06e2",
+    "sha256": "28ccc093e65a360c36a966a9f004a5d91e478b7c8493e9c1ce8be8c6fa433745"
+  },
+  {
+    "path": "bsnes/sfc/controller/mouse/mouse.cpp",
+    "git_blob_sha1": "88e450c51f2d27b35e05b41bd510364a1f550285",
+    "sha256": "d47a799d156ff1672b9d4bbf8dd8707bbd757391ebd41238d3c200f0e00e97ab"
+  },
+  {
+    "path": "bsnes/sfc/controller/mouse/mouse.hpp",
+    "git_blob_sha1": "a094d23e6b7bbdc3368c247063ca681a6c3196e3",
+    "sha256": "0767efcfad607d40cab639aaf198bf8b65d309a74935684dc58c7d8e5f2c3803"
+  },
+  {
+    "path": "bsnes/sfc/controller/super-multitap/super-multitap.cpp",
+    "git_blob_sha1": "7ef141be4c82893b0a051547d80ca16cb8c8e394",
+    "sha256": "9b347fe3aa15ea0a92b8db79e1dfbbde5ea80229dd88a2a09b6be71e1ba54556"
+  },
+  {
+    "path": "bsnes/sfc/controller/super-multitap/super-multitap.hpp",
+    "git_blob_sha1": "7ab212739e1f2e36c653190ff53b476f559dfdcd",
+    "sha256": "95f544a9ee548dbdc857f3e633dfaf987f2b8efcf4473fd5e136903d12f076d7"
+  },
+  {
+    "path": "bsnes/sfc/controller/super-scope/super-scope.cpp",
+    "git_blob_sha1": "5b4455f51aaaca08eff3664a062cf2ac0284c86d",
+    "sha256": "addcb5fa79851f3415e373b116d9080fe816c7d48ec275a0c27f54c83352599f"
+  },
+  {
+    "path": "bsnes/sfc/controller/super-scope/super-scope.hpp",
+    "git_blob_sha1": "ffa475f7fc7feb4e60df9f148f1b4221d2a3f496",
+    "sha256": "9d3a823fa3c4f70990678303f1ef4ba5dffc3fd43600c79ea9d0270db6664a4c"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/armdsp/armdsp.cpp",
+    "git_blob_sha1": "8a7d08d077723871fbed676989c44d7ab443302b",
+    "sha256": "891e1ff141a6861017460e689c12b348be67b8a598364eb259a9ffe2809291cf"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/armdsp/armdsp.hpp",
+    "git_blob_sha1": "732ee89923da7ffd63e49948e5711907d30d2801",
+    "sha256": "0e76034bcdbc50aec4980833b1183d21f3647137eff6bdcd9ae0f49c29f284e1"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/armdsp/memory.cpp",
+    "git_blob_sha1": "c672d523e1dc412f91d4e513cff8d27c53ab6c1f",
+    "sha256": "a6e4643c64c3dfd06a1599bd43ccf7b1a40ded9f0a55a72026cccea1f8ce5a4e"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/armdsp/registers.hpp",
+    "git_blob_sha1": "c05a097579d0968d46f5051cd4bb3edc12e00dac",
+    "sha256": "f25357928ecd43fce9b5b240cc7dbb8f67a71f382aac2be4fff19fb266ef88dd"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/armdsp/serialization.cpp",
+    "git_blob_sha1": "143f3a606f70599ea75d785688fb32b436c43823",
+    "sha256": "e2f84cee5580d377300db82101ecd4b8485c6d0da076ee640d4f78f497847b25"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/coprocessor.cpp",
+    "git_blob_sha1": "8fe8ec44ca52c5fa7bb553e2a02568bb29e57e83",
+    "sha256": "351349f3494957ea98eae65842bccfc2307485e744646721bcfc94be516ed541"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/coprocessor.hpp",
+    "git_blob_sha1": "f01516a75a535970cc1f5a44a0c29dda6065e38c",
+    "sha256": "fda09eeb74a9e3cebbf39ea38cfca467e905c465c29e931fa3a96b611b5ad2ec"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/cx4.cpp",
+    "git_blob_sha1": "5b6c86e85f6aa4ff84e1dcb6401c65212e0e264f",
+    "sha256": "72e80fb7ae62a3c47ee1b4daa618939c02479ac153d5a2d3dcf89617fd3e03c0"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/cx4.hpp",
+    "git_blob_sha1": "94b5264ec6a6d8dd6fdd770d3b142850b14619d3",
+    "sha256": "0d8187b645276303902c792fd4ac5a28a9b4decdd6cc497fabdf032a044dde4f"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/data.cpp",
+    "git_blob_sha1": "8538f6026db64e9f9591ae71942041e3c6350002",
+    "sha256": "6036c6364f79a8f387dbdcc3adb2f4459ab34a4249cc33801c95c334b7881324"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/functions.cpp",
+    "git_blob_sha1": "b4684dd4a8088c4542303cdb97bd129667f52c78",
+    "sha256": "460dee1c607307ee17c79772815a531cf75eff1546da763138b4febedb166039"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/oam.cpp",
+    "git_blob_sha1": "af958b589fb61e24c41c1cdb0bbb01266a3ad513",
+    "sha256": "22f2e0c759356651f72f0dec42eb482e633322f1eed012dbb7e286b545797812"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/opcodes.cpp",
+    "git_blob_sha1": "639097b1498b0153438ebfa8739bcfef29a9fca3",
+    "sha256": "43f4d855bfda5155af84dcf385d44734c6c5c27f43568883489453a6b5e377fd"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/serialization.cpp",
+    "git_blob_sha1": "55cac8230a011a5f11af6e62e25e48eb870e9de2",
+    "sha256": "2be0612a7bdd9682770c6fdbfe918221cef2dfffba65e6109d8995ed82bfc6f2"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dip/dip.cpp",
+    "git_blob_sha1": "a8945714f7accd82db15dd8f067d8c0560a9f81e",
+    "sha256": "223ff1c64f788de4edbc6f74a152d85acbdf4167a97378a93c9e6843f92334a8"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dip/dip.hpp",
+    "git_blob_sha1": "7004d3d1fe63b02c4519bac4eafabbdb1a456f50",
+    "sha256": "e98dbe7acb7ef456f54c7878d66c8d68f8929101ea83e002e086dccc710cbaf8"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dip/serialization.cpp",
+    "git_blob_sha1": "ed645e37d1e28f74a3603296f4387269d06e6a52",
+    "sha256": "c90d441014f461c3acdcabbb821dcb0e0af0c44e26e5be8ba3515cc79f767852"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp1/dsp1.cpp",
+    "git_blob_sha1": "b2424b40801085b1b4257e14dfbd26b2b6cdd6ad",
+    "sha256": "092c603b1485ecb58bd267f6a8b1a5eb5ca879f932776bba58d9e55e465ed147"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp1/dsp1.hpp",
+    "git_blob_sha1": "146c108c25150e98e59ad9661091f10f55c40cec",
+    "sha256": "a3a494a068640870aea09676b46ac1d08f88506f43874da657999dd78e0e3f40"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp1/dsp1emu.cpp",
+    "git_blob_sha1": "c0ed19d40ab69210b0939769c8eb1594428b954a",
+    "sha256": "cafe9a1995b9e54216021bd1dedbe5778f665b5ddf5596c74bfb0c3a818e7585"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp1/dsp1emu.hpp",
+    "git_blob_sha1": "9ae313acd8a10d5b314ecfad0007dd0070bee6f5",
+    "sha256": "be6ac611364356798203856b667798cddd7b3323df4d6372a3dc2594b2149254"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp1/serialization.cpp",
+    "git_blob_sha1": "a3781f03b8c52e18a1f21a99e26099ff7d969a38",
+    "sha256": "3d6b44903b00ce81a83020313bca9182e59d39abd205e77f28a5977ec2f7cdae"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp2/dsp2.cpp",
+    "git_blob_sha1": "ffb16d87dcb38f79fce7c7093302ffd2779b79ec",
+    "sha256": "8e2e5e7fe10eec48082b5a3f44e45632ff8af9a74e4be5bde906cbbd63e3e70e"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp2/dsp2.hpp",
+    "git_blob_sha1": "3dc1c83b4646450a0f6f8209f6b0e6899a869b74",
+    "sha256": "ae222c4c16f85ec36d91f24fd6eb7035733f99b83309dd20191f0a53fae27083"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp2/opcodes.cpp",
+    "git_blob_sha1": "f015ac32caed0e2858216e25c9837637fe3a0b35",
+    "sha256": "3b515551bd91113142a07931bc79fee8e4915c5fc034387268a548b880c98705"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp2/serialization.cpp",
+    "git_blob_sha1": "b2193619412eb33fe80c17b50066ae31679a9c4c",
+    "sha256": "aa1996573d2207105e5fc5a0db7cd7a0261eb3f9c64a62619a20b6a1005aced8"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp4/dsp4.cpp",
+    "git_blob_sha1": "8c4830f795cbd719ee9b80228db7ed26ea3c3815",
+    "sha256": "2c9e2fea57b512338ca12a92c76ce20a3bd4bb8e2f1796af8d37c5ea5a0a41db"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp4/dsp4.hpp",
+    "git_blob_sha1": "38c7893bb422148210d6e6355f698d09edbdacd6",
+    "sha256": "76492690bcd1a45bce60ed9408b26d9287ab097943549161d07a0f0fedc76135"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp4/dsp4emu.c",
+    "git_blob_sha1": "73c1ec3d6974772de48562036e10c7f1c990b70c",
+    "sha256": "2ef74753757bcbd06da1bfb7a7e4ebd77c7d4e7679153ed430440b7dbd7e20ff"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp4/dsp4emu.h",
+    "git_blob_sha1": "834b33de4b48876cb27cd7f49f29b86bd872d2d4",
+    "sha256": "628268820bee38b9c2bccc314d36c7d754f197f137e01a5d0fc341cb31f0b764"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp4/serialization.cpp",
+    "git_blob_sha1": "a7f0647158acc8cf2dd9bea8b1e33b946c266baa",
+    "sha256": "4e9c8a7265d430248fbe56bc8eb7d7efd3031ac25eb46675a082cfa1fd5e3584"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/epsonrtc/epsonrtc.cpp",
+    "git_blob_sha1": "74e0c2febd7669a74c13a7ccde79108b55a5e04b",
+    "sha256": "dc4e4232459f4fe4715212ce3960844c232798192818636dca820aab554eb97b"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/epsonrtc/epsonrtc.hpp",
+    "git_blob_sha1": "62ff70efbee5a595fee53fb22a528c136c351f81",
+    "sha256": "281e4c06f1ccd025c5fa429b69a25245a4b3f247e376cd12c246eb6e72f31e89"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/epsonrtc/memory.cpp",
+    "git_blob_sha1": "f3ab59ee800f939ecb82b76b58505638e50ee766",
+    "sha256": "d62990441b12f0744ce520abf43b9e3039cd3bcd4e9e7acd88d3f2320e7b6620"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/epsonrtc/serialization.cpp",
+    "git_blob_sha1": "0b75af61a6d5619db7b452f2ff6a4ab91a48ca5a",
+    "sha256": "ac9431ca6a6fb4d991bdb3c5faa791a24a82a85bd5c9ae55999e9df487328a81"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/epsonrtc/time.cpp",
+    "git_blob_sha1": "08c13a49f4e0be07d883a215862b159e5f3eea4a",
+    "sha256": "4e9c73cee18b2147fe5f4afc8f4de1b63fb6f8e42be84dcabeb36dab37a3bd16"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/event/event.cpp",
+    "git_blob_sha1": "08c053a3f73699b8d4aa6bd55828a904749df261",
+    "sha256": "461354523c42ea0506fb06847b5b1ad129b4cce094e04e58702fb069c9cd8908"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/event/event.hpp",
+    "git_blob_sha1": "b2f0de4c6027f5ebb0836395f9f9c6790a1caccd",
+    "sha256": "6fe6262b14141962aa0649a0310231f39af3b3d2aad865628a5c52ea3c52cee4"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/event/serialization.cpp",
+    "git_blob_sha1": "b315cdc9b1d65e93377a6a0dc902e4b7801962f1",
+    "sha256": "6cd75f050c3d807f07bf87dd1fe82b3060cba75e1fb4296026478066c62b6dfd"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/hitachidsp/data-rom.cpp",
+    "git_blob_sha1": "6d1d0e38fe17c0737577779d879a79a7bd33585f",
+    "sha256": "34530ee046d2636c6f3fc5827154c41c395005c2e9f0233e9c27d711b4358f37"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/hitachidsp/hitachidsp.cpp",
+    "git_blob_sha1": "c4d2a513d60bff6502ed72ea46dd068ab3243a64",
+    "sha256": "7a3e4fade4012b30ea0efad3388297fc928c6b98527212766c558a75eb5d92c8"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/hitachidsp/hitachidsp.hpp",
+    "git_blob_sha1": "632aca3ee9c9ad93ea3e793b3ea2ebbec47917ac",
+    "sha256": "57013e65963b055603da0fb269119c609de95d32153d7be7ae22a10799e117e4"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/hitachidsp/memory.cpp",
+    "git_blob_sha1": "c822c9f2ab42a0da32fb04a114a61dec7e668c45",
+    "sha256": "e370b1a3eb1e6d7493dfe88ce45c45a8f70bbabf1baff64ba928063ec4e78f81"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/hitachidsp/serialization.cpp",
+    "git_blob_sha1": "b4b8521354a6828c5e1441a83c8b340ccbc473ac",
+    "sha256": "b904dd05c258ef11cd19d17004f1cc034052c8d737ed5f9126abc9d2ecc5ec43"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/boot-roms.cpp",
+    "git_blob_sha1": "1794c587ae8252945403edce0381828aa54c90ff",
+    "sha256": "b6ff047017a01c1fed418bca79675d1a8106c64d998754e37b57fc6c0ffb9410"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/icd.cpp",
+    "git_blob_sha1": "9a39f90b3b2f956b55179626bc825081b070e8e4",
+    "sha256": "3e2fc117c7245e8b65c4d259f9c2157ab49a2b605318514c8ff0b50658cc016b"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/icd.hpp",
+    "git_blob_sha1": "baef0ec6da9420d4f4a92956bcc861668ec5e4e6",
+    "sha256": "30d88573a3f1da9ec8e710a2a5318567815959392d3c4d254fdeed3d5a50da04"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/interface.cpp",
+    "git_blob_sha1": "c80d90a6ba734074e5fa08a4f2ac19b66de061a4",
+    "sha256": "7e4c3588de6f43473df274acb9ec4ccb2ee16dc623a39ddff2f1df46917ba189"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/io.cpp",
+    "git_blob_sha1": "1f32b2a9568c674c57e3f1a46b479f9aeb730438",
+    "sha256": "e61e2765f2a6f0700cd2b34e0b28ade15ececa79809ef99db2180b1bbb2951b7"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/serialization.cpp",
+    "git_blob_sha1": "fd0259cb04ef1b4d93bd5b63a875397b2b89e7fc",
+    "sha256": "0693cd89179fa4bc4a863972d212b547be3524366b0b73a26964bfeb78963882"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/mcc/mcc.cpp",
+    "git_blob_sha1": "17136273b1627a8eadd90ddb3f52d475f4d83df2",
+    "sha256": "c52751acca99a9700c6cc368c2b0eb3fe72b30c2ebb67e283bceffae547589c2"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/mcc/mcc.hpp",
+    "git_blob_sha1": "7409e6653166220ad50818970e7c063dd421a5c8",
+    "sha256": "d3755f170ace27cc1b1b37bbd0f899155eec6afc72a1dfb13592f5c43baf09d2"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/mcc/serialization.cpp",
+    "git_blob_sha1": "0876c69fc18725ea4cc7a6de6733a6e836106a6a",
+    "sha256": "e744006f5fb4b7ceb4b4478c0c63a650e2c21f7288dfe9e6386dba4c326589c2"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/msu1/msu1.cpp",
+    "git_blob_sha1": "2caf4e2e98f77533f575dc195be2a08c9e9390cc",
+    "sha256": "fcda3bb92fbbd7e117742d598496b6688f0b3af1d350608cad5e57d065bf2961"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/msu1/msu1.hpp",
+    "git_blob_sha1": "0b3f9375f350d42b44f52303cf4f50cec8abb4af",
+    "sha256": "61435c692ccd5312792b61a320908e819d6fd3ff2e1bb3f08898db431b328d99"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/msu1/serialization.cpp",
+    "git_blob_sha1": "d6658dff03ae04493d0dccb30a18922be22e8de1",
+    "sha256": "2eb6c0e2122dcce8498f0940bf07a7cee230fbfc610ffc0b6b47ccd8b35d1812"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/necdsp/necdsp.cpp",
+    "git_blob_sha1": "3942d98a591babebbc2513f56791def27f3fd58d",
+    "sha256": "36af7e057d9e3fafa587c3800c2e2f13e98b4bbcdef339f3004829a964e71b0b"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/necdsp/necdsp.hpp",
+    "git_blob_sha1": "dd29fbbd42bec3616478654e05fbaebb930482b9",
+    "sha256": "4645769ec42c16c2f08a75df1ff4e4b57c2ed6f124e985d5d20ef5dcb78cd109"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/necdsp/serialization.cpp",
+    "git_blob_sha1": "8708471387e4c3bf4e66ed89cb79695e717159b8",
+    "sha256": "731c9d92cd991bac1409fdd742a0dc5b1aeaca3acb4546f2ba9bf03874e0f4c0"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/obc1/obc1.cpp",
+    "git_blob_sha1": "9124067cee5b1fc83853b54edb70dc48cc12ae56",
+    "sha256": "f873d0174182fa370ef736f5b4b43cd1b927f8f2bafb70c42fd6884ec4e35450"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/obc1/obc1.hpp",
+    "git_blob_sha1": "4c42eb8b8bbae6e5de0177180033ae58fb4c9620",
+    "sha256": "cf00bc34fdf5cc5404103a7ffbc59a3a22ddc1d74f1baea1341032a0bb94848a"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/obc1/serialization.cpp",
+    "git_blob_sha1": "851a16de3ee7e04cd7ee94e649caa6112dc0fb17",
+    "sha256": "4f982b78375b292a0e5a4670cedbba1a14852ba9d70d0be08680597df3189042"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/bwram.cpp",
+    "git_blob_sha1": "967fdccc747ffca0391d58b6f314e804a86fced4",
+    "sha256": "d3c9a12d1fc0423f6588f1b7f7e03ba4fc3e0fd8831925451a45d60bd9aa64b7"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/dma.cpp",
+    "git_blob_sha1": "f7b4aeb69f81259a2ee1db30e16aea4547c724f0",
+    "sha256": "cdc4f2f7665b00e2226f47da6b26762e0330acdc982c9ade3572d52ba9450e7d"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/io.cpp",
+    "git_blob_sha1": "ae03007a24e6820065aca29c15053751c3e84410",
+    "sha256": "06f605b44725843e7e7b5ba11ca767b4bd417a2ce46a9a52da6be89e4608ee08"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/iram.cpp",
+    "git_blob_sha1": "2a89faf781c327e3340db9cc40e83824ef8d5edd",
+    "sha256": "ef73dad31e0ef533ee71580c0334476180ca08ccd77b16170af2e279933d349a"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/memory.cpp",
+    "git_blob_sha1": "f37d3b4ab8c4c627851c94b94a42e48a31ad4175",
+    "sha256": "47bbfc0f304bbca2fd565dc55d507308634e2cb3ddbae8abb4d7588b6bbe837c"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/rom.cpp",
+    "git_blob_sha1": "6aa85f5146e99347eb58149ff6d9c7eb9eb02202",
+    "sha256": "4541897cf8f694fb7b1e39ac744e71c2685808ef223541dc513c22383f8e3625"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/sa1.cpp",
+    "git_blob_sha1": "de9593e724b0df54140b3239e45624157ef9e5ab",
+    "sha256": "64e23891a1ab757f4aff2ac649cfb8460e464f3d3d20c99d006203df5cd56fe6"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/sa1.hpp",
+    "git_blob_sha1": "66dc6c4c3efde5d695acb7f35ee0d2eb11465040",
+    "sha256": "6fdbb03de02f2033b1ed133c7c6fdec6f04a052bf5d0fdeada6aba6e75ccc98e"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/serialization.cpp",
+    "git_blob_sha1": "d528563c100dc1c418f516d74f57ea623970ffa0",
+    "sha256": "60d87eaa21ce041fb735d5eeb82d15f3f8bc627e01a1c0788087cf4e74cc64fe"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sdd1/decompressor.cpp",
+    "git_blob_sha1": "edce9e738ed732c81dfabf6143177ca4fba69b20",
+    "sha256": "e1edb8d0f9f11cad19904314f321d4ba64eadbe427ad5335571097a337ebf65b"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sdd1/decompressor.hpp",
+    "git_blob_sha1": "e972c821658caa3606bebb5435fc0e17f697a824",
+    "sha256": "10736deacdf6efc05a4f11b6f0cb012e9762464dbaa738395d086d7e74176bf9"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sdd1/sdd1.cpp",
+    "git_blob_sha1": "0727e1b233380e323f413de2ea0d9ea878836b77",
+    "sha256": "dcaa2be0edab3fe2c0fc51b5994fa6ecd83845554c8c3b581fd93dc185c8c7ee"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sdd1/sdd1.hpp",
+    "git_blob_sha1": "dd20afe169e410e2e9ec75ea9e4fc11fd557e9bd",
+    "sha256": "4f0a628d5185d9e99360b004ec7dbfc4c0dec62a3364c2165dd72c5544eb4942"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sdd1/serialization.cpp",
+    "git_blob_sha1": "b4b57a83ef733a25956a665ed9b2250864cea044",
+    "sha256": "acf239e9885a33e072e770f82c0b990afc93286ad68c6c7918f6433ba39b9379"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sharprtc/memory.cpp",
+    "git_blob_sha1": "3803f1ec7911105382e576b53366263e80bfeb4f",
+    "sha256": "38f9b83e31ecb98e91f87b5feb945b0d21760002bf7443776220f88b7e6fa92c"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sharprtc/serialization.cpp",
+    "git_blob_sha1": "d4666a19962ccbff4c7a6dcb990911a03256dba0",
+    "sha256": "65eb6671ef10e5fe3b808ce86315d398d2a641ef1a9c50fea563e3f73f38dc09"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sharprtc/sharprtc.cpp",
+    "git_blob_sha1": "707826572908509c8173a42e3fd7b7fe9c117073",
+    "sha256": "d8ce6ae2a553d39657ee9488436daad58f9ce60f77553afe6aea1df3145557f6"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sharprtc/sharprtc.hpp",
+    "git_blob_sha1": "9ce97b78e693d78b99c6287125562922b4210e1f",
+    "sha256": "6f08ef951464d74f4e8d0809766734472ec2b80a5262d4ad6b6c0a036b7cc11f"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sharprtc/time.cpp",
+    "git_blob_sha1": "be7355df815670efcae14edbdbc58654104dcc77",
+    "sha256": "cf08ddb8fe9acddb707e7d20a2a9d77e000d59e19c91599e1194402b966f7b4b"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/alu.cpp",
+    "git_blob_sha1": "6b71dbc64dab56597b1681d363e22573d8fcc79d",
+    "sha256": "0207b336525458850dbe38c3511826c71b4c4c42e662d43236e49872fe21433e"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/data.cpp",
+    "git_blob_sha1": "b10c0f1080bed2339ef36edc1c0c7a8c6ac945a1",
+    "sha256": "102e38291fbb4ab84cb31ce38865a73c1a20c6a9e4fbd02db8537484e62b9910"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/dcu.cpp",
+    "git_blob_sha1": "b91f2b63bba30a03fe62a71ce9feac281d07e47c",
+    "sha256": "25f8cf1aa24c8a7d64de519d5cb1774dc4ce9ab63c4660b0a758c9b707ca531c"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/decompressor.cpp",
+    "git_blob_sha1": "3ca163c974ca03ff09bd22be097fb4fc82fc1db2",
+    "sha256": "2ec61a19fc4b231118b1ee52cdc4f22a0ab08e37ed451997936a5efe2e7794b5"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/serialization.cpp",
+    "git_blob_sha1": "5860be4bc195a7bb6027dc5aa5c7ab0811fa055d",
+    "sha256": "564e083d313eab8ddbf4f1e1e43ad11e5d505d878e83f89830fe5b4afd578bf5"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/spc7110.cpp",
+    "git_blob_sha1": "a29812450ccb6f6be95b192e3000e8c16317c04e",
+    "sha256": "3ac2ea7bfa3e60d869b81181cd80fa5b0465b0c7531fcc54a3b2449a788d843e"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/spc7110.hpp",
+    "git_blob_sha1": "ab8d4561d662f9f6b3e9997179e084db0b12af2c",
+    "sha256": "85bd942700a2a7c550eb3e49ea30bf8607b2d89922adfd1e4188a1cb0156fd12"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/st0010/data.hpp",
+    "git_blob_sha1": "52b251f9039ddd7e7f35f0a9b797a7ad578bdef0",
+    "sha256": "29fac8da47324e8754611968c18bda54ca9c29a768477e6d4fee6dbc28f23742"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/st0010/opcodes.cpp",
+    "git_blob_sha1": "57a54975a51b8752bbb946c5778d1c4c2fe337ea",
+    "sha256": "d6de4f603d9ffef886a682b8bcd5e0fdfded83cc8b7ddd0017952b37848bcdb2"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/st0010/serialization.cpp",
+    "git_blob_sha1": "25bf4789e798d176dcf4563e5878b7c0b327eebd",
+    "sha256": "cdb8060737634ff265c2ffae8546e50f1467fac4ab34ff7110f03fe70621e780"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/st0010/st0010.cpp",
+    "git_blob_sha1": "55eb815e09c4c905c2e232d8f77e192a6e65337e",
+    "sha256": "951e6f32db3a2ad6f148d944d1deeaa03b9b6efd607d7cb6f165081e8e31cf60"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/st0010/st0010.hpp",
+    "git_blob_sha1": "8dd2036f26b69e30dbcd31723bd01dfe7f1ba0d9",
+    "sha256": "d477577aed80014e9b94a4c5afcf4d4126be01b5be8751e88ff823ee25c2609f"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/bus.cpp",
+    "git_blob_sha1": "416383bc099cd0f6343b4e60c9c601a082d67d35",
+    "sha256": "42338fcff4cbfdea42517d246173d86bca27af7f294bbdb4bf267f8b689e4f70"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/core.cpp",
+    "git_blob_sha1": "eb44044a6b47edd68018ae035ae5eb2c1f3b9715",
+    "sha256": "74a4e13f570c6aefd64514228df8a9d5ef716e6c2039b5a47cab4a4c7c755c79"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/io.cpp",
+    "git_blob_sha1": "e3808e7f0e2d875b691c2a129f484d475ee822d8",
+    "sha256": "eb75da1f215a669f2424e415aacf79efc2e8911252506316429f908d51956e78"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/memory.cpp",
+    "git_blob_sha1": "01a8c8210f23a7960744e13932855e3821168d73",
+    "sha256": "db0b2ed278c7c4ed2dcbd718b84b353b266ea4fa6850383eb404668fd492b4d6"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/serialization.cpp",
+    "git_blob_sha1": "214f5dd35ffa757bb2cfb67c8919bb5cd99702ca",
+    "sha256": "da7bb9172976eb164cabe3e74155f06f7650844d48f17ea2f2bea14c30051847"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/superfx.cpp",
+    "git_blob_sha1": "847f6a060e153a59e2950d513eb7578165322b95",
+    "sha256": "0ba47487dde5ef769f3f5491616b3baa06281d9d8f7102518180b2cf795bfc60"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/superfx.hpp",
+    "git_blob_sha1": "97df3dfc333a86cd86ef2f239e14adc0493d8426",
+    "sha256": "61581350a938cc3a0784f61c9f5cd051dff38fb51e49446798647ecdb4359437"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/timing.cpp",
+    "git_blob_sha1": "0b4bf653add35d2c811e91ef38df5a08ca75c44d",
+    "sha256": "be90f39306cf93a10b56d11795b1db180391672d29282a7b4d55b4a7f32543bf"
+  },
+  {
+    "path": "bsnes/sfc/cpu/cpu.cpp",
+    "git_blob_sha1": "b6fec167ae25b01236e158bdbceae5c9b24ce4f4",
+    "sha256": "3603a83cb05507e413d159e50a9f03156e930d12de7f6cfa4caaadd25c5515b4"
+  },
+  {
+    "path": "bsnes/sfc/cpu/cpu.hpp",
+    "git_blob_sha1": "2d79adbcfb4d379c828b7cdf1e76eaca370054fb",
+    "sha256": "7b19995b297e2fac82a65453fc38943027fa29768acf58530cfd3a1d3ed8ab41"
+  },
+  {
+    "path": "bsnes/sfc/cpu/dma.cpp",
+    "git_blob_sha1": "9f4a10f84c69ff3c39973494370c33a8ca216c68",
+    "sha256": "dc3da0f8e592f6db09826220ff7c7e9bf81639fe9f4a8fc09c7b8fd3b9521e81"
+  },
+  {
+    "path": "bsnes/sfc/cpu/io.cpp",
+    "git_blob_sha1": "a4d9a5ec6efe25782fa1cd9185d0c74ee4e78504",
+    "sha256": "87721c86679a86658eda25e60d3f2545f9294f8674f7d7a7a8b73306168622ef"
+  },
+  {
+    "path": "bsnes/sfc/cpu/irq.cpp",
+    "git_blob_sha1": "05deed3869b002048bd79648222cf05a6ceea4df",
+    "sha256": "423147bbc0053c46481453accb319dfde920edb428e61b187b45a8299b2e87c1"
+  },
+  {
+    "path": "bsnes/sfc/cpu/memory.cpp",
+    "git_blob_sha1": "c63de17a449e6c0893a799447e3010cf96fe6226",
+    "sha256": "4eb58b51ecf6937107323d3719cc8b82245502b7d1a4a5d746156e7afb5bffa4"
+  },
+  {
+    "path": "bsnes/sfc/cpu/serialization.cpp",
+    "git_blob_sha1": "ec6f2e399c730a8144ff925e6e3feef7c6f46312",
+    "sha256": "78304c17b7305fe8455df7fa5311a1896fabf29919d3a2e22283f97bddda5eb5"
+  },
+  {
+    "path": "bsnes/sfc/cpu/timing.cpp",
+    "git_blob_sha1": "dfc8b7a5c91d47c450c077b57862706b41c320dc",
+    "sha256": "f2f690df2d3269a2c79ee0bd4ed7e2d9225a542f9541a979d83e6027ff69e0ed"
+  },
+  {
+    "path": "bsnes/sfc/dsp/SPC_DSP.cpp",
+    "git_blob_sha1": "a89d491f9546efcfd2345b2fd199fef9d280bdb5",
+    "sha256": "f3844b68e173b18f06a33d75aa5b9eb47e3b648e57cf51a18d4e1d2852739c05"
+  },
+  {
+    "path": "bsnes/sfc/dsp/SPC_DSP.h",
+    "git_blob_sha1": "50fd7beab163a072fa39c2805043750488cb24ce",
+    "sha256": "42d05d46a404350e9e2261c08287682dc419296b7323e8a681d67cd94c152ac0"
+  },
+  {
+    "path": "bsnes/sfc/dsp/blargg_common.h",
+    "git_blob_sha1": "75edff3914d723b8e3a1668eb9c3e02c46cb9195",
+    "sha256": "4bc17a19fe46de2860868d3f88c037aee718b4dedc61450a28de3d1336053dba"
+  },
+  {
+    "path": "bsnes/sfc/dsp/blargg_config.h",
+    "git_blob_sha1": "94570ca0bac5f5b88b4a674948aeffbe2501e8cc",
+    "sha256": "22a1a682dcf17c3c4e0faaf504853d349bc221e0cc8d02f3a7a8fffcee447847"
+  },
+  {
+    "path": "bsnes/sfc/dsp/blargg_endian.h",
+    "git_blob_sha1": "f2daca6416f0a337d0dc30efc0c0af19c2a62916",
+    "sha256": "97062e15b46e1347a4fc2e95fd131bcb89c1b8947b28d20a27c1f342a387d637"
+  },
+  {
+    "path": "bsnes/sfc/dsp/blargg_source.h",
+    "git_blob_sha1": "5e45c4fb42637114cd53d9e6f4d0f9cd9405c2b5",
+    "sha256": "bd6b376d6d9b1bccce3b89e915b1ad9a6fede7d43b273258bfa13c3855fb1a6a"
+  },
+  {
+    "path": "bsnes/sfc/dsp/dsp.cpp",
+    "git_blob_sha1": "eb6f78bbf926599ee499e25498961ce9c7ed4313",
+    "sha256": "92cc7d367994381f3b90409df0e08d1a721975b0ee61bb8dfd6948d959e7e313"
+  },
+  {
+    "path": "bsnes/sfc/dsp/dsp.hpp",
+    "git_blob_sha1": "1cc97f052eceaff58e3f40c8718b051738fc8cd0",
+    "sha256": "c0edd3d3197a2be1a2177c68ab4d98509bd5d77fd7c11d258b7c917705faafd1"
+  },
+  {
+    "path": "bsnes/sfc/dsp/serialization.cpp",
+    "git_blob_sha1": "ec45155e3b4ab7f1db2ab95bba461c46810855a6",
+    "sha256": "542de2325d0f87afd6ea9aed76e4d6798f87d28207efef3c71d32781496e32f9"
+  },
+  {
+    "path": "bsnes/sfc/expansion/21fx/21fx.cpp",
+    "git_blob_sha1": "dbf891c9316687064ff11299c542230678c141e9",
+    "sha256": "e4ed605695458ca8c6d727d70f7c96353298c8b9c265fdc547d42fdd4101dfe6"
+  },
+  {
+    "path": "bsnes/sfc/expansion/21fx/21fx.hpp",
+    "git_blob_sha1": "63e7c9dd2de28af7d5bc3a4d833d0361a2f83a79",
+    "sha256": "60b6b3bc340c754391aae330dc2f3d0cb0a896de4d81ac4761a926eef5f6c903"
+  },
+  {
+    "path": "bsnes/sfc/expansion/expansion.cpp",
+    "git_blob_sha1": "497a8f13cb1f92560241da155ff489b38cb4543a",
+    "sha256": "0d716de9d7bee3bb8810d8c038f4bc360b0157baf994aaccfe9ee59857c8cf35"
+  },
+  {
+    "path": "bsnes/sfc/expansion/expansion.hpp",
+    "git_blob_sha1": "78e0e0e35b6e168a563948af190559a886a8c787",
+    "sha256": "bdef3c9e02e3b5cf6e1796b4e5eb3bea7a122e6a0e59817f976aad726f74357f"
+  },
+  {
+    "path": "bsnes/sfc/expansion/satellaview/satellaview.cpp",
+    "git_blob_sha1": "74ffa9f25983e0e21452753809ed6aa5f19711af",
+    "sha256": "06eab5fcf99c151fd71421515dc852e299c269fa741b4bbf7de16d8237aade26"
+  },
+  {
+    "path": "bsnes/sfc/expansion/satellaview/satellaview.hpp",
+    "git_blob_sha1": "57c355ca5193f00d09db339502eaf0170fbdf962",
+    "sha256": "ee53b4925bff6b70dca86ab82856774724af4141ad0c0855875d6ec8acad42f3"
+  },
+  {
+    "path": "bsnes/sfc/interface/configuration.cpp",
+    "git_blob_sha1": "769b8b0c48aa173e1fe127024e2782b9c1aa313d",
+    "sha256": "bd6182bb6e5311965230a06778148322f84b15199933cf295b740dc98805b3cf"
+  },
+  {
+    "path": "bsnes/sfc/interface/configuration.hpp",
+    "git_blob_sha1": "5f4bd683c23d6b7f2c1bae00d642099ead9c4681",
+    "sha256": "a951e02fcdb560908a0aacaddcddc94553b826b8da50cfc7ae4d9c3c2e48650c"
+  },
+  {
+    "path": "bsnes/sfc/interface/interface.cpp",
+    "git_blob_sha1": "51d3b9b1b3a4cb659f9e87a6c0b9c6a7b8fd3fe4",
+    "sha256": "197099b8e03928aea8447f9ae20d31aa03d34d2b85ba7a116370bfbcaae1984f"
+  },
+  {
+    "path": "bsnes/sfc/interface/interface.hpp",
+    "git_blob_sha1": "d9437487a8fe4691f91da82a1b871b0fc8c93e45",
+    "sha256": "d630ec8d8a3866402ae0dd5243d62b0b55bfd58d84b5fbda1150e0242d5d9f5e"
+  },
+  {
+    "path": "bsnes/sfc/memory/memory-inline.hpp",
+    "git_blob_sha1": "c20d0eca49a40bf3827bffc63bc8f5911519edb6",
+    "sha256": "9c6e8e346182cf4218e56616026cc1a8558bdc422e9f4c44b12ebbc3e7197f73"
+  },
+  {
+    "path": "bsnes/sfc/memory/memory.cpp",
+    "git_blob_sha1": "4b7600968126c142e83a1e4ec3104a0030f346e7",
+    "sha256": "9da0a7008e459ef088c397f03f392b30b9d3b3a05b7c24c11c50a276d5123905"
+  },
+  {
+    "path": "bsnes/sfc/memory/memory.hpp",
+    "git_blob_sha1": "fa028309d8548bfc48c4312a49b642ea02596bf6",
+    "sha256": "cc542792f2fe48bcfa057787a17997ac527ad8f6fa3fcfffb64a6f5d723bf0b1"
+  },
+  {
+    "path": "bsnes/sfc/memory/protectable.hpp",
+    "git_blob_sha1": "a6f8a5b384eaaa2b0a4ceb3bb2fa97580d377a12",
+    "sha256": "d100efc033bee7baaef3a09d27830d906ec9e4a807b2cb15b9eeedc9ae6d8ade"
+  },
+  {
+    "path": "bsnes/sfc/memory/readable.hpp",
+    "git_blob_sha1": "fcaf14b33496a15c2a450aedc0f1675728393420",
+    "sha256": "73ef5bd1b29fca2a71fc9e329ebfabd860f61e66ea552770e0a5696afda1fad4"
+  },
+  {
+    "path": "bsnes/sfc/memory/writable.hpp",
+    "git_blob_sha1": "7d51303fc58b643c42833e185593df405cc27d83",
+    "sha256": "3918d6f8120d0e7ca82538729f64cf9d7b417aed7d19aaa2379d6372d19132df"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/background.cpp",
+    "git_blob_sha1": "2a9126cc9b069a2fd3c654b10ae5c98b6319c546",
+    "sha256": "ee9428a672b064bd4aa8ae5fa7a8375e8aa2cee78c4cf4e95823713bbeebda21"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/io.cpp",
+    "git_blob_sha1": "4e445a03369c6d28592cb03c2c88b0989b89af5c",
+    "sha256": "761a37e59f69ae048dad950444ef2df751068ea714a69cd1dfca8f17ed8b0a82"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/line.cpp",
+    "git_blob_sha1": "7edf7e1845abfd21475de41b3e790e7962f19759",
+    "sha256": "83b8388a0bdd1a520eb1a475f60c1cea1d9de8049c3b0cda50c9f5846b3ab718"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/mode7.cpp",
+    "git_blob_sha1": "dc44accfbe6ee3a024e3fb3e3400da432804eb23",
+    "sha256": "5a7aeaf12a6dbe7754470bd5bab2100cad33211c5abb0a5eda0d4d63b1340b69"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/mode7hd.cpp",
+    "git_blob_sha1": "892ad25d9ffa682a231a1dfde34dedb5c789350d",
+    "sha256": "14a48757ca881a1e898e3e0c245bee110789768dfae4ea15fa10a2628e256721"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/object.cpp",
+    "git_blob_sha1": "c0456cf434064ec98e0d3d05705d6d25db77338e",
+    "sha256": "400d715fcc8d1acac9e50126f402071bdb50010f3577334a215686860cfe8f35"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/ppu.cpp",
+    "git_blob_sha1": "718a63384dae5cf13eba794e31632bd012885145",
+    "sha256": "fd3da1daa177d3f1f104dd7a2030bea49cc40d45b76b774aee488c2de37fcd77"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/ppu.hpp",
+    "git_blob_sha1": "2ef93c4222f226246701703b80e9aeb761fc22d1",
+    "sha256": "836ce283a9c93f8ef46265036fdb95e3d08cb8ede375135943ea334282532908"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/serialization.cpp",
+    "git_blob_sha1": "ff6b41711fae872d78b65f7fa1ae0f25704360f0",
+    "sha256": "86eaf0bede90fd80e79fa539022f58b65539e50aa88b4dcf0307e178d99c5918"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/window.cpp",
+    "git_blob_sha1": "1794b99979db8b8d5d2f9338d2861e76bd1f5fd7",
+    "sha256": "ae4e519735b603ec83ec9e807294e6db60a81e234dd4ce8e8c8fb0711d01f908"
+  },
+  {
+    "path": "bsnes/sfc/ppu/background.cpp",
+    "git_blob_sha1": "7188ebc049061a54a430056d50fbaf3669764fbf",
+    "sha256": "04993c2ac4c26836a2fecad0d75af7428d9859a9247dbf9572b9f99063ddd2f0"
+  },
+  {
+    "path": "bsnes/sfc/ppu/background.hpp",
+    "git_blob_sha1": "5df47dc4da9f3eaedbc5b990c8b4a6d2318cae34",
+    "sha256": "a8d65e8fa8d1ebd8d942ece3523a73bded075c9d345e63ee84230b32cfae244b"
+  },
+  {
+    "path": "bsnes/sfc/ppu/counter/counter-inline.hpp",
+    "git_blob_sha1": "687a7fad88d05a1dbee55a0fb0c00b36d1f81049",
+    "sha256": "92c5db5133f315b773da2900caf2e12cf19bc671db0175ac15617116c24cfe83"
+  },
+  {
+    "path": "bsnes/sfc/ppu/counter/counter.hpp",
+    "git_blob_sha1": "d4e537103197346044d54de0050656f7b9693baf",
+    "sha256": "8b36a1ad72280ad36d428e684989ad29eb6dd69c1d477c17744702a20c9d8765"
+  },
+  {
+    "path": "bsnes/sfc/ppu/counter/serialization.cpp",
+    "git_blob_sha1": "aa798afd79d1a89a90d6e497f0801053eaa2d703",
+    "sha256": "0040139d377300c4373fee7baf7bd7f7580f29b8889e692bd31642cfa42e95b7"
+  },
+  {
+    "path": "bsnes/sfc/ppu/io.cpp",
+    "git_blob_sha1": "745b3331075f3b1fd06e7ddecf8fab81d873ac22",
+    "sha256": "5741326b7bc768d98ca26f4338541a613a3e8ca07f3a2e1d4875443e0e02a618"
+  },
+  {
+    "path": "bsnes/sfc/ppu/main.cpp",
+    "git_blob_sha1": "68f994ca8344f19b61b2015f88cd6e0999380056",
+    "sha256": "4330498eb628755fbeed9e6bf434ef40ae9b6f346c319858615bfe402cb61bb0"
+  },
+  {
+    "path": "bsnes/sfc/ppu/mode7.cpp",
+    "git_blob_sha1": "4b4413b9fe98e3ffc1a5dc8698c5e7dfa15bee1b",
+    "sha256": "e5c40b8470c48d253ae0ae14fe7f82c8dc8c84958610e6663a086e857e218ffb"
+  },
+  {
+    "path": "bsnes/sfc/ppu/mosaic.cpp",
+    "git_blob_sha1": "79fe4d5106ce88671a88f56a870768e8f4ca4d5a",
+    "sha256": "9a538783e533e73dd0b6218503fb072005ecbeb6a6a0ffc1486289ca80ff00ec"
+  },
+  {
+    "path": "bsnes/sfc/ppu/mosaic.hpp",
+    "git_blob_sha1": "261739e6856cd3a577f806aefbb533786a2eab18",
+    "sha256": "ef7985c59e1a14fbb155eb9e5110d530339d096f9a823a3945025ae3ccd1abca"
+  },
+  {
+    "path": "bsnes/sfc/ppu/oam.cpp",
+    "git_blob_sha1": "b3d59fd98765630cff18cad998b9bfdcef8f240a",
+    "sha256": "aba60a25ed4caf2d47702e1d2bf9e19bf47cca1c36ff4b282ea68aea1c716590"
+  },
+  {
+    "path": "bsnes/sfc/ppu/object.cpp",
+    "git_blob_sha1": "d22068b2be9dc4d9fed37fe658e840fbb96d5aa4",
+    "sha256": "8fe8aeef9c2d307ac4173694b5a0ecf5c5d798f96b631e315e32e2a8fbae8fae"
+  },
+  {
+    "path": "bsnes/sfc/ppu/object.hpp",
+    "git_blob_sha1": "a3687849a9530ff2e41cc96c30edd32912092c42",
+    "sha256": "0f6f27855e7594bc8e53c0f13eaa4f4b4686b4e1c164d835f3485178ebe6d9a8"
+  },
+  {
+    "path": "bsnes/sfc/ppu/ppu.cpp",
+    "git_blob_sha1": "dc8d135fce372688fd66cddd30b9641ee09bc3ba",
+    "sha256": "57ab1bfe8651e70400dc291a5b67154571c39ff01cb59769a502a8471df1be70"
+  },
+  {
+    "path": "bsnes/sfc/ppu/ppu.hpp",
+    "git_blob_sha1": "353acf27099c12a0be0124ad3ea584767742d664",
+    "sha256": "a93fa5d21b4c5f43edce2b590f019739a70ea1166953014c9c3a21c59defb999"
+  },
+  {
+    "path": "bsnes/sfc/ppu/screen.cpp",
+    "git_blob_sha1": "7455effc30acf346dc381dc9ae6a67773cb0e15c",
+    "sha256": "54e5b47a632aafe46a04540e34d2128d1983ce4630b0260f271dd3c44a3ffffb"
+  },
+  {
+    "path": "bsnes/sfc/ppu/screen.hpp",
+    "git_blob_sha1": "87dac3c898e3edef4e300505c0626dbcc9ac3024",
+    "sha256": "16cd87a471dfc1e3d5514fbbf6051fc99e1d602b9caf661671b2f813f1b14428"
+  },
+  {
+    "path": "bsnes/sfc/ppu/serialization.cpp",
+    "git_blob_sha1": "9a022211e4add0d69de5f0407cc60ed8f43bf1b3",
+    "sha256": "6f875d4188eaec29e6bf39d3d51658a90f6eefa5fdd0556b013a4a311d348949"
+  },
+  {
+    "path": "bsnes/sfc/ppu/window.cpp",
+    "git_blob_sha1": "96d83d513ea2fb336c9c531fbe97ea0ae3ad0fc2",
+    "sha256": "f2901d8f8ba8d0c4bfbeb6bf20f0b8b2dc335dea3ab41c4dd644dfdb9f301ffd"
+  },
+  {
+    "path": "bsnes/sfc/ppu/window.hpp",
+    "git_blob_sha1": "ff3d8453a77f5819b871807f19bcf5d7b46effd8",
+    "sha256": "e037638cbcf0b601bfcc7409da267938df417ba0e1f5d49f97f1eb677ddeb47e"
+  },
+  {
+    "path": "bsnes/sfc/sfc.hpp",
+    "git_blob_sha1": "60ef0543f90719ccc26cb1fa56480013ec1d6f5d",
+    "sha256": "d271875f4d525b63598f6c2596ced635b8d111584898b35d566048cb7706f29a"
+  },
+  {
+    "path": "bsnes/sfc/slot/bsmemory/bsmemory.cpp",
+    "git_blob_sha1": "3adf0750af8f24da1e5ebbb7d63eaadf9826222d",
+    "sha256": "2a618127d075377e8e27b038e93f09594420e9828afba287a992536634bc3cb2"
+  },
+  {
+    "path": "bsnes/sfc/slot/bsmemory/bsmemory.hpp",
+    "git_blob_sha1": "efa12731b22d615c5fde52072fa087af2fa9f811",
+    "sha256": "0e6998e5092e9c000ba4c368b193f0a7dbd67993b1f9f0216c5e441f709fe498"
+  },
+  {
+    "path": "bsnes/sfc/slot/bsmemory/serialization.cpp",
+    "git_blob_sha1": "45e3e212e2b2420362d06d1847a3e9136c8e76cf",
+    "sha256": "437712dd96fb8fc7b6b5745221f0234d0539d73cd9cdc1320d5855891da56716"
+  },
+  {
+    "path": "bsnes/sfc/slot/slot.cpp",
+    "git_blob_sha1": "0e1d4ab6786e82f15165162fb20dc766f031581b",
+    "sha256": "39a39b6e4cf7f3e4870e3d091923723508ca6d13fcb448e64f4c62290aa07160"
+  },
+  {
+    "path": "bsnes/sfc/slot/slot.hpp",
+    "git_blob_sha1": "1e28ccb1a608df92e81eacf94905f227acf919e1",
+    "sha256": "73e9b3cbe6d6082361ab36c0f1b5b2150928ffaa074fda637964e3ae7c8f5018"
+  },
+  {
+    "path": "bsnes/sfc/slot/sufamiturbo/serialization.cpp",
+    "git_blob_sha1": "0f97d98c49143666b68408a8d7b28f5420fa990f",
+    "sha256": "dca32c4b3134d885b49fcad65ebcc797aff251fcad5ef4c2c2c1eac4b1368735"
+  },
+  {
+    "path": "bsnes/sfc/slot/sufamiturbo/sufamiturbo.cpp",
+    "git_blob_sha1": "5c6fc058d26a94de73f884dd5c01d34b9094a52b",
+    "sha256": "210923997fb5ee8fdfb8b07d92c3bc98ff534df18e2717602cc617c314513ce4"
+  },
+  {
+    "path": "bsnes/sfc/slot/sufamiturbo/sufamiturbo.hpp",
+    "git_blob_sha1": "6f196bf77a9b8b2b70c19cc994eb9f98925f826c",
+    "sha256": "992e3357a7ec5478a0cf0380e2699f64e51aceb75c8ed8e2dd8edd5a9bac2bc3"
+  },
+  {
+    "path": "bsnes/sfc/smp/io.cpp",
+    "git_blob_sha1": "ad1aea65130b3438b2208cf31aa4c367fe349471",
+    "sha256": "566abd079c4b75676054fac017b178e32fad909e674ee3da87c03d2e82f2a490"
+  },
+  {
+    "path": "bsnes/sfc/smp/memory.cpp",
+    "git_blob_sha1": "32af649e339de684e113dcf8d7659bef5b435bac",
+    "sha256": "4263b4900d3f64580209b9750ebbd1f5b06de4df8e01f8ed5b753eb81c077778"
+  },
+  {
+    "path": "bsnes/sfc/smp/serialization.cpp",
+    "git_blob_sha1": "caaec3aba01983cb001bc21d6bf28d79de7152ce",
+    "sha256": "bba271767b1f1adbfd84cd4da220465286c54cfcc4717e57baef7b551cedeae1"
+  },
+  {
+    "path": "bsnes/sfc/smp/smp.cpp",
+    "git_blob_sha1": "4002855a751eeb38dd311a2d7f888284a2f99c3d",
+    "sha256": "b925a2c82c3d70ffe8895670eccf9da14a3e92476556b93df1ed1b19db84da4e"
+  },
+  {
+    "path": "bsnes/sfc/smp/smp.hpp",
+    "git_blob_sha1": "4b13dc6ae198ff4e8aa29ba47b70c92a322b80e4",
+    "sha256": "f7c173cd2fa2d09ee6edd51356c7f9a4eba5e897c0ddf6480c9b0ed7e7cd0fbc"
+  },
+  {
+    "path": "bsnes/sfc/smp/timing.cpp",
+    "git_blob_sha1": "4f70d561ff88929e405aad869896de7ae5a86432",
+    "sha256": "61fc18fbb6438b6d4272ef78e2e1539d3c40c6379d9ae71fde4a00215396fee2"
+  },
+  {
+    "path": "bsnes/sfc/system/serialization.cpp",
+    "git_blob_sha1": "75c0e5d9453e2483f864ff45a6f1989238117a4d",
+    "sha256": "54127190a3169646c3a67d9017dc4aefcd4a5fcbc7d8583f3a4df6aad7ed6a22"
+  },
+  {
+    "path": "bsnes/sfc/system/system.cpp",
+    "git_blob_sha1": "f07a244ec90ed5818c333dbf31baf6e37c5e177d",
+    "sha256": "88e0e72b05c93e147c4c0a884e47f368394c8292f335f5dd38a1036ba299e35a"
+  },
+  {
+    "path": "bsnes/sfc/system/system.hpp",
+    "git_blob_sha1": "4642c1ad83f23b85f6ca3798270026204a48bdd9",
+    "sha256": "7026b1f071ec02342ae3d580b1852f824fdd51459e7183df98eda38bc2ad5257"
+  },
+  {
+    "path": "libco/LICENSE",
+    "git_blob_sha1": "7719049898265274e5ee2f27a04969e4210180c9",
+    "sha256": "3f3207b276cc76204d2dcd6d383af63c193826cb01eb9a6926ee2405a7d155fd"
+  },
+  {
+    "path": "libco/aarch64.c",
+    "git_blob_sha1": "980686b8918c0ffd8ec9ab57edf15c362277c964",
+    "sha256": "9f7519fbb2b5077b192aa9440826ae09f00d732625dfba1f968b534291669513"
+  },
+  {
+    "path": "libco/amd64.c",
+    "git_blob_sha1": "fa454809f1741e83a2a11bfcf943c3488a4d7546",
+    "sha256": "f65c96797f1561501750b91fb5d663e10bc1438a33469685f23af0fdecdfaed7"
+  },
+  {
+    "path": "libco/arm.c",
+    "git_blob_sha1": "6f0aa24de854334b9932f1ebbc736e328e63d45d",
+    "sha256": "d8ad1058653b14270edf15aa02bde45132b9339a68374b8d450f50d9e2f3fddf"
+  },
+  {
+    "path": "libco/doc/examples/test.h",
+    "git_blob_sha1": "753ea52f266e30c9f8d4ee609155f429980be8d4",
+    "sha256": "03b49f52da3066f0199607ab37b0783f314d672b00010c0017da12ff38e0356d"
+  },
+  {
+    "path": "libco/doc/examples/test_args.cpp",
+    "git_blob_sha1": "1e6e2bbb5a397dbe0a7bea913732366bdc5e39ac",
+    "sha256": "611551e0835f05aff13f56d93b2524ebeee6889edb695e9671b4f070ee3e5825"
+  },
+  {
+    "path": "libco/doc/examples/test_serialization.cpp",
+    "git_blob_sha1": "15fbdb196fe0bcc3607d4b4868d9804021486c7a",
+    "sha256": "8e74a5e4cf0dc5b95d53ca149487b173fe35b8bd6843abcaec278dd8fee7536f"
+  },
+  {
+    "path": "libco/doc/examples/test_timing.cpp",
+    "git_blob_sha1": "0232e47e0d6bca7e861cefb7a1ab435c0370c097",
+    "sha256": "1e630d2626db2a85464f4095675438ff37b80e77fe50da6c8ca7ac23575f0019"
+  },
+  {
+    "path": "libco/fiber.c",
+    "git_blob_sha1": "3bd2c4ed2597770540b7be9ecef07f922eaa2ee5",
+    "sha256": "dd4b68b8611dce47f71f49c8cdd5a13a9b02cc98a84ccbd2d52300f39426b424"
+  },
+  {
+    "path": "libco/libco.c",
+    "git_blob_sha1": "21fe4cabef63b31749b21924dde7a7aa89e1efa8",
+    "sha256": "b0c56b27623c7ee4b46066f60c76535b73a55076b143ded4c813a6f11552783f"
+  },
+  {
+    "path": "libco/libco.h",
+    "git_blob_sha1": "633cd54238571ee6432f2f75283303b28d7033f3",
+    "sha256": "c0d908e30659f937d92f0216c58d0744fff267375b792b97e7fa92ee1f6edb30"
+  },
+  {
+    "path": "libco/ppc.c",
+    "git_blob_sha1": "a39d558eea0a52f5e881d31344603484ba85635a",
+    "sha256": "50beb68a8eddc5839bc07c986a7a2e74dec87830810f0b45fab7eff0a81fa867"
+  },
+  {
+    "path": "libco/ppc64v2.c",
+    "git_blob_sha1": "349f87b8f55ee81c57b5556df7daaa229a264c7f",
+    "sha256": "063a87c34369a05339b68f438a1fc223b2965b6d8adc2ed68ed228748d7a277e"
+  },
+  {
+    "path": "libco/settings.h",
+    "git_blob_sha1": "721c1acfa156ad92b1667493183265a545c1e6c8",
+    "sha256": "619aa2114f73f33ad28752a727832bd9d92f62f939b91fbcd773b928745dbe07"
+  },
+  {
+    "path": "libco/sjlj.c",
+    "git_blob_sha1": "5af1472981897147ca42d9b8f7b6707a31a755df",
+    "sha256": "d986c1ecc8efec7536b0802376460f50d70732748a94c32f9b34f6be8f74f403"
+  },
+  {
+    "path": "libco/ucontext.c",
+    "git_blob_sha1": "5ff76af3c8b28391f3e1e196049750e756702de3",
+    "sha256": "b0408399c0fe08a3ccf52df3da0aa5e698aa684a0478500e268bf2306e92d097"
+  },
+  {
+    "path": "libco/x86.c",
+    "git_blob_sha1": "d31b4ac352e517ebaeb600cbf1d1dfc0f5c7be80",
+    "sha256": "547f8f0a2d11e476ef807ac3f1e78d065e6d0e60ecafa877237eb0c5e4f10231"
+  },
+  {
+    "path": "nall/GNUmakefile",
+    "git_blob_sha1": "246bf55b8f355a21896739f5470c1ecdd21289e1",
+    "sha256": "6bd068e2d46ec4f95250e272ba0d57d983ba15421ed409274818c98fc3d76ee2"
+  },
+  {
+    "path": "nall/adaptive-array.hpp",
+    "git_blob_sha1": "9ca84e7c6cb6c655988a08dd409b3573e1ae5b0a",
+    "sha256": "6f148c0276e892e777e2b44a5df92b0f0f572b47e3a4f9d67437100629a0215d"
+  },
+  {
+    "path": "nall/algorithm.hpp",
+    "git_blob_sha1": "34565f11e2c36ab5b1c77f9bfe3a41d8585965a2",
+    "sha256": "3f5721dd742d9c2cbb86310d8815654e287a93e7a91fbd3ab4510c23696628d6"
+  },
+  {
+    "path": "nall/any.hpp",
+    "git_blob_sha1": "d7e789a9fab72075516f09da1b652e552c79a0ab",
+    "sha256": "422f19718ebb89f914c709a1dd7f52de23a1ab3185de03867cade22e1d922d6f"
+  },
+  {
+    "path": "nall/arguments.hpp",
+    "git_blob_sha1": "6fb706d13afc04459206fef6399ba867cad83a62",
+    "sha256": "ab5050ac2845fd2518cd0d83c43a43695160c91e7b939f4cdd49bfd9f42a2af2"
+  },
+  {
+    "path": "nall/arithmetic.hpp",
+    "git_blob_sha1": "388370f158d6a7bb5ff0a905c2f66a640f0df0d5",
+    "sha256": "83bee60bd0072991f012ba0d88a5472484bb3e769597ab4ce23c98b711ad5f3a"
+  },
+  {
+    "path": "nall/arithmetic/barrett.hpp",
+    "git_blob_sha1": "ffbaf7c5c9eba8f40c4d5808a713c3b905d514f2",
+    "sha256": "4be14b6182f9e33f56e143e80694fe07a59b39bd04ae8ecac4733f21afba3890"
+  },
+  {
+    "path": "nall/arithmetic/natural.hpp",
+    "git_blob_sha1": "cc1bd907ce67bf8c09e8a06fc3cf15503fcffc38",
+    "sha256": "1bdb885f0a7bfcc646a0b51058d8e11945ab6ef0a599e28b34475e719b50d0c1"
+  },
+  {
+    "path": "nall/arithmetic/unsigned.hpp",
+    "git_blob_sha1": "5ed7ecd66da0ad24c277b27e69553c012ec14a4b",
+    "sha256": "43b3b912683b1855c47ba404385fa612ef5e30055feeeae30a6813f09cc1c7cd"
+  },
+  {
+    "path": "nall/array-span.hpp",
+    "git_blob_sha1": "96c791d41b7ee5f1648fd464bab336fe832f255e",
+    "sha256": "27d4bbcd25680a753b06087a8fbafc515d03714eddcfbcd09a96a74eea44bf1e"
+  },
+  {
+    "path": "nall/array-view.hpp",
+    "git_blob_sha1": "1c990b02b31880240fec4aa6461dd6de79be044f",
+    "sha256": "58e2bffdf396bbaf5e944012340a941aff3632ad8524b4e0ed5ea88b4fa7c255"
+  },
+  {
+    "path": "nall/array.hpp",
+    "git_blob_sha1": "2d705337db5d395c8c3cdd0dd0ef0d79ecd200d7",
+    "sha256": "eb1a23c006a2dbd1df5e746558bf9b04a68edac3a3babf491755dccd493d3f0f"
+  },
+  {
+    "path": "nall/atoi.hpp",
+    "git_blob_sha1": "d6fba252cf135a4cd16b371ef2ea30b293362766",
+    "sha256": "0d604f3e926cc5612c67094b446535f3eecec8f477968e57f4f7c75e6c1067ad"
+  },
+  {
+    "path": "nall/beat/archive/container.hpp",
+    "git_blob_sha1": "bdfce1da88a596b3eb782f95a15b327f47290171",
+    "sha256": "002c3866823a4c67aa2d7e209b8acb8e0f69cc8b656753bdc6a53c47a873b708"
+  },
+  {
+    "path": "nall/beat/archive/create.hpp",
+    "git_blob_sha1": "7014e489057b4e63f6173203cee988068dadf13f",
+    "sha256": "69054ccb0e2585d67aa4ecee052490f0155ca30aa9f96f41755cd373187772cd"
+  },
+  {
+    "path": "nall/beat/archive/extract.hpp",
+    "git_blob_sha1": "41e4889139255a760399ab4e3d2fcdc8976689e3",
+    "sha256": "637920bfa617e8887f048cfff53111c92de423d414d56abef34b212efeb1fd4f"
+  },
+  {
+    "path": "nall/beat/archive/node.hpp",
+    "git_blob_sha1": "a8821ff71744f5dba1bd8e3eda14241b3c53854b",
+    "sha256": "201a5761b732131590393fbe52f9bac06eb96bf9305f74511f6f0642203360e7"
+  },
+  {
+    "path": "nall/beat/single/apply.hpp",
+    "git_blob_sha1": "cd81762ad9467c21293404e74745c0ff87a1d1f9",
+    "sha256": "4078e01c3248525675115faca79396bb341212aa1b532adc7e9738bf7a028765"
+  },
+  {
+    "path": "nall/beat/single/create.hpp",
+    "git_blob_sha1": "940bdfcfb82d04c5805b00c9eccc9ee71c45ac39",
+    "sha256": "fd3fc8e595ee2b80eaa74844143e77abc30c8bcb4a81fc6bf08dd5215ee9300d"
+  },
+  {
+    "path": "nall/bit.hpp",
+    "git_blob_sha1": "c56ea4a9dd81c4149c8ebba8e6d3bb64dbfc0c5a",
+    "sha256": "21c8085c7cab1b7c06bbc52bf315141783500509b3605049dbcd26af19b7883f"
+  },
+  {
+    "path": "nall/cd.hpp",
+    "git_blob_sha1": "9fca9abab7bc8ce12ab43f060b4feb4160eb2ade",
+    "sha256": "b41706265bbf5255385df44e5a6ce03a5ae27e2e999f2fbc0a6d00c8bf509f7b"
+  },
+  {
+    "path": "nall/cd/crc16.hpp",
+    "git_blob_sha1": "d0b34b1cd22e9a26d79d4c81e84ddb0912148ffb",
+    "sha256": "8ec14492fbfe406c40e0f30a1071c6bf27c7d95a58e748d4aa0db9bd5a453246"
+  },
+  {
+    "path": "nall/cd/edc.hpp",
+    "git_blob_sha1": "bcc645a57ca5175652a09906631315853ad67c11",
+    "sha256": "4db64d181d43b8cdf08e1bb6278acee1e253512aa2f4ed94c18d268dba67d473"
+  },
+  {
+    "path": "nall/cd/efm.hpp",
+    "git_blob_sha1": "ea4896a858495e760321e079352948a6e7c852c7",
+    "sha256": "d378ebc2c66ca6a00b76c0d085290605c05df0a29b885f638ee9aa9a5bdd8311"
+  },
+  {
+    "path": "nall/cd/rspc.hpp",
+    "git_blob_sha1": "4f776dd2cd6a5121cb41e9779a727a1b0096359f",
+    "sha256": "20de0129c96214753615f45fde07a9f878082d1b3f3a49725f43a04bc505dddc"
+  },
+  {
+    "path": "nall/cd/scrambler.hpp",
+    "git_blob_sha1": "cf7380e522c6c97d7382f5d6f14a460936850df9",
+    "sha256": "ef0359c7511047febe1e0ba15791fdae5bd6e5e2e6404a608481f4fe773a2b6d"
+  },
+  {
+    "path": "nall/cd/session.hpp",
+    "git_blob_sha1": "447592686b41291d8cf8da8e543f7612c662c986",
+    "sha256": "54f2c1d6d6db17b7dfda86cb68134c6092477a9429c161c052977950641e60d5"
+  },
+  {
+    "path": "nall/cd/sync.hpp",
+    "git_blob_sha1": "513db3557f92a57a2e9b74deab469efc77c90a23",
+    "sha256": "726946274181d3bcb1357dd3cb3b1f2edb8eb726808614c82476e7db9f6c23b9"
+  },
+  {
+    "path": "nall/chrono.hpp",
+    "git_blob_sha1": "b9c116220c603139aa79e6574b0be4b21fc00472",
+    "sha256": "087434d708e25f92244d28161a065a22b6e286b621f431a4a41180b96a52baeb"
+  },
+  {
+    "path": "nall/cipher/chacha20.hpp",
+    "git_blob_sha1": "66b71663ade4189bb8c06feeb21744d1049b6a53",
+    "sha256": "9bcec9a306d165b8d52f83d05579967240ee4bcefb6b5ce635b6d2f201acdf68"
+  },
+  {
+    "path": "nall/counting-sort.hpp",
+    "git_blob_sha1": "e4f7100e4daa82e755a5eb15294b8a9b481fdca0",
+    "sha256": "1559357ba06b62a87ad8887e539309ab887cbb8828286af87fb987715d663643"
+  },
+  {
+    "path": "nall/database/odbc.hpp",
+    "git_blob_sha1": "bd3cba17e97ad16f64b7e9763c32191e14666b52",
+    "sha256": "2e72a23a290253903878067716972452e038d971e2c0b95de85af1bac2a1880c"
+  },
+  {
+    "path": "nall/database/sqlite3.hpp",
+    "git_blob_sha1": "10ab87299b8b34bb44221dd5c14b7f848b466592",
+    "sha256": "250ddd011f6e24f1b56880e422a092cc3d8997ed1a58c35f45e939fc691b053b"
+  },
+  {
+    "path": "nall/decode/base.hpp",
+    "git_blob_sha1": "d20f1a5e4f88fca6aeaca95f9f70d71a18412811",
+    "sha256": "985f4a565219bea87085041f971ad94dd6c6399de4ebac4adf8b7a5092d10d2f"
+  },
+  {
+    "path": "nall/decode/base64.hpp",
+    "git_blob_sha1": "a613d346ca46c98254771996255b54bf3e51b869",
+    "sha256": "d2972679ed2c41b9996fe8131cc8d4d6a34e967f5216f019feeeb278b0d8586f"
+  },
+  {
+    "path": "nall/decode/bmp.hpp",
+    "git_blob_sha1": "8aa725a3f011f9af3ccee9d8bafad69fe1e58bd8",
+    "sha256": "8debd2ed2226558d808c1077c7d1626d8a8b672cc9bff733b73c8f61ab220205"
+  },
+  {
+    "path": "nall/decode/bwt.hpp",
+    "git_blob_sha1": "5aeb1f8cd2d1bcb58c5c69377d8cc18ba2754196",
+    "sha256": "0ee8480fb7579a0b70bf18d1063b050bd3b173813def35928c5aad7ee601e35f"
+  },
+  {
+    "path": "nall/decode/gzip.hpp",
+    "git_blob_sha1": "20f754cd766905229c7c22ff7d31d0facafcceec",
+    "sha256": "8de74e3f6edd6d3e4af916db3d73d5912030036975e292051007a8a5031bb7cb"
+  },
+  {
+    "path": "nall/decode/html.hpp",
+    "git_blob_sha1": "ccec3e8dea6ee217bc2128608d4453504da174b9",
+    "sha256": "8aba6cc2980834b9624bfa6e70f97c7b1cff22472a497ca4d409f0fe6d48a222"
+  },
+  {
+    "path": "nall/decode/huffman.hpp",
+    "git_blob_sha1": "cb8c3929d6bda366a7fda5944cb6690c73d2ce2e",
+    "sha256": "c1a159f27396457f72607bbf87a7b2e2c7dfb3b5c822eaaa8aa6aa57fcc8b9ee"
+  },
+  {
+    "path": "nall/decode/inflate.hpp",
+    "git_blob_sha1": "0f659b709ab84d41b55c814f7ddd79ec6613b0ac",
+    "sha256": "3c28b8f5b60bd1ddd525c4914a32ebbe58c8d8b491c82725a6229791132dcf77"
+  },
+  {
+    "path": "nall/decode/lzsa.hpp",
+    "git_blob_sha1": "a0e9c9c440bd2380171082e06c99332eacea5319",
+    "sha256": "4aa5fc4f443111e5bdc821ce609372692cb995d9fffb29a919f99a14eaa301f8"
+  },
+  {
+    "path": "nall/decode/mtf.hpp",
+    "git_blob_sha1": "d70e16834bcd0e03f155649b8f4d3e32d5afc387",
+    "sha256": "73adbad582e4712234424da485356958292a00b20ffcd5c4cd21286f31931b06"
+  },
+  {
+    "path": "nall/decode/png.hpp",
+    "git_blob_sha1": "f5c2eeda24753ed9cdf9e02980445e4c2750fbdc",
+    "sha256": "70ceb2df2c5ec886aa3abc3fe17b48dedcbb98a665620be4b348be28a110b1b9"
+  },
+  {
+    "path": "nall/decode/rle.hpp",
+    "git_blob_sha1": "198428b5cdbac45ce83a6ba27f11dd1e8f1e431b",
+    "sha256": "c79adaae6b21a4419c3c628a9a1cc5ce69694685126931a2e9894000d7a84c38"
+  },
+  {
+    "path": "nall/decode/url.hpp",
+    "git_blob_sha1": "56526c928e0257c017d958580e0ce1d44af81530",
+    "sha256": "5f2b378784ea18788c8b629fce083a1e142cf6f4ffe0af67691c86faca253ff5"
+  },
+  {
+    "path": "nall/decode/zip.hpp",
+    "git_blob_sha1": "316009dd93f15477f486bfb506fd50ff2422fe65",
+    "sha256": "3875118a044f3d7a3dde0cc10522c48ddd9025655265393c61f7390e903a1565"
+  },
+  {
+    "path": "nall/directory.hpp",
+    "git_blob_sha1": "17e50d6c1b9058e9ef5b0de779072b3ba409fa8c",
+    "sha256": "b70178a0cf5d5789b19931d44d592a5b9170ef10e1627975368af7ed46e07ac8"
+  },
+  {
+    "path": "nall/dl.hpp",
+    "git_blob_sha1": "8116d3492181400de97d24e4976aaffd06926e6f",
+    "sha256": "970d133de356fb3ebe7d94ac5d583858cd34e61e4d886af4b9d39d59258e2dc3"
+  },
+  {
+    "path": "nall/dsp/dsp.hpp",
+    "git_blob_sha1": "f8bf82e2b42a249d05fe0832c39de9763314f7f4",
+    "sha256": "51583a052fb9fc97996d175948d157a299e4ae47810b19150189496bf7a20584"
+  },
+  {
+    "path": "nall/dsp/iir/biquad.hpp",
+    "git_blob_sha1": "becd2c6e36cb7a694288630b3a6834afca1cc559",
+    "sha256": "d54adc56945fad891f4245dd6e7750e65117048aceb74229b043a2de0971499c"
+  },
+  {
+    "path": "nall/dsp/iir/dc-removal.hpp",
+    "git_blob_sha1": "3fdbf3a58b5a7e1a86654153c3e0ca6f7e929de7",
+    "sha256": "078f3bc8e457b8b8df2a2c0d98d3961dec5645fbfabcdaf08d3b2bc30f27b5e8"
+  },
+  {
+    "path": "nall/dsp/iir/one-pole.hpp",
+    "git_blob_sha1": "a2f6d980496d2130e87e677af884bdb2bb5770a0",
+    "sha256": "14c9ded0799e5bb1514366268f08d63323c43ea235d2fd33f277b3aac2164754"
+  },
+  {
+    "path": "nall/dsp/resampler/cubic.hpp",
+    "git_blob_sha1": "eaa4aafff63f5b093a3b1fd7cefcf849fd733fa0",
+    "sha256": "a26172c5cefd8f1be2c67cfdb9b6bb6357c5eeb06c04d39fc0a59253da75ae2b"
+  },
+  {
+    "path": "nall/elliptic-curve/curve25519.hpp",
+    "git_blob_sha1": "194efdd19e500cab2db35090f9cf1362f7af4eba",
+    "sha256": "9aa268e4399028737a15e8105f1620287641ee725903ca2a2f1e77aa1df8a7dd"
+  },
+  {
+    "path": "nall/elliptic-curve/ed25519.hpp",
+    "git_blob_sha1": "afce41b125eec74dd8c60182bc2cb6a28090fae1",
+    "sha256": "c085e0768ae3588a91473b607beff64e94cf3cd1d73df3495e3855e0e617d521"
+  },
+  {
+    "path": "nall/elliptic-curve/modulo25519-optimized.hpp",
+    "git_blob_sha1": "4d2ec01095ff6d8aa479996e16b020e2c42dc11b",
+    "sha256": "30c763360988bbb7a2281ff0224b26ba9099a7bda13b592e2de0f0d41fa07628"
+  },
+  {
+    "path": "nall/elliptic-curve/modulo25519-reference.hpp",
+    "git_blob_sha1": "f9eb485a9d572e7c71c5da5d7efc452ee14dfdac",
+    "sha256": "e05d66e4137311e05133e09d90061b2287362d27dd6c28e421f766d9c4761842"
+  },
+  {
+    "path": "nall/emulation/21fx.hpp",
+    "git_blob_sha1": "1625e74b95a493e44f76b869f29532d9ffd0c52d",
+    "sha256": "a6ec419e5be94319cc07b03a81def5ca3c192365f4378363ac85cbd003c630a9"
+  },
+  {
+    "path": "nall/encode/base.hpp",
+    "git_blob_sha1": "ac55486ee6ca70d0d733700e4eba618e1e3268e6",
+    "sha256": "ecd22c4b9041fdff65ee00003dbba15e4b917af1e681a8a614461b54fdc492e5"
+  },
+  {
+    "path": "nall/encode/base64.hpp",
+    "git_blob_sha1": "a1d518cf99228ea7c934a948d0d63e8ec70e18f8",
+    "sha256": "12928242050b6cb086d560057b74f000351bec89f6a8cd0d321f362fbaeb054d"
+  },
+  {
+    "path": "nall/encode/bmp.hpp",
+    "git_blob_sha1": "1ccc9304706d94846361d40922192348f699b1d9",
+    "sha256": "044bc38ba71361ad5b1599eeaa065124df9b27fb56aee324bd3bb5ee2909a7ed"
+  },
+  {
+    "path": "nall/encode/bwt.hpp",
+    "git_blob_sha1": "84e00d9c49adce22b82995d089d4657ee28a3634",
+    "sha256": "5dc17e34cf657a2f15b718809ff80fa06f501ccf60a5dccec5b7313d5ee41fef"
+  },
+  {
+    "path": "nall/encode/html.hpp",
+    "git_blob_sha1": "6e4fd04b1a8c5f2a18c5c50c060a8474ad124f87",
+    "sha256": "1a30ae4ae58aa1dcaaee2fb107286cb41fc0f675943f3f927a2f157dce6fdb48"
+  },
+  {
+    "path": "nall/encode/huffman.hpp",
+    "git_blob_sha1": "18aa25f1869f4037421731669a4bdf63ec088f5f",
+    "sha256": "3513db77e9df2dddc49579845dc4f24b027498f215007334daa0ab41d3492e9e"
+  },
+  {
+    "path": "nall/encode/lzsa.hpp",
+    "git_blob_sha1": "2ca59b6eaf608d9c2baafcb5509f03afcb607b91",
+    "sha256": "9f2d8ad88629d6a63c86997a763f939282d132f54c67c53a9f03a240363e46b3"
+  },
+  {
+    "path": "nall/encode/mtf.hpp",
+    "git_blob_sha1": "42f24b1958f05792e7c1ffde5adf091af24a6b04",
+    "sha256": "0cec4c07b1f5aa8a11453c085b0339899e8f25bab7a762f43c22f17f3e1aa0f2"
+  },
+  {
+    "path": "nall/encode/rle.hpp",
+    "git_blob_sha1": "00487d562a2c19f23f6bbeec7710e546aa91916a",
+    "sha256": "b28080e4ac223fc0bd3cbf80d435204c6acb3d196eff16f9b5272d331a7c105f"
+  },
+  {
+    "path": "nall/encode/url.hpp",
+    "git_blob_sha1": "1f422e5d22e6c1a884533904496af50f8f1aa0e2",
+    "sha256": "aa30e9e0280521ddd02abfecea2855907ad2fd577f161d8f8dac4f9b96ec35ff"
+  },
+  {
+    "path": "nall/encode/wav.hpp",
+    "git_blob_sha1": "1b42485576a052a0c0d5747b84555c544e266c09",
+    "sha256": "3ef79077f707375200d89570db6d489576d50b8442cff15b8b581189412a14c2"
+  },
+  {
+    "path": "nall/encode/zip.hpp",
+    "git_blob_sha1": "b98376d76c98853a0efce2ebeeb202091d7da70f",
+    "sha256": "03fc55e78b976545e113c63a0fd2ccb5cfad326a8139123a4f0f30af038ed7dd"
+  },
+  {
+    "path": "nall/endian.hpp",
+    "git_blob_sha1": "7a01b9a1b8ce1034e2327d686ae1ca2f2cf39eac",
+    "sha256": "c79bfb13c72042c2580ad65c5453159a35bc6abcaa9566dd6a357b4d391f59b6"
+  },
+  {
+    "path": "nall/file-buffer.hpp",
+    "git_blob_sha1": "6dcf905e1a59c0fdf105949d3035b09a0767df60",
+    "sha256": "4501b4128c5955a6a7b1cf2c19d97e3d417df5ac6a05ddc1e41091fe7b537023"
+  },
+  {
+    "path": "nall/file-map.hpp",
+    "git_blob_sha1": "647a823be6fc784e04cce431bab000375146feec",
+    "sha256": "9e574b09adb79dbcc5b7c80d0e3a84c10fbf84637f6fe3b1f7e084740554b1b1"
+  },
+  {
+    "path": "nall/file.hpp",
+    "git_blob_sha1": "fc4284e4468c88b0d1aa9f285e201506a451a4d0",
+    "sha256": "0a1bd3096bfd45c55ca07b4ae1acfa44aca35aed362bcbb57287cbfbb51fc9de"
+  },
+  {
+    "path": "nall/function.hpp",
+    "git_blob_sha1": "3b59e05c2fe1b212d4fd68e1010b7bd2c379bc8e",
+    "sha256": "b0ec7234b4ae9193a43b8bac7556bd46df3a7d01ce705b0491d2e5faf1137590"
+  },
+  {
+    "path": "nall/galois-field.hpp",
+    "git_blob_sha1": "38f226979f0888f6f823acef400e8d350a23372c",
+    "sha256": "cf0f41f988328c17994fed4e3352b6daf1368478773a158df87e5dc79237a96c"
+  },
+  {
+    "path": "nall/hash/crc16.hpp",
+    "git_blob_sha1": "8058a40bac1c5a9209df2fe02a11935be406a4b2",
+    "sha256": "96f380ca3e84b8e3ac5c405224808d8486e4ec978fd66a2ccad5306ced3fe284"
+  },
+  {
+    "path": "nall/hash/crc32.hpp",
+    "git_blob_sha1": "39318713d68da9c9251092bd9b706b99e11563e8",
+    "sha256": "d54a460cba75c8e05762f89c2dbb47ca026cbad8d56cc5d54a693bb3a8b13556"
+  },
+  {
+    "path": "nall/hash/crc64.hpp",
+    "git_blob_sha1": "7364b0d8dbf44ee87bb658afe874030919993bbc",
+    "sha256": "6e02f5c889b58d5489554edc87d41e9a11d910ae91e7dcc19b2e280031b1dcab"
+  },
+  {
+    "path": "nall/hash/hash.hpp",
+    "git_blob_sha1": "4565fe3d53d3ccdd78fc7beadbd5304cec3d784a",
+    "sha256": "f592a2707d1cc4f2d870cda43bef331e929aeb67ca86b209ecb2f62c8c050b5a"
+  },
+  {
+    "path": "nall/hash/sha224.hpp",
+    "git_blob_sha1": "6bcf7858adebba47b66ffd4f5edb75f343301b82",
+    "sha256": "ab08880536337f15d6118f3a1f925324d31c8594cd04c8c6de46db836183c97c"
+  },
+  {
+    "path": "nall/hash/sha256.hpp",
+    "git_blob_sha1": "27f42a0479398e86350cc56cf7da3b1288b279b3",
+    "sha256": "110a3d5edba55824a482838665fd5ac98d26c0b81499fabe7ace20c521544669"
+  },
+  {
+    "path": "nall/hash/sha384.hpp",
+    "git_blob_sha1": "09dbbdb18157d4618daf597af6202f2afc4c536e",
+    "sha256": "5bf1b417368ed19cd2c244d527a8d2f0a654f81ea1f7e3b10ca31feb48979135"
+  },
+  {
+    "path": "nall/hash/sha512.hpp",
+    "git_blob_sha1": "f76d2d52bdf0424fc818faeb252af4c1d3230132",
+    "sha256": "1d248bc8eca3e111dfe64d725d0d475b33ac26e845c691df5b1f1b92138e6ef8"
+  },
+  {
+    "path": "nall/hashset.hpp",
+    "git_blob_sha1": "6812eafc2d0b5a1c765329ba99731afd5155f323",
+    "sha256": "9c7b5259305b7e6cd80fcd0e26a18c5d6fda5c8a7257bee003193ccc60b8b01d"
+  },
+  {
+    "path": "nall/hid.hpp",
+    "git_blob_sha1": "e002c656ab34a0b2046c5afb84c92215fb2bc89f",
+    "sha256": "810054b3d5b0672f7ad469c5a8d8953a24b760ab91430b877293f8b5e9ebcaae"
+  },
+  {
+    "path": "nall/http/client.hpp",
+    "git_blob_sha1": "17a6a43f8048d0d9d2f74229e09fdafafdce75d7",
+    "sha256": "eb5b3ea8268e3ee39536e83febba31f981bc8bcdcf7045a10c8f2e014e7b11e4"
+  },
+  {
+    "path": "nall/http/message.hpp",
+    "git_blob_sha1": "e4c543d10a6b538b715304c9a7dd4d7728b8cc1b",
+    "sha256": "6cdccbd8dc1b63031c0f276c9d83db39ff004b5bd00698c56512d3e98ed87318"
+  },
+  {
+    "path": "nall/http/request.hpp",
+    "git_blob_sha1": "081c1c74041cb287c649a8376b716da0ab1dcbeb",
+    "sha256": "08fa7cb435c3035578fff4b996a2ccb82971ec09591d55e0ea03b89d641d4b2e"
+  },
+  {
+    "path": "nall/http/response.hpp",
+    "git_blob_sha1": "a55d8701a287757662faf0bb6477eb8c17a4dc5b",
+    "sha256": "69de0684e0ef9c5b0a3f8faea53537979c948bcd044415509862dc4f4ca82039"
+  },
+  {
+    "path": "nall/http/role.hpp",
+    "git_blob_sha1": "5a9abcf6d62d7ded1e946b9ba3d17add82643f30",
+    "sha256": "a8180ba02b8081166857924d8ed6bbae30c423363d121e5dd81295085619c040"
+  },
+  {
+    "path": "nall/http/server.hpp",
+    "git_blob_sha1": "3454ccf3663d2aad9c59e0b42400575041dafdfe",
+    "sha256": "2d5428217a4f2e9b68a86a18e9bf468673c1b2aad283ff987cf507f90f513b6b"
+  },
+  {
+    "path": "nall/image.hpp",
+    "git_blob_sha1": "3124e73e3b88afb85d366e52ccdada91a7fcf649",
+    "sha256": "cb08e696f0891e87b876e4727ce94fdc50dddfacfdbce4ece3e3a475359447a0"
+  },
+  {
+    "path": "nall/image/blend.hpp",
+    "git_blob_sha1": "298d6e173f338d976d28af848415a605c9c12a5b",
+    "sha256": "95f5cc8fef717bc8559b6ff42510cec01971b518d6fb39a382238dcf2e2bf902"
+  },
+  {
+    "path": "nall/image/core.hpp",
+    "git_blob_sha1": "c2fae6b98470bd37eb4e80b965f528a11ac94a89",
+    "sha256": "0a59d061bb9f834c78389081a886fa3e2094d641055ff7716870f4bf3c3d4d71"
+  },
+  {
+    "path": "nall/image/fill.hpp",
+    "git_blob_sha1": "8ff1f886134642ac26af7bbfc44552d7285f406a",
+    "sha256": "5dac29a08abf8f6e61380e4b9d3650eb314b7df08b1ce42c3cea6db4cb70d866"
+  },
+  {
+    "path": "nall/image/interpolation.hpp",
+    "git_blob_sha1": "c839f6cbe415d299ccecbfa75bad8cc82a6d5de4",
+    "sha256": "6c84c8a94ef3ed6765907a67d980b52eea26c8cf091b3b4b6ea6519a510f55a2"
+  },
+  {
+    "path": "nall/image/load.hpp",
+    "git_blob_sha1": "cf40f5ecb30715cbbe2e186a47bd28acf1934a44",
+    "sha256": "ed10c05e9eccf17106586730cce0256eacfa9cb4b3fd100bc26d3c989d8c0472"
+  },
+  {
+    "path": "nall/image/scale.hpp",
+    "git_blob_sha1": "3ea63d1fe08a86bc60c47733d5bbbf9cfd6e7e48",
+    "sha256": "9cf94933e918f2bc3dbb17476dd624d1f613af90929b5e59630f9d71bb720db0"
+  },
+  {
+    "path": "nall/image/static.hpp",
+    "git_blob_sha1": "7dc0d8429f26df1fc866095c1feafb6169dbc725",
+    "sha256": "5a49a3986169296e1af98e74265b1e15e7202983f97cf3e690f3b7c528267426"
+  },
+  {
+    "path": "nall/image/utility.hpp",
+    "git_blob_sha1": "7c0ddd45f209f7aace2e34b9cd283ffa7a2406ce",
+    "sha256": "83659d0406e4153a1f1fbbd169df85a09c346eff4163be95a52f523dde920bb7"
+  },
+  {
+    "path": "nall/induced-sort.hpp",
+    "git_blob_sha1": "c544a893530e5b35cdf67f55ac3273b7ed8dbef4",
+    "sha256": "964faf20f336d67d9cb6fad97b94fb1df026421c00bab74c42111ba6c2931618"
+  },
+  {
+    "path": "nall/inline-if.hpp",
+    "git_blob_sha1": "b7b7a86590b2b99524a3faa060ced50595f46d3e",
+    "sha256": "704cfef8eea687dabaab3865f280dc51f3e0d81752f27627a94bcc16764a5380"
+  },
+  {
+    "path": "nall/inode.hpp",
+    "git_blob_sha1": "0f740ae6258e4cef749522a3979a73b878dca9bb",
+    "sha256": "821c35dd15ecec0bcaf9d34e32b4c24b155565090a3ff0f3d841ff0870500fcf"
+  },
+  {
+    "path": "nall/instance.hpp",
+    "git_blob_sha1": "a3cbcedc217cdde8b46fc1c12b63125f792834b2",
+    "sha256": "3b1217498faef7344c84c9c6b2b88174a17d393665abbf0aa552135104b109c8"
+  },
+  {
+    "path": "nall/interpolation.hpp",
+    "git_blob_sha1": "007f2ec2064b63fc4327e1a0e7a8bca5d85b0274",
+    "sha256": "3e1495f166dd073adde20dbf7062ac4906195d90da93777b34a87e9d4e1ebba7"
+  },
+  {
+    "path": "nall/intrinsics.hpp",
+    "git_blob_sha1": "abe17c2d99a08021660cad7ae0c68f9bbe401ba8",
+    "sha256": "a09283e4b21a2b6b980036047cc3facbfb524a3f95d72970c583c89740d8aa77"
+  },
+  {
+    "path": "nall/iterator.hpp",
+    "git_blob_sha1": "6c2625e9e2010b028dc71288e4bc8d64f7c989c9",
+    "sha256": "72d8d4b3ff0680475eb0ab63633673da5bed624a1028a89972c1479a17681cf8"
+  },
+  {
+    "path": "nall/literals.hpp",
+    "git_blob_sha1": "304823be8201cd1006dbb8391266335e7b4a999e",
+    "sha256": "8a7d8f55c36125f34e6f2da0ae7d739f54d065e3f556ff58a95a458fdf50bafb"
+  },
+  {
+    "path": "nall/locale.hpp",
+    "git_blob_sha1": "6fb9f173e8896a4b682dbc952282866cbbcdaf50",
+    "sha256": "4dec79cdfad17bc28ce4ec5600324053b9cc6d9dcd72f9219ab77ee5e73a3509"
+  },
+  {
+    "path": "nall/location.hpp",
+    "git_blob_sha1": "7aeb8b07db85a5ffe2042e9ad62c9a7badbb0400",
+    "sha256": "359103ddba2288f023d5e27408cae499ffea8a1af44105052182407f37d6adc5"
+  },
+  {
+    "path": "nall/mac/poly1305.hpp",
+    "git_blob_sha1": "befbf46e7ca2ff670d26e460c648e8e948446545",
+    "sha256": "b7c74c65d50137d64dfbfef9d155ab050713cad27154f6ac7d209942085e8f2b"
+  },
+  {
+    "path": "nall/macos/guard.hpp",
+    "git_blob_sha1": "96cd4d6904056e9943e1a137230fb8a09b09804f",
+    "sha256": "eaddc2eccde07967de10d32e4c064e6164edb78b813a8c0982d187d83c802d76"
+  },
+  {
+    "path": "nall/main.hpp",
+    "git_blob_sha1": "24642b61c5da004009e7b101354add86af4bdeba",
+    "sha256": "32e250a6c3ab50a648901d1600c6e2705ae8f858a5238903162be3244d9f3892"
+  },
+  {
+    "path": "nall/map.hpp",
+    "git_blob_sha1": "58b1e11b861b3500132f4dccc6926a32fdb33e49",
+    "sha256": "a485eab04df4873cc60ff6d91889024db242a6c0b1fe935e27af9ee3f133030c"
+  },
+  {
+    "path": "nall/matrix-multiply.hpp",
+    "git_blob_sha1": "a82d8ea2cc21039f89c18d5ee5cf353929cee27d",
+    "sha256": "84c20c3fa00e735ce0332ec3df5ea2e8a2ad1dc224def90b51013295a4ee39a7"
+  },
+  {
+    "path": "nall/matrix.hpp",
+    "git_blob_sha1": "e266df6a630abd4f73a84c3b49698006a7d22f2b",
+    "sha256": "8a928fffe59d0f5807b96ab382a2f148f44a85a749d7234943d2e20e981bfee9"
+  },
+  {
+    "path": "nall/maybe.hpp",
+    "git_blob_sha1": "0c3ae522bb90c78ad0b24147c743d1800c6e4fcb",
+    "sha256": "44aac46c175daeb4f797294c2704754557b8ca7e5007bb5e3cd84b008cd04c5c"
+  },
+  {
+    "path": "nall/memory.hpp",
+    "git_blob_sha1": "9eba671ad5b043fcd36ac393321ebdb2dd561e48",
+    "sha256": "c8d536cac934c9788aab7d053495a1bf87d33cefb33078381d85a8ec4de83271"
+  },
+  {
+    "path": "nall/merge-sort.hpp",
+    "git_blob_sha1": "5c1175b8d7e555d39e48c0460072e51b3e955528",
+    "sha256": "0bacb4c66b03836e64b032ba26625f5a4813fee2253719941b8973427aacae56"
+  },
+  {
+    "path": "nall/nall.hpp",
+    "git_blob_sha1": "ec04866ed81e7447daf977b681d3f2d4a9f1cc3a",
+    "sha256": "5a02ffbe1f374e95b21333d43453413d5bd46f646477266a166f46b5660225b8"
+  },
+  {
+    "path": "nall/path.hpp",
+    "git_blob_sha1": "3353817b43c8f1fae2e43513630791bf2dc942c6",
+    "sha256": "89e97f2568a49835d0747db3b05f2d66090f572f8fc74a07dba8af708195de89"
+  },
+  {
+    "path": "nall/platform.hpp",
+    "git_blob_sha1": "bf8711c683b00adc85b5c06496463f68aa24bea0",
+    "sha256": "b0fc6018477d37d34108ded8325b5484ff7ba11ad2b90111d5a679fe6f8cac4b"
+  },
+  {
+    "path": "nall/pointer.hpp",
+    "git_blob_sha1": "0e96ddb09a58c06ecf65364bd6c641194b9b8ddd",
+    "sha256": "8c8558474ac5a499387f4b55e7119f232bec92893d6a2cbd8bb9c563a1eb6dbc"
+  },
+  {
+    "path": "nall/posix/service.hpp",
+    "git_blob_sha1": "623682c08310065bd4f07ba72e5b7785d61facd7",
+    "sha256": "c9879bfeef20e480e48f981e4d7dd0f42c4e4a2781db9b7ec46d5d5cba9eac61"
+  },
+  {
+    "path": "nall/posix/shared-memory.hpp",
+    "git_blob_sha1": "af66563ce5487fd6df5cb6d9d56b1c692dcbc3c3",
+    "sha256": "1f806094132f8e77004e491766aede905111c628cd9d96e2c689cdf651884391"
+  },
+  {
+    "path": "nall/primitives.hpp",
+    "git_blob_sha1": "fd81129eba5d2f2887b68ce99ae4352f9fca59f4",
+    "sha256": "25ecbab63f36e89cdefed8345a096b7b1c1408b8c60b8e1cdf920e7b85790af9"
+  },
+  {
+    "path": "nall/primitives/bit-field.hpp",
+    "git_blob_sha1": "0ee52fff5b940ef8970790927c5d0e8c0065018c",
+    "sha256": "c00fe515b321248d9e808cfcf6f04e37d0fe790b90de68dcb4911d78474c2881"
+  },
+  {
+    "path": "nall/primitives/bit-range.hpp",
+    "git_blob_sha1": "7d8112e2d7bcd92162d1fbeca495a293fe46a31a",
+    "sha256": "4bf019e32905cef3936d9153aaad296139f586ed63434f44adbb06552e1dd0d3"
+  },
+  {
+    "path": "nall/primitives/boolean.hpp",
+    "git_blob_sha1": "0426a3700c58fa21538290ba42f1dd8ddc466e22",
+    "sha256": "0169de2466773a88ed5505e0d135eb43d696ed7cb88de61522624279cfca9da4"
+  },
+  {
+    "path": "nall/primitives/integer.hpp",
+    "git_blob_sha1": "92e6e89e48b9b16d759f7d94fb3f8d34b9937122",
+    "sha256": "b1adfe05f6a67b1c6a0453f6109ac9304f3d06c43fd6827d914922f60ab018d6"
+  },
+  {
+    "path": "nall/primitives/literals.hpp",
+    "git_blob_sha1": "0e8523387659d4cfdde955d99b6713108a8d4d91",
+    "sha256": "0df67c52efa58f87ff75d1663d5f25fd0b50f941e507425ccb02e303ccc01fec"
+  },
+  {
+    "path": "nall/primitives/natural.hpp",
+    "git_blob_sha1": "7bf3237d389635dd117a15674192b033da37b964",
+    "sha256": "a70e2c2f295140dc89821b9f3305366bc5953eb58a89c408cf77277571153763"
+  },
+  {
+    "path": "nall/primitives/real.hpp",
+    "git_blob_sha1": "0145363aa221ee64c708230e143ad463ef6e4050",
+    "sha256": "9535d5ba449619b7a9b4c117598f8b023c53fc8c1eb3ca05a10e4f0bfc78aba2"
+  },
+  {
+    "path": "nall/primitives/types.hpp",
+    "git_blob_sha1": "74ca6a6ab3f4ded2a3be37a9c555366bcb82f039",
+    "sha256": "a11602c55925c69a1eb37e4cf508c176fec01896b434daebc4df2bb79b608b42"
+  },
+  {
+    "path": "nall/property.hpp",
+    "git_blob_sha1": "00dd7c7f177cb0a436d79646d8ec8f17079de10f",
+    "sha256": "dfbe7bc68b1d01e4316e2807be9702507608cf330c68dd68e400cbde3c4d8905"
+  },
+  {
+    "path": "nall/queue.hpp",
+    "git_blob_sha1": "062eda77b580a43c3250efb9514628ecfc88ea19",
+    "sha256": "75b080c360fec84389237607c091f0cb0bfd39ec85d73508aaf2892c79183cf6"
+  },
+  {
+    "path": "nall/random.hpp",
+    "git_blob_sha1": "5b7b3c2c1e5f074c7792073afed4ce2ddb47d674",
+    "sha256": "8e66b137b1743248e6ec8eb6840a2f4bafe60aa2a28e536d9aa9e2867341f634"
+  },
+  {
+    "path": "nall/range.hpp",
+    "git_blob_sha1": "891f5ecad15ecf59b0397396c95e7003e4de50c1",
+    "sha256": "98acda788a13fa968ea55ae0df2b4a1ffc28a4f2fda79f3e127c6131655cd76e"
+  },
+  {
+    "path": "nall/reed-solomon.hpp",
+    "git_blob_sha1": "d04bb6612325a0210465d7b1e7c7ed7c23def7d2",
+    "sha256": "cad8e9b1165438d2b1658818c0276185015b3e45059b2bea082a146755a4d5c6"
+  },
+  {
+    "path": "nall/run.hpp",
+    "git_blob_sha1": "14f92ec49046f6cf3536da6cb8902580c30c31ee",
+    "sha256": "521bdaafd76cfee2693af6b2634b3f6bdf7ea61751b8b0d6c37519333906602e"
+  },
+  {
+    "path": "nall/serial.hpp",
+    "git_blob_sha1": "671e8ffe6a01a206a12a45ff6a25d8657596ef0c",
+    "sha256": "101c80be84970fbe968e4ba199dcc4874738950664f36c42b2fe5441d62a2e22"
+  },
+  {
+    "path": "nall/serializer.hpp",
+    "git_blob_sha1": "88ab2c32a88827324d755f643d30658823ddd20d",
+    "sha256": "f9c3b06389f511fc610f89ab1a4cba9c01580f7398bc8a7a9fd69265df7e5edc"
+  },
+  {
+    "path": "nall/service.hpp",
+    "git_blob_sha1": "3d3c902499c1132f133ec75a54871216278d81ff",
+    "sha256": "dac3090d5cf095c5ca351e7e0ec52e4b30f948f3acac3cbfeb45fb920fc01ad9"
+  },
+  {
+    "path": "nall/set.hpp",
+    "git_blob_sha1": "733bf84348f2f6e7991d98c588fc26c737fa4ec5",
+    "sha256": "2361caaa75eca579c90163673d83abfc814b6dd712e62d36668ac8f4d607d512"
+  },
+  {
+    "path": "nall/shared-memory.hpp",
+    "git_blob_sha1": "9d40bca6a6ddc172372794b117a1161ba4d984e0",
+    "sha256": "f0cddf54e392298d79a1d75de2b7bb124edb2d9a3c33862a58595de749570384"
+  },
+  {
+    "path": "nall/shared-pointer.hpp",
+    "git_blob_sha1": "e5755c13ab323268ca69cd84caa3eb6743b090bb",
+    "sha256": "5cefeb5d43b57a5ea5d675d318cd1910c49487dfba30238cf00e9d378c826eff"
+  },
+  {
+    "path": "nall/simd.hpp",
+    "git_blob_sha1": "b413ee80b8b49d087fd420fc0134794178804506",
+    "sha256": "9e580757ad9098889f38278b69c61810a44c99d5e2a37a92c6eded360be70653"
+  },
+  {
+    "path": "nall/smtp.hpp",
+    "git_blob_sha1": "6bad4135c3ff9e995d89c0821f497e79eb65376c",
+    "sha256": "7c207d66b7c3ac3ab92085ad66c4ba99bf3b845e6dcdb026c28a209aa6fd04e2"
+  },
+  {
+    "path": "nall/stdint.hpp",
+    "git_blob_sha1": "9b36a6cc7c69f85dac1db311f79e7593c2281a3b",
+    "sha256": "16d4187607cf531dcb7b2a9b4bc91bd4060b5f42b4e293fb46ce72f4487d37a7"
+  },
+  {
+    "path": "nall/string.hpp",
+    "git_blob_sha1": "8a83798792936298c2eb3cb852d0858d2bed6d11",
+    "sha256": "14e9a5394ec6dee5185fc726f24cc76e0859c1589057cf3cd7843354b7221253"
+  },
+  {
+    "path": "nall/string/allocator/adaptive.hpp",
+    "git_blob_sha1": "174a72d96a1c33face363653e355f0557b000a2d",
+    "sha256": "29332408f4ff99d8f735624ca6a3ec00099ce18283d3afe640311b08cdd517fc"
+  },
+  {
+    "path": "nall/string/allocator/copy-on-write.hpp",
+    "git_blob_sha1": "c1a19ae5e9c3f3b989e4700e21d628c6b46be642",
+    "sha256": "6d113578c9b02e3b8c1fffe625f3da4501749db02ec320829cc290a8e6e002b6"
+  },
+  {
+    "path": "nall/string/allocator/small-string-optimization.hpp",
+    "git_blob_sha1": "39aad4e762f5a347c632a18c0d53f8e4b27b306e",
+    "sha256": "62ed9a2056e1ba1b42a0dc199b9ddec904ab72f098f35586631e11e390ac8bc7"
+  },
+  {
+    "path": "nall/string/allocator/vector.hpp",
+    "git_blob_sha1": "ad11316260521e8598cdc2e53e30214d9663fbfb",
+    "sha256": "25fd946740defc0b408dfa745d180acaad55788ce05572f9118b8f631e9f22f9"
+  },
+  {
+    "path": "nall/string/atoi.hpp",
+    "git_blob_sha1": "11dafbc9e58eba090e62fc71b6d3d6e63bbf9dc0",
+    "sha256": "267090ea9cfa1175cdd2b50fc4210808f21f4cb666ccde129c610d28b4bbd2a1"
+  },
+  {
+    "path": "nall/string/cast.hpp",
+    "git_blob_sha1": "1f456ec67dfdb4fb24f5de1cc38b844491774ad8",
+    "sha256": "75c65714045b5c2483df4d6accd17f0848254bccf252102ab5298a53d94a2449"
+  },
+  {
+    "path": "nall/string/compare.hpp",
+    "git_blob_sha1": "08479ba26362801f6c4641f89578bfe416dcb3f2",
+    "sha256": "64d308f2141f2a898b3ed6c314d50eba30d6f7805bc8450639645e7a4e02a265"
+  },
+  {
+    "path": "nall/string/convert.hpp",
+    "git_blob_sha1": "4c7d4abf1819fbcf2191d27dd55a5d682fcb2bdc",
+    "sha256": "1b497657d91dffdef76992a1d0e89fb3118767c220db31bbd5a840123669b6c0"
+  },
+  {
+    "path": "nall/string/core.hpp",
+    "git_blob_sha1": "9c5074d98401ce365e39b70f87b05a3b9a046cfb",
+    "sha256": "2c466a6b5ebbf9155f1ecffd3fb28302a726a4cd29814d04a998310f0172bde0"
+  },
+  {
+    "path": "nall/string/eval/evaluator.hpp",
+    "git_blob_sha1": "cecffd404805f6745e33123fcbbd3ff9da92a921",
+    "sha256": "f0eecc4f8a7d0edac4de7022840ab5493d4795519fbe2e032d74e9d0f4fbe466"
+  },
+  {
+    "path": "nall/string/eval/literal.hpp",
+    "git_blob_sha1": "4c106fcf70833b4ad9beb82c4e0e66750f9e915f",
+    "sha256": "48b89e5c73726a356ee0f57a0a2221b43228f2e06afa4f14ea9e45b69ad70583"
+  },
+  {
+    "path": "nall/string/eval/node.hpp",
+    "git_blob_sha1": "d02a928e9edbffd16bdae8aeb7a0aa91770c1c6a",
+    "sha256": "bd242d9381426daf1408d5f47f51f408bcbfb561b045fb267048aa1592fb23a9"
+  },
+  {
+    "path": "nall/string/eval/parser.hpp",
+    "git_blob_sha1": "f736d228b956bcbcc6b5fee1065c4ad813f5965a",
+    "sha256": "42027519c2a389298f5f2a5b7e63e73c4318a00d0ad484c8d8b1af9d39dee9e3"
+  },
+  {
+    "path": "nall/string/find.hpp",
+    "git_blob_sha1": "c9c44421792aff99908d0da276712c18a4ccc0a2",
+    "sha256": "81bb406b26583e4ef9c484f5c90edf11e6ddb60b9f80ec4b09b8c27ee4ee9947"
+  },
+  {
+    "path": "nall/string/format.hpp",
+    "git_blob_sha1": "7af01ed01f7caaf44b4c8186bfa391641c936386",
+    "sha256": "511ce0a8f70e82a40af010302ef963e1e2990b77f8c48865d8800b7c483797ba"
+  },
+  {
+    "path": "nall/string/markup/bml.hpp",
+    "git_blob_sha1": "3bf05ddf68d5a52356005cde31e4d5bba8803ffb",
+    "sha256": "f7a570fe500b24663adf136167d838dba4a67799addfca805b419f09cf18048a"
+  },
+  {
+    "path": "nall/string/markup/find.hpp",
+    "git_blob_sha1": "0901b0d19ee5ec2a204569f8e45946f0b2882e85",
+    "sha256": "716e364a65029f88ec59d7b504687b4d479f571c6dfd1f3b83f8fddefad56dfd"
+  },
+  {
+    "path": "nall/string/markup/node.hpp",
+    "git_blob_sha1": "528d0a0389d5a3ead669bf8969e9b87055f0dcc3",
+    "sha256": "3647754c1b837e8d41fafd1488938dd7eb2069dc58ab4842393df99e6894772b"
+  },
+  {
+    "path": "nall/string/markup/xml.hpp",
+    "git_blob_sha1": "27109101df5f8b8d52e9984a47020b7a9663429a",
+    "sha256": "b0b3e3ee2dc9f64432123c6a0ce1de8b1d8332bf20e8906309fcb809cd11bfde"
+  },
+  {
+    "path": "nall/string/match.hpp",
+    "git_blob_sha1": "c1f79695a5c5d85c670894953aaac19b223b3f78",
+    "sha256": "de01e9ade6c783eb870d152596525403dc9a2d6ed7416de8406f195fb12f700d"
+  },
+  {
+    "path": "nall/string/pascal.hpp",
+    "git_blob_sha1": "cadfe7678203d75833a841c29663e6ac1ba1ee52",
+    "sha256": "f1643d539c6781bb60872d221a9798b0853344eada866667e7882110ce205814"
+  },
+  {
+    "path": "nall/string/replace.hpp",
+    "git_blob_sha1": "d8143a15fc968e5f9d8147e76d084bfbb506595b",
+    "sha256": "5883b843f51258a9a2732526e07b0c806914637ce96147a873684638b0f6c8a5"
+  },
+  {
+    "path": "nall/string/split.hpp",
+    "git_blob_sha1": "0ceba68b9a9212c13faa5c0c660d8266ed53f7db",
+    "sha256": "dd0518803946225ab08567e108bfebd385b81a2c8ced9e2d0144c651814c3e4c"
+  },
+  {
+    "path": "nall/string/transform/cml.hpp",
+    "git_blob_sha1": "1e3cf803c880de9bd2c29afd37420d79c219cc80",
+    "sha256": "462754daebc061933060beb43f221a878d867a19cced78b9df9f86ef5f26dcf2"
+  },
+  {
+    "path": "nall/string/transform/dml.hpp",
+    "git_blob_sha1": "d5061355a86caf490e50130e7b00794099560c05",
+    "sha256": "49b4067de31189e5b7e3c7f1aa793bc3fd6aa5e4940602d7a303be606114720b"
+  },
+  {
+    "path": "nall/string/trim.hpp",
+    "git_blob_sha1": "17823a7da72d3255ddd43a131e0b3cb9fd30b766",
+    "sha256": "11127750f36727eacfaa17c7c97100c4590ce5a600d9ce1558c536ed54c6dbad"
+  },
+  {
+    "path": "nall/string/utf8.hpp",
+    "git_blob_sha1": "5b04bec678a7c03d3846030ce7d716e2eeb79af1",
+    "sha256": "5fe42e19eafcfd6608524190dffea2fd7bc3e99b4ff5b637de194a099ebc1c23"
+  },
+  {
+    "path": "nall/string/utility.hpp",
+    "git_blob_sha1": "4f11fd54514beeee5f8e9e34aa4b9bb8496bdb86",
+    "sha256": "0aafb5550b749caf0588825c33844644a22c257eaf281ab84158cbcb61ab4799"
+  },
+  {
+    "path": "nall/string/vector.hpp",
+    "git_blob_sha1": "31f206359e9e06abe981b697da29ad2556c0d03c",
+    "sha256": "81ae2c6ffb44e16a1010c15cd75c66b963d9750b8e4fc2f0caa9fac794da3d04"
+  },
+  {
+    "path": "nall/string/view.hpp",
+    "git_blob_sha1": "fe56b9a9a4a65ac67ae98bab392473046b72d04e",
+    "sha256": "01ebf687f7c4f37383c76f1481b750943acb15d5e7301d5017588338fa723494"
+  },
+  {
+    "path": "nall/suffix-array.hpp",
+    "git_blob_sha1": "4cc33ea42a6a20cc47ae10d0e0ca336add115f94",
+    "sha256": "a4e75959c108d7fd57c1eceee850cf4c972db0930283c7154cc19675f46a04d4"
+  },
+  {
+    "path": "nall/terminal.hpp",
+    "git_blob_sha1": "9004163914ee2f30bb1c6f8654544085ad8e9f36",
+    "sha256": "075f5ce7197d5ef048ae9a1162dbfddade0096613fb7b3797bdc677776b7de7d"
+  },
+  {
+    "path": "nall/thread.hpp",
+    "git_blob_sha1": "fd33e2d5beacc54579d65a864e78aeab0a71dcbb",
+    "sha256": "706032c5ad6fc702e204923c24ded598d40d811dd27ef0c373b493904d854429"
+  },
+  {
+    "path": "nall/traits.hpp",
+    "git_blob_sha1": "be220fafcbee2173268689662f3df0620f344f6b",
+    "sha256": "3315ec7c43e991240e36f14237b07f1a1a30e34b55e3010491fdd5452c50332d"
+  },
+  {
+    "path": "nall/unique-pointer.hpp",
+    "git_blob_sha1": "bd91843cd94061098ed6f7751457c4a8c1cf7041",
+    "sha256": "594698308ad8f914bae52d3cfc57233623b3ee3992df04300f47aca8b22de811"
+  },
+  {
+    "path": "nall/utility.hpp",
+    "git_blob_sha1": "717da4e3473947e00c7cdd3d719c25741c60ad18",
+    "sha256": "08e291a75a2d98ca7d4a83f400f0e40c263eac8504aa980a0c974d075c5fd555"
+  },
+  {
+    "path": "nall/variant.hpp",
+    "git_blob_sha1": "b08e3359de6a061ce8238b68667d250ae191529b",
+    "sha256": "dea508b5a8b756dad97a21bd742a809c705e5ac1bd9b2a1a8872c8c8d3a5a250"
+  },
+  {
+    "path": "nall/varint.hpp",
+    "git_blob_sha1": "ee18a03678609253c88f7f0a11a7c3e23c11c56c",
+    "sha256": "a92b0554a9d23e071c88a96b235e5acdaaffb1943246dfc46034e1f1d00ad7ae"
+  },
+  {
+    "path": "nall/vector.hpp",
+    "git_blob_sha1": "3662a768735f08bd37238d40638a743a991c044b",
+    "sha256": "933b6aa28eb31e9d05cc5b3f2256f14abbe79e3203db218a1c0af8ec00d62a21"
+  },
+  {
+    "path": "nall/vector/access.hpp",
+    "git_blob_sha1": "62f44fb0dfcf0010a6f4622bc46689490f6b92b3",
+    "sha256": "b3e5586166e4e5d21b11b5a02fdb38199522d84ec30481e1c459c55ded75ec5c"
+  },
+  {
+    "path": "nall/vector/assign.hpp",
+    "git_blob_sha1": "2d66149c2701fe7b8bbba523c61f6e0d48704b9f",
+    "sha256": "a4ca3338ab648e55e0bde2bb18e1c8b641e10dae130e00b468504b5d478ac06a"
+  },
+  {
+    "path": "nall/vector/compare.hpp",
+    "git_blob_sha1": "e2ef4b7b2f6c94bb32426815e582bed295310d32",
+    "sha256": "88a5602a7235602fdf6d4dff7bfd1b949c36ba4f354f712c574c6b88d258287f"
+  },
+  {
+    "path": "nall/vector/core.hpp",
+    "git_blob_sha1": "a332928ea6d6ba7ffd6e8755fd92854f834b2e98",
+    "sha256": "d5fe247f83fedeb96128f6eadaaa3c5a63784128a30c03013b49e3e1922fbbca"
+  },
+  {
+    "path": "nall/vector/iterator.hpp",
+    "git_blob_sha1": "67afb01a76ddcd097868fb8e3b224a175f53a0f2",
+    "sha256": "df4603fc1b6e0e719b5e25de6d9b0479cf5015805ddf7d566d4eee9cc0363f7a"
+  },
+  {
+    "path": "nall/vector/memory.hpp",
+    "git_blob_sha1": "863d406c09c6debd932103d320fb610a77591fef",
+    "sha256": "66eff51db78d2958f67611e20c8348502234d000d07ce622c277c54cb5886e0c"
+  },
+  {
+    "path": "nall/vector/modify.hpp",
+    "git_blob_sha1": "3386125ef64c4419b62b92bd3fc171a7c969ad4a",
+    "sha256": "8f6fe1eb45db8fef978720ed165e7d656c05927349e83a4d3e98e2c3b5e051f2"
+  },
+  {
+    "path": "nall/vector/specialization/uint8_t.hpp",
+    "git_blob_sha1": "8ec5cadb8bf5537cd9302de8e570f198545c48af",
+    "sha256": "5c6ce720a0f721f6f56dd505d98eaa4e9d241a7280cfc60f8fc1b4bc10080ba9"
+  },
+  {
+    "path": "nall/vector/utility.hpp",
+    "git_blob_sha1": "635f52ee35d63222b3446cb7246f4128fa9ffb09",
+    "sha256": "b1950808afc7d95e3b0718cb80e0a85936bfea55c68d3808a6803feea594ad8f"
+  },
+  {
+    "path": "nall/vfs.hpp",
+    "git_blob_sha1": "80396785dd2e0db21277157d82b9424635e9429c",
+    "sha256": "a84df76052741f9d0e9ec7dd9c52768889263c8735a338bade8e2f6e64e22743"
+  },
+  {
+    "path": "nall/vfs/fs/file.hpp",
+    "git_blob_sha1": "bcac705c0b046538136138de50cb1454c06359c6",
+    "sha256": "ada4dbf6fdf3e1e018d9f1de127b9cea6d986b766e0958765466c6ed5a38c806"
+  },
+  {
+    "path": "nall/vfs/memory/file.hpp",
+    "git_blob_sha1": "e5af5805630e2215ec9b64c52474caa4a9764dd9",
+    "sha256": "bdf1bf08946036a4ec631b099e5ff69cedffd3b3d1621e5d66d01a651d6f4a86"
+  },
+  {
+    "path": "nall/vfs/vfs.hpp",
+    "git_blob_sha1": "56488be0d705a2b0d2532d088565eb9f911c70c1",
+    "sha256": "1ef65a0a8b805ce0221eb27320716d32824b696682f38ac406e878659e82fcdd"
+  },
+  {
+    "path": "nall/view.hpp",
+    "git_blob_sha1": "ce874ce49b1d1ac84880a1ac9360ac0cf197ca23",
+    "sha256": "883d0ecd0410bc7b711b25d8269e18ec481bd63084df6fb4445523d42d877440"
+  },
+  {
+    "path": "nall/windows/detour.hpp",
+    "git_blob_sha1": "d4f304cd0ac241710644fa539b231142f86d5842",
+    "sha256": "10dc489f4a3d0059601a7b1859e5806b58138587063fd49d7ef100c79d5008c0"
+  },
+  {
+    "path": "nall/windows/guard.hpp",
+    "git_blob_sha1": "66e2fa86a06d3cd46523ad052120de78bb8172b0",
+    "sha256": "67460d53437a1c764f11723e7c7d98ee49ae38f95e414986cd8f6745b0baba12"
+  },
+  {
+    "path": "nall/windows/guid.hpp",
+    "git_blob_sha1": "314683d4908913b91f4c7f514adcce057624a58a",
+    "sha256": "5e81c915d9555bd6b42c4f2354639ff257ce21bcc2fa1fde70a65c8e8d205a31"
+  },
+  {
+    "path": "nall/windows/launcher.hpp",
+    "git_blob_sha1": "1ae13c3dd86eaa2b57f437acc9d86c52c235b74b",
+    "sha256": "20d459c06a53e18730180d3a945e2ed0fb717de0325be59150b9851bda6b21db"
+  },
+  {
+    "path": "nall/windows/registry.hpp",
+    "git_blob_sha1": "09e1b96fc825f15175ea4e9d653ed03e07590031",
+    "sha256": "cd3e6713e461e7d9360b1d223836bab04f394948d16f14d9672d332f46ecd236"
+  },
+  {
+    "path": "nall/windows/service.hpp",
+    "git_blob_sha1": "fa5d87f9f5a89c0f1b4a9efc6acf76803cc8e2ce",
+    "sha256": "71bd7c5287f0d96685fa9b7463e53a5c5d3c915b5be59a434e631c1f3c317fcd"
+  },
+  {
+    "path": "nall/windows/shared-memory.hpp",
+    "git_blob_sha1": "aa74a70ab80d2f25c3ff11a77a2fb2dcbf5b9ebd",
+    "sha256": "8b3eb3d3d9a8b82749886fce5408847816e47e52c17519a1663f8c00762b759a"
+  },
+  {
+    "path": "nall/windows/utf8.hpp",
+    "git_blob_sha1": "98d98fefead46b994881095c8b0756b3a1e13c48",
+    "sha256": "75bb2ea8146aa651a8e85a22ad843a260aa585bdebc96b83c26e5389a6d26f5d"
+  },
+  {
+    "path": "nall/xorg/clipboard.hpp",
+    "git_blob_sha1": "09f06fd98a7fc014d05870f11387f9de50397061",
+    "sha256": "63278319c6afa1e6bf30a50dc4e80f198a02f35a72ed007514c7ebfb755a2259"
+  },
+  {
+    "path": "nall/xorg/guard.hpp",
+    "git_blob_sha1": "2ff49b7501863e0ea7885e238a8512a84b52954a",
+    "sha256": "5ea61f9b0cccdf58844f0cece29b748b3101c031ac3493521f3e844198c13d2f"
+  },
+  {
+    "path": "nall/xorg/xorg.hpp",
+    "git_blob_sha1": "b93eef05612784bd5a3f839818be6c048ef15c90",
+    "sha256": "60c898034bc64a8168138b637302de27a859608d2d278716dc330459137146d6"
+  }
+]

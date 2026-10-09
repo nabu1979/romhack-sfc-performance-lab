@@ -1,0 +1,47 @@
+--- a/bsnes/sfc/cpu/cpu.hpp
++++ b/bsnes/sfc/cpu/cpu.hpp
+@@ -3,6 +3,8 @@
+   inline auto pio() const -> uint8 { return io.pio; }
+   inline auto refresh() const -> bool { return status.dramRefresh == 1; }
+   inline auto synchronizing() const -> bool override { return scheduler.synchronizing(); }
++
++  auto researchMasterCycles() const -> uint { return counter.cpu; }
+ 
+   //cpu.cpp
+   auto synchronizeSMP() -> void;
+--- a/bsnes/sfc/coprocessor/sa1/sa1.hpp
++++ b/bsnes/sfc/coprocessor/sa1/sa1.hpp
+@@ -2,6 +2,9 @@
+ 
+ struct SA1 : Processor::WDC65816, Thread {
+   inline auto synchronizing() const -> bool override { return scheduler.synchronizing(); }
++
++  static bool researchEnabled;
++  uint64 researchCycles = 0, researchStart = 0, researchEnd = 0;
+ 
+   //sa1.cpp
+   auto synchronizeCPU() -> void;
+--- a/bsnes/sfc/coprocessor/sa1/sa1.cpp
++++ b/bsnes/sfc/coprocessor/sa1/sa1.cpp
+@@ -85,7 +85,10 @@
+   return status.interruptPending;
+ }
+ 
++bool SA1::researchEnabled = true;
++
+ auto SA1::step() -> void {
++  if(researchEnabled) researchCycles += 2;
+   clock += (uint64_t)cpu.frequency << 1;
+   synchronizeCPU();
+ 
+--- a/bsnes/sfc/coprocessor/sa1/io.cpp
++++ b/bsnes/sfc/coprocessor/sa1/io.cpp
+@@ -250,6 +250,8 @@
+ 
+   //(SCNT) S-CPU control
+   case 0x2209: {
++    if(researchEnabled && data == 1) researchStart = researchCycles;
++    if(researchEnabled && data == 0x80) researchEnd = researchCycles;
+     mmio.cpu_irq  = (data & 0x80);
+     mmio.cpu_ivsw = (data & 0x40);
+     mmio.cpu_nvsw = (data & 0x10);

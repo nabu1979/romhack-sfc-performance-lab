@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "sfc-bsnes-20261009/research/test_fixtures.py"
+  ],
+  "wall_seconds": 0.1703063060003842,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 13440,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}

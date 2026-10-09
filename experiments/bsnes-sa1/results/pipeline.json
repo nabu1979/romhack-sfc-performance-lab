@@ -1,0 +1,634 @@
+[
+  {
+    "name": "pipeline-direct-rom",
+    "sa1_code": "rom",
+    "iram_staging": false,
+    "input_bytes": 576,
+    "return_bytes": 544,
+    "game_computation": "absent",
+    "initial_code_placement_cost": "excluded; preloaded synthetic code",
+    "handoff_mc": 10530,
+    "hypothetical_2x_budget_remainder_mc": 3157,
+    "payload_source_guards_pass": true,
+    "A_off_A_state_pass": true,
+    "rom_sha256": "d330568bfc981547b68e2952b640269f2af39a3777dad70892917caf1ea64bda",
+    "variants": [
+      {
+        "variant": "on1",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              11294
+            ],
+            [
+              255,
+              11340
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 6188,
+          "sa1_end": 6200
+        },
+        "handoff_mc": 10530,
+        "memory_sha256": "1ac52342d28caa789cfab899c0d4ac043def7277e6c1d791dc92237ad859fb8f",
+        "state_sha256": "37ff9b461dc840071d24f08e8440e24897165f66c5b0baefcb402eb41256af36",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-direct-rom.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-direct-rom-verified-on1.bin",
+            "pipeline-rom"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5335798730002352,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147064,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              11294
+            ],
+            [
+              255,
+              11340
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "handoff_mc": 10530,
+        "memory_sha256": "1ac52342d28caa789cfab899c0d4ac043def7277e6c1d791dc92237ad859fb8f",
+        "state_sha256": "37ff9b461dc840071d24f08e8440e24897165f66c5b0baefcb402eb41256af36",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-direct-rom.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-direct-rom-verified-off.bin",
+            "pipeline-rom",
+            "observer-off"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5281659600000239,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147088,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              11294
+            ],
+            [
+              255,
+              11340
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 6188,
+          "sa1_end": 6200
+        },
+        "handoff_mc": 10530,
+        "memory_sha256": "1ac52342d28caa789cfab899c0d4ac043def7277e6c1d791dc92237ad859fb8f",
+        "state_sha256": "37ff9b461dc840071d24f08e8440e24897165f66c5b0baefcb402eb41256af36",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-direct-rom.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-direct-rom-verified-on2.bin",
+            "pipeline-rom"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5916511780001201,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147088,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "pipeline-direct-iram",
+    "sa1_code": "iram",
+    "iram_staging": false,
+    "input_bytes": 576,
+    "return_bytes": 544,
+    "game_computation": "absent",
+    "initial_code_placement_cost": "excluded; preloaded synthetic code",
+    "handoff_mc": 10530,
+    "hypothetical_2x_budget_remainder_mc": 3157,
+    "payload_source_guards_pass": true,
+    "A_off_A_state_pass": true,
+    "rom_sha256": "e1a2c4295ac0816e98fc4c6c4c24ce63cca5907a8459b128d8b31dffc0d5a495",
+    "variants": [
+      {
+        "variant": "on1",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              11294
+            ],
+            [
+              255,
+              11340
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 6178,
+          "sa1_end": 6190
+        },
+        "handoff_mc": 10530,
+        "memory_sha256": "d016f69a19ac9894f8c36cb56c90d1a747cfc0e202dfa5922b6a07dad532aa74",
+        "state_sha256": "8b3dddc2a9a2b9ca403c2c91cbb1c8a9367ec3960d517daead51dbf13a0f6761",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-direct-iram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-direct-iram-verified-on1.bin",
+            "pipeline-iram"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5257350390002102,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147156,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              11294
+            ],
+            [
+              255,
+              11340
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "handoff_mc": 10530,
+        "memory_sha256": "d016f69a19ac9894f8c36cb56c90d1a747cfc0e202dfa5922b6a07dad532aa74",
+        "state_sha256": "8b3dddc2a9a2b9ca403c2c91cbb1c8a9367ec3960d517daead51dbf13a0f6761",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-direct-iram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-direct-iram-verified-off.bin",
+            "pipeline-iram",
+            "observer-off"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.47637818600014725,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147156,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              11294
+            ],
+            [
+              255,
+              11340
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 6178,
+          "sa1_end": 6190
+        },
+        "handoff_mc": 10530,
+        "memory_sha256": "d016f69a19ac9894f8c36cb56c90d1a747cfc0e202dfa5922b6a07dad532aa74",
+        "state_sha256": "8b3dddc2a9a2b9ca403c2c91cbb1c8a9367ec3960d517daead51dbf13a0f6761",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-direct-iram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-direct-iram-verified-on2.bin",
+            "pipeline-iram"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5772864269997626,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147068,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "pipeline-staged-rom",
+    "sa1_code": "rom",
+    "iram_staging": true,
+    "input_bytes": 576,
+    "return_bytes": 544,
+    "game_computation": "absent",
+    "initial_code_placement_cost": "excluded; preloaded synthetic code",
+    "handoff_mc": 15266,
+    "hypothetical_2x_budget_remainder_mc": -1579,
+    "payload_source_guards_pass": true,
+    "A_off_A_state_pass": true,
+    "rom_sha256": "775b7c6134c7d6fc31c1274de53d7487900d659d09d94c52e4d7b2033c8d225a",
+    "variants": [
+      {
+        "variant": "on1",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              16030
+            ],
+            [
+              255,
+              16076
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 6188,
+          "sa1_end": 10884
+        },
+        "handoff_mc": 15266,
+        "memory_sha256": "59d8c0219c3eb20b3db9a53195d503f85f343bf21b7053ebf058af6d23f4f372",
+        "state_sha256": "d318eec33a6f53aae00ec07691ea0b625142b5f6b37cdeb755fea1b0c0d4610d",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-staged-rom.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-staged-rom-verified-on1.bin",
+            "pipeline-rom"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4770623770000384,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147088,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              16030
+            ],
+            [
+              255,
+              16076
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "handoff_mc": 15266,
+        "memory_sha256": "59d8c0219c3eb20b3db9a53195d503f85f343bf21b7053ebf058af6d23f4f372",
+        "state_sha256": "d318eec33a6f53aae00ec07691ea0b625142b5f6b37cdeb755fea1b0c0d4610d",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-staged-rom.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-staged-rom-verified-off.bin",
+            "pipeline-rom",
+            "observer-off"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4754653169998164,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147088,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              16030
+            ],
+            [
+              255,
+              16076
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 6188,
+          "sa1_end": 10884
+        },
+        "handoff_mc": 15266,
+        "memory_sha256": "59d8c0219c3eb20b3db9a53195d503f85f343bf21b7053ebf058af6d23f4f372",
+        "state_sha256": "d318eec33a6f53aae00ec07691ea0b625142b5f6b37cdeb755fea1b0c0d4610d",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-staged-rom.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-staged-rom-verified-on2.bin",
+            "pipeline-rom"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4752448109998113,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147072,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "pipeline-staged-iram",
+    "sa1_code": "iram",
+    "iram_staging": true,
+    "input_bytes": 576,
+    "return_bytes": 544,
+    "game_computation": "absent",
+    "initial_code_placement_cost": "excluded; preloaded synthetic code",
+    "handoff_mc": 15266,
+    "hypothetical_2x_budget_remainder_mc": -1579,
+    "payload_source_guards_pass": true,
+    "A_off_A_state_pass": true,
+    "rom_sha256": "dc16c7b45f04b1400c55acbd71c49b56dbadc819280ee43509f710848f39d14f",
+    "variants": [
+      {
+        "variant": "on1",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              16030
+            ],
+            [
+              255,
+              16076
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 6178,
+          "sa1_end": 10874
+        },
+        "handoff_mc": 15266,
+        "memory_sha256": "5ea5623810dd307b4bcc85784d22f8f0a536f9fb9e1dcf5052db53899c764ef0",
+        "state_sha256": "49b098ad86f6522f3500745d0df7f642a7214cd33a21808a1d55fa58cdce3603",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-staged-iram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-staged-iram-verified-on1.bin",
+            "pipeline-iram"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.6810125550000521,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147068,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              16030
+            ],
+            [
+              255,
+              16076
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "handoff_mc": 15266,
+        "memory_sha256": "5ea5623810dd307b4bcc85784d22f8f0a536f9fb9e1dcf5052db53899c764ef0",
+        "state_sha256": "49b098ad86f6522f3500745d0df7f642a7214cd33a21808a1d55fa58cdce3603",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-staged-iram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-staged-iram-verified-off.bin",
+            "pipeline-iram",
+            "observer-off"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5270692110002528,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147092,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observations": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              16030
+            ],
+            [
+              255,
+              16076
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 6178,
+          "sa1_end": 10874
+        },
+        "handoff_mc": 15266,
+        "memory_sha256": "5ea5623810dd307b4bcc85784d22f8f0a536f9fb9e1dcf5052db53899c764ef0",
+        "state_sha256": "49b098ad86f6522f3500745d0df7f642a7214cd33a21808a1d55fa58cdce3603",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/pipeline-staged-iram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/pipeline-staged-iram-verified-on2.bin",
+            "pipeline-iram"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5308471050002481,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147092,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  }
+]

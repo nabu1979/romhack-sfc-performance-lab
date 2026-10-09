@@ -1,0 +1,56 @@
+{
+  "upstream_repository": "https://github.com/bsnes-emu/bsnes",
+  "upstream_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "verified_upstream_file_count": 561,
+  "compiler": "GCC 14.2.0",
+  "python": "3.12.14",
+  "upstream_changes": "research/passive-timing.patch",
+  "compiled_binary_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+  "game_inputs_used": false,
+  "roms_states_binaries_published": false,
+  "configuration": {
+    "CPU_overclock": 100,
+    "SA1_overclock": 100,
+    "CPU_FastMath": false,
+    "PPU_Fast": false,
+    "DSP_Fast": false,
+    "Hotfixes": false,
+    "DelayedSync": false,
+    "Entropy": "None",
+    "explicit_seed": [
+      0,
+      0
+    ],
+    "OpenMP": false
+  },
+  "tests": {
+    "matrix_cases": 69,
+    "matrix_repeat_all_observations_and_memory_equal": true,
+    "A_off_A_full_state_cases": 5,
+    "combined_pipeline_A_off_A_cases": 4,
+    "generator_unittests": 6
+  },
+  "failure_history": [
+    {
+      "stage": "source_materialization",
+      "issue": "Text transport normalized CRLF",
+      "resolution": "Restored bytes only when exact pinned blob hash matched; one mixed-ending file refetched base64; all 561 passed before build"
+    },
+    {
+      "stage": "first_harness_compile",
+      "issue": "SameBoy internal macro collided with C++ std::ios_base::internal",
+      "resolution": "Undefine macro in frontend; bounded compile succeeded"
+    },
+    {
+      "stage": "pre-control_rebuild",
+      "issue": "A temporary recorder-toggle member would alter layout relative to earlier objects",
+      "resolution": "No runtime used that build; changed toggle to static member and fully rebuilt all objects"
+    },
+    {
+      "stage": "full_state_control",
+      "issue": "PRNG state seeded from host clock despite Entropy=None",
+      "resolution": "Explicit seed(0,0), no byte masking; all nine A/off/A cases passed"
+    }
+  ],
+  "scope": "Synthetic emulator measurements, not physical SA-1 timing or game implementation equivalence"
+}

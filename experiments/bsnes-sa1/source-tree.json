@@ -1,0 +1,4490 @@
+[
+  {
+    "path": "LICENSE.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c2f5a63b4980b85fd39486ad4862275b6f003588",
+    "size": 1865,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c2f5a63b4980b85fd39486ad4862275b6f003588"
+  },
+  {
+    "path": "bsnes/emulator/audio/audio.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8fc279cc1dbb85683b53f06a83797dab5062d852",
+    "size": 1584,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8fc279cc1dbb85683b53f06a83797dab5062d852"
+  },
+  {
+    "path": "bsnes/emulator/audio/audio.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d1705523172d6c5c74e43370bd999ef32afb466c",
+    "size": 2377,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d1705523172d6c5c74e43370bd999ef32afb466c"
+  },
+  {
+    "path": "bsnes/emulator/audio/stream.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3fe659f8d38f96d3a766789ad71320a40748568e",
+    "size": 4401,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3fe659f8d38f96d3a766789ad71320a40748568e"
+  },
+  {
+    "path": "bsnes/emulator/cheat.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "20f194b703942fc74606b303e3e25fd7ffee492f",
+    "size": 1345,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/20f194b703942fc74606b303e3e25fd7ffee492f"
+  },
+  {
+    "path": "bsnes/emulator/emulator.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ce4b705577cd5869e665f3b4b76a3121f4684e09",
+    "size": 125,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ce4b705577cd5869e665f3b4b76a3121f4684e09"
+  },
+  {
+    "path": "bsnes/emulator/emulator.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "af96880aa09ff14f6b62513669cf8f13ef8e1f45",
+    "size": 1636,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/af96880aa09ff14f6b62513669cf8f13ef8e1f45"
+  },
+  {
+    "path": "bsnes/emulator/game.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cad2141d07d913e3ae0bd9d9a91dc1bfc25fd540",
+    "size": 3082,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/cad2141d07d913e3ae0bd9d9a91dc1bfc25fd540"
+  },
+  {
+    "path": "bsnes/emulator/interface.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f21399fe4fe0a6ea36ec9e2cc3d2514e2d06df39",
+    "size": 2946,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f21399fe4fe0a6ea36ec9e2cc3d2514e2d06df39"
+  },
+  {
+    "path": "bsnes/emulator/memory/memory.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8e6ce4b2337f6b86b012ff1c5cfbe1282a935d24",
+    "size": 590,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8e6ce4b2337f6b86b012ff1c5cfbe1282a935d24"
+  },
+  {
+    "path": "bsnes/emulator/memory/readable.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "688a2df69449baf0ab8fabd314547945aabc8d81",
+    "size": 1720,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/688a2df69449baf0ab8fabd314547945aabc8d81"
+  },
+  {
+    "path": "bsnes/emulator/memory/writable.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8ae5bd984f35e01af412f95d19e9d843cfb08698",
+    "size": 1891,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8ae5bd984f35e01af412f95d19e9d843cfb08698"
+  },
+  {
+    "path": "bsnes/emulator/platform.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8eae0c0fa984584dcbec0cf65e5c6de95d51caf3",
+    "size": 1099,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8eae0c0fa984584dcbec0cf65e5c6de95d51caf3"
+  },
+  {
+    "path": "bsnes/emulator/random.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b6228877f0059c7a24b2aebac88be251bdad9849",
+    "size": 2283,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b6228877f0059c7a24b2aebac88be251bdad9849"
+  },
+  {
+    "path": "bsnes/emulator/types.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6c1fcda851b3ae136ba3a01742b5f0bf06f2b335",
+    "size": 2270,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6c1fcda851b3ae136ba3a01742b5f0bf06f2b335"
+  },
+  {
+    "path": "bsnes/gb/Core/apu.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "acb7337636bab39ad5ef2d2f2c64c7ee87b5b721",
+    "size": 87626,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/acb7337636bab39ad5ef2d2f2c64c7ee87b5b721"
+  },
+  {
+    "path": "bsnes/gb/Core/apu.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e2ba7d7e4885e49b90d2d409171f31622de279cf",
+    "size": 7818,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e2ba7d7e4885e49b90d2d409171f31622de279cf"
+  },
+  {
+    "path": "bsnes/gb/Core/camera.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d6e61447d07e2524d08c12209819708c09c67a0f",
+    "size": 6079,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d6e61447d07e2524d08c12209819708c09c67a0f"
+  },
+  {
+    "path": "bsnes/gb/Core/camera.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3811140aa78a8eb8d97eb50d3f826655c785ada2",
+    "size": 1031,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3811140aa78a8eb8d97eb50d3f826655c785ada2"
+  },
+  {
+    "path": "bsnes/gb/Core/cheat_search.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a38d60e425e2bf4f0b2dce49bf0d58f2424b7678",
+    "size": 4840,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a38d60e425e2bf4f0b2dce49bf0d58f2424b7678"
+  },
+  {
+    "path": "bsnes/gb/Core/cheat_search.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ea7ccd89546ab1c20782c0acd5a660e6941cadc7",
+    "size": 831,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ea7ccd89546ab1c20782c0acd5a660e6941cadc7"
+  },
+  {
+    "path": "bsnes/gb/Core/cheats.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4eaf31d3e17fd9b85fc123072a5f3cb9bebfbda5",
+    "size": 10572,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4eaf31d3e17fd9b85fc123072a5f3cb9bebfbda5"
+  },
+  {
+    "path": "bsnes/gb/Core/cheats.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "976f4c8add98d07b5b75ea96ac248729a681c4c5",
+    "size": 1496,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/976f4c8add98d07b5b75ea96ac248729a681c4c5"
+  },
+  {
+    "path": "bsnes/gb/Core/debugger.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2a003e720dcd80cd12f4829373d7979b92a4ec2d",
+    "size": 106821,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2a003e720dcd80cd12f4829373d7979b92a4ec2d"
+  },
+  {
+    "path": "bsnes/gb/Core/debugger.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "16ab4239a0c83112bbcaa311e02b4b167785eeaf",
+    "size": 2830,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/16ab4239a0c83112bbcaa311e02b4b167785eeaf"
+  },
+  {
+    "path": "bsnes/gb/Core/defs.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5f279e23fbc6bc6ce5791f9c030794ad8fa2083e",
+    "size": 1759,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5f279e23fbc6bc6ce5791f9c030794ad8fa2083e"
+  },
+  {
+    "path": "bsnes/gb/Core/display.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a9c530eda30076ec44b02d357dd96e144acadf15",
+    "size": 94603,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a9c530eda30076ec44b02d357dd96e144acadf15"
+  },
+  {
+    "path": "bsnes/gb/Core/display.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b333df0d148910611bcc4f7d2ca9cfb8365e3758",
+    "size": 4794,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b333df0d148910611bcc4f7d2ca9cfb8365e3758"
+  },
+  {
+    "path": "bsnes/gb/Core/gb.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8d115d117766e7a860baf4593cc8e866bec2b1e3",
+    "size": 67647,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8d115d117766e7a860baf4593cc8e866bec2b1e3"
+  },
+  {
+    "path": "bsnes/gb/Core/gb.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "447a1676174886edbeaf5b8c02f491ce0e18e757",
+    "size": 35875,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/447a1676174886edbeaf5b8c02f491ce0e18e757"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/agb_border.inc",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dd4ebbe88f88b3065f59bf616ac4e981808e244e",
+    "size": 29173,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/dd4ebbe88f88b3065f59bf616ac4e981808e244e"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/cgb_border.inc",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "755312a434b526e3b292a07aee52dc643ade882b",
+    "size": 24819,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/755312a434b526e3b292a07aee52dc643ade882b"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/dmg_border.inc",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7db0673a4dae935545d593930490101e1f76d5c7",
+    "size": 31082,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7db0673a4dae935545d593930490101e1f76d5c7"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/mgb_border.inc",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f19ed8a1b9a4ea11cc14b6d5c1a54fc045fcf949",
+    "size": 24064,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f19ed8a1b9a4ea11cc14b6d5c1a54fc045fcf949"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/sgb_animation_logo.inc",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "75075f4921168df08ba51ad6e237de8d05a5205a",
+    "size": 47154,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/75075f4921168df08ba51ad6e237de8d05a5205a"
+  },
+  {
+    "path": "bsnes/gb/Core/graphics/sgb_border.inc",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d7d0a5c980615984f106102b3d1d1fd5e65a9242",
+    "size": 35731,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d7d0a5c980615984f106102b3d1d1fd5e65a9242"
+  },
+  {
+    "path": "bsnes/gb/Core/joypad.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "66263a986637bec34937a721de03ec69b21d5d70",
+    "size": 10614,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/66263a986637bec34937a721de03ec69b21d5d70"
+  },
+  {
+    "path": "bsnes/gb/Core/joypad.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "160f5f871327e4d69bcf3ce1d900e6452377ae81",
+    "size": 1709,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/160f5f871327e4d69bcf3ce1d900e6452377ae81"
+  },
+  {
+    "path": "bsnes/gb/Core/mbc.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e7f1baefa8c6d6d13fffe5a614723e0f108b2d1",
+    "size": 11828,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0e7f1baefa8c6d6d13fffe5a614723e0f108b2d1"
+  },
+  {
+    "path": "bsnes/gb/Core/mbc.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "78dd09df9d48eb4c9500a7ca56b289a517c16678",
+    "size": 622,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/78dd09df9d48eb4c9500a7ca56b289a517c16678"
+  },
+  {
+    "path": "bsnes/gb/Core/memory.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0c872db30fc18bcf5bf9a05d773efe3ce5d55ad8",
+    "size": 75856,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0c872db30fc18bcf5bf9a05d773efe3ce5d55ad8"
+  },
+  {
+    "path": "bsnes/gb/Core/memory.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0bd8a435fedb9493b29378ec34278891225e2040",
+    "size": 962,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0bd8a435fedb9493b29378ec34278891225e2040"
+  },
+  {
+    "path": "bsnes/gb/Core/model.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fac525c638ea0384248f6fb16e1ad2d47568d9de",
+    "size": 1373,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fac525c638ea0384248f6fb16e1ad2d47568d9de"
+  },
+  {
+    "path": "bsnes/gb/Core/printer.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3b86b5c01f9112116ea69f1ccea66d58b3e58e85",
+    "size": 8988,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3b86b5c01f9112116ea69f1ccea66d58b3e58e85"
+  },
+  {
+    "path": "bsnes/gb/Core/printer.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2a76f309328bd5e6202fd7679f993dde24135577",
+    "size": 1906,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2a76f309328bd5e6202fd7679f993dde24135577"
+  },
+  {
+    "path": "bsnes/gb/Core/random.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cc4d4d3a6c41a3c4e3a18c884361c1c8e560935a",
+    "size": 581,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/cc4d4d3a6c41a3c4e3a18c884361c1c8e560935a"
+  },
+  {
+    "path": "bsnes/gb/Core/random.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "28676f0da3eb52657d192649802f7865e83271af",
+    "size": 248,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/28676f0da3eb52657d192649802f7865e83271af"
+  },
+  {
+    "path": "bsnes/gb/Core/rewind.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9a1038ffc46d9a75fdd4d58e60ced667ed1bbcf3",
+    "size": 8106,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9a1038ffc46d9a75fdd4d58e60ced667ed1bbcf3"
+  },
+  {
+    "path": "bsnes/gb/Core/rewind.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c0fb702657c15be2e4d76add9317deb1f526cf15",
+    "size": 371,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c0fb702657c15be2e4d76add9317deb1f526cf15"
+  },
+  {
+    "path": "bsnes/gb/Core/rumble.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5f83c479f7ba84fb5f318fd9b908cddbaa921a5a",
+    "size": 2616,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5f83c479f7ba84fb5f318fd9b908cddbaa921a5a"
+  },
+  {
+    "path": "bsnes/gb/Core/rumble.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "78a3da7f115cb60786b2b0fc64a46c3ab75008ba",
+    "size": 289,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/78a3da7f115cb60786b2b0fc64a46c3ab75008ba"
+  },
+  {
+    "path": "bsnes/gb/Core/save_state.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cc0330d2d50fb2cd9d5793d6924f9bb12ccc9fc4",
+    "size": 59057,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/cc0330d2d50fb2cd9d5793d6924f9bb12ccc9fc4"
+  },
+  {
+    "path": "bsnes/gb/Core/save_state.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ceb89c2521a519066478f371a6ad66d912955f97",
+    "size": 2612,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ceb89c2521a519066478f371a6ad66d912955f97"
+  },
+  {
+    "path": "bsnes/gb/Core/sgb.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "16f9aa397025fa30a5038010d47f571794a6cd3c",
+    "size": 35046,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/16f9aa397025fa30a5038010d47f571794a6cd3c"
+  },
+  {
+    "path": "bsnes/gb/Core/sgb.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "598b1b17f796a5d2794b10791807e8825d8a3af4",
+    "size": 1689,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/598b1b17f796a5d2794b10791807e8825d8a3af4"
+  },
+  {
+    "path": "bsnes/gb/Core/sm83_cpu.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "77bc99261899ef3c4a93dc3e09931081b84cffcc",
+    "size": 51504,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/77bc99261899ef3c4a93dc3e09931081b84cffcc"
+  },
+  {
+    "path": "bsnes/gb/Core/sm83_cpu.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7c188dfb888e3107b7e23a2d505e5888d26f8a7b",
+    "size": 229,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7c188dfb888e3107b7e23a2d505e5888d26f8a7b"
+  },
+  {
+    "path": "bsnes/gb/Core/sm83_disassembler.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e14a77c9aadd3bdeb0c8ecae1156a6d8a844b5b",
+    "size": 22848,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0e14a77c9aadd3bdeb0c8ecae1156a6d8a844b5b"
+  },
+  {
+    "path": "bsnes/gb/Core/symbol_hash.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "995ad2d9805ad1025f7b0e0928016c481e812a20",
+    "size": 3129,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/995ad2d9805ad1025f7b0e0928016c481e812a20"
+  },
+  {
+    "path": "bsnes/gb/Core/symbol_hash.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bdc4a38b59e5ec767f429c24c8a0a73d9dff448b",
+    "size": 1058,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/bdc4a38b59e5ec767f429c24c8a0a73d9dff448b"
+  },
+  {
+    "path": "bsnes/gb/Core/timing.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8a88e3cc8ff805556b526bfd9174f9f1356399e0",
+    "size": 16807,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8a88e3cc8ff805556b526bfd9174f9f1356399e0"
+  },
+  {
+    "path": "bsnes/gb/Core/timing.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b89bf1619e9fb7e6c018aa3c1de1d143001d471f",
+    "size": 1944,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b89bf1619e9fb7e6c018aa3c1de1d143001d471f"
+  },
+  {
+    "path": "bsnes/gb/Core/workboy.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2315c840202a52217e7a0aebd0b1e08ae572c265",
+    "size": 7447,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2315c840202a52217e7a0aebd0b1e08ae572c265"
+  },
+  {
+    "path": "bsnes/gb/Core/workboy.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c09a5990d571237e8afc629d442d2c9464f89f11",
+    "size": 3865,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c09a5990d571237e8afc629d442d2c9464f89f11"
+  },
+  {
+    "path": "bsnes/gb/LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7c45dc1938f2ac2faa275f1cf40cea5b85fe4f30",
+    "size": 1495,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7c45dc1938f2ac2faa275f1cf40cea5b85fe4f30"
+  },
+  {
+    "path": "bsnes/gb/version.mk",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9a3b395a10474b95dfaf03f501e6f53a695057c4",
+    "size": 16,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9a3b395a10474b95dfaf03f501e6f53a695057c4"
+  },
+  {
+    "path": "bsnes/processor/GNUmakefile",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e8928ebf5772f11eaf7aeea8b3ba1bff6b42b6b3",
+    "size": 906,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e8928ebf5772f11eaf7aeea8b3ba1bff6b42b6b3"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/algorithms.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d646e17ec154f658c3a02cde6e077831b1a3bf96",
+    "size": 3551,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d646e17ec154f658c3a02cde6e077831b1a3bf96"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/arm7tdmi.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e3dc0d2827666aefb3e9b36bfeb9bff4034fcd3b",
+    "size": 573,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e3dc0d2827666aefb3e9b36bfeb9bff4034fcd3b"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/arm7tdmi.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "314077549eba0a4fe1ee1b17a567cfc708fa1874",
+    "size": 11124,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/314077549eba0a4fe1ee1b17a567cfc708fa1874"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/disassembler.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6f70097d73dbfd3a9c9cc6a4e3092de01465be23",
+    "size": 14367,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6f70097d73dbfd3a9c9cc6a4e3092de01465be23"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/instruction.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f622b0e1813a697466f6eeff3c476ef5977786e3",
+    "size": 17830,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f622b0e1813a697466f6eeff3c476ef5977786e3"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/instructions-arm.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bdafc5e1c96c3106a0a0ea3de6fd5bcd96993d4a",
+    "size": 9290,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/bdafc5e1c96c3106a0a0ea3de6fd5bcd96993d4a"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/instructions-thumb.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1dc1f5ef80ba41ff7050f95b21a73b2b3b86830f",
+    "size": 7010,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1dc1f5ef80ba41ff7050f95b21a73b2b3b86830f"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "aaeb73b010c3d127ac7c4f2e3d62d8b65cac1fac",
+    "size": 1100,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/aaeb73b010c3d127ac7c4f2e3d62d8b65cac1fac"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/registers.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "848f08835957ab467cd2166e3c122ca496d26566",
+    "size": 1934,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/848f08835957ab467cd2166e3c122ca496d26566"
+  },
+  {
+    "path": "bsnes/processor/arm7tdmi/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b80a2e8ec424a65193c4d6bd0966ba1b176ca962",
+    "size": 1677,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b80a2e8ec424a65193c4d6bd0966ba1b176ca962"
+  },
+  {
+    "path": "bsnes/processor/gsu/disassembler.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "75254b4f518ffaa4aa8b0497fc988480c4c72097",
+    "size": 12432,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/75254b4f518ffaa4aa8b0497fc988480c4c72097"
+  },
+  {
+    "path": "bsnes/processor/gsu/gsu.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "78a255c6cc0a439d89d383ae103d3daa2844f6a7",
+    "size": 943,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/78a255c6cc0a439d89d383ae103d3daa2844f6a7"
+  },
+  {
+    "path": "bsnes/processor/gsu/gsu.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "61fbe4c367cb7662313977997935497f1e973566",
+    "size": 2743,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/61fbe4c367cb7662313977997935497f1e973566"
+  },
+  {
+    "path": "bsnes/processor/gsu/instruction.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "969e611823d9e7cf62996986a5ab4bae0732a762",
+    "size": 2730,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/969e611823d9e7cf62996986a5ab4bae0732a762"
+  },
+  {
+    "path": "bsnes/processor/gsu/instructions.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "56e89d411fe6307112661b867c26f84ee08d0027",
+    "size": 10053,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/56e89d411fe6307112661b867c26f84ee08d0027"
+  },
+  {
+    "path": "bsnes/processor/gsu/registers.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "60492c90a8f3aece14f6ba6e9044a5103eaaff42",
+    "size": 4528,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/60492c90a8f3aece14f6ba6e9044a5103eaaff42"
+  },
+  {
+    "path": "bsnes/processor/gsu/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "816b22bbf990c2ae0803adeb5c718767c8498603",
+    "size": 1144,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/816b22bbf990c2ae0803adeb5c718767c8498603"
+  },
+  {
+    "path": "bsnes/processor/hg51b/hg51b.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c0ab9d10e7cdcb68ec6ffa76b82c3529bf2333a4",
+    "size": 3228,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c0ab9d10e7cdcb68ec6ffa76b82c3529bf2333a4"
+  },
+  {
+    "path": "bsnes/processor/hg51b/hg51b.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dec6e5f2f2f1c432dfbc2f9e10fd96a8093ea653",
+    "size": 5842,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/dec6e5f2f2f1c432dfbc2f9e10fd96a8093ea653"
+  },
+  {
+    "path": "bsnes/processor/hg51b/instruction.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f3e51d023289d355b8e65de390a583e7f37d7598",
+    "size": 16818,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f3e51d023289d355b8e65de390a583e7f37d7598"
+  },
+  {
+    "path": "bsnes/processor/hg51b/instructions.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f855fdd40f839548b1dee2a397dabe5e4bda5fb1",
+    "size": 7625,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f855fdd40f839548b1dee2a397dabe5e4bda5fb1"
+  },
+  {
+    "path": "bsnes/processor/hg51b/registers.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1f12bf4f2aaa857788c607a55b4684e9591a4300",
+    "size": 3411,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1f12bf4f2aaa857788c607a55b4684e9591a4300"
+  },
+  {
+    "path": "bsnes/processor/hg51b/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d8fd4eeb6e0af22c5821b7df49596353a671cad5",
+    "size": 1126,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d8fd4eeb6e0af22c5821b7df49596353a671cad5"
+  },
+  {
+    "path": "bsnes/processor/processor.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b549982c6389bc5358e730f171ee9f75f627ccb6",
+    "size": 47,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b549982c6389bc5358e730f171ee9f75f627ccb6"
+  },
+  {
+    "path": "bsnes/processor/sm83/algorithms.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1b2a5df2475f78baf7254f0f986eee3ba716bf69",
+    "size": 2764,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1b2a5df2475f78baf7254f0f986eee3ba716bf69"
+  },
+  {
+    "path": "bsnes/processor/sm83/disassembler.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ed081644b5f90d7fd775f2af866961343a67dc7a",
+    "size": 18363,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ed081644b5f90d7fd775f2af866961343a67dc7a"
+  },
+  {
+    "path": "bsnes/processor/sm83/instruction.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0a424be34de3a1ac20a163e8aa765039cd919c4b",
+    "size": 11281,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0a424be34de3a1ac20a163e8aa765039cd919c4b"
+  },
+  {
+    "path": "bsnes/processor/sm83/instructions.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "df96d94f6869ed58a0e82734726dc38e981cda8d",
+    "size": 10485,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/df96d94f6869ed58a0e82734726dc38e981cda8d"
+  },
+  {
+    "path": "bsnes/processor/sm83/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2833f4d0656d4f44c51a2604fc7e4f511b37cf4d",
+    "size": 594,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2833f4d0656d4f44c51a2604fc7e4f511b37cf4d"
+  },
+  {
+    "path": "bsnes/processor/sm83/registers.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a46a557fd06ffc404b86df318a71fb6a9d81a59b",
+    "size": 440,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a46a557fd06ffc404b86df318a71fb6a9d81a59b"
+  },
+  {
+    "path": "bsnes/processor/sm83/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e75cd8b35dd7d0d56955a95b56e95893f58751b4",
+    "size": 273,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e75cd8b35dd7d0d56955a95b56e95893f58751b4"
+  },
+  {
+    "path": "bsnes/processor/sm83/sm83.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7ecf53389f02de52c1fff0485311fc92bae439e7",
+    "size": 309,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7ecf53389f02de52c1fff0485311fc92bae439e7"
+  },
+  {
+    "path": "bsnes/processor/sm83/sm83.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "28da1a355a82a9babe0bb67313350ab45ab33b17",
+    "size": 7109,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/28da1a355a82a9babe0bb67313350ab45ab33b17"
+  },
+  {
+    "path": "bsnes/processor/spc700/algorithms.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d7e3745ef811e0875ad83063a328d2bb21d3aedc",
+    "size": 2238,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d7e3745ef811e0875ad83063a328d2bb21d3aedc"
+  },
+  {
+    "path": "bsnes/processor/spc700/disassembler.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1251cb755ecb79006bebb5f5a8f380203783a37f",
+    "size": 12469,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1251cb755ecb79006bebb5f5a8f380203783a37f"
+  },
+  {
+    "path": "bsnes/processor/spc700/instruction.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4d04d88db6ef0595f88cda19b880b14e2f0596f8",
+    "size": 9071,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4d04d88db6ef0595f88cda19b880b14e2f0596f8"
+  },
+  {
+    "path": "bsnes/processor/spc700/instructions.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d7844893e27549ae9acd3c6cc8ee5b07b29bbda4",
+    "size": 12725,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d7844893e27549ae9acd3c6cc8ee5b07b29bbda4"
+  },
+  {
+    "path": "bsnes/processor/spc700/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3c0f92a74f1791475fe1c20c65b5b49eb0cf69c5",
+    "size": 378,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3c0f92a74f1791475fe1c20c65b5b49eb0cf69c5"
+  },
+  {
+    "path": "bsnes/processor/spc700/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2c258f562665b79fb0eba237ef0b10949a240e03",
+    "size": 331,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2c258f562665b79fb0eba237ef0b10949a240e03"
+  },
+  {
+    "path": "bsnes/processor/spc700/spc700.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "69ec693cadb8779c3cc9a5903861505ddcdb7f00",
+    "size": 825,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/69ec693cadb8779c3cc9a5903861505ddcdb7f00"
+  },
+  {
+    "path": "bsnes/processor/spc700/spc700.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "788e0365883f6951acc17e487da1dc24bf034e3a",
+    "size": 5748,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/788e0365883f6951acc17e487da1dc24bf034e3a"
+  },
+  {
+    "path": "bsnes/processor/upd96050/disassembler.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8fb645201bd410a8a34cd441e8ef2a2da6dee09a",
+    "size": 6705,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8fb645201bd410a8a34cd441e8ef2a2da6dee09a"
+  },
+  {
+    "path": "bsnes/processor/upd96050/instructions.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5ac63a84482b5c44fedac6ac7175d45c0f087e99",
+    "size": 8060,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5ac63a84482b5c44fedac6ac7175d45c0f087e99"
+  },
+  {
+    "path": "bsnes/processor/upd96050/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1d3df9a2442d0088e1a8daec377d7ff23a10049a",
+    "size": 1289,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1d3df9a2442d0088e1a8daec377d7ff23a10049a"
+  },
+  {
+    "path": "bsnes/processor/upd96050/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "43dac5f3f129678ca5128111736d81366c5b4b34",
+    "size": 951,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/43dac5f3f129678ca5128111736d81366c5b4b34"
+  },
+  {
+    "path": "bsnes/processor/upd96050/upd96050.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e6cf261359e6db4c19c8fe4145bc1a2cdc94192d",
+    "size": 905,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e6cf261359e6db4c19c8fe4145bc1a2cdc94192d"
+  },
+  {
+    "path": "bsnes/processor/upd96050/upd96050.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fe99d7aa38ba9babfa7a694967efa2bec04c2346",
+    "size": 3410,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fe99d7aa38ba9babfa7a694967efa2bec04c2346"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/algorithms.cpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "f4eacc34f3872c1c7896a57f3ec81af351395ba2",
+    "size": 7697,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f4eacc34f3872c1c7896a57f3ec81af351395ba2"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/disassembler.cpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "8d8a9c0febeb46c3d6f0a15c03f0f0745c801b49",
+    "size": 13534,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8d8a9c0febeb46c3d6f0a15c03f0f0745c801b49"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instruction.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1d39fa2c1a7b97e8a89f51ce07b54338afdee78c",
+    "size": 2139,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1d39fa2c1a7b97e8a89f51ce07b54338afdee78c"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instruction.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "34693105d9d42a059bea95ab49bce5a9a81042b6",
+    "size": 8340,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/34693105d9d42a059bea95ab49bce5a9a81042b6"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instructions-modify.cpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "9359352a22a98a4a2f260c79bbe4b58d4ba9cb7d",
+    "size": 1985,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9359352a22a98a4a2f260c79bbe4b58d4ba9cb7d"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instructions-other.cpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "01fb5cc4cb91065c29470f1dd2839606e58f2a19",
+    "size": 4180,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/01fb5cc4cb91065c29470f1dd2839606e58f2a19"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instructions-pc.cpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "beb6f7c1d35e8ff543cf2cc5d1868109237956f7",
+    "size": 2456,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/beb6f7c1d35e8ff543cf2cc5d1868109237956f7"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instructions-read.cpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "957223d2469c4db658d267f9bce0709c973f2d10",
+    "size": 4436,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/957223d2469c4db658d267f9bce0709c973f2d10"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/instructions-write.cpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "a3042d86260579123a754a3097796cc423e224da",
+    "size": 3798,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a3042d86260579123a754a3097796cc423e224da"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7cfb2cc05cc933a2c1d3a863ca66f0aa1da3e52e",
+    "size": 2473,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7cfb2cc05cc933a2c1d3a863ca66f0aa1da3e52e"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/registers.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4b07a534f0a063f3970be38b4df56f2271cf1da4",
+    "size": 893,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4b07a534f0a063f3970be38b4df56f2271cf1da4"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/serialization.cpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "2b9ae935191c42bf08447215d1ca0834c4996ef5",
+    "size": 577,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2b9ae935191c42bf08447215d1ca0834c4996ef5"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/wdc65816.cpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "5481693b6db95d5299e647fcb679b3d9cb7061ac",
+    "size": 743,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5481693b6db95d5299e647fcb679b3d9cb7061ac"
+  },
+  {
+    "path": "bsnes/processor/wdc65816/wdc65816.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "102bd512bc582b30f62d7fe1a922dcf36927a8f4",
+    "size": 10190,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/102bd512bc582b30f62d7fe1a922dcf36927a8f4"
+  },
+  {
+    "path": "bsnes/sfc/GNUmakefile",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3bbd74832d4f75e0ed6c0a24d557d30c6a0896bc",
+    "size": 828,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3bbd74832d4f75e0ed6c0a24d557d30c6a0896bc"
+  },
+  {
+    "path": "bsnes/sfc/cartridge/cartridge.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b39ceb66bb5f562d529c8ff05261857be7a86e0d",
+    "size": 5469,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b39ceb66bb5f562d529c8ff05261857be7a86e0d"
+  },
+  {
+    "path": "bsnes/sfc/cartridge/cartridge.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b975c19be7bc3c3988e1b255cc1925c8972b39a6",
+    "size": 3661,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b975c19be7bc3c3988e1b255cc1925c8972b39a6"
+  },
+  {
+    "path": "bsnes/sfc/cartridge/load.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "21b50de9fd8094071fe163112a60f45fdb2318a5",
+    "size": 24048,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/21b50de9fd8094071fe163112a60f45fdb2318a5"
+  },
+  {
+    "path": "bsnes/sfc/cartridge/save.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "89ef772935f5609ce3c59729e62b231f5f8d5572",
+    "size": 6318,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/89ef772935f5609ce3c59729e62b231f5f8d5572"
+  },
+  {
+    "path": "bsnes/sfc/cartridge/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1509ab4977e7a6fb6223cd5d11483094ec67538c",
+    "size": 88,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1509ab4977e7a6fb6223cd5d11483094ec67538c"
+  },
+  {
+    "path": "bsnes/sfc/controller/controller.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a68a03785d4e6e0ac991577a8e24214aaa16d6ab",
+    "size": 1643,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a68a03785d4e6e0ac991577a8e24214aaa16d6ab"
+  },
+  {
+    "path": "bsnes/sfc/controller/controller.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "96bc7c2e1392cb68a595f15ff6fc40399ef3c001",
+    "size": 1427,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/96bc7c2e1392cb68a595f15ff6fc40399ef3c001"
+  },
+  {
+    "path": "bsnes/sfc/controller/gamepad/gamepad.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bdef37e744baa9f6da95e580dac4557db83f57dc",
+    "size": 1602,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/bdef37e744baa9f6da95e580dac4557db83f57dc"
+  },
+  {
+    "path": "bsnes/sfc/controller/gamepad/gamepad.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b28c7ba274116f2dc975f37660a0a810732af74a",
+    "size": 324,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b28c7ba274116f2dc975f37660a0a810732af74a"
+  },
+  {
+    "path": "bsnes/sfc/controller/justifier/justifier.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b8955a02d10ac7b585ce41b8ea702081a0f430bf",
+    "size": 4767,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b8955a02d10ac7b585ce41b8ea702081a0f430bf"
+  },
+  {
+    "path": "bsnes/sfc/controller/justifier/justifier.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b5923b7e2453add59a4af0ccaf12910e19ec06e2",
+    "size": 564,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b5923b7e2453add59a4af0ccaf12910e19ec06e2"
+  },
+  {
+    "path": "bsnes/sfc/controller/mouse/mouse.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "88e450c51f2d27b35e05b41bd510364a1f550285",
+    "size": 1966,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/88e450c51f2d27b35e05b41bd510364a1f550285"
+  },
+  {
+    "path": "bsnes/sfc/controller/mouse/mouse.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a094d23e6b7bbdc3368c247063ca681a6c3196e3",
+    "size": 422,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a094d23e6b7bbdc3368c247063ca681a6c3196e3"
+  },
+  {
+    "path": "bsnes/sfc/controller/super-multitap/super-multitap.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7ef141be4c82893b0a051547d80ca16cb8c8e394",
+    "size": 2586,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7ef141be4c82893b0a051547d80ca16cb8c8e394"
+  },
+  {
+    "path": "bsnes/sfc/controller/super-multitap/super-multitap.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7ab212739e1f2e36c653190ff53b476f559dfdcd",
+    "size": 396,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7ab212739e1f2e36c653190ff53b476f559dfdcd"
+  },
+  {
+    "path": "bsnes/sfc/controller/super-scope/super-scope.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5b4455f51aaaca08eff3664a062cf2ac0284c86d",
+    "size": 4015,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5b4455f51aaaca08eff3664a062cf2ac0284c86d"
+  },
+  {
+    "path": "bsnes/sfc/controller/super-scope/super-scope.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ffa475f7fc7feb4e60df9f148f1b4221d2a3f496",
+    "size": 507,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ffa475f7fc7feb4e60df9f148f1b4221d2a3f496"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/armdsp/armdsp.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8a7d08d077723871fbed676989c44d7ab443302b",
+    "size": 1934,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8a7d08d077723871fbed676989c44d7ab443302b"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/armdsp/armdsp.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "732ee89923da7ffd63e49948e5711907d30d2801",
+    "size": 996,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/732ee89923da7ffd63e49948e5711907d30d2801"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/armdsp/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c672d523e1dc412f91d4e513cff8d27c53ab6c1f",
+    "size": 2522,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c672d523e1dc412f91d4e513cff8d27c53ab6c1f"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/armdsp/registers.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c05a097579d0968d46f5051cd4bb3edc12e00dac",
+    "size": 361,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c05a097579d0968d46f5051cd4bb3edc12e00dac"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/armdsp/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "143f3a606f70599ea75d785688fb32b436c43823",
+    "size": 734,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/143f3a606f70599ea75d785688fb32b436c43823"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/coprocessor.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8fe8ec44ca52c5fa7bb553e2a02568bb29e57e83",
+    "size": 870,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8fe8ec44ca52c5fa7bb553e2a02568bb29e57e83"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/coprocessor.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f01516a75a535970cc1f5a44a0c29dda6065e38c",
+    "size": 870,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f01516a75a535970cc1f5a44a0c29dda6065e38c"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/cx4.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5b6c86e85f6aa4ff84e1dcb6401c65212e0e264f",
+    "size": 4069,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5b6c86e85f6aa4ff84e1dcb6401c65212e0e264f"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/cx4.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "94b5264ec6a6d8dd6fdd770d3b142850b14619d3",
+    "size": 2126,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/94b5264ec6a6d8dd6fdd770d3b142850b14619d3"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/data.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8538f6026db64e9f9591ae71942041e3c6350002",
+    "size": 11919,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8538f6026db64e9f9591ae71942041e3c6350002"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/functions.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b4684dd4a8088c4542303cdb97bd129667f52c78",
+    "size": 7266,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b4684dd4a8088c4542303cdb97bd129667f52c78"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/oam.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "af958b589fb61e24c41c1cdb0bbb01266a3ad513",
+    "size": 6096,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/af958b589fb61e24c41c1cdb0bbb01266a3ad513"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/opcodes.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "639097b1498b0153438ebfa8739bcfef29a9fca3",
+    "size": 4836,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/639097b1498b0153438ebfa8739bcfef29a9fca3"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/cx4/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "55cac8230a011a5f11af6e62e25e48eb870e9de2",
+    "size": 681,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/55cac8230a011a5f11af6e62e25e48eb870e9de2"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dip/dip.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a8945714f7accd82db15dd8f067d8c0560a9f81e",
+    "size": 279,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a8945714f7accd82db15dd8f067d8c0560a9f81e"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dip/dip.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7004d3d1fe63b02c4519bac4eafabbdb1a456f50",
+    "size": 245,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7004d3d1fe63b02c4519bac4eafabbdb1a456f50"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dip/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ed645e37d1e28f74a3603296f4387269d06e6a52",
+    "size": 67,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ed645e37d1e28f74a3603296f4387269d06e6a52"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp1/dsp1.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b2424b40801085b1b4257e14dfbd26b2b6cdd6ad",
+    "size": 832,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b2424b40801085b1b4257e14dfbd26b2b6cdd6ad"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp1/dsp1.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "146c108c25150e98e59ad9661091f10f55c40cec",
+    "size": 201,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/146c108c25150e98e59ad9661091f10f55c40cec"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp1/dsp1emu.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c0ed19d40ab69210b0939769c8eb1594428b954a",
+    "size": 60684,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c0ed19d40ab69210b0939769c8eb1594428b954a"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp1/dsp1emu.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9ae313acd8a10d5b314ecfad0007dd0070bee6f5",
+    "size": 5467,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9ae313acd8a10d5b314ecfad0007dd0070bee6f5"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp1/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a3781f03b8c52e18a1f21a99e26099ff7d969a38",
+    "size": 1341,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a3781f03b8c52e18a1f21a99e26099ff7d969a38"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp2/dsp2.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ffb16d87dcb38f79fce7c7093302ffd2779b79ec",
+    "size": 3336,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ffb16d87dcb38f79fce7c7093302ffd2779b79ec"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp2/dsp2.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3dc1c83b4646450a0f6f8209f6b0e6899a869b74",
+    "size": 749,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3dc1c83b4646450a0f6f8209f6b0e6899a869b74"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp2/opcodes.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f015ac32caed0e2858216e25c9837637fe3a0b35",
+    "size": 4859,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f015ac32caed0e2858216e25c9837637fe3a0b35"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp2/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b2193619412eb33fe80c17b50066ae31679a9c4c",
+    "size": 636,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b2193619412eb33fe80c17b50066ae31679a9c4c"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp4/dsp4.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8c4830f795cbd719ee9b80228db7ed26ea3c3815",
+    "size": 1300,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8c4830f795cbd719ee9b80228db7ed26ea3c3815"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp4/dsp4.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "38c7893bb422148210d6e6355f698d09edbdacd6",
+    "size": 201,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/38c7893bb422148210d6e6355f698d09edbdacd6"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp4/dsp4emu.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "73c1ec3d6974772de48562036e10c7f1c990b70c",
+    "size": 61120,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/73c1ec3d6974772de48562036e10c7f1c990b70c"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp4/dsp4emu.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "834b33de4b48876cb27cd7f49f29b86bd872d2d4",
+    "size": 3698,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/834b33de4b48876cb27cd7f49f29b86bd872d2d4"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/dsp4/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a7f0647158acc8cf2dd9bea8b1e33b946c266baa",
+    "size": 2899,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a7f0647158acc8cf2dd9bea8b1e33b946c266baa"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/epsonrtc/epsonrtc.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "74e0c2febd7669a74c13a7ccde79108b55a5e04b",
+    "size": 3694,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/74e0c2febd7669a74c13a7ccde79108b55a5e04b"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/epsonrtc/epsonrtc.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "62ff70efbee5a595fee53fb22a528c136c351f81",
+    "size": 1667,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/62ff70efbee5a595fee53fb22a528c136c351f81"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/epsonrtc/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f3ab59ee800f939ecb82b76b58505638e50ee766",
+    "size": 4272,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f3ab59ee800f939ecb82b76b58505638e50ee766"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/epsonrtc/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0b75af61a6d5619db7b452f2ff6a4ab91a48ca5a",
+    "size": 920,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0b75af61a6d5619db7b452f2ff6a4ab91a48ca5a"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/epsonrtc/time.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "08c13a49f4e0be07d883a215862b159e5f3eea4a",
+    "size": 3771,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/08c13a49f4e0be07d883a215862b159e5f3eea4a"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/event/event.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "08c053a3f73699b8d4aa6bd55828a904749df261",
+    "size": 2650,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/08c053a3f73699b8d4aa6bd55828a904749df261"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/event/event.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b2f0de4c6027f5ebb0836395f9f9c6790a1caccd",
+    "size": 1261,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b2f0de4c6027f5ebb0836395f9f9c6790a1caccd"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/event/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b315cdc9b1d65e93377a6a0dc902e4b7801962f1",
+    "size": 239,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b315cdc9b1d65e93377a6a0dc902e4b7801962f1"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/hitachidsp/data-rom.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6d1d0e38fe17c0737577779d879a79a7bd33585f",
+    "size": 10743,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6d1d0e38fe17c0737577779d879a79a7bd33585f"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/hitachidsp/hitachidsp.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c4d2a513d60bff6502ed72ea46dd068ab3243a64",
+    "size": 783,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c4d2a513d60bff6502ed72ea46dd068ab3243a64"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/hitachidsp/hitachidsp.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "632aca3ee9c9ad93ea3e793b3ea2ebbec47917ac",
+    "size": 1483,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/632aca3ee9c9ad93ea3e793b3ea2ebbec47917ac"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/hitachidsp/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c822c9f2ab42a0da32fb04a114a61dec7e668c45",
+    "size": 8740,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c822c9f2ab42a0da32fb04a114a61dec7e668c45"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/hitachidsp/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b4b8521354a6828c5e1441a83c8b340ccbc473ac",
+    "size": 418,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b4b8521354a6828c5e1441a83c8b340ccbc473ac"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/boot-roms.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1794c587ae8252945403edce0381828aa54c90ff",
+    "size": 1751,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1794c587ae8252945403edce0381828aa54c90ff"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/icd.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9a39f90b3b2f956b55179626bc825081b070e8e4",
+    "size": 5035,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9a39f90b3b2f956b55179626bc825081b070e8e4"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/icd.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "baef0ec6da9420d4f4a92956bcc861668ec5e4e6",
+    "size": 2128,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/baef0ec6da9420d4f4a92956bcc861668ec5e4e6"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/interface.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c80d90a6ba734074e5fa08a4f2ac19b66de061a4",
+    "size": 2406,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c80d90a6ba734074e5fa08a4f2ac19b66de061a4"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/io.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1f32b2a9568c674c57e3f1a46b479f9aeb730438",
+    "size": 2124,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1f32b2a9568c674c57e3f1a46b479f9aeb730438"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/icd/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fd0259cb04ef1b4d93bd5b63a875397b2b89e7fc",
+    "size": 950,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fd0259cb04ef1b4d93bd5b63a875397b2b89e7fc"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/mcc/mcc.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "17136273b1627a8eadd90ddb3f52d475f4d83df2",
+    "size": 9033,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/17136273b1627a8eadd90ddb3f52d475f4d83df2"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/mcc/mcc.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7409e6653166220ad50818970e7c063dd421a5c8",
+    "size": 1606,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7409e6653166220ad50818970e7c063dd421a5c8"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/mcc/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0876c69fc18725ea4cc7a6de6733a6e836106a6a",
+    "size": 775,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0876c69fc18725ea4cc7a6de6733a6e836106a6a"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/msu1/msu1.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2caf4e2e98f77533f575dc195be2a08c9e9390cc",
+    "size": 4572,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2caf4e2e98f77533f575dc195be2a08c9e9390cc"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/msu1/msu1.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0b3f9375f350d42b44f52303cf4f50cec8abb4af",
+    "size": 1098,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0b3f9375f350d42b44f52303cf4f50cec8abb4af"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/msu1/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d6658dff03ae04493d0dccb30a18922be22e8de1",
+    "size": 500,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d6658dff03ae04493d0dccb30a18922be22e8de1"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/necdsp/necdsp.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3942d98a591babebbc2513f56791def27f3fd58d",
+    "size": 1205,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3942d98a591babebbc2513f56791def27f3fd58d"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/necdsp/necdsp.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dd29fbbd42bec3616478654e05fbaebb930482b9",
+    "size": 511,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/dd29fbbd42bec3616478654e05fbaebb930482b9"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/necdsp/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8708471387e4c3bf4e66ed89cb79695e717159b8",
+    "size": 659,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8708471387e4c3bf4e66ed89cb79695e717159b8"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/obc1/obc1.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9124067cee5b1fc83853b54edb70dc48cc12ae56",
+    "size": 1970,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9124067cee5b1fc83853b54edb70dc48cc12ae56"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/obc1/obc1.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4c42eb8b8bbae6e5de0177180033ae58fb4c9620",
+    "size": 415,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4c42eb8b8bbae6e5de0177180033ae58fb4c9620"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/obc1/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "851a16de3ee7e04cd7ee94e649caa6112dc0fb17",
+    "size": 169,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/851a16de3ee7e04cd7ee94e649caa6112dc0fb17"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/bwram.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "967fdccc747ffca0391d58b6f314e804a86fced4",
+    "size": 4179,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/967fdccc747ffca0391d58b6f314e804a86fced4"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/dma.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f7b4aeb69f81259a2ee1db30e16aea4547c724f0",
+    "size": 3778,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f7b4aeb69f81259a2ee1db30e16aea4547c724f0"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/io.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ae03007a24e6820065aca29c15053751c3e84410",
+    "size": 13363,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ae03007a24e6820065aca29c15053751c3e84410"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/iram.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2a89faf781c327e3340db9cc40e83824ef8d5edd",
+    "size": 1123,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2a89faf781c327e3340db9cc40e83824ef8d5edd"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f37d3b4ab8c4c627851c94b94a42e48a31ad4175",
+    "size": 3884,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f37d3b4ab8c4c627851c94b94a42e48a31ad4175"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/rom.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6aa85f5146e99347eb58149ff6d9c7eb9eb02202",
+    "size": 2472,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6aa85f5146e99347eb58149ff6d9c7eb9eb02202"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/sa1.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "de9593e724b0df54140b3239e45624157ef9e5ab",
+    "size": 5974,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/de9593e724b0df54140b3239e45624157ef9e5ab"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/sa1.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "66dc6c4c3efde5d695acb7f35ee0d2eb11465040",
+    "size": 5839,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/66dc6c4c3efde5d695acb7f35ee0d2eb11465040"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sa1/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d528563c100dc1c418f516d74f57ea623970ffa0",
+    "size": 2472,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d528563c100dc1c418f516d74f57ea623970ffa0"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sdd1/decompressor.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "edce9e738ed732c81dfabf6143177ca4fba69b20",
+    "size": 7516,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/edce9e738ed732c81dfabf6143177ca4fba69b20"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sdd1/decompressor.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e972c821658caa3606bebb5435fc0e17f697a824",
+    "size": 2264,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e972c821658caa3606bebb5435fc0e17f697a824"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sdd1/sdd1.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0727e1b233380e323f413de2ea0d9ea878836b77",
+    "size": 3861,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0727e1b233380e323f413de2ea0d9ea878836b77"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sdd1/sdd1.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dd20afe169e410e2e9ec75ea9e4fc11fd557e9bd",
+    "size": 925,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/dd20afe169e410e2e9ec75ea9e4fc11fd557e9bd"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sdd1/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b4b57a83ef733a25956a665ed9b2250864cea044",
+    "size": 1442,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b4b57a83ef733a25956a665ed9b2250864cea044"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sharprtc/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3803f1ec7911105382e576b53366263e80bfeb4f",
+    "size": 2019,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3803f1ec7911105382e576b53366263e80bfeb4f"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sharprtc/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d4666a19962ccbff4c7a6dcb990911a03256dba0",
+    "size": 265,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d4666a19962ccbff4c7a6dcb990911a03256dba0"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sharprtc/sharprtc.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "707826572908509c8173a42e3fd7b7fe9c117073",
+    "size": 2461,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/707826572908509c8173a42e3fd7b7fe9c117073"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sharprtc/sharprtc.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9ce97b78e693d78b99c6287125562922b4210e1f",
+    "size": 1048,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9ce97b78e693d78b99c6287125562922b4210e1f"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/sharprtc/time.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "be7355df815670efcae14edbdbc58654104dcc77",
+    "size": 1861,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/be7355df815670efcae14edbdbc58654104dcc77"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/alu.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6b71dbc64dab56597b1681d363e22573d8fcc79d",
+    "size": 1906,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6b71dbc64dab56597b1681d363e22573d8fcc79d"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/data.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b10c0f1080bed2339ef36edc1c0c7a8c6ac945a1",
+    "size": 1936,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b10c0f1080bed2339ef36edc1c0c7a8c6ac945a1"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/dcu.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b91f2b63bba30a03fe62a71ce9feac281d07e47c",
+    "size": 1535,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b91f2b63bba30a03fe62a71ce9feac281d07e47c"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/decompressor.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3ca163c974ca03ff09bd22be097fb4fc82fc1db2",
+    "size": 6230,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3ca163c974ca03ff09bd22be097fb4fc82fc1db2"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5860be4bc195a7bb6027dc5aa5c7ab0811fa055d",
+    "size": 1152,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5860be4bc195a7bb6027dc5aa5c7ab0811fa055d"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/spc7110.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a29812450ccb6f6be95b192e3000e8c16317c04e",
+    "size": 7644,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a29812450ccb6f6be95b192e3000e8c16317c04e"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/spc7110/spc7110.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ab8d4561d662f9f6b3e9997179e084db0b12af2c",
+    "size": 3418,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ab8d4561d662f9f6b3e9997179e084db0b12af2c"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/st0010/data.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "52b251f9039ddd7e7f35f0a9b797a7ad578bdef0",
+    "size": 10592,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/52b251f9039ddd7e7f35f0a9b797a7ad578bdef0"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/st0010/opcodes.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "57a54975a51b8752bbb946c5778d1c4c2fe337ea",
+    "size": 6604,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/57a54975a51b8752bbb946c5778d1c4c2fe337ea"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/st0010/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "25bf4789e798d176dcf4563e5878b7c0b327eebd",
+    "size": 69,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/25bf4789e798d176dcf4563e5878b7c0b327eebd"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/st0010/st0010.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "55eb815e09c4c905c2e232d8f77e192a6e65337e",
+    "size": 798,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/55eb815e09c4c905c2e232d8f77e192a6e65337e"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/st0010/st0010.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8dd2036f26b69e30dbcd31723bd01dfe7f1ba0d9",
+    "size": 930,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8dd2036f26b69e30dbcd31723bd01dfe7f1ba0d9"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/bus.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "416383bc099cd0f6343b4e60c9c601a082d67d35",
+    "size": 1036,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/416383bc099cd0f6343b4e60c9c601a082d67d35"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/core.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "eb44044a6b47edd68018ae035ae5eb2c1f3b9715",
+    "size": 3281,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/eb44044a6b47edd68018ae035ae5eb2c1f3b9715"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/io.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e3808e7f0e2d875b691c2a129f484d475ee822d8",
+    "size": 1921,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e3808e7f0e2d875b691c2a129f484d475ee822d8"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "01a8c8210f23a7960744e13932855e3821168d73",
+    "size": 2475,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/01a8c8210f23a7960744e13932855e3821168d73"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "214f5dd35ffa757bb2cfb67c8919bb5cd99702ca",
+    "size": 132,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/214f5dd35ffa757bb2cfb67c8919bb5cd99702ca"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/superfx.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "847f6a060e153a59e2950d513eb7578165322b95",
+    "size": 1314,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/847f6a060e153a59e2950d513eb7578165322b95"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/superfx.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "97df3dfc333a86cd86ef2f239e14adc0493d8426",
+    "size": 1997,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/97df3dfc333a86cd86ef2f239e14adc0493d8426"
+  },
+  {
+    "path": "bsnes/sfc/coprocessor/superfx/timing.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0b4bf653add35d2c811e91ef38df5a08ca75c44d",
+    "size": 1082,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0b4bf653add35d2c811e91ef38df5a08ca75c44d"
+  },
+  {
+    "path": "bsnes/sfc/cpu/cpu.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b6fec167ae25b01236e158bdbceae5c9b24ce4f4",
+    "size": 3153,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b6fec167ae25b01236e158bdbceae5c9b24ce4f4"
+  },
+  {
+    "path": "bsnes/sfc/cpu/cpu.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2d79adbcfb4d379c828b7cdf1e76eaca370054fb",
+    "size": 5871,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2d79adbcfb4d379c828b7cdf1e76eaca370054fb"
+  },
+  {
+    "path": "bsnes/sfc/cpu/dma.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9f4a10f84c69ff3c39973494370c33a8ca216c68",
+    "size": 4966,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9f4a10f84c69ff3c39973494370c33a8ca216c68"
+  },
+  {
+    "path": "bsnes/sfc/cpu/io.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a4d9a5ec6efe25782fa1cd9185d0c74ee4e78504",
+    "size": 8391,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a4d9a5ec6efe25782fa1cd9185d0c74ee4e78504"
+  },
+  {
+    "path": "bsnes/sfc/cpu/irq.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "05deed3869b002048bd79648222cf05a6ceea4df",
+    "size": 2572,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/05deed3869b002048bd79648222cf05a6ceea4df"
+  },
+  {
+    "path": "bsnes/sfc/cpu/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c63de17a449e6c0893a799447e3010cf96fe6226",
+    "size": 1822,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c63de17a449e6c0893a799447e3010cf96fe6226"
+  },
+  {
+    "path": "bsnes/sfc/cpu/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ec6f2e399c730a8144ff925e6e3feef7c6f46312",
+    "size": 2466,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ec6f2e399c730a8144ff925e6e3feef7c6f46312"
+  },
+  {
+    "path": "bsnes/sfc/cpu/timing.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dfc8b7a5c91d47c450c077b57862706b41c320dc",
+    "size": 7951,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/dfc8b7a5c91d47c450c077b57862706b41c320dc"
+  },
+  {
+    "path": "bsnes/sfc/dsp/SPC_DSP.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a89d491f9546efcfd2345b2fd199fef9d280bdb5",
+    "size": 27022,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a89d491f9546efcfd2345b2fd199fef9d280bdb5"
+  },
+  {
+    "path": "bsnes/sfc/dsp/SPC_DSP.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "50fd7beab163a072fa39c2805043750488cb24ce",
+    "size": 7867,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/50fd7beab163a072fa39c2805043750488cb24ce"
+  },
+  {
+    "path": "bsnes/sfc/dsp/blargg_common.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "75edff3914d723b8e3a1668eb9c3e02c46cb9195",
+    "size": 5205,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/75edff3914d723b8e3a1668eb9c3e02c46cb9195"
+  },
+  {
+    "path": "bsnes/sfc/dsp/blargg_config.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "94570ca0bac5f5b88b4a674948aeffbe2501e8cc",
+    "size": 642,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/94570ca0bac5f5b88b4a674948aeffbe2501e8cc"
+  },
+  {
+    "path": "bsnes/sfc/dsp/blargg_endian.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f2daca6416f0a337d0dc30efc0c0af19c2a62916",
+    "size": 6364,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f2daca6416f0a337d0dc30efc0c0af19c2a62916"
+  },
+  {
+    "path": "bsnes/sfc/dsp/blargg_source.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5e45c4fb42637114cd53d9e6f4d0f9cd9405c2b5",
+    "size": 3037,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5e45c4fb42637114cd53d9e6f4d0f9cd9405c2b5"
+  },
+  {
+    "path": "bsnes/sfc/dsp/dsp.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "eb6f78bbf926599ee499e25498961ce9c7ed4313",
+    "size": 1781,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/eb6f78bbf926599ee499e25498961ce9c7ed4313"
+  },
+  {
+    "path": "bsnes/sfc/dsp/dsp.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1cc97f052eceaff58e3f40c8718b051738fc8cd0",
+    "size": 512,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1cc97f052eceaff58e3f40c8718b051738fc8cd0"
+  },
+  {
+    "path": "bsnes/sfc/dsp/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ec45155e3b4ab7f1db2ab95bba461c46810855a6",
+    "size": 721,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ec45155e3b4ab7f1db2ab95bba461c46810855a6"
+  },
+  {
+    "path": "bsnes/sfc/expansion/21fx/21fx.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dbf891c9316687064ff11299c542230678c141e9",
+    "size": 3514,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/dbf891c9316687064ff11299c542230678c141e9"
+  },
+  {
+    "path": "bsnes/sfc/expansion/21fx/21fx.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "63e7c9dd2de28af7d5bc3a4d833d0361a2f83a79",
+    "size": 876,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/63e7c9dd2de28af7d5bc3a4d833d0361a2f83a79"
+  },
+  {
+    "path": "bsnes/sfc/expansion/expansion.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "497a8f13cb1f92560241da155ff489b38cb4543a",
+    "size": 728,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/497a8f13cb1f92560241da155ff489b38cb4543a"
+  },
+  {
+    "path": "bsnes/sfc/expansion/expansion.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "78e0e0e35b6e168a563948af190559a886a8c787",
+    "size": 389,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/78e0e0e35b6e168a563948af190559a886a8c787"
+  },
+  {
+    "path": "bsnes/sfc/expansion/satellaview/satellaview.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "74ffa9f25983e0e21452753809ed6aa5f19711af",
+    "size": 2565,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/74ffa9f25983e0e21452753809ed6aa5f19711af"
+  },
+  {
+    "path": "bsnes/sfc/expansion/satellaview/satellaview.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "57c355ca5193f00d09db339502eaf0170fbdf962",
+    "size": 505,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/57c355ca5193f00d09db339502eaf0170fbdf962"
+  },
+  {
+    "path": "bsnes/sfc/interface/configuration.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "769b8b0c48aa173e1fe127024e2782b9c1aa313d",
+    "size": 2798,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/769b8b0c48aa173e1fe127024e2782b9c1aa313d"
+  },
+  {
+    "path": "bsnes/sfc/interface/configuration.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5f4bd683c23d6b7f2c1bae00d642099ead9c4681",
+    "size": 1518,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5f4bd683c23d6b7f2c1bae00d642099ead9c4681"
+  },
+  {
+    "path": "bsnes/sfc/interface/interface.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "51d3b9b1b3a4cb659f9e87a6c0b9c6a7b8fd3fe4",
+    "size": 9194,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/51d3b9b1b3a4cb659f9e87a6c0b9c6a7b8fd3fe4"
+  },
+  {
+    "path": "bsnes/sfc/interface/interface.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d9437487a8fe4691f91da82a1b871b0fc8c93e45",
+    "size": 2175,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d9437487a8fe4691f91da82a1b871b0fc8c93e45"
+  },
+  {
+    "path": "bsnes/sfc/memory/memory-inline.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c20d0eca49a40bf3827bffc63bc8f5911519edb6",
+    "size": 723,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c20d0eca49a40bf3827bffc63bc8f5911519edb6"
+  },
+  {
+    "path": "bsnes/sfc/memory/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4b7600968126c142e83a1e4ec3104a0030f346e7",
+    "size": 2810,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4b7600968126c142e83a1e4ec3104a0030f346e7"
+  },
+  {
+    "path": "bsnes/sfc/memory/memory.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fa028309d8548bfc48c4312a49b642ea02596bf6",
+    "size": 1280,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fa028309d8548bfc48c4312a49b642ea02596bf6"
+  },
+  {
+    "path": "bsnes/sfc/memory/protectable.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a6f8a5b384eaaa2b0a4ceb3bb2fa97580d377a12",
+    "size": 1173,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a6f8a5b384eaaa2b0a4ceb3bb2fa97580d377a12"
+  },
+  {
+    "path": "bsnes/sfc/memory/readable.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fcaf14b33496a15c2a450aedc0f1675728393420",
+    "size": 971,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fcaf14b33496a15c2a450aedc0f1675728393420"
+  },
+  {
+    "path": "bsnes/sfc/memory/writable.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7d51303fc58b643c42833e185593df405cc27d83",
+    "size": 922,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7d51303fc58b643c42833e185593df405cc27d83"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/background.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2a9126cc9b069a2fd3c654b10ae5c98b6319c546",
+    "size": 6044,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2a9126cc9b069a2fd3c654b10ae5c98b6319c546"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/io.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4e445a03369c6d28592cb03c2c88b0989b89af5c",
+    "size": 18758,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4e445a03369c6d28592cb03c2c88b0989b89af5c"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/line.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7edf7e1845abfd21475de41b3e790e7962f19759",
+    "size": 6585,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7edf7e1845abfd21475de41b3e790e7962f19759"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/mode7.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dc44accfbe6ee3a024e3fb3e3400da432804eb23",
+    "size": 2586,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/dc44accfbe6ee3a024e3fb3e3400da432804eb23"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/mode7hd.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "892ad25d9ffa682a231a1dfde34dedb5c789350d",
+    "size": 10188,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/892ad25d9ffa682a231a1dfde34dedb5c789350d"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/object.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c0456cf434064ec98e0d3d05705d6d25db77338e",
+    "size": 6428,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c0456cf434064ec98e0d3d05705d6d25db77338e"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/ppu.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "718a63384dae5cf13eba794e31632bd012885145",
+    "size": 6093,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/718a63384dae5cf13eba794e31632bd012885145"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/ppu.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2ef93c4222f226246701703b80e9aeb761fc22d1",
+    "size": 9321,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2ef93c4222f226246701703b80e9aeb761fc22d1"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ff6b41711fae872d78b65f7fa1ae0f25704360f0",
+    "size": 3631,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ff6b41711fae872d78b65f7fa1ae0f25704360f0"
+  },
+  {
+    "path": "bsnes/sfc/ppu-fast/window.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1794b99979db8b8d5d2f9338d2861e76bd1f5fd7",
+    "size": 2577,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1794b99979db8b8d5d2f9338d2861e76bd1f5fd7"
+  },
+  {
+    "path": "bsnes/sfc/ppu/background.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7188ebc049061a54a430056d50fbaf3669764fbf",
+    "size": 6881,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7188ebc049061a54a430056d50fbaf3669764fbf"
+  },
+  {
+    "path": "bsnes/sfc/ppu/background.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5df47dc4da9f3eaedbc5b990c8b4a6d2318cae34",
+    "size": 1777,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5df47dc4da9f3eaedbc5b990c8b4a6d2318cae34"
+  },
+  {
+    "path": "bsnes/sfc/ppu/counter/counter-inline.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "687a7fad88d05a1dbee55a0fb0c00b36d1f81049",
+    "size": 2813,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/687a7fad88d05a1dbee55a0fb0c00b36d1f81049"
+  },
+  {
+    "path": "bsnes/sfc/ppu/counter/counter.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "d4e537103197346044d54de0050656f7b9693baf",
+    "size": 1624,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d4e537103197346044d54de0050656f7b9693baf"
+  },
+  {
+    "path": "bsnes/sfc/ppu/counter/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "aa798afd79d1a89a90d6e497f0801053eaa2d703",
+    "size": 273,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/aa798afd79d1a89a90d6e497f0801053eaa2d703"
+  },
+  {
+    "path": "bsnes/sfc/ppu/io.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "745b3331075f3b1fd06e7ddecf8fab81d873ac22",
+    "size": 18059,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/745b3331075f3b1fd06e7ddecf8fab81d873ac22"
+  },
+  {
+    "path": "bsnes/sfc/ppu/main.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "68f994ca8344f19b61b2015f88cd6e0999380056",
+    "size": 6184,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/68f994ca8344f19b61b2015f88cd6e0999380056"
+  },
+  {
+    "path": "bsnes/sfc/ppu/mode7.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4b4413b9fe98e3ffc1a5dc8698c5e7dfa15bee1b",
+    "size": 2076,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4b4413b9fe98e3ffc1a5dc8698c5e7dfa15bee1b"
+  },
+  {
+    "path": "bsnes/sfc/ppu/mosaic.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "79fe4d5106ce88671a88f56a870768e8f4ca4d5a",
+    "size": 581,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/79fe4d5106ce88671a88f56a870768e8f4ca4d5a"
+  },
+  {
+    "path": "bsnes/sfc/ppu/mosaic.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "261739e6856cd3a577f806aefbb533786a2eab18",
+    "size": 269,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/261739e6856cd3a577f806aefbb533786a2eab18"
+  },
+  {
+    "path": "bsnes/sfc/ppu/oam.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b3d59fd98765630cff18cad998b9bfdcef8f240a",
+    "size": 2543,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b3d59fd98765630cff18cad998b9bfdcef8f240a"
+  },
+  {
+    "path": "bsnes/sfc/ppu/object.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d22068b2be9dc4d9fed37fe658e840fbb96d5aa4",
+    "size": 5597,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d22068b2be9dc4d9fed37fe658e840fbb96d5aa4"
+  },
+  {
+    "path": "bsnes/sfc/ppu/object.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a3687849a9530ff2e41cc96c30edd32912092c42",
+    "size": 1570,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a3687849a9530ff2e41cc96c30edd32912092c42"
+  },
+  {
+    "path": "bsnes/sfc/ppu/ppu.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dc8d135fce372688fd66cddd30b9641ee09bc3ba",
+    "size": 4482,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/dc8d135fce372688fd66cddd30b9641ee09bc3ba"
+  },
+  {
+    "path": "bsnes/sfc/ppu/ppu.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "353acf27099c12a0be0124ad3ea584767742d664",
+    "size": 3793,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/353acf27099c12a0be0124ad3ea584767742d664"
+  },
+  {
+    "path": "bsnes/sfc/ppu/screen.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7455effc30acf346dc381dc9ae6a67773cb0e15c",
+    "size": 6503,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7455effc30acf346dc381dc9ae6a67773cb0e15c"
+  },
+  {
+    "path": "bsnes/sfc/ppu/screen.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "87dac3c898e3edef4e300505c0626dbcc9ac3024",
+    "size": 954,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/87dac3c898e3edef4e300505c0626dbcc9ac3024"
+  },
+  {
+    "path": "bsnes/sfc/ppu/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9a022211e4add0d69de5f0407cc60ed8f43bf1b3",
+    "size": 6554,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9a022211e4add0d69de5f0407cc60ed8f43bf1b3"
+  },
+  {
+    "path": "bsnes/sfc/ppu/window.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "96d83d513ea2fb336c9c531fbe97ea0ae3ad0fc2",
+    "size": 3471,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/96d83d513ea2fb336c9c531fbe97ea0ae3ad0fc2"
+  },
+  {
+    "path": "bsnes/sfc/ppu/window.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ff3d8453a77f5819b871807f19bcf5d7b46effd8",
+    "size": 849,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ff3d8453a77f5819b871807f19bcf5d7b46effd8"
+  },
+  {
+    "path": "bsnes/sfc/sfc.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "60ef0543f90719ccc26cb1fa56480013ec1d6f5d",
+    "size": 3795,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/60ef0543f90719ccc26cb1fa56480013ec1d6f5d"
+  },
+  {
+    "path": "bsnes/sfc/slot/bsmemory/bsmemory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3adf0750af8f24da1e5ebbb7d63eaadf9826222d",
+    "size": 16345,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3adf0750af8f24da1e5ebbb7d63eaadf9826222d"
+  },
+  {
+    "path": "bsnes/sfc/slot/bsmemory/bsmemory.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "efa12731b22d615c5fde52072fa087af2fa9f811",
+    "size": 3902,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/efa12731b22d615c5fde52072fa087af2fa9f811"
+  },
+  {
+    "path": "bsnes/sfc/slot/bsmemory/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "45e3e212e2b2420362d06d1847a3e9136c8e76cf",
+    "size": 1685,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/45e3e212e2b2420362d06d1847a3e9136c8e76cf"
+  },
+  {
+    "path": "bsnes/sfc/slot/slot.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e1d4ab6786e82f15165162fb20dc766f031581b",
+    "size": 90,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0e1d4ab6786e82f15165162fb20dc766f031581b"
+  },
+  {
+    "path": "bsnes/sfc/slot/slot.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1e28ccb1a608df92e81eacf94905f227acf919e1",
+    "size": 90,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1e28ccb1a608df92e81eacf94905f227acf919e1"
+  },
+  {
+    "path": "bsnes/sfc/slot/sufamiturbo/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0f97d98c49143666b68408a8d7b28f5420fa990f",
+    "size": 99,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0f97d98c49143666b68408a8d7b28f5420fa990f"
+  },
+  {
+    "path": "bsnes/sfc/slot/sufamiturbo/sufamiturbo.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5c6fc058d26a94de73f884dd5c01d34b9094a52b",
+    "size": 279,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5c6fc058d26a94de73f884dd5c01d34b9094a52b"
+  },
+  {
+    "path": "bsnes/sfc/slot/sufamiturbo/sufamiturbo.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6f196bf77a9b8b2b70c19cc994eb9f98925f826c",
+    "size": 270,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6f196bf77a9b8b2b70c19cc994eb9f98925f826c"
+  },
+  {
+    "path": "bsnes/sfc/smp/io.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ad1aea65130b3438b2208cf31aa4c367fe349471",
+    "size": 3650,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ad1aea65130b3438b2208cf31aa4c367fe349471"
+  },
+  {
+    "path": "bsnes/sfc/smp/memory.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "32af649e339de684e113dcf8d7659bef5b435bac",
+    "size": 1327,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/32af649e339de684e113dcf8d7659bef5b435bac"
+  },
+  {
+    "path": "bsnes/sfc/smp/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "caaec3aba01983cb001bc21d6bf28d79de7152ce",
+    "size": 1210,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/caaec3aba01983cb001bc21d6bf28d79de7152ce"
+  },
+  {
+    "path": "bsnes/sfc/smp/smp.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4002855a751eeb38dd311a2d7f888284a2f99c3d",
+    "size": 934,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4002855a751eeb38dd311a2d7f888284a2f99c3d"
+  },
+  {
+    "path": "bsnes/sfc/smp/smp.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4b13dc6ae198ff4e8aa29ba47b70c92a322b80e4",
+    "size": 2276,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4b13dc6ae198ff4e8aa29ba47b70c92a322b80e4"
+  },
+  {
+    "path": "bsnes/sfc/smp/timing.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4f70d561ff88929e405aad869896de7ae5a86432",
+    "size": 2789,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4f70d561ff88929e405aad869896de7ae5a86432"
+  },
+  {
+    "path": "bsnes/sfc/system/serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "75c0e5d9453e2483f864ff45a6f1989238117a4d",
+    "size": 3652,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/75c0e5d9453e2483f864ff45a6f1989238117a4d"
+  },
+  {
+    "path": "bsnes/sfc/system/system.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f07a244ec90ed5818c333dbf31baf6e37c5e177d",
+    "size": 8455,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f07a244ec90ed5818c333dbf31baf6e37c5e177d"
+  },
+  {
+    "path": "bsnes/sfc/system/system.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4642c1ad83f23b85f6ca3798270026204a48bdd9",
+    "size": 1561,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4642c1ad83f23b85f6ca3798270026204a48bdd9"
+  },
+  {
+    "path": "libco/LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7719049898265274e5ee2f27a04969e4210180c9",
+    "size": 758,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7719049898265274e5ee2f27a04969e4210180c9"
+  },
+  {
+    "path": "libco/aarch64.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "980686b8918c0ffd8ec9ab57edf15c362277c964",
+    "size": 3070,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/980686b8918c0ffd8ec9ab57edf15c362277c964"
+  },
+  {
+    "path": "libco/amd64.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fa454809f1741e83a2a11bfcf943c3488a4d7546",
+    "size": 6149,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fa454809f1741e83a2a11bfcf943c3488a4d7546"
+  },
+  {
+    "path": "libco/arm.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6f0aa24de854334b9932f1ebbc736e328e63d45d",
+    "size": 2010,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6f0aa24de854334b9932f1ebbc736e328e63d45d"
+  },
+  {
+    "path": "libco/doc/examples/test.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "753ea52f266e30c9f8d4ee609155f429980be8d4",
+    "size": 97,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/753ea52f266e30c9f8d4ee609155f429980be8d4"
+  },
+  {
+    "path": "libco/doc/examples/test_args.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1e6e2bbb5a397dbe0a7bea913732366bdc5e39ac",
+    "size": 2253,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1e6e2bbb5a397dbe0a7bea913732366bdc5e39ac"
+  },
+  {
+    "path": "libco/doc/examples/test_serialization.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "15fbdb196fe0bcc3607d4b4868d9804021486c7a",
+    "size": 2309,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/15fbdb196fe0bcc3607d4b4868d9804021486c7a"
+  },
+  {
+    "path": "libco/doc/examples/test_timing.cpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0232e47e0d6bca7e861cefb7a1ab435c0370c097",
+    "size": 1106,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0232e47e0d6bca7e861cefb7a1ab435c0370c097"
+  },
+  {
+    "path": "libco/fiber.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3bd2c4ed2597770540b7be9ecef07f922eaa2ee5",
+    "size": 1074,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3bd2c4ed2597770540b7be9ecef07f922eaa2ee5"
+  },
+  {
+    "path": "libco/libco.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "21fe4cabef63b31749b21924dde7a7aa89e1efa8",
+    "size": 951,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/21fe4cabef63b31749b21924dde7a7aa89e1efa8"
+  },
+  {
+    "path": "libco/libco.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "633cd54238571ee6432f2f75283303b28d7033f3",
+    "size": 442,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/633cd54238571ee6432f2f75283303b28d7033f3"
+  },
+  {
+    "path": "libco/ppc.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a39d558eea0a52f5e881d31344603484ba85635a",
+    "size": 13649,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a39d558eea0a52f5e881d31344603484ba85635a"
+  },
+  {
+    "path": "libco/ppc64v2.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "349f87b8f55ee81c57b5556df7daaa229a264c7f",
+    "size": 5550,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/349f87b8f55ee81c57b5556df7daaa229a264c7f"
+  },
+  {
+    "path": "libco/settings.h",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "721c1acfa156ad92b1667493183265a545c1e6c8",
+    "size": 4716,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/721c1acfa156ad92b1667493183265a545c1e6c8"
+  },
+  {
+    "path": "libco/sjlj.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5af1472981897147ca42d9b8f7b6707a31a755df",
+    "size": 3405,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5af1472981897147ca42d9b8f7b6707a31a755df"
+  },
+  {
+    "path": "libco/ucontext.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5ff76af3c8b28391f3e1e196049750e756702de3",
+    "size": 2329,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5ff76af3c8b28391f3e1e196049750e756702de3"
+  },
+  {
+    "path": "libco/x86.c",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d31b4ac352e517ebaeb600cbf1d1dfc0f5c7be80",
+    "size": 3151,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d31b4ac352e517ebaeb600cbf1d1dfc0f5c7be80"
+  },
+  {
+    "path": "nall/GNUmakefile",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "246bf55b8f355a21896739f5470c1ecdd21289e1",
+    "size": 6107,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/246bf55b8f355a21896739f5470c1ecdd21289e1"
+  },
+  {
+    "path": "nall/adaptive-array.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9ca84e7c6cb6c655988a08dd409b3573e1ae5b0a",
+    "size": 1240,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9ca84e7c6cb6c655988a08dd409b3573e1ae5b0a"
+  },
+  {
+    "path": "nall/algorithm.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "34565f11e2c36ab5b1c77f9bfe3a41d8585965a2",
+    "size": 673,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/34565f11e2c36ab5b1c77f9bfe3a41d8585965a2"
+  },
+  {
+    "path": "nall/any.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "d7e789a9fab72075516f09da1b652e552c79a0ab",
+    "size": 2465,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d7e789a9fab72075516f09da1b652e552c79a0ab"
+  },
+  {
+    "path": "nall/arguments.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6fb706d13afc04459206fef6399ba867cad83a62",
+    "size": 4423,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6fb706d13afc04459206fef6399ba867cad83a62"
+  },
+  {
+    "path": "nall/arithmetic.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "388370f158d6a7bb5ff0a905c2f66a640f0df0d5",
+    "size": 2173,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/388370f158d6a7bb5ff0a905c2f66a640f0df0d5"
+  },
+  {
+    "path": "nall/arithmetic/barrett.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ffbaf7c5c9eba8f40c4d5808a713c3b905d514f2",
+    "size": 723,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ffbaf7c5c9eba8f40c4d5808a713c3b905d514f2"
+  },
+  {
+    "path": "nall/arithmetic/natural.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cc1bd907ce67bf8c09e8a06fc3cf15503fcffc38",
+    "size": 16191,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/cc1bd907ce67bf8c09e8a06fc3cf15503fcffc38"
+  },
+  {
+    "path": "nall/arithmetic/unsigned.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5ed7ecd66da0ad24c277b27e69553c012ec14a4b",
+    "size": 1585,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5ed7ecd66da0ad24c277b27e69553c012ec14a4b"
+  },
+  {
+    "path": "nall/array-span.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "96c791d41b7ee5f1648fd464bab336fe832f255e",
+    "size": 2617,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/96c791d41b7ee5f1648fd464bab336fe832f255e"
+  },
+  {
+    "path": "nall/array-view.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1c990b02b31880240fec4aa6461dd6de79be044f",
+    "size": 4292,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1c990b02b31880240fec4aa6461dd6de79be044f"
+  },
+  {
+    "path": "nall/array.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2d705337db5d395c8c3cdd0dd0ef0d79ecd200d7",
+    "size": 2101,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2d705337db5d395c8c3cdd0dd0ef0d79ecd200d7"
+  },
+  {
+    "path": "nall/atoi.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "d6fba252cf135a4cd16b371ef2ea30b293362766",
+    "size": 2235,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d6fba252cf135a4cd16b371ef2ea30b293362766"
+  },
+  {
+    "path": "nall/beat/archive/container.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bdfce1da88a596b3eb782f95a15b327f47290171",
+    "size": 5917,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/bdfce1da88a596b3eb782f95a15b327f47290171"
+  },
+  {
+    "path": "nall/beat/archive/create.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7014e489057b4e63f6173203cee988068dadf13f",
+    "size": 2691,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7014e489057b4e63f6173203cee988068dadf13f"
+  },
+  {
+    "path": "nall/beat/archive/extract.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "41e4889139255a760399ab4e3d2fcdc8976689e3",
+    "size": 719,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/41e4889139255a760399ab4e3d2fcdc8976689e3"
+  },
+  {
+    "path": "nall/beat/archive/node.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a8821ff71744f5dba1bd8e3eda14241b3c53854b",
+    "size": 10123,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a8821ff71744f5dba1bd8e3eda14241b3c53854b"
+  },
+  {
+    "path": "nall/beat/single/apply.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cd81762ad9467c21293404e74745c0ff87a1d1f9",
+    "size": 2823,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/cd81762ad9467c21293404e74745c0ff87a1d1f9"
+  },
+  {
+    "path": "nall/beat/single/create.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "940bdfcfb82d04c5805b00c9eccc9ee71c45ac39",
+    "size": 3282,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/940bdfcfb82d04c5805b00c9eccc9ee71c45ac39"
+  },
+  {
+    "path": "nall/bit.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "c56ea4a9dd81c4149c8ebba8e6d3bb64dbfc0c5a",
+    "size": 2306,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c56ea4a9dd81c4149c8ebba8e6d3bb64dbfc0c5a"
+  },
+  {
+    "path": "nall/cd.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9fca9abab7bc8ce12ab43f060b4feb4160eb2ade",
+    "size": 936,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9fca9abab7bc8ce12ab43f060b4feb4160eb2ade"
+  },
+  {
+    "path": "nall/cd/crc16.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d0b34b1cd22e9a26d79d4c81e84ddb0912148ffb",
+    "size": 285,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d0b34b1cd22e9a26d79d4c81e84ddb0912148ffb"
+  },
+  {
+    "path": "nall/cd/edc.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bcc645a57ca5175652a09906631315853ad67c11",
+    "size": 1701,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/bcc645a57ca5175652a09906631315853ad67c11"
+  },
+  {
+    "path": "nall/cd/efm.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ea4896a858495e760321e079352948a6e7c852c7",
+    "size": 2934,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ea4896a858495e760321e079352948a6e7c852c7"
+  },
+  {
+    "path": "nall/cd/rspc.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4f776dd2cd6a5121cb41e9779a727a1b0096359f",
+    "size": 3691,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4f776dd2cd6a5121cb41e9779a727a1b0096359f"
+  },
+  {
+    "path": "nall/cd/scrambler.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cf7380e522c6c97d7382f5d6f14a460936850df9",
+    "size": 754,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/cf7380e522c6c97d7382f5d6f14a460936850df9"
+  },
+  {
+    "path": "nall/cd/session.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "447592686b41291d8cf8da8e543f7612c662c986",
+    "size": 13960,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/447592686b41291d8cf8da8e543f7612c662c986"
+  },
+  {
+    "path": "nall/cd/sync.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "513db3557f92a57a2e9b74deab469efc77c90a23",
+    "size": 516,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/513db3557f92a57a2e9b74deab469efc77c90a23"
+  },
+  {
+    "path": "nall/chrono.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b9c116220c603139aa79e6574b0be4b21fc00472",
+    "size": 6384,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b9c116220c603139aa79e6574b0be4b21fc00472"
+  },
+  {
+    "path": "nall/cipher/chacha20.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "66b71663ade4189bb8c06feeb21744d1049b6a53",
+    "size": 2936,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/66b71663ade4189bb8c06feeb21744d1049b6a53"
+  },
+  {
+    "path": "nall/counting-sort.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e4f7100e4daa82e755a5eb15294b8a9b481fdca0",
+    "size": 629,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e4f7100e4daa82e755a5eb15294b8a9b481fdca0"
+  },
+  {
+    "path": "nall/database/odbc.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bd3cba17e97ad16f64b7e9763c32191e14666b52",
+    "size": 11165,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/bd3cba17e97ad16f64b7e9763c32191e14666b52"
+  },
+  {
+    "path": "nall/database/sqlite3.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "10ab87299b8b34bb44221dd5c14b7f848b466592",
+    "size": 7848,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/10ab87299b8b34bb44221dd5c14b7f848b466592"
+  },
+  {
+    "path": "nall/decode/base.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d20f1a5e4f88fca6aeaca95f9f70d71a18412811",
+    "size": 1152,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d20f1a5e4f88fca6aeaca95f9f70d71a18412811"
+  },
+  {
+    "path": "nall/decode/base64.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a613d346ca46c98254771996255b54bf3e51b869",
+    "size": 1009,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a613d346ca46c98254771996255b54bf3e51b869"
+  },
+  {
+    "path": "nall/decode/bmp.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8aa725a3f011f9af3ccee9d8bafad69fe1e58bd8",
+    "size": 2126,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8aa725a3f011f9af3ccee9d8bafad69fe1e58bd8"
+  },
+  {
+    "path": "nall/decode/bwt.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5aeb1f8cd2d1bcb58c5c69377d8cc18ba2754196",
+    "size": 884,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5aeb1f8cd2d1bcb58c5c69377d8cc18ba2754196"
+  },
+  {
+    "path": "nall/decode/gzip.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "20f754cd766905229c7c22ff7d31d0facafcceec",
+    "size": 1633,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/20f754cd766905229c7c22ff7d31d0facafcceec"
+  },
+  {
+    "path": "nall/decode/html.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ccec3e8dea6ee217bc2128608d4453504da174b9",
+    "size": 1091,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ccec3e8dea6ee217bc2128608d4453504da174b9"
+  },
+  {
+    "path": "nall/decode/huffman.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cb8c3929d6bda366a7fda5944cb6690c73d2ce2e",
+    "size": 792,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/cb8c3929d6bda366a7fda5944cb6690c73d2ce2e"
+  },
+  {
+    "path": "nall/decode/inflate.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "0f659b709ab84d41b55c814f7ddd79ec6613b0ac",
+    "size": 8227,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0f659b709ab84d41b55c814f7ddd79ec6613b0ac"
+  },
+  {
+    "path": "nall/decode/lzsa.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a0e9c9c440bd2380171082e06c99332eacea5319",
+    "size": 1912,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a0e9c9c440bd2380171082e06c99332eacea5319"
+  },
+  {
+    "path": "nall/decode/mtf.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d70e16834bcd0e03f155649b8f4d3e32d5afc387",
+    "size": 470,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d70e16834bcd0e03f155649b8f4d3e32d5afc387"
+  },
+  {
+    "path": "nall/decode/png.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "f5c2eeda24753ed9cdf9e02980445e4c2750fbdc",
+    "size": 9081,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f5c2eeda24753ed9cdf9e02980445e4c2750fbdc"
+  },
+  {
+    "path": "nall/decode/rle.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "198428b5cdbac45ce83a6ba27f11dd1e8f1e431b",
+    "size": 955,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/198428b5cdbac45ce83a6ba27f11dd1e8f1e431b"
+  },
+  {
+    "path": "nall/decode/url.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "56526c928e0257c017d958580e0ce1d44af81530",
+    "size": 1180,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/56526c928e0257c017d958580e0ce1d44af81530"
+  },
+  {
+    "path": "nall/decode/zip.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "316009dd93f15477f486bfb506fd50ff2422fe65",
+    "size": 3289,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/316009dd93f15477f486bfb506fd50ff2422fe65"
+  },
+  {
+    "path": "nall/directory.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "17e50d6c1b9058e9ef5b0de779072b3ba409fa8c",
+    "size": 12240,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/17e50d6c1b9058e9ef5b0de779072b3ba409fa8c"
+  },
+  {
+    "path": "nall/dl.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "8116d3492181400de97d24e4976aaffd06926e6f",
+    "size": 3622,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8116d3492181400de97d24e4976aaffd06926e6f"
+  },
+  {
+    "path": "nall/dsp/dsp.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f8bf82e2b42a249d05fe0832c39de9763314f7f4",
+    "size": 39,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f8bf82e2b42a249d05fe0832c39de9763314f7f4"
+  },
+  {
+    "path": "nall/dsp/iir/biquad.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "becd2c6e36cb7a694288630b3a6834afca1cc559",
+    "size": 4189,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/becd2c6e36cb7a694288630b3a6834afca1cc559"
+  },
+  {
+    "path": "nall/dsp/iir/dc-removal.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3fdbf3a58b5a7e1a86654153c3e0ca6f7e929de7",
+    "size": 430,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3fdbf3a58b5a7e1a86654153c3e0ca6f7e929de7"
+  },
+  {
+    "path": "nall/dsp/iir/one-pole.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a2f6d980496d2130e87e677af884bdb2bb5770a0",
+    "size": 1069,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a2f6d980496d2130e87e677af884bdb2bb5770a0"
+  },
+  {
+    "path": "nall/dsp/resampler/cubic.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "eaa4aafff63f5b093a3b1fd7cefcf849fd733fa0",
+    "size": 2071,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/eaa4aafff63f5b093a3b1fd7cefcf849fd733fa0"
+  },
+  {
+    "path": "nall/elliptic-curve/curve25519.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "194efdd19e500cab2db35090f9cf1362f7af4eba",
+    "size": 1473,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/194efdd19e500cab2db35090f9cf1362f7af4eba"
+  },
+  {
+    "path": "nall/elliptic-curve/ed25519.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "afce41b125eec74dd8c60182bc2cb6a28090fae1",
+    "size": 4323,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/afce41b125eec74dd8c60182bc2cb6a28090fae1"
+  },
+  {
+    "path": "nall/elliptic-curve/modulo25519-optimized.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4d2ec01095ff6d8aa479996e16b020e2c42dc11b",
+    "size": 7685,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4d2ec01095ff6d8aa479996e16b020e2c42dc11b"
+  },
+  {
+    "path": "nall/elliptic-curve/modulo25519-reference.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f9eb485a9d572e7c71c5da5d7efc452ee14dfdac",
+    "size": 2477,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f9eb485a9d572e7c71c5da5d7efc452ee14dfdac"
+  },
+  {
+    "path": "nall/emulation/21fx.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1625e74b95a493e44f76b869f29532d9ffd0c52d",
+    "size": 3107,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1625e74b95a493e44f76b869f29532d9ffd0c52d"
+  },
+  {
+    "path": "nall/encode/base.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ac55486ee6ca70d0d733700e4eba618e1e3268e6",
+    "size": 1231,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ac55486ee6ca70d0d733700e4eba618e1e3268e6"
+  },
+  {
+    "path": "nall/encode/base64.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a1d518cf99228ea7c934a948d0d63e8ec70e18f8",
+    "size": 1685,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a1d518cf99228ea7c934a948d0d63e8ec70e18f8"
+  },
+  {
+    "path": "nall/encode/bmp.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1ccc9304706d94846361d40922192348f699b1d9",
+    "size": 1602,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1ccc9304706d94846361d40922192348f699b1d9"
+  },
+  {
+    "path": "nall/encode/bwt.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "84e00d9c49adce22b82995d089d4657ee28a3634",
+    "size": 2772,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/84e00d9c49adce22b82995d089d4657ee28a3634"
+  },
+  {
+    "path": "nall/encode/html.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6e4fd04b1a8c5f2a18c5c50c060a8474ad124f87",
+    "size": 464,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6e4fd04b1a8c5f2a18c5c50c060a8474ad124f87"
+  },
+  {
+    "path": "nall/encode/huffman.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "18aa25f1869f4037421731669a4bdf63ec088f5f",
+    "size": 2397,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/18aa25f1869f4037421731669a4bdf63ec088f5f"
+  },
+  {
+    "path": "nall/encode/lzsa.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2ca59b6eaf608d9c2baafcb5509f03afcb607b91",
+    "size": 2429,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2ca59b6eaf608d9c2baafcb5509f03afcb607b91"
+  },
+  {
+    "path": "nall/encode/mtf.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "42f24b1958f05792e7c1ffde5adf091af24a6b04",
+    "size": 576,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/42f24b1958f05792e7c1ffde5adf091af24a6b04"
+  },
+  {
+    "path": "nall/encode/rle.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "00487d562a2c19f23f6bbeec7710e546aa91916a",
+    "size": 1270,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/00487d562a2c19f23f6bbeec7710e546aa91916a"
+  },
+  {
+    "path": "nall/encode/url.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1f422e5d22e6c1a884533904496af50f8f1aa0e2",
+    "size": 770,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1f422e5d22e6c1a884533904496af50f8f1aa0e2"
+  },
+  {
+    "path": "nall/encode/wav.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1b42485576a052a0c0d5747b84555c544e266c09",
+    "size": 1150,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1b42485576a052a0c0d5747b84555c544e266c09"
+  },
+  {
+    "path": "nall/encode/zip.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "b98376d76c98853a0efce2ebeeb202091d7da70f",
+    "size": 3908,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b98376d76c98853a0efce2ebeeb202091d7da70f"
+  },
+  {
+    "path": "nall/endian.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "7a01b9a1b8ce1034e2327d686ae1ca2f2cf39eac",
+    "size": 1818,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7a01b9a1b8ce1034e2327d686ae1ca2f2cf39eac"
+  },
+  {
+    "path": "nall/file-buffer.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6dcf905e1a59c0fdf105949d3035b09a0767df60",
+    "size": 7208,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6dcf905e1a59c0fdf105949d3035b09a0767df60"
+  },
+  {
+    "path": "nall/file-map.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "647a823be6fc784e04cce431bab000375146feec",
+    "size": 5323,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/647a823be6fc784e04cce431bab000375146feec"
+  },
+  {
+    "path": "nall/file.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "fc4284e4468c88b0d1aa9f285e201506a451a4d0",
+    "size": 3131,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fc4284e4468c88b0d1aa9f285e201506a451a4d0"
+  },
+  {
+    "path": "nall/function.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "3b59e05c2fe1b212d4fd68e1010b7bd2c379bc8e",
+    "size": 3068,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3b59e05c2fe1b212d4fd68e1010b7bd2c379bc8e"
+  },
+  {
+    "path": "nall/galois-field.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "38f226979f0888f6f823acef400e8d350a23372c",
+    "size": 2096,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/38f226979f0888f6f823acef400e8d350a23372c"
+  },
+  {
+    "path": "nall/hash/crc16.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "8058a40bac1c5a9209df2fe02a11935be406a4b2",
+    "size": 1050,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8058a40bac1c5a9209df2fe02a11935be406a4b2"
+  },
+  {
+    "path": "nall/hash/crc32.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "39318713d68da9c9251092bd9b706b99e11563e8",
+    "size": 1046,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/39318713d68da9c9251092bd9b706b99e11563e8"
+  },
+  {
+    "path": "nall/hash/crc64.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7364b0d8dbf44ee87bb658afe874030919993bbc",
+    "size": 1056,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7364b0d8dbf44ee87bb658afe874030919993bbc"
+  },
+  {
+    "path": "nall/hash/hash.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4565fe3d53d3ccdd78fc7beadbd5304cec3d784a",
+    "size": 1234,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4565fe3d53d3ccdd78fc7beadbd5304cec3d784a"
+  },
+  {
+    "path": "nall/hash/sha224.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6bcf7858adebba47b66ffd4f5edb75f343301b82",
+    "size": 3351,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6bcf7858adebba47b66ffd4f5edb75f343301b82"
+  },
+  {
+    "path": "nall/hash/sha256.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "27f42a0479398e86350cc56cf7da3b1288b279b3",
+    "size": 3341,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/27f42a0479398e86350cc56cf7da3b1288b279b3"
+  },
+  {
+    "path": "nall/hash/sha384.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "09dbbdb18157d4618daf597af6202f2afc4c536e",
+    "size": 4341,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/09dbbdb18157d4618daf597af6202f2afc4c536e"
+  },
+  {
+    "path": "nall/hash/sha512.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f76d2d52bdf0424fc818faeb252af4c1d3230132",
+    "size": 4331,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f76d2d52bdf0424fc818faeb252af4c1d3230132"
+  },
+  {
+    "path": "nall/hashset.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "6812eafc2d0b5a1c765329ba99731afd5155f323",
+    "size": 2963,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6812eafc2d0b5a1c765329ba99731afd5155f323"
+  },
+  {
+    "path": "nall/hid.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "e002c656ab34a0b2046c5afb84c92215fb2bc89f",
+    "size": 3940,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e002c656ab34a0b2046c5afb84c92215fb2bc89f"
+  },
+  {
+    "path": "nall/http/client.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "17a6a43f8048d0d9d2f74229e09fdafafdce75d7",
+    "size": 1239,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/17a6a43f8048d0d9d2f74229e09fdafafdce75d7"
+  },
+  {
+    "path": "nall/http/message.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "e4c543d10a6b538b715304c9a7dd4d7728b8cc1b",
+    "size": 3090,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e4c543d10a6b538b715304c9a7dd4d7728b8cc1b"
+  },
+  {
+    "path": "nall/http/request.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "081c1c74041cb287c649a8376b716da0ab1dcbeb",
+    "size": 6061,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/081c1c74041cb287c649a8376b716da0ab1dcbeb"
+  },
+  {
+    "path": "nall/http/response.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "a55d8701a287757662faf0bb6477eb8c17a4dc5b",
+    "size": 9183,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a55d8701a287757662faf0bb6477eb8c17a4dc5b"
+  },
+  {
+    "path": "nall/http/role.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "5a9abcf6d62d7ded1e946b9ba3d17add82643f30",
+    "size": 4445,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5a9abcf6d62d7ded1e946b9ba3d17add82643f30"
+  },
+  {
+    "path": "nall/http/server.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "3454ccf3663d2aad9c59e0b42400575041dafdfe",
+    "size": 6497,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3454ccf3663d2aad9c59e0b42400575041dafdfe"
+  },
+  {
+    "path": "nall/image.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "3124e73e3b88afb85d366e52ccdada91a7fcf649",
+    "size": 6974,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3124e73e3b88afb85d366e52ccdada91a7fcf649"
+  },
+  {
+    "path": "nall/image/blend.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "298d6e173f338d976d28af848415a605c9c12a5b",
+    "size": 2522,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/298d6e173f338d976d28af848415a605c9c12a5b"
+  },
+  {
+    "path": "nall/image/core.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "c2fae6b98470bd37eb4e80b965f528a11ac94a89",
+    "size": 4380,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c2fae6b98470bd37eb4e80b965f528a11ac94a89"
+  },
+  {
+    "path": "nall/image/fill.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "8ff1f886134642ac26af7bbfc44552d7285f406a",
+    "size": 3087,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8ff1f886134642ac26af7bbfc44552d7285f406a"
+  },
+  {
+    "path": "nall/image/interpolation.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "c839f6cbe415d299ccecbfa75bad8cc82a6d5de4",
+    "size": 2304,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c839f6cbe415d299ccecbfa75bad8cc82a6d5de4"
+  },
+  {
+    "path": "nall/image/load.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "cf40f5ecb30715cbbe2e186a47bd28acf1934a44",
+    "size": 2858,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/cf40f5ecb30715cbbe2e186a47bd28acf1934a44"
+  },
+  {
+    "path": "nall/image/scale.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "3ea63d1fe08a86bc60c47733d5bbbf9cfd6e7e48",
+    "size": 5117,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3ea63d1fe08a86bc60c47733d5bbbf9cfd6e7e48"
+  },
+  {
+    "path": "nall/image/static.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "7dc0d8429f26df1fc866095c1feafb6169dbc725",
+    "size": 737,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7dc0d8429f26df1fc866095c1feafb6169dbc725"
+  },
+  {
+    "path": "nall/image/utility.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "7c0ddd45f209f7aace2e34b9cd283ffa7a2406ce",
+    "size": 6265,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7c0ddd45f209f7aace2e34b9cd283ffa7a2406ce"
+  },
+  {
+    "path": "nall/induced-sort.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c544a893530e5b35cdf67f55ac3273b7ed8dbef4",
+    "size": 6051,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c544a893530e5b35cdf67f55ac3273b7ed8dbef4"
+  },
+  {
+    "path": "nall/inline-if.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b7b7a86590b2b99524a3faa060ced50595f46d3e",
+    "size": 567,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b7b7a86590b2b99524a3faa060ced50595f46d3e"
+  },
+  {
+    "path": "nall/inode.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "0f740ae6258e4cef749522a3979a73b878dca9bb",
+    "size": 5585,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0f740ae6258e4cef749522a3979a73b878dca9bb"
+  },
+  {
+    "path": "nall/instance.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a3cbcedc217cdde8b46fc1c12b63125f792834b2",
+    "size": 598,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a3cbcedc217cdde8b46fc1c12b63125f792834b2"
+  },
+  {
+    "path": "nall/interpolation.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "007f2ec2064b63fc4327e1a0e7a8bca5d85b0274",
+    "size": 1697,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/007f2ec2064b63fc4327e1a0e7a8bca5d85b0274"
+  },
+  {
+    "path": "nall/intrinsics.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "abe17c2d99a08021660cad7ae0c68f9bbe401ba8",
+    "size": 8848,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/abe17c2d99a08021660cad7ae0c68f9bbe401ba8"
+  },
+  {
+    "path": "nall/iterator.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6c2625e9e2010b028dc71288e4bc8d64f7c989c9",
+    "size": 2711,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6c2625e9e2010b028dc71288e4bc8d64f7c989c9"
+  },
+  {
+    "path": "nall/literals.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "304823be8201cd1006dbb8391266335e7b4a999e",
+    "size": 1255,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/304823be8201cd1006dbb8391266335e7b4a999e"
+  },
+  {
+    "path": "nall/locale.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6fb9f173e8896a4b682dbc952282866cbbcdaf50",
+    "size": 2244,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6fb9f173e8896a4b682dbc952282866cbbcdaf50"
+  },
+  {
+    "path": "nall/location.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "7aeb8b07db85a5ffe2042e9ad62c9a7badbb0400",
+    "size": 2488,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7aeb8b07db85a5ffe2042e9ad62c9a7badbb0400"
+  },
+  {
+    "path": "nall/mac/poly1305.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "befbf46e7ca2ff670d26e460c648e8e948446545",
+    "size": 3431,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/befbf46e7ca2ff670d26e460c648e8e948446545"
+  },
+  {
+    "path": "nall/macos/guard.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "96cd4d6904056e9943e1a137230fb8a09b09804f",
+    "size": 231,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/96cd4d6904056e9943e1a137230fb8a09b09804f"
+  },
+  {
+    "path": "nall/main.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "24642b61c5da004009e7b101354add86af4bdeba",
+    "size": 1529,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/24642b61c5da004009e7b101354add86af4bdeba"
+  },
+  {
+    "path": "nall/map.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "58b1e11b861b3500132f4dccc6926a32fdb33e49",
+    "size": 2260,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/58b1e11b861b3500132f4dccc6926a32fdb33e49"
+  },
+  {
+    "path": "nall/matrix-multiply.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "a82d8ea2cc21039f89c18d5ee5cf353929cee27d",
+    "size": 792,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a82d8ea2cc21039f89c18d5ee5cf353929cee27d"
+  },
+  {
+    "path": "nall/matrix.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e266df6a630abd4f73a84c3b49698006a7d22f2b",
+    "size": 5991,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e266df6a630abd4f73a84c3b49698006a7d22f2b"
+  },
+  {
+    "path": "nall/maybe.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "0c3ae522bb90c78ad0b24147c743d1800c6e4fcb",
+    "size": 3447,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0c3ae522bb90c78ad0b24147c743d1800c6e4fcb"
+  },
+  {
+    "path": "nall/memory.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "9eba671ad5b043fcd36ac393321ebdb2dd561e48",
+    "size": 5687,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9eba671ad5b043fcd36ac393321ebdb2dd561e48"
+  },
+  {
+    "path": "nall/merge-sort.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "5c1175b8d7e555d39e48c0460072e51b3e955528",
+    "size": 2417,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5c1175b8d7e555d39e48c0460072e51b3e955528"
+  },
+  {
+    "path": "nall/nall.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "ec04866ed81e7447daf977b681d3f2d4a9f1cc3a",
+    "size": 2835,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ec04866ed81e7447daf977b681d3f2d4a9f1cc3a"
+  },
+  {
+    "path": "nall/path.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3353817b43c8f1fae2e43513630791bf2dc942c6",
+    "size": 4496,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3353817b43c8f1fae2e43513630791bf2dc942c6"
+  },
+  {
+    "path": "nall/platform.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "bf8711c683b00adc85b5c06496463f68aa24bea0",
+    "size": 3798,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/bf8711c683b00adc85b5c06496463f68aa24bea0"
+  },
+  {
+    "path": "nall/pointer.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e96ddb09a58c06ecf65364bd6c641194b9b8ddd",
+    "size": 865,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0e96ddb09a58c06ecf65364bd6c641194b9b8ddd"
+  },
+  {
+    "path": "nall/posix/service.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "623682c08310065bd4f07ba72e5b7785d61facd7",
+    "size": 2826,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/623682c08310065bd4f07ba72e5b7785d61facd7"
+  },
+  {
+    "path": "nall/posix/shared-memory.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "af66563ce5487fd6df5cb6d9d56b1c692dcbc3c3",
+    "size": 3124,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/af66563ce5487fd6df5cb6d9d56b1c692dcbc3c3"
+  },
+  {
+    "path": "nall/primitives.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fd81129eba5d2f2887b68ce99ae4352f9fca59f4",
+    "size": 825,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fd81129eba5d2f2887b68ce99ae4352f9fca59f4"
+  },
+  {
+    "path": "nall/primitives/bit-field.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0ee52fff5b940ef8970790927c5d0e8c0065018c",
+    "size": 2763,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0ee52fff5b940ef8970790927c5d0e8c0065018c"
+  },
+  {
+    "path": "nall/primitives/bit-range.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7d8112e2d7bcd92162d1fbeca495a293fe46a31a",
+    "size": 7470,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7d8112e2d7bcd92162d1fbeca495a293fe46a31a"
+  },
+  {
+    "path": "nall/primitives/boolean.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0426a3700c58fa21538290ba42f1dd8ddc466e22",
+    "size": 1028,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0426a3700c58fa21538290ba42f1dd8ddc466e22"
+  },
+  {
+    "path": "nall/primitives/integer.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "92e6e89e48b9b16d759f7d94fb3f8d34b9937122",
+    "size": 3930,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/92e6e89e48b9b16d759f7d94fb3f8d34b9937122"
+  },
+  {
+    "path": "nall/primitives/literals.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e8523387659d4cfdde955d99b6713108a8d4d91",
+    "size": 11114,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0e8523387659d4cfdde955d99b6713108a8d4d91"
+  },
+  {
+    "path": "nall/primitives/natural.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7bf3237d389635dd117a15674192b033da37b964",
+    "size": 3760,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7bf3237d389635dd117a15674192b033da37b964"
+  },
+  {
+    "path": "nall/primitives/real.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0145363aa221ee64c708230e143ad463ef6e4050",
+    "size": 1570,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0145363aa221ee64c708230e143ad463ef6e4050"
+  },
+  {
+    "path": "nall/primitives/types.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "74ca6a6ab3f4ded2a3be37a9c555366bcb82f039",
+    "size": 4233,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/74ca6a6ab3f4ded2a3be37a9c555366bcb82f039"
+  },
+  {
+    "path": "nall/property.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "00dd7c7f177cb0a436d79646d8ec8f17079de10f",
+    "size": 586,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/00dd7c7f177cb0a436d79646d8ec8f17079de10f"
+  },
+  {
+    "path": "nall/queue.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "062eda77b580a43c3250efb9514628ecfc88ea19",
+    "size": 2651,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/062eda77b580a43c3250efb9514628ecfc88ea19"
+  },
+  {
+    "path": "nall/random.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "5b7b3c2c1e5f074c7792073afed4ce2ddb47d674",
+    "size": 4316,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5b7b3c2c1e5f074c7792073afed4ce2ddb47d674"
+  },
+  {
+    "path": "nall/range.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "891f5ecad15ecf59b0397396c95e7003e4de50c1",
+    "size": 1539,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/891f5ecad15ecf59b0397396c95e7003e4de50c1"
+  },
+  {
+    "path": "nall/reed-solomon.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d04bb6612325a0210465d7b1e7c7ed7c23def7d2",
+    "size": 7173,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d04bb6612325a0210465d7b1e7c7ed7c23def7d2"
+  },
+  {
+    "path": "nall/run.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "14f92ec49046f6cf3536da6cb8902580c30c31ee",
+    "size": 6361,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/14f92ec49046f6cf3536da6cb8902580c30c31ee"
+  },
+  {
+    "path": "nall/serial.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "671e8ffe6a01a206a12a45ff6a25d8657596ef0c",
+    "size": 2932,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/671e8ffe6a01a206a12a45ff6a25d8657596ef0c"
+  },
+  {
+    "path": "nall/serializer.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "88ab2c32a88827324d755f643d30658823ddd20d",
+    "size": 6033,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/88ab2c32a88827324d755f643d30658823ddd20d"
+  },
+  {
+    "path": "nall/service.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "3d3c902499c1132f133ec75a54871216278d81ff",
+    "size": 242,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3d3c902499c1132f133ec75a54871216278d81ff"
+  },
+  {
+    "path": "nall/set.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "733bf84348f2f6e7991d98c588fc26c737fa4ec5",
+    "size": 6985,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/733bf84348f2f6e7991d98c588fc26c737fa4ec5"
+  },
+  {
+    "path": "nall/shared-memory.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "9d40bca6a6ddc172372794b117a1161ba4d984e0",
+    "size": 218,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9d40bca6a6ddc172372794b117a1161ba4d984e0"
+  },
+  {
+    "path": "nall/shared-pointer.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "e5755c13ab323268ca69cd84caa3eb6743b090bb",
+    "size": 7147,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e5755c13ab323268ca69cd84caa3eb6743b090bb"
+  },
+  {
+    "path": "nall/simd.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b413ee80b8b49d087fd420fc0134794178804506",
+    "size": 128,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b413ee80b8b49d087fd420fc0134794178804506"
+  },
+  {
+    "path": "nall/smtp.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "6bad4135c3ff9e995d89c0821f497e79eb65376c",
+    "size": 8911,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/6bad4135c3ff9e995d89c0821f497e79eb65376c"
+  },
+  {
+    "path": "nall/stdint.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "9b36a6cc7c69f85dac1db311f79e7593c2281a3b",
+    "size": 2015,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9b36a6cc7c69f85dac1db311f79e7593c2281a3b"
+  },
+  {
+    "path": "nall/string.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "8a83798792936298c2eb3cb852d0858d2bed6d11",
+    "size": 13827,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8a83798792936298c2eb3cb852d0858d2bed6d11"
+  },
+  {
+    "path": "nall/string/allocator/adaptive.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "174a72d96a1c33face363653e355f0557b000a2d",
+    "size": 2901,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/174a72d96a1c33face363653e355f0557b000a2d"
+  },
+  {
+    "path": "nall/string/allocator/copy-on-write.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "c1a19ae5e9c3f3b989e4700e21d628c6b46be642",
+    "size": 2078,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c1a19ae5e9c3f3b989e4700e21d628c6b46be642"
+  },
+  {
+    "path": "nall/string/allocator/small-string-optimization.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "39aad4e762f5a347c632a18c0d53f8e4b27b306e",
+    "size": 2171,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/39aad4e762f5a347c632a18c0d53f8e4b27b306e"
+  },
+  {
+    "path": "nall/string/allocator/vector.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "ad11316260521e8598cdc2e53e30214d9663fbfb",
+    "size": 1655,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ad11316260521e8598cdc2e53e30214d9663fbfb"
+  },
+  {
+    "path": "nall/string/atoi.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "11dafbc9e58eba090e62fc71b6d3d6e63bbf9dc0",
+    "size": 377,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/11dafbc9e58eba090e62fc71b6d3d6e63bbf9dc0"
+  },
+  {
+    "path": "nall/string/cast.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "1f456ec67dfdb4fb24f5de1cc38b844491774ad8",
+    "size": 8052,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1f456ec67dfdb4fb24f5de1cc38b844491774ad8"
+  },
+  {
+    "path": "nall/string/compare.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "08479ba26362801f6c4641f89578bfe416dcb3f2",
+    "size": 2043,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/08479ba26362801f6c4641f89578bfe416dcb3f2"
+  },
+  {
+    "path": "nall/string/convert.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "4c7d4abf1819fbcf2191d27dd55a5d682fcb2bdc",
+    "size": 1179,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4c7d4abf1819fbcf2191d27dd55a5d682fcb2bdc"
+  },
+  {
+    "path": "nall/string/core.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "9c5074d98401ce365e39b70f87b05a3b9a046cfb",
+    "size": 2354,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9c5074d98401ce365e39b70f87b05a3b9a046cfb"
+  },
+  {
+    "path": "nall/string/eval/evaluator.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "cecffd404805f6745e33123fcbbd3ff9da92a921",
+    "size": 5771,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/cecffd404805f6745e33123fcbbd3ff9da92a921"
+  },
+  {
+    "path": "nall/string/eval/literal.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "4c106fcf70833b4ad9beb82c4e0e66750f9e915f",
+    "size": 2594,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4c106fcf70833b4ad9beb82c4e0e66750f9e915f"
+  },
+  {
+    "path": "nall/string/eval/node.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "d02a928e9edbffd16bdae8aeb7a0aa91770c1c6a",
+    "size": 1075,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d02a928e9edbffd16bdae8aeb7a0aa91770c1c6a"
+  },
+  {
+    "path": "nall/string/eval/parser.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "f736d228b956bcbcc6b5fee1065c4ad813f5965a",
+    "size": 7274,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/f736d228b956bcbcc6b5fee1065c4ad813f5965a"
+  },
+  {
+    "path": "nall/string/find.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "c9c44421792aff99908d0da276712c18a4ccc0a2",
+    "size": 2445,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c9c44421792aff99908d0da276712c18a4ccc0a2"
+  },
+  {
+    "path": "nall/string/format.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "7af01ed01f7caaf44b4c8186bfa391641c936386",
+    "size": 3672,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/7af01ed01f7caaf44b4c8186bfa391641c936386"
+  },
+  {
+    "path": "nall/string/markup/bml.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "3bf05ddf68d5a52356005cde31e4d5bba8803ffb",
+    "size": 5618,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3bf05ddf68d5a52356005cde31e4d5bba8803ffb"
+  },
+  {
+    "path": "nall/string/markup/find.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0901b0d19ee5ec2a204569f8e45946f0b2882e85",
+    "size": 4015,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0901b0d19ee5ec2a204569f8e45946f0b2882e85"
+  },
+  {
+    "path": "nall/string/markup/node.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "528d0a0389d5a3ead669bf8969e9b87055f0dcc3",
+    "size": 5830,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/528d0a0389d5a3ead669bf8969e9b87055f0dcc3"
+  },
+  {
+    "path": "nall/string/markup/xml.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "27109101df5f8b8d52e9984a47020b7a9663429a",
+    "size": 6219,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/27109101df5f8b8d52e9984a47020b7a9663429a"
+  },
+  {
+    "path": "nall/string/match.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "c1f79695a5c5d85c670894953aaac19b223b3f78",
+    "size": 1892,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/c1f79695a5c5d85c670894953aaac19b223b3f78"
+  },
+  {
+    "path": "nall/string/pascal.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cadfe7678203d75833a841c29663e6ac1ba1ee52",
+    "size": 2183,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/cadfe7678203d75833a841c29663e6ac1ba1ee52"
+  },
+  {
+    "path": "nall/string/replace.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "d8143a15fc968e5f9d8147e76d084bfbb506595b",
+    "size": 3386,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d8143a15fc968e5f9d8147e76d084bfbb506595b"
+  },
+  {
+    "path": "nall/string/split.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "0ceba68b9a9212c13faa5c0c660d8266ed53f7db",
+    "size": 1438,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/0ceba68b9a9212c13faa5c0c660d8266ed53f7db"
+  },
+  {
+    "path": "nall/string/transform/cml.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "1e3cf803c880de9bd2c29afd37420d79c219cc80",
+    "size": 3470,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1e3cf803c880de9bd2c29afd37420d79c219cc80"
+  },
+  {
+    "path": "nall/string/transform/dml.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "d5061355a86caf490e50130e7b00794099560c05",
+    "size": 11109,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d5061355a86caf490e50130e7b00794099560c05"
+  },
+  {
+    "path": "nall/string/trim.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "17823a7da72d3255ddd43a131e0b3cb9fd30b766",
+    "size": 2789,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/17823a7da72d3255ddd43a131e0b3cb9fd30b766"
+  },
+  {
+    "path": "nall/string/utf8.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5b04bec678a7c03d3846030ce7d716e2eeb79af1",
+    "size": 1044,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/5b04bec678a7c03d3846030ce7d716e2eeb79af1"
+  },
+  {
+    "path": "nall/string/utility.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "4f11fd54514beeee5f8e9e34aa4b9bb8496bdb86",
+    "size": 4211,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4f11fd54514beeee5f8e9e34aa4b9bb8496bdb86"
+  },
+  {
+    "path": "nall/string/vector.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "31f206359e9e06abe981b697da29ad2556c0d03c",
+    "size": 1385,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/31f206359e9e06abe981b697da29ad2556c0d03c"
+  },
+  {
+    "path": "nall/string/view.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "fe56b9a9a4a65ac67ae98bab392473046b72d04e",
+    "size": 1770,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fe56b9a9a4a65ac67ae98bab392473046b72d04e"
+  },
+  {
+    "path": "nall/suffix-array.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4cc33ea42a6a20cc47ae10d0e0ca336add115f94",
+    "size": 9744,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/4cc33ea42a6a20cc47ae10d0e0ca336add115f94"
+  },
+  {
+    "path": "nall/terminal.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9004163914ee2f30bb1c6f8654544085ad8e9f36",
+    "size": 1933,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/9004163914ee2f30bb1c6f8654544085ad8e9f36"
+  },
+  {
+    "path": "nall/thread.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "fd33e2d5beacc54579d65a864e78aeab0a71dcbb",
+    "size": 3159,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fd33e2d5beacc54579d65a864e78aeab0a71dcbb"
+  },
+  {
+    "path": "nall/traits.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "be220fafcbee2173268689662f3df0620f344f6b",
+    "size": 1703,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/be220fafcbee2173268689662f3df0620f344f6b"
+  },
+  {
+    "path": "nall/unique-pointer.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bd91843cd94061098ed6f7751457c4a8c1cf7041",
+    "size": 2593,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/bd91843cd94061098ed6f7751457c4a8c1cf7041"
+  },
+  {
+    "path": "nall/utility.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "717da4e3473947e00c7cdd3d719c25741c60ad18",
+    "size": 680,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/717da4e3473947e00c7cdd3d719c25741c60ad18"
+  },
+  {
+    "path": "nall/variant.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b08e3359de6a061ce8238b68667d250ae191529b",
+    "size": 4868,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b08e3359de6a061ce8238b68667d250ae191529b"
+  },
+  {
+    "path": "nall/varint.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "ee18a03678609253c88f7f0a11a7c3e23c11c56c",
+    "size": 3689,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ee18a03678609253c88f7f0a11a7c3e23c11c56c"
+  },
+  {
+    "path": "nall/vector.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3662a768735f08bd37238d40638a743a991c044b",
+    "size": 5467,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3662a768735f08bd37238d40638a743a991c044b"
+  },
+  {
+    "path": "nall/vector/access.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "62f44fb0dfcf0010a6f4622bc46689490f6b92b3",
+    "size": 1082,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/62f44fb0dfcf0010a6f4622bc46689490f6b92b3"
+  },
+  {
+    "path": "nall/vector/assign.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2d66149c2701fe7b8bbba523c61f6e0d48704b9f",
+    "size": 664,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2d66149c2701fe7b8bbba523c61f6e0d48704b9f"
+  },
+  {
+    "path": "nall/vector/compare.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e2ef4b7b2f6c94bb32426815e582bed295310d32",
+    "size": 436,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e2ef4b7b2f6c94bb32426815e582bed295310d32"
+  },
+  {
+    "path": "nall/vector/core.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a332928ea6d6ba7ffd6e8755fd92854f834b2e98",
+    "size": 1204,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/a332928ea6d6ba7ffd6e8755fd92854f834b2e98"
+  },
+  {
+    "path": "nall/vector/iterator.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "67afb01a76ddcd097868fb8e3b224a175f53a0f2",
+    "size": 2070,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/67afb01a76ddcd097868fb8e3b224a175f53a0f2"
+  },
+  {
+    "path": "nall/vector/memory.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "863d406c09c6debd932103d320fb610a77591fef",
+    "size": 3848,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/863d406c09c6debd932103d320fb610a77591fef"
+  },
+  {
+    "path": "nall/vector/modify.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3386125ef64c4419b62b92bd3fc171a7c969ad4a",
+    "size": 3471,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/3386125ef64c4419b62b92bd3fc171a7c969ad4a"
+  },
+  {
+    "path": "nall/vector/specialization/uint8_t.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8ec5cadb8bf5537cd9302de8e570f198545c48af",
+    "size": 1085,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/8ec5cadb8bf5537cd9302de8e570f198545c48af"
+  },
+  {
+    "path": "nall/vector/utility.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "635f52ee35d63222b3446cb7246f4128fa9ffb09",
+    "size": 1464,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/635f52ee35d63222b3446cb7246f4128fa9ffb09"
+  },
+  {
+    "path": "nall/vfs.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "80396785dd2e0db21277157d82b9424635e9429c",
+    "size": 42,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/80396785dd2e0db21277157d82b9424635e9429c"
+  },
+  {
+    "path": "nall/vfs/fs/file.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bcac705c0b046538136138de50cb1454c06359c6",
+    "size": 1011,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/bcac705c0b046538136138de50cb1454c06359c6"
+  },
+  {
+    "path": "nall/vfs/memory/file.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e5af5805630e2215ec9b64c52474caa4a9764dd9",
+    "size": 1847,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/e5af5805630e2215ec9b64c52474caa4a9764dd9"
+  },
+  {
+    "path": "nall/vfs/vfs.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "56488be0d705a2b0d2532d088565eb9f911c70c1",
+    "size": 1658,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/56488be0d705a2b0d2532d088565eb9f911c70c1"
+  },
+  {
+    "path": "nall/view.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ce874ce49b1d1ac84880a1ac9360ac0cf197ca23",
+    "size": 69,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/ce874ce49b1d1ac84880a1ac9360ac0cf197ca23"
+  },
+  {
+    "path": "nall/windows/detour.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "d4f304cd0ac241710644fa539b231142f86d5842",
+    "size": 5782,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/d4f304cd0ac241710644fa539b231142f86d5842"
+  },
+  {
+    "path": "nall/windows/guard.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "66e2fa86a06d3cd46523ad052120de78bb8172b0",
+    "size": 473,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/66e2fa86a06d3cd46523ad052120de78bb8172b0"
+  },
+  {
+    "path": "nall/windows/guid.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "314683d4908913b91f4c7f514adcce057624a58a",
+    "size": 278,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/314683d4908913b91f4c7f514adcce057624a58a"
+  },
+  {
+    "path": "nall/windows/launcher.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "1ae13c3dd86eaa2b57f437acc9d86c52c235b74b",
+    "size": 3133,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/1ae13c3dd86eaa2b57f437acc9d86c52c235b74b"
+  },
+  {
+    "path": "nall/windows/registry.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "09e1b96fc825f15175ea4e9d653ed03e07590031",
+    "size": 4228,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/09e1b96fc825f15175ea4e9d653ed03e07590031"
+  },
+  {
+    "path": "nall/windows/service.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fa5d87f9f5a89c0f1b4a9efc6acf76803cc8e2ce",
+    "size": 323,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/fa5d87f9f5a89c0f1b4a9efc6acf76803cc8e2ce"
+  },
+  {
+    "path": "nall/windows/shared-memory.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "aa74a70ab80d2f25c3ff11a77a2fb2dcbf5b9ebd",
+    "size": 730,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/aa74a70ab80d2f25c3ff11a77a2fb2dcbf5b9ebd"
+  },
+  {
+    "path": "nall/windows/utf8.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "98d98fefead46b994881095c8b0756b3a1e13c48",
+    "size": 2211,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/98d98fefead46b994881095c8b0756b3a1e13c48"
+  },
+  {
+    "path": "nall/xorg/clipboard.hpp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "09f06fd98a7fc014d05870f11387f9de50397061",
+    "size": 256,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/09f06fd98a7fc014d05870f11387f9de50397061"
+  },
+  {
+    "path": "nall/xorg/guard.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "2ff49b7501863e0ea7885e238a8512a84b52954a",
+    "size": 808,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/2ff49b7501863e0ea7885e238a8512a84b52954a"
+  },
+  {
+    "path": "nall/xorg/xorg.hpp",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "b93eef05612784bd5a3f839818be6c048ef15c90",
+    "size": 390,
+    "url": "https://api.github.com/repos/bsnes-emu/bsnes/git/blobs/b93eef05612784bd5a3f839818be6c048ef15c90"
+  }
+]

@@ -23,6 +23,12 @@
 
 各項目の実装・結果・再現入口は[リポジトリ案内](docs/REPOSITORY_GUIDE.md)にまとめています。新しい転送・引渡し・別候補の範囲は[説明](docs/SA1_TRANSFER_COST_2026-10-09.md)と[manifest](results/2026-10-09/sa1-transfer/manifest.json)を参照してください。 広い処理群とデータ観測は[条件付き予算](docs/WIDE_GROUP_EVIDENCE_2026-10-09.md)、[配置・乗算の制約](docs/CANDIDATE_DATA_CONSTRAINTS_2026-10-09.md)、[追加成果manifest](results/2026-10-09/candidate-access/manifest.json)に対応付けています。
 
+## SA-1合成試験の追加到達点
+
+公式bsnes固定版で69ケースの転送・同期・競合matrixと、9ケースのA/off/A時計・全serialized state一致を確認した。結合した空計算の受渡しはBW-RAM直接利用10,530 MC、I-RAM往復追加15,266 MC。共有ROMの競合はI-RAMコード配置で減らせたが、I-RAMへのS-CPUアクセスでは別の競合が生じる。[詳細と再現](docs/BSNES_SA1_COSTS_2026-10-09.md)を参照。
+
+次はBW-RAMへ保持する値と小さなI-RAMコードの配置を、実ゲームの値の寿命・所有権・register/stack依存へ結び付ける。合成試験の576/544 byteや以前の2,135アドレス集合を、完全なゲーム入力や最小RAMと読み替えない。実機校正、計算Tと追加費用Hを同じ実装で測ること、通常の入力/描画/音の同等性は未完了。
+
 ## 次に必要な検証
 
 第1段階の研究基盤を用い、次の最小単位は一つの具体的な配置・受渡し案について、選択処理と追加費用を合わせた時間、同じ論理結果、通常の入力・描画・音の時間関係を確かめることです。[判定条件と必要な根拠](docs/FEASIBILITY_CRITERIA_2026-10-09.md)・[固定A1条件の感度計算](results/2026-10-09/candidate-access/feasibility-sensitivity.json)を参照してください。実SA-1のhigh/low判定は未完了です。

@@ -1,0 +1,34 @@
+In file included from ${WORK}/upstream/nall/string.hpp:362,
+                 from ${WORK}/upstream/nall/chrono.hpp:4,
+                 from ${WORK}/upstream/bsnes/emulator/emulator.hpp:8,
+                 from ${WORK}/upstream/bsnes/sfc/sfc.hpp:13,
+                 from ${WORK}/research/harness.cpp:3:
+${WORK}/upstream/nall/string/markup/bml.hpp: In function ‘nall::Markup::Node nall::BML::unserialize(const nall::string&, nall::string_view)’:
+${WORK}/upstream/nall/string/markup/bml.hpp:153:31: warning: casting ‘nall::BML::SharedNode’ {aka ‘nall::shared_pointer<nall::BML::ManagedNode>’} to ‘nall::Markup::SharedNode&’ {aka ‘nall::shared_pointer<nall::Markup::ManagedNode>&’} does not use ‘nall::shared_pointer<T>::shared_pointer(const nall::shared_pointer<U>&) [with U = nall::BML::ManagedNode; <template-parameter-2-2> = void; T = nall::Markup::ManagedNode]’ [-Wcast-user-defined]
+  153 |   return (Markup::SharedNode&)node;
+      |                               ^~~~
+In file included from /usr/include/c++/14/ios:44,
+                 from /usr/include/c++/14/istream:40,
+                 from /usr/include/c++/14/fstream:40,
+                 from ${WORK}/research/harness.cpp:5:
+/usr/include/c++/14/bits/ios_base.h: At global scope:
+/usr/include/c++/14/bits/ios_base.h:384:36: error: expected unqualified-id before ‘=’ token
+  384 |     static const fmtflags internal =    _S_internal;
+      |                                    ^
+/usr/include/c++/14/bits/ios_base.h:1054:20: error: expected ‘)’ before ‘&’ token
+ 1054 |   internal(ios_base& __base)
+      |           ~        ^
+      |                    )
+In file included from ${WORK}/upstream/bsnes/gb/Core/gb.h:23,
+                 from ${WORK}/upstream/bsnes/sfc/sfc.hpp:7:
+/usr/include/c++/14/bits/locale_facets.tcc: In static member function ‘static void std::__pad<_CharT, _Traits>::_S_pad(std::ios_base&, _CharT, _CharT*, const _CharT*, std::streamsize, std::streamsize)’:
+${WORK}/upstream/bsnes/gb/Core/defs.h:32:18: error: expected unqualified-id before ‘__attribute__’
+   32 | #define internal __attribute__((visibility("hidden")))
+      |                  ^~~~~~~~~~~~~
+In file included from /usr/include/c++/14/bits/locale_facets.h:2699,
+                 from /usr/include/c++/14/bits/basic_ios.h:37,
+                 from /usr/include/c++/14/ios:46:
+/usr/include/c++/14/bits/locale_facets.tcc:1257:31: error: expected ‘)’ before ‘__attribute__’
+ 1257 |       if (__adjust == ios_base::internal)
+      |          ~                    ^
+      |                               )

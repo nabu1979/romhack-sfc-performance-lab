@@ -1,0 +1,4220 @@
+[
+  {
+    "kind": "mvn",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 98,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        1684
+      ],
+      [
+        3,
+        2736
+      ],
+      [
+        255,
+        2782
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-mvn-16-rom-wram",
+    "cpu_interval_mc": 1012,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "8563a2727192ae9e689035d89dd27f3041260c8aead40e66497ea1db0024974c",
+    "rom_sha256": "a1de57d7530c6db2f0fc02870b0658b44e5fe93f8e4ad94b9f1284bae3ad6756",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-mvn-16-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-mvn-16-rom-wram.bin",
+        "mvn"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.8882500370000344,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147140,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 1052,
+    "cpu_roundtrip_mc": 2064
+  },
+  {
+    "kind": "mvn",
+    "n": 64,
+    "n_return": 64,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 98,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        4164
+      ],
+      [
+        3,
+        7696
+      ],
+      [
+        255,
+        7742
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-mvn-64-rom-wram",
+    "cpu_interval_mc": 3492,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "7a566c24faa46810408fb5d4ea311160f3beedd77aa57bd5716397098bd981fa",
+    "rom_sha256": "f4d9224b2396ea9a034ea8eac22ba2c32b08ced463f2ac6f1189d983aefd33d1",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-mvn-64-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-mvn-64-rom-wram.bin",
+        "mvn"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.5363241109998853,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147016,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 3532,
+    "cpu_roundtrip_mc": 7024
+  },
+  {
+    "kind": "mvn",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 98,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        14044
+      ],
+      [
+        3,
+        27456
+      ],
+      [
+        255,
+        27502
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-mvn-256-rom-wram",
+    "cpu_interval_mc": 13372,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "8ea1bd2dbf0e9d623bcdddc804d968fac76d8e2f0d5eef278e966f442b9c2d05",
+    "rom_sha256": "27bd15ae85135519704b14d94e3a74203ab986335d2fd96b343daba9acdd04a7",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-mvn-256-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-mvn-256-rom-wram.bin",
+        "mvn"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47738229000015053,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147144,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 13412,
+    "cpu_roundtrip_mc": 26784
+  },
+  {
+    "kind": "mvn",
+    "n": 544,
+    "n_return": 544,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 98,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        28884
+      ],
+      [
+        3,
+        57136
+      ],
+      [
+        255,
+        57182
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-mvn-544-rom-wram",
+    "cpu_interval_mc": 28212,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "622eac4e3edfaf136be9f3d9d075668fd3eda8cb34f5543bf7d3d8f3b0107ecb",
+    "rom_sha256": "052a74055609d5bcc29053255329db9d8db14ba3e6c5b5adb1db25719414fca6",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-mvn-544-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-mvn-544-rom-wram.bin",
+        "mvn"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47826113599967357,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147080,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 28252,
+    "cpu_roundtrip_mc": 56464
+  },
+  {
+    "kind": "mvn",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 98,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        30524
+      ],
+      [
+        3,
+        60416
+      ],
+      [
+        255,
+        60462
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-mvn-576-rom-wram",
+    "cpu_interval_mc": 29852,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "2c50f1e46afef8758c67722ef62e736299c2db55c8f9d68c6b0dc2952ac741b7",
+    "rom_sha256": "596c094b5a46ef44231e7b3dfc67ca34f8c92228ccd32012ddaa2cd5936f2084",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-mvn-576-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-mvn-576-rom-wram.bin",
+        "mvn"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4762693610000497,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147068,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 29892,
+    "cpu_roundtrip_mc": 59744
+  },
+  {
+    "kind": "mvn",
+    "n": 1024,
+    "n_return": 1024,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 98,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        53604
+      ],
+      [
+        3,
+        106576
+      ],
+      [
+        255,
+        106622
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-mvn-1024-rom-wram",
+    "cpu_interval_mc": 52932,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "dbd3c2050a39371fc5b10d3738245b8575fbbf9a24eb6dbde07fcf829bebc442",
+    "rom_sha256": "de57d90cae064eb3e7db78efad0118fd3bbc7b868ecf4e328730607e48dca91e",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-mvn-1024-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-mvn-1024-rom-wram.bin",
+        "mvn"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47652616499999567,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147072,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 52972,
+    "cpu_roundtrip_mc": 105904
+  },
+  {
+    "kind": "dma",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 172,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        1376
+      ],
+      [
+        3,
+        2120
+      ],
+      [
+        255,
+        2166
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-dma-16-rom-wram",
+    "cpu_interval_mc": 704,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "4547b45507d659b144c2d20f9284f516dbb79cac3f9504b2f9261576d0e29dd2",
+    "rom_sha256": "46e7737b54f0c23ee19f8a0a38e5762b47cb9b12847314642e46b2c2ea5150ac",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-dma-16-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-dma-16-rom-wram.bin",
+        "dma"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47611800000004223,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147080,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 744,
+    "cpu_roundtrip_mc": 1448
+  },
+  {
+    "kind": "dma",
+    "n": 64,
+    "n_return": 64,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 172,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        1760
+      ],
+      [
+        3,
+        2888
+      ],
+      [
+        255,
+        2934
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-dma-64-rom-wram",
+    "cpu_interval_mc": 1088,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "8541cbc8bed573e1546fc6c529844339405568bf866c232a7737dad765143fee",
+    "rom_sha256": "12960f0d9aa4b5942e8208f80b7f143415515ff8158703eb7f3406fb9868c612",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-dma-64-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-dma-64-rom-wram.bin",
+        "dma"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47708007299979727,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147144,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 1128,
+    "cpu_roundtrip_mc": 2216
+  },
+  {
+    "kind": "dma",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 172,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        3376
+      ],
+      [
+        3,
+        6080
+      ],
+      [
+        255,
+        6126
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-dma-256-rom-wram",
+    "cpu_interval_mc": 2704,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "cb6814bf819b1aa05a5b01a7d1450ff678b5b008f78dea6045b05197c74303f9",
+    "rom_sha256": "59a59aa598d9ad5d230fbeeada4929c4b963692d38ba299fd2bad215b8a3d1e5",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-dma-256-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-dma-256-rom-wram.bin",
+        "dma"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.5311575480000101,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147080,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 2704,
+    "cpu_roundtrip_mc": 5408
+  },
+  {
+    "kind": "dma",
+    "n": 544,
+    "n_return": 544,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 172,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        5720
+      ],
+      [
+        3,
+        10808
+      ],
+      [
+        255,
+        10854
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-dma-544-rom-wram",
+    "cpu_interval_mc": 5048,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "c454d5a72f47b6ad93917ba98c5d9d16dac7f7d3a009e2ae95878d2051f695b6",
+    "rom_sha256": "e09a5836b73c6d586d49f1ef9260e5dc1a1c81a2dc896c35d7b86f6e4a23bc01",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-dma-544-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-dma-544-rom-wram.bin",
+        "dma"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47499001100004534,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147064,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 5088,
+    "cpu_roundtrip_mc": 10136
+  },
+  {
+    "kind": "dma",
+    "n": 576,
+    "n_return": 544,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 172,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        5976
+      ],
+      [
+        3,
+        11064
+      ],
+      [
+        255,
+        11110
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-dma-576-rom-wram",
+    "cpu_interval_mc": 5304,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "5deb0fc823fdb3181e082a8b96483400f2aea5f07a78a030f1892e2d0ccc266d",
+    "rom_sha256": "ac86fe899504048da5db68e747e19a5feec64009333cb19be6779ca364117206",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-dma-576-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-dma-576-rom-wram.bin",
+        "dma"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.5245427879999625,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147060,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 5088,
+    "cpu_roundtrip_mc": 10392
+  },
+  {
+    "kind": "dma",
+    "n": 1024,
+    "n_return": 1024,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 172,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        9680
+      ],
+      [
+        3,
+        18728
+      ],
+      [
+        255,
+        18774
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-dma-1024-rom-wram",
+    "cpu_interval_mc": 9008,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "e64ac94e964bfd8f2b672540a6aa4e513175edbcee8e9ddcf96e3080e3c6a8b0",
+    "rom_sha256": "d47715f2cbda14995948a5435312a56df84c7e56a6bc58f7c208fa68c6d8c876",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-dma-1024-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-dma-1024-rom-wram.bin",
+        "dma"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4807541579998542,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147060,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 9048,
+    "cpu_roundtrip_mc": 18056
+  },
+  {
+    "kind": "mvn",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": true,
+    "cpu_program_bytes": 98,
+    "sa1_program_bytes": 0,
+    "wait_program_bytes": 0,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        672
+      ],
+      [
+        2,
+        14044
+      ],
+      [
+        3,
+        27456
+      ],
+      [
+        255,
+        27502
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 0,
+    "sa1_end": 0,
+    "name": "verified-mvn-256-rom-wram-deny",
+    "cpu_interval_mc": 13372,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": false,
+    "negative_control_expected_failure": true,
+    "snapshot_sha256": "583f26c88862e32c77a84156ebaa65ee1cedef5b46b33254afc379d7eb4af154",
+    "rom_sha256": "df2df721d58e1b48fe3974e41342ff46a928c8167e0894e7dbdd594de0da0dc4",
+    "sa1_interval_mc": 0,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-mvn-256-rom-wram-deny.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-mvn-256-rom-wram-deny.bin",
+        "mvn"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4767620180000449,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147072,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "cpu_return_interval_mc": 13412,
+    "cpu_roundtrip_mc": 26784
+  },
+  {
+    "kind": "sa1",
+    "n": 0,
+    "n_return": 0,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 32,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        986
+      ],
+      [
+        255,
+        1032
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 902,
+    "name": "verified-sa1-0-rom-wram",
+    "cpu_interval_mc": 222,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "0c43411326770873487678bb516f8b1d6ba7b23c15c8472cf3ff6f3d94b7ec9e",
+    "rom_sha256": "0bd27c1bec594bba37653be93a951d8c60c1669a593659c471b0eb533a43c715",
+    "sa1_interval_mc": 12,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-0-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-0-rom-wram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4748380089999955,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1558
+      ],
+      [
+        255,
+        1604
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 1480,
+    "name": "verified-sa1-16-rom-wram",
+    "cpu_interval_mc": 794,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "d77ec0b100540289a6fc68d4358ae7b3f92e3dd60390a00e32f954ef1c93246a",
+    "rom_sha256": "7cf7f26a8c9967d40b932e35fd87fefec275f3a392c10e3f16dcf9653d0ef8a5",
+    "sa1_interval_mc": 590,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-16-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-16-rom-wram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47840427599976465,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147084,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        10210
+      ],
+      [
+        255,
+        10256
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 10120,
+    "name": "verified-sa1-256-rom-wram",
+    "cpu_interval_mc": 9446,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "abd4dc31d69232a68ecb66d754c257b877610592e4976c6c9099ccea17bdcc41",
+    "rom_sha256": "4b3a77a13c1d8d025fc5d6e640d7d1d767a09c390230796b0fe2bf463c8e3e06",
+    "sa1_interval_mc": 9230,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-256-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-256-rom-wram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.5387630909999643,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        21710
+      ],
+      [
+        255,
+        21756
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 21640,
+    "name": "verified-sa1-576-rom-wram",
+    "cpu_interval_mc": 20946,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "e785d879cdb3a7a70d86fbf03e72d787faf3907ec73d6b8b8379f9eed6bd38eb",
+    "rom_sha256": "94dd7934e381861f7698f52103244bcbcf3879b44634da92f2295f6103ea4104",
+    "sa1_interval_mc": 20750,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-576-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-576-rom-wram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.5793179289998989,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147088,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 0,
+    "n_return": 0,
+    "sa1_code": "rom",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 32,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1038
+      ],
+      [
+        255,
+        1084
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 924,
+    "sa1_end": 946,
+    "name": "verified-sa1-0-rom-rom",
+    "cpu_interval_mc": 274,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "0c43411326770873487678bb516f8b1d6ba7b23c15c8472cf3ff6f3d94b7ec9e",
+    "rom_sha256": "2cec64ce5d3d63717c0f96873e2baaf780d6756085bc9744f7200fc89a846722",
+    "sa1_interval_mc": 22,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-0-rom-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-0-rom-rom.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42735348599990175,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147076,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "rom",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1962
+      ],
+      [
+        255,
+        2008
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 924,
+    "sa1_end": 1850,
+    "name": "verified-sa1-16-rom-rom",
+    "cpu_interval_mc": 1198,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "d77ec0b100540289a6fc68d4358ae7b3f92e3dd60390a00e32f954ef1c93246a",
+    "rom_sha256": "feff314275157341603614406bd97b48fba1213aa4b43a4dbaa7acf35bbe3a0f",
+    "sa1_interval_mc": 926,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-16-rom-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-16-rom-rom.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4870091620000494,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147088,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        15478
+      ],
+      [
+        255,
+        15524
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 924,
+    "sa1_end": 15398,
+    "name": "verified-sa1-256-rom-rom",
+    "cpu_interval_mc": 14714,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "abd4dc31d69232a68ecb66d754c257b877610592e4976c6c9099ccea17bdcc41",
+    "rom_sha256": "d343006e749185ac28f113ed22c9b5eb9a531498ac825f8dd9530c9813f40f6a",
+    "sa1_interval_mc": 14474,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-256-rom-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-256-rom-rom.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 1.1599844610000218,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "rom",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        33510
+      ],
+      [
+        255,
+        33556
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 924,
+    "sa1_end": 33400,
+    "name": "verified-sa1-576-rom-rom",
+    "cpu_interval_mc": 32746,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "e785d879cdb3a7a70d86fbf03e72d787faf3907ec73d6b8b8379f9eed6bd38eb",
+    "rom_sha256": "b44ae4b24d30c5650f19aa88443d93b84282adddd6e6d6518b1c44b8dc8cde56",
+    "sa1_interval_mc": 32476,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-576-rom-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-576-rom-rom.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.6598823360000097,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 0,
+    "n_return": 0,
+    "sa1_code": "rom",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 32,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1238
+      ],
+      [
+        255,
+        1284
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 902,
+    "name": "verified-sa1-0-rom-iram",
+    "cpu_interval_mc": 474,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "d5676dd764f602dc77abd652cd87ffac9262ce6f7cd634f8f3665a64bd18cee6",
+    "rom_sha256": "19234bcccca1554fbfa4e958adb4e540a991092986df27966137ba75321bdae6",
+    "sa1_interval_mc": 12,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-0-rom-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-0-rom-iram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4766329130002305,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "rom",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1594
+      ],
+      [
+        255,
+        1640
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 1480,
+    "name": "verified-sa1-16-rom-iram",
+    "cpu_interval_mc": 830,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "9a1794745940bf5661905fc03fa3171b842fb0e2c8669ada351970909f2241cc",
+    "rom_sha256": "0d39cacb3444639bbb26ddd43abbb4804669e2623db8af1e506bc68a2664a08a",
+    "sa1_interval_mc": 590,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-16-rom-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-16-rom-iram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.5210303750000094,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        10418
+      ],
+      [
+        255,
+        10464
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 10120,
+    "name": "verified-sa1-256-rom-iram",
+    "cpu_interval_mc": 9654,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "2f97025f2d216289d4612140c2e1a39732007dba1dc810dd08538d908fb45174",
+    "rom_sha256": "37646b04f587ed3531b2969a93955a5b8899321ac81965051ea595238689c6c1",
+    "sa1_interval_mc": 9230,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-256-rom-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-256-rom-iram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.5293037980000008,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147068,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "rom",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        21774
+      ],
+      [
+        255,
+        21820
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 21640,
+    "name": "verified-sa1-576-rom-iram",
+    "cpu_interval_mc": 21010,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "affc12f10c071c1450e1607d9197e03a827e100e0a34e82da98fbe57703bb0fc",
+    "rom_sha256": "b64b7c25755fb6909dff7e898913a11f45ed47120166135924e1f6729e2903cc",
+    "sa1_interval_mc": 20750,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-576-rom-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-576-rom-iram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.5380627389999972,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147076,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 0,
+    "n_return": 0,
+    "sa1_code": "rom",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 32,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1254
+      ],
+      [
+        255,
+        1300
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 902,
+    "name": "verified-sa1-0-rom-bwram",
+    "cpu_interval_mc": 490,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "ca17657971f41693b4a0797f750f4c0b13c57e56714fd7f2a82a2eca5f13f9de",
+    "rom_sha256": "d8e438114e66bd649dd2d6c92ae038227e2ee7a47b003ead72242fa13ebf3f73",
+    "sa1_interval_mc": 12,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-0-rom-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-0-rom-bwram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47928861199989115,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "rom",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1626
+      ],
+      [
+        255,
+        1672
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 1522,
+    "name": "verified-sa1-16-rom-bwram",
+    "cpu_interval_mc": 862,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "5d226ef9acd37b561ec29a7441750dd8791ea527942045da9b23eba9908678a4",
+    "rom_sha256": "5de09edf6a3e3a7d9c1c8e024beac34c0c535499281bb3e921e4289e6030f38a",
+    "sa1_interval_mc": 632,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-16-rom-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-16-rom-bwram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4310939659999349,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        11206
+      ],
+      [
+        255,
+        11252
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 10862,
+    "name": "verified-sa1-256-rom-bwram",
+    "cpu_interval_mc": 10442,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "fb66dc33cb952d533a58ab55fddbcc1d98296d0e1c6ae33fd80f65458fc67eb7",
+    "rom_sha256": "1da3920c1ae7aae8dd6d67044668cf9acfab18e35f3cdaba144ba173a5bfbed6",
+    "sa1_interval_mc": 9972,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-256-rom-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-256-rom-bwram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4770649189999858,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147068,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "rom",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        23470
+      ],
+      [
+        255,
+        23516
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 23286,
+    "name": "verified-sa1-576-rom-bwram",
+    "cpu_interval_mc": 22706,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "623fdca029ffad27de2310f2c18131f715232d93d27f0b830843434929a2dcad",
+    "rom_sha256": "b89136b5ce48ed488c8b2f1f4661f7a4152e22741cbf93208e0cee5c88f65266",
+    "sa1_interval_mc": 22396,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-576-rom-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-576-rom-bwram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4483874789998481,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 0,
+    "n_return": 0,
+    "sa1_code": "iram",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 32,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        986
+      ],
+      [
+        255,
+        1032
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 892,
+    "name": "verified-sa1-0-iram-wram",
+    "cpu_interval_mc": 222,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "4c0fabea513c36ac7bc0c28a1e29ac40faabbda29504839fda37944b593a0a93",
+    "rom_sha256": "d01f561cc9b21c6f8620f1624f0f0beafcdfbd08a4e36e00c0e324f182a76853",
+    "sa1_interval_mc": 12,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-0-iram-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-0-iram-wram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42548900800011324,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147084,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "iram",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1558
+      ],
+      [
+        255,
+        1604
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 1440,
+    "name": "verified-sa1-16-iram-wram",
+    "cpu_interval_mc": 794,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "944c3cb32262f37164e38aeb3b4cb05be5c85e3a6e55ca58c0a13476a4e3c47f",
+    "rom_sha256": "ffda8dc58a1a6f54e2ef9b87582dcb21031bf58799d6588699c6053aaaed4f8d",
+    "sa1_interval_mc": 560,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-16-iram-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-16-iram-wram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.44278303000010055,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147076,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "iram",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        9702
+      ],
+      [
+        255,
+        9748
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 9600,
+    "name": "verified-sa1-256-iram-wram",
+    "cpu_interval_mc": 8938,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "5c2d7c9f4556caec2d7dd132f796deb5aa2e2bba0f8147dd7bb64725dd053e65",
+    "rom_sha256": "f5b7c3443c08f2eb4d600ce583d0263f6b88a8de14f76aa5cba0a5a77bfeb145",
+    "sa1_interval_mc": 8720,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-256-iram-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-256-iram-wram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4772173699998348,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147084,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "iram",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        20578
+      ],
+      [
+        255,
+        20624
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 20480,
+    "name": "verified-sa1-576-iram-wram",
+    "cpu_interval_mc": 19814,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "b1d266fa6970ca902344f243511df087bb0768efabb0dd81479b4a8be590af1b",
+    "rom_sha256": "235094244502a2bfda0a6f9314b2016899c58f18947b8a8af4d0fa1f4796d473",
+    "sa1_interval_mc": 19600,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-576-iram-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-576-iram-wram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4753505749999931,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 0,
+    "n_return": 0,
+    "sa1_code": "iram",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 32,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        986
+      ],
+      [
+        255,
+        1032
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 892,
+    "name": "verified-sa1-0-iram-rom",
+    "cpu_interval_mc": 222,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "4c0fabea513c36ac7bc0c28a1e29ac40faabbda29504839fda37944b593a0a93",
+    "rom_sha256": "29d129d72cc655bcbc09de55d6d475dbb382ecbbf71153dcadda5fa0e2af0b52",
+    "sa1_interval_mc": 12,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-0-iram-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-0-iram-rom.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4278530229998978,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "iram",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1558
+      ],
+      [
+        255,
+        1604
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 1440,
+    "name": "verified-sa1-16-iram-rom",
+    "cpu_interval_mc": 794,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "944c3cb32262f37164e38aeb3b4cb05be5c85e3a6e55ca58c0a13476a4e3c47f",
+    "rom_sha256": "4b881c79443dd5d6c3a1281eaadf9bd08b50993f1cdb11204539700c8b200e72",
+    "sa1_interval_mc": 560,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-16-iram-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-16-iram-rom.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4747265139999399,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "iram",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        9702
+      ],
+      [
+        255,
+        9748
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 9600,
+    "name": "verified-sa1-256-iram-rom",
+    "cpu_interval_mc": 8938,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "5c2d7c9f4556caec2d7dd132f796deb5aa2e2bba0f8147dd7bb64725dd053e65",
+    "rom_sha256": "3de2c6591ce9d19b8996fd5df6b88dee5feff7ccb8aef05796c81e0811ad0b37",
+    "sa1_interval_mc": 8720,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-256-iram-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-256-iram-rom.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42516547499963053,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147088,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "iram",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        20578
+      ],
+      [
+        255,
+        20624
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 20480,
+    "name": "verified-sa1-576-iram-rom",
+    "cpu_interval_mc": 19814,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "b1d266fa6970ca902344f243511df087bb0768efabb0dd81479b4a8be590af1b",
+    "rom_sha256": "3a464e717c9e1a4244ca92e97c404d09606a3b75e25be88ab1cdce822fbc236b",
+    "sa1_interval_mc": 19600,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-576-iram-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-576-iram-rom.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42331742499982283,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 0,
+    "n_return": 0,
+    "sa1_code": "iram",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 32,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1238
+      ],
+      [
+        255,
+        1284
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 884,
+    "sa1_end": 896,
+    "name": "verified-sa1-0-iram-iram",
+    "cpu_interval_mc": 474,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "1eb1b708dfefa28c8adbe386927218d63cb9a5cb868bdf2f00a708a430685ca7",
+    "rom_sha256": "95ec75614aaf17000a2700aa90c40494f41fab818f595a90f37db9d4ac7b6c98",
+    "sa1_interval_mc": 12,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-0-iram-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-0-iram-iram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.5290623750001942,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147028,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "iram",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1594
+      ],
+      [
+        255,
+        1640
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 884,
+    "sa1_end": 1504,
+    "name": "verified-sa1-16-iram-iram",
+    "cpu_interval_mc": 830,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "b3e706c00a7eaac37057d1629d882d27ac0ee68ea7529312cb4879406cc53700",
+    "rom_sha256": "903dd74cd485e8b949798ee6048874db71055df749d501456c849c2111d169cc",
+    "sa1_interval_mc": 620,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-16-iram-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-16-iram-iram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4761920580003789,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "iram",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        10774
+      ],
+      [
+        255,
+        10820
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 884,
+    "sa1_end": 10472,
+    "name": "verified-sa1-256-iram-iram",
+    "cpu_interval_mc": 10010,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "58bc502b400597ff788488d08664810a7e7b6bebcb4c15807e4ff477228a391a",
+    "rom_sha256": "387acaa007ff1841ea8f19dadf741315ac1af03e69f0d951d99cedcd16f314ea",
+    "sa1_interval_mc": 9588,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-256-iram-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-256-iram-iram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4316104819999964,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "iram",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        22526
+      ],
+      [
+        255,
+        22572
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 884,
+    "sa1_end": 22386,
+    "name": "verified-sa1-576-iram-iram",
+    "cpu_interval_mc": 21762,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "e37204b9f9b9bd9216d611682f87136c0a85c3741ce61b3b28d6d8bca40cccad",
+    "rom_sha256": "9831aa6cb3299e96ebf2ac5579ab225b38ee656b4d4cc9eab896d82cd6362286",
+    "sa1_interval_mc": 21502,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-576-iram-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-576-iram-iram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42581614900018394,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 0,
+    "n_return": 0,
+    "sa1_code": "iram",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 32,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1254
+      ],
+      [
+        255,
+        1300
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 892,
+    "name": "verified-sa1-0-iram-bwram",
+    "cpu_interval_mc": 490,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "739356542f60ab7cb90deec996ed88dcf677e126b0223e9313914181bb2beb61",
+    "rom_sha256": "5977602f74cfe0bddd6665ad3e3d5dc9d280da0b42914dbace070eadc6f6fa5d",
+    "sa1_interval_mc": 12,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-0-iram-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-0-iram-bwram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42482276800001273,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147044,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "iram",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1626
+      ],
+      [
+        255,
+        1672
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 1468,
+    "name": "verified-sa1-16-iram-bwram",
+    "cpu_interval_mc": 862,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "9fd3db10968d26dba6ee33299324693f194b25534d96b748db71bb5b3cde7016",
+    "rom_sha256": "238a505b662be9481790cd1b9fc71c0c01567e4e671048a7249ebc1c39b62c86",
+    "sa1_interval_mc": 588,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-16-iram-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-16-iram-bwram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4786971580001591,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "iram",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        10462
+      ],
+      [
+        255,
+        10508
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 10076,
+    "name": "verified-sa1-256-iram-bwram",
+    "cpu_interval_mc": 9698,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "b9f843850107514427ee18c7a05933ae54f8536139d85a1a713db6b23f735a57",
+    "rom_sha256": "6960a0d838944e677d4c76094f8d246a85c0724279e6e268e44ada6cbbc567cf",
+    "sa1_interval_mc": 9196,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-256-iram-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-256-iram-bwram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4263558440002271,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "iram",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 46,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        21942
+      ],
+      [
+        255,
+        21988
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 21528,
+    "name": "verified-sa1-576-iram-bwram",
+    "cpu_interval_mc": 21178,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "3baa5d20d2993285f6c6e6c8e057cf566161da6e8e8f71e8ac2dd38770b67ef4",
+    "rom_sha256": "e461850b6a254cb0033c4896110a9f27f20d10053206d7c8192645e1227d0217",
+    "sa1_interval_mc": 20648,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1-576-iram-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1-576-iram-bwram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42549564199998713,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1350
+      ],
+      [
+        255,
+        1396
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 1234,
+    "name": "verified-sa1dma-16-rom-wram",
+    "cpu_interval_mc": 586,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "b470867e598e4005efb75d8e4cf27543e63dea175dce07143478254dd8157e33",
+    "rom_sha256": "eeedf1f6c228fa060fd44457313d54d610a1a70d26c8b8207bb3ddd4a5181ac1",
+    "sa1_interval_mc": 344,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-16-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-16-rom-wram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42539108099981604,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147148,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        3262
+      ],
+      [
+        255,
+        3348
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 3154,
+    "name": "verified-sa1dma-256-rom-wram",
+    "cpu_interval_mc": 2498,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "20e7f35c6a4b1634750075a1b10e6bdc407cc895df7031a49b146fa5bc02d637",
+    "rom_sha256": "f6514891a2c77c1e1ae1f19a7c5b68ad1d821c4792d60908a636fee3946255d4",
+    "sa1_interval_mc": 2264,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-256-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-256-rom-wram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47752777000005153,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147080,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "rom",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        5786
+      ],
+      [
+        255,
+        5832
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 5714,
+    "name": "verified-sa1dma-576-rom-wram",
+    "cpu_interval_mc": 5022,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "ef4503e05a9b9cb31a019b93c67c3066f4b197f256297e56b0eb59dab9d106f7",
+    "rom_sha256": "60c6208e85d902af2bad40e4763dbe9b07aa7e1fd15d6af3ecd456e27225a223",
+    "sa1_interval_mc": 4824,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-576-rom-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-576-rom-wram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4292213759999868,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "rom",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1506
+      ],
+      [
+        255,
+        1552
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 924,
+    "sa1_end": 1426,
+    "name": "verified-sa1dma-16-rom-rom",
+    "cpu_interval_mc": 742,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "b470867e598e4005efb75d8e4cf27543e63dea175dce07143478254dd8157e33",
+    "rom_sha256": "5704f57d9d08ccbf8d288254a00fad03cfe20415622d8c8af44c00f6087745ec",
+    "sa1_interval_mc": 502,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-16-rom-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-16-rom-rom.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42491231400026663,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147068,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        3458
+      ],
+      [
+        255,
+        3504
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 924,
+    "sa1_end": 3344,
+    "name": "verified-sa1dma-256-rom-rom",
+    "cpu_interval_mc": 2694,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "20e7f35c6a4b1634750075a1b10e6bdc407cc895df7031a49b146fa5bc02d637",
+    "rom_sha256": "ec25d6c092998477c68415004a42af652cb7e07b38178c02ed2e821174f45bc3",
+    "sa1_interval_mc": 2420,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-256-rom-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-256-rom-rom.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42632641599993804,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "rom",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        6034
+      ],
+      [
+        255,
+        6080
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 924,
+    "sa1_end": 5912,
+    "name": "verified-sa1dma-576-rom-rom",
+    "cpu_interval_mc": 5270,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "ef4503e05a9b9cb31a019b93c67c3066f4b197f256297e56b0eb59dab9d106f7",
+    "rom_sha256": "cb1b96e237a38923b9e570ba6b8038a0076445c8f0e45f21fad9a637bd38fa3b",
+    "sa1_interval_mc": 4988,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-576-rom-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-576-rom-rom.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4805640099998527,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "rom",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1594
+      ],
+      [
+        255,
+        1640
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 1236,
+    "name": "verified-sa1dma-16-rom-iram",
+    "cpu_interval_mc": 830,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "1703fc635ceae01f502b73e26341c2a18f36c67bffd5772ba0157ef275131fc1",
+    "rom_sha256": "12373dd4dfcfc116510f11e7cc8c2067aee2289e8d69d95889729e54900ee5c2",
+    "sa1_interval_mc": 346,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-16-rom-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-16-rom-iram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42921026299973164,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        3454
+      ],
+      [
+        255,
+        3500
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 3250,
+    "name": "verified-sa1dma-256-rom-iram",
+    "cpu_interval_mc": 2690,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "c5abc0fc67c43bc48cf3676a5e7039c17dc261f5190616ba5d3674cbde72d458",
+    "rom_sha256": "1968dd09ba470ed94399ac17c0462cc95b6a453fab9485b07778d6c39044a2b3",
+    "sa1_interval_mc": 2360,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-256-rom-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-256-rom-iram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.43013269800030685,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "rom",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        6382
+      ],
+      [
+        255,
+        6428
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 5938,
+    "name": "verified-sa1dma-576-rom-iram",
+    "cpu_interval_mc": 5618,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "c733d75b3e8a5b1965cac8d34b62fd2f7a0055e551629c31415c0f66a3805dd1",
+    "rom_sha256": "2562ee94b3daf8edc9b7d6563b047460bfa28e28857b507901f7c08338eda767",
+    "sa1_interval_mc": 5048,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-576-rom-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-576-rom-iram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4285427139998319,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147076,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "rom",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1626
+      ],
+      [
+        255,
+        1672
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 1242,
+    "name": "verified-sa1dma-16-rom-bwram",
+    "cpu_interval_mc": 862,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "2362e735285280926d0888d8c72b5ba20b4ad6c7abc9376e2143450cb5139bc5",
+    "rom_sha256": "83b3eb8633c6676c1d1bf030955e224ed19dea4232861bc6f3e4636fd884ef12",
+    "sa1_interval_mc": 352,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-16-rom-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-16-rom-bwram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4773900019999928,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147088,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "rom",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        3566
+      ],
+      [
+        255,
+        3612
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 3382,
+    "name": "verified-sa1dma-256-rom-bwram",
+    "cpu_interval_mc": 2802,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "517178f155baed1aa9066e22181f34132fa9325f5ced6b2f91ae7488b2c97e6d",
+    "rom_sha256": "988c3231fb0fea76b8a7cc02198cf2a2b2030e50cc5986d1998fddd3809a16f8",
+    "sa1_interval_mc": 2492,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-256-rom-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-256-rom-bwram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4270702660001007,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147028,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "rom",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        6622
+      ],
+      [
+        255,
+        6668
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 890,
+    "sa1_end": 6198,
+    "name": "verified-sa1dma-576-rom-bwram",
+    "cpu_interval_mc": 5858,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "0c6a7086cfaff208967d850f7e8d7df5e78ce65181d06df8bc32ecc4f2a4fce2",
+    "rom_sha256": "c1a0e1a4a4a6e845cdc721641aa2635471898bea275c3f18d465c5b9ea63c95b",
+    "sa1_interval_mc": 5308,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-576-rom-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-576-rom-bwram.bin",
+        "sa1-rom"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42583480200028134,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "iram",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1298
+      ],
+      [
+        255,
+        1344
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 1224,
+    "name": "verified-sa1dma-16-iram-wram",
+    "cpu_interval_mc": 534,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "f2b276ae2cc8a0fe4bc9a393dfd3a4c22da1cf79df47138b0426af86563305d3",
+    "rom_sha256": "4aae8c72f0091bea0c4f03bf35abdbddb3ec579c92684ef7c74590e9f487a5f3",
+    "sa1_interval_mc": 344,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-16-iram-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-16-iram-wram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42651007099993876,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147156,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "iram",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        3262
+      ],
+      [
+        255,
+        3348
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 3144,
+    "name": "verified-sa1dma-256-iram-wram",
+    "cpu_interval_mc": 2498,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "96b31a28462449c49316ee51ceb7c1e1c5b6189d2149a4931e0378c7244f29fa",
+    "rom_sha256": "0b9ef0db2d9755f69907ffe4a31cb40093c07e838da5bde3f418fc9e0f061d0a",
+    "sa1_interval_mc": 2264,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-256-iram-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-256-iram-wram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47458901699974376,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "iram",
+    "cpu_activity": "wram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        5786
+      ],
+      [
+        255,
+        5832
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 5704,
+    "name": "verified-sa1dma-576-iram-wram",
+    "cpu_interval_mc": 5022,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "687ef6b7d0142d44ac938e8ff2ea0cdbbf38eb44633a4874c582ec994179e472",
+    "rom_sha256": "97a6b0675c3ff6247d314dfd9a3d6df202b754d48e49765cbc254d737ca5c89c",
+    "sa1_interval_mc": 4824,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-576-iram-wram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-576-iram-wram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4258703269997568,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "iram",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1298
+      ],
+      [
+        255,
+        1344
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 1224,
+    "name": "verified-sa1dma-16-iram-rom",
+    "cpu_interval_mc": 534,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "f2b276ae2cc8a0fe4bc9a393dfd3a4c22da1cf79df47138b0426af86563305d3",
+    "rom_sha256": "11c16cb167365b796eb59ddb7827cc844066617e2b626f8dd4c8eb215dc7ab25",
+    "sa1_interval_mc": 344,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-16-iram-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-16-iram-rom.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4254539379999187,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147028,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "iram",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        3262
+      ],
+      [
+        255,
+        3348
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 3144,
+    "name": "verified-sa1dma-256-iram-rom",
+    "cpu_interval_mc": 2498,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "96b31a28462449c49316ee51ceb7c1e1c5b6189d2149a4931e0378c7244f29fa",
+    "rom_sha256": "600776c6792cf6b178a3ea7c431021584ba4ce91a0e04cb07510119a50a9ab3d",
+    "sa1_interval_mc": 2264,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-256-iram-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-256-iram-rom.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4401125759995921,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147028,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "iram",
+    "cpu_activity": "rom",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 16,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        5786
+      ],
+      [
+        255,
+        5832
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 5704,
+    "name": "verified-sa1dma-576-iram-rom",
+    "cpu_interval_mc": 5022,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "687ef6b7d0142d44ac938e8ff2ea0cdbbf38eb44633a4874c582ec994179e472",
+    "rom_sha256": "b30a42ae0c9cf34bdb5159f374df2bfd4f06233880e2cabe68422bd552915a4a",
+    "sa1_interval_mc": 4824,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-576-iram-rom.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-576-iram-rom.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.477950865999901,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "iram",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1594
+      ],
+      [
+        255,
+        1640
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 884,
+    "sa1_end": 1256,
+    "name": "verified-sa1dma-16-iram-iram",
+    "cpu_interval_mc": 830,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "c1d1a8cd57f61608592572b3edd43952bb80bce8be5e21092e3ff1a163948958",
+    "rom_sha256": "ee883e1df325f6547ce758aef1db1b45041308299183fc435b150bc3edd0eb95",
+    "sa1_interval_mc": 372,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-16-iram-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-16-iram-iram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4273670080001466,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "iram",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        3454
+      ],
+      [
+        255,
+        3500
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 884,
+    "sa1_end": 3266,
+    "name": "verified-sa1dma-256-iram-iram",
+    "cpu_interval_mc": 2690,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "bdabfd8a85704c1e5177ab427a6079fe80dbc8332261d40573bb64cd4042c118",
+    "rom_sha256": "d958200c707ecc94cec8365c08e9419e845ddc2f78e67a6048cd87a8a00b2716",
+    "sa1_interval_mc": 2382,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-256-iram-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-256-iram-iram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.43365440400020816,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "iram",
+    "cpu_activity": "iram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        6382
+      ],
+      [
+        255,
+        6428
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 884,
+    "sa1_end": 5954,
+    "name": "verified-sa1dma-576-iram-iram",
+    "cpu_interval_mc": 5618,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "d68651baf603738a1f6691339e9d72cbe2e3f71580da3f3f4e50072aad1865bb",
+    "rom_sha256": "d87363e4d3157a0c3b59343e47e81ef4a9fbcd24c888255fc83f38e2aee54ff7",
+    "sa1_interval_mc": 5070,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-576-iram-iram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-576-iram-iram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.42732831000012084,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147068,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 16,
+    "n_return": 16,
+    "sa1_code": "iram",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        1626
+      ],
+      [
+        255,
+        1672
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 1232,
+    "name": "verified-sa1dma-16-iram-bwram",
+    "cpu_interval_mc": 862,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "58fe635fde5f5aacd81c0480205d6b56a5583267aec545bd697ab894ec1f8434",
+    "rom_sha256": "329b96f6a5510fa7aa0278ccdb1da34ea91f70f41a2c5b2d0d7b18a8745cd57c",
+    "sa1_interval_mc": 352,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-16-iram-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-16-iram-bwram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4273990279998543,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 256,
+    "n_return": 256,
+    "sa1_code": "iram",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        3566
+      ],
+      [
+        255,
+        3612
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 3374,
+    "name": "verified-sa1dma-256-iram-bwram",
+    "cpu_interval_mc": 2802,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "675f35192d294cdc2505419f36bf67bca11efe41724909ffd7d07cbfd9bab4d0",
+    "rom_sha256": "19e251a856c63d7f74181ee975686510ae1b13b04de9945f81bf0039fe81b2b8",
+    "sa1_interval_mc": 2494,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-256-iram-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-256-iram-bwram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.4264453099999628,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147076,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  {
+    "kind": "sa1dma",
+    "n": 576,
+    "n_return": 576,
+    "sa1_code": "iram",
+    "cpu_activity": "bwram",
+    "deny_iram_write": false,
+    "cpu_program_bytes": 65,
+    "sa1_program_bytes": 117,
+    "wait_program_bytes": 48,
+    "generated_only": true,
+    "events": [
+      [
+        1,
+        764
+      ],
+      [
+        2,
+        6622
+      ],
+      [
+        255,
+        6668
+      ]
+    ],
+    "iram_bytes": 2048,
+    "bwram_bytes": 131072,
+    "sa1_start": 880,
+    "sa1_end": 6186,
+    "name": "verified-sa1dma-576-iram-bwram",
+    "cpu_interval_mc": 5858,
+    "source_unchanged": true,
+    "guards_pass": true,
+    "payload_pass": true,
+    "negative_control_expected_failure": false,
+    "snapshot_sha256": "f1877fdcb4198a51cf8e9ac9fe0b766ff38770faa417e93eb17caed41b689365",
+    "rom_sha256": "e9963e61a8c5b9c17d0945c59e0d79941180a6f6906edb194ffc42765ec4ba17",
+    "sa1_interval_mc": 5306,
+    "resources": {
+      "argv": [
+        "${WORK}/build/sa1-probe",
+        "${WORK}/runs/verified-sa1dma-576-iram-bwram.sfc",
+        "${WORK}/research/manifest.bml",
+        "${WORK}/runs/verified-sa1dma-576-iram-bwram.bin",
+        "sa1-iram"
+      ],
+      "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+      "wall_seconds": 0.47362818999999945,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147092,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  }
+]

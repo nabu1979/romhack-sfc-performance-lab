@@ -1,0 +1,21 @@
+{
+  "outcome": "Initial full-state equality failed",
+  "cause": "Entropy=None still seeds serialized PRNG state from host clock; explicit seed was not set",
+  "differing_byte_offsets": [
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549
+  ],
+  "source": "bsnes/emulator/random.hpp",
+  "correction": "Explicit random.seed(0,0) after power and before execution; no state bytes masked",
+  "initial_hashes": [
+    "0e8a790d2c4c69067cc8faef61ff3199bfd93d281c17dfea4b14c4a8743dac0b",
+    "07a7f9c406838088215ddadeaa56b0dff0cbd1159d54cc2bad92a82ab8a04596",
+    "2ba2953ec05baa5d477c066115a79f2e969b75d890e61c1e8ec3a138e4494dd3"
+  ]
+}

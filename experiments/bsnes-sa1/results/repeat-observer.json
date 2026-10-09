@@ -1,0 +1,739 @@
+[
+  {
+    "name": "dma-576-rom-wram",
+    "passed": true,
+    "variants": [
+      {
+        "variant": "on1",
+        "observation": {
+          "events": [
+            [
+              1,
+              672
+            ],
+            [
+              2,
+              5976
+            ],
+            [
+              3,
+              11064
+            ],
+            [
+              255,
+              11110
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "memory_sha256": "5deb0fc823fdb3181e082a8b96483400f2aea5f07a78a030f1892e2d0ccc266d",
+        "state_sha256": "747154f905a75c0890044ac486490e794bf0483830213d6734b53acc50aec949",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/dma-576-rom-wram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/dma-576-rom-wram-verified-seeded-on1.bin",
+            "dma"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5950767929998619,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147076,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observation": {
+          "events": [
+            [
+              1,
+              672
+            ],
+            [
+              2,
+              5976
+            ],
+            [
+              3,
+              11064
+            ],
+            [
+              255,
+              11110
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "memory_sha256": "5deb0fc823fdb3181e082a8b96483400f2aea5f07a78a030f1892e2d0ccc266d",
+        "state_sha256": "747154f905a75c0890044ac486490e794bf0483830213d6734b53acc50aec949",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/dma-576-rom-wram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/dma-576-rom-wram-verified-seeded-off.bin",
+            "dma",
+            "observer-off"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.47373815299988564,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147080,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observation": {
+          "events": [
+            [
+              1,
+              672
+            ],
+            [
+              2,
+              5976
+            ],
+            [
+              3,
+              11064
+            ],
+            [
+              255,
+              11110
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "memory_sha256": "5deb0fc823fdb3181e082a8b96483400f2aea5f07a78a030f1892e2d0ccc266d",
+        "state_sha256": "747154f905a75c0890044ac486490e794bf0483830213d6734b53acc50aec949",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/dma-576-rom-wram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/dma-576-rom-wram-verified-seeded-on2.bin",
+            "dma"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 1.1150418910001463,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147060,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "sa1-576-rom-rom",
+    "passed": true,
+    "variants": [
+      {
+        "variant": "on1",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              33510
+            ],
+            [
+              255,
+              33556
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 924,
+          "sa1_end": 33400
+        },
+        "memory_sha256": "e785d879cdb3a7a70d86fbf03e72d787faf3907ec73d6b8b8379f9eed6bd38eb",
+        "state_sha256": "d0a537f0b7b23ed955abc2bfbee7322ecad711dcedb14548e389286cc11c6050",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1-576-rom-rom.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1-576-rom-rom-verified-seeded-on1.bin",
+            "sa1-rom"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4817590550001114,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147080,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              33510
+            ],
+            [
+              255,
+              33556
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "memory_sha256": "e785d879cdb3a7a70d86fbf03e72d787faf3907ec73d6b8b8379f9eed6bd38eb",
+        "state_sha256": "d0a537f0b7b23ed955abc2bfbee7322ecad711dcedb14548e389286cc11c6050",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1-576-rom-rom.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1-576-rom-rom-verified-seeded-off.bin",
+            "sa1-rom",
+            "observer-off"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4766729650000343,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147156,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              33510
+            ],
+            [
+              255,
+              33556
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 924,
+          "sa1_end": 33400
+        },
+        "memory_sha256": "e785d879cdb3a7a70d86fbf03e72d787faf3907ec73d6b8b8379f9eed6bd38eb",
+        "state_sha256": "d0a537f0b7b23ed955abc2bfbee7322ecad711dcedb14548e389286cc11c6050",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1-576-rom-rom.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1-576-rom-rom-verified-seeded-on2.bin",
+            "sa1-rom"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4760047320000922,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147080,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "sa1-576-iram-iram",
+    "passed": true,
+    "variants": [
+      {
+        "variant": "on1",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              22526
+            ],
+            [
+              255,
+              22572
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 884,
+          "sa1_end": 22386
+        },
+        "memory_sha256": "e37204b9f9b9bd9216d611682f87136c0a85c3741ce61b3b28d6d8bca40cccad",
+        "state_sha256": "6dd61e50e276cfc4175e4f358438b98b875982f30503ca10655df4b786628bf3",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1-576-iram-iram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1-576-iram-iram-verified-seeded-on1.bin",
+            "sa1-iram"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5277975399999377,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147092,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              22526
+            ],
+            [
+              255,
+              22572
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "memory_sha256": "e37204b9f9b9bd9216d611682f87136c0a85c3741ce61b3b28d6d8bca40cccad",
+        "state_sha256": "6dd61e50e276cfc4175e4f358438b98b875982f30503ca10655df4b786628bf3",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1-576-iram-iram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1-576-iram-iram-verified-seeded-off.bin",
+            "sa1-iram",
+            "observer-off"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4841503779998675,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147076,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              22526
+            ],
+            [
+              255,
+              22572
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 884,
+          "sa1_end": 22386
+        },
+        "memory_sha256": "e37204b9f9b9bd9216d611682f87136c0a85c3741ce61b3b28d6d8bca40cccad",
+        "state_sha256": "6dd61e50e276cfc4175e4f358438b98b875982f30503ca10655df4b786628bf3",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1-576-iram-iram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1-576-iram-iram-verified-seeded-on2.bin",
+            "sa1-iram"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.475003949999973,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147088,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "sa1dma-576-iram-bwram",
+    "passed": true,
+    "variants": [
+      {
+        "variant": "on1",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              6622
+            ],
+            [
+              255,
+              6668
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 880,
+          "sa1_end": 6186
+        },
+        "memory_sha256": "f1877fdcb4198a51cf8e9ac9fe0b766ff38770faa417e93eb17caed41b689365",
+        "state_sha256": "acbc963b7f4c9bb65927bb98de9959e3a63ef5600fce0475183f6395399ff58d",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1dma-576-iram-bwram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1dma-576-iram-bwram-verified-seeded-on1.bin",
+            "sa1-iram"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4815497399999913,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147072,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              6622
+            ],
+            [
+              255,
+              6668
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "memory_sha256": "f1877fdcb4198a51cf8e9ac9fe0b766ff38770faa417e93eb17caed41b689365",
+        "state_sha256": "acbc963b7f4c9bb65927bb98de9959e3a63ef5600fce0475183f6395399ff58d",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1dma-576-iram-bwram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1dma-576-iram-bwram-verified-seeded-off.bin",
+            "sa1-iram",
+            "observer-off"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5296960630003014,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147092,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              6622
+            ],
+            [
+              255,
+              6668
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 880,
+          "sa1_end": 6186
+        },
+        "memory_sha256": "f1877fdcb4198a51cf8e9ac9fe0b766ff38770faa417e93eb17caed41b689365",
+        "state_sha256": "acbc963b7f4c9bb65927bb98de9959e3a63ef5600fce0475183f6395399ff58d",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1dma-576-iram-bwram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1dma-576-iram-bwram-verified-seeded-on2.bin",
+            "sa1-iram"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4781977870002265,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147068,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "sa1-0-rom-wram",
+    "passed": true,
+    "variants": [
+      {
+        "variant": "on1",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              986
+            ],
+            [
+              255,
+              1032
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 890,
+          "sa1_end": 902
+        },
+        "memory_sha256": "0c43411326770873487678bb516f8b1d6ba7b23c15c8472cf3ff6f3d94b7ec9e",
+        "state_sha256": "43ac18c2c258d1f852fb54ad71ca908c2f31db8b92ab39b5c5cdf7234e543a74",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1-0-rom-wram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1-0-rom-wram-verified-seeded-on1.bin",
+            "sa1-rom"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4747044629998527,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147088,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "off",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              986
+            ],
+            [
+              255,
+              1032
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 0,
+          "sa1_end": 0
+        },
+        "memory_sha256": "0c43411326770873487678bb516f8b1d6ba7b23c15c8472cf3ff6f3d94b7ec9e",
+        "state_sha256": "43ac18c2c258d1f852fb54ad71ca908c2f31db8b92ab39b5c5cdf7234e543a74",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1-0-rom-wram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1-0-rom-wram-verified-seeded-off.bin",
+            "sa1-rom",
+            "observer-off"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.5285540619997846,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147076,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      {
+        "variant": "on2",
+        "observation": {
+          "events": [
+            [
+              1,
+              764
+            ],
+            [
+              2,
+              986
+            ],
+            [
+              255,
+              1032
+            ]
+          ],
+          "iram_bytes": 2048,
+          "bwram_bytes": 131072,
+          "sa1_start": 890,
+          "sa1_end": 902
+        },
+        "memory_sha256": "0c43411326770873487678bb516f8b1d6ba7b23c15c8472cf3ff6f3d94b7ec9e",
+        "state_sha256": "43ac18c2c258d1f852fb54ad71ca908c2f31db8b92ab39b5c5cdf7234e543a74",
+        "resources": {
+          "argv": [
+            "${WORK}/build/sa1-probe",
+            "${WORK}/runs/sa1-0-rom-wram.sfc",
+            "${WORK}/research/manifest.bml",
+            "${WORK}/runs/sa1-0-rom-wram-verified-seeded-on2.bin",
+            "sa1-rom"
+          ],
+          "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+          "wall_seconds": 0.4751397149998411,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147092,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      }
+    ]
+  }
+]
