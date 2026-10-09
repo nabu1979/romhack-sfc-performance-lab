@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "original_first_job_kernel_mc": 121670,
+  "original_selected_job_mc": 625326,
+  "original_retained_mc": 5852,
+  "deadline_mc": 332202,
+  "original_kernel_calls": 210,
+  "kernel_variants": {
+    "wrapped_all210": {
+      "kernel_mc": 67576,
+      "method": "sum of all 210 individually executed cases",
+      "executed_cases": 210,
+      "source": "all-all1.json"
+    },
+    "translated_iram_dp": {
+      "kernel_mc": 35656,
+      "method": "8 measured path representatives weighted by original 210-call path counts",
+      "executed_cases": 8,
+      "source": "body-body1.json"
+    },
+    "translated_bw_dp": {
+      "kernel_mc": 41516,
+      "method": "8 measured path representatives weighted by original 210-call path counts",
+      "executed_cases": 8,
+      "source": "bwdp-bwdp1.json"
+    }
+  },
+  "original_kernel_share_of_selected_work": 0.19457051202092987,
+  "same_core_calibration": "all 8 original SCPU path costs exactly match Yamabuki; same result registers/RAM and observer A/off/A states",
+  "single_kernel_zero_cost_still_leaves_mc": 509508,
+  "single_kernel_zero_cost_deadline_excess_mc": 177306,
+  "whole_partition_sa1_time": null,
+  "whole_game_equivalence": false,
+  "timing_scope": "isolated paths, low-contention CPU WRAM polling; excludes outer dispatch JSL, cold placement, caller integration, handoff and whole-game timing",
+  "metadata_normalization": [
+    {
+      "file": "case-manifest.json",
+      "private_source_sha256": "a8f4e148fa1643eed6df44d68fdb5a2938a5eb31743c37ee5628d318a1af7865",
+      "transform": "metadata labels normalized; resource paths reduced to artifact names; measurements and hashes unchanged"
+    },
+    {
+      "file": "paths-paths1.json",
+      "private_source_sha256": "59e73602e951b5806ac5691e562047f97c05893acdc9f9b103f84ac7210dbd28",
+      "transform": "metadata labels normalized; resource paths reduced to artifact names; measurements and hashes unchanged"
+    },
+    {
+      "file": "all-all1.json",
+      "private_source_sha256": "421c9ec004b78c88cf848467a73c8d7ed1530bc451420f00c4bed8c658d7a119",
+      "transform": "metadata labels normalized; resource paths reduced to artifact names; measurements and hashes unchanged"
+    },
+    {
+      "file": "scpu-scpu1.json",
+      "private_source_sha256": "0301a72d59378d475c889e50fdc5c1e5ee5b6c73b6dcb9ef4b0f0b79b3f8907b",
+      "transform": "metadata labels normalized; resource paths reduced to artifact names; measurements and hashes unchanged"
+    },
+    {
+      "file": "body-body1.json",
+      "private_source_sha256": "891225747434d5e65000af61be6b0e7997d4758a85f197d1adb0ef00028a3f4e",
+      "transform": "metadata labels normalized; resource paths reduced to artifact names; measurements and hashes unchanged"
+    },
+    {
+      "file": "bwdp-bwdp1.json",
+      "private_source_sha256": "19914c6b43c45b29d9f30396e9745ba2234b7676fcf2c50bae03ac75d6ed6d5f",
+      "transform": "metadata labels normalized; resource paths reduced to artifact names; measurements and hashes unchanged"
+    },
+    {
+      "file": "negative-controls.json",
+      "private_source_sha256": "14a884150e5f329d7cb4af6af40207dae644e86f63003cc10ad057662bea74a8",
+      "transform": "metadata labels normalized; resource paths reduced to artifact names; measurements and hashes unchanged"
+    },
+    {
+      "file": "saved-evidence-revalidation.json",
+      "private_source_sha256": "6264ff14f7a28f9d84b68520694a80e6ff6d005ade976fc6d227379f872f2334",
+      "transform": "metadata labels normalized; resource paths reduced to artifact names; measurements and hashes unchanged"
+    },
+    {
+      "file": "smoke-finalguard.json",
+      "private_source_sha256": "a9079e6b4575b0462e2098dc155817a8b999ae1e5c80e2edf2a37da9d1883f63",
+      "transform": "metadata labels normalized; resource paths reduced to artifact names; measurements and hashes unchanged"
+    }
+  ]
+}

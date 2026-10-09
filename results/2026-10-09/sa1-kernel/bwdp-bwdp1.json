@@ -1,0 +1,1186 @@
+[
+  {
+    "case_index": 0,
+    "place": "iram-bwdp",
+    "original_kernel_cpu_mc": 570,
+    "logical_ram_and_registers_match": true,
+    "DBR_contract": "translated BW-resident caller/callee requires DBR40",
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "D6000, CBM0 direct window and DBR40 absolute data -> BW400000-403fff; private IRAM stack01e0-01ff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1298
+          ],
+          [
+            255,
+            1344
+          ]
+        ],
+        "memory_sha256": "d0b7091b63dc64d73f1e61d5bef2985e4114f5aae73990d365f20a924f88ef07",
+        "full_state_sha256": "1373d1ee5e63c21a63632c889503f31d0f83839dd8838eb0e824b58c37c45bef",
+        "private_report_sha256": "10f5b99a1c65eef3596363279764795039d03bf5a8018834c63a07bf2552b9d1",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.6539468120008678,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147164,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case000-iram-bwdp-bwdp1.input",
+            "case000-iram-bwdp-bwdp1-on1.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 194
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1298
+          ],
+          [
+            255,
+            1344
+          ]
+        ],
+        "memory_sha256": "d0b7091b63dc64d73f1e61d5bef2985e4114f5aae73990d365f20a924f88ef07",
+        "full_state_sha256": "1373d1ee5e63c21a63632c889503f31d0f83839dd8838eb0e824b58c37c45bef",
+        "private_report_sha256": "ec9f72965a43b91f534f807ee6d19d08d2f69468cce1281f02c81a388436cf9d",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.6854290449991822,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147120,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case000-iram-bwdp-bwdp1.input",
+            "case000-iram-bwdp-bwdp1-off.bin",
+            "iram-bwdp",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1298
+          ],
+          [
+            255,
+            1344
+          ]
+        ],
+        "memory_sha256": "d0b7091b63dc64d73f1e61d5bef2985e4114f5aae73990d365f20a924f88ef07",
+        "full_state_sha256": "1373d1ee5e63c21a63632c889503f31d0f83839dd8838eb0e824b58c37c45bef",
+        "private_report_sha256": "10f5b99a1c65eef3596363279764795039d03bf5a8018834c63a07bf2552b9d1",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.6352256070003932,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147164,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case000-iram-bwdp-bwdp1.input",
+            "case000-iram-bwdp-bwdp1-on2.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 194
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 194
+  },
+  {
+    "case_index": 4,
+    "place": "iram-bwdp",
+    "original_kernel_cpu_mc": 538,
+    "logical_ram_and_registers_match": true,
+    "DBR_contract": "translated BW-resident caller/callee requires DBR40",
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "D6000, CBM0 direct window and DBR40 absolute data -> BW400000-403fff; private IRAM stack01e0-01ff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1298
+          ],
+          [
+            255,
+            1344
+          ]
+        ],
+        "memory_sha256": "90882600a199e75ec35da44872faa641dbb724ed56bff4aece6368c713f66755",
+        "full_state_sha256": "3f2bc51c2ad1ceb19176a19cdf84304825e169008bbef0a2e8a2f266ded0a013",
+        "private_report_sha256": "7308d28d562dfa45238502bda79a779e0c1d55bdedeed1333c69342906a70a2e",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.7328923269997176,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case004-iram-bwdp-bwdp1.input",
+            "case004-iram-bwdp-bwdp1-on1.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 186
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1298
+          ],
+          [
+            255,
+            1344
+          ]
+        ],
+        "memory_sha256": "90882600a199e75ec35da44872faa641dbb724ed56bff4aece6368c713f66755",
+        "full_state_sha256": "3f2bc51c2ad1ceb19176a19cdf84304825e169008bbef0a2e8a2f266ded0a013",
+        "private_report_sha256": "ec9f72965a43b91f534f807ee6d19d08d2f69468cce1281f02c81a388436cf9d",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 1.0438358700012031,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147164,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case004-iram-bwdp-bwdp1.input",
+            "case004-iram-bwdp-bwdp1-off.bin",
+            "iram-bwdp",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1298
+          ],
+          [
+            255,
+            1344
+          ]
+        ],
+        "memory_sha256": "90882600a199e75ec35da44872faa641dbb724ed56bff4aece6368c713f66755",
+        "full_state_sha256": "3f2bc51c2ad1ceb19176a19cdf84304825e169008bbef0a2e8a2f266ded0a013",
+        "private_report_sha256": "7308d28d562dfa45238502bda79a779e0c1d55bdedeed1333c69342906a70a2e",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.6794763289999537,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147100,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case004-iram-bwdp-bwdp1.input",
+            "case004-iram-bwdp-bwdp1-on2.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 186
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 186
+  },
+  {
+    "case_index": 8,
+    "place": "iram-bwdp",
+    "original_kernel_cpu_mc": 820,
+    "logical_ram_and_registers_match": true,
+    "DBR_contract": "translated BW-resident caller/callee requires DBR40",
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "D6000, CBM0 direct window and DBR40 absolute data -> BW400000-403fff; private IRAM stack01e0-01ff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "7b3d1f1a9e0b3e8c8d011d4f7ab8328a6cf6701582f0b61b17339cf4148be33e",
+        "full_state_sha256": "fad4c02a7d360870646e2ffae5d1f652646478e9a4164ab1e4a64be83bd2d5f4",
+        "private_report_sha256": "8d7edb88379a6579e114a602350f59f33dc13148b550dce8979c7cda435adfb0",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.8378664499996376,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147120,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case008-iram-bwdp-bwdp1.input",
+            "case008-iram-bwdp-bwdp1-on1.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 282
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "7b3d1f1a9e0b3e8c8d011d4f7ab8328a6cf6701582f0b61b17339cf4148be33e",
+        "full_state_sha256": "fad4c02a7d360870646e2ffae5d1f652646478e9a4164ab1e4a64be83bd2d5f4",
+        "private_report_sha256": "3d08bc67449bb731b3fb46344a1ce686dd03b13ed3ce8de556c7e620e8f51c64",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.5785772030012595,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147124,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case008-iram-bwdp-bwdp1.input",
+            "case008-iram-bwdp-bwdp1-off.bin",
+            "iram-bwdp",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "7b3d1f1a9e0b3e8c8d011d4f7ab8328a6cf6701582f0b61b17339cf4148be33e",
+        "full_state_sha256": "fad4c02a7d360870646e2ffae5d1f652646478e9a4164ab1e4a64be83bd2d5f4",
+        "private_report_sha256": "8d7edb88379a6579e114a602350f59f33dc13148b550dce8979c7cda435adfb0",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.5334723020005185,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147104,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case008-iram-bwdp-bwdp1.input",
+            "case008-iram-bwdp-bwdp1-on2.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 282
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 282
+  },
+  {
+    "case_index": 9,
+    "place": "iram-bwdp",
+    "original_kernel_cpu_mc": 852,
+    "logical_ram_and_registers_match": true,
+    "DBR_contract": "translated BW-resident caller/callee requires DBR40",
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "D6000, CBM0 direct window and DBR40 absolute data -> BW400000-403fff; private IRAM stack01e0-01ff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "ff0a54a63e83cc55b100fc21aabdd7d7ba975031380d02623ef8af456cb8b1ab",
+        "full_state_sha256": "670cedda7811a470cb2313bd2f94bb4a800b60e5b7d2b777bdaf6d344bee3f8a",
+        "private_report_sha256": "1b70e741fdfc47ac50c1ff9c49be176eba7a963f11476bc8e26fa74015bfb9dd",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.47859525400053826,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147164,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case009-iram-bwdp-bwdp1.input",
+            "case009-iram-bwdp-bwdp1-on1.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 290
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "ff0a54a63e83cc55b100fc21aabdd7d7ba975031380d02623ef8af456cb8b1ab",
+        "full_state_sha256": "670cedda7811a470cb2313bd2f94bb4a800b60e5b7d2b777bdaf6d344bee3f8a",
+        "private_report_sha256": "3d08bc67449bb731b3fb46344a1ce686dd03b13ed3ce8de556c7e620e8f51c64",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.5772950350001338,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147168,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case009-iram-bwdp-bwdp1.input",
+            "case009-iram-bwdp-bwdp1-off.bin",
+            "iram-bwdp",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "ff0a54a63e83cc55b100fc21aabdd7d7ba975031380d02623ef8af456cb8b1ab",
+        "full_state_sha256": "670cedda7811a470cb2313bd2f94bb4a800b60e5b7d2b777bdaf6d344bee3f8a",
+        "private_report_sha256": "1b70e741fdfc47ac50c1ff9c49be176eba7a963f11476bc8e26fa74015bfb9dd",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.526797026001077,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147140,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case009-iram-bwdp-bwdp1.input",
+            "case009-iram-bwdp-bwdp1-on2.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 290
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 290
+  },
+  {
+    "case_index": 15,
+    "place": "iram-bwdp",
+    "original_kernel_cpu_mc": 510,
+    "logical_ram_and_registers_match": true,
+    "DBR_contract": "translated BW-resident caller/callee requires DBR40",
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "D6000, CBM0 direct window and DBR40 absolute data -> BW400000-403fff; private IRAM stack01e0-01ff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1246
+          ],
+          [
+            255,
+            1292
+          ]
+        ],
+        "memory_sha256": "e64d2c2cfefc50883b86d05994d3db4dff141cb0b3e41142a4d33271cc161b2e",
+        "full_state_sha256": "7764c0986c01d437a55b83407c651641aba860bc17e4138dcf7a5385217195ef",
+        "private_report_sha256": "fb1c8a4718e9ab84381a049d0fd8afefbfdf706d17aa22b7d5f93b3099909464",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.6345146889998432,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147104,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case015-iram-bwdp-bwdp1.input",
+            "case015-iram-bwdp-bwdp1-on1.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 174
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1246
+          ],
+          [
+            255,
+            1292
+          ]
+        ],
+        "memory_sha256": "e64d2c2cfefc50883b86d05994d3db4dff141cb0b3e41142a4d33271cc161b2e",
+        "full_state_sha256": "7764c0986c01d437a55b83407c651641aba860bc17e4138dcf7a5385217195ef",
+        "private_report_sha256": "581fc4852cccdce78d9d6f8541232fb647825f5e92b906ac495abfec807fd3ca",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.5296111610005028,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147104,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case015-iram-bwdp-bwdp1.input",
+            "case015-iram-bwdp-bwdp1-off.bin",
+            "iram-bwdp",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1246
+          ],
+          [
+            255,
+            1292
+          ]
+        ],
+        "memory_sha256": "e64d2c2cfefc50883b86d05994d3db4dff141cb0b3e41142a4d33271cc161b2e",
+        "full_state_sha256": "7764c0986c01d437a55b83407c651641aba860bc17e4138dcf7a5385217195ef",
+        "private_report_sha256": "fb1c8a4718e9ab84381a049d0fd8afefbfdf706d17aa22b7d5f93b3099909464",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.6762928680000186,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147172,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case015-iram-bwdp-bwdp1.input",
+            "case015-iram-bwdp-bwdp1-on2.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 174
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 174
+  },
+  {
+    "case_index": 123,
+    "place": "iram-bwdp",
+    "original_kernel_cpu_mc": 820,
+    "logical_ram_and_registers_match": true,
+    "DBR_contract": "translated BW-resident caller/callee requires DBR40",
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "D6000, CBM0 direct window and DBR40 absolute data -> BW400000-403fff; private IRAM stack01e0-01ff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "8644829b862cb507e59b02eee30ed5f1cb492633944dbc347bf409556185acb5",
+        "full_state_sha256": "dd951aec4c655010f25d845bc464047eb20f1f33d40c2a594704db150f5441a0",
+        "private_report_sha256": "1c080764e944528d9753ceb5fc4d7b67a4cfb6335e2f720cbfc131f308bedb94",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.7856709369989403,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147100,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case123-iram-bwdp-bwdp1.input",
+            "case123-iram-bwdp-bwdp1-on1.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 282
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "8644829b862cb507e59b02eee30ed5f1cb492633944dbc347bf409556185acb5",
+        "full_state_sha256": "dd951aec4c655010f25d845bc464047eb20f1f33d40c2a594704db150f5441a0",
+        "private_report_sha256": "3d08bc67449bb731b3fb46344a1ce686dd03b13ed3ce8de556c7e620e8f51c64",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.5276920090000203,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147168,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case123-iram-bwdp-bwdp1.input",
+            "case123-iram-bwdp-bwdp1-off.bin",
+            "iram-bwdp",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "8644829b862cb507e59b02eee30ed5f1cb492633944dbc347bf409556185acb5",
+        "full_state_sha256": "dd951aec4c655010f25d845bc464047eb20f1f33d40c2a594704db150f5441a0",
+        "private_report_sha256": "1c080764e944528d9753ceb5fc4d7b67a4cfb6335e2f720cbfc131f308bedb94",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.5316376709997712,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147104,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case123-iram-bwdp-bwdp1.input",
+            "case123-iram-bwdp-bwdp1-on2.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 282
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 282
+  },
+  {
+    "case_index": 206,
+    "place": "iram-bwdp",
+    "original_kernel_cpu_mc": 478,
+    "logical_ram_and_registers_match": true,
+    "DBR_contract": "translated BW-resident caller/callee requires DBR40",
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "D6000, CBM0 direct window and DBR40 absolute data -> BW400000-403fff; private IRAM stack01e0-01ff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1246
+          ],
+          [
+            255,
+            1292
+          ]
+        ],
+        "memory_sha256": "f12d4f81d9977ff45182b631c511393c95ceda02af320dac7d8b5cdc5e3daf48",
+        "full_state_sha256": "2415c47b4bfd826d366a2d2c9c532849ec4f0cb832316c5fba8c5efcd64d55f9",
+        "private_report_sha256": "1b8fa6b92b4bd61c6a665f71afcee40ba652098d0df40991ff78aa6f469ff4ba",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.5261176340009115,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147184,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case206-iram-bwdp-bwdp1.input",
+            "case206-iram-bwdp-bwdp1-on1.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 166
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1246
+          ],
+          [
+            255,
+            1292
+          ]
+        ],
+        "memory_sha256": "f12d4f81d9977ff45182b631c511393c95ceda02af320dac7d8b5cdc5e3daf48",
+        "full_state_sha256": "2415c47b4bfd826d366a2d2c9c532849ec4f0cb832316c5fba8c5efcd64d55f9",
+        "private_report_sha256": "581fc4852cccdce78d9d6f8541232fb647825f5e92b906ac495abfec807fd3ca",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.5754245919997629,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147120,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case206-iram-bwdp-bwdp1.input",
+            "case206-iram-bwdp-bwdp1-off.bin",
+            "iram-bwdp",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1246
+          ],
+          [
+            255,
+            1292
+          ]
+        ],
+        "memory_sha256": "f12d4f81d9977ff45182b631c511393c95ceda02af320dac7d8b5cdc5e3daf48",
+        "full_state_sha256": "2415c47b4bfd826d366a2d2c9c532849ec4f0cb832316c5fba8c5efcd64d55f9",
+        "private_report_sha256": "1b8fa6b92b4bd61c6a665f71afcee40ba652098d0df40991ff78aa6f469ff4ba",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.4777358980009012,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147100,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case206-iram-bwdp-bwdp1.input",
+            "case206-iram-bwdp-bwdp1-on2.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 166
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 166
+  },
+  {
+    "case_index": 207,
+    "place": "iram-bwdp",
+    "original_kernel_cpu_mc": 792,
+    "logical_ram_and_registers_match": true,
+    "DBR_contract": "translated BW-resident caller/callee requires DBR40",
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "D6000, CBM0 direct window and DBR40 absolute data -> BW400000-403fff; private IRAM stack01e0-01ff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1350
+          ],
+          [
+            255,
+            1396
+          ]
+        ],
+        "memory_sha256": "6205aab773da789c7bc8bc785eddf8a2a438a9c1e3bb7093768a7715904cae1b",
+        "full_state_sha256": "c459332060a3e5eee1d6af4c024b10f0ad13402128bfc6410cce667a95c266f3",
+        "private_report_sha256": "48ef6dc62e0cfb547acbb57cd7cfcbcecdc9f3f172764d1e49c57d6cfae8b191",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.5315516259997821,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147120,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case207-iram-bwdp-bwdp1.input",
+            "case207-iram-bwdp-bwdp1-on1.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 270
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1350
+          ],
+          [
+            255,
+            1396
+          ]
+        ],
+        "memory_sha256": "6205aab773da789c7bc8bc785eddf8a2a438a9c1e3bb7093768a7715904cae1b",
+        "full_state_sha256": "c459332060a3e5eee1d6af4c024b10f0ad13402128bfc6410cce667a95c266f3",
+        "private_report_sha256": "d83bcaacb7da2fbdd0a34cf3929e8ef2ba29194d9a5272a44cc7f06d21010794",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.47893742700034636,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147164,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case207-iram-bwdp-bwdp1.input",
+            "case207-iram-bwdp-bwdp1-off.bin",
+            "iram-bwdp",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1350
+          ],
+          [
+            255,
+            1396
+          ]
+        ],
+        "memory_sha256": "6205aab773da789c7bc8bc785eddf8a2a438a9c1e3bb7093768a7715904cae1b",
+        "full_state_sha256": "c459332060a3e5eee1d6af4c024b10f0ad13402128bfc6410cce667a95c266f3",
+        "private_report_sha256": "48ef6dc62e0cfb547acbb57cd7cfcbcecdc9f3f172764d1e49c57d6cfae8b191",
+        "resources": {
+          "executable_sha256": "f73e7383a246f2dbe8d380ff51aab22c14fc17d49d1b89e6a465780c0205142b",
+          "wall_seconds": 0.5281053649996466,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147100,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-iram-bwdp-bwdp1.sfc",
+            "manifest.bml",
+            "case207-iram-bwdp-bwdp1.input",
+            "case207-iram-bwdp-bwdp1-on2.bin",
+            "iram-bwdp"
+          ]
+        },
+        "measured_kernel_mc": 270
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 270
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "private_trace_sha256": "6262b81769c8fdf4e58d9ec2a976059b7149877d3d15f297a14011f904c864ba",
+  "cases": 210,
+  "calls_with_excluded_register_preserving_interrupt": 1,
+  "excluded_interrupt_mc": 928,
+  "original_cpu_mc_sum": 121670,
+  "path_groups": [
+    {
+      "representative": 0,
+      "count": 143,
+      "steps": 19
+    },
+    {
+      "representative": 4,
+      "count": 21,
+      "steps": 17
+    },
+    {
+      "representative": 8,
+      "count": 7,
+      "steps": 28
+    },
+    {
+      "representative": 9,
+      "count": 6,
+      "steps": 30
+    },
+    {
+      "representative": 15,
+      "count": 28,
+      "steps": 17
+    },
+    {
+      "representative": 123,
+      "count": 3,
+      "steps": 28
+    },
+    {
+      "representative": 206,
+      "count": 1,
+      "steps": 15
+    },
+    {
+      "representative": 207,
+      "count": 1,
+      "steps": 28
+    }
+  ],
+  "input_semantics": "per-call WRAM bytes read before local write, real values private; native register entry contract; original return stack excluded",
+  "rom_bytes_published": false
+}

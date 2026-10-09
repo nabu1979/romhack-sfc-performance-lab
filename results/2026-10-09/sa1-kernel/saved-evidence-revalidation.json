@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "static_window_preconditions_checked_cases": 210,
+  "saved_dump_checks": [
+    {
+      "evidence": "smoke-smoke1.json",
+      "source_evidence_sha256": "7e1cdae5cdbfbc8596bc78edbe3adb76aa860281950c9cde86c7bc79a5f72ea2",
+      "additional_full_SCPU_WRAM_guards_passed": 3
+    },
+    {
+      "evidence": "paths-paths1.json",
+      "source_evidence_sha256": "59e73602e951b5806ac5691e562047f97c05893acdc9f9b103f84ac7210dbd28",
+      "additional_full_SCPU_WRAM_guards_passed": 48
+    },
+    {
+      "evidence": "all-all1.json",
+      "source_evidence_sha256": "421c9ec004b78c88cf848467a73c8d7ed1530bc451420f00c4bed8c658d7a119",
+      "additional_full_SCPU_WRAM_guards_passed": 210
+    },
+    {
+      "evidence": "scpu-scpu1.json",
+      "source_evidence_sha256": "0301a72d59378d475c889e50fdc5c1e5ee5b6c73b6dcb9ef4b0f0b79b3f8907b",
+      "additional_full_SCPU_WRAM_guards_passed": 0
+    },
+    {
+      "evidence": "revalidate-passive2.json",
+      "source_evidence_sha256": "8add6eeb62821e208338aaaffe5040941efdda236783248bc0329cda3e3da414",
+      "additional_full_SCPU_WRAM_guards_passed": 8
+    },
+    {
+      "evidence": "body-body1.json",
+      "source_evidence_sha256": "891225747434d5e65000af61be6b0e7997d4758a85f197d1adb0ef00028a3f4e",
+      "additional_full_SCPU_WRAM_guards_passed": 24
+    },
+    {
+      "evidence": "bwdp-bwdp1.json",
+      "source_evidence_sha256": "19914c6b43c45b29d9f30396e9745ba2234b7676fcf2c50bae03ac75d6ed6d5f",
+      "additional_full_SCPU_WRAM_guards_passed": 24
+    }
+  ],
+  "CPU_hook_addition_revalidation_paths": 8,
+  "CPU_hook_addition_same_timing_and_full_state": true,
+  "emulator_rerun": false,
+  "guard_scope": "Final memory values; no claim to detect all transient writes or out-of-contract reads."
+}

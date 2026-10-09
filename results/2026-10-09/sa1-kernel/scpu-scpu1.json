@@ -1,0 +1,1178 @@
+[
+  {
+    "case_index": 0,
+    "place": "scpu",
+    "original_kernel_cpu_mc": 570,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "original SCPU WRAM",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1582
+          ],
+          [
+            255,
+            1636
+          ]
+        ],
+        "memory_sha256": "3db0f15c9faf1343ec49d3184470877c4fd3806eb795b87529f66b71c4c315f6",
+        "full_state_sha256": "7ee97b59fa870c1d7659056757c6feb3b6622aa7146313e658359a14b6919586",
+        "private_report_sha256": "5346e9aacd210f7c5094703e2d56fbb48f8762819ad6e9f89d080efff20801b7",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.9272129579994726,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147088,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case000-scpu-scpu1.input",
+            "case000-scpu-scpu1-on1.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 570
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1582
+          ],
+          [
+            255,
+            1636
+          ]
+        ],
+        "memory_sha256": "3db0f15c9faf1343ec49d3184470877c4fd3806eb795b87529f66b71c4c315f6",
+        "full_state_sha256": "7ee97b59fa870c1d7659056757c6feb3b6622aa7146313e658359a14b6919586",
+        "private_report_sha256": "c4cf136f1c10b117bcc19f5576a75b17e5264dad8a886e9a03f29140c3abe36c",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5776579939993098,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147104,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case000-scpu-scpu1.input",
+            "case000-scpu-scpu1-off.bin",
+            "scpu",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1582
+          ],
+          [
+            255,
+            1636
+          ]
+        ],
+        "memory_sha256": "3db0f15c9faf1343ec49d3184470877c4fd3806eb795b87529f66b71c4c315f6",
+        "full_state_sha256": "7ee97b59fa870c1d7659056757c6feb3b6622aa7146313e658359a14b6919586",
+        "private_report_sha256": "5346e9aacd210f7c5094703e2d56fbb48f8762819ad6e9f89d080efff20801b7",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5272389809997549,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147172,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case000-scpu-scpu1.input",
+            "case000-scpu-scpu1-on2.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 570
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 570
+  },
+  {
+    "case_index": 4,
+    "place": "scpu",
+    "original_kernel_cpu_mc": 538,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "original SCPU WRAM",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1550
+          ],
+          [
+            255,
+            1604
+          ]
+        ],
+        "memory_sha256": "075aec303d50ecfda614882ecf912254db462b4ab3b365efe23df6b764939aa4",
+        "full_state_sha256": "2533175f5177c9fd2863d3401876bb74db9ec20015003aad013a4fc24fcadbc7",
+        "private_report_sha256": "c2d5014c0f6701d9a8a1c2fb252ea89d5c39b44f8d0d98583f91b61e80c4c5b8",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5266586389989243,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147128,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case004-scpu-scpu1.input",
+            "case004-scpu-scpu1-on1.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 538
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1550
+          ],
+          [
+            255,
+            1604
+          ]
+        ],
+        "memory_sha256": "075aec303d50ecfda614882ecf912254db462b4ab3b365efe23df6b764939aa4",
+        "full_state_sha256": "2533175f5177c9fd2863d3401876bb74db9ec20015003aad013a4fc24fcadbc7",
+        "private_report_sha256": "3e1973c8126bde2e76a0daed6bd5cfc13e632a313f28b129a0cb0abb5bb1d807",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5264706430007209,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147156,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case004-scpu-scpu1.input",
+            "case004-scpu-scpu1-off.bin",
+            "scpu",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1550
+          ],
+          [
+            255,
+            1604
+          ]
+        ],
+        "memory_sha256": "075aec303d50ecfda614882ecf912254db462b4ab3b365efe23df6b764939aa4",
+        "full_state_sha256": "2533175f5177c9fd2863d3401876bb74db9ec20015003aad013a4fc24fcadbc7",
+        "private_report_sha256": "c2d5014c0f6701d9a8a1c2fb252ea89d5c39b44f8d0d98583f91b61e80c4c5b8",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.6271061600000394,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147128,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case004-scpu-scpu1.input",
+            "case004-scpu-scpu1-on2.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 538
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 538
+  },
+  {
+    "case_index": 8,
+    "place": "scpu",
+    "original_kernel_cpu_mc": 820,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "original SCPU WRAM",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1832
+          ],
+          [
+            255,
+            1886
+          ]
+        ],
+        "memory_sha256": "386c9b169d6a054caf4a653f8b56dd1659fa9904de8b556bab4d4891fd8b6685",
+        "full_state_sha256": "13c53475a6b08673442e660fd30b228bbd139931750a492512143bbb513328a6",
+        "private_report_sha256": "09a2d17fee6f94bdd22ef7a4d4720dd5beb05c6c5058f30c0f8600096cb1795e",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.6777275179993012,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147156,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case008-scpu-scpu1.input",
+            "case008-scpu-scpu1-on1.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 820
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1832
+          ],
+          [
+            255,
+            1886
+          ]
+        ],
+        "memory_sha256": "386c9b169d6a054caf4a653f8b56dd1659fa9904de8b556bab4d4891fd8b6685",
+        "full_state_sha256": "13c53475a6b08673442e660fd30b228bbd139931750a492512143bbb513328a6",
+        "private_report_sha256": "bf4f4756ac1a44d79c70a8e19da209da32c4763fbc47ddb4cac1790a3c4159d0",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5774127549993864,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case008-scpu-scpu1.input",
+            "case008-scpu-scpu1-off.bin",
+            "scpu",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1832
+          ],
+          [
+            255,
+            1886
+          ]
+        ],
+        "memory_sha256": "386c9b169d6a054caf4a653f8b56dd1659fa9904de8b556bab4d4891fd8b6685",
+        "full_state_sha256": "13c53475a6b08673442e660fd30b228bbd139931750a492512143bbb513328a6",
+        "private_report_sha256": "09a2d17fee6f94bdd22ef7a4d4720dd5beb05c6c5058f30c0f8600096cb1795e",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.6264506349998555,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147136,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case008-scpu-scpu1.input",
+            "case008-scpu-scpu1-on2.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 820
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 820
+  },
+  {
+    "case_index": 9,
+    "place": "scpu",
+    "original_kernel_cpu_mc": 852,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "original SCPU WRAM",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1864
+          ],
+          [
+            255,
+            1958
+          ]
+        ],
+        "memory_sha256": "4214856c2777a1d3187e9240c14cb345c7821835d343baea01811c473a8e1c92",
+        "full_state_sha256": "1cf31f1dd41e3cccf20abc60de0882da792a7f2f08b10f0216af22757792251e",
+        "private_report_sha256": "cf78f1b416c484d91a44a570bfccd216d0ef56c61f3fbb2e29f1766818e2f899",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.7276477870000235,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147088,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case009-scpu-scpu1.input",
+            "case009-scpu-scpu1-on1.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 852
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1864
+          ],
+          [
+            255,
+            1958
+          ]
+        ],
+        "memory_sha256": "4214856c2777a1d3187e9240c14cb345c7821835d343baea01811c473a8e1c92",
+        "full_state_sha256": "1cf31f1dd41e3cccf20abc60de0882da792a7f2f08b10f0216af22757792251e",
+        "private_report_sha256": "eefd01c5e57a9f49cce689b65057498d89c93febb2b6de769278509cb624ccef",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5780924430000596,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147128,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case009-scpu-scpu1.input",
+            "case009-scpu-scpu1-off.bin",
+            "scpu",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1864
+          ],
+          [
+            255,
+            1958
+          ]
+        ],
+        "memory_sha256": "4214856c2777a1d3187e9240c14cb345c7821835d343baea01811c473a8e1c92",
+        "full_state_sha256": "1cf31f1dd41e3cccf20abc60de0882da792a7f2f08b10f0216af22757792251e",
+        "private_report_sha256": "cf78f1b416c484d91a44a570bfccd216d0ef56c61f3fbb2e29f1766818e2f899",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.526318882999476,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147072,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case009-scpu-scpu1.input",
+            "case009-scpu-scpu1-on2.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 852
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 852
+  },
+  {
+    "case_index": 15,
+    "place": "scpu",
+    "original_kernel_cpu_mc": 510,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "original SCPU WRAM",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1522
+          ],
+          [
+            255,
+            1576
+          ]
+        ],
+        "memory_sha256": "3a824b9dab0d55d9b9efc027c9fcee7ee80a23939cb4674f69e2e2dcf5c93427",
+        "full_state_sha256": "806f20c49fc4452e8074f6583f79c026a23c6239241c41a98d954689d69e3f6f",
+        "private_report_sha256": "5569d971d1d2c069bf27fc8db6b5e58877a6945616fa12305f7580b2efe1faf9",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5267372859998432,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147144,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case015-scpu-scpu1.input",
+            "case015-scpu-scpu1-on1.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 510
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1522
+          ],
+          [
+            255,
+            1576
+          ]
+        ],
+        "memory_sha256": "3a824b9dab0d55d9b9efc027c9fcee7ee80a23939cb4674f69e2e2dcf5c93427",
+        "full_state_sha256": "806f20c49fc4452e8074f6583f79c026a23c6239241c41a98d954689d69e3f6f",
+        "private_report_sha256": "75cb7f568bccf278adfab3ad5be299cdf2240e08cf15f4808f1de1cd2d783eb5",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5810834559997602,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147088,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case015-scpu-scpu1.input",
+            "case015-scpu-scpu1-off.bin",
+            "scpu",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1522
+          ],
+          [
+            255,
+            1576
+          ]
+        ],
+        "memory_sha256": "3a824b9dab0d55d9b9efc027c9fcee7ee80a23939cb4674f69e2e2dcf5c93427",
+        "full_state_sha256": "806f20c49fc4452e8074f6583f79c026a23c6239241c41a98d954689d69e3f6f",
+        "private_report_sha256": "5569d971d1d2c069bf27fc8db6b5e58877a6945616fa12305f7580b2efe1faf9",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5762913550006488,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147028,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case015-scpu-scpu1.input",
+            "case015-scpu-scpu1-on2.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 510
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 510
+  },
+  {
+    "case_index": 123,
+    "place": "scpu",
+    "original_kernel_cpu_mc": 820,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "original SCPU WRAM",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1832
+          ],
+          [
+            255,
+            1886
+          ]
+        ],
+        "memory_sha256": "857d00007c7ad7bc67fc418fba954e2bc9faad1593a05cc9417e8585255b7827",
+        "full_state_sha256": "5c8b29603448d7fc45bcb0eee7f0f5eaca9f24bbb6d807abb435aa70ccec2cbf",
+        "private_report_sha256": "44551cde64655bb12c253adfbeedde8306c4da91aeacc40bde0dec3dc76e282e",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5289169490006316,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147172,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case123-scpu-scpu1.input",
+            "case123-scpu-scpu1-on1.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 820
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1832
+          ],
+          [
+            255,
+            1886
+          ]
+        ],
+        "memory_sha256": "857d00007c7ad7bc67fc418fba954e2bc9faad1593a05cc9417e8585255b7827",
+        "full_state_sha256": "5c8b29603448d7fc45bcb0eee7f0f5eaca9f24bbb6d807abb435aa70ccec2cbf",
+        "private_report_sha256": "bf4f4756ac1a44d79c70a8e19da209da32c4763fbc47ddb4cac1790a3c4159d0",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5773316849990806,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147156,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case123-scpu-scpu1.input",
+            "case123-scpu-scpu1-off.bin",
+            "scpu",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1832
+          ],
+          [
+            255,
+            1886
+          ]
+        ],
+        "memory_sha256": "857d00007c7ad7bc67fc418fba954e2bc9faad1593a05cc9417e8585255b7827",
+        "full_state_sha256": "5c8b29603448d7fc45bcb0eee7f0f5eaca9f24bbb6d807abb435aa70ccec2cbf",
+        "private_report_sha256": "44551cde64655bb12c253adfbeedde8306c4da91aeacc40bde0dec3dc76e282e",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.588095761000659,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147072,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case123-scpu-scpu1.input",
+            "case123-scpu-scpu1-on2.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 820
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 820
+  },
+  {
+    "case_index": 206,
+    "place": "scpu",
+    "original_kernel_cpu_mc": 478,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "original SCPU WRAM",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1490
+          ],
+          [
+            255,
+            1544
+          ]
+        ],
+        "memory_sha256": "67dd5b98db178f166818f044c21af1f64019db1825e8b9a9cfc8894d1b8f1fa0",
+        "full_state_sha256": "48834bea07e16711f5ba3c454d507180751faf5dc2c7fd3c1f8094398c8395da",
+        "private_report_sha256": "65fd3488088f3d036f5dab7ff3248c897b22c6dae880d2ee825f1e9903390aaa",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 1.6797449929999857,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147092,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case206-scpu-scpu1.input",
+            "case206-scpu-scpu1-on1.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 478
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1490
+          ],
+          [
+            255,
+            1544
+          ]
+        ],
+        "memory_sha256": "67dd5b98db178f166818f044c21af1f64019db1825e8b9a9cfc8894d1b8f1fa0",
+        "full_state_sha256": "48834bea07e16711f5ba3c454d507180751faf5dc2c7fd3c1f8094398c8395da",
+        "private_report_sha256": "288a957e95f9bb7b8907a58e8904e3f03ce874bd2c8338472de20133dc3b6776",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 1.0833424439988448,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147092,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case206-scpu-scpu1.input",
+            "case206-scpu-scpu1-off.bin",
+            "scpu",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1490
+          ],
+          [
+            255,
+            1544
+          ]
+        ],
+        "memory_sha256": "67dd5b98db178f166818f044c21af1f64019db1825e8b9a9cfc8894d1b8f1fa0",
+        "full_state_sha256": "48834bea07e16711f5ba3c454d507180751faf5dc2c7fd3c1f8094398c8395da",
+        "private_report_sha256": "65fd3488088f3d036f5dab7ff3248c897b22c6dae880d2ee825f1e9903390aaa",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 2.1879531429985946,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147116,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case206-scpu-scpu1.input",
+            "case206-scpu-scpu1-on2.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 478
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 478
+  },
+  {
+    "case_index": 207,
+    "place": "scpu",
+    "original_kernel_cpu_mc": 792,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 68,
+    "wrapper_bytes_each": 0,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "original SCPU WRAM",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1804
+          ],
+          [
+            255,
+            1858
+          ]
+        ],
+        "memory_sha256": "63e23cf52fff2a98a6748a395a788357c36452ace573be782e2bda03e5eb056a",
+        "full_state_sha256": "581c0340a79f2e88333ee5698eee8f7d68f794b00ce0d3534541a7ecd726408f",
+        "private_report_sha256": "ec5b804e375d32dafcd8e576f2e6c53702c7fa6e6f34f4eecf41170dd0e19fc8",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.7125241789999563,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147152,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case207-scpu-scpu1.input",
+            "case207-scpu-scpu1-on1.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 792
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1804
+          ],
+          [
+            255,
+            1858
+          ]
+        ],
+        "memory_sha256": "63e23cf52fff2a98a6748a395a788357c36452ace573be782e2bda03e5eb056a",
+        "full_state_sha256": "581c0340a79f2e88333ee5698eee8f7d68f794b00ce0d3534541a7ecd726408f",
+        "private_report_sha256": "7e09e40c86c00427e472273b83af73de9e219e7586516bf7e3da1ac96b9b09d8",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 1.3463681660014117,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147152,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case207-scpu-scpu1.input",
+            "case207-scpu-scpu1-off.bin",
+            "scpu",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            580
+          ],
+          [
+            2,
+            1804
+          ],
+          [
+            255,
+            1858
+          ]
+        ],
+        "memory_sha256": "63e23cf52fff2a98a6748a395a788357c36452ace573be782e2bda03e5eb056a",
+        "full_state_sha256": "581c0340a79f2e88333ee5698eee8f7d68f794b00ce0d3534541a7ecd726408f",
+        "private_report_sha256": "ec5b804e375d32dafcd8e576f2e6c53702c7fa6e6f34f4eecf41170dd0e19fc8",
+        "resources": {
+          "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+          "wall_seconds": 0.5838782459995855,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147152,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-scpu-scpu1.sfc",
+            "manifest.bml",
+            "case207-scpu-scpu1.input",
+            "case207-scpu-scpu1-on2.bin",
+            "scpu"
+          ]
+        },
+        "measured_kernel_mc": 792
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 792
+  }
+]

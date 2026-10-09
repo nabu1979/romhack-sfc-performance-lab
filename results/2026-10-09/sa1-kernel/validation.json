@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "aggregate_consistency_pass": true,
+  "expected_precondition_rejections": 6,
+  "all210_result_and_path_checks_present": true,
+  "same_core_8_path_timing_match": true,
+  "artifact_contains_private_values": false,
+  "note": "Checks aggregate evidence and private generator preconditions; no new emulator execution."
+}

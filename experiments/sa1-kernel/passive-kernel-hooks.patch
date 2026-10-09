@@ -1,0 +1,61 @@
+--- a/bsnes/sfc/cpu/cpu.hpp
++++ b/bsnes/sfc/cpu/cpu.hpp
+@@ -4,6 +4,7 @@
+   inline auto refresh() const -> bool { return status.dramRefresh == 1; }
+   inline auto synchronizing() const -> bool override { return scheduler.synchronizing(); }
+ 
++  static void (*researchInstruction)(CPU&, bool);
+   auto researchMasterCycles() const -> uint { return counter.cpu; }
+ 
+   //cpu.cpp
+--- a/bsnes/sfc/cpu/cpu.cpp
++++ b/bsnes/sfc/cpu/cpu.cpp
+@@ -31,10 +31,17 @@
+   }
+ }
+ 
++void (*CPU::researchInstruction)(CPU&, bool) = nullptr;
++
+ auto CPU::main() -> void {
+   if(r.wai) return instructionWait();
+   if(r.stp) return instructionStop();
+-  if(!status.interruptPending) return instruction();
++  if(!status.interruptPending) {
++    if(sa1.researchEnabled && researchInstruction) researchInstruction(*this, true);
++    instruction();
++    if(sa1.researchEnabled && researchInstruction) researchInstruction(*this, false);
++    return;
++  }
+ 
+   if(status.nmiPending) {
+     status.nmiPending = 0;
+--- a/bsnes/sfc/coprocessor/sa1/sa1.hpp
++++ b/bsnes/sfc/coprocessor/sa1/sa1.hpp
+@@ -4,6 +4,7 @@
+   inline auto synchronizing() const -> bool override { return scheduler.synchronizing(); }
+ 
+   static bool researchEnabled;
++  static void (*researchInstruction)(SA1&, bool);
+   uint64 researchCycles = 0, researchStart = 0, researchEnd = 0;
+ 
+   //sa1.cpp
+--- a/bsnes/sfc/coprocessor/sa1/sa1.cpp
++++ b/bsnes/sfc/coprocessor/sa1/sa1.cpp
+@@ -38,7 +38,9 @@
+     return;
+   }
+ 
++  if(researchEnabled && researchInstruction) researchInstruction(*this, true);
+   instruction();
++  if(researchEnabled && researchInstruction) researchInstruction(*this, false);
+ }
+ 
+ //override R65816::interrupt() to support SA-1 vector location IO registers
+@@ -86,6 +88,7 @@
+ }
+ 
+ bool SA1::researchEnabled = true;
++void (*SA1::researchInstruction)(SA1&, bool) = nullptr;
+ 
+ auto SA1::step() -> void {
+   if(researchEnabled) researchCycles += 2;

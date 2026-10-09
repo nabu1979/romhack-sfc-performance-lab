@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "base_commit": "0a06a06485adcf1d59dc1c71559d8c0dc07010f4",
+  "official_bsnes_pin": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "game": "Gradius III (Japan), fixed bubble scene",
+  "source_ROM_SHA256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "source_anchor_SHA256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+  "private_input_dependencies": "Exact resident experiment private trace and game ROM; no payload included",
+  "resources": {
+    "bounded_process_records": 364,
+    "max_wall_seconds": 8.221520361999865,
+    "max_rss_kib": 318992,
+    "timeouts": 0,
+    "unsuccessful_records": 2,
+    "failure_note": "Includes early compile/checker iterations and initial WRAM-baseline audit missing the fixed reset stack. Successful rows and corrected saved-dump audit are the evidence; no caps expanded."
+  },
+  "source_and_evidence_files": [
+    {
+      "path": "README.md",
+      "bytes": 6817,
+      "sha256": "e73c1b8e19c97ded0edc81daeaef8cbd171065fa599eaffd9c431c5dc1d9747b"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 8534,
+      "sha256": "3d2929a777b36a74c719e417909b91f270a9f669c2e834a3c69e56c9dd911432"
+    },
+    {
+      "path": "docs/REPOSITORY_GUIDE.md",
+      "bytes": 13459,
+      "sha256": "cdc5979fdc72264ac5d0688563ef8c480e3b5e97335a1875074bc2f726fe768b"
+    },
+    {
+      "path": "docs/SA1_KERNEL_2026-10-09.md",
+      "bytes": 5126,
+      "sha256": "ad2f8c4ef90197b5b785e253de64580471863abf04af0a9e63e05552e1aff807"
+    },
+    {
+      "path": "experiments/sa1-kernel/README.md",
+      "bytes": 4576,
+      "sha256": "7f069f13a0407d740f97af707f8c9cfc5b95617a5158ede7629c35ab6fb4faae"
+    },
+    {
+      "path": "experiments/sa1-kernel/build.py",
+      "bytes": 1330,
+      "sha256": "89dae687db785281b5ca4961dd9cb39cbf51d3cf63628f611f1275b24512a0d5"
+    },
+    {
+      "path": "experiments/sa1-kernel/check_kernel.py",
+      "bytes": 5850,
+      "sha256": "1d8f7d3c24202cd29bba340efeb9643d13df5458dc9a1a8d0f2fa167dc5acff3"
+    },
+    {
+      "path": "experiments/sa1-kernel/check_negative.py",
+      "bytes": 2017,
+      "sha256": "bd0f12f6536e4166e208b916effdac245d9e54110247a4871070c2ea5fa98db9"
+    },
+    {
+      "path": "experiments/sa1-kernel/extract_cases.py",
+      "bytes": 3332,
+      "sha256": "0f3c778c50d0a7c9293f17ee82e342675c3f2c4fd45a5647ba0b0e67c5a2b066"
+    },
+    {
+      "path": "experiments/sa1-kernel/kernel-harness.cpp",
+      "bytes": 5997,
+      "sha256": "f83fa1379d76971efe71eab75b6f189256fde6bd90f7e234fa958498d06bffb6"
+    },
+    {
+      "path": "experiments/sa1-kernel/make_kernel_fixture.py",
+      "bytes": 5963,
+      "sha256": "57c24225c0047da1fcb5869c58844b601c942b61fcdf3d8af9fac2931590c452"
+    },
+    {
+      "path": "experiments/sa1-kernel/passive-kernel-hooks.patch",
+      "bytes": 1905,
+      "sha256": "7d8af357a4aa33ea1beacd4ab51250fa408ed32c4c6d3b634f828655d9572ad9"
+    },
+    {
+      "path": "experiments/sa1-kernel/verify_saved_evidence.py",
+      "bytes": 2337,
+      "sha256": "d7f52967f7d412cd2e8c03fe8d410eaaf68d451063eac063564f0c9419c0f490"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/all-all1.json",
+      "bytes": 414657,
+      "sha256": "4e6a2afe7fc305fbb6ac61b6732c45b542746fd31852648af6b1d7e3defb2a97"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/body-body1.json",
+      "bytes": 37834,
+      "sha256": "23f2699abe89a1309584aa7c59049310494766c1beec1fc2e0a949b0e6757a7f"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/bwdp-bwdp1.json",
+      "bytes": 38091,
+      "sha256": "ff4c807ad099ff01b5ab8a9ed56293b968b676c2d2605a462c270dee674d1685"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/case-manifest.json",
+      "bytes": 1086,
+      "sha256": "a8f4e148fa1643eed6df44d68fdb5a2938a5eb31743c37ee5628d318a1af7865"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/negative-controls.json",
+      "bytes": 1940,
+      "sha256": "4aec66dbb09ae5edd20099a693ae54d2ce5aa7b120b7b5f1a6db33ae9d87e99b"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/paths-paths1.json",
+      "bytes": 73485,
+      "sha256": "68f0ecdf6fcce02947c41ec18b12dce05a0261ed6020beb1c962ec0a47b595ad"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/saved-evidence-revalidation.json",
+      "bytes": 1765,
+      "sha256": "6264ff14f7a28f9d84b68520694a80e6ff6d005ade976fc6d227379f872f2334"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/scpu-scpu1.json",
+      "bytes": 36336,
+      "sha256": "7939c85e530e347380ad211e7743c65bd71bd269ef6f33db7a7c4255e5fc09ba"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/smoke-finalguard.json",
+      "bytes": 4683,
+      "sha256": "6fbfdfcf13334d2bf02f8042ad7ba8e46e8d1b3ef721a83c92ccd95231fead01"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/summary.json",
+      "bytes": 3876,
+      "sha256": "83df5b766124e2b5e4e4bfc11d6e71d950b50bbaf39207dc9496e0c709a89bd8"
+    },
+    {
+      "path": "results/2026-10-09/sa1-kernel/validation.json",
+      "bytes": 343,
+      "sha256": "dfa7aeb1874f5f9202f15ee8c1bf67f60a7f90344edc17c13b0cae8c89f5b4a2"
+    }
+  ],
+  "excluded": [
+    "commercial ROM bytes",
+    "generated test ROM binaries",
+    "raw register/RAM cases",
+    "save states",
+    "input movies",
+    "executables"
+  ],
+  "scope": "Gradius III only, per latest user direction; isolated kernel measured, remaining selected workload not measured"
+}

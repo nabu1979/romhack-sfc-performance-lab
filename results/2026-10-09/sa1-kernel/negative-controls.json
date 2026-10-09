@@ -1,0 +1,64 @@
+[
+  {
+    "negative": "wrong-return-bank",
+    "completion_alone_would_pass": true,
+    "RAM_match": true,
+    "full_register_match": false,
+    "branch_path_match": true,
+    "incorrect_contract_detected": true,
+    "private_report_sha256": "fc82e0c7dd76fb1e9c56126ce09535fbf7c28ad093f43806d9d07f38a2bf5d42",
+    "resources": {
+      "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+      "wall_seconds": 0.7410645250001835,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147152,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "argv_artifact_names": [
+        "kernel-probe",
+        "negative-wrong-return-bank.sfc",
+        "manifest.bml",
+        "negative-wrong-return-bank.input",
+        "negative-wrong-return-bank.bin",
+        "iram"
+      ]
+    }
+  },
+  {
+    "negative": "wrong-object-bank",
+    "completion_alone_would_pass": true,
+    "RAM_match": false,
+    "full_register_match": true,
+    "branch_path_match": false,
+    "incorrect_contract_detected": true,
+    "private_report_sha256": "a12bc9ca33702905b626118b1c67a004c5314e638736f3897b323ab5ebf5c7dd",
+    "resources": {
+      "executable_sha256": "16be6939112e996d9c4ea526c4cf49a138cf453301318a2bc7d3c0a04395c938",
+      "wall_seconds": 0.6808634159988287,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 147088,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "argv_artifact_names": [
+        "kernel-probe",
+        "negative-wrong-object-bank.sfc",
+        "manifest.bml",
+        "negative-wrong-object-bank.input",
+        "negative-wrong-object-bank.bin",
+        "iram"
+      ]
+    }
+  }
+]

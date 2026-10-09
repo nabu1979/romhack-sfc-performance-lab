@@ -1,0 +1,2354 @@
+[
+  {
+    "case_index": 0,
+    "place": "iram",
+    "original_kernel_cpu_mc": 570,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "a28171ae4108faad73db767d35f2734b782c1942eb332e9c8b0716de869c9f29",
+        "full_state_sha256": "c611c5928ed448be2369799f09744e9bbbb2d4140705ce95775af906ba00c65d",
+        "private_report_sha256": "8445a3c831eca3d96093ace82c81bf227a7192c828bc373ce37d57e20f271cc9",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.836180625000452,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147212,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-iram-paths1.sfc",
+            "manifest.bml",
+            "case000-iram-paths1.input",
+            "case000-iram-paths1-on1.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 320
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "a28171ae4108faad73db767d35f2734b782c1942eb332e9c8b0716de869c9f29",
+        "full_state_sha256": "c611c5928ed448be2369799f09744e9bbbb2d4140705ce95775af906ba00c65d",
+        "private_report_sha256": "3d08bc67449bb731b3fb46344a1ce686dd03b13ed3ce8de556c7e620e8f51c64",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5839834260004864,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-iram-paths1.sfc",
+            "manifest.bml",
+            "case000-iram-paths1.input",
+            "case000-iram-paths1-off.bin",
+            "iram",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "a28171ae4108faad73db767d35f2734b782c1942eb332e9c8b0716de869c9f29",
+        "full_state_sha256": "c611c5928ed448be2369799f09744e9bbbb2d4140705ce95775af906ba00c65d",
+        "private_report_sha256": "8445a3c831eca3d96093ace82c81bf227a7192c828bc373ce37d57e20f271cc9",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5791314830003103,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-iram-paths1.sfc",
+            "manifest.bml",
+            "case000-iram-paths1.input",
+            "case000-iram-paths1-on2.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 320
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 320
+  },
+  {
+    "case_index": 0,
+    "place": "rom",
+    "original_kernel_cpu_mc": 570,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "d80359229693870549efb4d1f8248c861562776bde18638bdce34bd1a2fc30cd",
+        "full_state_sha256": "1ee021a7fe8a4b6206cdc8dae4d4a739f7732d9f6a3b08df888679c1bb4d405f",
+        "private_report_sha256": "819449f63c6bf97295f5796dd73cda7200aec482bc389e5350eb040f213da20b",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5362731209997946,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-rom-paths1.sfc",
+            "manifest.bml",
+            "case000-rom-paths1.input",
+            "case000-rom-paths1-on1.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 328
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "d80359229693870549efb4d1f8248c861562776bde18638bdce34bd1a2fc30cd",
+        "full_state_sha256": "1ee021a7fe8a4b6206cdc8dae4d4a739f7732d9f6a3b08df888679c1bb4d405f",
+        "private_report_sha256": "3d08bc67449bb731b3fb46344a1ce686dd03b13ed3ce8de556c7e620e8f51c64",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5857520039999145,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-rom-paths1.sfc",
+            "manifest.bml",
+            "case000-rom-paths1.input",
+            "case000-rom-paths1-off.bin",
+            "rom",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "d80359229693870549efb4d1f8248c861562776bde18638bdce34bd1a2fc30cd",
+        "full_state_sha256": "1ee021a7fe8a4b6206cdc8dae4d4a739f7732d9f6a3b08df888679c1bb4d405f",
+        "private_report_sha256": "819449f63c6bf97295f5796dd73cda7200aec482bc389e5350eb040f213da20b",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5287359610001658,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147072,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case000-rom-paths1.sfc",
+            "manifest.bml",
+            "case000-rom-paths1.input",
+            "case000-rom-paths1-on2.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 328
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 328
+  },
+  {
+    "case_index": 4,
+    "place": "iram",
+    "original_kernel_cpu_mc": 538,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "0eefc03e78d402921960dbd94f402d9e887d2daaba9579991e284ca49e6c7575",
+        "full_state_sha256": "39f5a1920cc76c748907cf86230377447994fbf927c123f8e40605c79e1b4170",
+        "private_report_sha256": "5a5d142a31bca879573c933103f2e5dc8d82c189628bc22952cdd94e4d690887",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5845096580005702,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-iram-paths1.sfc",
+            "manifest.bml",
+            "case004-iram-paths1.input",
+            "case004-iram-paths1-on1.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 312
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "0eefc03e78d402921960dbd94f402d9e887d2daaba9579991e284ca49e6c7575",
+        "full_state_sha256": "39f5a1920cc76c748907cf86230377447994fbf927c123f8e40605c79e1b4170",
+        "private_report_sha256": "3d08bc67449bb731b3fb46344a1ce686dd03b13ed3ce8de556c7e620e8f51c64",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6390313909996621,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-iram-paths1.sfc",
+            "manifest.bml",
+            "case004-iram-paths1.input",
+            "case004-iram-paths1-off.bin",
+            "iram",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "0eefc03e78d402921960dbd94f402d9e887d2daaba9579991e284ca49e6c7575",
+        "full_state_sha256": "39f5a1920cc76c748907cf86230377447994fbf927c123f8e40605c79e1b4170",
+        "private_report_sha256": "5a5d142a31bca879573c933103f2e5dc8d82c189628bc22952cdd94e4d690887",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.47662993500034645,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-iram-paths1.sfc",
+            "manifest.bml",
+            "case004-iram-paths1.input",
+            "case004-iram-paths1-on2.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 312
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 312
+  },
+  {
+    "case_index": 4,
+    "place": "rom",
+    "original_kernel_cpu_mc": 538,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "5fa552680a40026bb927cd52aedfda53decb8d7bc1f8e464d2172581cb013810",
+        "full_state_sha256": "d2b22d6d6ef753d059fac85ca4bb75512d970d8f476e3b1924c8626742e70773",
+        "private_report_sha256": "ec1e64b5f72eb5958b1dc656f9cbf1ec8dd4d3534455d4ffbf14501fd28f87f7",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.4773885229997177,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-rom-paths1.sfc",
+            "manifest.bml",
+            "case004-rom-paths1.input",
+            "case004-rom-paths1-on1.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 320
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "5fa552680a40026bb927cd52aedfda53decb8d7bc1f8e464d2172581cb013810",
+        "full_state_sha256": "d2b22d6d6ef753d059fac85ca4bb75512d970d8f476e3b1924c8626742e70773",
+        "private_report_sha256": "3d08bc67449bb731b3fb46344a1ce686dd03b13ed3ce8de556c7e620e8f51c64",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5317857029995139,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-rom-paths1.sfc",
+            "manifest.bml",
+            "case004-rom-paths1.input",
+            "case004-rom-paths1-off.bin",
+            "rom",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "5fa552680a40026bb927cd52aedfda53decb8d7bc1f8e464d2172581cb013810",
+        "full_state_sha256": "d2b22d6d6ef753d059fac85ca4bb75512d970d8f476e3b1924c8626742e70773",
+        "private_report_sha256": "ec1e64b5f72eb5958b1dc656f9cbf1ec8dd4d3534455d4ffbf14501fd28f87f7",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.47815533700031665,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case004-rom-paths1.sfc",
+            "manifest.bml",
+            "case004-rom-paths1.input",
+            "case004-rom-paths1-on2.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 320
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 320
+  },
+  {
+    "case_index": 8,
+    "place": "iram",
+    "original_kernel_cpu_mc": 820,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "d2b0872b8f00915e37a2266d20eeb4220a49c094682d7a4d7f0565e5c4885e97",
+        "full_state_sha256": "9bf0fd3b0f49b243a9ea17337d6d38ddaecfa9929eb05a79af62e5311fcd0d6c",
+        "private_report_sha256": "1c6d8d22c8e909633edbc4e5e3c66e03f4ffa349d0fbdd9171fef8d7856e0d1f",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.47488364500077296,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147068,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-iram-paths1.sfc",
+            "manifest.bml",
+            "case008-iram-paths1.input",
+            "case008-iram-paths1-on1.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 388
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "d2b0872b8f00915e37a2266d20eeb4220a49c094682d7a4d7f0565e5c4885e97",
+        "full_state_sha256": "9bf0fd3b0f49b243a9ea17337d6d38ddaecfa9929eb05a79af62e5311fcd0d6c",
+        "private_report_sha256": "71d1dd430d25e79f24e343d06fe40d0509457a342370d19af7e35aa76958f175",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.4791156940000292,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147076,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-iram-paths1.sfc",
+            "manifest.bml",
+            "case008-iram-paths1.input",
+            "case008-iram-paths1-off.bin",
+            "iram",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "d2b0872b8f00915e37a2266d20eeb4220a49c094682d7a4d7f0565e5c4885e97",
+        "full_state_sha256": "9bf0fd3b0f49b243a9ea17337d6d38ddaecfa9929eb05a79af62e5311fcd0d6c",
+        "private_report_sha256": "1c6d8d22c8e909633edbc4e5e3c66e03f4ffa349d0fbdd9171fef8d7856e0d1f",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5274348230004762,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-iram-paths1.sfc",
+            "manifest.bml",
+            "case008-iram-paths1.input",
+            "case008-iram-paths1-on2.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 388
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 388
+  },
+  {
+    "case_index": 8,
+    "place": "rom",
+    "original_kernel_cpu_mc": 820,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "cab0fad72d7bb4e80b0311989a5079dbbb1f60ec48a1a0d26af33733f30a6bb6",
+        "full_state_sha256": "ab63876a189f10a56becd13f8e76db9b656b3044124f1ca9fe3c6ff3a667ab9b",
+        "private_report_sha256": "beb93a38138a0b8e4d6f25b3638e7a4e975aa7bd67c64a015f9b9e1510132505",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.47623306500008766,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-rom-paths1.sfc",
+            "manifest.bml",
+            "case008-rom-paths1.input",
+            "case008-rom-paths1-on1.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 394
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "cab0fad72d7bb4e80b0311989a5079dbbb1f60ec48a1a0d26af33733f30a6bb6",
+        "full_state_sha256": "ab63876a189f10a56becd13f8e76db9b656b3044124f1ca9fe3c6ff3a667ab9b",
+        "private_report_sha256": "c81897b139424d5c6547bcdbaaba22ba7cbb847ec2cd56d206cdaddc1228b6de",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.4757535159997133,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147064,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-rom-paths1.sfc",
+            "manifest.bml",
+            "case008-rom-paths1.input",
+            "case008-rom-paths1-off.bin",
+            "rom",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "cab0fad72d7bb4e80b0311989a5079dbbb1f60ec48a1a0d26af33733f30a6bb6",
+        "full_state_sha256": "ab63876a189f10a56becd13f8e76db9b656b3044124f1ca9fe3c6ff3a667ab9b",
+        "private_report_sha256": "beb93a38138a0b8e4d6f25b3638e7a4e975aa7bd67c64a015f9b9e1510132505",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.47877619599967147,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147072,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case008-rom-paths1.sfc",
+            "manifest.bml",
+            "case008-rom-paths1.input",
+            "case008-rom-paths1-on2.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 394
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 394
+  },
+  {
+    "case_index": 9,
+    "place": "iram",
+    "original_kernel_cpu_mc": 852,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "c3d9465c81774107ada1aeff7f407aa36997f2c81612a24adf28b6eff6bd831a",
+        "full_state_sha256": "cb57e5a204baed80c2b66a61e6c9e7ae418cff43500adcbced071881fc110c90",
+        "private_report_sha256": "a34b3ad346c47fc004b3d66eec6e4ec416eb80b8e30142ce8984e2e9906717fe",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6300410780004313,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-iram-paths1.sfc",
+            "manifest.bml",
+            "case009-iram-paths1.input",
+            "case009-iram-paths1-on1.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 396
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "c3d9465c81774107ada1aeff7f407aa36997f2c81612a24adf28b6eff6bd831a",
+        "full_state_sha256": "cb57e5a204baed80c2b66a61e6c9e7ae418cff43500adcbced071881fc110c90",
+        "private_report_sha256": "c81897b139424d5c6547bcdbaaba22ba7cbb847ec2cd56d206cdaddc1228b6de",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5323418590005531,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-iram-paths1.sfc",
+            "manifest.bml",
+            "case009-iram-paths1.input",
+            "case009-iram-paths1-off.bin",
+            "iram",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "c3d9465c81774107ada1aeff7f407aa36997f2c81612a24adf28b6eff6bd831a",
+        "full_state_sha256": "cb57e5a204baed80c2b66a61e6c9e7ae418cff43500adcbced071881fc110c90",
+        "private_report_sha256": "a34b3ad346c47fc004b3d66eec6e4ec416eb80b8e30142ce8984e2e9906717fe",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.585897353999826,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147076,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-iram-paths1.sfc",
+            "manifest.bml",
+            "case009-iram-paths1.input",
+            "case009-iram-paths1-on2.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 396
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 396
+  },
+  {
+    "case_index": 9,
+    "place": "rom",
+    "original_kernel_cpu_mc": 852,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "854a92d80af534ac3f91309da9713a7fcf12e6b534e5e2300b477814cb01308f",
+        "full_state_sha256": "65e3a97491c19f0418a4ef36e7387f5844ebeb0cfb5d560060bcc9ea3d1399b8",
+        "private_report_sha256": "6ea36385db58eb06f70bda01e2c89a9e4c7055149fe6ccff121ba4b42168d8f9",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 1.9080474370002776,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-rom-paths1.sfc",
+            "manifest.bml",
+            "case009-rom-paths1.input",
+            "case009-rom-paths1-on1.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 402
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "854a92d80af534ac3f91309da9713a7fcf12e6b534e5e2300b477814cb01308f",
+        "full_state_sha256": "65e3a97491c19f0418a4ef36e7387f5844ebeb0cfb5d560060bcc9ea3d1399b8",
+        "private_report_sha256": "c81897b139424d5c6547bcdbaaba22ba7cbb847ec2cd56d206cdaddc1228b6de",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6792891089999102,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147060,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-rom-paths1.sfc",
+            "manifest.bml",
+            "case009-rom-paths1.input",
+            "case009-rom-paths1-off.bin",
+            "rom",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "854a92d80af534ac3f91309da9713a7fcf12e6b534e5e2300b477814cb01308f",
+        "full_state_sha256": "65e3a97491c19f0418a4ef36e7387f5844ebeb0cfb5d560060bcc9ea3d1399b8",
+        "private_report_sha256": "6ea36385db58eb06f70bda01e2c89a9e4c7055149fe6ccff121ba4b42168d8f9",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 1.2120594910002183,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case009-rom-paths1.sfc",
+            "manifest.bml",
+            "case009-rom-paths1.input",
+            "case009-rom-paths1-on2.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 402
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 402
+  },
+  {
+    "case_index": 15,
+    "place": "iram",
+    "original_kernel_cpu_mc": 510,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "4d709c55ccc889cfe1b025672fd8ee24bb2ac9b5815e73d3b49cb8609a56de01",
+        "full_state_sha256": "749e8d3616063294db3578fd2b2589c52ff3ff650a48a4478d4869bbc07b8c4f",
+        "private_report_sha256": "76b37d5fbc19b2ff725506fb218171558b4374df45406861c9afac811d2fd8dd",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.48370439799964515,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147060,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-iram-paths1.sfc",
+            "manifest.bml",
+            "case015-iram-paths1.input",
+            "case015-iram-paths1-on1.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 298
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "4d709c55ccc889cfe1b025672fd8ee24bb2ac9b5815e73d3b49cb8609a56de01",
+        "full_state_sha256": "749e8d3616063294db3578fd2b2589c52ff3ff650a48a4478d4869bbc07b8c4f",
+        "private_report_sha256": "3d08bc67449bb731b3fb46344a1ce686dd03b13ed3ce8de556c7e620e8f51c64",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5450228970003081,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147072,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-iram-paths1.sfc",
+            "manifest.bml",
+            "case015-iram-paths1.input",
+            "case015-iram-paths1-off.bin",
+            "iram",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "4d709c55ccc889cfe1b025672fd8ee24bb2ac9b5815e73d3b49cb8609a56de01",
+        "full_state_sha256": "749e8d3616063294db3578fd2b2589c52ff3ff650a48a4478d4869bbc07b8c4f",
+        "private_report_sha256": "76b37d5fbc19b2ff725506fb218171558b4374df45406861c9afac811d2fd8dd",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.48394428299980063,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-iram-paths1.sfc",
+            "manifest.bml",
+            "case015-iram-paths1.input",
+            "case015-iram-paths1-on2.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 298
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 298
+  },
+  {
+    "case_index": 15,
+    "place": "rom",
+    "original_kernel_cpu_mc": 510,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "c11aeabd14fb9ce5b37eccc3cd35b8e12ab7b00d97ac12e5af7e4f938a8ce6d7",
+        "full_state_sha256": "a5662dedb29d0eeaea5bf8c08784c0b4f1e79f402b7325a0ce60d3a772de239e",
+        "private_report_sha256": "67f523f2426dcf90158fa199a9fec6ce316dc5f1aa4ba5891649437cbeff628e",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 1.5403217739994943,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147072,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-rom-paths1.sfc",
+            "manifest.bml",
+            "case015-rom-paths1.input",
+            "case015-rom-paths1-on1.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 304
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "c11aeabd14fb9ce5b37eccc3cd35b8e12ab7b00d97ac12e5af7e4f938a8ce6d7",
+        "full_state_sha256": "a5662dedb29d0eeaea5bf8c08784c0b4f1e79f402b7325a0ce60d3a772de239e",
+        "private_report_sha256": "3d08bc67449bb731b3fb46344a1ce686dd03b13ed3ce8de556c7e620e8f51c64",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6034158080001362,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147080,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-rom-paths1.sfc",
+            "manifest.bml",
+            "case015-rom-paths1.input",
+            "case015-rom-paths1-off.bin",
+            "rom",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "c11aeabd14fb9ce5b37eccc3cd35b8e12ab7b00d97ac12e5af7e4f938a8ce6d7",
+        "full_state_sha256": "a5662dedb29d0eeaea5bf8c08784c0b4f1e79f402b7325a0ce60d3a772de239e",
+        "private_report_sha256": "67f523f2426dcf90158fa199a9fec6ce316dc5f1aa4ba5891649437cbeff628e",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 1.0277120419996209,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147060,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case015-rom-paths1.sfc",
+            "manifest.bml",
+            "case015-rom-paths1.input",
+            "case015-rom-paths1-on2.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 304
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 304
+  },
+  {
+    "case_index": 123,
+    "place": "iram",
+    "original_kernel_cpu_mc": 820,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "6b72c24ab42034432bb97094dae4716ed05900d5d0254143e880ef59dc8b478b",
+        "full_state_sha256": "1246399f3e7f367b8e144f92a0b76f69764aa1eff3c7ba9308306320443e9073",
+        "private_report_sha256": "9c3856f1d6778998f64fafec2e09fe4beee74d7974554728de4e8a1894479c67",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6628735360000064,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-iram-paths1.sfc",
+            "manifest.bml",
+            "case123-iram-paths1.input",
+            "case123-iram-paths1-on1.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 388
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "6b72c24ab42034432bb97094dae4716ed05900d5d0254143e880ef59dc8b478b",
+        "full_state_sha256": "1246399f3e7f367b8e144f92a0b76f69764aa1eff3c7ba9308306320443e9073",
+        "private_report_sha256": "71d1dd430d25e79f24e343d06fe40d0509457a342370d19af7e35aa76958f175",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.7805529219995151,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147080,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-iram-paths1.sfc",
+            "manifest.bml",
+            "case123-iram-paths1.input",
+            "case123-iram-paths1-off.bin",
+            "iram",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "6b72c24ab42034432bb97094dae4716ed05900d5d0254143e880ef59dc8b478b",
+        "full_state_sha256": "1246399f3e7f367b8e144f92a0b76f69764aa1eff3c7ba9308306320443e9073",
+        "private_report_sha256": "9c3856f1d6778998f64fafec2e09fe4beee74d7974554728de4e8a1894479c67",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6278335239994703,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147060,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-iram-paths1.sfc",
+            "manifest.bml",
+            "case123-iram-paths1.input",
+            "case123-iram-paths1-on2.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 388
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 388
+  },
+  {
+    "case_index": 123,
+    "place": "rom",
+    "original_kernel_cpu_mc": 820,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "71d664be2035a578f700312747a74594dce71c15529bc901350bd26f0cecbdf2",
+        "full_state_sha256": "19785f4807f1fb649407209645fda67b50066bc3eded962b176dde9d70a24095",
+        "private_report_sha256": "b4cd4465b3d15ed67ae31b6756506bb9d01e60b404e280e40da6da9f860ce925",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6368466799995076,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147072,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-rom-paths1.sfc",
+            "manifest.bml",
+            "case123-rom-paths1.input",
+            "case123-rom-paths1-on1.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 396
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "71d664be2035a578f700312747a74594dce71c15529bc901350bd26f0cecbdf2",
+        "full_state_sha256": "19785f4807f1fb649407209645fda67b50066bc3eded962b176dde9d70a24095",
+        "private_report_sha256": "c81897b139424d5c6547bcdbaaba22ba7cbb847ec2cd56d206cdaddc1228b6de",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6818251159993451,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-rom-paths1.sfc",
+            "manifest.bml",
+            "case123-rom-paths1.input",
+            "case123-rom-paths1-off.bin",
+            "rom",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1506
+          ],
+          [
+            255,
+            1552
+          ]
+        ],
+        "memory_sha256": "71d664be2035a578f700312747a74594dce71c15529bc901350bd26f0cecbdf2",
+        "full_state_sha256": "19785f4807f1fb649407209645fda67b50066bc3eded962b176dde9d70a24095",
+        "private_report_sha256": "b4cd4465b3d15ed67ae31b6756506bb9d01e60b404e280e40da6da9f860ce925",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.582159927000248,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147080,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case123-rom-paths1.sfc",
+            "manifest.bml",
+            "case123-rom-paths1.input",
+            "case123-rom-paths1-on2.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 396
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 396
+  },
+  {
+    "case_index": 206,
+    "place": "iram",
+    "original_kernel_cpu_mc": 478,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1350
+          ],
+          [
+            255,
+            1396
+          ]
+        ],
+        "memory_sha256": "2745b1c64d31a5ef1cd9ba1ee1d32bfa4faf0975d02a25840e026352716abc29",
+        "full_state_sha256": "f04c33dbace942d8b47a839dcac63df62d0cfb1fd76c3bdc193054922690c2b2",
+        "private_report_sha256": "f44604714341a5c00a4c9c7e196662428e463d8f29b503959fca90f0beb0c652",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5783018279998942,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147216,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-iram-paths1.sfc",
+            "manifest.bml",
+            "case206-iram-paths1.input",
+            "case206-iram-paths1-on1.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 290
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1350
+          ],
+          [
+            255,
+            1396
+          ]
+        ],
+        "memory_sha256": "2745b1c64d31a5ef1cd9ba1ee1d32bfa4faf0975d02a25840e026352716abc29",
+        "full_state_sha256": "f04c33dbace942d8b47a839dcac63df62d0cfb1fd76c3bdc193054922690c2b2",
+        "private_report_sha256": "d83bcaacb7da2fbdd0a34cf3929e8ef2ba29194d9a5272a44cc7f06d21010794",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6602950599999531,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147068,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-iram-paths1.sfc",
+            "manifest.bml",
+            "case206-iram-paths1.input",
+            "case206-iram-paths1-off.bin",
+            "iram",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1350
+          ],
+          [
+            255,
+            1396
+          ]
+        ],
+        "memory_sha256": "2745b1c64d31a5ef1cd9ba1ee1d32bfa4faf0975d02a25840e026352716abc29",
+        "full_state_sha256": "f04c33dbace942d8b47a839dcac63df62d0cfb1fd76c3bdc193054922690c2b2",
+        "private_report_sha256": "f44604714341a5c00a4c9c7e196662428e463d8f29b503959fca90f0beb0c652",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5298738720002802,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-iram-paths1.sfc",
+            "manifest.bml",
+            "case206-iram-paths1.input",
+            "case206-iram-paths1-on2.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 290
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 290
+  },
+  {
+    "case_index": 206,
+    "place": "rom",
+    "original_kernel_cpu_mc": 478,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "45ba220adced1d178aa81942365cc377868be5528c7825aa98cc460212a77010",
+        "full_state_sha256": "c619492198be5589b5e3cecbb18b43ac02bb2823fae1d022e7f54a62f99c5187",
+        "private_report_sha256": "7ab3bfbd595484c23465eae0b272f6bf10bdc693d4a2e2bc71921d35d1ac3977",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5776389710008516,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147060,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-rom-paths1.sfc",
+            "manifest.bml",
+            "case206-rom-paths1.input",
+            "case206-rom-paths1-on1.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 296
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "45ba220adced1d178aa81942365cc377868be5528c7825aa98cc460212a77010",
+        "full_state_sha256": "c619492198be5589b5e3cecbb18b43ac02bb2823fae1d022e7f54a62f99c5187",
+        "private_report_sha256": "3d08bc67449bb731b3fb46344a1ce686dd03b13ed3ce8de556c7e620e8f51c64",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6339055140006167,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-rom-paths1.sfc",
+            "manifest.bml",
+            "case206-rom-paths1.input",
+            "case206-rom-paths1-off.bin",
+            "rom",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1402
+          ],
+          [
+            255,
+            1448
+          ]
+        ],
+        "memory_sha256": "45ba220adced1d178aa81942365cc377868be5528c7825aa98cc460212a77010",
+        "full_state_sha256": "c619492198be5589b5e3cecbb18b43ac02bb2823fae1d022e7f54a62f99c5187",
+        "private_report_sha256": "7ab3bfbd595484c23465eae0b272f6bf10bdc693d4a2e2bc71921d35d1ac3977",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5807241359998443,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case206-rom-paths1.sfc",
+            "manifest.bml",
+            "case206-rom-paths1.input",
+            "case206-rom-paths1-on2.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 296
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 296
+  },
+  {
+    "case_index": 207,
+    "place": "iram",
+    "original_kernel_cpu_mc": 792,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "79511fe1a58f2cb22cf7fb260a149365eb715c2fddd29f8b460cd2de804019fa",
+        "full_state_sha256": "994544cdb56824139414dbb39f01b7968f42eb90de39a78c9087b69d96224bad",
+        "private_report_sha256": "9389ec9b2e5b93e2bd28325c352ca5fc40e6450b69fe85fe5fbdd9b21062338f",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6230933430006189,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147076,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-iram-paths1.sfc",
+            "manifest.bml",
+            "case207-iram-paths1.input",
+            "case207-iram-paths1-on1.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 374
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "79511fe1a58f2cb22cf7fb260a149365eb715c2fddd29f8b460cd2de804019fa",
+        "full_state_sha256": "994544cdb56824139414dbb39f01b7968f42eb90de39a78c9087b69d96224bad",
+        "private_report_sha256": "71d1dd430d25e79f24e343d06fe40d0509457a342370d19af7e35aa76958f175",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5804122350000398,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-iram-paths1.sfc",
+            "manifest.bml",
+            "case207-iram-paths1.input",
+            "case207-iram-paths1-off.bin",
+            "iram",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "79511fe1a58f2cb22cf7fb260a149365eb715c2fddd29f8b460cd2de804019fa",
+        "full_state_sha256": "994544cdb56824139414dbb39f01b7968f42eb90de39a78c9087b69d96224bad",
+        "private_report_sha256": "9389ec9b2e5b93e2bd28325c352ca5fc40e6450b69fe85fe5fbdd9b21062338f",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5280161439995936,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-iram-paths1.sfc",
+            "manifest.bml",
+            "case207-iram-paths1.input",
+            "case207-iram-paths1-on2.bin",
+            "iram"
+          ]
+        },
+        "measured_kernel_mc": 374
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 374
+  },
+  {
+    "case_index": 207,
+    "place": "rom",
+    "original_kernel_cpu_mc": 792,
+    "logical_ram_and_registers_match": true,
+    "branch_path_matches": true,
+    "unchanged_memory_guards_pass": true,
+    "A_off_A_pass": true,
+    "leaf_bytes": 70,
+    "wrapper_bytes_each": 29,
+    "outer_dispatch_JSL": "excluded; measured boundary includes final RTL and any wrapper instructions",
+    "memory_layout": "DP IRAM0000-00ff; private stack01e0-01ff; objects BW400100-403fff",
+    "runs": [
+      {
+        "variant": "on1",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "ee1544888f272bff9b4979f1b4e118010edfcbd10adbe056b139972b1c39f1dd",
+        "full_state_sha256": "6819b37032b0b14d568dc9eaf0841e354dfd0b800053417640d3c836cb76c633",
+        "private_report_sha256": "52eb71eb371f468bf014e584d37427c97e08297df3fa906505b6799d204980ac",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5276248569998643,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147148,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-rom-paths1.sfc",
+            "manifest.bml",
+            "case207-rom-paths1.input",
+            "case207-rom-paths1-on1.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 378
+      },
+      {
+        "variant": "off",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "ee1544888f272bff9b4979f1b4e118010edfcbd10adbe056b139972b1c39f1dd",
+        "full_state_sha256": "6819b37032b0b14d568dc9eaf0841e354dfd0b800053417640d3c836cb76c633",
+        "private_report_sha256": "71d1dd430d25e79f24e343d06fe40d0509457a342370d19af7e35aa76958f175",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.6312830110000505,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-rom-paths1.sfc",
+            "manifest.bml",
+            "case207-rom-paths1.input",
+            "case207-rom-paths1-off.bin",
+            "rom",
+            "observer-off"
+          ]
+        },
+        "measured_kernel_mc": 0
+      },
+      {
+        "variant": "on2",
+        "events": [
+          [
+            1,
+            764
+          ],
+          [
+            2,
+            1454
+          ],
+          [
+            255,
+            1500
+          ]
+        ],
+        "memory_sha256": "ee1544888f272bff9b4979f1b4e118010edfcbd10adbe056b139972b1c39f1dd",
+        "full_state_sha256": "6819b37032b0b14d568dc9eaf0841e354dfd0b800053417640d3c836cb76c633",
+        "private_report_sha256": "52eb71eb371f468bf014e584d37427c97e08297df3fa906505b6799d204980ac",
+        "resources": {
+          "executable_sha256": "f873541ce80204f9fc4a90ed111c40b49b279d126e27a50bfb1c80d4819c465a",
+          "wall_seconds": 0.5881130230000053,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 147084,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          },
+          "argv_artifact_names": [
+            "kernel-probe",
+            "case207-rom-paths1.sfc",
+            "manifest.bml",
+            "case207-rom-paths1.input",
+            "case207-rom-paths1-on2.bin",
+            "rom"
+          ]
+        },
+        "measured_kernel_mc": 378
+      }
+    ],
+    "guard_scope": "final memory; full CPU WRAM retrospectively verified in saved-evidence-revalidation.json for SA1 rows; not all transient accesses",
+    "measured_kernel_mc": 378
+  }
+]
