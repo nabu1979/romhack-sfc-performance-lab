@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "caller_pc": "0082a2",
+  "entry_pc": "008ef1",
+  "return_pc": "0082a6"
+}

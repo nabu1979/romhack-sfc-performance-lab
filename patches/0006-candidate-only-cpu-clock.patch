@@ -1,0 +1,2172 @@
+diff --git a/recipes/gradius3-jp-oam-clock-window.json b/recipes/gradius3-jp-oam-clock-window.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..f120caa245f89ffb7dc607b5374e29cc87197884
+--- /dev/null
++++ b/recipes/gradius3-jp-oam-clock-window.json
+@@ -0,0 +1,7 @@
++{
++  "schema_version": 1,
++  "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
++  "caller_pc": "0082a2",
++  "entry_pc": "008ef1",
++  "return_pc": "0082a6"
++}
+diff --git a/recipes/gradius3-jp-update-clock-window.json b/recipes/gradius3-jp-update-clock-window.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..78706dbed2aeff90f2b10c988d2b936d1b87ce51
+--- /dev/null
++++ b/recipes/gradius3-jp-update-clock-window.json
+@@ -0,0 +1,7 @@
++{
++  "schema_version": 1,
++  "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
++  "caller_pc": "00829e",
++  "entry_pc": "00878e",
++  "return_pc": "0082a2"
++}
+diff --git a/src/core/candidate_timing.zig b/src/core/candidate_timing.zig
+new file mode 100644
+index 0000000000000000000000000000000000000000..326f04a538e2580b7246f4fa5acddc1e8a673d9c
+--- /dev/null
++++ b/src/core/candidate_timing.zig
+@@ -0,0 +1,756 @@
++//! Bounded S-CPU candidate-call timing diagnostic. This is a counterfactual
++//! CPU-clock model, not an SA-1 conversion or a prediction of SA-1 performance.
++//!
++//! Only a witnessed native-mode JSL from caller_pc to entry_pc can arm a
++//! window. The JSL stays at 1x; the first entry opcode begins the window and
++//! its matching root RTL belongs to it. Interrupts dispatched after arming,
++//! including their callees and RTI, stay at 1x. An already-running outer
++//! interrupt is deliberately outside this local dynamic context.
++//!
++//! The frame stack is private to this observer and never borrows profiler
++//! state. There is no epoch reset: warm-up evidence and validation survive a
++//! profiler epoch change. Arbitrary initial context is explicitly unobserved.
++//! WAI, STP, BRK, COP, XCE, missing opcode peeks, malformed returns, recursion,
++//! and capacity/context errors permanently fail closed for this capture.
++//! A failure discovered after execution cannot undo that step's modeled time;
++//! the record remains partial and must never be treated as a valid result.
++//!
++//! The caller applies beforeStep's divisor to the one cpu.step and restores
++//! bus.overclock to 1 afterward. This module never changes Bus arithmetic or
++//! its fractional-cycle accumulator. Waiting/stopped steps always use 1x.
++//! SPDX-License-Identifier: GPL-3.0-only
++const std = @import("std");
++
++pub const max_depth: usize = 32;
++pub const max_records: usize = 128;
++
++pub const Config = struct {
++    caller_pc: u24,
++    entry_pc: u24,
++    return_pc: u24,
++    divisor: u8,
++
++    pub fn validate(self: Config) !void {
++        if (self.divisor != 1 and self.divisor != 2) return error.InvalidDivisor;
++        if (self.return_pc != advancePc(self.caller_pc, 4)) return error.InvalidReturnPc;
++        if (self.entry_pc == self.caller_pc or self.entry_pc == self.return_pc) return error.AmbiguousEntry;
++    }
++};
++
++/// Classify the operation actually selected by Cpu.step, including the NMI
++/// sampling grace. BRK/COP are .opcode here, not hardware IRQ dispatches.
++pub const Event = enum { opcode, nmi, irq, waiting, stopped };
++pub const Before = struct {
++    pc: u24,
++    sp: u16,
++    e: bool,
++    opcode: ?u8 = null,
++    event: Event,
++    clock: u64,
++};
++pub const After = struct {
++    pc: u24,
++    sp: u16,
++    e: bool,
++    clock: u64,
++    /// Actual DMA time included in this step's clock delta (normally GDMA).
++    dma_master_cycles: u64 = 0,
++};
++pub const Phase = enum { idle, armed, active, failed, finished };
++pub const Failure = enum {
++    missing_after_step,
++    wrong_caller_opcode,
++    wrong_caller_target,
++    emulation_mode,
++    unsupported_opcode_fetch,
++    unsupported_opcode,
++    waiting_or_stopped,
++    call_stack_mismatch,
++    interrupt_stack_mismatch,
++    interrupt_target_mismatch,
++    return_kind_mismatch,
++    return_pc_mismatch,
++    return_stack_mismatch,
++    recursive_call,
++    candidate_reentry,
++    context_escape,
++    frame_capacity,
++    record_capacity,
++    nonmonotonic_clock,
++    cycle_accounting_mismatch,
++};
++pub const PartialReason = enum {
++    capture_ended_armed,
++    capture_ended_active,
++    capture_ended_interrupt,
++    validation_failed,
++};
++
++pub const Record = struct {
++    call_index: u64,
++    caller_pc: u24,
++    entry_pc: u24,
++    return_pc: u24,
++    caller_sp: u16,
++    entry_sp: u16,
++    requested_divisor: u8,
++    /// After the validated caller JSL. Its own time is not in this record.
++    arm_clock: u64,
++    /// Immediately before the first actual entry opcode, possibly after an
++    /// intervening interrupt. Null if capture ends before that opcode.
++    begin_clock: ?u64 = null,
++    /// After the validated root RTL. Null for every partial record.
++    end_clock: ?u64 = null,
++    observed_through_clock: u64,
++    candidate_cpu_master_cycles: u64 = 0,
++    interrupt_cpu_master_cycles: u64 = 0,
++    candidate_dma_master_cycles: u64 = 0,
++    interrupt_dma_master_cycles: u64 = 0,
++    /// Observed clock movement outside cpu.step not supplied as known DMA.
++    /// Never silently assigned to candidate CPU or interrupt CPU time.
++    unattributed_master_cycles: u64 = 0,
++    candidate_steps: u64 = 0,
++    interrupt_steps: u64 = 0,
++    descendant_calls: u64 = 0,
++    interrupt_dispatches: u64 = 0,
++    matched_interrupt_returns: u64 = 0,
++    peak_depth: usize = 1,
++    complete: bool = false,
++    partial_reason: ?PartialReason = null,
++    failure: ?Failure = null,
++    phase_at_end: ?Phase = null,
++    depth_at_end: usize = 0,
++    interrupt_depth_at_end: usize = 0,
++};
++
++pub const Counters = struct {
++    observed_steps: u64 = 0,
++    caller_hits: u64 = 0,
++    validated_calls: u64 = 0,
++    entries: u64 = 0,
++    completed_calls: u64 = 0,
++    partial_calls: u64 = 0,
++    unarmed_entry_hits: u64 = 0,
++    candidate_steps: u64 = 0,
++    interrupt_steps: u64 = 0,
++    interrupt_dispatches: u64 = 0,
++    matched_interrupt_returns: u64 = 0,
++    failures: u64 = 0,
++    peak_depth: usize = 0,
++};
++
++pub const UnobservedPrefix = struct {
++    begin_pc: ?u24 = null,
++    begin_clock: ?u64 = null,
++    end_clock: ?u64 = null,
++    steps: u64 = 0,
++    entry_hits: u64 = 0,
++    /// Initial PC alone cannot establish membership in the candidate call.
++    coverage_claimed: bool = false,
++};
++
++const FrameKind = enum { root, jsr, jsl, nmi, irq };
++const Frame = struct {
++    kind: FrameKind,
++    entry_pc: u24,
++    return_pc: u24,
++    caller_sp: u16,
++    entry_sp: u16,
++
++    fn returnOpcode(self: Frame) u8 {
++        return switch (self.kind) {
++            .root, .jsl => 0x6B,
++            .jsr => 0x60,
++            .nmi, .irq => 0x40,
++        };
++    }
++
++    fn isInterrupt(self: Frame) bool {
++        return self.kind == .nmi or self.kind == .irq;
++    }
++};
++const State = struct { pc: u24, sp: u16, e: bool };
++const Owner = enum { candidate, interrupt };
++const Pending = struct {
++    before: Before,
++    root_caller: bool = false,
++    owner: Owner = .candidate,
++};
++
++pub const Controller = struct {
++    config: Config,
++    records: [max_records]Record = undefined,
++    record_count: usize = 0,
++    counters: Counters = .{},
++    unobserved_prefix: UnobservedPrefix = .{},
++    failure: ?Failure = null,
++    phase: Phase = .idle,
++    depth: usize = 0,
++    interrupt_depth: usize = 0,
++    frames: [max_depth]Frame = undefined,
++    current_record: ?usize = null,
++    pending: ?Pending = null,
++    expected: ?State = null,
++
++    pub fn init(config: Config) !Controller {
++        try config.validate();
++        return .{ .config = config };
++    }
++
++    pub fn recordSlice(self: *const Controller) []const Record {
++        return self.records[0..self.record_count];
++    }
++
++    /// No machine mutation: return the divisor for exactly this CPU step.
++    pub fn beforeStep(self: *Controller, before: Before) u8 {
++        if (self.failure != null or self.phase == .finished) return 1;
++        if (self.pending != null) return self.refuse(.missing_after_step);
++        self.counters.observed_steps += 1;
++        if (self.unobserved_prefix.end_clock == null) {
++            if (self.unobserved_prefix.begin_clock == null) {
++                self.unobserved_prefix.begin_pc = before.pc;
++                self.unobserved_prefix.begin_clock = before.clock;
++            }
++            self.unobserved_prefix.steps += 1;
++        }
++
++        if (self.phase == .idle) {
++            if (before.event != .opcode) return 1;
++            if (before.pc == self.config.entry_pc) {
++                self.counters.unarmed_entry_hits += 1;
++                if (self.unobserved_prefix.end_clock == null) self.unobserved_prefix.entry_hits += 1;
++            }
++            if (before.pc != self.config.caller_pc) return 1;
++            self.counters.caller_hits += 1;
++            const op = before.opcode orelse return self.refuse(.unsupported_opcode_fetch);
++            if (op != 0x22) return self.refuse(.wrong_caller_opcode);
++            if (before.e) return self.refuse(.emulation_mode);
++            if (self.record_count == max_records) return self.refuse(.record_capacity);
++            self.pending = .{ .before = before, .root_caller = true };
++            return 1;
++        }
++
++        const expected = self.expected orelse return self.refuse(.context_escape);
++        if (before.pc != expected.pc or before.sp != expected.sp or before.e != expected.e)
++            return self.refuse(.context_escape);
++        if (!self.observeGap(before.clock)) return 1;
++        if (before.e) return self.refuse(.emulation_mode);
++        if (before.event == .waiting or before.event == .stopped) return self.refuse(.waiting_or_stopped);
++
++        if (before.event == .nmi or before.event == .irq) {
++            if (self.depth == max_depth) return self.refuse(.frame_capacity);
++            self.pending = .{ .before = before, .owner = .interrupt };
++            return 1; // Dispatch itself is suspended, even before frame push.
++        }
++
++        const op = before.opcode orelse return self.refuse(.unsupported_opcode_fetch);
++        switch (op) {
++            0x00, 0x02, 0xCB, 0xDB, 0xFB => return self.refuse(.unsupported_opcode),
++            else => {},
++        }
++        if (before.pc == self.config.caller_pc or before.pc == self.config.return_pc)
++            return self.refuse(.context_escape);
++
++        if (self.phase == .armed and self.interrupt_depth == 0) {
++            if (before.pc != self.config.entry_pc or before.sp != self.frames[0].entry_sp)
++                return self.refuse(.context_escape);
++            self.phase = .active;
++            self.currentRecord().begin_clock = before.clock;
++            self.counters.entries += 1;
++        } else if (before.pc == self.config.entry_pc) {
++            return self.refuse(.candidate_reentry);
++        }
++
++        if (isCall(op) and self.depth == max_depth) return self.refuse(.frame_capacity);
++        if (isReturn(op)) {
++            const frame = self.frames[self.depth - 1];
++            if (op != frame.returnOpcode()) return self.refuse(.return_kind_mismatch);
++            if (before.sp != frame.entry_sp) return self.refuse(.return_stack_mismatch);
++        }
++        const owner: Owner = if (self.interrupt_depth != 0) .interrupt else .candidate;
++        self.pending = .{ .before = before, .owner = owner };
++        return if (owner == .candidate) self.config.divisor else 1;
++    }
++
++    pub fn afterStep(self: *Controller, after: After) void {
++        const pending = self.pending orelse return;
++        self.pending = null;
++        if (self.failure != null or self.phase == .finished) return;
++        const before = pending.before;
++        if (after.clock < before.clock) return self.fail(.nonmonotonic_clock);
++
++        if (pending.root_caller) {
++            if (after.e) return self.fail(.emulation_mode);
++            if (after.pc != self.config.entry_pc) return self.fail(.wrong_caller_target);
++            if (after.sp != before.sp -% 3) return self.fail(.call_stack_mismatch);
++            self.arm(before, after);
++            return;
++        }
++
++        const elapsed = after.clock - before.clock;
++        if (after.dma_master_cycles > elapsed) return self.fail(.cycle_accounting_mismatch);
++        const cpu = elapsed - after.dma_master_cycles;
++        const record = self.currentRecord();
++        record.observed_through_clock = after.clock;
++        switch (pending.owner) {
++            .candidate => {
++                record.candidate_cpu_master_cycles += cpu;
++                record.candidate_dma_master_cycles += after.dma_master_cycles;
++                record.candidate_steps += 1;
++                self.counters.candidate_steps += 1;
++            },
++            .interrupt => {
++                record.interrupt_cpu_master_cycles += cpu;
++                record.interrupt_dma_master_cycles += after.dma_master_cycles;
++                record.interrupt_steps += 1;
++                self.counters.interrupt_steps += 1;
++            },
++        }
++        if (after.e) return self.fail(.emulation_mode);
++
++        if (before.event == .nmi or before.event == .irq) {
++            if (after.sp != before.sp -% 4) return self.fail(.interrupt_stack_mismatch);
++            if ((after.pc >> 16) != 0) return self.fail(.interrupt_target_mismatch);
++            self.push(.{
++                .kind = if (before.event == .nmi) .nmi else .irq,
++                .entry_pc = after.pc,
++                .return_pc = before.pc,
++                .caller_sp = before.sp,
++                .entry_sp = after.sp,
++            });
++            self.interrupt_depth += 1;
++            record.interrupt_dispatches += 1;
++            self.counters.interrupt_dispatches += 1;
++        } else {
++            const op = before.opcode.?;
++            if (isCall(op)) {
++                const bytes: u16 = if (op == 0x22) 3 else 2;
++                if (after.sp != before.sp -% bytes) return self.fail(.call_stack_mismatch);
++                if (op != 0x22 and (after.pc >> 16) != (before.pc >> 16)) return self.fail(.context_escape);
++                for (self.frames[0..self.depth]) |frame| {
++                    if (!frame.isInterrupt() and after.pc == frame.entry_pc) return self.fail(.recursive_call);
++                }
++                if (after.pc == self.config.caller_pc or after.pc == self.config.return_pc) return self.fail(.context_escape);
++                self.push(.{
++                    .kind = if (op == 0x22) .jsl else .jsr,
++                    .entry_pc = after.pc,
++                    .return_pc = advancePc(before.pc, if (op == 0x22) 4 else 3),
++                    .caller_sp = before.sp,
++                    .entry_sp = after.sp,
++                });
++                record.descendant_calls += 1;
++            } else if (isReturn(op)) {
++                const frame = self.frames[self.depth - 1];
++                if (after.pc != frame.return_pc) return self.fail(.return_pc_mismatch);
++                if (after.sp != frame.caller_sp) return self.fail(.return_stack_mismatch);
++                self.depth -= 1;
++                if (frame.isInterrupt()) {
++                    self.interrupt_depth -= 1;
++                    record.matched_interrupt_returns += 1;
++                    self.counters.matched_interrupt_returns += 1;
++                } else if (frame.kind == .root) {
++                    record.end_clock = after.clock;
++                    record.complete = true;
++                    record.phase_at_end = .idle;
++                    self.counters.completed_calls += 1;
++                    self.current_record = null;
++                    self.expected = null;
++                    self.phase = .idle;
++                    return;
++                }
++            } else if (after.pc == self.config.return_pc or after.pc == self.config.caller_pc) {
++                return self.fail(.context_escape);
++            }
++        }
++        self.expected = .{ .pc = after.pc, .sp = after.sp, .e = after.e };
++    }
++
++    /// Known DMA time between CPU steps, e.g. scanline HDMA. Supply its actual
++    /// clock delta. The current dynamic context assigns ownership; no divisor
++    /// is applied. Any other later clock gap stays explicitly unattributed.
++    pub fn noteDmaCycles(self: *Controller, cycles: u64) void {
++        if (self.failure != null or self.current_record == null or self.phase == .finished) return;
++        if (self.pending != null) return self.fail(.cycle_accounting_mismatch);
++        const record = self.currentRecord();
++        if (self.interrupt_depth == 0) {
++            record.candidate_dma_master_cycles += cycles;
++        } else {
++            record.interrupt_dma_master_cycles += cycles;
++        }
++        record.observed_through_clock = std.math.add(u64, record.observed_through_clock, cycles) catch
++            return self.fail(.nonmonotonic_clock);
++    }
++
++    /// Capture completion is not routine completion. Do not run extra code to
++    /// manufacture an end marker. A genuine validation failure remains visible.
++    pub fn finish(self: *Controller) void {
++        if (self.phase == .finished or self.failure != null) return;
++        if (self.pending != null) return self.fail(.missing_after_step);
++        if (self.current_record != null) {
++            self.markPartial(if (self.interrupt_depth != 0)
++                .capture_ended_interrupt
++            else if (self.phase == .armed)
++                .capture_ended_armed
++            else
++                .capture_ended_active);
++        }
++        self.phase = .finished;
++    }
++
++    fn arm(self: *Controller, before: Before, after: After) void {
++        self.counters.validated_calls += 1;
++        const index = self.record_count;
++        self.records[index] = .{
++            .call_index = self.counters.validated_calls,
++            .caller_pc = self.config.caller_pc,
++            .entry_pc = self.config.entry_pc,
++            .return_pc = self.config.return_pc,
++            .caller_sp = before.sp,
++            .entry_sp = after.sp,
++            .requested_divisor = self.config.divisor,
++            .arm_clock = after.clock,
++            .observed_through_clock = after.clock,
++        };
++        self.record_count += 1;
++        self.current_record = index;
++        self.phase = .armed;
++        self.interrupt_depth = 0;
++        self.depth = 0;
++        self.push(.{
++            .kind = .root,
++            .entry_pc = after.pc,
++            .return_pc = self.config.return_pc,
++            .caller_sp = before.sp,
++            .entry_sp = after.sp,
++        });
++        self.expected = .{ .pc = after.pc, .sp = after.sp, .e = after.e };
++        if (self.unobserved_prefix.end_clock == null) self.unobserved_prefix.end_clock = after.clock;
++    }
++
++    fn currentRecord(self: *Controller) *Record {
++        return &self.records[self.current_record.?];
++    }
++
++    fn push(self: *Controller, frame: Frame) void {
++        self.frames[self.depth] = frame;
++        self.depth += 1;
++        self.counters.peak_depth = @max(self.counters.peak_depth, self.depth);
++        self.currentRecord().peak_depth = @max(self.currentRecord().peak_depth, self.depth);
++    }
++
++    fn observeGap(self: *Controller, clock: u64) bool {
++        const record = self.currentRecord();
++        if (clock < record.observed_through_clock) {
++            self.fail(.nonmonotonic_clock);
++            return false;
++        }
++        record.unattributed_master_cycles += clock - record.observed_through_clock;
++        record.observed_through_clock = clock;
++        return true;
++    }
++
++    fn markPartial(self: *Controller, reason: PartialReason) void {
++        const record = self.currentRecord();
++        if (record.partial_reason != null) return;
++        record.partial_reason = reason;
++        record.failure = self.failure;
++        record.phase_at_end = self.phase;
++        record.depth_at_end = self.depth;
++        record.interrupt_depth_at_end = self.interrupt_depth;
++        self.counters.partial_calls += 1;
++    }
++
++    fn refuse(self: *Controller, reason: Failure) u8 {
++        self.fail(reason);
++        return 1;
++    }
++
++    fn fail(self: *Controller, reason: Failure) void {
++        if (self.failure != null) return;
++        self.failure = reason;
++        self.counters.failures += 1;
++        if (self.current_record != null) self.markPartial(.validation_failed);
++        self.phase = .failed;
++        self.pending = null;
++    }
++};
++
++fn advancePc(pc: u24, bytes: u16) u24 {
++    const lo: u16 = @truncate(pc);
++    return (pc & 0xFF0000) | @as(u24, lo +% bytes);
++}
++
++fn isCall(op: u8) bool {
++    return op == 0x20 or op == 0x22 or op == 0xFC;
++}
++
++fn isReturn(op: u8) bool {
++    return op == 0x60 or op == 0x6B or op == 0x40;
++}
++
++const test_config: Config = .{ .caller_pc = 0x0082A2, .entry_pc = 0x008EF1, .return_pc = 0x0082A6, .divisor = 2 };
++
++/// Synthetic observations, not a fake CPU implementation. CPU/bus timing and
++/// real instruction semantics are separately exercised by Console tests.
++const Trace = struct {
++    controller: Controller,
++    clock: u64 = 100,
++
++    fn init(divisor: u8) !Trace {
++        var config = test_config;
++        config.divisor = divisor;
++        return .{ .controller = try Controller.init(config) };
++    }
++
++    fn step(self: *Trace, pc: u24, sp: u16, op: ?u8, event: Event, next_pc: u24, next_sp: u16, cpu: u64, dma: u64) u8 {
++        const divisor = self.controller.beforeStep(.{ .pc = pc, .sp = sp, .e = false, .opcode = op, .event = event, .clock = self.clock });
++        self.clock += cpu + dma;
++        self.controller.afterStep(.{ .pc = next_pc, .sp = next_sp, .e = false, .clock = self.clock, .dma_master_cycles = dma });
++        return divisor;
++    }
++
++    fn root(self: *Trace) !void {
++        try std.testing.expectEqual(@as(u8, 1), self.step(0x0082A2, 0x1FF0, 0x22, .opcode, 0x008EF1, 0x1FED, 48, 0));
++    }
++};
++
++test "candidate timing: strict JSL root, JSR and JSL descendants, RTL inclusion" {
++    var trace = try Trace.init(2);
++    try trace.root();
++    try std.testing.expectEqual(Phase.armed, trace.controller.phase);
++    try std.testing.expectEqual(@as(?u64, null), trace.controller.records[0].begin_clock);
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x008EF1, 0x1FED, 0x20, .opcode, 0x009100, 0x1FEB, 20, 0));
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x009100, 0x1FEB, 0x22, .opcode, 0x029200, 0x1FE8, 24, 0));
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x029200, 0x1FE8, 0x6B, .opcode, 0x009104, 0x1FEB, 22, 0));
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x009104, 0x1FEB, 0x60, .opcode, 0x008EF4, 0x1FED, 20, 0));
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x008EF4, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0));
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x0082A6, 0x1FF0, 0xEA, .opcode, 0x0082A7, 0x1FF0, 12, 0));
++    const record = trace.controller.records[0];
++    try std.testing.expect(record.complete);
++    try std.testing.expectEqual(@as(?u64, 148), record.begin_clock);
++    try std.testing.expectEqual(@as(?u64, 256), record.end_clock);
++    try std.testing.expectEqual(@as(u64, 108), record.candidate_cpu_master_cycles);
++    try std.testing.expectEqual(@as(u64, 2), record.descendant_calls);
++    try std.testing.expectEqual(@as(usize, 3), record.peak_depth);
++    try std.testing.expectEqual(@as(?Failure, null), trace.controller.failure);
++}
++
++test "candidate timing: nested NMI IRQ and handler callees suspend through matching RTI" {
++    var trace = try Trace.init(2);
++    try trace.root();
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x008EF1, 0x1FED, 0xEA, .opcode, 0x008EF2, 0x1FED, 6, 0));
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x008EF2, 0x1FED, null, .nmi, 0x00A000, 0x1FE9, 48, 0));
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x00A000, 0x1FE9, 0x20, .opcode, 0x00A100, 0x1FE7, 40, 0));
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x00A100, 0x1FE7, null, .irq, 0x00B000, 0x1FE3, 48, 0));
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x00B000, 0x1FE3, 0x40, .opcode, 0x00A100, 0x1FE7, 42, 0));
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x00A100, 0x1FE7, 0x60, .opcode, 0x00A003, 0x1FE9, 40, 0));
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x00A003, 0x1FE9, 0x40, .opcode, 0x008EF2, 0x1FED, 42, 0));
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x008EF2, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0));
++    const record = trace.controller.records[0];
++    try std.testing.expect(record.complete);
++    try std.testing.expectEqual(@as(u64, 28), record.candidate_cpu_master_cycles);
++    try std.testing.expectEqual(@as(u64, 260), record.interrupt_cpu_master_cycles);
++    try std.testing.expectEqual(@as(u64, 2), record.matched_interrupt_returns);
++    try std.testing.expectEqual(@as(usize, 0), trace.controller.interrupt_depth);
++}
++
++test "candidate timing: interrupt between caller and first entry opcode preserves arming" {
++    var trace = try Trace.init(2);
++    try trace.root();
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x008EF1, 0x1FED, null, .nmi, 0x00A000, 0x1FE9, 48, 0));
++    try std.testing.expectEqual(@as(?u64, null), trace.controller.records[0].begin_clock);
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x00A000, 0x1FE9, 0x40, .opcode, 0x008EF1, 0x1FED, 42, 0));
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x008EF1, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0));
++    try std.testing.expectEqual(@as(?u64, 238), trace.controller.records[0].begin_clock);
++    try std.testing.expectEqual(@as(u64, 90), trace.controller.records[0].interrupt_cpu_master_cycles);
++    try std.testing.expect(trace.controller.records[0].complete);
++}
++
++test "candidate timing: initial outer interrupt does not suppress validated candidate" {
++    var trace = try Trace.init(2);
++    _ = trace.step(0x001000, 0x1FF4, null, .nmi, 0x0082A2, 0x1FF0, 48, 0);
++    try trace.root();
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x008EF1, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0));
++    try std.testing.expectEqual(@as(u64, 0), trace.controller.records[0].interrupt_dispatches);
++    try std.testing.expect(trace.controller.records[0].complete);
++}
++
++test "candidate timing: unknown prefix and unarmed entry never claim call coverage" {
++    var trace = try Trace.init(2);
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x008F50, 0x1FED, 0xEA, .opcode, 0x008EF1, 0x1FED, 12, 0));
++    try std.testing.expectEqual(@as(u8, 1), trace.step(0x008EF1, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 44, 0));
++    try std.testing.expectEqual(@as(usize, 0), trace.controller.record_count);
++    try trace.root();
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x008EF1, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0));
++    try std.testing.expectEqual(@as(u64, 1), trace.controller.unobserved_prefix.entry_hits);
++    try std.testing.expect(!trace.controller.unobserved_prefix.coverage_claimed);
++    try std.testing.expectEqual(@as(?u24, 0x008F50), trace.controller.unobserved_prefix.begin_pc);
++    try std.testing.expectEqual(@as(?u64, 204), trace.controller.unobserved_prefix.end_clock);
++}
++
++test "candidate timing: wrong root call opcode target and stack fail without arming" {
++    var opcode = try Trace.init(2);
++    try std.testing.expectEqual(@as(u8, 1), opcode.step(0x0082A2, 0x1FF0, 0x20, .opcode, 0x008EF1, 0x1FEE, 40, 0));
++    try std.testing.expectEqual(@as(?Failure, .wrong_caller_opcode), opcode.controller.failure);
++    var target = try Trace.init(2);
++    _ = target.step(0x0082A2, 0x1FF0, 0x22, .opcode, 0x008EF2, 0x1FED, 48, 0);
++    try std.testing.expectEqual(@as(?Failure, .wrong_caller_target), target.controller.failure);
++    var stack = try Trace.init(2);
++    _ = stack.step(0x0082A2, 0x1FF0, 0x22, .opcode, 0x008EF1, 0x1FEE, 48, 0);
++    try std.testing.expectEqual(@as(?Failure, .call_stack_mismatch), stack.controller.failure);
++    try std.testing.expectEqual(@as(usize, 0), stack.controller.record_count);
++}
++
++test "candidate timing: return kind PC and stack mismatches never invent completion" {
++    var kind = try Trace.init(2);
++    try kind.root();
++    try std.testing.expectEqual(@as(u8, 1), kind.step(0x008EF1, 0x1FED, 0x60, .opcode, 0x0082A6, 0x1FEF, 40, 0));
++    try std.testing.expectEqual(@as(?Failure, .return_kind_mismatch), kind.controller.failure);
++    var pc = try Trace.init(2);
++    try pc.root();
++    _ = pc.step(0x008EF1, 0x1FED, 0x6B, .opcode, 0x0082A7, 0x1FF0, 22, 0);
++    try std.testing.expectEqual(@as(?Failure, .return_pc_mismatch), pc.controller.failure);
++    try std.testing.expectEqual(@as(?u64, null), pc.controller.records[0].end_clock);
++    var stack = try Trace.init(2);
++    try stack.root();
++    _ = stack.step(0x008EF1, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF1, 22, 0);
++    try std.testing.expectEqual(@as(?Failure, .return_stack_mismatch), stack.controller.failure);
++    try std.testing.expectEqual(@as(?PartialReason, .validation_failed), stack.controller.records[0].partial_reason);
++    try std.testing.expectEqual(@as(u64, 0), stack.controller.counters.completed_calls);
++}
++
++test "candidate timing: descendant RTS cannot close root and interrupt RTI is exact" {
++    var descendant = try Trace.init(2);
++    try descendant.root();
++    _ = descendant.step(0x008EF1, 0x1FED, 0xFC, .opcode, 0x009100, 0x1FEB, 20, 0);
++    _ = descendant.step(0x009100, 0x1FEB, 0x60, .opcode, 0x0082A6, 0x1FED, 20, 0);
++    try std.testing.expectEqual(@as(?Failure, .return_pc_mismatch), descendant.controller.failure);
++    var interrupt = try Trace.init(2);
++    try interrupt.root();
++    _ = interrupt.step(0x008EF1, 0x1FED, null, .irq, 0x00A000, 0x1FE9, 48, 0);
++    _ = interrupt.step(0x00A000, 0x1FE9, 0x40, .opcode, 0x008EF2, 0x1FED, 42, 0);
++    try std.testing.expectEqual(@as(?Failure, .return_pc_mismatch), interrupt.controller.failure);
++    try std.testing.expectEqual(@as(u64, 0), interrupt.controller.counters.matched_interrupt_returns);
++    try std.testing.expectEqual(@as(u8, 1), interrupt.step(0x008EF2, 0x1FED, 0xEA, .opcode, 0x008EF3, 0x1FED, 12, 0));
++}
++
++test "candidate timing: recursion reentry and external context changes fail closed" {
++    var recursion = try Trace.init(2);
++    try recursion.root();
++    _ = recursion.step(0x008EF1, 0x1FED, 0x22, .opcode, 0x008EF1, 0x1FEA, 24, 0);
++    try std.testing.expectEqual(@as(?Failure, .recursive_call), recursion.controller.failure);
++    var reentry = try Trace.init(2);
++    try reentry.root();
++    _ = reentry.step(0x008EF1, 0x1FED, 0x80, .opcode, 0x008EF1, 0x1FED, 10, 0);
++    try std.testing.expectEqual(@as(u8, 1), reentry.step(0x008EF1, 0x1FED, 0xEA, .opcode, 0x008EF2, 0x1FED, 12, 0));
++    try std.testing.expectEqual(@as(?Failure, .candidate_reentry), reentry.controller.failure);
++    var escape = try Trace.init(2);
++    try escape.root();
++    try std.testing.expectEqual(@as(u8, 1), escape.step(0x007000, 0x1FED, 0xEA, .opcode, 0x007001, 0x1FED, 12, 0));
++    try std.testing.expectEqual(@as(?Failure, .context_escape), escape.controller.failure);
++}
++
++test "candidate timing: unsupported opcode and idle states are never accelerated" {
++    for ([_]?u8{ null, 0x00, 0x02, 0xCB, 0xDB, 0xFB }) |op| {
++        var trace = try Trace.init(2);
++        try trace.root();
++        try std.testing.expectEqual(@as(u8, 1), trace.step(0x008EF1, 0x1FED, op, .opcode, 0x008EF2, 0x1FED, 12, 0));
++        try std.testing.expect(trace.controller.failure != null);
++        try std.testing.expectEqual(@as(u64, 0), trace.controller.records[0].candidate_cpu_master_cycles);
++    }
++    for ([_]Event{ .waiting, .stopped }) |event| {
++        var trace = try Trace.init(2);
++        try trace.root();
++        try std.testing.expectEqual(@as(u8, 1), trace.step(0x008EF1, 0x1FED, null, event, 0x008EF1, 0x1FED, 6, 0));
++        try std.testing.expectEqual(@as(?Failure, .waiting_or_stopped), trace.controller.failure);
++    }
++}
++
++test "candidate timing: fixed frame capacity and record capacity fail without overwrite" {
++    var trace = try Trace.init(2);
++    try trace.root();
++    var pc: u24 = 0x008EF1;
++    var sp: u16 = 0x1FED;
++    for (1..max_depth) |i| {
++        const target: u24 = 0x009000 + @as(u24, @intCast(i)) * 4;
++        _ = trace.step(pc, sp, 0x20, .opcode, target, sp - 2, 20, 0);
++        pc = target;
++        sp -= 2;
++    }
++    try std.testing.expectEqual(max_depth, trace.controller.depth);
++    try std.testing.expectEqual(@as(u8, 1), trace.step(pc, sp, 0x20, .opcode, 0x00A000, sp - 2, 40, 0));
++    try std.testing.expectEqual(@as(?Failure, .frame_capacity), trace.controller.failure);
++    var records = try Trace.init(2);
++    for (0..max_records) |_| {
++        try records.root();
++        _ = records.step(0x008EF1, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0);
++    }
++    try records.root();
++    try std.testing.expectEqual(@as(?Failure, .record_capacity), records.controller.failure);
++    try std.testing.expectEqual(max_records, records.controller.record_count);
++    try std.testing.expectEqual(@as(u64, max_records), records.controller.counters.completed_calls);
++}
++
++test "candidate timing: capture end leaves armed active and nested interrupt records partial" {
++    var armed = try Trace.init(2);
++    try armed.root();
++    armed.controller.finish();
++    try std.testing.expectEqual(@as(?PartialReason, .capture_ended_armed), armed.controller.records[0].partial_reason);
++    try std.testing.expectEqual(@as(?u64, null), armed.controller.records[0].begin_clock);
++    var active = try Trace.init(2);
++    try active.root();
++    _ = active.step(0x008EF1, 0x1FED, 0xEA, .opcode, 0x008EF2, 0x1FED, 6, 0);
++    active.controller.finish();
++    try std.testing.expectEqual(@as(?PartialReason, .capture_ended_active), active.controller.records[0].partial_reason);
++    var interrupt = try Trace.init(2);
++    try interrupt.root();
++    _ = interrupt.step(0x008EF1, 0x1FED, null, .nmi, 0x00A000, 0x1FE9, 48, 0);
++    _ = interrupt.step(0x00A000, 0x1FE9, null, .irq, 0x00B000, 0x1FE5, 48, 0);
++    interrupt.controller.finish();
++    interrupt.controller.finish(); // Idempotent, no duplicated partial count.
++    try std.testing.expectEqual(@as(?PartialReason, .capture_ended_interrupt), interrupt.controller.records[0].partial_reason);
++    try std.testing.expectEqual(@as(usize, 2), interrupt.controller.records[0].interrupt_depth_at_end);
++    try std.testing.expectEqual(@as(u64, 1), interrupt.controller.counters.partial_calls);
++    try std.testing.expectEqual(@as(?Failure, null), interrupt.controller.failure);
++    try std.testing.expectEqual(@as(?u64, null), interrupt.controller.records[0].end_clock);
++}
++
++test "candidate timing: CPU DMA interrupt and unobserved gaps reconcile separately" {
++    var trace = try Trace.init(2);
++    try trace.root();
++    trace.clock += 5; // Explicitly unknown time outside CPU steps.
++    _ = trace.step(0x008EF1, 0x1FED, 0xEA, .opcode, 0x008EF2, 0x1FED, 7, 80);
++    trace.clock += 16;
++    trace.controller.noteDmaCycles(16);
++    _ = trace.step(0x008EF2, 0x1FED, null, .nmi, 0x00A000, 0x1FE9, 48, 0);
++    trace.clock += 24;
++    trace.controller.noteDmaCycles(24);
++    _ = trace.step(0x00A000, 0x1FE9, 0x40, .opcode, 0x008EF2, 0x1FED, 42, 8);
++    _ = trace.step(0x008EF2, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0);
++    const r = trace.controller.records[0];
++    try std.testing.expectEqual(@as(u64, 29), r.candidate_cpu_master_cycles);
++    try std.testing.expectEqual(@as(u64, 90), r.interrupt_cpu_master_cycles);
++    try std.testing.expectEqual(@as(u64, 96), r.candidate_dma_master_cycles);
++    try std.testing.expectEqual(@as(u64, 32), r.interrupt_dma_master_cycles);
++    try std.testing.expectEqual(@as(u64, 5), r.unattributed_master_cycles);
++    try std.testing.expectEqual(r.observed_through_clock - r.arm_clock, r.candidate_cpu_master_cycles + r.interrupt_cpu_master_cycles + r.candidate_dma_master_cycles + r.interrupt_dma_master_cycles + r.unattributed_master_cycles);
++}
++
++test "candidate timing: divisor one observes identical boundaries and control flow" {
++    var base = try Trace.init(1);
++    var fast = try Trace.init(2);
++    for ([_]*Trace{ &base, &fast }) |trace| {
++        try trace.root();
++        try std.testing.expectEqual(trace.controller.config.divisor, trace.step(0x008EF1, 0x1FED, 0x20, .opcode, 0x009000, 0x1FEB, 20, 0));
++        try std.testing.expectEqual(@as(u8, 1), trace.step(0x009000, 0x1FEB, null, .irq, 0x00A000, 0x1FE7, 48, 0));
++        try std.testing.expectEqual(@as(u8, 1), trace.step(0x00A000, 0x1FE7, 0x40, .opcode, 0x009000, 0x1FEB, 42, 0));
++        _ = trace.step(0x009000, 0x1FEB, 0x60, .opcode, 0x008EF4, 0x1FED, 20, 0);
++        _ = trace.step(0x008EF4, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0);
++        trace.controller.finish();
++    }
++    try std.testing.expectEqualDeep(base.controller.counters, fast.controller.counters);
++    try std.testing.expectEqual(base.controller.records[0].begin_clock, fast.controller.records[0].begin_clock);
++    try std.testing.expectEqual(base.controller.records[0].end_clock, fast.controller.records[0].end_clock);
++    try std.testing.expectEqual(@as(?Failure, null), base.controller.failure);
++    try std.testing.expectEqual(@as(?Failure, null), fast.controller.failure);
++}
+diff --git a/src/core/console.zig b/src/core/console.zig
+index b77187df3075933a30f500588c816855f9d01842..1185e1a2fb433b0d1d08d169b1c939550703c58e 100644
+--- a/src/core/console.zig
++++ b/src/core/console.zig
+@@ -25,6 +25,7 @@ const CpuFlags = @import("cpu/wdc65816.zig").Flags;
+ const Dma = @import("memory/dma.zig").Dma;
+ const profile = @import("profile.zig");
+ const WorkProbe = @import("work_probe.zig");
++const CandidateTiming = @import("candidate_timing.zig");
+ const usage_map = @import("usage_map.zig");
+ const PtrBankTracker = @import("ptr_bank_tracker.zig").PtrBankTracker;
+ 
+@@ -62,7 +63,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+         // The cart value is owned here so the whole system is one allocation;
+         // the bus/cpu hold pointers into this struct and must not be moved.
+         // `steps` and `prof` are diagnostics, not machine state.
+-        pub const serialize_skip = .{ "steps", "prof", "usage", "skip_render", "polled_latch", "polled_consumed", "lap_latch", "ptr", "profile_reset_after_frame", "profile_last_boundary_clock", "profile_has_boundary", "profile_last_poll_count", "profile_boundaries_this_run", "work_probe" };
++        pub const serialize_skip = .{ "steps", "prof", "usage", "skip_render", "polled_latch", "polled_consumed", "lap_latch", "ptr", "profile_reset_after_frame", "profile_last_boundary_clock", "profile_has_boundary", "profile_last_poll_count", "profile_boundaries_this_run", "work_probe", "candidate_timing" };
+ 
+         cart: Cartridge,
+         bus: Bus,
+@@ -79,6 +80,9 @@ pub fn Console(comptime cfg: CoreConfig) type {
+         /// A live overscan change can otherwise silently overwrite a sample.
+         profile_boundaries_this_run: if (cfg.profile) u8 else void,
+         work_probe: if (cfg.profile) ?*WorkProbe.Observer else void,
++        /// Optional diagnostic intervention. Its strict context is independent
++        /// of profiler attribution and survives a measurement epoch reset.
++        candidate_timing: if (cfg.profile) ?*CandidateTiming.Controller else void,
+         /// Stage-S1 coverage: the bsnes-plus-format usage map the frontend
+         /// attaches when exporting (`--usage-map`); null otherwise. A pointer
+         /// on purpose — the 16 MiB map lives on the frontend's heap, never
+@@ -159,6 +163,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                 self.profile_last_poll_count = self.bus.input_poll_count;
+                 self.profile_boundaries_this_run = 0;
+                 self.work_probe = null;
++                self.candidate_timing = null;
+                 self.usage = null;
+                 self.ptr = .init;
+             }
+@@ -182,6 +187,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                 self.profile_last_poll_count = self.bus.input_poll_count;
+                 self.profile_boundaries_this_run = 0;
+                 self.work_probe = null;
++                self.candidate_timing = null;
+             }
+         }
+ 
+@@ -321,7 +327,11 @@ pub fn Console(comptime cfg: CoreConfig) type {
+             const hdma_start = if (cfg.profile) self.bus.clock else 0;
+             if (line == 0) self.bus.dma.hdmaInit(&self.bus);
+             if (line < self.vblankLine()) self.bus.dma.hdmaRunLine(&self.bus);
+-            if (cfg.profile) self.prof.noteDmaCycles(.hdma, self.bus.clock - hdma_start);
++            if (cfg.profile) {
++                const hdma_cycles = self.bus.clock - hdma_start;
++                self.prof.noteDmaCycles(.hdma, hdma_cycles);
++                if (self.candidate_timing) |controller| controller.noteDmaCycles(hdma_cycles);
++            }
+ 
+             if (cfg.accuracy == .fast) self.runLineCpu() else self.runLineCpuAccurate(line);
+ 
+@@ -440,9 +450,31 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                     probe.onPc(pc, self.workSnapshot(), self.bus.wram.data[r.result_offset..][0..r.result_bytes]);
+                 }
+             };
++            const baseline_divisor = self.bus.overclock;
++            if (self.candidate_timing) |controller| {
++                const event: CandidateTiming.Event = if (stopped) .stopped else if (waiting) .waiting else if (kind == .nmi) .nmi else if (kind == .irq and !executes_opcode) .irq else .opcode;
++                self.bus.overclock = controller.beforeStep(.{
++                    .pc = pc,
++                    .sp = sp_before,
++                    .e = self.cpu.regs.e,
++                    .opcode = op,
++                    .event = event,
++                    .clock = t0,
++                });
++            }
+             self.cpu.step();
++            // Do not reset oc_acc: a half-master-cycle carry belongs to the
++            // CPU model and survives interrupts, DMA, and later invocations.
++            if (self.candidate_timing != null) self.bus.overclock = baseline_divisor;
+             const elapsed = self.bus.clock -% t0;
+             const gdma = self.bus.dma.gdma_master_cycles_total -% gdma0;
++            if (self.candidate_timing) |controller| controller.afterStep(.{
++                .pc = (@as(u24, self.cpu.regs.pbr) << 16) | self.cpu.regs.pc,
++                .sp = self.cpu.regs.s,
++                .e = self.cpu.regs.e,
++                .clock = self.bus.clock,
++                .dma_master_cycles = gdma,
++            });
+             // A failed subtraction is observable, never silently clamped into
+             // a convincing CPU percentage. The independent frame delta will
+             // also fail reconciliation when GDMA exceeds this step's time.
+@@ -1910,3 +1942,101 @@ test "counterfactual: APU-directed DMA is observed for experiment refusal" {
+     try std.testing.expect(con.bus.dma_apu_touched);
+     try std.testing.expect(!con.bus.dma_timing);
+ }
++
++fn buildCandidateTimingRom(alloc: std.mem.Allocator) ![]u8 {
++    const rom = try buildNmiRom(alloc);
++    // Native 16-bit registers and stack, enabled IRQ, one root JSL, then halt.
++    @memcpy(rom[0..15], &[_]u8{ 0x18, 0xFB, 0xC2, 0x30, 0x58, 0xA9, 0xFF, 0x01, 0x1B, 0x22, 0x00, 0x81, 0x00, 0xEA, 0xDB });
++    @memcpy(rom[0x100..0x107], &[_]u8{ 0x20, 0x20, 0x81, 0xEE, 0x00, 0x02, 0x6B });
++    @memcpy(rom[0x120..0x124], &[_]u8{ 0xEE, 0x02, 0x02, 0x60 });
++    @memcpy(rom[0x200..0x204], &[_]u8{ 0xEE, 0x04, 0x02, 0x40 });
++    @memcpy(rom[0x220..0x224], &[_]u8{ 0xEE, 0x06, 0x02, 0x40 });
++    std.mem.writeInt(u16, rom[0x7FEA..0x7FEC], 0x8200, .little);
++    std.mem.writeInt(u16, rom[0x7FEE..0x7FF0], 0x8220, .little);
++    return rom;
++}
++
++test "candidate timing: scoped 1x preserves unprofiled machine serialization" {
++    @setEvalBranchQuota(20000);
++    const alloc = std.testing.allocator;
++    const rom = try buildCandidateTimingRom(alloc);
++    defer alloc.free(rom);
++    const plain = try alloc.create(FastConsole);
++    defer { plain.cart.deinit(alloc); alloc.destroy(plain); }
++    plain.init(try Cartridge.load(alloc, rom));
++    const measured = try alloc.create(ProfilingConsole);
++    defer { measured.cart.deinit(alloc); alloc.destroy(measured); }
++    measured.init(try Cartridge.load(alloc, rom));
++    var controller = try CandidateTiming.Controller.init(.{ .caller_pc = 0x8009, .entry_pc = 0x8100, .return_pc = 0x800D, .divisor = 1 });
++    measured.candidate_timing = &controller;
++    plain.runFrame();
++    measured.runFrame();
++    controller.finish();
++    try std.testing.expect(controller.failure == null);
++    try std.testing.expectEqual(@as(usize, 1), controller.record_count);
++    try std.testing.expect(controller.records[0].complete);
++    try std.testing.expectEqual(@as(u8, 1), measured.bus.overclock);
++    const n = comptime serialize.byteSize(FastConsole);
++    try std.testing.expectEqual(n, comptime serialize.byteSize(ProfilingConsole));
++    const a = try alloc.alloc(u8, n);
++    defer alloc.free(a);
++    const b = try alloc.alloc(u8, n);
++    defer alloc.free(b);
++    _ = serialize.write(FastConsole, plain, a);
++    _ = serialize.write(ProfilingConsole, measured, b);
++    try std.testing.expectEqualSlices(u8, a, b);
++}
++
++test "candidate timing: real nested NMI and IRQ stay 1x while descendants scale" {
++    const alloc = std.testing.allocator;
++    const rom = try buildCandidateTimingRom(alloc);
++    defer alloc.free(rom);
++    var candidate_cycles: [2]u64 = undefined;
++    var interrupt_cycles: [2]u64 = undefined;
++    for ([_]u8{ 1, 2 }, 0..) |divisor, di| {
++        const con = try alloc.create(ProfilingConsole);
++        defer { con.cart.deinit(alloc); alloc.destroy(con); }
++        con.init(try Cartridge.load(alloc, rom));
++        var controller = try CandidateTiming.Controller.init(.{ .caller_pc = 0x8009, .entry_pc = 0x8100, .return_pc = 0x800D, .divisor = divisor });
++        con.candidate_timing = &controller;
++        var armed_nmi = false;
++        var nested_nmi = false;
++        var armed_irq = false;
++        var steps: usize = 0;
++        while (con.cpu.state != .stopped and steps < 100) : (steps += 1) {
++            const pc = con.cpu.regs.pc;
++            if (pc == 0x8009 and !armed_nmi) {
++                // Sampling grace executes the caller JSL, then interrupts
++                // the armed root before its first candidate opcode.
++                con.cpu.setNmi();
++                armed_nmi = true;
++            } else if (pc == 0x8200 and !nested_nmi) {
++                con.cpu.setNmi();
++                nested_nmi = true;
++            } else if (pc == 0x8103 and !armed_irq) {
++                con.cpu.setIrqLine(true);
++                armed_irq = true;
++            } else if (pc == 0x8220) {
++                con.cpu.setIrqLine(false);
++            }
++            con.stepCpu();
++            try std.testing.expectEqual(@as(u8, 1), con.bus.overclock);
++        }
++        try std.testing.expect(steps < 100);
++        controller.finish();
++        try std.testing.expect(controller.failure == null);
++        try std.testing.expectEqual(@as(usize, 1), controller.record_count);
++        const r = controller.records[0];
++        try std.testing.expect(r.complete);
++        try std.testing.expect(r.begin_clock.? > r.arm_clock);
++        try std.testing.expectEqual(@as(u8, 1), con.bus.wram.data[0x200]);
++        try std.testing.expectEqual(@as(u8, 1), con.bus.wram.data[0x202]);
++        try std.testing.expectEqual(@as(u8, 2), con.bus.wram.data[0x204]);
++        try std.testing.expectEqual(@as(u8, 1), con.bus.wram.data[0x206]);
++        candidate_cycles[di] = r.candidate_cpu_master_cycles;
++        interrupt_cycles[di] = r.interrupt_cpu_master_cycles;
++    }
++    try std.testing.expectEqual(candidate_cycles[0], candidate_cycles[1] * 2);
++    try std.testing.expect(interrupt_cycles[0] > 0);
++    try std.testing.expectEqual(interrupt_cycles[0], interrupt_cycles[1]);
++}
+diff --git a/src/core/core.zig b/src/core/core.zig
+index 71acbed2260c3d3339c1a1b8abde90396d230bdc..16d0d07f8623f2cfb0f9346c6c2f8fca56e1770c 100644
+--- a/src/core/core.zig
++++ b/src/core/core.zig
+@@ -37,6 +37,7 @@ pub const cx4 = @import("chips/cx4.zig");
+ pub const console = @import("console.zig");
+ pub const profile = @import("profile.zig");
+ pub const work_probe = @import("work_probe.zig");
++pub const candidate_timing = @import("candidate_timing.zig");
+ pub const callgraph = @import("callgraph.zig");
+ pub const usage_map = @import("usage_map.zig");
+ pub const sa1_trace = @import("sa1_trace.zig");
+diff --git a/src/core/memory/bus.zig b/src/core/memory/bus.zig
+index ad3f56282c69b0c5349f5904573b50380b4486fa..c344d70750561691eedc50e9f928e3edfc841456 100644
+--- a/src/core/memory/bus.zig
++++ b/src/core/memory/bus.zig
+@@ -1532,3 +1532,29 @@ test "counterfactual: DMA APU guard follows real decoded port accesses" {
+     tc.bus.write8(0x002140, 0);
+     try std.testing.expect(tc.bus.dma_apu_touched);
+ }
++
++test "candidate timing: odd cycle carry survives baseline and DMA intervals" {
++    if (!diag) return error.SkipZigTest;
++    var tc = try TestConsole.create(0x20, 0);
++    defer tc.destroy();
++    tc.bus.clock = 100;
++    tc.bus.oc_acc = 0;
++    tc.bus.overclock = 2;
++    tc.bus.cpuCycles(3);
++    try std.testing.expectEqual(@as(u64, 101), tc.bus.clock);
++    try std.testing.expectEqual(@as(u32, 1), tc.bus.oc_acc);
++    tc.bus.overclock = 1; // an interrupt or time outside the candidate
++    tc.bus.cpuCycles(5);
++    try std.testing.expectEqual(@as(u64, 106), tc.bus.clock);
++    try std.testing.expectEqual(@as(u32, 1), tc.bus.oc_acc);
++    tc.bus.overclock = 2;
++    tc.bus.dma_timing = true;
++    tc.bus.cpuCycles(7);
++    try std.testing.expectEqual(@as(u64, 113), tc.bus.clock);
++    try std.testing.expectEqual(@as(u32, 1), tc.bus.oc_acc);
++    tc.bus.dma_timing = false;
++    tc.bus.cpuCycles(3); // uses the retained half-cycle
++    try std.testing.expectEqual(@as(u64, 115), tc.bus.clock);
++    try std.testing.expectEqual(@as(u32, 0), tc.bus.oc_acc);
++    tc.bus.overclock = 1;
++}
+diff --git a/src/frontends/headless/cli/args.zig b/src/frontends/headless/cli/args.zig
+index bff142fb4bb4b3cb11a60d82abf0b25e5bb4d5bb..6f2e6ef8351b1527e7ab886a11514dbecd7c62d8 100644
+--- a/src/frontends/headless/cli/args.zig
++++ b/src/frontends/headless/cli/args.zig
+@@ -51,6 +51,8 @@ pub const Args = struct {
+     experimental_anchored_cpu_speed: ?u8 = null,
+     /// Expected serialized effective machine before the anchored intervention.
+     experimental_anchor_state_sha256: ?[]const u8 = null,
++    /// Restrict the anchored divisor to a verified native JSL-root window.
++    experimental_candidate_window: ?[]const u8 = null,
+     /// Frames to run before the profiler starts counting. Boot is not gameplay:
+     /// the game is decompressing, clearing RAM, and handshaking with the APU,
+     /// and none of that is representative of the frame budget in play.
+@@ -440,6 +442,9 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+             const value = it.next() orelse return error.MissingValue;
+             try validateAnchorHash(value);
+             out.experimental_anchor_state_sha256 = value;
++        } else if (std.mem.eql(u8, a, "--experimental-candidate-window")) {
++            if (out.experimental_candidate_window != null) return error.DuplicateExperimentalCandidateWindow;
++            out.experimental_candidate_window = it.next() orelse return error.MissingValue;
+         } else if (std.mem.eql(u8, a, "--json")) {
+             out.json = true;
+         } else if (std.mem.eql(u8, a, "--hot")) {
+@@ -751,6 +756,7 @@ fn evidenceOption(a: []const u8) bool {
+         "--patch-dir",         "--auto-fastrom",           "--usage-map", "--accurate", "--region",
+         "--work-probe",        "--experimental-cpu-speed",
+         "--experimental-anchored-cpu-speed", "--experimental-anchor-state-sha256",
++        "--experimental-candidate-window",
+         // Existing passive RAM-write diagnostic; it neither pokes nor changes
+         // timing. Its fixed 4096-record cap is checked by the trace consumer.
+         "--watch",
+@@ -775,6 +781,7 @@ fn anchoredCpuExperimentOption(a: []const u8) bool {
+     const supported = [_][]const u8{
+         "--bottleneck-report", "--work-probe", "--experimental-anchored-cpu-speed",
+         "--experimental-anchor-state-sha256", "--movie", "--frames", "--skip",
++        "--experimental-candidate-window",
+         "--json", "--sa1-report", "--region",
+         "--watch",
+     };
+@@ -793,6 +800,8 @@ fn validateAnchorHash(value: []const u8) !void {
+ }
+ 
+ fn validateReportArgs(args: *Args) !void {
++    if (args.experimental_candidate_window != null and args.experimental_anchored_cpu_speed == null)
++        return error.ExperimentalCandidateWindowNeedsAnchoredMode;
+     if (args.experimental_anchored_cpu_speed) |speed| {
+         if (speed != 1 and speed != 2) return error.ExperimentalAnchoredCpuSpeed;
+         if (!args.bottleneck_report or args.work_probe == null) return error.ExperimentalAnchoredCpuNeedsProbe;
+@@ -952,3 +961,25 @@ test "anchored CPU arguments require an explicit bounded probe and one movie" {
+     args.experimental_anchored_cpu_speed = null;
+     try std.testing.expectError(error.ExperimentalAnchorHashNeedsMode, validateReportArgs(&args));
+ }
++
++test "candidate window requires the guarded anchored mode and accepts no power-on variant" {
++    var args: Args = .{ .rom = "fixture.sfc", .experimental_candidate_window = "window.json" };
++    try std.testing.expectError(error.ExperimentalCandidateWindowNeedsAnchoredMode, validateReportArgs(&args));
++    args.experimental_cpu_speed = 2;
++    try std.testing.expectError(error.ExperimentalCandidateWindowNeedsAnchoredMode, validateReportArgs(&args));
++    args.experimental_cpu_speed = null;
++    args.experimental_anchored_cpu_speed = 2;
++    try std.testing.expectError(error.ExperimentalAnchoredCpuNeedsProbe, validateReportArgs(&args));
++    args.bottleneck_report = true;
++    args.work_probe = "probe.json";
++    args.experimental_anchor_state_sha256 = "0" ** 64;
++    args.frames = 119;
++    args.skip = 1;
++    args.n_movies = 1;
++    try validateReportArgs(&args);
++    args.frames = 120;
++    try std.testing.expectError(error.ExperimentalAnchoredCpuCaptureBounds, validateReportArgs(&args));
++    try std.testing.expect(evidenceOption("--experimental-candidate-window"));
++    try std.testing.expect(anchoredCpuExperimentOption("--experimental-candidate-window"));
++    try std.testing.expect(!cpuExperimentOption("--experimental-candidate-window"));
++}
+diff --git a/src/frontends/headless/cli/report.zig b/src/frontends/headless/cli/report.zig
+index 0214a58326c8e332f384c61090d5da8b5e5df60a..d97fbb2c8dc31e82234e1b296cdbd6532448b4e5 100644
+--- a/src/frontends/headless/cli/report.zig
++++ b/src/frontends/headless/cli/report.zig
+@@ -607,6 +607,7 @@ const evidence_schema_version: u32 = 1;
+ const evidence_phase1_base_sha = "e0ea80284cd8cfa971c0b00f7ef525d99fad69dc";
+ const evidence_phase2a_base_sha = "7e9f076e33510bf09a8358504f52fa2d23bc7e24";
+ const work_probe_recipe_max_bytes: usize = 16 * 1024;
++const candidate_recipe_max_bytes: usize = 16 * 1024;
+ 
+ const CaptureMetadata = struct {
+     initial_frame: u64,
+@@ -694,6 +695,76 @@ const LoadedWorkProbe = struct {
+     loaded_rom_sha256: [64]u8,
+ };
+ 
++const LoadedCandidateWindow = struct {
++    config: core.candidate_timing.Config,
++    recipe_sha256: [64]u8,
++    loaded_rom_sha256: [64]u8,
++};
++
++fn candidateString(object: std.json.ObjectMap, field: []const u8) ![]const u8 {
++    const value = object.get(field) orelse return error.MissingCandidateWindowField;
++    return switch (value) {
++        .string => |str| str,
++        else => error.InvalidCandidateWindowFieldType,
++    };
++}
++
++fn candidatePc(object: std.json.ObjectMap, field: []const u8) !u24 {
++    return probeHex(u24, try candidateString(object, field)) catch return error.InvalidCandidateWindowPc;
++}
++
++/// Closed schema, bound to the exact loaded image and exact recipe bytes.
++/// The divisor belongs to the guarded CLI mode, never to untrusted JSON.
++fn parseCandidateWindowRecipe(gpa: std.mem.Allocator, bytes: []const u8, loaded_rom_sha256: [64]u8, divisor: u8) !LoadedCandidateWindow {
++    if (bytes.len > candidate_recipe_max_bytes) return error.CandidateWindowRecipeTooLarge;
++    if (divisor != 1 and divisor != 2) return error.ExperimentalAnchoredCpuSpeed;
++    const parsed = try std.json.parseFromSlice(std.json.Value, gpa, bytes, .{
++        .duplicate_field_behavior = .@"error",
++        .max_value_len = candidate_recipe_max_bytes,
++    });
++    defer parsed.deinit();
++    const object = switch (parsed.value) {
++        .object => |obj| obj,
++        else => return error.CandidateWindowRecipeMustBeObject,
++    };
++    const fields = [_][]const u8{ "schema_version", "caller_pc", "entry_pc", "return_pc", "loaded_rom_sha256" };
++    for (object.keys()) |key| {
++        var known = false;
++        for (fields) |field| if (std.mem.eql(u8, key, field)) {
++            known = true;
++            break;
++        };
++        if (!known) return error.UnknownCandidateWindowField;
++    }
++    const schema = object.get("schema_version") orelse return error.MissingCandidateWindowField;
++    switch (schema) {
++        .integer => |n| if (n != 1) return error.UnsupportedCandidateWindowSchema,
++        else => return error.InvalidCandidateWindowFieldType,
++    }
++    var expected_sha256: [64]u8 = undefined;
++    const expected = try candidateString(object, "loaded_rom_sha256");
++    if (expected.len != expected_sha256.len) return error.InvalidCandidateWindowRomHash;
++    for (expected, 0..) |digit, i| {
++        if (!std.ascii.isHex(digit)) return error.InvalidCandidateWindowRomHash;
++        expected_sha256[i] = std.ascii.toLower(digit);
++    }
++    if (!std.mem.eql(u8, &expected_sha256, &loaded_rom_sha256)) return error.CandidateWindowRomMismatch;
++    const config: core.candidate_timing.Config = .{
++        .caller_pc = try candidatePc(object, "caller_pc"),
++        .entry_pc = try candidatePc(object, "entry_pc"),
++        .return_pc = try candidatePc(object, "return_pc"),
++        .divisor = divisor,
++    };
++    // A native JSL returns to the next instruction in the same bank. Reject
++    // wraparound and ambiguous marker roles before attaching a controller.
++    if (@as(u16, @truncate(config.caller_pc)) > 0xfffb or
++        @as(u32, config.return_pc) != @as(u32, config.caller_pc) + 4)
++        return error.CandidateWindowReturnPc;
++    if (config.entry_pc == config.caller_pc or config.entry_pc == config.return_pc)
++        return error.CandidateWindowAmbiguousPc;
++    return .{ .config = config, .recipe_sha256 = sha256Hex(bytes), .loaded_rom_sha256 = expected_sha256 };
++}
++
+ fn probeString(object: std.json.ObjectMap, field: []const u8) ![]const u8 {
+     const value = object.get(field) orelse return error.MissingWorkProbeField;
+     return switch (value) {
+@@ -856,6 +927,98 @@ const InitialStateEvidence = struct {
+     }
+ };
+ 
++const CpuTimingEvidence = struct {
++    args: Args,
++    capture: CaptureMetadata,
++
++    pub fn jsonStringify(self: @This(), jws: anytype) !void {
++        const args = self.args;
++        const capture = self.capture;
++        const window = args.experimental_candidate_window != null;
++        const speed: ?u8 = if (args.experimental_anchored_cpu_speed != null) args.experimental_anchored_cpu_speed else args.experimental_cpu_speed;
++        const pre_sha: ?[]const u8 = if (capture.pre_intervention_state_sha256) |*hash| hash else null;
++        const base = .{
++            .requested = speed != null,
++            .speed_multiplier = speed,
++            .actual_speed_multiplier = if (speed != null) @as(?u8, capture.initial_cpu_divisor) else null,
++            .phase = if (args.experimental_anchored_cpu_speed != null) @as(?[]const u8, "after_verified_movie_anchor") else if (args.experimental_cpu_speed != null) @as(?[]const u8, "power_on") else null,
++            .expected_pre_intervention_state_sha256 = args.experimental_anchor_state_sha256,
++            .pre_intervention_state_sha256 = pre_sha,
++            .effective_state_sha256 = if (speed != null) @as(?[]const u8, &capture.initial_state_sha256) else null,
++            .constant_movie_inputs_required = args.experimental_anchored_cpu_speed != null,
++            .source_base_sha = evidence_phase2a_base_sha,
++            .model = if (window) @as([]const u8, "modeled candidate-window S-CPU-owned instruction/internal+bus timing intervention") else "modeled S-CPU-owned instruction/internal+bus timing intervention",
++            .cpu_memory_access_waits_scaled = speed == 2,
++            .gdma_hdma_bus_access_timing_scaled = false,
++            .gdma_hdma_fixed_costs_scaled = false,
++            .nominal_ppu_apu_scheduler_timing_scaled = false,
++            .cartridge_chip_timing_scaled = false,
++            .applied_at = if (window) @as(?[]const u8, "controller attached after verified movie anchor; divisor selected only after a validated native JSL root entry and before its next CPU step") else if (args.experimental_anchored_cpu_speed != null) @as(?[]const u8, "after movie-anchor load, identity/baseline/clock checks and expected effective-state SHA verification; before input feed and capture") else if (args.experimental_cpu_speed != null) @as(?[]const u8, "after power-on console initialization, before initial-state hash and capture") else null,
++            .initial_divisor_remainder = if (speed != null) @as(?u32, 0) else null,
++            .scope = if (window) @as([]const u8, "Only validated candidate-window CPU steps and their memory-access waits scale. Nested interrupts entered after candidate-call arming, outside CPU steps, DMA/HDMA and nominal peripherals stay at baseline timing. A witnessed candidate root inside an already-running outer interrupt remains eligible. This is neither hardware overclock nor an SA-1 proxy.") else "CPU-owned memory-access waits also scale; this is neither hardware overclock nor an SA-1 proxy. External events may be observed at different instruction boundaries.",
++            .apu_dma_restriction = "Experimental captures reject DMA/HDMA accesses to APU ports; inherited APU clock rewind behavior is outside this model's verified scope.",
++            .interpretation = "A single report cannot establish a CPU timing response; probe and configured deadline semantics remain unvalidated.",
++        };
++        if (window) {
++            try writeExtendedJson(jws, base, .{
++                .requested_mode = "candidate_window",
++                .requested_inside_divisor = speed,
++                .outside_divisor = @as(u8, 1),
++                .initial_bus_divisor = capture.initial_cpu_divisor,
++                .actual_speed_multiplier_scope = "initial baseline Bus divisor; per-step candidate selection is recorded in candidate_timing_experiment",
++            });
++        } else try jws.write(base);
++    }
++};
++
++const CandidateTimingEvidence = struct {
++    loaded: *const LoadedCandidateWindow,
++    controller: *const core.candidate_timing.Controller,
++    end_divisor_remainder: u32,
++
++    pub fn jsonStringify(self: @This(), jws: anytype) !void {
++        const controller = self.controller;
++        try jws.write(.{
++            .schema_version = @as(u32, 1),
++            .config = .{
++                .schema_version = @as(u32, 1),
++                .caller_pc = self.loaded.config.caller_pc,
++                .entry_pc = self.loaded.config.entry_pc,
++                .return_pc = self.loaded.config.return_pc,
++                .loaded_rom_sha256 = @as([]const u8, &self.loaded.loaded_rom_sha256),
++            },
++            .input_recipe_sha256 = @as([]const u8, &self.loaded.recipe_sha256),
++            .controller_config = controller.config,
++            .requested_inside_divisor = self.loaded.config.divisor,
++            .outside_divisor = @as(u8, 1),
++            .initial_divisor_remainder = @as(u32, 0),
++            .end_divisor_remainder = self.end_divisor_remainder,
++            .failure = controller.failure,
++            .counters = controller.counters,
++            .unobserved_prefix = controller.unobserved_prefix,
++            .record_count = controller.record_count,
++            .records = controller.records[0..controller.record_count],
++            .capture_scope = "Whole bounded run including skipped frames; controller context, counters and remainder persist across the profiling epoch reset.",
++            .window_semantics = "A validated native JSL at caller_pc arms a root; entry_pc begins the candidate window; only a validated root RTL returning to return_pc closes it. Nested calls stay inside. Initial unobserved execution and unclosed final windows have no inferred completion.",
++            .interrupts = "Nested interrupts entered after candidate-call arming remain 1x, including dispatch, handlers, their callees and RTI. A candidate root inside an already-running outer NMI/IRQ remains eligible; pre-anchor outer context is not reconstructed.",
++            .fixed_peripherals = "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
++            .remainder_semantics = "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
++            .interpretation = "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck.",
++        });
++    }
++};
++
++fn CandidateReportEvidence(comptime Base: type) type {
++    return struct {
++        base: Base,
++        candidate: CandidateTimingEvidence,
++
++        pub fn jsonStringify(self: @This(), jws: anytype) !void {
++            try writeExtendedJson(jws, self.base, .{ .candidate_timing_experiment = self.candidate });
++        }
++    };
++}
++
+ const WorkProbeConfigEvidence = struct {
+     config: *const LoadedWorkProbe,
+ 
+@@ -982,6 +1145,63 @@ const probe_test_recipe_json =
+     \\{"schema_version":1,"start_pc":"0x008000","end_pc":"008010","result_wram_offset":"1ff00","result_bytes":256,"max_jobs":128,"loaded_rom_sha256":"0000000000000000000000000000000000000000000000000000000000000000"}
+ ;
+ const probe_test_rom_sha256: [64]u8 = @splat('0');
++const candidate_test_recipe_json =
++    \\{"schema_version":1,"caller_pc":"0x008100","entry_pc":"008200","return_pc":"008104","loaded_rom_sha256":"0000000000000000000000000000000000000000000000000000000000000000"}
++;
++
++test "candidate recipe binds strict schema PCs ROM identity divisor and exact input bytes" {
++    const gpa = testing.allocator;
++    const loaded = try parseCandidateWindowRecipe(gpa, candidate_test_recipe_json, probe_test_rom_sha256, 2);
++    try testing.expectEqual(@as(u24, 0x008100), loaded.config.caller_pc);
++    try testing.expectEqual(@as(u24, 0x008200), loaded.config.entry_pc);
++    try testing.expectEqual(@as(u24, 0x008104), loaded.config.return_pc);
++    try testing.expectEqual(@as(u8, 2), loaded.config.divisor);
++    const recipe_sha = sha256Hex(candidate_test_recipe_json);
++    try testing.expectEqualSlices(u8, &recipe_sha, &loaded.recipe_sha256);
++    try testing.expectError(error.CandidateWindowRomMismatch, parseCandidateWindowRecipe(gpa, candidate_test_recipe_json, @splat('1'), 2));
++    try testing.expectError(error.ExperimentalAnchoredCpuSpeed, parseCandidateWindowRecipe(gpa, candidate_test_recipe_json, probe_test_rom_sha256, 3));
++    const upper = try std.mem.replaceOwned(u8, gpa, candidate_test_recipe_json, &probe_test_rom_sha256, "A" ** 64);
++    defer gpa.free(upper);
++    const normalized = try parseCandidateWindowRecipe(gpa, upper, @splat('a'), 1);
++    try testing.expectEqualStrings("a" ** 64, &normalized.loaded_rom_sha256);
++    const padded = try gpa.alloc(u8, candidate_recipe_max_bytes + 1);
++    defer gpa.free(padded);
++    @memcpy(padded[0..candidate_test_recipe_json.len], candidate_test_recipe_json);
++    @memset(padded[candidate_test_recipe_json.len..], ' ');
++    _ = try parseCandidateWindowRecipe(gpa, padded[0..candidate_recipe_max_bytes], probe_test_rom_sha256, 1);
++    try testing.expectError(error.CandidateWindowRecipeTooLarge, parseCandidateWindowRecipe(gpa, padded, probe_test_rom_sha256, 1));
++}
++
++test "candidate recipe rejects malformed fields ambiguous markers and unsafe return PCs" {
++    const gpa = testing.allocator;
++    const Case = struct { from: []const u8, to: []const u8, err: anyerror };
++    const cases = [_]Case{
++        .{ .from = "\"schema_version\":1", .to = "\"schema_version\":2", .err = error.UnsupportedCandidateWindowSchema },
++        .{ .from = "\"schema_version\":1", .to = "\"schema_version\":1.0", .err = error.InvalidCandidateWindowFieldType },
++        .{ .from = "\"schema_version\":1", .to = "\"schema_version\":1,\"divisor\":2", .err = error.UnknownCandidateWindowField },
++        .{ .from = "\"schema_version\":1", .to = "\"schema_version\":1,\"schema_version\":1", .err = error.DuplicateField },
++        .{ .from = "\"entry_pc\":\"008200\",", .to = "", .err = error.MissingCandidateWindowField },
++        .{ .from = "\"008200\"", .to = "33280", .err = error.InvalidCandidateWindowFieldType },
++        .{ .from = "008200", .to = "1000000", .err = error.InvalidCandidateWindowPc },
++        .{ .from = "008200", .to = "+8200", .err = error.InvalidCandidateWindowPc },
++        .{ .from = "008200", .to = "00_8200", .err = error.InvalidCandidateWindowPc },
++        .{ .from = "008200", .to = "0x", .err = error.InvalidCandidateWindowPc },
++        .{ .from = "008200", .to = "008100", .err = error.CandidateWindowAmbiguousPc },
++        .{ .from = "008200", .to = "008104", .err = error.CandidateWindowAmbiguousPc },
++        .{ .from = "008104", .to = "018104", .err = error.CandidateWindowReturnPc },
++        .{ .from = "008104", .to = "008103", .err = error.CandidateWindowReturnPc },
++        .{ .from = "0x008100", .to = "00fffc", .err = error.CandidateWindowReturnPc },
++        .{ .from = &probe_test_rom_sha256, .to = "0", .err = error.InvalidCandidateWindowRomHash },
++        .{ .from = &probe_test_rom_sha256, .to = "g" ** 64, .err = error.InvalidCandidateWindowRomHash },
++    };
++    for (cases) |case| {
++        const bytes = try std.mem.replaceOwned(u8, gpa, candidate_test_recipe_json, case.from, case.to);
++        defer gpa.free(bytes);
++        try testing.expectError(case.err, parseCandidateWindowRecipe(gpa, bytes, probe_test_rom_sha256, 2));
++    }
++    try testing.expectError(error.CandidateWindowRecipeMustBeObject, parseCandidateWindowRecipe(gpa, "[]", probe_test_rom_sha256, 1));
++    try testing.expectError(error.MissingCandidateWindowField, parseCandidateWindowRecipe(gpa, "{}", probe_test_rom_sha256, 1));
++}
+ 
+ test "probe recipe accepts only bounded ROM-bound version one configuration" {
+     const gpa = testing.allocator;
+@@ -1118,6 +1338,61 @@ test "anchored CPU initial-state JSON keeps legacy shape outside anchored mode"
+     }
+ }
+ 
++test "candidate timing JSON preserves legacy shape and distinguishes requested inside speed from initial baseline" {
++    const gpa = testing.allocator;
++    var evidence: CpuTimingEvidence = .{
++        .args = .{ .rom = "fixture.sfc", .experimental_anchored_cpu_speed = 2 },
++        .capture = .{
++            .initial_frame = 17, .initial_master_clock = 16, .initial_scanline = 0,
++            .initial_state_sha256 = @splat('0'), .pre_intervention_state_sha256 = @as([64]u8, @splat('0')),
++            .sample_limit = 1, .frames_run = 1,
++            .movie_entries_consumed = 1, .movie_input_complete = true, .movie_tail_complete = true,
++        },
++    };
++    for (0..2) |i| {
++        if (i == 1) evidence.args.experimental_candidate_window = "window.json";
++        const bytes = try std.fmt.allocPrint(gpa, "{f}", .{std.json.fmt(evidence, .{})});
++        defer gpa.free(bytes);
++        const parsed = try std.json.parseFromSlice(std.json.Value, gpa, bytes, .{});
++        defer parsed.deinit();
++        const object = parsed.value.object;
++        try testing.expectEqual(@as(usize, 20) + i * 5, object.count());
++        try testing.expectEqual(@as(i64, 2), object.get("speed_multiplier").?.integer);
++        try testing.expectEqual(@as(i64, 1), object.get("actual_speed_multiplier").?.integer);
++        try testing.expectEqual(i == 1, object.contains("requested_mode"));
++        if (i == 1) {
++            try testing.expectEqualStrings("candidate_window", object.get("requested_mode").?.string);
++            try testing.expectEqual(@as(i64, 2), object.get("requested_inside_divisor").?.integer);
++            try testing.expectEqual(@as(i64, 1), object.get("outside_divisor").?.integer);
++            try testing.expectEqual(@as(i64, 1), object.get("initial_bus_divisor").?.integer);
++        }
++    }
++    const loaded = try parseCandidateWindowRecipe(gpa, candidate_test_recipe_json, probe_test_rom_sha256, 2);
++    const controller = try gpa.create(core.candidate_timing.Controller);
++    defer gpa.destroy(controller);
++    controller.* = try core.candidate_timing.Controller.init(loaded.config);
++    controller.finish();
++    const base = .{ .schema_version = @as(u32, 1) };
++    const extended: CandidateReportEvidence(@TypeOf(base)) = .{
++        .base = base,
++        .candidate = .{ .loaded = &loaded, .controller = controller, .end_divisor_remainder = 1 },
++    };
++    const bytes = try std.fmt.allocPrint(gpa, "{f}", .{std.json.fmt(extended, .{})});
++    defer gpa.free(bytes);
++    const parsed = try std.json.parseFromSlice(std.json.Value, gpa, bytes, .{});
++    defer parsed.deinit();
++    try testing.expectEqual(@as(usize, 2), parsed.value.object.count());
++    const candidate = parsed.value.object.get("candidate_timing_experiment").?.object;
++    try testing.expectEqual(@as(i64, 2), candidate.get("requested_inside_divisor").?.integer);
++    try testing.expectEqual(@as(i64, 1), candidate.get("outside_divisor").?.integer);
++    try testing.expectEqual(@as(i64, 1), candidate.get("end_divisor_remainder").?.integer);
++    try testing.expectEqual(@as(i64, 0), candidate.get("record_count").?.integer);
++    try testing.expectEqual(@as(usize, 0), candidate.get("records").?.array.items.len);
++    try testing.expect(candidate.get("failure").? == .null);
++    try testing.expect(candidate.contains("unobserved_prefix"));
++    try testing.expectEqualStrings(&loaded.recipe_sha256, candidate.get("input_recipe_sha256").?.string);
++}
++
+ fn probeTestSnapshot(clock: u64, cpu: u64, gdma: u64, hdma: u64) core.work_probe.Snapshot {
+     return .{ .frame = 1, .master_clock = clock, .cpu_master_cycles = cpu, .gdma_master_cycles = gdma, .hdma_master_cycles = hdma };
+ }
+@@ -1292,7 +1567,9 @@ fn applyAnchoredCpuTiming(gpa: std.mem.Allocator, con: *core.ProfilingConsole, a
+     const pre_intervention_sha256 = sha256Hex(state[0..con.saveState(state)]);
+     if (!std.mem.eql(u8, &pre_intervention_sha256, expected))
+         return error.ExperimentalAnchoredCpuStateMismatch;
+-    con.bus.overclock = speed;
++    // Candidate mode keeps the serialized machine at the verified 1x
++    // baseline; the separate controller selects the per-step divisor.
++    con.bus.overclock = if (args.experimental_candidate_window != null) 1 else speed;
+     con.bus.oc_acc = 0;
+     return pre_intervention_sha256;
+ }
+@@ -1310,6 +1587,7 @@ fn writeBottleneckReport(
+     samples: []const profile.FrameSample,
+     capture: CaptureMetadata,
+     work_probe_config: ?*const LoadedWorkProbe,
++    candidate_config: ?*const LoadedCandidateWindow,
+ ) !void {
+     const frames = try gpa.alloc(EvidenceFrame, samples.len);
+     defer gpa.free(frames);
+@@ -1429,8 +1707,6 @@ fn writeBottleneckReport(
+         "movie_safety_budget_exhausted"
+     else
+         "default_frame_cap";
+-    const experiment_speed: ?u8 = if (args.experimental_anchored_cpu_speed != null) args.experimental_anchored_cpu_speed else args.experimental_cpu_speed;
+-    const pre_intervention_sha256: ?[]const u8 = if (capture.pre_intervention_state_sha256) |*hash| hash else null;
+     const report = .{
+         .schema = "yamabuki.bottleneck-evidence",
+         .schema_version = evidence_schema_version,
+@@ -1439,32 +1715,11 @@ fn writeBottleneckReport(
+             .upstream_base_sha = evidence_source_base_sha,
+             .phase1_base_sha = evidence_phase1_base_sha,
+             .phase2a_base_sha = evidence_phase2a_base_sha,
+-            .collector_revision = if (args.experimental_anchored_cpu_speed != null) @as([]const u8, "anchored-cpu-counterfactual-experimental-uncommitted") else "cpu-only-counterfactual-phase2b-experimental-uncommitted",
++            .collector_revision = if (args.experimental_candidate_window != null) @as([]const u8, "candidate-window-counterfactual-experimental-uncommitted") else if (args.experimental_anchored_cpu_speed != null) @as([]const u8, "anchored-cpu-counterfactual-experimental-uncommitted") else "cpu-only-counterfactual-phase2b-experimental-uncommitted",
+             .exact_modified_tree_revision = @as(?[]const u8, null),
+             .modified_from_upstream = true,
+         },
+-        .cpu_timing_experiment = .{
+-            .requested = experiment_speed != null,
+-            .speed_multiplier = experiment_speed,
+-            .actual_speed_multiplier = if (experiment_speed != null) @as(?u8, capture.initial_cpu_divisor) else null,
+-            .phase = if (args.experimental_anchored_cpu_speed != null) @as(?[]const u8, "after_verified_movie_anchor") else if (args.experimental_cpu_speed != null) @as(?[]const u8, "power_on") else null,
+-            .expected_pre_intervention_state_sha256 = args.experimental_anchor_state_sha256,
+-            .pre_intervention_state_sha256 = pre_intervention_sha256,
+-            .effective_state_sha256 = if (experiment_speed != null) @as(?[]const u8, &capture.initial_state_sha256) else null,
+-            .constant_movie_inputs_required = args.experimental_anchored_cpu_speed != null,
+-            .source_base_sha = evidence_phase2a_base_sha,
+-            .model = "modeled S-CPU-owned instruction/internal+bus timing intervention",
+-            .cpu_memory_access_waits_scaled = experiment_speed == 2,
+-            .gdma_hdma_bus_access_timing_scaled = false,
+-            .gdma_hdma_fixed_costs_scaled = false,
+-            .nominal_ppu_apu_scheduler_timing_scaled = false,
+-            .cartridge_chip_timing_scaled = false,
+-            .applied_at = if (args.experimental_anchored_cpu_speed != null) @as(?[]const u8, "after movie-anchor load, identity/baseline/clock checks and expected effective-state SHA verification; before input feed and capture") else if (args.experimental_cpu_speed != null) @as(?[]const u8, "after power-on console initialization, before initial-state hash and capture") else null,
+-            .initial_divisor_remainder = if (experiment_speed != null) @as(?u32, 0) else null,
+-            .scope = "CPU-owned memory-access waits also scale; this is neither hardware overclock nor an SA-1 proxy. External events may be observed at different instruction boundaries.",
+-            .apu_dma_restriction = "Experimental captures reject DMA/HDMA accesses to APU ports; inherited APU clock rewind behavior is outside this model's verified scope.",
+-            .interpretation = "A single report cannot establish a CPU timing response; probe and configured deadline semantics remain unvalidated.",
+-        },
++        .cpu_timing_experiment = CpuTimingEvidence{ .args = args, .capture = capture },
+         .rom = .{
+             .sha256 = @as([]const u8, &rom_sha256),
+             .sha256_scope = "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+@@ -1553,7 +1808,17 @@ fn writeBottleneckReport(
+         },
+         .frames = frames,
+     };
+-    try out.print("{f}\n", .{std.json.fmt(report, .{})});
++    if (candidate_config) |config| {
++        const extended: CandidateReportEvidence(@TypeOf(report)) = .{
++            .base = report,
++            .candidate = .{
++                .loaded = config,
++                .controller = con.candidate_timing.?,
++                .end_divisor_remainder = con.bus.oc_acc,
++            },
++        };
++        try out.print("{f}\n", .{std.json.fmt(extended, .{})});
++    } else try out.print("{f}\n", .{std.json.fmt(report, .{})});
+     try out.flush();
+ }
+ 
+@@ -1727,6 +1992,22 @@ test "anchored CPU state guards precede mutation and loaded 1x preserves seriali
+     _ = con.saveState(effective);
+     try testing.expectEqualSlices(u8, anchor, effective);
+     args.experimental_anchored_cpu_speed = 2;
++    args.experimental_candidate_window = "window.json";
++    const window_pre = try applyAnchoredCpuTiming(gpa, con, args, movie);
++    try testing.expectEqualSlices(u8, &expected, &window_pre);
++    try testing.expectEqual(@as(u8, 1), con.bus.overclock);
++    try testing.expectEqual(@as(u32, 0), con.bus.oc_acc);
++    const window_config = try parseCandidateWindowRecipe(gpa, candidate_test_recipe_json, probe_test_rom_sha256, 2);
++    const controller = try gpa.create(core.candidate_timing.Controller);
++    defer gpa.destroy(controller);
++    controller.* = try core.candidate_timing.Controller.init(window_config.config);
++    con.candidate_timing = controller;
++    _ = con.saveState(effective);
++    try testing.expectEqualSlices(u8, anchor, effective);
++    const window_initial_sha = sha256Hex(effective);
++    try testing.expectEqualSlices(u8, &expected, &window_initial_sha);
++    con.candidate_timing = null;
++    args.experimental_candidate_window = null;
+     _ = try applyAnchoredCpuTiming(gpa, con, args, movie);
+     try testing.expectEqual(@as(u8, 2), con.bus.overclock);
+     try testing.expectEqual(@as(u32, 0), con.bus.oc_acc);
+@@ -1807,6 +2088,33 @@ pub fn runReport(
+         initial_state_sha256 = sha256Hex(state[0..con.saveState(state)]);
+     }
+ 
++    // Attach only after the anchored state passed every guard and its 1x
++    // identity was captured. This controller has whole-run lifetime and is
++    // deliberately independent of the profiler's skipped-frame epoch reset.
++    var candidate_config: ?LoadedCandidateWindow = null;
++    var candidate_controller: ?*core.candidate_timing.Controller = null;
++    defer if (candidate_controller) |controller| {
++        con.candidate_timing = null;
++        gpa.destroy(controller);
++    };
++    if (args.experimental_candidate_window) |path| {
++        const bytes = std.Io.Dir.cwd().readFileAlloc(io, path, gpa, .limited(candidate_recipe_max_bytes)) catch |err| {
++            try out.print("error: cannot read --experimental-candidate-window recipe '{s}' (maximum 16 KiB): {s}\n", .{ path, @errorName(err) });
++            try out.flush();
++            return err;
++        };
++        defer gpa.free(bytes);
++        candidate_config = parseCandidateWindowRecipe(gpa, bytes, sha256Hex(con.cart.rom), args.experimental_anchored_cpu_speed.?) catch |err| {
++            try out.print("error: invalid --experimental-candidate-window recipe '{s}': {s}\n", .{ path, @errorName(err) });
++            try out.flush();
++            return err;
++        };
++        const controller = try gpa.create(core.candidate_timing.Controller);
++        candidate_controller = controller;
++        controller.* = try core.candidate_timing.Controller.init(candidate_config.?.config);
++        con.candidate_timing = controller;
++    }
++
+     // The observer is diagnostic-only and attached only after all machine
+     // loading and frame-boundary checks. Warm-up starts its epoch inside the
+     // same Console boundary reset used by the physical profiler.
+@@ -1861,6 +2169,11 @@ pub fn runReport(
+     var movie_end: ?u64 = movieEnd(mov, feed.done(), frames_run);
+     while (captureContinues(frames_run, run_limit, movie_end)) {
+         con.runFrame();
++        if (candidate_controller) |controller| if (controller.failure) |failure| {
++            try out.print("error: candidate CPU timing controller rejected capture: {s}; no evidence JSON is emitted\n", .{@tagName(failure)});
++            try out.flush();
++            return error.CandidateWindowCaptureRejected;
++        };
+         if ((args.experimental_cpu_speed != null or args.experimental_anchored_cpu_speed != null) and con.bus.dma_apu_touched) {
+             try out.print("error: experimental CPU timing encountered unsupported APU-port DMA/HDMA; inherited APU clock rewind behavior is unvalidated, so no evidence JSON is emitted\n", .{});
+             try out.flush();
+@@ -1879,6 +2192,14 @@ pub fn runReport(
+         feed.step(con, @intCast(frames_run));
+         if (movie_end == null) movie_end = movieEnd(mov, feed.done(), frames_run);
+     }
++    if (candidate_controller) |controller| {
++        controller.finish();
++        if (controller.failure) |failure| {
++            try out.print("error: candidate CPU timing controller rejected final capture: {s}; no evidence JSON is emitted\n", .{@tagName(failure)});
++            try out.flush();
++            return error.CandidateWindowCaptureRejected;
++        }
++    }
+ 
+     if (args.call_graph_out) |path| {
+         var seeds: std.array_list.Managed(u24) = .init(gpa);
+@@ -1968,7 +2289,7 @@ pub fn runReport(
+             .movie_entries_consumed = if (mov) |m| @min(feed.cursor, m.frames.len) else 0,
+             .movie_input_complete = mov != null and feed.done(),
+             .movie_tail_complete = if (movie_end) |end| frames_run >= end else false,
+-        }, if (work_probe_config) |*config| config else null);
++        }, if (work_probe_config) |*config| config else null, if (candidate_config) |*config| config else null);
+         return;
+     }
+ 
+diff --git a/src/frontends/headless/main.zig b/src/frontends/headless/main.zig
+index d687152e605b75bb398a9684f06d9e9f7e97d9bb..c49831de290ae4f1c301cf1cffac065977e52350 100644
+--- a/src/frontends/headless/main.zig
++++ b/src/frontends/headless/main.zig
+@@ -247,6 +247,10 @@ pub fn run(init: std.process.Init) !void {
+             try out.print("error: --experimental-anchored-cpu-speed requires explicit --frames >=1 with --skip + --frames <=120\n", .{});
+         } else if (e == error.ExperimentalAnchoredCpuConflict) {
+             try out.print("error: --experimental-anchored-cpu-speed requires one anchored constant-input --movie, fast core and automatic region; power-on experiment/state/SRM/patch/auto-fastrom and other diagnostic modifiers are unsupported\n", .{});
++        } else if (e == error.ExperimentalCandidateWindowNeedsAnchoredMode) {
++            try out.print("error: --experimental-candidate-window requires the bounded --experimental-anchored-cpu-speed mode; its divisor applies only inside the configured native JSL-root window\n", .{});
++        } else if (e == error.DuplicateExperimentalCandidateWindow) {
++            try out.print("error: provide at most one --experimental-candidate-window recipe\n", .{});
+         } else if (e == error.BottleneckReportConflict) {
+             try out.print("error: --bottleneck-report supports capture settings only: --frames/--skip, one --movie, --state/--srm, patch settings, --auto-fastrom, --usage-map, --work-probe and the bounded experimental CPU modes\n", .{});
+         }
+@@ -263,6 +267,7 @@ pub fn run(init: std.process.Init) !void {
+             \\       yamabuki-headless <plain.sfc> --bottleneck-report --work-probe recipe.json
+             \\                         --experimental-anchored-cpu-speed 1|2 --movie constant.ymv
+             \\                         --experimental-anchor-state-sha256 HEX64 --skip 1 --frames 119
++            \\                         [--experimental-candidate-window window.json]
+             \\       yamabuki-headless <rom.sfc> --gen-fastrom-patch [--out p.bps] [--frames N]
+             \\       yamabuki-headless <rom.sfc> --gen-sa1-patch [--whole-game] [--out p.bps] [--frames N]
+             \\
+@@ -326,6 +331,12 @@ pub fn run(init: std.process.Init) !void {
+             \\  --experimental-anchored-cpu-speed 1|2  apply that model after verified movie-anchor loading;
+             \\                requires --experimental-anchor-state-sha256 HEX64 of the effective baseline state,
+             \\                constant per-frame inputs, exactly skip+frames movie entries, and total <=120
++            \\  --experimental-candidate-window f  optional schema-1 ROM-bound native JSL-root recipe;
++            \\                requires anchored mode; its requested divisor applies only inside that window
++            \\                outside CPU and interrupts dispatched after arming stay 1x; peripherals stay fixed
++            \\                a candidate root inside an already-running outer interrupt remains eligible
++            \\                recipe fields: schema_version, caller_pc, entry_pc, return_pc, loaded_rom_sha256
++            \\                hex24 PCs; return_pc must be caller_pc+4; recipe maximum 16 KiB; not an SA-1 model
+             \\  --skip N      frames to run before profiling starts (default 300 — boot is not gameplay)
+             \\  --hot         also list the loops the frame is spent in, and how each was classified
+             \\  --routines    which routines cost the frame (self/inclusive cycles per call site), and
+diff --git a/tools/check_candidate_clock_comparison.py b/tools/check_candidate_clock_comparison.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0b011bf907fc73eb552a0241cc2d97e757d9d4d3
+--- /dev/null
++++ b/tools/check_candidate_clock_comparison.py
+@@ -0,0 +1,314 @@
++#!/usr/bin/env python3
++"""Offline A1/B2/A1 candidate-window comparison; no emulator or private-input staging.
++
++Reports and successful guard observations are bounded to 8 MiB each. Counters
++must implement the explicitly supported contiguous modulo-u16 +1 protocol.
++The optional reference is the earlier anchored global-1x report, not global 2x.
++SPDX-License-Identifier: GPL-3.0-only
++"""
++import argparse
++import copy
++import json
++from pathlib import Path
++import sys
++
++import check_guard_trace as guard
++import check_candidate_partition as partition
++import check_anchored_cpu_counterfactual as anchored
++
++LIMIT = partition.LIMIT
++LABELS = ('A1', 'B2', 'A1_repeat')
++require, integer, fields = guard.require, guard.integer, guard.fields
++same = partition.same
++CYCLES = ('candidate_cpu_master_cycles', 'interrupt_cpu_master_cycles',
++          'candidate_dma_master_cycles', 'interrupt_dma_master_cycles', 'unattributed_master_cycles')
++COUNTERS = ('observed_steps', 'caller_hits', 'validated_calls', 'entries', 'completed_calls',
++            'partial_calls', 'unarmed_entry_hits', 'candidate_steps', 'interrupt_steps',
++            'interrupt_dispatches', 'matched_interrupt_returns', 'failures', 'peak_depth')
++STEPS = ('candidate_steps', 'interrupt_steps', 'interrupt_dispatches', 'matched_interrupt_returns')
++PCS = ('caller_pc', 'entry_pc', 'return_pc')
++LOCAL_MODEL = 'modeled candidate-window S-CPU-owned instruction/internal+bus timing intervention'
++
++
++def validate_controller(report, speed, envelope):
++    exp = fields(report['candidate_timing_experiment'], ('schema_version', 'config',
++        'controller_config', 'input_recipe_sha256', 'requested_inside_divisor', 'outside_divisor',
++        'initial_divisor_remainder', 'end_divisor_remainder', 'failure', 'counters',
++        'unobserved_prefix', 'record_count', 'records'), 'candidate_fields')
++    integer(exp['schema_version'], 'candidate_version', 1, 1)
++    for key, expected in (('requested_inside_divisor', speed), ('outside_divisor', 1),
++                          ('initial_divisor_remainder', 0)):
++        integer(exp[key], 'candidate_' + key, expected, expected)
++    integer(exp['end_divisor_remainder'], 'candidate_end_remainder', 0, speed - 1)
++    require(exp['failure'] is None, 'candidate_window_failure')
++    guard.digest(exp['input_recipe_sha256'], 'candidate_recipe_sha256')
++    config = fields(exp['config'], ('schema_version', *PCS, 'loaded_rom_sha256'), 'candidate_config', exact=True)
++    integer(config['schema_version'], 'candidate_config_version', 1, 1)
++    for key in PCS:
++        integer(config[key], 'candidate_pc', 0, 0xffffff)
++    require(config['loaded_rom_sha256'] == report['rom']['sha256'], 'candidate_rom_binding')
++    require((config['caller_pc'] & 65535) <= 0xfffb and config['return_pc'] == config['caller_pc'] + 4
++            and config['entry_pc'] not in (config['caller_pc'], config['return_pc']), 'candidate_pc_relation')
++    require(same(exp['controller_config'], {**{k: config[k] for k in PCS}, 'divisor': speed}), 'candidate_controller_config')
++    counters = fields(exp['counters'], COUNTERS, 'candidate_counters', exact=True)
++    for value in counters.values():
++        integer(value, 'candidate_counter_integer')
++    records = exp['records']
++    require(type(records) is list and 1 <= len(records) <= 128, 'candidate_record_bounds')
++    integer(exp['record_count'], 'candidate_record_count', len(records), len(records))
++    previous = report['initial_state']['master_clock']
++    for index, row in enumerate(records):
++        fields(row, ('call_index', *PCS, 'caller_sp', 'entry_sp', 'requested_divisor', 'arm_clock',
++            'begin_clock', 'end_clock', 'observed_through_clock', *CYCLES, *STEPS, 'descendant_calls',
++            'peak_depth', 'complete', 'partial_reason', 'failure', 'phase_at_end', 'depth_at_end',
++            'interrupt_depth_at_end'), 'candidate_record_fields', exact=True)
++        integer(row['call_index'], 'candidate_call_index', index + 1, index + 1)
++        require(all(same(row[k], config[k]) for k in PCS), 'candidate_record_pc')
++        integer(row['requested_divisor'], 'candidate_record_divisor', speed, speed)
++        for key in (*CYCLES, *STEPS, 'descendant_calls'):
++            integer(row[key], 'candidate_record_integer')
++        for key in ('caller_sp', 'entry_sp'):
++            integer(row[key], 'candidate_stack', 0, 65535)
++        require(row['entry_sp'] == (row['caller_sp'] - 3) % 65536, 'candidate_entry_stack')
++        arm = integer(row['arm_clock'], 'candidate_arm_clock', previous, envelope)
++        through = integer(row['observed_through_clock'], 'candidate_through_clock', arm, envelope)
++        require(sum(row[k] for k in CYCLES) == through - arm, 'candidate_record_accounting')
++        if row['begin_clock'] is not None:
++            integer(row['begin_clock'], 'candidate_begin_clock', arm, through)
++        require(type(row['complete']) is bool and row['failure'] is None, 'candidate_record_failure')
++        peak = integer(row['peak_depth'], 'candidate_peak_depth', 1, 32)
++        depth = integer(row['depth_at_end'], 'candidate_depth', 0, peak)
++        interrupts = integer(row['interrupt_depth_at_end'], 'candidate_interrupt_depth', 0, max(0, depth - 1))
++        require(row['interrupt_dispatches'] - row['matched_interrupt_returns'] == interrupts
++                and row['interrupt_steps'] >= row['interrupt_dispatches'] + row['matched_interrupt_returns'],
++                'candidate_interrupt_accounting')
++        require((row['begin_clock'] is not None) == (row['candidate_steps'] > 0), 'candidate_entry_steps')
++        if row['complete']:
++            integer(row['end_clock'], 'candidate_end_clock', arm + 1, through)
++            require(row['end_clock'] == through and row['begin_clock'] is not None
++                    and row['partial_reason'] is None and row['phase_at_end'] == 'idle'
++                    and depth == interrupts == 0, 'candidate_invalid_completion')
++        else:
++            reason = 'capture_ended_interrupt' if interrupts else 'capture_ended_armed' if row['begin_clock'] is None else 'capture_ended_active'
++            require(index == len(records) - 1 and row['end_clock'] is None and depth >= 1
++                    and row['partial_reason'] == reason
++                    and row['phase_at_end'] == ('armed' if row['begin_clock'] is None else 'active'), 'candidate_invalid_partial')
++        previous = through
++    expected = {'caller_hits': len(records), 'validated_calls': len(records), 'failures': 0,
++        'entries': sum(r['begin_clock'] is not None for r in records),
++        'completed_calls': sum(r['complete'] for r in records),
++        'partial_calls': sum(not r['complete'] for r in records),
++        'peak_depth': max(r['peak_depth'] for r in records),
++        **{k: sum(r[k] for r in records) for k in STEPS}}
++    require(all(counters[k] == value for k, value in expected.items()), 'candidate_counter_totals')
++    require(counters['completed_calls'] > 0 and counters['observed_steps'] >= len(records)
++            + counters['candidate_steps'] + counters['interrupt_steps'] + counters['unarmed_entry_hits'], 'candidate_observed_steps')
++    prefix = fields(exp['unobserved_prefix'], ('begin_pc', 'begin_clock', 'end_clock', 'steps',
++        'entry_hits', 'coverage_claimed'), 'candidate_prefix', exact=True)
++    integer(prefix['begin_pc'], 'candidate_prefix_pc', 0, 0xffffff)
++    integer(prefix['begin_clock'], 'candidate_prefix_clock', report['initial_state']['master_clock'], records[0]['arm_clock'])
++    require(prefix['end_clock'] == records[0]['arm_clock'] and prefix['coverage_claimed'] is False, 'candidate_prefix_boundary')
++    integer(prefix['steps'], 'candidate_prefix_steps', 1, counters['observed_steps'])
++    integer(prefix['entry_hits'], 'candidate_prefix_entries', 0, min(prefix['steps'], counters['unarmed_entry_hits']))
++    return exp
++
++
++def validate_run(raw, observed_raw, speed):
++    report, _, observed, address, writers = partition.parse_inputs(raw, raw, observed_raw)
++    rows = partition.validate_guard_rows(observed, report, address, writers)
++    exp, initial, capture, movie, settings = (report[k] for k in ('cpu_timing_experiment', 'initial_state', 'capture', 'movie', 'settings'))
++    state = guard.digest(initial['serialized_machine_sha256'], 'initial_state_sha256')
++    require(initial['source'] == 'movie_anchor' and initial['explicit_state_requested'] is False
++            and initial['explicit_srm_requested'] is False and initial['scanline'] == 0, 'initial_state_origin')
++    integer(initial['scanline'], 'initial_scanline', 0, 0)
++    integer(initial['emulated_frame_index'], 'initial_frame')
++    require(initial['pre_intervention_serialized_machine_sha256'] == state
++            == exp['expected_pre_intervention_state_sha256'] == exp['pre_intervention_state_sha256']
++            == exp['effective_state_sha256'], 'candidate_initial_state_identity')
++    require(exp['requested'] is True and exp['requested_mode'] == 'candidate_window'
++            and exp['model'] == LOCAL_MODEL and exp['phase'] == 'after_verified_movie_anchor'
++            and exp['constant_movie_inputs_required'] is True, 'candidate_model')
++    source = fields(report['source'], ('collector_revision', 'phase2a_base_sha'), 'source_revision_fields')
++    require(source['collector_revision'] == 'candidate-window-counterfactual-experimental-uncommitted'
++            and source['phase2a_base_sha'] == exp['source_base_sha']
++            and type(source['phase2a_base_sha']) is str and len(source['phase2a_base_sha']) == 40
++            and all(ch in '0123456789abcdef' for ch in source['phase2a_base_sha']), 'source_model_identity')
++    for key, value in (('speed_multiplier', speed), ('requested_inside_divisor', speed),
++        ('actual_speed_multiplier', 1), ('initial_bus_divisor', 1), ('outside_divisor', 1), ('initial_divisor_remainder', 0)):
++        integer(exp[key], 'candidate_cpu_' + key, value, value)
++    require(exp['cpu_memory_access_waits_scaled'] is (speed == 2), 'candidate_memory_timing')
++    require(all(exp[k] is False for k in ('gdma_hdma_bus_access_timing_scaled', 'gdma_hdma_fixed_costs_scaled',
++        'nominal_ppu_apu_scheduler_timing_scaled', 'cartridge_chip_timing_scaled')), 'candidate_peripheral_timing')
++    require(settings['cpu_overclock_divisor'] == 1 and settings['core'] == 'fast'
++            and settings['rendering'] == 'enabled' and report['rom']['chip'] == 'none', 'candidate_baseline_settings')
++    integer(settings['cpu_overclock_divisor'], 'candidate_bus_divisor', 1, 1)
++    require(settings['region'] in ('ntsc', 'pal'), 'nominal_region')
++    hz, cycles, tag = (21477272, 262 * 1364, 0) if settings['region'] == 'ntsc' else (21281370, 312 * 1364, 1)
++    require(settings['master_clock_hz'] == hz and settings['nominal_full_frame_master_cycles'] == cycles
++            and movie['region_tag'] == tag and movie['rom_crc32'] == report['rom']['crc32'], 'nominal_timing_or_movie_identity')
++    require(all(settings[k] is False for k in ('patch_requested', 'auto_patch_requested', 'auto_fastrom_requested', 'auto_fastrom_enabled')), 'candidate_patching')
++    guard.digest(movie['normalized_ymv_sha256'], 'movie_sha256')
++    for key, value in (('entries', 120), ('entries_consumed', 120), ('tail_frames', 0), ('lap_cell', 0), ('core_accuracy_tag', 0)):
++        integer(movie[key], 'movie_' + key, value, value)
++    require(movie['input_kind'] == 'per_frame' and movie['anchor_present'] is True
++            and movie['input_complete'] is True and movie['tail_complete'] is True
++            and movie['start_save_sidecar_sha256'] is None and movie['synchronization'] == 'sync_unverified', 'movie_bounds')
++    for key, value in (('skip_frames_requested', 1), ('sample_frame_cap', 119), ('sampled_intervals', 119), ('run_frames_completed', 120)):
++        integer(capture[key], 'capture_' + key, value, value)
++    require(all(capture[k] is True for k in ('frame_cap_explicit', 'sample_frame_cap_reached', 'skip_completed'))
++            and capture['stop_reason'] == 'movie_eof_and_tail', 'capture_bounds')
++    require(capture['sample_first_emulated_frame'] == initial['emulated_frame_index'] + 1
++            and capture['sample_last_emulated_frame'] == initial['emulated_frame_index'] + 119, 'capture_frame_origin')
++    anchored.frame_accounting_valid(report)
++    probe = report['work_probes']
++    require(probe['effective_config']['result_bytes'] == 160, 'configured_projection_requires_160_bytes')
++    seen, previous = set(), None
++    for job in probe['jobs']:
++        deadline = job['configured_next_vblank_deadline']
++        first_after = next((f for f in report['frames']
++            if f['interval_end_master_clock'] > job['start']['master_clock']), None)
++        if deadline is None:
++            require(first_after is None, 'missing_observed_deadline')
++        else:
++            require(first_after is not None and deadline['frame'] == first_after['emulated_frame_index'],
++                    'deadline_not_next_vblank')
++            require(first_after['interval_start_master_clock'] < deadline['scheduled_master_clock']
++                    <= deadline['observed_master_clock'] == first_after['interval_end_master_clock'],
++                    'deadline_observed_clock')
++        sequence = job['sequence_at_start']
++        require(sequence not in seen and (previous is None or sequence == previous), 'unsupported_noncontiguous_u16_protocol')
++        seen.add(sequence)
++        if job['end'] is not None:
++            require(job['sequence_at_end'] == (sequence + 1) % 65536, 'unsupported_nonunit_u16_protocol')
++            previous = job['sequence_at_end']
++    controller = validate_controller(report, speed, observed['source_binding']['declared_time_envelope']['end_master_clock_inclusive'])
++    return report, rows, observed, controller
++
++
++def compare_reference(baseline, reference):
++    require('candidate_timing_experiment' not in reference, 'reference_is_candidate_report')
++    exp = reference['cpu_timing_experiment']
++    require(exp['requested'] is True and exp['model'] == anchored.MODEL
++            and exp['speed_multiplier'] == exp['actual_speed_multiplier'] == 1
++            and reference['source']['collector_revision'] == anchored.COLLECTOR, 'reference_requires_anchored_global_1x')
++    copies = [copy.deepcopy(r) for r in (baseline, reference)]
++    copies[0].pop('candidate_timing_experiment')
++    for key in ('requested_mode', 'requested_inside_divisor', 'outside_divisor', 'initial_bus_divisor', 'actual_speed_multiplier_scope'):
++        copies[0]['cpu_timing_experiment'].pop(key)
++    for report in copies:
++        report['source'].pop('collector_revision')
++        for key in ('model', 'applied_at', 'scope'):
++            report['cpu_timing_experiment'].pop(key)
++    require(same(*copies), 'reference_physical_or_shared_metadata_mismatch')
++    return {'physical_and_shared_metadata_equal': True, 'reference_mode': 'anchored_global_1x',
++        'ignored_fields': ['candidate_timing_experiment', 'source.collector_revision',
++            'cpu_timing_experiment candidate-only mode/divisor/scope fields', 'cpu_timing_experiment.model/applied_at/scope'],
++        'interpretation': 'All remaining fields, including complete frames, work probes, state, movie and settings, compare exactly.'}
++
++
++def evaluate(a1, b2, a1_repeat, guard_a1, guard_b2, guard_a1_repeat, ordinary_reference=None):
++    result = {'schema': 'yamabuki.candidate-clock-comparison', 'schema_version': 1,
++        'status': 'rejected', 'failed_conditions': [], 'inputs': {}, 'causal_bottleneck': 'unknown',
++        'sa1_potential': 'unknown', 'whole_game_equivalence': 'unknown',
++        'analysis_kind': 'candidate_only_modeled_timing_response',
++        'limitations': ['Only configured 160-byte WRAM hashes are compared; equal hashes do not establish whole-game equivalence.',
++            'Guard writer meanings are caller supplied. Plain logs do not prove completeness or same-run provenance.',
++            'Movie constancy and source labels are reported runtime checks, not independently authenticated from these JSON inputs.',
++            'Controller records include skipped frames and explicit partials. Common outer jobs alone enter paired totals.',
++            'No heuristic high/low threshold, CPU-cause verdict, or SA-1 performance prediction is used.']}
++    try:
++        raw_reports, raw_guards = (a1, b2, a1_repeat), (guard_a1, guard_b2, guard_a1_repeat)
++        inputs = list(zip(LABELS, raw_reports)) + list(zip(('guard_' + k for k in LABELS), raw_guards))
++        if ordinary_reference is not None:
++            inputs.append(('ordinary_reference', ordinary_reference))
++        for label, data in inputs:
++            require(type(data) is bytes and 0 < len(data) <= LIMIT, 'input_size_limit')
++            partition.canonical(guard.parse_json(data))
++            result['inputs'][label] = {'sha256': guard.sha(data), 'size_bytes': len(data)}
++        require(a1 == a1_repeat, 'baseline_raw_bytes_differ')
++        runs = [validate_run(raw, obs, speed) for raw, obs, speed in zip(raw_reports, raw_guards, (1, 2, 1))]
++        reports = [r[0] for r in runs]
++        a, b, _ = reports
++        for key in ('rom', 'initial_state', 'settings', 'source', 'movie', 'measurement_semantics'):
++            require(all(same(a[key], r[key]) for r in reports), key + '_mismatch')
++        for key in ('effective_config', 'recipe_sha256'):
++            require(all(same(a['work_probes'][key], r['work_probes'][key]) for r in reports), 'work_probe_' + key + '_mismatch')
++        for key in ('config', 'input_recipe_sha256'):
++            require(all(same(runs[0][3][key], r[3][key]) for r in runs), 'candidate_' + key + '_mismatch')
++        varying = ('speed_multiplier', 'requested_inside_divisor', 'cpu_memory_access_waits_scaled')
++        require(all(same({k: v for k, v in a['cpu_timing_experiment'].items() if k not in varying},
++            {k: v for k, v in r['cpu_timing_experiment'].items() if k not in varying}) for r in reports), 'candidate_shared_model_metadata_mismatch')
++        for key in ('writers', 'guard_bus_address', 'watch_pc_observation_boundary', 'probe_pc_observation_boundary'):
++            require(all(same(runs[0][2]['source_binding'][key], r[2]['source_binding'][key]) for r in runs), 'guard_' + key + '_mismatch')
++        require(same(runs[0][1], runs[2][1]) and same(runs[0][2]['outside_job_events'], runs[2][2]['outside_job_events']), 'baseline_guard_observations_differ')
++        complete = [[j for j in r['work_probes']['jobs'] if j['end'] is not None] for r in reports]
++        common, by_a, by_b, alignment = anchored.align_jobs(complete[0], complete[1])
++        require(common, 'no_common_complete_sequence')
++        require(common == [j['sequence_at_start'] for j in complete[1] if j['sequence_at_start'] in by_a], 'common_sequence_order_mismatch')
++        require(all(by_a[k]['result_sha256'] == by_b[k]['result_sha256'] for k in common), 'configured_projection_mismatch')
++        pairs = [{'sequence_at_start': k, 'sequence_at_end': by_a[k]['sequence_at_end'],
++            'result_sha256': by_a[k]['result_sha256'], **{label: {'job': job,
++                'guard': runs[i][1][job['index']],
++                'actual_busy_count': runs[i][1][job['index']]['actual_busy_count']}
++                for i, (label, job) in enumerate((('A1', by_a[k]), ('B2', by_b[k])))}} for k in common]
++        summary = {label: {'common_complete_jobs': len(common),
++            'busy_jobs': sum(p[label]['actual_busy_count'] > 0 for p in pairs),
++            'busy_events': sum(p[label]['actual_busy_count'] for p in pairs),
++            'deadline_counts': {status: sum(p[label]['job']['completion_vs_configured_deadline'] == status for p in pairs)
++                for status in (guard.HIT, guard.MISS, 'deadline_boundary_not_observed')},
++            'measured_totals': {key: sum(p[label]['job']['measured_deltas'][key] for p in pairs) for key in partition.METRICS}}
++            for label in ('A1', 'B2')}
++        elapsed_change = summary['B2']['measured_totals']['elapsed_master_cycles'] - summary['A1']['measured_totals']['elapsed_master_cycles']
++        busy_change = summary['B2']['busy_jobs'] - summary['A1']['busy_jobs']
++        assessment = ('localized_acceleration_reduces_time_but_not_busy_job_count' if elapsed_change < 0 and busy_change == 0
++            else 'localized_timing_response_with_busy_job_reduction' if busy_change < 0
++            else 'localized_timing_response_with_busy_job_increase' if busy_change > 0
++            else 'no_busy_job_count_change_in_common_projection_matched_jobs')
++        reference = compare_reference(a, guard.parse_json(ordinary_reference)) if ordinary_reference is not None else 'not_requested'
++        result.update(status='observed', baseline_raw_bytes_equal=True, projection_match=True,
++            projection_config=a['work_probes']['effective_config'], alignment=alignment, pairs=pairs, summary=summary,
++            assessment=assessment, common_elapsed_change_B2_minus_A1=elapsed_change,
++            busy_to_clear_sequences=[p['sequence_at_start'] for p in pairs if p['A1']['actual_busy_count'] and not p['B2']['actual_busy_count']],
++            clear_to_busy_sequences=[p['sequence_at_start'] for p in pairs if not p['A1']['actual_busy_count'] and p['B2']['actual_busy_count']],
++            ordinary_reference=reference, controller_evidence={label: run[3] for label, run in zip(LABELS, runs)},
++            partials={label: {'probe': partition.partials(r[0]['work_probes']), 'guard': r[2]['partials'],
++                'unmatched_guard_jobs': [row for row in r[1] if not row['complete'] or row['sequence_at_start'] not in common],
++                'outside_job_events': r[2]['outside_job_events'], 'unmatched_jobs': [j for j in r[0]['work_probes']['jobs']
++                    if j['end'] is None or j['sequence_at_start'] not in common]} for label, r in zip(LABELS, runs)},
++            busy_event_change_B2_minus_A1=summary['B2']['busy_events'] - summary['A1']['busy_events'],
++            busy_job_change_B2_minus_A1=summary['B2']['busy_jobs'] - summary['A1']['busy_jobs'])
++    except (guard.CheckError, anchored.CheckError) as exc:
++        result['failed_conditions'].append(str(exc))
++    except (KeyError, TypeError, ValueError, IndexError, AttributeError, RecursionError):
++        result['failed_conditions'].append('malformed_report_or_guard')
++    return result
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    names = ('a1', 'b2', 'a1-repeat', 'guard-a1', 'guard-b2', 'guard-a1-repeat')
++    for name in names:
++        parser.add_argument('--' + name, type=Path, required=True)
++    parser.add_argument('--ordinary-reference', type=Path)
++    parser.add_argument('--output', type=Path)
++    args = parser.parse_args(argv)
++    paths = [getattr(args, name.replace('-', '_')) for name in names]
++    if args.ordinary_reference is not None:
++        paths.append(args.ordinary_reference)
++    try:
++        result = evaluate(*(guard.read_bounded(path, LIMIT) for path in paths))
++        output = json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + '\n'
++        if args.output:
++            require(all(args.output.resolve() != p.resolve() for p in paths), 'output_overwrites_input')
++            with args.output.open('x', encoding='utf-8') as stream:
++                stream.write(output)
++        else:
++            sys.stdout.write(output)
++        return 0 if result['status'] == 'observed' else 2
++    except (OSError, guard.CheckError):
++        print('candidate comparison: input/output unavailable; existing files are not overwritten', file=sys.stderr)
++        return 2
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/tools/test_check_candidate_clock_comparison.py b/tools/test_check_candidate_clock_comparison.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..cf342c43236de053479248ba4f2587000a2c53f6
+--- /dev/null
++++ b/tools/test_check_candidate_clock_comparison.py
+@@ -0,0 +1,219 @@
++#!/usr/bin/env python3
++"""Synthetic offline comparison tests; no emulator, private inputs or network."""
++import copy
++import unittest
++
++import check_candidate_clock_comparison as c
++import check_guard_trace as guard
++import check_anchored_cpu_counterfactual as anchored
++from test_check_anchored_cpu_counterfactual import fixture as anchored_fixture, STATE, CYCLES
++from test_check_guard_trace import encoded, fixture as guard_fixture, watch
++
++
++def fixture():
++    _, reports, _, _, _ = anchored_fixture()
++    _, _, recipe = guard_fixture()
++    recipe['max_post_capture_master_cycles'] = CYCLES
++    for report, speed in zip(reports, (1, 2, 1)):
++        report['settings']['cpu_overclock_divisor'] = 1
++        report['source']['collector_revision'] = 'candidate-window-counterfactual-experimental-uncommitted'
++        report['initial_state']['serialized_machine_sha256'] = STATE
++        report['work_probes'].update(schema_version=1, pc_observation_boundary=guard.PROBE_BOUNDARY)
++        report['cpu_timing_experiment'].update(model=c.LOCAL_MODEL, actual_speed_multiplier=1,
++            effective_state_sha256=STATE, requested_mode='candidate_window', requested_inside_divisor=speed,
++            outside_divisor=1, initial_bus_divisor=1, actual_speed_multiplier_scope='baseline bus',
++            applied_at='candidate hook', scope='candidate only')
++        config = {'schema_version': 1, 'caller_pc': 0x82a2, 'entry_pc': 0x8ef1,
++                  'return_pc': 0x82a6, 'loaded_rom_sha256': report['rom']['sha256']}
++        records = []
++        for i, job in enumerate(report['work_probes']['jobs']):
++            arm = job['start']['master_clock'] + 100
++            complete = job['end'] is not None
++            duration = job['measured_deltas']['elapsed_master_cycles'] // 2 if complete else 10
++            records.append({'call_index': i + 1, **{k: config[k] for k in c.PCS},
++                'caller_sp': 0x1ff0, 'entry_sp': 0x1fed, 'requested_divisor': speed,
++                'arm_clock': arm, 'begin_clock': arm, 'end_clock': arm + duration if complete else None,
++                'observed_through_clock': arm + duration, **{k: 0 for k in c.CYCLES},
++                'candidate_cpu_master_cycles': duration, 'candidate_steps': 2 if complete else 1,
++                'interrupt_steps': 0, 'descendant_calls': 0, 'interrupt_dispatches': 0,
++                'matched_interrupt_returns': 0, 'peak_depth': 1, 'complete': complete,
++                'partial_reason': None if complete else 'capture_ended_active', 'failure': None,
++                'phase_at_end': 'idle' if complete else 'active', 'depth_at_end': 0 if complete else 1,
++                'interrupt_depth_at_end': 0})
++        counters = {k: 0 for k in c.COUNTERS}
++        counters.update(observed_steps=1000, caller_hits=len(records), validated_calls=len(records),
++            entries=len(records), completed_calls=len(records) - 1, partial_calls=1,
++            candidate_steps=sum(r['candidate_steps'] for r in records), peak_depth=1)
++        report['candidate_timing_experiment'] = {'schema_version': 1, 'config': config,
++            'controller_config': {**{k: config[k] for k in c.PCS}, 'divisor': speed},
++            'input_recipe_sha256': '7' * 64, 'requested_inside_divisor': speed, 'outside_divisor': 1,
++            'initial_divisor_remainder': 0, 'end_divisor_remainder': speed - 1, 'failure': None,
++            'counters': counters, 'unobserved_prefix': {'begin_pc': 0x8000,
++                'begin_clock': report['initial_state']['master_clock'], 'end_clock': records[0]['arm_clock'],
++                'steps': 10, 'entry_hits': 0, 'coverage_claimed': False},
++            'record_count': len(records), 'records': records}
++    reference = copy.deepcopy(reports[0])
++    reference.pop('candidate_timing_experiment')
++    reference['source']['collector_revision'] = anchored.COLLECTOR
++    exp = reference['cpu_timing_experiment']
++    for key in ('requested_mode', 'requested_inside_divisor', 'outside_divisor', 'initial_bus_divisor', 'actual_speed_multiplier_scope'):
++        exp.pop(key)
++    exp.update(model=anchored.MODEL, applied_at='global anchor', scope='global cpu')
++    return reports, recipe, reference
++
++
++def observations(report, recipe, include_busy=None):
++    events = []
++    for job in report['work_probes']['jobs']:
++        start = job['start']['master_clock']
++        events.append(watch(0x8252, start - 1))
++        if include_busy is True or (include_busy is None and report['cpu_timing_experiment']['requested_inside_divisor'] == 1):
++            events.append(watch(0x824a, start + 20))
++        if job['end'] is not None:
++            events.append(watch(0x82bc, job['end']['master_clock'] + 1, 0))
++    return guard.evaluate(b''.join(events), encoded(report), encoded(recipe))
++
++
++class CandidateClockComparisonTests(unittest.TestCase):
++    def setUp(self):
++        self.reports, self.recipe, self.reference = fixture()
++
++    def evaluate(self, guards=None, raw=None, reference=False):
++        if guards is None:
++            guards = [observations(r, self.recipe) for r in self.reports]
++        return c.evaluate(*(raw if raw is not None else [encoded(r) for r in self.reports]),
++            *[encoded(g) for g in guards], encoded(self.reference) if reference else None)
++
++    def rejected(self, expected=None, **kwargs):
++        result = self.evaluate(**kwargs)
++        self.assertEqual(result['status'], 'rejected', result)
++        self.assertTrue(result['failed_conditions'])
++        self.assertNotIn('pairs', result)
++        if expected:
++            self.assertIn(expected, result['failed_conditions'])
++        return result
++
++    def test_common_counts_and_unmatched_tails_are_retained(self):
++        result = self.evaluate(reference=True)
++        self.assertEqual(result['failed_conditions'], [])
++        self.assertEqual(result['status'], 'observed')
++        self.assertEqual(result['summary']['A1']['busy_jobs'], 3)
++        self.assertEqual(result['summary']['B2']['busy_events'], 0)
++        self.assertEqual(result['busy_event_change_B2_minus_A1'], -3)
++        self.assertEqual(result['summary']['A1']['deadline_counts'][guard.MISS], 3)
++        self.assertEqual(result['summary']['B2']['deadline_counts'][guard.HIT], 3)
++        self.assertEqual(result['alignment']['unmatched_complete_B']['tail'], [13, 14])
++        self.assertEqual([j['sequence_at_start'] for j in result['partials']['B2']['unmatched_jobs']], [13, 14, 15])
++        self.assertEqual(result['controller_evidence']['B2']['counters']['partial_calls'], 1)
++        self.assertEqual(result['whole_game_equivalence'], 'unknown')
++        self.assertEqual(result['causal_bottleneck'], 'unknown')
++        self.assertEqual(result['sa1_potential'], 'unknown')
++        self.assertTrue(result['ordinary_reference']['physical_and_shared_metadata_equal'])
++
++    def test_identity_mismatches_fail(self):
++        for key in ('source', 'movie', 'settings', 'rom'):
++            with self.subTest(key=key):
++                self.setUp()
++                self.reports[1][key]['unexpected'] = 1
++                self.rejected(key + '_mismatch')
++        self.setUp()
++        self.reports[1]['initial_state']['serialized_machine_sha256'] = '8' * 64
++        self.rejected('candidate_initial_state_identity')
++
++    def test_faster_jobs_with_unchanged_busy_job_count_get_factual_assessment(self):
++        guards = [observations(r, self.recipe, include_busy=True) for r in self.reports]
++        result = self.evaluate(guards=guards)
++        self.assertEqual(result['failed_conditions'], [])
++        self.assertEqual(result['assessment'], 'localized_acceleration_reduces_time_but_not_busy_job_count')
++        self.assertEqual(result['busy_job_change_B2_minus_A1'], 0)
++        self.assertLess(result['common_elapsed_change_B2_minus_A1'], 0)
++        self.assertEqual(result['busy_to_clear_sequences'], [])
++
++    def test_baseline_bytes_must_repeat_exactly(self):
++        raw = [encoded(r) for r in self.reports]
++        raw[2] += b'\n'
++        self.rejected('baseline_raw_bytes_differ', raw=raw)
++
++    def test_guard_sha_and_writer_changes_fail(self):
++        for mutation, label in ((lambda g: g['inputs']['report'].update(sha256='0' * 64),
++                'guard_outer_report_fingerprint_mismatch'),
++            (lambda g: g['jobs'][0]['guard_events'][0].update(pc='008252'), 'guard_event_writer_mismatch')):
++            with self.subTest(label=label):
++                guards = [observations(r, self.recipe) for r in self.reports]
++                mutation(guards[0])
++                self.rejected(label, guards=guards)
++
++    def test_candidate_failure_accounting_counts_and_completion_fail(self):
++        for mutation, label in (
++            (lambda e: e.update(failure='context_escape'), 'candidate_window_failure'),
++            (lambda e: e['records'][0].update(candidate_cpu_master_cycles=0), 'candidate_record_accounting'),
++            (lambda e: e['counters'].update(candidate_steps=999), 'candidate_counter_totals'),
++            (lambda e: e['records'][0].update(end_clock=None), 'candidate_end_clock'),
++            (lambda e: e['records'][-1].update(partial_reason=None), 'candidate_invalid_partial'),
++            (lambda e: e.update(end_divisor_remainder=2), 'candidate_end_remainder')):
++            with self.subTest(label=label):
++                self.setUp()
++                mutation(self.reports[1]['candidate_timing_experiment'])
++                self.rejected(label)
++
++    def test_projection_mismatch_fails(self):
++        self.reports[1]['work_probes']['jobs'][0]['result_sha256'] = '8' * 64
++        self.rejected('configured_projection_mismatch')
++
++    def test_candidate_only_divisors_are_not_normalized_as_global_2x(self):
++        for key in ('actual_speed_multiplier', 'initial_bus_divisor', 'outside_divisor'):
++            with self.subTest(key=key):
++                self.setUp()
++                self.reports[1]['cpu_timing_experiment'][key] = 2
++                self.rejected('candidate_cpu_' + key)
++        self.setUp()
++        self.reports[1]['candidate_timing_experiment']['requested_inside_divisor'] = 1
++        self.rejected('candidate_requested_inside_divisor')
++
++    def test_unsupported_counter_protocol_fails_explicitly(self):
++        self.reports[1]['work_probes']['jobs'][0]['sequence_at_end'] += 1
++        self.rejected('unsupported_nonunit_u16_protocol')
++
++    def test_self_consistent_deadline_tampering_fails_physical_binding(self):
++        for shift, frame_shift, label in ((CYCLES, 1, 'deadline_not_next_vblank'),
++                                          (-1, 0, 'deadline_observed_clock')):
++            with self.subTest(label=label):
++                self.setUp()
++                job = self.reports[1]['work_probes']['jobs'][0]
++                deadline = job['configured_next_vblank_deadline']
++                deadline['frame'] += frame_shift
++                deadline['scheduled_master_clock'] += shift
++                deadline['observed_master_clock'] += shift
++                margin = deadline['scheduled_master_clock'] - job['end']['master_clock']
++                job['configured_deadline_margin_master_cycles'] = margin
++                job['completion_vs_configured_deadline'] = guard.HIT if margin >= 0 else guard.MISS
++                self.rejected(label)
++
++    def test_wrapped_caller_return_is_rejected_like_frontend(self):
++        exp = self.reports[1]['candidate_timing_experiment']
++        for config in (exp['config'], exp['controller_config'], *exp['records']):
++            config.update(caller_pc=0x00fffc, return_pc=0x000000)
++        self.rejected('candidate_pc_relation')
++
++    def test_physical_accounting_and_capture_bounds_fail(self):
++        self.reports[1]['frames'][0]['measured']['cpu_master_cycles'] -= 1
++        self.rejected('physical_frame_accounting')
++        self.setUp()
++        self.reports[1]['capture']['run_frames_completed'] = 121
++        self.rejected('capture_run_frames_completed')
++
++    def test_reference_does_not_ignore_physical_or_shared_model_changes(self):
++        self.reference['frames'][0]['measured']['cpu_master_cycles'] -= 1
++        self.rejected('reference_physical_or_shared_metadata_mismatch', reference=True)
++        self.setUp()
++        self.reference['cpu_timing_experiment']['constant_movie_inputs_required'] = False
++        self.rejected('reference_physical_or_shared_metadata_mismatch', reference=True)
++
++    def test_json_duplicate_and_overflow_rejected(self):
++        for bad in (b'{"a":1,"a":2}', b'{"a":1e999}'):
++            result = c.evaluate(bad, b'{}', bad, b'{}', b'{}', b'{}')
++            self.assertEqual(result['status'], 'rejected')
++
++
++if __name__ == '__main__':
++    unittest.main()

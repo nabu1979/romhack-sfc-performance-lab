@@ -1,0 +1,20 @@
+{
+  "call_path": {
+    "caller_pc": "00829e",
+    "entry_pc": "00878e",
+    "return_pc": "0082a2"
+  },
+  "elapsed_seconds": 0.67,
+  "failure": "return_stack_mismatch",
+  "interpretation": "The baseline failed closed. No performance or equivalence conclusion is available for this window.",
+  "json_report_bytes": 0,
+  "raw_error_log_included": false,
+  "raw_error_log_sha256": "881bf1c9289b52f77acc6ec54d19ce716775ef22e31170634b31cc18f3b791ac",
+  "recipe": "recipes/gradius3-jp-update-clock-window.json",
+  "requested_divisor": 1,
+  "returncode": 1,
+  "schema_version": 1,
+  "speed_2_trial_performed": false,
+  "status": "baseline_failed",
+  "usable_comparison": false
+}

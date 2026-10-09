@@ -1,0 +1,26 @@
+{
+  "A1_raw_json_equals_repeat": true,
+  "A1_watch_log_equals_repeat": true,
+  "binary_patch_sections": false,
+  "common_result_hashes_equal": true,
+  "common_sequences_verified": 58,
+  "comparison_input_hashes_verified": true,
+  "copied_source_files_match_committed_blobs": true,
+  "emulator_tests_builds_rerun": false,
+  "guard_report_trace_recipe_hashes_verified": true,
+  "packaging_only": true,
+  "patch_apply_check": {
+    "method": "git apply --check against temporary copies of the affected parent source files; source worktree unchanged",
+    "parent": "e2b45bd1a66bfce312a920f5bc187aab471138c2",
+    "status": "passed"
+  },
+  "scan": {
+    "private_paths_or_service_ids_or_credential_signatures_found": false,
+    "rom_state_movie_image_executable_bodies_included": false,
+    "scope": "Every staged file; text-signature scan plus explicit source/evidence allowlist. Hashes and numeric observations are retained.",
+    "utf8_text_only": true
+  },
+  "schema_version": 1,
+  "source_head_matches": true,
+  "source_tracked_files_clean": true
+}

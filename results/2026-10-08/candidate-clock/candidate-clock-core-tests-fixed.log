@@ -1,0 +1,28 @@
+1/27 console.test_0...OK
+2/27 console.test.candidate timing: scoped 1x preserves unprofiled machine serialization...OK
+3/27 console.test.candidate timing: real nested NMI and IRQ stay 1x while descendants scale...OK
+4/27 memory.bus.test_0...OK
+5/27 memory.bus.test.candidate timing: odd cycle carry survives baseline and DMA intervals...OK
+6/27 cpu.wdc65816.test_0...OK
+7/27 candidate_timing.test.candidate timing: strict JSL root, JSR and JSL descendants, RTL inclusion...OK
+8/27 candidate_timing.test.candidate timing: nested NMI IRQ and handler callees suspend through matching RTI...OK
+9/27 candidate_timing.test.candidate timing: interrupt between caller and first entry opcode preserves arming...OK
+10/27 candidate_timing.test.candidate timing: initial outer interrupt does not suppress validated candidate...OK
+11/27 candidate_timing.test.candidate timing: unknown prefix and unarmed entry never claim call coverage...OK
+12/27 candidate_timing.test.candidate timing: wrong root call opcode target and stack fail without arming...OK
+13/27 candidate_timing.test.candidate timing: return kind PC and stack mismatches never invent completion...OK
+14/27 candidate_timing.test.candidate timing: descendant RTS cannot close root and interrupt RTI is exact...OK
+15/27 candidate_timing.test.candidate timing: recursion reentry and external context changes fail closed...OK
+16/27 candidate_timing.test.candidate timing: unsupported opcode and idle states are never accelerated...OK
+17/27 candidate_timing.test.candidate timing: fixed frame capacity and record capacity fail without overwrite...OK
+18/27 candidate_timing.test.candidate timing: capture end leaves armed active and nested interrupt records partial...OK
+19/27 candidate_timing.test.candidate timing: CPU DMA interrupt and unobserved gaps reconcile separately...OK
+20/27 candidate_timing.test.candidate timing: divisor one observes identical boundaries and control flow...OK
+21/27 memory.cpu_io.test_0...OK
+22/27 ppu.ppu.test_0...OK
+23/27 memory.dma.test_0...OK
+24/27 apu.apu.test_0...OK
+25/27 apu.spc700.test_0...OK
+26/27 apu.dsp.test_0...OK
+27/27 ppu.line_render.test_0...OK
+All 27 tests passed.

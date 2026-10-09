@@ -1,0 +1,11 @@
+1/10 main.test_0...OK
+2/10 cli.args.test.anchored CPU parser accepts only explicit speed and lowercase state SHA...OK
+3/10 cli.args.test.anchored CPU arguments require an explicit bounded probe and one movie...OK
+4/10 cli.args.test.candidate window requires the guarded anchored mode and accepts no power-on variant...OK
+5/10 cli.report.test.candidate recipe binds strict schema PCs ROM identity divisor and exact input bytes...OK
+6/10 cli.report.test.candidate recipe rejects malformed fields ambiguous markers and unsafe return PCs...OK
+7/10 cli.report.test.anchored CPU initial-state JSON keeps legacy shape outside anchored mode...OK
+8/10 cli.report.test.candidate timing JSON preserves legacy shape and distinguishes requested inside speed from initial baseline...OK
+9/10 cli.report.test.anchored CPU movie refuses missing anchor polling changing inputs sidecars and budget mismatch...OK
+10/10 cli.report.test.anchored CPU state guards precede mutation and loaded 1x preserves serialized identity...OK
+All 10 tests passed.

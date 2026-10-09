@@ -1,0 +1,19 @@
+test_baseline_bytes_must_repeat_exactly (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_baseline_bytes_must_repeat_exactly) ... ok
+test_candidate_failure_accounting_counts_and_completion_fail (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_candidate_failure_accounting_counts_and_completion_fail) ... ok
+test_candidate_only_divisors_are_not_normalized_as_global_2x (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_candidate_only_divisors_are_not_normalized_as_global_2x) ... ok
+test_common_counts_and_unmatched_tails_are_retained (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_common_counts_and_unmatched_tails_are_retained) ... ok
+test_faster_jobs_with_unchanged_busy_job_count_get_factual_assessment (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_faster_jobs_with_unchanged_busy_job_count_get_factual_assessment) ... ok
+test_guard_sha_and_writer_changes_fail (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_guard_sha_and_writer_changes_fail) ... ok
+test_identity_mismatches_fail (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_identity_mismatches_fail) ... ok
+test_json_duplicate_and_overflow_rejected (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_json_duplicate_and_overflow_rejected) ... ok
+test_physical_accounting_and_capture_bounds_fail (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_physical_accounting_and_capture_bounds_fail) ... ok
+test_projection_mismatch_fails (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_projection_mismatch_fails) ... ok
+test_reference_does_not_ignore_physical_or_shared_model_changes (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_reference_does_not_ignore_physical_or_shared_model_changes) ... ok
+test_self_consistent_deadline_tampering_fails_physical_binding (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_self_consistent_deadline_tampering_fails_physical_binding) ... ok
+test_unsupported_counter_protocol_fails_explicitly (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_unsupported_counter_protocol_fails_explicitly) ... ok
+test_wrapped_caller_return_is_rejected_like_frontend (test_check_candidate_clock_comparison.CandidateClockComparisonTests.test_wrapped_caller_return_is_rejected_like_frontend) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.892s
+
+OK
