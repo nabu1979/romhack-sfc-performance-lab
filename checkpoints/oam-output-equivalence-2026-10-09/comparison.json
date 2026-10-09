@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-09T00:12:46.551591+00:00",
+  "result": "one_common_completed_job_full_oam_bytes_equal",
+  "scope": "Only sequence4204->4205 in the3-frameA1/B2/A1-repeat scene; no extrapolation to prior58 jobs, other scenes, rendered pixels, or SA-1 offload.",
+  "buffer": {
+    "physical_wram_start": "3c00",
+    "physical_wram_end_inclusive": "3e1f",
+    "bytes": 544
+  },
+  "proof_conditions": [
+    "Each qualified job independently overwrites all544 physical WRAM bytes inside its own start-inclusive/end-exclusive clock span",
+    "Zero GDMA and HDMA cycles within each qualified span",
+    "Zero actual system-bank2180 data-port writes in each qualified span",
+    "Every full-run trace strictly below4096 records; malformed, truncated, unexpected and nonmonotonic records rejected",
+    "Common sequence pairs and160-byte management hashes agree",
+    "No initial-state buffer bytes inferred or required"
+  ],
+  "movie3_provenance": {
+    "derived_from_short6_sha256": "c29c32d25cdb0d5e571463d5ac9457625aad64823837769c7f41c052260e577c",
+    "derived_movie_sha256": "d079786662406ed6553f518edf0b371e084ad17570ff8d4bb97de07e7c1c7cb8",
+    "anchor_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+    "frames": 3,
+    "anchor_length": 668940,
+    "end_hashes_recorded": false,
+    "anchor_preserved": true,
+    "first_three_original_inputs_preserved": true
+  },
+  "runs": {
+    "A1-three": {
+      "speed": 1,
+      "trace_records": 2228,
+      "initial_state": {
+        "source": "movie_anchor",
+        "serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "hash_scope": "effective machine after state, save and movie anchor loading, before input feed",
+        "explicit_state_requested": false,
+        "explicit_srm_requested": false,
+        "emulated_frame_index": 6421,
+        "master_clock": 2294659996,
+        "scanline": 0,
+        "pre_intervention_serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d"
+      },
+      "effective_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 3,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 3,
+        "sampled_intervals": 3,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "movie_eof_and_tail",
+        "sample_first_emulated_frame": 6421,
+        "sample_last_emulated_frame": 6423,
+        "sample_start_master_clock": 2294659996,
+        "sample_end_master_clock": 2295681580,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      },
+      "excluded_initial_prefix": {
+        "end": {
+          "frame": 6421,
+          "master_clock": 2294766338,
+          "cpu_master_cycles": 106342,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4204
+      },
+      "complete_jobs": [
+        {
+          "index": 0,
+          "sequence_start": 4204,
+          "sequence_end": 4205,
+          "start": {
+            "frame": 6421,
+            "master_clock": 2294992010,
+            "cpu_master_cycles": 319382,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "end": {
+            "frame": 6423,
+            "master_clock": 2295623188,
+            "cpu_master_cycles": 950560,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "management_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+          "oam_writes": 1304,
+          "distinct_oam_bytes": 544,
+          "missing_addresses": [],
+          "port_writes": 0,
+          "gdma_delta": 0,
+          "hdma_delta": 0,
+          "qualified": true,
+          "rejection_reasons": [],
+          "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+        }
+      ],
+      "incomplete_jobs": 1,
+      "report_sha256": "785364f743d1e73a8f655aeb0149f0063fbccf0737fdfc2750747a9660ce482b",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5"
+    },
+    "B2-three": {
+      "speed": 2,
+      "trace_records": 3618,
+      "initial_state": {
+        "source": "movie_anchor",
+        "serialized_machine_sha256": "c5e9ee7fac252a2f1618277053fc660d0a1ce509bed6f879019f8c21b9db6e25",
+        "hash_scope": "effective machine after state, save and movie anchor loading, before input feed",
+        "explicit_state_requested": false,
+        "explicit_srm_requested": false,
+        "emulated_frame_index": 6421,
+        "master_clock": 2294659996,
+        "scanline": 0,
+        "pre_intervention_serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d"
+      },
+      "effective_state_sha256": "c5e9ee7fac252a2f1618277053fc660d0a1ce509bed6f879019f8c21b9db6e25",
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 3,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 3,
+        "sampled_intervals": 3,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "movie_eof_and_tail",
+        "sample_first_emulated_frame": 6421,
+        "sample_last_emulated_frame": 6423,
+        "sample_start_master_clock": 2294659996,
+        "sample_end_master_clock": 2295681585,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      },
+      "excluded_initial_prefix": {
+        "end": {
+          "frame": 6421,
+          "master_clock": 2294713167,
+          "cpu_master_cycles": 53171,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4204
+      },
+      "complete_jobs": [
+        {
+          "index": 0,
+          "sequence_start": 4204,
+          "sequence_end": 4205,
+          "start": {
+            "frame": 6421,
+            "master_clock": 2294985743,
+            "cpu_master_cycles": 313115,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "end": {
+            "frame": 6422,
+            "master_clock": 2295300868,
+            "cpu_master_cycles": 628240,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "management_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+          "oam_writes": 1304,
+          "distinct_oam_bytes": 544,
+          "missing_addresses": [],
+          "port_writes": 0,
+          "gdma_delta": 0,
+          "hdma_delta": 0,
+          "qualified": true,
+          "rejection_reasons": [],
+          "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+        },
+        {
+          "index": 1,
+          "sequence_start": 4205,
+          "sequence_end": 4206,
+          "start": {
+            "frame": 6422,
+            "master_clock": 2295338128,
+            "cpu_master_cycles": 656564,
+            "gdma_master_cycles": 21568,
+            "hdma_master_cycles": 0
+          },
+          "end": {
+            "frame": 6423,
+            "master_clock": 2295598462,
+            "cpu_master_cycles": 916898,
+            "gdma_master_cycles": 21568,
+            "hdma_master_cycles": 0
+          },
+          "management_sha256": "fce498e1b07d23c6dbd0c4cf014a5dd7780941f7dd98c4c212715a1bf937f922",
+          "oam_writes": 1256,
+          "distinct_oam_bytes": 544,
+          "missing_addresses": [],
+          "port_writes": 0,
+          "gdma_delta": 0,
+          "hdma_delta": 0,
+          "qualified": true,
+          "rejection_reasons": [],
+          "oam_sha256": "26ae1db492cefa50b976d214f21843fb8e1266da96d37c258de79d6f4cbc7cc4"
+        }
+      ],
+      "incomplete_jobs": 1,
+      "report_sha256": "d69ae8d5cfc285b3a45939cd060a6f32e92d2b6ee966e59fe385c15c0da4dadb",
+      "trace_sha256": "40fef0110ba03684fed63596c6bb3200c16b9ebc6ceebc5f165b7c16da943f4e"
+    },
+    "A1-repeat-three": {
+      "speed": 1,
+      "trace_records": 2228,
+      "initial_state": {
+        "source": "movie_anchor",
+        "serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "hash_scope": "effective machine after state, save and movie anchor loading, before input feed",
+        "explicit_state_requested": false,
+        "explicit_srm_requested": false,
+        "emulated_frame_index": 6421,
+        "master_clock": 2294659996,
+        "scanline": 0,
+        "pre_intervention_serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d"
+      },
+      "effective_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 3,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 3,
+        "sampled_intervals": 3,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "movie_eof_and_tail",
+        "sample_first_emulated_frame": 6421,
+        "sample_last_emulated_frame": 6423,
+        "sample_start_master_clock": 2294659996,
+        "sample_end_master_clock": 2295681580,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      },
+      "excluded_initial_prefix": {
+        "end": {
+          "frame": 6421,
+          "master_clock": 2294766338,
+          "cpu_master_cycles": 106342,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        },
+        "sequence_at_end": 4204
+      },
+      "complete_jobs": [
+        {
+          "index": 0,
+          "sequence_start": 4204,
+          "sequence_end": 4205,
+          "start": {
+            "frame": 6421,
+            "master_clock": 2294992010,
+            "cpu_master_cycles": 319382,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "end": {
+            "frame": 6423,
+            "master_clock": 2295623188,
+            "cpu_master_cycles": 950560,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0
+          },
+          "management_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+          "oam_writes": 1304,
+          "distinct_oam_bytes": 544,
+          "missing_addresses": [],
+          "port_writes": 0,
+          "gdma_delta": 0,
+          "hdma_delta": 0,
+          "qualified": true,
+          "rejection_reasons": [],
+          "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+        }
+      ],
+      "incomplete_jobs": 1,
+      "report_sha256": "785364f743d1e73a8f655aeb0149f0063fbccf0737fdfc2750747a9660ce482b",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5"
+    }
+  },
+  "comparisons": [
+    {
+      "sequence_start": 4204,
+      "sequence_end": 4205,
+      "bytes_compared": 544,
+      "management_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+      "oam_sha256_by_run": {
+        "A1-three": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae",
+        "B2-three": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae",
+        "A1-repeat-three": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+      },
+      "A1_B2_mismatch_count": 0,
+      "A1_B2_mismatch_addresses": [],
+      "A1_repeat_mismatch_count": 0,
+      "A1_repeat_mismatch_addresses": []
+    }
+  ],
+  "A1_repeat_full_report_byte_identical": true,
+  "A1_repeat_full_trace_byte_identical": true,
+  "invalid_attempts": [
+    {
+      "label": "A1-broad",
+      "frames": 6,
+      "reason": "published recipe rejected initial unmatched end",
+      "probe_failure": "unmatched_end",
+      "used_for_oam_equality": false
+    },
+    {
+      "label": "B2-prefix",
+      "frames": 6,
+      "reason": "watch reached4096-record cap",
+      "used_for_oam_equality": false
+    }
+  ],
+  "no_emulator_changes": true,
+  "no_rom_or_anchor_changes": true,
+  "no_external_sources_consulted": true,
+  "checker_tests_passed": 7,
+  "checker_sha256": "5e5d40b71320824b68b44b563bded226046253f95577a4bc279b3c26e98e52fb"
+}

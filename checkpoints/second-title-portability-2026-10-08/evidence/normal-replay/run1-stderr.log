@@ -1,0 +1,2 @@
+[dump] pc=02:8290 a=0000 x=0000 y=0000 d=04ff s=011e dbr=00 p=12 clk=686146584
+[dump] apu pc=033d control=31 in=00 00 00 00 out=1f 00 00 20

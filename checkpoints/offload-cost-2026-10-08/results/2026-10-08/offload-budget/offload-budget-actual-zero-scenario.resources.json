@@ -1,0 +1,14 @@
+{
+  "label": "offload-budget-actual-zero-scenario",
+  "returncode": 0,
+  "elapsed_seconds": 0.097,
+  "max_child_rss_kib_upper_bound": 14720,
+  "memory_available_kib_before": 6331148,
+  "memory_available_kib_after": 6331180,
+  "cpu_affinity": [
+    0
+  ],
+  "nice_increment": 10,
+  "timeout_seconds": 90,
+  "address_space_limit_bytes": 2147483648
+}

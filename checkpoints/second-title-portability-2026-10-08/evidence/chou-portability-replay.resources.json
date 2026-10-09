@@ -1,0 +1,14 @@
+{
+  "label": "chou-portability-replay",
+  "returncode": 0,
+  "elapsed_seconds": 4.04,
+  "max_child_rss_kib_upper_bound": 165444,
+  "memory_available_kib_before": 6344416,
+  "memory_available_kib_after": 6254700,
+  "cpu_affinity": [
+    0
+  ],
+  "nice_increment": 10,
+  "timeout_seconds": 90,
+  "address_space_limit_bytes": 2147483648
+}

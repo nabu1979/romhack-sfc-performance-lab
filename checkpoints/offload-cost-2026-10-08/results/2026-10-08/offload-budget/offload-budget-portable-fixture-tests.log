@@ -1,0 +1,30 @@
+test_absent_and_all_unknown_recipe_never_zero (test_assess_offload_budget.ConditionalBudgetTests.test_absent_and_all_unknown_recipe_never_zero) ... ok
+test_cli_failures_are_json_and_do_not_overwrite (test_assess_offload_budget.ConditionalBudgetTests.test_cli_failures_are_json_and_do_not_overwrite) ... ok
+test_comparison_sha_required_and_mismatch (test_assess_offload_budget.ConditionalBudgetTests.test_comparison_sha_required_and_mismatch) ... ok
+test_controller_partition_conservation_and_failures (test_assess_offload_budget.ConditionalBudgetTests.test_controller_partition_conservation_and_failures) ... ok
+test_deadline_uses_A1_absolute_clock_minus_A1_start (test_assess_offload_budget.ConditionalBudgetTests.test_deadline_uses_A1_absolute_clock_minus_A1_start) ... ok
+test_double_count_and_overlap_specifications_rejected (test_assess_offload_budget.ConditionalBudgetTests.test_double_count_and_overlap_specifications_rejected) ... ok
+test_duplicate_and_missing_containment (test_assess_offload_budget.ConditionalBudgetTests.test_duplicate_and_missing_containment) ... ok
+test_duplicate_json_keys_nonfinite_and_size_caps (test_assess_offload_budget.ConditionalBudgetTests.test_duplicate_json_keys_nonfinite_and_size_caps) ... ok
+test_exact_budget_one_over_and_straddling (test_assess_offload_budget.ConditionalBudgetTests.test_exact_budget_one_over_and_straddling) ... ok
+test_failed_status_and_failed_conditions (test_assess_offload_budget.ConditionalBudgetTests.test_failed_status_and_failed_conditions) ... ok
+test_job_and_record_caps (test_assess_offload_budget.ConditionalBudgetTests.test_job_and_record_caps) ... ok
+test_negative_bool_float_reversed_and_extra_costs (test_assess_offload_budget.ConditionalBudgetTests.test_negative_bool_float_reversed_and_extra_costs) ... ok
+test_one_unknown_term_propagates (test_assess_offload_budget.ConditionalBudgetTests.test_one_unknown_term_propagates) ... ok
+test_partial_containment_and_begin_end_do_not_replace_arm (test_assess_offload_budget.ConditionalBudgetTests.test_partial_containment_and_begin_end_do_not_replace_arm) ... ok
+test_projection_hash_and_job_conservation (test_assess_offload_budget.ConditionalBudgetTests.test_projection_hash_and_job_conservation) ... ok
+test_recipe_comparison_rom_window_projection_binding (test_assess_offload_budget.ConditionalBudgetTests.test_recipe_comparison_rom_window_projection_binding) ... ok
+test_sequence_offset_must_fit_projection (test_assess_offload_budget.ConditionalBudgetTests.test_sequence_offset_must_fit_projection) ... ok
+test_source_claims_cannot_create_actual_verdict (test_assess_offload_budget.ConditionalBudgetTests.test_source_claims_cannot_create_actual_verdict) ... ok
+test_summary_tampering_and_bool_is_not_integer (test_assess_offload_budget.ConditionalBudgetTests.test_summary_tampering_and_bool_is_not_integer) ... ok
+test_total_cost_and_output_clock_bounds (test_assess_offload_budget.ConditionalBudgetTests.test_total_cost_and_output_clock_bounds) ... ok
+test_unknown_terms_cannot_smuggle_bounds (test_assess_offload_budget.ConditionalBudgetTests.test_unknown_terms_cannot_smuggle_bounds) ... ok
+test_zero_cost_optimistic_floor_retains_interrupts_dma_and_unattributed (test_assess_offload_budget.ConditionalBudgetTests.test_zero_cost_optimistic_floor_retains_interrupts_dma_and_unattributed) ... ok
+test_actual_validated_artifact (test_assess_offload_budget.ValidatedArtifactRegression.test_actual_validated_artifact) ... ok
+test_bound_example_recipes (test_assess_offload_budget.ValidatedArtifactRegression.test_bound_example_recipes) ... ok
+test_declared_job_cap_is_enforced (test_assess_offload_budget.ValidatedArtifactRegression.test_declared_job_cap_is_enforced) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.286s
+
+OK

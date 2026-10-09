@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-09T00:05:36.561552+00:00",
+  "result": "initial_source_gap_resolved_conditionally_by_per_job_full_overwrite_and_combined_watch",
+  "question": "Full physical WRAM OAM buffer $3C00-$3E1F equality at common logical completion in1x/2x/1x",
+  "oam_bytes": 544,
+  "source_head": "0935ea513107b8e59db31f8d5bbc7817ae986147",
+  "rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "original_movie_sha256": "2fb9875e0ee7faed07c01c25494bf56e7dda2b70baeccd0d350fc6d295a4d92f",
+  "original_movie_bytes": 669456,
+  "original_movie_version": 2,
+  "original_movie_frames": 120,
+  "anchor_bytes": 668940,
+  "anchor_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+  "expected_pre_intervention_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+  "reference_effective_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+  "movie_constant_input_verified": true,
+  "first_six_input_masks": [
+    [
+      32768,
+      0
+    ],
+    [
+      32768,
+      0
+    ],
+    [
+      32768,
+      0
+    ],
+    [
+      32768,
+      0
+    ],
+    [
+      32768,
+      0
+    ],
+    [
+      32768,
+      0
+    ]
+  ],
+  "approved_binary_sha256": "a993966b25faa75bd7a21e7ab8450b082965cb2b849ae20627ecd89042493c35",
+  "recipe_sha256": "d65d5b5541ab9508c4ddf9a4ed2683c38d03c35a98cd56828100d93e3a8937bb",
+  "reference_report_sha256": "eae55a858d8eb42bb96981a7927736260475470853d083858a71b082d2f790c0",
+  "watcher": {
+    "valid_argument": "3c00-3e1f",
+    "invalid_proposed_argument": "3c00:3e1f",
+    "range_inclusive": true,
+    "hard_process_global_record_cap": 4096,
+    "cap_emits_truncation_marker": false,
+    "clock": "CPU bus master clock before bus write occurs",
+    "record_bank_policy": "Retain only address bank7E for this plain-cartridge physical WRAM range;40 and system-bank3C00-3E1F may also log but do not identify the requested WRAM",
+    "missing_paths": [
+      "CPU writes through WRAM data port2180",
+      "Direct DMA/HDMA bus writes outside CPU wrapper"
+    ]
+  },
+  "existing_evidence_limits": {
+    "reference_initial_master_clock": 2294659996,
+    "reference_first_job_start_master_clock": 2294992010,
+    "reference_first_job_end_master_clock": 2295623188,
+    "reference_first_job_gdma_delta": 0,
+    "reference_gdma_total": 691216,
+    "reason": "Zero DMA inside a job does not exclude unlogged changes before/between jobs; reference contains no complete WRAM-port-write history."
+  },
+  "observed_oam_byte_coverage": 544,
+  "oam_comparisons": 1,
+  "oam_equality": "one_common_completed_job_equal_see_comparison.json",
+  "emulator_runs": 6,
+  "derived_movie_created": true,
+  "state_or_rom_modified": false,
+  "core_modified": false,
+  "external_sources_consulted": false,
+  "source_evidence": [
+    {
+      "path": "src/core/cpu/wdc65816.zig",
+      "lines": "372-405,430-443,516",
+      "sha256": "63d1df6ceee6cbd82ae5585bf470efbcb7ebfebbc147e2a82d19eac7272d6fd0",
+      "finding": "CPU and stack hook, pre-write clock, inclusive normalized address range, silent global cap4096"
+    },
+    {
+      "path": "src/frontends/headless/cli/args.zig",
+      "lines": "639-643,779-788",
+      "sha256": "ef0db5fc17772f8ec393068832dde6b41d4a22a362b656cca5ecbbcc83aa7220",
+      "finding": "Range separator is hyphen; --watch is allowed in anchored experiment"
+    },
+    {
+      "path": "src/core/memory/dma.zig",
+      "lines": "315-322",
+      "sha256": "045cddf22726c359a373a3936acf467989c2646085ea17e7ce8b2b1a16f5661a",
+      "finding": "DMA writes use bus.write8 without CPU watch hook"
+    },
+    {
+      "path": "src/core/memory/bus.zig",
+      "lines": "818-821",
+      "sha256": "1e7050fb7407bf9278c1e360a34ba2ee101bbeaaf94f9def0cf03a4ed0fd9e4e",
+      "finding": "WRAM data port forwards $2180 writes directly to physical WRAM"
+    },
+    {
+      "path": "src/core/memory/wram.zig",
+      "lines": "20-23",
+      "sha256": "8410ac196c56062dd2c7e60aa59fb62cc295fb84d310c4caa64e7e8e822ec175",
+      "finding": "Port write mutates WRAM at port_addr and increments address"
+    },
+    {
+      "path": "src/core/work_probe.zig",
+      "lines": "7,25",
+      "sha256": "2b44563b9ff36abbfdd4c99d4dd383b1d28714bdee5b4eac38fd114a399b59b1",
+      "finding": "Direct result snapshot max256 bytes, smaller than544-byte request"
+    },
+    {
+      "path": "src/frontends/movie.zig",
+      "lines": "37-60",
+      "sha256": "59fed13726b7bf8daf53b6eaaecce2acb5170e38d9038b634bd6f7926e2899f1",
+      "finding": "Version2 format and anchor/frame layout"
+    }
+  ],
+  "stop_reason": null,
+  "resolution": "Combined2180-3e1f watch plus zero per-jobDMA counters and full independent per-job overwrite close initial missing-path concerns. Three-frame window avoids2x six-frame cap."
+}

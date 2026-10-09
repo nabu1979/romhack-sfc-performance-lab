@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "repeat_bytes_equal": true,
+  "first_sha256": "6af89245c83f5eeece69b5aa0384126df8e7392e47d4997c3521545f1dc734d6",
+  "repeat_sha256": "6af89245c83f5eeece69b5aa0384126df8e7392e47d4997c3521545f1dc734d6",
+  "completed_jobs": 119,
+  "incomplete_jobs": 1,
+  "failure": null,
+  "skip_frames_requested": 0,
+  "sampled_intervals": 120,
+  "accounting_matches": true,
+  "initial_unknown_prefix": {
+    "end": {
+      "frame": 1800,
+      "master_clock": 643426408,
+      "cpu_master_cycles": 163486,
+      "gdma_master_cycles": 0,
+      "hdma_master_cycles": 494
+    }
+  },
+  "scene_validation": "unknown",
+  "causal_bottleneck": "unknown",
+  "sa1_potential": "unknown"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "test_count": 25,
+  "execution_count_for_this_revision": 1,
+  "returncode": 0,
+  "change": "Test fixture supports OFFLOAD_COMPARISON_FIXTURE; default resolves the published comparison within the repository. Source model unchanged.",
+  "source_sha256": "6fc7d9ccd2dd993a38a20dfe742bebc0569c4657d03daed6a23d9ff0777cf75e",
+  "test_sha256": "3390913ab32d485483cf697ba0064ccc2c0f8ae549f3efece62eb244a8c60995",
+  "before_after_hash_manifests_identical": true,
+  "argv_recorded_before_execution": "offload-budget-portable-fixture-tests-argv.json",
+  "invocation_argv_confirmed_after_execution": [
+    "env",
+    "OFFLOAD_COMPARISON_FIXTURE=<COMPARISON_PACKAGE>/results/2026-10-08/candidate-clock/comparison-v2.json",
+    "python3", "<RESEARCH_WORKSPACE>/run_bounded.py",
+    "offload-budget-portable-fixture-tests",
+    "python3", "-B", "-m", "unittest", "discover",
+    "-s", "<ASSESSOR_WORKSPACE>/tools",
+    "-p", "test_assess_offload_budget.py", "-v"
+  ],
+  "resources": {
+    "elapsed_seconds": 0.402,
+    "max_child_rss_kib_upper_bound": 32328,
+    "memory_available_kib_before": 6329104,
+    "memory_available_kib_after": 6305784,
+    "cpu_affinity": [0],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  "wrapper_log": "<RESEARCH_WORKSPACE>/run-evidence-2026-10-08/offload-budget-portable-fixture-tests.log",
+  "wrapper_resource_record": "<RESEARCH_WORKSPACE>/run-evidence-2026-10-08/offload-budget-portable-fixture-tests.resources.json"
+}

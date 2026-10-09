@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "source_commit": "0935ea513107b8e59db31f8d5bbc7817ae986147",
+  "license": "GPL-3.0-only; original GPL v3 license text included unchanged",
+  "files": [
+    {
+      "path": "comparison.json",
+      "source_label": "original_oam_evidence/comparison.json",
+      "raw_sha256": "7304d38e1f57058e41ace9b19e493e3b7c492f9f7be9ce1049af6a6c7d244cc6",
+      "sha256": "7304d38e1f57058e41ace9b19e493e3b7c492f9f7be9ce1049af6a6c7d244cc6",
+      "raw_bytes": 12959,
+      "bytes": 12959,
+      "sanitized": false
+    },
+    {
+      "path": "check_oam_trace.py",
+      "source_label": "original_oam_evidence/check_oam_trace.py",
+      "raw_sha256": "5e5d40b71320824b68b44b563bded226046253f95577a4bc279b3c26e98e52fb",
+      "sha256": "5e5d40b71320824b68b44b563bded226046253f95577a4bc279b3c26e98e52fb",
+      "raw_bytes": 5053,
+      "bytes": 5053,
+      "sanitized": false
+    },
+    {
+      "path": "test_check_oam_trace.py",
+      "source_label": "original_oam_evidence/test_check_oam_trace.py",
+      "raw_sha256": "612fc5cb1021b19081f3899399e53f8c38552a5417d24c8b3cc1793bb301ee18",
+      "sha256": "612fc5cb1021b19081f3899399e53f8c38552a5417d24c8b3cc1793bb301ee18",
+      "raw_bytes": 2820,
+      "bytes": 2820,
+      "sanitized": false
+    },
+    {
+      "path": "checker-tests.log",
+      "source_label": "original_oam_evidence/checker-tests.log",
+      "raw_sha256": "06e90541692cdb09d49958b111d40c7ae63235bb17ad14afafc9c0ff7a63c277",
+      "sha256": "06e90541692cdb09d49958b111d40c7ae63235bb17ad14afafc9c0ff7a63c277",
+      "raw_bytes": 952,
+      "bytes": 952,
+      "sanitized": false
+    },
+    {
+      "path": "feasibility.json",
+      "source_label": "original_oam_evidence/feasibility.json",
+      "raw_sha256": "924379e1218576086ee5b88c854dd5519f281e81d70875d6e8b0ce03098d4b4f",
+      "sha256": "924379e1218576086ee5b88c854dd5519f281e81d70875d6e8b0ce03098d4b4f",
+      "raw_bytes": 4831,
+      "bytes": 4831,
+      "sanitized": false
+    },
+    {
+      "path": "command-resource-manifest.json",
+      "source_label": "original_oam_evidence/command-resource-manifest.json",
+      "raw_sha256": "9ec2e26ec28693004f61ef2696b46aae1f10dadd3dca123c182dff2317a80f05",
+      "sha256": "bd6aad1d1832cff954ad3b228e61751669b887c421da9d58c94087de2f80be7c",
+      "raw_bytes": 11029,
+      "bytes": 10573,
+      "sanitized": true
+    },
+    {
+      "path": "recipes/probe-initial-prefix.json",
+      "source_label": "derived_probe_configuration",
+      "raw_sha256": "e64b888a112cf399004db491f18d5d7bd47c89d1d7c9cd282560453cbeb86ebb",
+      "sha256": "e64b888a112cf399004db491f18d5d7bd47c89d1d7c9cd282560453cbeb86ebb",
+      "bytes": 304,
+      "sanitized": false
+    },
+    {
+      "path": "timing-crosscheck.json",
+      "source_label": "original_oam_evidence/timing-crosscheck.json",
+      "raw_sha256": "df1a6614b80e1be2cbc848c3dc3f38f38abd6add26d14d47bf6982e0e09256d0",
+      "sha256": "df1a6614b80e1be2cbc848c3dc3f38f38abd6add26d14d47bf6982e0e09256d0",
+      "raw_bytes": 4213,
+      "bytes": 4213,
+      "sanitized": false
+    }
+  ],
+  "sanitization": {
+    "replacement": "${RESEARCH_ROOT}",
+    "meaning": "private local research workspace root; paths below it retain their relative layout",
+    "raw_originals_modified": false,
+    "numeric_results_and_input_source_result_hashes_preserved": true
+  },
+  "excluded": [
+    "ROM bodies",
+    "state bodies",
+    "movie bodies",
+    "image and audio bodies",
+    "raw trace and raw memory",
+    "executable bodies",
+    "build_evidence.py with private hardcoded paths",
+    "__pycache__"
+  ],
+  "verification_record": "Already recorded runs and checker results; no emulator, build, or test rerun during packaging.",
+  "source_semantics": "The checker reconstructs only independently fully overwritten physical WRAM OAM output within qualified job spans; no initial buffer bytes are assumed."
+}

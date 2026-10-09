@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+  "frames": 1800,
+  "region": "ntsc",
+  "movie_contains_core_setting": true,
+  "compared_cores": [
+    "fast",
+    "accurate"
+  ],
+  "holds_zero_based_end_exclusive": [
+    [
+      240,
+      243,
+      4096,
+      0
+    ],
+    [
+      500,
+      503,
+      4096,
+      0
+    ],
+    [
+      1200,
+      1203,
+      4096,
+      0
+    ]
+  ],
+  "input_payload_sha256": "8be74d6e7e4b9e6c758d1e32457d1a2d818aa16289f9fd6d8e88eedfed8e76f5",
+  "generated_from_power_on": true,
+  "movies": {
+    "same-input1800.ymv": "530d5f7cb196071c3ab345ac7a51f29c1265dba974390bf78d9d5c0e2af30b6c",
+    "same-input1800-accurate.ymv": "59b7bbc1776cb45cf25d55ba2211fde66615b5a0bab3d87f580bc2b08a934267"
+  },
+  "comparison_scope": "same generated per-frame button schedule; not a recorded replay equivalence claim across accuracy modes"
+}

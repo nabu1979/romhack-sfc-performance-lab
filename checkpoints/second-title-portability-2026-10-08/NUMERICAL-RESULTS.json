@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "units": "emulated master cycles; wall times below are historical host seconds",
+  "capture": {
+    "skip_frames_requested": 0,
+    "sample_frame_cap": 120,
+    "frame_cap_explicit": true,
+    "run_frames_completed": 120,
+    "sampled_intervals": 120,
+    "sample_frame_cap_reached": true,
+    "skip_completed": true,
+    "stop_reason": "movie_eof_and_tail",
+    "sample_first_emulated_frame": 1800,
+    "sample_last_emulated_frame": 1919,
+    "sample_start_master_clock": 643262428,
+    "sample_end_master_clock": 686096130,
+    "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+    "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+    "coverage": "not_requested"
+  },
+  "frame_totals": {
+    "cpu_master_cycles": 41938630,
+    "gdma_master_cycles": 835792,
+    "hdma_master_cycles": 59280,
+    "elapsed_master_cycles": 42833702,
+    "halted_master_cycles": 0,
+    "stopped_master_cycles": 0
+  },
+  "observed_emulated_seconds": 1.994373493989367,
+  "frame_accounting": {
+    "intervals": 120,
+    "initial_partial_intervals": 1,
+    "mismatches": 0,
+    "errors": 0
+  },
+  "work_probes": {
+    "completed_jobs": 119,
+    "incomplete_jobs": 1,
+    "record_count": 120,
+    "excluded_unknown_start_prefixes": 1,
+    "excluded_initial_prefix": {
+      "end": {
+        "frame": 1800,
+        "master_clock": 643426408,
+        "cpu_master_cycles": 163486,
+        "gdma_master_cycles": 0,
+        "hdma_master_cycles": 494
+      }
+    },
+    "failure": null,
+    "complete_job_deltas": {
+      "elapsed_master_cycles": {
+        "minimum": 189736,
+        "maximum": 259006,
+        "sum": 24685068,
+        "mean": 207437.5462184874
+      },
+      "cpu_master_cycles": {
+        "minimum": 189242,
+        "maximum": 258512,
+        "sum": 24626282,
+        "mean": 206943.5462184874
+      },
+      "gdma_master_cycles": {
+        "minimum": 0,
+        "maximum": 0,
+        "sum": 0,
+        "mean": 0.0
+      },
+      "hdma_master_cycles": {
+        "minimum": 494,
+        "maximum": 494,
+        "sum": 58786,
+        "mean": 494.0
+      }
+    },
+    "complete_job_accounting_mismatches": 0,
+    "configured_deadline_counts": {
+      "completed_at_or_before_configured_deadline": 119,
+      "incomplete_job": 1
+    },
+    "configured_deadline_margin_minimum": 80128,
+    "configured_deadline_margin_maximum": 148508,
+    "deadline_and_job_semantics": "unvalidated; the configured marker window is not established as a whole game update",
+    "sequence_counter": "unsupported: no validated update sequence; WRAM 02c3 is an 8-bit slot-scheduler count, 02c4 is an unrelated NMI count; do not combine as u16"
+  },
+  "repeat": {
+    "bytes_equal": true,
+    "first_sha256": "6af89245c83f5eeece69b5aa0384126df8e7392e47d4997c3521545f1dc734d6",
+    "repeat_sha256": "6af89245c83f5eeece69b5aa0384126df8e7392e47d4997c3521545f1dc734d6",
+    "repeat_report_included": false,
+    "repeat_skip_frames": 0
+  },
+  "invalid_default_skip_repeat": {
+    "raw_report": "reports/invalid-repeat-default-skip300.json",
+    "sha256": "d9cdfa27279665b32e1347ed60d72cec4022be8b7168e74ef561a030fb1c7c31",
+    "skip_frames": 300,
+    "movie_frames": 120,
+    "sampled_intervals": 0,
+    "counts_as_success": false,
+    "process_returncode": 0
+  },
+  "gradius_legacy_regression": {
+    "whole_report_byte_equal": true,
+    "sha256": "eae55a858d8eb42bb96981a7927736260475470853d083858a71b082d2f790c0",
+    "baseline_label": "candidate_clock_ordinary_reference",
+    "sampled_intervals": 119,
+    "completed_jobs": 58,
+    "incomplete_jobs": 1,
+    "claim_scope": "This legacy report remains byte-identical; no Chou whole-state equivalence claim."
+  },
+  "renderer_agreement": {
+    "frames": 1800,
+    "accurate_returncode": 0,
+    "accurate_elapsed_seconds": 20.442,
+    "final_ppm_bytes_equal": true,
+    "final_ppm_sha256": "488bfc65e3902b3a0a7eb00e764d508bab9fd1d209e42e99758452c07a2520d2",
+    "input_schedule_recipe": "recipes/same-input1800-recipe.json",
+    "visual_assessment_source": "Prior scene review, not a new visual inspection during packaging",
+    "visual_assessment": "HUD observed with black playfield in both modes; player control and target crowded scene not validated.",
+    "scope": "Same Yamabuki engine, two renderer modes, same generated button schedule; not independent emulator compatibility validation or a recorded cross-core replay-equivalence claim.",
+    "fast_endpoint_origin": "Earlier three consecutive 600-frame recipe stages; comparison is to their 1800-frame endpoint.",
+    "generated_movie_payloads_equal_rechecked": true,
+    "payload_matches_reconstructed_recipe": true,
+    "input_payload_sha256": "8be74d6e7e4b9e6c758d1e32457d1a2d818aa16289f9fd6d8e88eedfed8e76f5",
+    "movie_byte_difference_offsets": [
+      6
+    ]
+  },
+  "historical_runs": [
+    {
+      "label": "probe-prefix-core-tests",
+      "returncode": 0,
+      "elapsed_seconds": 7.014,
+      "max_child_rss_kib_upper_bound": 241360
+    },
+    {
+      "label": "probe-prefix-frontend-tests",
+      "returncode": 0,
+      "elapsed_seconds": 1.391,
+      "max_child_rss_kib_upper_bound": 152836
+    },
+    {
+      "label": "probe-prefix-headless-build",
+      "returncode": 0,
+      "elapsed_seconds": 4.521,
+      "max_child_rss_kib_upper_bound": 208424
+    },
+    {
+      "label": "probe-prefix-gradius-legacy-regression",
+      "returncode": 0,
+      "elapsed_seconds": 4.401,
+      "max_child_rss_kib_upper_bound": 20412
+    },
+    {
+      "label": "chou-probe-prefix-real",
+      "returncode": 0,
+      "elapsed_seconds": 2.208,
+      "max_child_rss_kib_upper_bound": 21372
+    },
+    {
+      "label": "chou-probe-prefix-repeat",
+      "returncode": 0,
+      "elapsed_seconds": 2.353,
+      "max_child_rss_kib_upper_bound": 21372
+    },
+    {
+      "label": "chou-probe-prefix-repeat-skip0",
+      "returncode": 0,
+      "elapsed_seconds": 2.528,
+      "max_child_rss_kib_upper_bound": 21372
+    },
+    {
+      "label": "chou-accurate-render-reference",
+      "returncode": 1,
+      "elapsed_seconds": 0.033,
+      "max_child_rss_kib_upper_bound": 9344
+    },
+    {
+      "label": "chou-accurate-render-reference-valid",
+      "returncode": -6,
+      "elapsed_seconds": 23.186,
+      "max_child_rss_kib_upper_bound": 42924
+    },
+    {
+      "label": "chou-accurate-render-only",
+      "returncode": 0,
+      "elapsed_seconds": 20.442,
+      "max_child_rss_kib_upper_bound": 16556
+    },
+    {
+      "label": "chou-portability-replay",
+      "returncode": 0,
+      "elapsed_seconds": 4.04,
+      "max_child_rss_kib_upper_bound": 165444
+    },
+    {
+      "label": "chou-portability-setup600",
+      "returncode": 0,
+      "elapsed_seconds": 5.835,
+      "max_child_rss_kib_upper_bound": 17928
+    },
+    {
+      "label": "chou-portability-start-after-loading600",
+      "returncode": 0,
+      "elapsed_seconds": 5.907,
+      "max_child_rss_kib_upper_bound": 19368
+    }
+  ],
+  "scene_validation": "unknown",
+  "causal_bottleneck": "unknown",
+  "sa1_potential": "unknown"
+}

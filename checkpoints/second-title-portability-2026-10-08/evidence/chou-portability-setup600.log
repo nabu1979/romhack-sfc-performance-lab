@@ -1,0 +1,7 @@
+[dump] pc=01:a6bd a=0207 x=0001 y=0000 d=0000 s=0275 dbr=00 p=b0 clk=214420828
+[dump] apu pc=034c control=31 in=00 00 00 00 out=06 00 00 f0
+ absent
+wrote <SECOND_TITLE_INPUTS>/setup600.state (668940 bytes) — the machine after frame 600
+movie: 600 frames replayed (no end hashes recorded — sync unverified)
+<PRIVATE_INPUTS>/input-0-normalized.sfc: 600 frames, 256x224, hash=045b5aaabee52325, audio=de9a4bef504b4695 (peak 9733)
+wrote <SECOND_TITLE_INPUTS>/setup600.ppm

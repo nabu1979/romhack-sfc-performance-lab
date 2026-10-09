@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "rom_sha256_recorded": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+  "identity_scope": "Hashes and sizes only; no ROM, savestate, input movie, memory dump, image, audio or executable bytes included.",
+  "inputs_and_renderer_endpoints": {
+    "probe_anchor": {
+      "bytes": 668940,
+      "sha256": "deacd63bcdc837bf02be50894e5b62bf490fb1cd7507ad57b369839b2d7c34c8",
+      "included": false
+    },
+    "probe_movie": {
+      "bytes": 669456,
+      "sha256": "b53a0c0133c43fccbb0ddd2daa1f566b4f5ecb3fbceeba082ea368b3c4441f7e",
+      "included": false
+    },
+    "fast_generated_1800_movie": {
+      "bytes": 7232,
+      "sha256": "530d5f7cb196071c3ab345ac7a51f29c1265dba974390bf78d9d5c0e2af30b6c",
+      "included": false
+    },
+    "accurate_generated_1800_movie": {
+      "bytes": 7232,
+      "sha256": "59b7bbc1776cb45cf25d55ba2211fde66615b5a0bab3d87f580bc2b08a934267",
+      "included": false
+    },
+    "fast_1800_endpoint_ppm": {
+      "bytes": 172047,
+      "sha256": "488bfc65e3902b3a0a7eb00e764d508bab9fd1d209e42e99758452c07a2520d2",
+      "included": false
+    },
+    "accurate_1800_endpoint_ppm": {
+      "bytes": 172047,
+      "sha256": "488bfc65e3902b3a0a7eb00e764d508bab9fd1d209e42e99758452c07a2520d2",
+      "included": false
+    }
+  },
+  "historical_normal_replay_artifacts": {
+    "audio.wav": {
+      "bytes": 255624,
+      "sha256": "f5074dfc4a95d25556a7b0aa9d4ea19c7e2b03c091480b3768b5d2a81c406f55",
+      "two_runs_byte_equal_rechecked": true,
+      "included": false
+    },
+    "endpoint.state": {
+      "bytes": 668940,
+      "sha256": "b3037dee1e7a5ab071ddfa00424307ba028b637e4c69920dadd6b1cb6b730f98",
+      "two_runs_byte_equal_rechecked": true,
+      "included": false
+    },
+    "frame.ppm": {
+      "bytes": 172047,
+      "sha256": "a0101ae69e7f5fc760e094cd65ec08a45abad5940c1baa4fda47a42bd41536fb",
+      "two_runs_byte_equal_rechecked": true,
+      "included": false
+    },
+    "frames.u64le": {
+      "bytes": 960,
+      "sha256": "3b6b6329234d004ac4fb83e24d98b55b9468260359afd3f071a65c22c23de56a",
+      "two_runs_byte_equal_rechecked": true,
+      "included": false
+    },
+    "ppu.txt": {
+      "bytes": 1839,
+      "sha256": "e8f3a3b7f005527a0d83cf51c92fe9129a1253eb498b2de86e41a17fd3953fef",
+      "two_runs_byte_equal_rechecked": true,
+      "included": false
+    },
+    "ram.bin": {
+      "bytes": 396320,
+      "sha256": "25728689c6730daf8c099f7ca8b385d1817e23430b17ff5b47f771e7fb589152",
+      "two_runs_byte_equal_rechecked": true,
+      "included": false
+    },
+    "vram_oam.bin": {
+      "bytes": 66080,
+      "sha256": "a35f1ec1f9e60eb6f41440cdbce289bc4869f1084375875a404bd1f819aba3a3",
+      "two_runs_byte_equal_rechecked": true,
+      "included": false
+    }
+  }
+}

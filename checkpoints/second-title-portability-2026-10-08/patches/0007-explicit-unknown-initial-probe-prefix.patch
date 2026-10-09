@@ -1,0 +1,396 @@
+From 0935ea513107b8e59db31f8d5bbc7817ae986147 Mon Sep 17 00:00:00 2001
+From: dot <dot@local.invalid>
+Date: Fri, 9 Oct 2026 08:01:49 +0900
+Subject: [PATCH] Allow explicit exclusion of one unknown-start probe prefix
+
+---
+ src/core/work_probe.zig               | 146 +++++++++++++++++++++++++-
+ src/frontends/headless/cli/report.zig | 138 +++++++++++++++++++++++-
+ 2 files changed, 280 insertions(+), 4 deletions(-)
+
+diff --git a/src/core/work_probe.zig b/src/core/work_probe.zig
+index a3dc43e..bda53c6 100644
+--- a/src/core/work_probe.zig
++++ b/src/core/work_probe.zig
+@@ -16,6 +16,9 @@ pub const Recipe = struct {
+     /// meaning is supplied by the case; observing it does not establish that
+     /// it is a game update counter or that two jobs are equivalent.
+     sequence_u16_offset: ?u16 = null,
++    /// Explicitly exclude at most one completion before any observed start in
++    /// the measured epoch. This never grants a completed-job observation.
++    allow_initial_unmatched_end: bool = false,
+ 
+     pub fn validate(self: Recipe) !void {
+         if (self.start_pc == self.end_pc) return error.AmbiguousMarker;
+@@ -54,6 +57,13 @@ pub const Job = struct {
+     sequence_at_end: ?u16 = null,
+ };
+ 
++/// Only the end was observed. There is no known start, duration, result hash,
++/// or deadline, and this event is excluded from the job records and counts.
++pub const ExcludedInitialPrefix = struct {
++    end: Snapshot,
++    sequence_at_end: ?u16 = null,
++};
++
+ pub const Failure = enum {
+     invalid_recipe,
+     nested_start,
+@@ -73,6 +83,7 @@ pub const Observer = struct {
+     failure: ?Failure = null,
+     enabled: bool = false,
+     epoch_initial_partial: bool = false,
++    excluded_initial_prefix: ?ExcludedInitialPrefix = null,
+     last_master_clock: ?u64 = null,
+     last_snapshot: ?Snapshot = null,
+     last_deadline_scheduled: ?u64 = null,
+@@ -95,7 +106,8 @@ pub const Observer = struct {
+     }
+ 
+     /// Discard warm-up observations at the same boundary as the cycle epoch.
+-    /// A completion without a new start remains ambiguous and fails closed.
++    /// A completion without a new start fails closed unless its exclusion is
++    /// explicitly enabled by the recipe. Physical-frame partiality is separate.
+     pub fn beginEpoch(self: *Observer, initial_partial: bool) void {
+         self.* = init(self.recipe);
+         self.enabled = true;
+@@ -136,6 +148,14 @@ pub const Observer = struct {
+             self.count += 1;
+         } else if (pc == self.recipe.end_pc) {
+             const index = self.active orelse {
++                if (self.recipe.allow_initial_unmatched_end and self.count == 0 and self.excluded_initial_prefix == null) {
++                    if (result.len != self.recipe.result_bytes) {
++                        self.failure = .result_size_mismatch;
++                        return;
++                    }
++                    self.excluded_initial_prefix = .{ .end = now, .sequence_at_end = sequence };
++                    return;
++                }
+                 self.failure = .unmatched_end;
+                 return;
+             };
+@@ -290,6 +310,130 @@ test "probe: disabled warmup is ignored and a new epoch resets observations" {
+     try std.testing.expect(p.records[0].end == null);
+ }
+ 
++test "probe: initial unmatched end exclusion is opt-in and never consumes a job" {
++    try std.testing.expect(!test_recipe.allow_initial_unmatched_end);
++    var strict = Observer.init(test_recipe);
++    strict.beginEpoch(true);
++    strict.onPc(test_recipe.end_pc, sample(20, 10, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.unmatched_end, strict.failure.?);
++    try std.testing.expect(strict.excluded_initial_prefix == null);
++
++    var recipe = test_recipe;
++    recipe.allow_initial_unmatched_end = true;
++    recipe.max_jobs = 1;
++    for ([_]?u16{ null, 0 }) |sequence_offset| {
++        recipe.sequence_u16_offset = sequence_offset;
++        var p = Observer.init(recipe);
++        p.beginEpoch(false);
++        p.onPc(recipe.end_pc, sample(20, 10, 0, 0), &.{ 0x34, 0x12 });
++        try std.testing.expect(p.failure == null);
++        try std.testing.expect(!p.epoch_initial_partial);
++        try std.testing.expectEqual(@as(usize, 0), p.count);
++        try std.testing.expect(p.active == null);
++        const prefix = p.excluded_initial_prefix.?;
++        try std.testing.expectEqual(@as(u64, 20), prefix.end.master_clock);
++        try std.testing.expectEqual(if (sequence_offset != null) @as(?u16, 0x1234) else null, prefix.sequence_at_end);
++        p.onPc(recipe.start_pc, sample(30, 20, 0, 0), &.{ 0x35, 0x12 });
++        p.onPc(recipe.end_pc, sample(70, 40, 12, 8), &.{ 0x36, 0x12 });
++        try std.testing.expect(p.failure == null);
++        try std.testing.expectEqual(@as(usize, 1), p.count);
++        try std.testing.expectEqual(@as(u32, 0), p.records[0].index);
++        try std.testing.expectEqual(@as(u64, 30), p.records[0].start.master_clock);
++        try std.testing.expectEqual(@as(u64, 70), p.records[0].end.?.master_clock);
++        try std.testing.expect(p.records[0].result_sha256 != null);
++        p.onPc(recipe.start_pc, sample(80, 50, 12, 8), &.{ 1, 2 });
++        try std.testing.expectEqual(Failure.record_limit, p.failure.?);
++        try std.testing.expectEqual(@as(usize, 1), p.count);
++    }
++}
++
++test "probe: prefix exclusion rejects a second end or any end after a started job" {
++    var recipe = test_recipe;
++    recipe.allow_initial_unmatched_end = true;
++    var p = Observer.init(recipe);
++    p.beginEpoch(false);
++    p.onPc(recipe.end_pc, sample(20, 10, 0, 0), &.{ 1, 2 });
++    p.onPc(recipe.end_pc, sample(30, 20, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.unmatched_end, p.failure.?);
++    try std.testing.expectEqual(@as(usize, 0), p.count);
++    try std.testing.expectEqual(@as(u64, 20), p.excluded_initial_prefix.?.end.master_clock);
++    for ([_]bool{ false, true }) |include_prefix| {
++        p.beginEpoch(false);
++        if (include_prefix) p.onPc(recipe.end_pc, sample(20, 10, 0, 0), &.{ 1, 2 });
++        p.onPc(recipe.start_pc, sample(30, 20, 0, 0), &.{ 1, 2 });
++        p.onPc(recipe.end_pc, sample(40, 30, 0, 0), &.{ 1, 2 });
++        p.onPc(recipe.end_pc, sample(50, 40, 0, 0), &.{ 1, 2 });
++        try std.testing.expectEqual(Failure.unmatched_end, p.failure.?);
++        try std.testing.expectEqual(include_prefix, p.excluded_initial_prefix != null);
++        try std.testing.expectEqual(@as(usize, 1), p.count);
++    }
++}
++
++test "probe: prefix exclusion preserves nested-start accounting and result checks" {
++    var recipe = test_recipe;
++    recipe.allow_initial_unmatched_end = true;
++    var p = Observer.init(recipe);
++    p.beginEpoch(false);
++    p.onPc(recipe.end_pc, sample(20, 10, 0, 0), &.{ 1, 2 });
++    p.onPc(recipe.start_pc, sample(30, 20, 0, 0), &.{ 1, 2 });
++    p.onPc(recipe.start_pc, sample(40, 30, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.nested_start, p.failure.?);
++    p.beginEpoch(false);
++    p.onPc(recipe.end_pc, sample(20, 10, 0, 0), &.{ 1, 2 });
++    p.onPc(recipe.start_pc, sample(30, 20, 0, 0), &.{ 1, 2 });
++    p.onPc(recipe.end_pc, sample(40, 21, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.cycle_accounting_mismatch, p.failure.?);
++    p.beginEpoch(false);
++    p.onPc(recipe.end_pc, sample(20, 10, 0, 0), &.{ 1, 2 });
++    p.onPc(recipe.start_pc, sample(30, 9, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.nonmonotonic_clock, p.failure.?);
++    p.beginEpoch(false);
++    p.onPc(recipe.end_pc, sample(20, 10, 0, 0), &.{ 1, 2 });
++    p.onPc(recipe.start_pc, sample(30, 20, 0, 0), &.{ 1, 2 });
++    p.onPc(recipe.end_pc, sample(40, 30, 0, 0), &.{1});
++    try std.testing.expectEqual(Failure.result_size_mismatch, p.failure.?);
++    for ([_]?u16{ null, 0 }) |sequence_offset| {
++        recipe.sequence_u16_offset = sequence_offset;
++        p = Observer.init(recipe);
++        p.beginEpoch(false);
++        p.onPc(recipe.end_pc, sample(20, 10, 0, 0), &.{1});
++        try std.testing.expectEqual(Failure.result_size_mismatch, p.failure.?);
++        try std.testing.expect(p.excluded_initial_prefix == null);
++        try std.testing.expectEqual(@as(usize, 0), p.count);
++    }
++    recipe.sequence_u16_offset = 1;
++    p = Observer.init(recipe);
++    p.beginEpoch(false);
++    p.onPc(recipe.end_pc, sample(20, 10, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.invalid_recipe, p.failure.?);
++    try std.testing.expect(p.excluded_initial_prefix == null);
++}
++
++test "probe: a new epoch resets excluded prefix and its one-end allowance" {
++    var recipe = test_recipe;
++    recipe.allow_initial_unmatched_end = true;
++    var p = Observer.init(recipe);
++    p.beginEpoch(true);
++    p.onPc(recipe.end_pc, sample(20, 10, 0, 0), &.{ 1, 2 });
++    p.onPc(recipe.start_pc, sample(30, 20, 0, 0), &.{ 1, 2 });
++    p.onVBlank(1, 40, 40);
++    p.onPc(recipe.start_pc, sample(50, 40, 0, 0), &.{ 1, 2 });
++    try std.testing.expectEqual(Failure.nested_start, p.failure.?);
++    p.beginEpoch(false);
++    try std.testing.expect(p.failure == null);
++    try std.testing.expect(p.excluded_initial_prefix == null);
++    try std.testing.expect(p.active == null);
++    try std.testing.expectEqual(@as(usize, 0), p.count);
++    try std.testing.expect(p.last_master_clock == null);
++    try std.testing.expect(p.last_snapshot == null);
++    try std.testing.expect(p.last_deadline_scheduled == null);
++    try std.testing.expect(!p.epoch_initial_partial);
++    p.onPc(recipe.end_pc, sample(10, 0, 0, 0), &.{ 3, 4 });
++    try std.testing.expect(p.failure == null);
++    try std.testing.expectEqual(@as(u64, 10), p.excluded_initial_prefix.?.end.master_clock);
++    try std.testing.expectEqual(@as(usize, 0), p.count);
++}
++
+ test "probe: nested start and record limit fail closed" {
+     var p = Observer.init(test_recipe);
+     p.beginEpoch(false);
+diff --git a/src/frontends/headless/cli/report.zig b/src/frontends/headless/cli/report.zig
+index d97fbb2..1944f20 100644
+--- a/src/frontends/headless/cli/report.zig
++++ b/src/frontends/headless/cli/report.zig
+@@ -783,6 +783,14 @@ fn probeInteger(object: std.json.ObjectMap, field: []const u8, min: i64, max: i6
+     return @intCast(n);
+ }
+ 
++fn probeOptionalBoolean(object: std.json.ObjectMap, field: []const u8) !bool {
++    const value = object.get(field) orelse return false;
++    return switch (value) {
++        .bool => |boolean| boolean,
++        else => error.InvalidWorkProbeFieldType,
++    };
++}
++
+ fn probeHex(comptime T: type, text: []const u8) !T {
+     const digits = if (std.mem.startsWith(u8, text, "0x") or std.mem.startsWith(u8, text, "0X")) text[2..] else text;
+     if (digits.len == 0 or digits.len > @divTrunc(@bitSizeOf(T) + 3, 4))
+@@ -808,6 +816,7 @@ fn parseWorkProbeRecipe(gpa: std.mem.Allocator, bytes: []const u8, loaded_rom_sh
+     const fields = [_][]const u8{
+         "schema_version", "start_pc", "end_pc",            "result_wram_offset",
+         "result_bytes",   "max_jobs", "loaded_rom_sha256", "sequence_u16_offset",
++        "allow_initial_unmatched_end",
+     };
+     for (object.keys()) |key| {
+         var known = false;
+@@ -837,6 +846,7 @@ fn parseWorkProbeRecipe(gpa: std.mem.Allocator, bytes: []const u8, loaded_rom_sh
+             try probeInteger(object, "sequence_u16_offset", 0, @as(i64, result_bytes) - 2)
+         else
+             null,
++        .allow_initial_unmatched_end = try probeOptionalBoolean(object, "allow_initial_unmatched_end"),
+     };
+     try recipe.validate();
+     return .{
+@@ -1034,7 +1044,23 @@ const WorkProbeConfigEvidence = struct {
+             .loaded_rom_sha256 = @as([]const u8, &self.config.loaded_rom_sha256),
+         };
+         if (recipe.sequence_u16_offset) |offset| {
+-            try writeExtendedJson(jws, base, .{ .sequence_u16_offset = offset });
++            if (recipe.allow_initial_unmatched_end) {
++                try writeExtendedJson(jws, base, .{ .sequence_u16_offset = offset, .allow_initial_unmatched_end = true });
++            } else try writeExtendedJson(jws, base, .{ .sequence_u16_offset = offset });
++        } else if (recipe.allow_initial_unmatched_end) {
++            try writeExtendedJson(jws, base, .{ .allow_initial_unmatched_end = true });
++        } else try jws.write(base);
++    }
++};
++
++const WorkProbeExcludedPrefixEvidence = struct {
++    prefix: core.work_probe.ExcludedInitialPrefix,
++    sequence_configured: bool,
++
++    pub fn jsonStringify(self: @This(), jws: anytype) !void {
++        const base = .{ .end = self.prefix.end };
++        if (self.sequence_configured) {
++            try writeExtendedJson(jws, base, .{ .sequence_at_end = self.prefix.sequence_at_end });
+         } else try jws.write(base);
+     }
+ };
+@@ -1111,7 +1137,7 @@ const WorkProbeEvidence = struct {
+         for (observer.records[0..observer.count], jobs[0..observer.count]) |job, *record| {
+             record.* = .{ .job = job, .invalid = observer.failure != null, .sequence_configured = self.config.recipe.sequence_u16_offset != null };
+         }
+-        try jws.write(.{
++        const base = .{
+             .schema_version = @as(u32, 1),
+             .recipe_sha256 = @as([]const u8, &self.config.recipe_sha256),
+             .recipe_sha256_scope = "exact recipe file bytes",
+@@ -1137,7 +1163,17 @@ const WorkProbeEvidence = struct {
+             .causal_bottleneck = "unknown",
+             .sa1_potential = "unknown",
+             .jobs = jobs[0..observer.count],
+-        });
++        };
++        if (self.config.recipe.allow_initial_unmatched_end) {
++            const prefix: ?WorkProbeExcludedPrefixEvidence = if (observer.excluded_initial_prefix) |event|
++                .{ .prefix = event, .sequence_configured = self.config.recipe.sequence_u16_offset != null }
++            else
++                null;
++            try writeExtendedJson(jws, base, .{
++                .initial_unmatched_end_policy = "exclude_one_unknown_start_prefix_before_any_start",
++                .excluded_initial_prefix = prefix,
++            });
++        } else try jws.write(base);
+     }
+ };
+ 
+@@ -1265,6 +1301,102 @@ test "probe recipe rejects unknown duplicate missing fields and malformed bounds
+ }
+ 
+ 
++test "probe initial unmatched end policy requires a strict boolean and keeps recipe bindings" {
++    const gpa = testing.allocator;
++    const enabled_json = try std.mem.replaceOwned(u8, gpa, probe_test_recipe_json,
++        "\"max_jobs\":128", "\"max_jobs\":128,\"allow_initial_unmatched_end\":true");
++    defer gpa.free(enabled_json);
++    const enabled = try parseWorkProbeRecipe(gpa, enabled_json, probe_test_rom_sha256);
++    try testing.expect(enabled.recipe.allow_initial_unmatched_end);
++    const enabled_hash = sha256Hex(enabled_json);
++    try testing.expectEqualSlices(u8, &enabled_hash, &enabled.recipe_sha256);
++    const legacy = try parseWorkProbeRecipe(gpa, probe_test_recipe_json, probe_test_rom_sha256);
++    try testing.expect(!legacy.recipe.allow_initial_unmatched_end);
++    const disabled_json = try std.mem.replaceOwned(u8, gpa, enabled_json, "true", "false");
++    defer gpa.free(disabled_json);
++    const disabled = try parseWorkProbeRecipe(gpa, disabled_json, probe_test_rom_sha256);
++    try testing.expect(!disabled.recipe.allow_initial_unmatched_end);
++    for ([_][]const u8{ "0", "1", "1.0", "null", "\"true\"", "[]", "{}" }) |value| {
++        const invalid = try std.mem.replaceOwned(u8, gpa, enabled_json, "true", value);
++        defer gpa.free(invalid);
++        try testing.expectError(error.InvalidWorkProbeFieldType, parseWorkProbeRecipe(gpa, invalid, probe_test_rom_sha256));
++    }
++    const duplicate = try std.mem.replaceOwned(u8, gpa, enabled_json, "\"allow_initial_unmatched_end\":true",
++        "\"allow_initial_unmatched_end\":true,\"allow_initial_unmatched_end\":false");
++    defer gpa.free(duplicate);
++    try testing.expectError(error.DuplicateField, parseWorkProbeRecipe(gpa, duplicate, probe_test_rom_sha256));
++    try testing.expectError(error.WorkProbeRomMismatch, parseWorkProbeRecipe(gpa, enabled_json, @splat('1')));
++    const bad_range = try std.mem.replaceOwned(u8, gpa, enabled_json, "1ff00", "1ffff");
++    defer gpa.free(bad_range);
++    try testing.expectError(error.ResultRange, parseWorkProbeRecipe(gpa, bad_range, probe_test_rom_sha256));
++
++    // Only the exact recipe digest differs when false is explicitly supplied.
++    var disabled_same_digest = disabled;
++    disabled_same_digest.recipe_sha256 = legacy.recipe_sha256;
++    var observer = core.work_probe.Observer.init(legacy.recipe);
++    observer.beginEpoch(true);
++    const before = try std.fmt.allocPrint(gpa, "{f}", .{std.json.fmt(WorkProbeEvidence{ .config = &legacy, .observer = &observer }, .{})});
++    defer gpa.free(before);
++    const after = try std.fmt.allocPrint(gpa, "{f}", .{std.json.fmt(WorkProbeEvidence{ .config = &disabled_same_digest, .observer = &observer }, .{})});
++    defer gpa.free(after);
++    try testing.expectEqualStrings(before, after);
++    const parsed = try std.json.parseFromSlice(std.json.Value, gpa, after, .{});
++    defer parsed.deinit();
++    const root = parsed.value.object;
++    try testing.expect(!root.contains("initial_unmatched_end_policy"));
++    try testing.expect(!root.contains("excluded_initial_prefix"));
++    try testing.expect(!root.get("effective_config").?.object.contains("allow_initial_unmatched_end"));
++}
++
++test "probe opt-in JSON records only the excluded prefix end without completed-job credit" {
++    const gpa = testing.allocator;
++    var config = try parseWorkProbeRecipe(gpa, probe_test_recipe_json, probe_test_rom_sha256);
++    config.recipe.allow_initial_unmatched_end = true;
++    for ([_]?u16{ null, 8 }) |sequence_offset| {
++        config.recipe.sequence_u16_offset = sequence_offset;
++        var observer = core.work_probe.Observer.init(config.recipe);
++        observer.beginEpoch(false);
++        var result: [256]u8 = @splat(0);
++        result[8] = 0x34;
++        result[9] = 0x12;
++        // Serialize both the permitted-but-unobserved state and the event.
++        for (0..2) |i| {
++            if (i == 1) observer.onPc(config.recipe.end_pc, probeTestSnapshot(100, 20, 0, 0), &result);
++            const bytes = try std.fmt.allocPrint(gpa, "{f}", .{std.json.fmt(WorkProbeEvidence{ .config = &config, .observer = &observer }, .{})});
++            defer gpa.free(bytes);
++            const parsed = try std.json.parseFromSlice(std.json.Value, gpa, bytes, .{});
++            defer parsed.deinit();
++            const root = parsed.value.object;
++            try testing.expect(root.get("effective_config").?.object.get("allow_initial_unmatched_end").?.bool);
++            try testing.expectEqual(sequence_offset != null, root.get("effective_config").?.object.contains("sequence_u16_offset"));
++            try testing.expectEqualStrings("exclude_one_unknown_start_prefix_before_any_start", root.get("initial_unmatched_end_policy").?.string);
++            try testing.expectEqual(@as(i64, 0), root.get("record_count").?.integer);
++            try testing.expectEqual(@as(i64, 0), root.get("completed_jobs").?.integer);
++            try testing.expectEqual(@as(i64, 0), root.get("incomplete_jobs").?.integer);
++            try testing.expectEqualStrings("no_jobs_observed", root.get("evidence_status").?.string);
++            try testing.expect(!root.get("epoch_initial_partial").?.bool);
++            try testing.expectEqual(@as(usize, 0), root.get("jobs").?.array.items.len);
++            const prefix = root.get("excluded_initial_prefix").?;
++            if (i == 0) {
++                try testing.expect(prefix == .null);
++            } else {
++                try testing.expectEqual(@as(usize, if (sequence_offset != null) 2 else 1), prefix.object.count());
++                try testing.expectEqual(@as(i64, 100), prefix.object.get("end").?.object.get("master_clock").?.integer);
++                try testing.expectEqual(sequence_offset != null, prefix.object.contains("sequence_at_end"));
++                if (sequence_offset != null) try testing.expectEqual(@as(i64, 0x1234), prefix.object.get("sequence_at_end").?.integer);
++            }
++        }
++        observer.onPc(config.recipe.start_pc, probeTestSnapshot(110, 30, 0, 0), &result);
++        observer.onPc(config.recipe.end_pc, probeTestSnapshot(140, 60, 0, 0), &result);
++        observer.onVBlank(1, 150, 150);
++        try testing.expect(observer.failure == null);
++        const summary = summariseWorkProbe(&observer);
++        try testing.expectEqual(@as(usize, 1), summary.completed_jobs);
++        try testing.expectEqual(@as(usize, 0), summary.incomplete_jobs);
++        try testing.expectEqual(@as(usize, 1), summary.complete_job_and_deadline_observations);
++    }
++}
++
+ test "probe optional sequence offset is bounded and emits fields only when configured" {
+     const gpa = testing.allocator;
+     const enabled_json = try std.mem.replaceOwned(u8, gpa, probe_test_recipe_json,
+-- 
+2.52.0
+

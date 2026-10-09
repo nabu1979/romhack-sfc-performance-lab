@@ -1,0 +1,9 @@
+[dump] pc=02:829d a=00b0 x=0001 y=0010 d=0748 s=011e dbr=00 p=10 clk=643262428
+[dump] apu pc=0bf8 control=31 in=00 00 00 00 out=17 00 00 69
+SC, end hashes absent
+movie anchor: movie restored (600 frames replay from it)
+wrote <SECOND_TITLE_INPUTS>/start-after-loading600.state (668940 bytes) — the machine after frame 600
+movie: 600 frames replayed (no end hashes recorded — sync unverified)
+<PRIVATE_INPUTS>/input-0-normalized.sfc: 600 frames, 256x224, hash=ad0b30484c92bf3f, audio=2858e8db084a62f8 (peak 30319)
+wrote <SECOND_TITLE_INPUTS>/start-after-loading600.ppm
+wrote <SECOND_TITLE_INPUTS>/start-after-loading600.ppu

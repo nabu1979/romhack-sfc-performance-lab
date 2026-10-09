@@ -1,0 +1,14 @@
+{
+  "label": "chou-probe-prefix-repeat-skip0",
+  "returncode": 0,
+  "elapsed_seconds": 2.528,
+  "max_child_rss_kib_upper_bound": 21372,
+  "memory_available_kib_before": 6343008,
+  "memory_available_kib_after": 6330620,
+  "cpu_affinity": [
+    0
+  ],
+  "nice_increment": 10,
+  "timeout_seconds": 90,
+  "address_space_limit_bytes": 2147483648
+}

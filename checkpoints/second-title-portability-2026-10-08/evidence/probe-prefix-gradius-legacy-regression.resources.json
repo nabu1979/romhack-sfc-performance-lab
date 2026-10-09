@@ -1,0 +1,14 @@
+{
+  "label": "probe-prefix-gradius-legacy-regression",
+  "returncode": 0,
+  "elapsed_seconds": 4.401,
+  "max_child_rss_kib_upper_bound": 20412,
+  "memory_available_kib_before": 6326216,
+  "memory_available_kib_after": 6324736,
+  "cpu_affinity": [
+    0
+  ],
+  "nice_increment": 10,
+  "timeout_seconds": 90,
+  "address_space_limit_bytes": 2147483648
+}

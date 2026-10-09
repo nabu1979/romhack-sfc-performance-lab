@@ -1,0 +1,26 @@
+1/25 console.test_0...OK
+2/25 console.test.probe: configured completion observes committed result and leaves machine unchanged...OK
+3/25 console.test.probe: executable small SRAM markers do not depend on opcode peeking...OK
+4/25 memory.bus.test_0...OK
+5/25 cpu.wdc65816.test_0...OK
+6/25 work_probe.test.probe: recipe bounds are explicit and reject ambiguous markers...OK
+7/25 work_probe.test.probe: sequence observation reads both marker boundaries without interpreting wrap...OK
+8/25 work_probe.test.probe: absent sequence observation preserves legacy marker inputs...OK
+9/25 work_probe.test.probe: completed job records independent exclusive time and result digest...OK
+10/25 work_probe.test.probe: deadline can precede completion and is never moved to a later frame...OK
+11/25 work_probe.test.probe: disabled warmup is ignored and a new epoch resets observations...OK
+12/25 work_probe.test.probe: initial unmatched end exclusion is opt-in and never consumes a job...OK
+13/25 work_probe.test.probe: prefix exclusion rejects a second end or any end after a started job...OK
+14/25 work_probe.test.probe: prefix exclusion preserves nested-start accounting and result checks...OK
+15/25 work_probe.test.probe: a new epoch resets excluded prefix and its one-end allowance...OK
+16/25 work_probe.test.probe: nested start and record limit fail closed...OK
+17/25 work_probe.test.probe: counter mismatch and result size errors cannot produce valid evidence...OK
+18/25 work_probe.test.probe: time cannot move backward across jobs or deadline callbacks...OK
+19/25 memory.cpu_io.test_0...OK
+20/25 ppu.ppu.test_0...OK
+21/25 memory.dma.test_0...OK
+22/25 apu.apu.test_0...OK
+23/25 apu.spc700.test_0...OK
+24/25 apu.dsp.test_0...OK
+25/25 ppu.line_render.test_0...OK
+All 25 tests passed.

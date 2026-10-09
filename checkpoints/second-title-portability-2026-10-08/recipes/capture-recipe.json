@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+  "anchor_sha256": "deacd63bcdc837bf02be50894e5b62bf490fb1cd7507ad57b369839b2d7c34c8",
+  "accuracy": "fast",
+  "region": "ntsc",
+  "frames": 120,
+  "holds": []
+}

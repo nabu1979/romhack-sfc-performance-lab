@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "sequence": [
+    4204,
+    4205
+  ],
+  "scope": "Cross-check of separately captured replay prefixes, not a claim that guard and OAM logs came from the same process. All numeric equality checks listed hold. Only one logical completed job is compared.",
+  "rows": [
+    {
+      "run": "A1-three",
+      "speed": 1,
+      "source_hashes": {
+        "short_report_sha256": "785364f743d1e73a8f655aeb0149f0063fbccf0737fdfc2750747a9660ce482b",
+        "prior_whole_cpu_report_sha256": "eae55a858d8eb42bb96981a7927736260475470853d083858a71b082d2f790c0",
+        "prior_guard_result_sha256": "cbed511e8882f16b10640d9646ce695500a671c2875d54328a5f03bbbbe411c0"
+      },
+      "same_prefix_evidence_checks": {
+        "measured_deltas": true,
+        "result_sha256": true,
+        "configured_next_vblank_deadline": true,
+        "configured_deadline_margin_master_cycles": true,
+        "completion_vs_configured_deadline": true,
+        "absolute_start_clock": true,
+        "absolute_end_clock": true,
+        "guard_deadline_margin": true
+      },
+      "elapsed_master_cycles": 631178,
+      "configured_deadline_margin_master_cycles": -298976,
+      "completion_vs_configured_deadline": "completed_after_configured_deadline",
+      "prior_guard_busy_observations": 1,
+      "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+    },
+    {
+      "run": "B2-three",
+      "speed": 2,
+      "source_hashes": {
+        "short_report_sha256": "d69ae8d5cfc285b3a45939cd060a6f32e92d2b6ee966e59fe385c15c0da4dadb",
+        "prior_whole_cpu_report_sha256": "b997768847e61dd970089c021ad6b8c3ff214631ccdd61e73a4bdad7bde94543",
+        "prior_guard_result_sha256": "9396cbbc422d5477abfc10ba81b583405eb12a26da12a21c998e9fa198452179"
+      },
+      "same_prefix_evidence_checks": {
+        "measured_deltas": true,
+        "result_sha256": true,
+        "configured_next_vblank_deadline": true,
+        "configured_deadline_margin_master_cycles": true,
+        "completion_vs_configured_deadline": true,
+        "absolute_start_clock": true,
+        "absolute_end_clock": true,
+        "guard_deadline_margin": true
+      },
+      "elapsed_master_cycles": 315125,
+      "configured_deadline_margin_master_cycles": 23344,
+      "completion_vs_configured_deadline": "completed_at_or_before_configured_deadline",
+      "prior_guard_busy_observations": 0,
+      "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+    },
+    {
+      "run": "A1-repeat-three",
+      "speed": 1,
+      "source_hashes": {
+        "short_report_sha256": "785364f743d1e73a8f655aeb0149f0063fbccf0737fdfc2750747a9660ce482b",
+        "prior_whole_cpu_report_sha256": "eae55a858d8eb42bb96981a7927736260475470853d083858a71b082d2f790c0",
+        "prior_guard_result_sha256": "cbed511e8882f16b10640d9646ce695500a671c2875d54328a5f03bbbbe411c0"
+      },
+      "same_prefix_evidence_checks": {
+        "measured_deltas": true,
+        "result_sha256": true,
+        "configured_next_vblank_deadline": true,
+        "configured_deadline_margin_master_cycles": true,
+        "completion_vs_configured_deadline": true,
+        "absolute_start_clock": true,
+        "absolute_end_clock": true,
+        "guard_deadline_margin": true
+      },
+      "elapsed_master_cycles": 631178,
+      "configured_deadline_margin_master_cycles": -298976,
+      "completion_vs_configured_deadline": "completed_after_configured_deadline",
+      "prior_guard_busy_observations": 1,
+      "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+    }
+  ],
+  "observed_model_result": "Identical full544-byte OAM and160-byte management projection; wholeCPU2x job takes315125 instead of631178 master cycles and meets the configured nextVBlank deadline. Previously measured guard rejections for the matching prefix are1 vs0.",
+  "limitations": [
+    "One update only; not all58 earlier jobs.",
+    "OAM buffer equality does not establish rendered pixels, full game state or audio equality.",
+    "WholeCPU clock intervention is not SA-1 offload or actual hardware performance.",
+    "Prior guard provenance/completeness limitations remain as recorded in its published artifacts."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "label": "chou-accurate-render-reference",
+  "returncode": 1,
+  "elapsed_seconds": 0.033,
+  "max_child_rss_kib_upper_bound": 9344,
+  "memory_available_kib_before": 6331228,
+  "memory_available_kib_after": 6327336,
+  "cpu_affinity": [
+    0
+  ],
+  "nice_increment": 10,
+  "timeout_seconds": 90,
+  "address_space_limit_bytes": 2147483648
+}

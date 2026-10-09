@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "source_head": "0935ea513107b8e59db31f8d5bbc7817ae986147",
+  "hashes": {
+    "source_binary": "a993966b25faa75bd7a21e7ab8450b082965cb2b849ae20627ecd89042493c35",
+    "wrapper": "db8545420ae13ce33992ea55a3dc65119472d4ff4008a146d2de74acfefa759e",
+    "original_movie": "2fb9875e0ee7faed07c01c25494bf56e7dda2b70baeccd0d350fc6d295a4d92f",
+    "original_rom": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "derived_movie6": "c29c32d25cdb0d5e571463d5ac9457625aad64823837769c7f41c052260e577c",
+    "derived_movie3": "d079786662406ed6553f518edf0b371e084ad17570ff8d4bb97de07e7c1c7cb8",
+    "original_probe": "d65d5b5541ab9508c4ddf9a4ed2683c38d03c35a98cd56828100d93e3a8937bb",
+    "derived_probe": "e64b888a112cf399004db491f18d5d7bd47c89d1d7c9cd282560453cbeb86ebb"
+  },
+  "jobs_executed_in_order": [
+    {
+      "label": "A1-broad",
+      "exact_emulator_argv": [
+        "${RESEARCH_ROOT}/probe-prefix-2026-10-08/.research-check/yamabuki-headless",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/input-1-normalized.sfc",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "6",
+        "--skip",
+        "0",
+        "--movie",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/short6.ymv",
+        "--work-probe",
+        "${RESEARCH_ROOT}/candidate-clock-publication-2026-10-08/recipes/gradius3-jp-nmi-tail-sequence-probe.json",
+        "--experimental-anchored-cpu-speed",
+        "1",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "resources": {
+        "label": "oam-short-equivalence-A1-broad",
+        "returncode": 0,
+        "elapsed_seconds": 0.68,
+        "max_child_rss_kib_upper_bound": 20316,
+        "memory_available_kib_before": 6319148,
+        "memory_available_kib_after": 6295300,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "report_sha256": "e8130fed60e3f75302a3638d56e2e0fed98e59267c8bcd1a1099ba6cd402e97e",
+      "trace_sha256": "5f95301e24b91e1d920789565f1044ef4d65f5e24edfe0bcd4913ab07b41a495",
+      "report_stdout_separate_from_trace_stderr": true,
+      "watch_records": 3637,
+      "status": "invalid_probe"
+    },
+    {
+      "label": "A1-prefix",
+      "exact_emulator_argv": [
+        "${RESEARCH_ROOT}/probe-prefix-2026-10-08/.research-check/yamabuki-headless",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/input-1-normalized.sfc",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "6",
+        "--skip",
+        "0",
+        "--movie",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/short6.ymv",
+        "--work-probe",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/probe-initial-prefix.json",
+        "--experimental-anchored-cpu-speed",
+        "1",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "resources": {
+        "label": "oam-short-equivalence-A1-prefix",
+        "returncode": 0,
+        "elapsed_seconds": 0.705,
+        "max_child_rss_kib_upper_bound": 20316,
+        "memory_available_kib_before": 6342096,
+        "memory_available_kib_after": 6325568,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "report_sha256": "37e01cb3cfeb81ce10afc8458f6bd0f08ed552a1d6e57c0304dc1f3c6f2ce415",
+      "trace_sha256": "5f95301e24b91e1d920789565f1044ef4d65f5e24edfe0bcd4913ab07b41a495",
+      "report_stdout_separate_from_trace_stderr": true,
+      "watch_records": 3637,
+      "status": "qualified_feasibility_only"
+    },
+    {
+      "label": "B2-prefix",
+      "exact_emulator_argv": [
+        "${RESEARCH_ROOT}/probe-prefix-2026-10-08/.research-check/yamabuki-headless",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/input-1-normalized.sfc",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "6",
+        "--skip",
+        "0",
+        "--movie",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/short6.ymv",
+        "--work-probe",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/probe-initial-prefix.json",
+        "--experimental-anchored-cpu-speed",
+        "2",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "resources": {
+        "label": "oam-short-equivalence-B2-prefix",
+        "returncode": 0,
+        "elapsed_seconds": 0.738,
+        "max_child_rss_kib_upper_bound": 20316,
+        "memory_available_kib_before": 6329432,
+        "memory_available_kib_after": 6321472,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "report_sha256": "9f220fd203fd4e86956c6a6757458fcdd2d6707406ca3049f134afd97552bb5f",
+      "trace_sha256": "9d9e09b973238407c2c6634b29747b93f254766c3eb2f3d4c09abe720473c46b",
+      "report_stdout_separate_from_trace_stderr": true,
+      "watch_records": 4096,
+      "status": "invalid_cap"
+    },
+    {
+      "label": "A1-three",
+      "exact_emulator_argv": [
+        "${RESEARCH_ROOT}/probe-prefix-2026-10-08/.research-check/yamabuki-headless",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/input-1-normalized.sfc",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "3",
+        "--skip",
+        "0",
+        "--movie",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/short3.ymv",
+        "--work-probe",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/probe-initial-prefix.json",
+        "--experimental-anchored-cpu-speed",
+        "1",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "resources": {
+        "label": "oam-short-equivalence-A1-three",
+        "returncode": 0,
+        "elapsed_seconds": 0.579,
+        "max_child_rss_kib_upper_bound": 20316,
+        "memory_available_kib_before": 6329240,
+        "memory_available_kib_after": 6314484,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "report_sha256": "785364f743d1e73a8f655aeb0149f0063fbccf0737fdfc2750747a9660ce482b",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5",
+      "report_stdout_separate_from_trace_stderr": true,
+      "watch_records": 2228,
+      "status": "comparison_input"
+    },
+    {
+      "label": "B2-three",
+      "exact_emulator_argv": [
+        "${RESEARCH_ROOT}/probe-prefix-2026-10-08/.research-check/yamabuki-headless",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/input-1-normalized.sfc",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "3",
+        "--skip",
+        "0",
+        "--movie",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/short3.ymv",
+        "--work-probe",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/probe-initial-prefix.json",
+        "--experimental-anchored-cpu-speed",
+        "2",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "resources": {
+        "label": "oam-short-equivalence-B2-three",
+        "returncode": 0,
+        "elapsed_seconds": 0.613,
+        "max_child_rss_kib_upper_bound": 20316,
+        "memory_available_kib_before": 6329160,
+        "memory_available_kib_after": 6324708,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "report_sha256": "d69ae8d5cfc285b3a45939cd060a6f32e92d2b6ee966e59fe385c15c0da4dadb",
+      "trace_sha256": "40fef0110ba03684fed63596c6bb3200c16b9ebc6ceebc5f165b7c16da943f4e",
+      "report_stdout_separate_from_trace_stderr": true,
+      "watch_records": 3618,
+      "status": "comparison_input"
+    },
+    {
+      "label": "A1-repeat-three",
+      "exact_emulator_argv": [
+        "${RESEARCH_ROOT}/probe-prefix-2026-10-08/.research-check/yamabuki-headless",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/input-1-normalized.sfc",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "3",
+        "--skip",
+        "0",
+        "--movie",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/short3.ymv",
+        "--work-probe",
+        "${RESEARCH_ROOT}/inputs-private/2026-10-08/oam-short-equivalence/probe-initial-prefix.json",
+        "--experimental-anchored-cpu-speed",
+        "1",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "resources": {
+        "label": "oam-short-equivalence-A1-repeat-three",
+        "returncode": 0,
+        "elapsed_seconds": 0.59,
+        "max_child_rss_kib_upper_bound": 20316,
+        "memory_available_kib_before": 6331184,
+        "memory_available_kib_after": 6316728,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "report_sha256": "785364f743d1e73a8f655aeb0149f0063fbccf0737fdfc2750747a9660ce482b",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5",
+      "report_stdout_separate_from_trace_stderr": true,
+      "watch_records": 2228,
+      "status": "comparison_input"
+    }
+  ],
+  "emulator_runs": 6,
+  "resource_elapsed_seconds_sum": 3.905,
+  "resource_max_child_rss_kib_max": 20316,
+  "probe_change": "Added only allow_initial_unmatched_end=true to exclude and report the anchored partial prefix; no core changes",
+  "trace_consumer": "check_oam_trace.py",
+  "checker_tests_log": "checker-tests.log",
+  "raw_ROM_movie_state_or_trace_published": false
+}

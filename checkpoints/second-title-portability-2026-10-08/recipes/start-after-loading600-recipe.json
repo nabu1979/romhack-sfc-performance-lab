@@ -1,0 +1,13 @@
+{
+  "frames": 600,
+  "anchor": "continue600.state",
+  "holds": [
+    {
+      "start": 0,
+      "end": 3,
+      "port0": 4096,
+      "port1": 0
+    }
+  ],
+  "cheats": false
+}

@@ -1,0 +1,13 @@
+1/12 main.test_0...OK
+2/12 cli.args.test.work probe requires bottleneck evidence and preserves capture restrictions...OK
+3/12 cli.args.test.experimental CPU timing requires an explicit bounded power-on probe...OK
+4/12 cli.args.test.anchored CPU arguments require an explicit bounded probe and one movie...OK
+5/12 cli.report.test.probe recipe accepts only bounded ROM-bound version one configuration...OK
+6/12 cli.report.test.probe recipe rejects unknown duplicate missing fields and malformed bounds...OK
+7/12 cli.report.test.probe initial unmatched end policy requires a strict boolean and keeps recipe bindings...OK
+8/12 cli.report.test.probe opt-in JSON records only the excluded prefix end without completed-job credit...OK
+9/12 cli.report.test.probe optional sequence offset is bounded and emits fields only when configured...OK
+10/12 cli.report.test.probe serialization preserves raw clocks digest signed accounting and incomplete records...OK
+11/12 cli.report.test.probe summary distinguishes absent incomplete and completed observations...OK
+12/12 cli.report.test.probe failure invalidates interpretation while preserving raw evidence...OK
+All 12 tests passed.

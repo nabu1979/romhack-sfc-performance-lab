@@ -1,0 +1,9 @@
+movie: <SECOND_TITLE_INPUTS>/normal-replay/private-inputs/verify.ymv — 120 frames, NTSC, end hashes recorded
+movie anchor: movie restored (120 frames replay from it)
+wrote endpoint.state (668940 bytes) — the machine after frame 120
+movie: sync verified — 120 frames replayed, end hashes match
+<SECOND_TITLE_INPUTS>/normal-replay/private-inputs/rom.sfc: 120 frames, 256x224, hash=ae7842226127e9d0, audio=08b29e3e4384c5ee (peak 28610)
+wrote frames.u64le (120 frame hashes)
+wrote frame.ppm
+wrote audio.wav (63895 stereo frames)
+wrote ppu.txt

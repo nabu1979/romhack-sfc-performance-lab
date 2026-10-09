@@ -1,0 +1,4 @@
+movie: <SECOND_TITLE_INPUTS>/same-input1800-accurate.ymv — 1800 frames, NTSC, end hashes absent
+movie: 1800 frames replayed (no end hashes recorded — sync unverified)
+<PRIVATE_INPUTS>/input-0-normalized.sfc: 1800 frames, 256x224, hash=ad0b30484c92bf3f, audio=9ada23f132e91da8 (peak 30319)
+wrote <SECOND_TITLE_INPUTS>/accurate1800-valid.ppm

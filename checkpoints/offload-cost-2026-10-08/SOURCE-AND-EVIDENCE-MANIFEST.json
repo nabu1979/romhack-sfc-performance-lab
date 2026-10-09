@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "source_model_sha256": "6fc7d9ccd2dd993a38a20dfe742bebc0569c4657d03daed6a23d9ff0777cf75e",
+  "test_sha256": "3390913ab32d485483cf697ba0064ccc2c0f8ae549f3efece62eb244a8c60995",
+  "comparison_sha256": "987c53f4e52cc5e83941a46c0bbf8b334357adab76ef15941a881febbd6049b6",
+  "files": [
+    {
+      "path": "tools/assess_offload_budget.py",
+      "source_sha256": "6fc7d9ccd2dd993a38a20dfe742bebc0569c4657d03daed6a23d9ff0777cf75e",
+      "sha256": "6fc7d9ccd2dd993a38a20dfe742bebc0569c4657d03daed6a23d9ff0777cf75e",
+      "sanitized": false,
+      "bytes": 39754
+    },
+    {
+      "path": "tools/test_assess_offload_budget.py",
+      "source_sha256": "3390913ab32d485483cf697ba0064ccc2c0f8ae549f3efece62eb244a8c60995",
+      "sha256": "3390913ab32d485483cf697ba0064ccc2c0f8ae549f3efece62eb244a8c60995",
+      "sanitized": false,
+      "bytes": 24693
+    },
+    {
+      "path": "docs/OFFLOAD_COST_ASSESSMENT_2026-10-08.md",
+      "source_sha256": "6ad5b583789d409488a06491bd762846dbec7de5f5160a3ba47002f15f251c17",
+      "sha256": "6ad5b583789d409488a06491bd762846dbec7de5f5160a3ba47002f15f251c17",
+      "sanitized": false,
+      "bytes": 3840
+    },
+    {
+      "path": "docs/INDEPENDENCE_AND_SCOPE.md",
+      "source_sha256": "1ea0b3b2a54ed88fc878560d2f11358281ac294521bbcb9eb27f69530332edc6",
+      "sha256": "1ea0b3b2a54ed88fc878560d2f11358281ac294521bbcb9eb27f69530332edc6",
+      "sanitized": false,
+      "bytes": 2578
+    },
+    {
+      "path": "docs/USER_INVOLVEMENT_2026-10-08.md",
+      "source_sha256": "caa73ecd5f29ebadc115c2879c79803def9087dd85bd3d569378eaf6af65d0b4",
+      "sha256": "caa73ecd5f29ebadc115c2879c79803def9087dd85bd3d569378eaf6af65d0b4",
+      "sanitized": false,
+      "bytes": 2156
+    },
+    {
+      "path": "recipes/gradius3-jp-offload-costs-unknown.json",
+      "source_sha256": "5f96f147c5e3c038df23d59597a36a7a28dc90a216c3e1ab3e2a3ad97c77800f",
+      "sha256": "5f96f147c5e3c038df23d59597a36a7a28dc90a216c3e1ab3e2a3ad97c77800f",
+      "sanitized": false,
+      "bytes": 1264
+    },
+    {
+      "path": "recipes/gradius3-jp-offload-zero-scenario.json",
+      "source_sha256": "f901075df90f7c970b5b13a12e18ed5452b775081550ebf7106ffb4bde808422",
+      "sha256": "f901075df90f7c970b5b13a12e18ed5452b775081550ebf7106ffb4bde808422",
+      "sanitized": false,
+      "bytes": 1596
+    },
+    {
+      "path": "recipes/gradius3-jp-offload-illustrative-range.json",
+      "source_sha256": "9e29dd5fd5026d20040446e2557ef9638b27bccd64b17969f4d2278b22dd9ed7",
+      "sha256": "9e29dd5fd5026d20040446e2557ef9638b27bccd64b17969f4d2278b22dd9ed7",
+      "sanitized": false,
+      "bytes": 1819
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/unknown-costs.json",
+      "source_sha256": "ab75e2dd5f25e9756a4aed9d105d398dee712968bae9b39e3266a57e370623d8",
+      "sha256": "ab75e2dd5f25e9756a4aed9d105d398dee712968bae9b39e3266a57e370623d8",
+      "sanitized": false,
+      "bytes": 77186
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/zero-replacement-scenario.json",
+      "source_sha256": "7a0b82c8c389c0121ad40ae384e4c8b009247bdab1ed848711ab2d0c4934f0d9",
+      "sha256": "7a0b82c8c389c0121ad40ae384e4c8b009247bdab1ed848711ab2d0c4934f0d9",
+      "sanitized": false,
+      "bytes": 81349
+    },
+    {
+      "path": "LICENSE",
+      "source_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "sanitized": false,
+      "bytes": 35149
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-unit-tests-before.sha256",
+      "source_sha256": "91c933a3ac109e220543beee67bc7cb7aa94c19a26f7dbbf276e3bf2dd0a547e",
+      "sha256": "3c6e9bea5fa1ab29ad9dc023dbc493030c9b3bf7d2127725f9924b9909327f79",
+      "sanitized": true,
+      "bytes": 857
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-unit-tests-after.sha256",
+      "source_sha256": "91c933a3ac109e220543beee67bc7cb7aa94c19a26f7dbbf276e3bf2dd0a547e",
+      "sha256": "3c6e9bea5fa1ab29ad9dc023dbc493030c9b3bf7d2127725f9924b9909327f79",
+      "sanitized": true,
+      "bytes": 857
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-unit-tests-argv.json",
+      "source_sha256": "eaa1fbf752267e4cc76953f57bcdda678c8984f1bcbe0590035610094aa2715e",
+      "sha256": "5b518dcb38eef18427d6ae13b240cc3cf356e224e1d7762f0b927cca2786613e",
+      "sanitized": true,
+      "bytes": 563
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-unit-tests-result.json",
+      "source_sha256": "0898da27a713c2c084a2d977711c179aae75d8a0535a6a8b792700596d18b735",
+      "sha256": "e480803ea6a355849b34f2cae7be6e50b3d4d53d30596a8529bb70de9b1b308a",
+      "sanitized": true,
+      "bytes": 1179
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-unit-tests.log",
+      "source_sha256": "71c296515e624c886d6cc88c6d0f88234ba63e5c5c143036991f08ac86416bea",
+      "sha256": "71c296515e624c886d6cc88c6d0f88234ba63e5c5c143036991f08ac86416bea",
+      "sanitized": false,
+      "bytes": 3803
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-unit-tests.resources.json",
+      "source_sha256": "a6fdce8d3e0e996297232d2a166e98b984db434b7abd31b755ece033095fac30",
+      "sha256": "a6fdce8d3e0e996297232d2a166e98b984db434b7abd31b755ece033095fac30",
+      "sanitized": false,
+      "bytes": 338
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-portable-fixture-tests-before.sha256",
+      "source_sha256": "95cef7a48d876e3eb714f798fb5c802dd274af876fc88869a93f816d7a6fe308",
+      "sha256": "907aa608537a785ee1f1c9b28c47442fbac3d79b21d2ae9937b7770b109339fb",
+      "sanitized": true,
+      "bytes": 857
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-portable-fixture-tests-after.sha256",
+      "source_sha256": "95cef7a48d876e3eb714f798fb5c802dd274af876fc88869a93f816d7a6fe308",
+      "sha256": "907aa608537a785ee1f1c9b28c47442fbac3d79b21d2ae9937b7770b109339fb",
+      "sanitized": true,
+      "bytes": 857
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-portable-fixture-tests-argv.json",
+      "source_sha256": "3c629167b627502aca04ae21a75f9e9d6d9666abfb485c0f591a70b23f3b37ea",
+      "sha256": "60b443bd9da5ade173969694924fe87997b77793cc1be86703e29d603b3e1459",
+      "sanitized": true,
+      "bytes": 738
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-portable-fixture-tests-result.json",
+      "source_sha256": "daa6a23052ffe34006538eaa7f55a9b2487012c5a967f721aef09fc38e30745c",
+      "sha256": "4e1782b67dd3162ff7d5c093dd6154c70c3e57460dea875fb60492c71b6de504",
+      "sanitized": true,
+      "bytes": 1522
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-portable-fixture-tests.log",
+      "source_sha256": "10b6db92f7f9ee3013aeabb9efb978b959a132a9901e49897eacb8e143795b74",
+      "sha256": "10b6db92f7f9ee3013aeabb9efb978b959a132a9901e49897eacb8e143795b74",
+      "sanitized": false,
+      "bytes": 3803
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-portable-fixture-tests.resources.json",
+      "source_sha256": "c416f6254136ac4f5df5bb045047ec3b46c8389f6845f37e1fc80efe60c7d2db",
+      "sha256": "c416f6254136ac4f5df5bb045047ec3b46c8389f6845f37e1fc80efe60c7d2db",
+      "sanitized": false,
+      "bytes": 350
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-actual-unknown.resources.json",
+      "source_sha256": "2a59a7f6cfeab865a50bfd3274237a7dd82667043fea7cd5e4da92c591799fa1",
+      "sha256": "2a59a7f6cfeab865a50bfd3274237a7dd82667043fea7cd5e4da92c591799fa1",
+      "sanitized": false,
+      "bytes": 342
+    },
+    {
+      "path": "results/2026-10-08/offload-budget/offload-budget-actual-zero-scenario.resources.json",
+      "source_sha256": "d71561163777e25921fb60fccea3594a0e098ab66687f35edb1f206a44aca5b4",
+      "sha256": "d71561163777e25921fb60fccea3594a0e098ab66687f35edb1f206a44aca5b4",
+      "sanitized": false,
+      "bytes": 348
+    }
+  ],
+  "no_external_sa1_implementation_used_for_model_or_tests": true,
+  "no_emulation_in_this_milestone": true,
+  "sanitization": "Only documented local workspace prefixes replaced in archived invocation/hash/resource records; source, recipes and numerical reports preserved.",
+  "source_commit": "e40c2e78b2cb47e551764ddfa59de9f9895aef87",
+  "source_tree": "38c65c46568f5a6b02dd87a29cf897a614fc2eec",
+  "parent_source_commit": "0935ea513107b8e59db31f8d5bbc7817ae986147",
+  "incremental_patch": {
+    "path": "patches/0008-conditional-offload-budget.patch",
+    "sha256": "84518e63fa3c7e117504c6d9ae2a75a1bf744fcbb254c6c5558dc34863abf830",
+    "bytes": 66448,
+    "apply_check_against_parent": "passed"
+  }
+}

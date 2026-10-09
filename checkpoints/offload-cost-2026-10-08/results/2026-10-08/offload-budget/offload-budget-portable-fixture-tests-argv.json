@@ -1,0 +1,19 @@
+{
+  "invocation_argv": [
+    "env",
+    "OFFLOAD_COMPARISON_FIXTURE=<COMPARISON_PACKAGE>/results/2026-10-08/candidate-clock/comparison-v2.json",
+    "python3", "<RESEARCH_WORKSPACE>/run_bounded.py",
+    "offload-budget-portable-fixture-tests",
+    "python3", "-B", "-m", "unittest", "discover",
+    "-s", "<ASSESSOR_WORKSPACE>/tools",
+    "-p", "test_assess_offload_budget.py", "-v"
+  ],
+  "purpose": "One authorized rerun after a concrete test-fixture portability fix. Source model unchanged. No emulation or build.",
+  "wrapper_limits": {
+    "cpu_affinity": "one available core",
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648,
+    "minimum_memory_available_before_kib": 3145728
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "label": "offload-budget-portable-fixture-tests",
+  "returncode": 0,
+  "elapsed_seconds": 0.402,
+  "max_child_rss_kib_upper_bound": 32328,
+  "memory_available_kib_before": 6329104,
+  "memory_available_kib_after": 6305784,
+  "cpu_affinity": [
+    0
+  ],
+  "nice_increment": 10,
+  "timeout_seconds": 90,
+  "address_space_limit_bytes": 2147483648
+}

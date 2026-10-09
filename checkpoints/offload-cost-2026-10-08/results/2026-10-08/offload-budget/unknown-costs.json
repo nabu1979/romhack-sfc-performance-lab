@@ -1,0 +1,1900 @@
+{
+  "actual_busy_reject_prediction": "unknown",
+  "analysis_kind": "conditional_fixed_A1_schedule_replacement_budget",
+  "comparison_sha256": "987c53f4e52cc5e83941a46c0bbf8b334357adab76ef15941a881febbd6049b6",
+  "conditional_budget": "unknown_missing_costs",
+  "conditional_classification_counts": {
+    "unknown_missing_costs": 58
+  },
+  "cost_terms": {
+    "candidate_compute": {
+      "basis": "unknown"
+    },
+    "copy_in": {
+      "basis": "unknown"
+    },
+    "copy_out": {
+      "basis": "unknown"
+    },
+    "launch": {
+      "basis": "unknown"
+    },
+    "synchronization": {
+      "basis": "unknown"
+    }
+  },
+  "failed_conditions": [],
+  "jobs": [
+    {
+      "A1_job_index": 0,
+      "available_duration_until_configured_deadline_master_cycles": 332202,
+      "candidate_call_index": 1,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2295324212,
+      "frozen_A1_start_master_clock": 2294992010,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 631178,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 405378,
+      "removed_A1_candidate_cpu_master_cycles": 225800,
+      "replacement_budget_master_cycles": -73176,
+      "retained_A1_elapsed_master_cycles": 405378,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4204
+    },
+    {
+      "A1_job_index": 1,
+      "available_duration_until_configured_deadline_master_cycles": 338480,
+      "candidate_call_index": 2,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2296038948,
+      "frozen_A1_start_master_clock": 2295700468,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 521596,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 298164,
+      "removed_A1_candidate_cpu_master_cycles": 223432,
+      "replacement_budget_master_cycles": 40316,
+      "retained_A1_elapsed_master_cycles": 298164,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4205
+    },
+    {
+      "A1_job_index": 2,
+      "available_duration_until_configured_deadline_master_cycles": 321524,
+      "candidate_call_index": 3,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2296753684,
+      "frozen_A1_start_master_clock": 2296432160,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 607124,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 383292,
+      "removed_A1_candidate_cpu_master_cycles": 223832,
+      "replacement_budget_master_cycles": -61768,
+      "retained_A1_elapsed_master_cycles": 383292,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4206
+    },
+    {
+      "A1_job_index": 3,
+      "available_duration_until_configured_deadline_master_cycles": 338776,
+      "candidate_call_index": 4,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2297468420,
+      "frozen_A1_start_master_clock": 2297129644,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 507478,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 284094,
+      "removed_A1_candidate_cpu_master_cycles": 223384,
+      "replacement_budget_master_cycles": 54682,
+      "retained_A1_elapsed_master_cycles": 284094,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4207
+    },
+    {
+      "A1_job_index": 4,
+      "available_duration_until_configured_deadline_master_cycles": 331186,
+      "candidate_call_index": 5,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2298183156,
+      "frozen_A1_start_master_clock": 2297851970,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 630092,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 405508,
+      "removed_A1_candidate_cpu_master_cycles": 224584,
+      "replacement_budget_master_cycles": -74322,
+      "retained_A1_elapsed_master_cycles": 405508,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4208
+    },
+    {
+      "A1_job_index": 5,
+      "available_duration_until_configured_deadline_master_cycles": 338484,
+      "candidate_call_index": 6,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2298897892,
+      "frozen_A1_start_master_clock": 2298559408,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 497380,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 273996,
+      "removed_A1_candidate_cpu_master_cycles": 223384,
+      "replacement_budget_master_cycles": 64488,
+      "retained_A1_elapsed_master_cycles": 273996,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4209
+    },
+    {
+      "A1_job_index": 6,
+      "available_duration_until_configured_deadline_master_cycles": 332222,
+      "candidate_call_index": 7,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2299612628,
+      "frozen_A1_start_master_clock": 2299280406,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 610338,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 386554,
+      "removed_A1_candidate_cpu_master_cycles": 223784,
+      "replacement_budget_master_cycles": -54332,
+      "retained_A1_elapsed_master_cycles": 386554,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4210
+    },
+    {
+      "A1_job_index": 7,
+      "available_duration_until_configured_deadline_master_cycles": 338444,
+      "candidate_call_index": 8,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2300327364,
+      "frozen_A1_start_master_clock": 2299988920,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 503868,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 285038,
+      "removed_A1_candidate_cpu_master_cycles": 218830,
+      "replacement_budget_master_cycles": 53406,
+      "retained_A1_elapsed_master_cycles": 285038,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4211
+    },
+    {
+      "A1_job_index": 8,
+      "available_duration_until_configured_deadline_master_cycles": 331150,
+      "candidate_call_index": 9,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2301042100,
+      "frozen_A1_start_master_clock": 2300710950,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 722768,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 498910,
+      "removed_A1_candidate_cpu_master_cycles": 223858,
+      "replacement_budget_master_cycles": -167760,
+      "retained_A1_elapsed_master_cycles": 498910,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4212
+    },
+    {
+      "A1_job_index": 9,
+      "available_duration_until_configured_deadline_master_cycles": 334636,
+      "candidate_call_index": 10,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2302114204,
+      "frozen_A1_start_master_clock": 2301779568,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 516680,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 293344,
+      "removed_A1_candidate_cpu_master_cycles": 223336,
+      "replacement_budget_master_cycles": 41292,
+      "retained_A1_elapsed_master_cycles": 293344,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4213
+    },
+    {
+      "A1_job_index": 10,
+      "available_duration_until_configured_deadline_master_cycles": 322852,
+      "candidate_call_index": 11,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2302828940,
+      "frozen_A1_start_master_clock": 2302506088,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 600634,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 381404,
+      "removed_A1_candidate_cpu_master_cycles": 219230,
+      "replacement_budget_master_cycles": -58552,
+      "retained_A1_elapsed_master_cycles": 381404,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4214
+    },
+    {
+      "A1_job_index": 11,
+      "available_duration_until_configured_deadline_master_cycles": 339822,
+      "candidate_call_index": 12,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2303543676,
+      "frozen_A1_start_master_clock": 2303203854,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 497478,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 278616,
+      "removed_A1_candidate_cpu_master_cycles": 218862,
+      "replacement_budget_master_cycles": 61206,
+      "retained_A1_elapsed_master_cycles": 278616,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4215
+    },
+    {
+      "A1_job_index": 12,
+      "available_duration_until_configured_deadline_master_cycles": 330854,
+      "candidate_call_index": 13,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2304258412,
+      "frozen_A1_start_master_clock": 2303927558,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 677572,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 453004,
+      "removed_A1_candidate_cpu_master_cycles": 224568,
+      "replacement_budget_master_cycles": -122150,
+      "retained_A1_elapsed_master_cycles": 453004,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4216
+    },
+    {
+      "A1_job_index": 13,
+      "available_duration_until_configured_deadline_master_cycles": 337448,
+      "candidate_call_index": 14,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2304973148,
+      "frozen_A1_start_master_clock": 2304635700,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 509022,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 285622,
+      "removed_A1_candidate_cpu_master_cycles": 223400,
+      "replacement_budget_master_cycles": 51826,
+      "retained_A1_elapsed_master_cycles": 285622,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4217
+    },
+    {
+      "A1_job_index": 14,
+      "available_duration_until_configured_deadline_master_cycles": 331138,
+      "candidate_call_index": 15,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2305687884,
+      "frozen_A1_start_master_clock": 2305356746,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 599778,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 380484,
+      "removed_A1_candidate_cpu_master_cycles": 219294,
+      "replacement_budget_master_cycles": -49346,
+      "retained_A1_elapsed_master_cycles": 380484,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4218
+    },
+    {
+      "A1_job_index": 15,
+      "available_duration_until_configured_deadline_master_cycles": 339814,
+      "candidate_call_index": 16,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2306402620,
+      "frozen_A1_start_master_clock": 2306062806,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 478454,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 259528,
+      "removed_A1_candidate_cpu_master_cycles": 218926,
+      "replacement_budget_master_cycles": 80286,
+      "retained_A1_elapsed_master_cycles": 259528,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4219
+    },
+    {
+      "A1_job_index": 16,
+      "available_duration_until_configured_deadline_master_cycles": 332200,
+      "candidate_call_index": 17,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2307117356,
+      "frozen_A1_start_master_clock": 2306785156,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 664938,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 436878,
+      "removed_A1_candidate_cpu_master_cycles": 228060,
+      "replacement_budget_master_cycles": -104678,
+      "retained_A1_elapsed_master_cycles": 436878,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4220
+    },
+    {
+      "A1_job_index": 17,
+      "available_duration_until_configured_deadline_master_cycles": 337140,
+      "candidate_call_index": 18,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2307832092,
+      "frozen_A1_start_master_clock": 2307494952,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 535108,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 314998,
+      "removed_A1_candidate_cpu_master_cycles": 220110,
+      "replacement_budget_master_cycles": 22142,
+      "retained_A1_elapsed_master_cycles": 314998,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4221
+    },
+    {
+      "A1_job_index": 18,
+      "available_duration_until_configured_deadline_master_cycles": 321824,
+      "candidate_call_index": 19,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2308546828,
+      "frozen_A1_start_master_clock": 2308225004,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 607848,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 387338,
+      "removed_A1_candidate_cpu_master_cycles": 220510,
+      "replacement_budget_master_cycles": -65514,
+      "retained_A1_elapsed_master_cycles": 387338,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4222
+    },
+    {
+      "A1_job_index": 19,
+      "available_duration_until_configured_deadline_master_cycles": 338764,
+      "candidate_call_index": 20,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2309261564,
+      "frozen_A1_start_master_clock": 2308922800,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 512332,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 287616,
+      "removed_A1_candidate_cpu_master_cycles": 224716,
+      "replacement_budget_master_cycles": 51148,
+      "retained_A1_elapsed_master_cycles": 287616,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4223
+    },
+    {
+      "A1_job_index": 20,
+      "available_duration_until_configured_deadline_master_cycles": 332172,
+      "candidate_call_index": 21,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2309976300,
+      "frozen_A1_start_master_clock": 2309644128,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 672852,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 446936,
+      "removed_A1_candidate_cpu_master_cycles": 225916,
+      "replacement_budget_master_cycles": -114764,
+      "retained_A1_elapsed_master_cycles": 446936,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4224
+    },
+    {
+      "A1_job_index": 21,
+      "available_duration_until_configured_deadline_master_cycles": 338486,
+      "candidate_call_index": 22,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2310691036,
+      "frozen_A1_start_master_clock": 2310352550,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 519746,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 297308,
+      "removed_A1_candidate_cpu_master_cycles": 222438,
+      "replacement_budget_master_cycles": 41178,
+      "retained_A1_elapsed_master_cycles": 297308,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4225
+    },
+    {
+      "A1_job_index": 22,
+      "available_duration_until_configured_deadline_master_cycles": 330830,
+      "candidate_call_index": 23,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2311405772,
+      "frozen_A1_start_master_clock": 2311074942,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 620872,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 400262,
+      "removed_A1_candidate_cpu_master_cycles": 220610,
+      "replacement_budget_master_cycles": -69432,
+      "retained_A1_elapsed_master_cycles": 400262,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4226
+    },
+    {
+      "A1_job_index": 23,
+      "available_duration_until_configured_deadline_master_cycles": 338758,
+      "candidate_call_index": 24,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2312120508,
+      "frozen_A1_start_master_clock": 2311781750,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 503770,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 283624,
+      "removed_A1_candidate_cpu_master_cycles": 220146,
+      "replacement_budget_master_cycles": 55134,
+      "retained_A1_elapsed_master_cycles": 283624,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4227
+    },
+    {
+      "A1_job_index": 24,
+      "available_duration_until_configured_deadline_master_cycles": 331164,
+      "candidate_call_index": 25,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2312835244,
+      "frozen_A1_start_master_clock": 2312504080,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 709844,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 484670,
+      "removed_A1_candidate_cpu_master_cycles": 225174,
+      "replacement_budget_master_cycles": -153506,
+      "retained_A1_elapsed_master_cycles": 484670,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4228
+    },
+    {
+      "A1_job_index": 25,
+      "available_duration_until_configured_deadline_master_cycles": 337108,
+      "candidate_call_index": 26,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2313907348,
+      "frozen_A1_start_master_clock": 2313570240,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 513222,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 290848,
+      "removed_A1_candidate_cpu_master_cycles": 222374,
+      "replacement_budget_master_cycles": 46260,
+      "retained_A1_elapsed_master_cycles": 290848,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4229
+    },
+    {
+      "A1_job_index": 26,
+      "available_duration_until_configured_deadline_master_cycles": 322868,
+      "candidate_call_index": 27,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2314622084,
+      "frozen_A1_start_master_clock": 2314299216,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 635310,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 412536,
+      "removed_A1_candidate_cpu_master_cycles": 222774,
+      "replacement_budget_master_cycles": -89668,
+      "retained_A1_elapsed_master_cycles": 412536,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4230
+    },
+    {
+      "A1_job_index": 27,
+      "available_duration_until_configured_deadline_master_cycles": 338464,
+      "candidate_call_index": 28,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2315336820,
+      "frozen_A1_start_master_clock": 2314998356,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 508494,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 288332,
+      "removed_A1_candidate_cpu_master_cycles": 220162,
+      "replacement_budget_master_cycles": 50132,
+      "retained_A1_elapsed_master_cycles": 288332,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4231
+    },
+    {
+      "A1_job_index": 28,
+      "available_duration_until_configured_deadline_master_cycles": 331186,
+      "candidate_call_index": 29,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2316051556,
+      "frozen_A1_start_master_clock": 2315720370,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 675792,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 458886,
+      "removed_A1_candidate_cpu_master_cycles": 216906,
+      "replacement_budget_master_cycles": -127700,
+      "retained_A1_elapsed_master_cycles": 458886,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4232
+    },
+    {
+      "A1_job_index": 29,
+      "available_duration_until_configured_deadline_master_cycles": 337428,
+      "candidate_call_index": 30,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2316766292,
+      "frozen_A1_start_master_clock": 2316428864,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 485508,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 269770,
+      "removed_A1_candidate_cpu_master_cycles": 215738,
+      "replacement_budget_master_cycles": 67658,
+      "retained_A1_elapsed_master_cycles": 269770,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4233
+    },
+    {
+      "A1_job_index": 30,
+      "available_duration_until_configured_deadline_master_cycles": 332222,
+      "candidate_call_index": 31,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2317481028,
+      "frozen_A1_start_master_clock": 2317148806,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 583344,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 367206,
+      "removed_A1_candidate_cpu_master_cycles": 216138,
+      "replacement_budget_master_cycles": -34984,
+      "retained_A1_elapsed_master_cycles": 367206,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4234
+    },
+    {
+      "A1_job_index": 31,
+      "available_duration_until_configured_deadline_master_cycles": 339810,
+      "candidate_call_index": 32,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2318195764,
+      "frozen_A1_start_master_clock": 2317855954,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 496958,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 281204,
+      "removed_A1_candidate_cpu_master_cycles": 215754,
+      "replacement_budget_master_cycles": 58606,
+      "retained_A1_elapsed_master_cycles": 281204,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4235
+    },
+    {
+      "A1_job_index": 32,
+      "available_duration_until_configured_deadline_master_cycles": 330842,
+      "candidate_call_index": 33,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2318910500,
+      "frozen_A1_start_master_clock": 2318579658,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 693894,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 473512,
+      "removed_A1_candidate_cpu_master_cycles": 220382,
+      "replacement_budget_master_cycles": -142670,
+      "retained_A1_elapsed_master_cycles": 473512,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4236
+    },
+    {
+      "A1_job_index": 33,
+      "available_duration_until_configured_deadline_master_cycles": 337442,
+      "candidate_call_index": 34,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2319982604,
+      "frozen_A1_start_master_clock": 2319645162,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 508558,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 290544,
+      "removed_A1_candidate_cpu_master_cycles": 218014,
+      "replacement_budget_master_cycles": 46898,
+      "retained_A1_elapsed_master_cycles": 290544,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4237
+    },
+    {
+      "A1_job_index": 34,
+      "available_duration_until_configured_deadline_master_cycles": 321856,
+      "candidate_call_index": 35,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2320697340,
+      "frozen_A1_start_master_clock": 2320375484,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 584440,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 366026,
+      "removed_A1_candidate_cpu_master_cycles": 218414,
+      "replacement_budget_master_cycles": -44170,
+      "retained_A1_elapsed_master_cycles": 366026,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4238
+    },
+    {
+      "A1_job_index": 35,
+      "available_duration_until_configured_deadline_master_cycles": 339818,
+      "candidate_call_index": 36,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2321412076,
+      "frozen_A1_start_master_clock": 2321072258,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 483550,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 267894,
+      "removed_A1_candidate_cpu_master_cycles": 215656,
+      "replacement_budget_master_cycles": 71924,
+      "retained_A1_elapsed_master_cycles": 267894,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4239
+    },
+    {
+      "A1_job_index": 36,
+      "available_duration_until_configured_deadline_master_cycles": 332218,
+      "candidate_call_index": 37,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2322126812,
+      "frozen_A1_start_master_clock": 2321794594,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 671876,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 452792,
+      "removed_A1_candidate_cpu_master_cycles": 219084,
+      "replacement_budget_master_cycles": -120574,
+      "retained_A1_elapsed_master_cycles": 452792,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4240
+    },
+    {
+      "A1_job_index": 37,
+      "available_duration_until_configured_deadline_master_cycles": 337120,
+      "candidate_call_index": 38,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2322841548,
+      "frozen_A1_start_master_clock": 2322504428,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 499620,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 280802,
+      "removed_A1_candidate_cpu_master_cycles": 218818,
+      "replacement_budget_master_cycles": 56318,
+      "retained_A1_elapsed_master_cycles": 280802,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4241
+    },
+    {
+      "A1_job_index": 38,
+      "available_duration_until_configured_deadline_master_cycles": 331166,
+      "candidate_call_index": 39,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2323556284,
+      "frozen_A1_start_master_clock": 2323225118,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 546496,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 331766,
+      "removed_A1_candidate_cpu_master_cycles": 214730,
+      "replacement_budget_master_cycles": -600,
+      "retained_A1_elapsed_master_cycles": 331766,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4242
+    },
+    {
+      "A1_job_index": 39,
+      "available_duration_until_configured_deadline_master_cycles": 338754,
+      "candidate_call_index": 40,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2324271020,
+      "frozen_A1_start_master_clock": 2323932266,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 449838,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 235556,
+      "removed_A1_candidate_cpu_master_cycles": 214282,
+      "replacement_budget_master_cycles": 103198,
+      "retained_A1_elapsed_master_cycles": 235556,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4243
+    },
+    {
+      "A1_job_index": 40,
+      "available_duration_until_configured_deadline_master_cycles": 332164,
+      "candidate_call_index": 41,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2324985756,
+      "frozen_A1_start_master_clock": 2324653592,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 644176,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 422638,
+      "removed_A1_candidate_cpu_master_cycles": 221538,
+      "replacement_budget_master_cycles": -90474,
+      "retained_A1_elapsed_master_cycles": 422638,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4244
+    },
+    {
+      "A1_job_index": 41,
+      "available_duration_until_configured_deadline_master_cycles": 335710,
+      "candidate_call_index": 42,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2325700492,
+      "frozen_A1_start_master_clock": 2325364782,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 484192,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 265454,
+      "removed_A1_candidate_cpu_master_cycles": 218738,
+      "replacement_budget_master_cycles": 70256,
+      "retained_A1_elapsed_master_cycles": 265454,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4245
+    },
+    {
+      "A1_job_index": 42,
+      "available_duration_until_configured_deadline_master_cycles": 321552,
+      "candidate_call_index": 43,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2326415228,
+      "frozen_A1_start_master_clock": 2326093676,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 544642,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 327764,
+      "removed_A1_candidate_cpu_master_cycles": 216878,
+      "replacement_budget_master_cycles": -6212,
+      "retained_A1_elapsed_master_cycles": 327764,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4246
+    },
+    {
+      "A1_job_index": 43,
+      "available_duration_until_configured_deadline_master_cycles": 338768,
+      "candidate_call_index": 44,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2327129964,
+      "frozen_A1_start_master_clock": 2326791196,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 458346,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 241852,
+      "removed_A1_candidate_cpu_master_cycles": 216494,
+      "replacement_budget_master_cycles": 96916,
+      "retained_A1_elapsed_master_cycles": 241852,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4247
+    },
+    {
+      "A1_job_index": 44,
+      "available_duration_until_configured_deadline_master_cycles": 331180,
+      "candidate_call_index": 45,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2327844700,
+      "frozen_A1_start_master_clock": 2327513520,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 669914,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 445326,
+      "removed_A1_candidate_cpu_master_cycles": 224588,
+      "replacement_budget_master_cycles": -114146,
+      "retained_A1_elapsed_master_cycles": 445326,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4248
+    },
+    {
+      "A1_job_index": 45,
+      "available_duration_until_configured_deadline_master_cycles": 338474,
+      "candidate_call_index": 46,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2328559436,
+      "frozen_A1_start_master_clock": 2328220962,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 487886,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 264466,
+      "removed_A1_candidate_cpu_master_cycles": 223420,
+      "replacement_budget_master_cycles": 74008,
+      "retained_A1_elapsed_master_cycles": 264466,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4249
+    },
+    {
+      "A1_job_index": 46,
+      "available_duration_until_configured_deadline_master_cycles": 332214,
+      "candidate_call_index": 47,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2329274172,
+      "frozen_A1_start_master_clock": 2328941958,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 583706,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 362164,
+      "removed_A1_candidate_cpu_master_cycles": 221542,
+      "replacement_budget_master_cycles": -29950,
+      "retained_A1_elapsed_master_cycles": 362164,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4250
+    },
+    {
+      "A1_job_index": 47,
+      "available_duration_until_configured_deadline_master_cycles": 338460,
+      "candidate_call_index": 48,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2329988908,
+      "frozen_A1_start_master_clock": 2329650448,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 487400,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 268552,
+      "removed_A1_candidate_cpu_master_cycles": 218848,
+      "replacement_budget_master_cycles": 69908,
+      "retained_A1_elapsed_master_cycles": 268552,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4251
+    },
+    {
+      "A1_job_index": 48,
+      "available_duration_until_configured_deadline_master_cycles": 331134,
+      "candidate_call_index": 49,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2330703644,
+      "frozen_A1_start_master_clock": 2330372510,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 658520,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 432798,
+      "removed_A1_candidate_cpu_master_cycles": 225722,
+      "replacement_budget_master_cycles": -101664,
+      "retained_A1_elapsed_master_cycles": 432798,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4252
+    },
+    {
+      "A1_job_index": 49,
+      "available_duration_until_configured_deadline_master_cycles": 337466,
+      "candidate_call_index": 50,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2331418380,
+      "frozen_A1_start_master_clock": 2331080914,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 500500,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 271660,
+      "removed_A1_candidate_cpu_master_cycles": 228840,
+      "replacement_budget_master_cycles": 65806,
+      "retained_A1_elapsed_master_cycles": 271660,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4253
+    },
+    {
+      "A1_job_index": 50,
+      "available_duration_until_configured_deadline_master_cycles": 322894,
+      "candidate_call_index": 51,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2332133116,
+      "frozen_A1_start_master_clock": 2331810222,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 559262,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 336706,
+      "removed_A1_candidate_cpu_master_cycles": 222556,
+      "replacement_budget_master_cycles": -13812,
+      "retained_A1_elapsed_master_cycles": 336706,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4254
+    },
+    {
+      "A1_job_index": 51,
+      "available_duration_until_configured_deadline_master_cycles": 339804,
+      "candidate_call_index": 52,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2332847852,
+      "frozen_A1_start_master_clock": 2332508048,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 479094,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 259264,
+      "removed_A1_candidate_cpu_master_cycles": 219830,
+      "replacement_budget_master_cycles": 80540,
+      "retained_A1_elapsed_master_cycles": 259264,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4255
+    },
+    {
+      "A1_job_index": 52,
+      "available_duration_until_configured_deadline_master_cycles": 330828,
+      "candidate_call_index": 53,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2333562588,
+      "frozen_A1_start_master_clock": 2333231760,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 602414,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 374650,
+      "removed_A1_candidate_cpu_master_cycles": 227764,
+      "replacement_budget_master_cycles": -43822,
+      "retained_A1_elapsed_master_cycles": 374650,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4256
+    },
+    {
+      "A1_job_index": 53,
+      "available_duration_until_configured_deadline_master_cycles": 337452,
+      "candidate_call_index": 54,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2334277324,
+      "frozen_A1_start_master_clock": 2333939872,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 483228,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 261202,
+      "removed_A1_candidate_cpu_master_cycles": 222026,
+      "replacement_budget_master_cycles": 76250,
+      "retained_A1_elapsed_master_cycles": 261202,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4257
+    },
+    {
+      "A1_job_index": 54,
+      "available_duration_until_configured_deadline_master_cycles": 331150,
+      "candidate_call_index": 55,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2334992060,
+      "frozen_A1_start_master_clock": 2334660910,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 522992,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 300566,
+      "removed_A1_candidate_cpu_master_cycles": 222426,
+      "replacement_budget_master_cycles": 30584,
+      "retained_A1_elapsed_master_cycles": 300566,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4258
+    },
+    {
+      "A1_job_index": 55,
+      "available_duration_until_configured_deadline_master_cycles": 339802,
+      "candidate_call_index": 56,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2335706796,
+      "frozen_A1_start_master_clock": 2335366994,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 472912,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 245448,
+      "removed_A1_candidate_cpu_master_cycles": 227464,
+      "replacement_budget_master_cycles": 94354,
+      "retained_A1_elapsed_master_cycles": 245448,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4259
+    },
+    {
+      "A1_job_index": 56,
+      "available_duration_until_configured_deadline_master_cycles": 332208,
+      "candidate_call_index": 57,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2336421532,
+      "frozen_A1_start_master_clock": 2336089324,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 672408,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": false,
+      "optimistic_zero_replacement_duration_master_cycles": 433232,
+      "removed_A1_candidate_cpu_master_cycles": 239176,
+      "replacement_budget_master_cycles": -101024,
+      "retained_A1_elapsed_master_cycles": 433232,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4260
+    },
+    {
+      "A1_job_index": 57,
+      "available_duration_until_configured_deadline_master_cycles": 335744,
+      "candidate_call_index": 58,
+      "conditional_configured_deadline_classification": "unknown_missing_costs",
+      "conditional_duration_master_cycles": null,
+      "conditional_end_master_clock": null,
+      "conditional_replacement_cost_master_cycles": null,
+      "configured_deadline_scheduled_master_clock": 2337136268,
+      "frozen_A1_start_master_clock": 2336800524,
+      "missing_cost_terms": [
+        "launch",
+        "copy_in",
+        "candidate_compute",
+        "copy_out",
+        "synchronization"
+      ],
+      "observed_A1_elapsed_master_cycles": 511776,
+      "optimistic_zero_replacement_at_or_before_configured_deadline": true,
+      "optimistic_zero_replacement_duration_master_cycles": 277628,
+      "removed_A1_candidate_cpu_master_cycles": 234148,
+      "replacement_budget_master_cycles": 58116,
+      "retained_A1_elapsed_master_cycles": 277628,
+      "retained_controller_terms_master_cycles": {
+        "candidate_dma_master_cycles": 0,
+        "interrupt_cpu_master_cycles": 928,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0
+      },
+      "sequence_at_start": 4261
+    }
+  ],
+  "limitations": [
+    "Conditional duration = A1 elapsed - A1 candidate CPU + serial non-overlapping replacement costs.",
+    "A1 activation starts, noncandidate work, interrupt time, DMA and unattributed elapsed remain frozen.",
+    "These frozen amounts need not remain physically schedulable or occur identically after a real offload; real interference and scheduling can change.",
+    "Each job budget is independent: a large replacement may extend beyond the next frozen A1 start, so these ranges do not establish a feasible serial schedule.",
+    "Synchronization means protocol/handshake overhead only; compute and copies cannot also be charged there. Inseparable costs must remain unknown.",
+    "The optimistic floor assumes zero compute AND zero launch/copy/synchronization costs; unknown scenario costs are never substituted with zero.",
+    "Configured deadline budget uses scheduled absolute clock minus each A1 start; it is not a nominal full-frame duration.",
+    "This is not a rescheduled replay or a global optimized-replay residual; no new busy-reject count is predicted.",
+    "The comparison hash binds the supplied artifact, not authenticity; source references and scenario declarations do not authenticate measurements.",
+    "Upstream comparison evidence is checked for internal consistency; raw reports and the next-vblank schedule are not independently reconstructed here.",
+    "Only phase6 schema version 1 with its configured 160-byte WRAM projection and common complete A1 jobs is supported. Actual SA-1 potential and whole-game equivalence remain unknown."
+  ],
+  "missing_cost_terms": [
+    "launch",
+    "copy_in",
+    "candidate_compute",
+    "copy_out",
+    "synchronization"
+  ],
+  "observed_candidate2x_ABA": {
+    "baseline_repeat_bytes_equal_in_comparison": true,
+    "busy_event_change_B2_minus_A1": -3,
+    "busy_job_change_B2_minus_A1": 0,
+    "common_job_elapsed_savings_A1_minus_B2_master_cycles": 6436488,
+    "scope": "observed_modeled_candidate2x_common_jobs",
+    "summary": {
+      "A1": {
+        "busy_events": 61,
+        "busy_jobs": 58,
+        "common_complete_jobs": 58,
+        "deadline_counts": {
+          "completed_after_configured_deadline": 58,
+          "completed_at_or_before_configured_deadline": 0,
+          "deadline_boundary_not_observed": 0
+        },
+        "measured_totals": {
+          "cpu_master_cycles": 32619018,
+          "elapsed_master_cycles": 32619018,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        }
+      },
+      "B2": {
+        "busy_events": 58,
+        "busy_jobs": 58,
+        "common_complete_jobs": 58,
+        "deadline_counts": {
+          "completed_after_configured_deadline": 58,
+          "completed_at_or_before_configured_deadline": 0,
+          "deadline_boundary_not_observed": 0
+        },
+        "measured_totals": {
+          "cpu_master_cycles": 26182530,
+          "elapsed_master_cycles": 26182530,
+          "gdma_master_cycles": 0,
+          "hdma_master_cycles": 0
+        }
+      }
+    }
+  },
+  "optimistic_fixed_schedule": {
+    "after_configured_deadline_jobs": 28,
+    "assumption": "candidate_compute_and_all_replacement_overheads_are_zero",
+    "at_or_before_configured_deadline_jobs": 30,
+    "total_duration_lower_bound_master_cycles": 19751610
+  },
+  "recipe_sha256": "5f96f147c5e3c038df23d59597a36a7a28dc90a216c3e1ab3e2a3ad97c77800f",
+  "sa1_potential": "unknown",
+  "schema": "yamabuki.conditional-offload-budget",
+  "schema_version": 1,
+  "status": "assessed",
+  "whole_game_equivalence": "unknown"
+}

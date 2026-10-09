@@ -1,0 +1,19 @@
+thread 7 panic: access of union field 'fast' while field 'accurate' is active
+<SOURCE>/src/frontends/headless/cli/dump.zig:28:19: 0x1550efd in dumpPpu (main.zig)
+    const p = &con.fast.bus.ppu;
+                  ^
+<SOURCE>/src/frontends/headless/main.zig:489:45: 0x12fcba5 in run (main.zig)
+    defer if (args.dump_ppu) |ppath| dumpPpu(io, out, con, ppath);
+                                            ^
+<SOURCE>/src/frontends/headless/main.zig:201:19: 0x1250351 in runOnThread (main.zig)
+    status.* = run(init);
+                  ^
+<ZIG_TOOLCHAIN>/lib/std/Thread.zig:422:13: 0x1250000 in callFn__anon_36320 (std.zig)
+            @call(.auto, f, args);
+            ^
+<ZIG_TOOLCHAIN>/lib/std/Thread.zig:1431:30: 0x124f90c in entryFn (std.zig)
+                return callFn(f, self.fn_args);
+                             ^
+<ZIG_TOOLCHAIN>/lib/std/os/linux/x86_64.zig:105:5: 0x1217f65 in clone (std.zig)
+    asm volatile (
+    ^
