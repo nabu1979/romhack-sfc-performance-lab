@@ -19,6 +19,7 @@
 | 通常OAM引渡し・転送費用・別候補 | [範囲・再現条件](SA1_TRANSFER_COST_2026-10-09.md) | [合成fixture差分0009](../patches/0009-sa1-shared-ram-transfer-fixture.patch)、[転送設定](../recipes/gradius3-jp-contiguous-copy-partial-costs.json)、[別候補設定](../recipes/gradius3-jp-alternate-work-clock-window.json) | [出典・ファイルmanifest](../results/2026-10-09/sa1-transfer/manifest.json)、[別候補比較](../results/2026-10-09/sa1-transfer/alternate-candidate-comparison.json) |
 | 広い処理群と条件付き予算 | [境界・比較・限界](WIDE_GROUP_EVIDENCE_2026-10-09.md) | [非局所return差分0010](../patches/0010-validated-nonlocal-returns.patch) | [比較・テスト証跡](../results/2026-10-09/wide-group/evidence.json) |
 | 候補のデータ配置・乗算依存 | [観測条件・数値検査の範囲](CANDIDATE_DATA_CONSTRAINTS_2026-10-09.md) | [アクセス観測0011](../patches/0011-candidate-data-access-census.patch)、[範囲上限0012](../patches/0012-bounded-complete-access-ranges.patch)、[数値checker](../tools/check_unsigned_multiply_contract.py) | [全追加成果manifest](../results/2026-10-09/candidate-access/manifest.json)、[観測証跡](../results/2026-10-09/candidate-access/evidence.json)、[数値結果](../results/2026-10-09/candidate-access/multiply-contract.json) |
+| 実SA-1効果の判定条件 | [第1段階の評価・次の最小実測](FEASIBILITY_CRITERIA_2026-10-09.md) | 実装追加なし。保存済み一更新の固定条件による算術 | [倍率・追加費用の感度計算](../results/2026-10-09/candidate-access/feasibility-sensitivity.json)、[元の2領域会計](../results/2026-10-09/wide-group/evidence.json) |
 
 ## どのコピーを使うか
 

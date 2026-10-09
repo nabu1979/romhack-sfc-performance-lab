@@ -1,0 +1,314 @@
+{
+  "schema": "sfc-performance-lab.feasibility-sensitivity",
+  "schema_version": 1,
+  "date_utc": "2026-10-09",
+  "status": "conditional_criteria_not_hardware_measurement",
+  "source_evidence": {
+    "repository_commit": "2d6476be19b6a149d5734d9f077080a4d2040f22",
+    "path": "results/2026-10-09/wide-group/evidence.json",
+    "sha256": "a13a700d0f9f19fc5a233529c9e992f265c23fd1120fe684d2e7aa90db4b043f",
+    "object": "conditional_two_region_budget"
+  },
+  "scope": {
+    "title": "Gradius III Japan",
+    "matched_sequence_start": 4204,
+    "matched_sequence_end": 4205,
+    "same_update_count": 1,
+    "selected_regions": [
+      "00878e root and verified descendants",
+      "008ef1 OAM root and verified descendants"
+    ],
+    "joint_intervention_executed": false,
+    "starts_retained_work_and_deadline_frozen_from_A1": true,
+    "actual_SA1_latency_verified": false
+  },
+  "baseline_master_cycles": {
+    "selected": 625326,
+    "retained": 5852,
+    "elapsed": 631178,
+    "available_duration": 332202,
+    "selected_plus_added_cost_budget": 326350
+  },
+  "contract": {
+    "equation": "retained + selected_duration + additional_serial_cost <= available_duration",
+    "selected_duration_if_assumed_ratio": "ceil(selected_baseline * denominator / numerator)",
+    "ratio_meaning": "Baseline selected duration divided by effective selected duration on the explicitly defined implementation, not processor clock ratio.",
+    "additional_cost_meaning": "Non-overlapping additional critical-path cost not already counted in selected duration or retained baseline: transfer, launch, synchronization, waits and contention. Do not double count.",
+    "unknown_cost_policy": "unknown; never substituted with zero",
+    "schedule_change_policy": "re-measure retained work, starts, deadlines and ownership; this frozen-A1 calculation no longer supplies the actual replay result",
+    "overlap_policy": "A parallel design requires a validated critical-path schedule; do not add elapsed overlapping intervals or reuse this serial equation blindly."
+  },
+  "speed_sensitivity": [
+    {
+      "effective_acceleration_exact": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selected_duration_master_cycles_ceil": 625326,
+      "maximum_additional_serial_cost_master_cycles": -298976,
+      "zero_added_cost_fits": false
+    },
+    {
+      "effective_acceleration_exact": {
+        "numerator": 3,
+        "denominator": 2
+      },
+      "selected_duration_master_cycles_ceil": 416884,
+      "maximum_additional_serial_cost_master_cycles": -90534,
+      "zero_added_cost_fits": false
+    },
+    {
+      "effective_acceleration_exact": {
+        "numerator": 2,
+        "denominator": 1
+      },
+      "selected_duration_master_cycles_ceil": 312663,
+      "maximum_additional_serial_cost_master_cycles": 13687,
+      "zero_added_cost_fits": true
+    },
+    {
+      "effective_acceleration_exact": {
+        "numerator": 5,
+        "denominator": 2
+      },
+      "selected_duration_master_cycles_ceil": 250131,
+      "maximum_additional_serial_cost_master_cycles": 76219,
+      "zero_added_cost_fits": true
+    },
+    {
+      "effective_acceleration_exact": {
+        "numerator": 3,
+        "denominator": 1
+      },
+      "selected_duration_master_cycles_ceil": 208442,
+      "maximum_additional_serial_cost_master_cycles": 117908,
+      "zero_added_cost_fits": true
+    },
+    {
+      "effective_acceleration_exact": {
+        "numerator": 4,
+        "denominator": 1
+      },
+      "selected_duration_master_cycles_ceil": 156332,
+      "maximum_additional_serial_cost_master_cycles": 170018,
+      "zero_added_cost_fits": true
+    }
+  ],
+  "added_cost_sensitivity": [
+    {
+      "additional_serial_cost_master_cycles": 0,
+      "selected_time_available_master_cycles": 326350,
+      "minimum_effective_acceleration_exact": {
+        "numerator": 312663,
+        "denominator": 163175
+      },
+      "minimum_effective_acceleration_display": 1.9161207292783822,
+      "finite_positive_selected_duration_can_fit": true
+    },
+    {
+      "additional_serial_cost_master_cycles": 10000,
+      "selected_time_available_master_cycles": 316350,
+      "minimum_effective_acceleration_exact": {
+        "numerator": 104221,
+        "denominator": 52725
+      },
+      "minimum_effective_acceleration_display": 1.9766903745851114,
+      "finite_positive_selected_duration_can_fit": true
+    },
+    {
+      "additional_serial_cost_master_cycles": 50000,
+      "selected_time_available_master_cycles": 276350,
+      "minimum_effective_acceleration_exact": {
+        "numerator": 312663,
+        "denominator": 138175
+      },
+      "minimum_effective_acceleration_display": 2.2628044146915145,
+      "finite_positive_selected_duration_can_fit": true
+    },
+    {
+      "additional_serial_cost_master_cycles": 100000,
+      "selected_time_available_master_cycles": 226350,
+      "minimum_effective_acceleration_exact": {
+        "numerator": 104221,
+        "denominator": 37725
+      },
+      "minimum_effective_acceleration_display": 2.762650762094102,
+      "finite_positive_selected_duration_can_fit": true
+    },
+    {
+      "additional_serial_cost_master_cycles": 200000,
+      "selected_time_available_master_cycles": 126350,
+      "minimum_effective_acceleration_exact": {
+        "numerator": 312663,
+        "denominator": 63175
+      },
+      "minimum_effective_acceleration_display": 4.949157103284527,
+      "finite_positive_selected_duration_can_fit": true
+    },
+    {
+      "additional_serial_cost_master_cycles": 326350,
+      "selected_time_available_master_cycles": 0,
+      "minimum_effective_acceleration_exact": null,
+      "minimum_effective_acceleration_display": null,
+      "finite_positive_selected_duration_can_fit": false
+    },
+    {
+      "additional_serial_cost_master_cycles": 540160,
+      "selected_time_available_master_cycles": -213810,
+      "minimum_effective_acceleration_exact": null,
+      "minimum_effective_acceleration_display": null,
+      "finite_positive_selected_duration_can_fit": false
+    }
+  ],
+  "dense_snapshot_reference_example": {
+    "schema_version": 1,
+    "date_utc": "2026-10-09",
+    "scope": "Reference example for one serial dense snapshot protocol; not an overall SA-1 verdict",
+    "source_revision": "34e91e02ad244f4210740ef02310dbf7d194f756",
+    "protocol": {
+      "wram_start": "0x7e0000",
+      "wram_end_inclusive": "0x7e83df",
+      "bytes_per_direction": 33760,
+      "directions": 2,
+      "destination": "cartridge BW-RAM, not 2 KiB I-RAM",
+      "serial_with_compute": true,
+      "route_hardware_validated": false,
+      "register_stack_multiply_equivalence_validated": false
+    },
+    "timing_assumptions": {
+      "gdma_master_clocks_per_byte": 8,
+      "exact_integer_8_primary_quote_found": false,
+      "primary_support": "Nintendo fixed 2.68 MHz DMA and 576 DMA bytes per 214.55 microseconds; rounded values consistent with 8 master clocks per byte normalization",
+      "all_extra_costs_optimistically_zero": true,
+      "selected_cpu_speedup_if_used": 2
+    },
+    "input_budgets_master_clocks": {
+      "selected_cpu": 625326,
+      "retained_cpu": 5852,
+      "baseline": 631178,
+      "measured_deadline": 332202,
+      "nominal_refresh": 357368
+    },
+    "derived_master_clocks": {
+      "transfer_only": 540160,
+      "over_measured_deadline": 207958,
+      "over_nominal_refresh": 182792,
+      "transfer_plus_selected_halved_plus_retained": 858675,
+      "conditional_cost_over_baseline": 227497
+    },
+    "conclusions": {
+      "serial_snapshot_one_refresh": "excluded under stated rate/protocol assumptions",
+      "transfer_alone_proves_no_speedup": false,
+      "overall_sa1_benefit": "unknown",
+      "resident_shared_data_is_only_alternative": false,
+      "observed_2135_address_union_is_minimum_storage_or_transfer": false
+    },
+    "primary_references": [
+      {
+        "book": "I",
+        "printed_page": "2-21-1",
+        "pdf_page": 93,
+        "claim": "fixed 2.68 MHz DMA, visually checked",
+        "url": "https://floating.muncher.se/bot/manual/book1_text.pdf#page=93"
+      },
+      {
+        "book": "I",
+        "printed_page": "2-13-1",
+        "pdf_page": 79,
+        "claim": "576 DMA bytes per 214.55 microseconds, visually checked",
+        "url": "https://floating.muncher.se/bot/manual/book1_text.pdf#page=79"
+      },
+      {
+        "book": "I",
+        "printed_page": "2-17-1",
+        "pdf_page": 84,
+        "claim": "A/B bus, CPU stall, HDMA priority, bank limit",
+        "url": "https://floating.muncher.se/bot/manual/book1_text.pdf#page=84"
+      },
+      {
+        "book": "I",
+        "printed_page": "2-27-25",
+        "pdf_page": 139,
+        "claim": "WRAM data port and pointer",
+        "url": "https://floating.muncher.se/bot/manual/book1_text.pdf#page=139"
+      },
+      {
+        "book": "I",
+        "printed_page": "2-28-10",
+        "pdf_page": 149,
+        "claim": "DMA directions",
+        "url": "https://floating.muncher.se/bot/manual/book1_text.pdf#page=149"
+      },
+      {
+        "book": "II",
+        "printed_page": "1-1-4",
+        "pdf_page": 12,
+        "claim": "processor bus access distinction",
+        "url": "https://floating.muncher.se/bot/manual/book2_text.pdf#page=12"
+      },
+      {
+        "book": "II",
+        "printed_page": "1-2-4",
+        "pdf_page": 16,
+        "claim": "shared BW-RAM access",
+        "url": "https://floating.muncher.se/bot/manual/book2_text.pdf#page=16"
+      },
+      {
+        "book": "II",
+        "printed_page": "1-4-16",
+        "pdf_page": 38,
+        "claim": "BW-RAM write enable",
+        "url": "https://floating.muncher.se/bot/manual/book2_text.pdf#page=38"
+      },
+      {
+        "book": "II",
+        "printed_page": "1-9-1",
+        "pdf_page": 87,
+        "claim": "SA-1 DMA cartridge memory endpoints",
+        "url": "https://floating.muncher.se/bot/manual/book2_text.pdf#page=87"
+      }
+    ],
+    "missing_bounds": [
+      "launch/setup",
+      "completion notification",
+      "synchronization",
+      "bus contention",
+      "SA-1 compute on concrete placement",
+      "retained I/O timing"
+    ],
+    "publication_excludes": [
+      "manual PDFs",
+      "game data",
+      "raw RAM"
+    ]
+  },
+  "classification": {
+    "CPU_timing_response": "observed_in_controlled_emulator_model_in_separate_case_evidence",
+    "joint_region_deadline_feasibility": "conditional",
+    "actual_SA1_potential": "unknown",
+    "high_evidence_needed": "For the specified scene and implementation, a justified upper bound on the whole relevant critical path fits the deadline while equivalent logical results and normal external timing are preserved. One update does not generalize to all scenes.",
+    "low_evidence_needed": "For the specified implementation, even a justified optimistic lower bound exceeds its required deadline. This excludes that design for that deadline, not all SA-1 implementations or every partial speedup."
+  },
+  "minimal_next_measurement": {
+    "object": "One concrete selected-work layout and handoff interface, exercised from the same validated logical update.",
+    "measure": [
+      "effective selected duration including its memory and arithmetic behavior",
+      "additional critical-path transfer/launch/completion/synchronization/contention cost, each once",
+      "same logical update outputs and normal input/render/audio timing",
+      "retained work and deadline after any changed interrupt or concurrency schedule"
+    ],
+    "method_requirement": "Actual hardware or a timing model calibrated for the selected SA-1 memory, arithmetic and contention paths. Current instantaneous multiplier behavior cannot validate hardware wait costs.",
+    "not_established_by": [
+      "nominal CPU clock ratio",
+      "the observed 2135-address union",
+      "one OAM buffer hash",
+      "isolated candidate 2x experiments",
+      "an unknown cost replaced by zero"
+    ]
+  },
+  "verification": {
+    "arithmetic": "integer and rational calculations; source baseline partition and published 2x result cross-checked",
+    "new_emulation_runs": 0,
+    "new_builds": 0
+  }
+}
