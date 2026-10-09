@@ -40,7 +40,7 @@ CPU命令・内部時間に加え、CPUが行うROM/WRAMアクセス待ちも短
 ## 再現
 
 1. [通常速度の手順](REPRODUCE_SCENE.md) を0001〜0003までのsourceで行い、開始stateと検証済みmovieを生成する。旧版headless実行ファイルを非公開領域へ保存する。これは後の1倍比較用である。
-2. 0004を適用し、同じZig 0.16.0でDebug版を再buildする。既存 `scripts/check-phase2b.sh` を使える。新sourceの識別情報は [UPSTREAM-ANCHORED.json](../UPSTREAM-ANCHORED.json) を参照。
+2. 0004を適用し、同じZig 0.16.0でDebug版を再buildする。既存 `scripts/check-phase2b.sh` を使える。新sourceの識別情報は [UPSTREAM-ANCHORED.json](../metadata/upstream/UPSTREAM-ANCHORED.json) を参照。
 3. 新しい比較器を1回実行する。以下の `OLD_HEADLESS` は手順1の旧版、`NEW_HEADLESS` は0004適用版、`PRIVATE_RUN/checked` は前手順の結果を指す。
 
 ```bash
@@ -63,7 +63,7 @@ python3 "$LAB_ROOT/tools/check_anchored_cpu_counterfactual.py" \
 
 - [比較結果](../results/2026-10-08/anchored-cpu/comparison.json)
 - [A1](../results/2026-10-08/anchored-cpu/A1.json)・[B2](../results/2026-10-08/anchored-cpu/B2.json)・[A1再試行](../results/2026-10-08/anchored-cpu/A1-repeat.json)・[旧版通常参照](../results/2026-10-08/anchored-cpu/ordinary-reference.json)
-- [固定source・patch・検証概要](../UPSTREAM-ANCHORED.json)・[資源記録](../results/2026-10-08/anchored-cpu/resources.json)
+- [固定source・patch・検証概要](../metadata/upstream/UPSTREAM-ANCHORED.json)・[資源記録](../results/2026-10-08/anchored-cpu/resources.json)
 - [比較器](../tools/check_anchored_cpu_counterfactual.py)・[異常系試験](../tools/test_check_anchored_cpu_counterfactual.py)
 
 2面の泡密集場面は今回の比較対象に含めない。次に判定を強めるには、この1面でゲーム上重要な結果の一致を広げるか、既存コードを到達補助に使い、解除後の通常状態を確認した泡場面を別ケースとして作る。SA-1へ移す処理と転送・同期費用はさらに別の検証である。

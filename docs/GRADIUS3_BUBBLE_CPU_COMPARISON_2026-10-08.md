@@ -38,7 +38,7 @@ CPU側の命令・内部時間・CPUによるメモリアクセス待ち時間�
 - [通常速度2回の一致](../results/2026-10-08/bubble-cpu/normal-replay.json)
 - [A/B/A比較全文](../results/2026-10-08/bubble-cpu/comparison.json)・[要約](../results/2026-10-08/bubble-cpu/summary.json)・[生の各run](../results/2026-10-08/bubble-cpu)
 - [到達と解除](GRADIUS3_BUBBLE_ARRIVAL_2026-10-08.md)・[入力レシピ](../recipes/gradius3-jp-bubble-capture.json)
-- [追加パッチ0004](../patches/0004-anchored-cpu-counterfactual.patch)・[固定ソース](../UPSTREAM-ANCHORED.json)
+- [追加パッチ0004](../patches/0004-anchored-cpu-counterfactual.patch)・[固定ソース](../metadata/upstream/UPSTREAM-ANCHORED.json)
 
 通常反復は8.697秒、A/B/Aと旧版参照の一組は18.528秒。1コア、nice +10、各90秒、2 GiB制限、逐次実行を維持した。最大RSS上限はそれぞれ約162/218 MiB。ROM・state・movie・画面・実行バイナリ本体はrepoへ含めない。
 

@@ -89,4 +89,4 @@ bounded "$HEADLESS" "$ROM" --bottleneck-report \
 
 ## ファイルの出典
 
-[manifest](../SOURCE-LICENSE-MANIFEST.json)にsource commit・11変更ファイル・コピー元の種別・各SHA-256・GPL-3.0-onlyの出典を収録した。[VERIFICATION.json](../VERIFICATION.json)は梱包時の検査結果、[SHA256SUMS](../SHA256SUMS)はmanifestを含むファイルの照合用。ROM/state/movie/imageや実行バイナリ本体、私的絶対パス、token、Drive IDは含めない。
+[manifest](../metadata/candidate-clock-2026-10-08/SOURCE-LICENSE-MANIFEST.json)にsource commit・11変更ファイル・コピー元の種別・各SHA-256・GPL-3.0-onlyの出典を収録した。[VERIFICATION.json](../metadata/candidate-clock-2026-10-08/VERIFICATION.json)は梱包時の検査結果、[SHA256SUMS](../metadata/candidate-clock-2026-10-08/SHA256SUMS)はmanifestを含むファイルの照合用。ROM/state/movie/imageや実行バイナリ本体、私的絶対パス、token、Drive IDは含めない。

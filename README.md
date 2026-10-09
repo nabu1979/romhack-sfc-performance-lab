@@ -34,11 +34,12 @@ SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な�
 | `tools/`・`recipes/` | 共通checkerとゲーム別設定。用途・入力条件は案内を参照 |
 | `patches/` | 固定したYamabukiソースへの段階別差分 |
 | `docs/` | 技術説明・再現条件 |
+| [`metadata/`](metadata/README.md) | 固定ソース・パッチの出典、過去の検証記録 |
 | `results/` | 日付・実験別の保存済み観測結果 |
 | `checkpoints/` | 元のパスとハッシュを保持した保存パッケージ。開発用コピーとは区別 |
 | `scripts/` | 初期段階の限定試験。現在の全成果を一括検証するものではない |
 
-rootの `SHA256SUMS`・`SOURCE-LICENSE-MANIFEST.json`・`VERIFICATION.json` は候補時計比較段階の**歴史的記録**です。現在のリポジトリ全体の検証表ではありません。適用範囲と確認先は[案内](docs/REPOSITORY_GUIDE.md#履歴ハッシュと複製の扱い)に明記しています。
+[`metadata/candidate-clock-2026-10-08/`](metadata/candidate-clock-2026-10-08) の3ファイルは候補時計比較段階の**歴史的記録**です。現在のリポジトリ全体の検証表ではありません。適用範囲と確認先は[案内](docs/REPOSITORY_GUIDE.md#履歴ハッシュと複製の扱い)に明記しています。
 
 ## 入力とライセンス
 

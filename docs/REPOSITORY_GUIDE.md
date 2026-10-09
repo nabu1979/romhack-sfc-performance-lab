@@ -38,12 +38,12 @@
 
 | 差分 | 前提・出典 |
 | --- | --- |
-| [0001](../patches/0001-bottleneck-evidence.patch) | 原版 `be4edb712f5c7c0f9c9a8688085f1dd39f6f4843`。[UPSTREAM](../UPSTREAM.json) |
-| [0002](../patches/0002-logical-work-probes.patch) | 0001適用後。[第2A識別情報](../UPSTREAM-PHASE2A.json) |
-| [0003](../patches/0003-cpu-timing-counterfactual.patch) | 0001/0002後。第2Aの参照binaryを先に保存。[第2B識別情報](../UPSTREAM-PHASE2B.json) |
-| [0004](../patches/0004-anchored-cpu-counterfactual.patch) | 0001–0003後へのapply-checkが記録済み。[anchor識別情報](../UPSTREAM-ANCHORED.json) |
-| [0005](../patches/0005-guard-and-candidate-evidence.patch) | 親ソース `644ee02bac01e7666a451b9a61a0e59f1a1fe713`。[guard識別情報](../UPSTREAM-GUARD.json) |
-| [0006](../patches/0006-candidate-only-cpu-clock.patch) | 親ソース `e2b45bd1a66bfce312a920f5bc187aab471138c2`、出力 `e67555b2464f17886a357d5770d73928974f1877`。[段階manifest](../SOURCE-LICENSE-MANIFEST.json) |
+| [0001](../patches/0001-bottleneck-evidence.patch) | 原版 `be4edb712f5c7c0f9c9a8688085f1dd39f6f4843`。[UPSTREAM](../metadata/upstream/UPSTREAM.json) |
+| [0002](../patches/0002-logical-work-probes.patch) | 0001適用後。[第2A識別情報](../metadata/upstream/UPSTREAM-PHASE2A.json) |
+| [0003](../patches/0003-cpu-timing-counterfactual.patch) | 0001/0002後。第2Aの参照binaryを先に保存。[第2B識別情報](../metadata/upstream/UPSTREAM-PHASE2B.json) |
+| [0004](../patches/0004-anchored-cpu-counterfactual.patch) | 0001–0003後へのapply-checkが記録済み。[anchor識別情報](../metadata/upstream/UPSTREAM-ANCHORED.json) |
+| [0005](../patches/0005-guard-and-candidate-evidence.patch) | 親ソース `644ee02bac01e7666a451b9a61a0e59f1a1fe713`。[guard識別情報](../metadata/upstream/UPSTREAM-GUARD.json) |
+| [0006](../patches/0006-candidate-only-cpu-clock.patch) | 親ソース `e2b45bd1a66bfce312a920f5bc187aab471138c2`、出力 `e67555b2464f17886a357d5770d73928974f1877`。[段階manifest](../metadata/candidate-clock-2026-10-08/SOURCE-LICENSE-MANIFEST.json) |
 | [0007](../patches/0007-explicit-unknown-initial-probe-prefix.patch) | 上記 `e67555b...` が親。出力 `0935ea513107b8e59db31f8d5bbc7817ae986147`。[第二タイトル再現](../checkpoints/second-title-portability-2026-10-08/REPRODUCE.ja.md) |
 | [0008](../patches/0008-conditional-offload-budget.patch) | 上記 `0935ea...` が親。Python費用評価器の追加。[費用manifest](../checkpoints/offload-cost-2026-10-08/SOURCE-AND-EVIDENCE-MANIFEST.json) |
 | [0009](../patches/0009-sa1-shared-ram-transfer-fixture.patch) | 親ソース `e40c2e78b2cb47e551764ddfa59de9f9895aef87`、出力 `ba51a1ae7d7d2d11ec3d1d699fa5405543e189f5`。合成転送fixtureと説明文書のみ。[manifest](../results/2026-10-09/sa1-transfer/manifest.json) |
@@ -57,9 +57,11 @@
 
 ## 履歴ハッシュと複製の扱い
 
-rootの [SHA256SUMS](../SHA256SUMS)、[SOURCE-LICENSE-MANIFEST.json](../SOURCE-LICENSE-MANIFEST.json)、[VERIFICATION.json](../VERIFICATION.json) は0006候補時計比較の保存時記録。後のREADME/ROADMAP追記後も当時のハッシュを保持していた。整理前mainでもREADME/ROADMAPの現在byte列とは不一致だった。破損の証拠やrepo全体の検証表とは扱わない。
+`metadata/candidate-clock-2026-10-08/` の [SHA256SUMS](../metadata/candidate-clock-2026-10-08/SHA256SUMS)、[SOURCE-LICENSE-MANIFEST.json](../metadata/candidate-clock-2026-10-08/SOURCE-LICENSE-MANIFEST.json)、[VERIFICATION.json](../metadata/candidate-clock-2026-10-08/VERIFICATION.json) は0006候補時計比較の保存時記録。後のREADME/ROADMAP追記後も当時のハッシュを保持していた。整理前mainでもREADME/ROADMAPの現在byte列とは不一致だった。破損の証拠やrepo全体の検証表とは扱わない。
 
-当該段階の検証は、その保存commitのファイル集合とmanifestを組にして行う。今回の整理は古いhashを書き換えて「再検証済み」にしない。各checkpointのSHA256SUMSはそのフォルダを基準とするローカルな対象表であり、rootの全成果を包含しない。
+当該段階の検証は、その[保存commit](https://github.com/nabu1979/romhack-sfc-performance-lab/tree/8f148baa4b59cada62bf155887f34991538f3a09)のファイル集合とmanifestを組にして行う。今回の整理は古いhashを書き換えて「再検証済み」にしない。移動したJSONとSHA256SUMSのbyte列は変更していない。内部のパスは当時のrepo rootまたは上流ソースを基準とする記録であり、移動先ディレクトリからの相対パスに読み替えない。対応は [metadata案内](../metadata/README.md) を参照する。
+
+各checkpointのSHA256SUMSはそのフォルダを基準とするローカルな対象表であり、rootの全成果を包含しない。
 
 A1とA1-repeatの同じ内容、空ログ、前後の同一hashは、反復一致や実行前後を示す個別の証拠である。同じbyte列だからという理由で削除しない。LICENSE複製も保存パッケージの出典を保つため残す。
 

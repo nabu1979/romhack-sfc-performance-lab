@@ -4,12 +4,12 @@ This is a patch-and-evidence research repository. It does not include an emulato
 
 ## Inputs
 
-- Upstream source: `oldmachines/yamabuki`, exact commit in `UPSTREAM.json`
+- Upstream source: `oldmachines/yamabuki`, exact commit in [`metadata/upstream/UPSTREAM.json`](../metadata/upstream/UPSTREAM.json)
 - Zig 0.16.0, obtained separately from the official Zig distribution
 - Linux with Bash, Python 3, `timeout`, `nice`, `taskset` and `prlimit`
 - This repository's `patches/0001-bottleneck-evidence.patch`
 
-The original run verified the official x86_64-linux archive SHA-256 against https://ziglang.org/download/index.json. Toolchain identity/checksum is recorded in `UPSTREAM.json`. Installing a toolchain is separate from running these checks; the scripts do not download or install one.
+The original run verified the official x86_64-linux archive SHA-256 against https://ziglang.org/download/index.json. Toolchain identity/checksum is recorded in [`metadata/upstream/UPSTREAM.json`](../metadata/upstream/UPSTREAM.json). Installing a toolchain is separate from running these checks; the scripts do not download or install one.
 
 ## Source and apply
 
