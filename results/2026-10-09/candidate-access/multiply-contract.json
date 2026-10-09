@@ -1,0 +1,65 @@
+{
+  "schema": "sfc-performance-lab.unsigned-multiply-contract",
+  "schema_version": 1,
+  "status": "passed",
+  "operand_pairs_checked": 65536,
+  "numeric_mismatches_with_both_high_bytes_zero": 0,
+  "largest_product": 65025,
+  "all_products_little_endian_sha256": "0c6fd3441f139fb52cb64129eeb8b9cf866d6d095563d74639bd7459d183a8c1",
+  "mismatches_if_sign_extended_from_8_bits": 48895,
+  "negative_controls": [
+    {
+      "name": "sign_extension_80_times_01",
+      "operand_bytes": [
+        128,
+        255,
+        1,
+        0
+      ],
+      "scpu_unsigned_result": 128,
+      "incorrect_low16_result": 65408
+    },
+    {
+      "name": "sign_extension_ff_times_ff",
+      "operand_bytes": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "scpu_unsigned_result": 65025,
+      "incorrect_low16_result": 1
+    },
+    {
+      "name": "stale_nonzero_high_byte",
+      "operand_bytes": [
+        255,
+        1,
+        1,
+        0
+      ],
+      "scpu_unsigned_result": 255,
+      "incorrect_low16_result": 511
+    }
+  ],
+  "scope": "documented mathematical value/byte-order contract only",
+  "latency_validated": false,
+  "hardware_or_emulator_executed": false,
+  "actual_game_operand_pairing_validated": false,
+  "sa1_speedup_inferred": false,
+  "resources": {
+    "label": "unsigned-multiply-contract-2026-10-09",
+    "returncode": 0,
+    "elapsed_seconds": 0.157,
+    "max_child_rss_kib_upper_bound": 9344,
+    "memory_available_kib_before": 6295392,
+    "memory_available_kib_after": 6295576,
+    "cpu_affinity": [
+      0
+    ],
+    "nice_increment": 10,
+    "timeout_seconds": 90,
+    "address_space_limit_bytes": 2147483648
+  },
+  "checker_sha256": "386c4bf0c6ab6efaf576e31c379c68229e1fc653cec3b24c35e20c0ace519325"
+}

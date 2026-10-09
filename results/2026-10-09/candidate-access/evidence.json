@@ -1,0 +1,2309 @@
+{
+  "schema": "sfc-performance-lab.candidate-data-constraints",
+  "schema_version": 1,
+  "final_source_commit": "34e91e02ad244f4210740ef02310dbf7d194f756",
+  "final_source_tree": "8c5418d310e36e0c3fc2fb5c676f542278651230",
+  "initial_range128_source_commit": "a6c60af75fe620a10c067ff66e974da6334e76b9",
+  "parent_source_commit": "cbf24c8290ef1416d63883d559528e3af48d464d",
+  "normal1x_report_without_new_field_exactly_matches_parent": true,
+  "normal1x_watch_bytes_exactly_match_parent": true,
+  "wide_vs_OAM_same_frames_probes_summary_watch": true,
+  "commands": [
+    {
+      "name": "wide-A1",
+      "recorded_before_execution": true,
+      "argv_private_paths_replaced_by_documented_placeholders": [
+        "<HEADLESS_a6c60af>",
+        "<GRADIUS_JP_ROM>",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "3",
+        "--skip",
+        "0",
+        "--movie",
+        "<SAME_ANCHOR_SHORT3_MOVIE>",
+        "--work-probe",
+        "<INITIAL_PREFIX_PROBE>",
+        "--experimental-anchored-cpu-speed",
+        "1",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--experimental-candidate-window",
+        "recipes/gradius3-jp-update-clock-window.json",
+        "--experimental-candidate-access",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "source_commit": "a6c60af75fe620a10c067ff66e974da6334e76b9",
+      "expected_binary_sha256": "23b4b10484ab2c5b4d04a29f3a176bba973bbb23cd330f27cbf780be368927b4",
+      "watch_value_min": 0,
+      "watch_from": 0,
+      "report_sha256": "8c0f12f24537c91bfdef63d3cda2d43c87f847d3fb6603fb1070941afbe78e3a",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5",
+      "command_sidecar_private_original_sha256": "41e9f277c4421526dedf6ab928915ca282d84e9be17b7c6f37dbc654a06c744e"
+    },
+    {
+      "name": "wide-A1-range256",
+      "recorded_before_execution": true,
+      "argv_private_paths_replaced_by_documented_placeholders": [
+        "<HEADLESS_34e91e0>",
+        "<GRADIUS_JP_ROM>",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "3",
+        "--skip",
+        "0",
+        "--movie",
+        "<SAME_ANCHOR_SHORT3_MOVIE>",
+        "--work-probe",
+        "<INITIAL_PREFIX_PROBE>",
+        "--experimental-anchored-cpu-speed",
+        "1",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--experimental-candidate-window",
+        "recipes/gradius3-jp-update-clock-window.json",
+        "--experimental-candidate-access",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "source_commit": "34e91e02ad244f4210740ef02310dbf7d194f756",
+      "expected_binary_sha256": "f4ee575d481a450ac9d2c1343df01ba1636f4b3a625451646d62809dd36b5dd1",
+      "watch_value_min": 0,
+      "watch_from": 0,
+      "report_sha256": "328dbf078b9a2bdbc43aa85f7385071af0bfeac2b990237b1b67510b3a0becc9",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5",
+      "command_sidecar_private_original_sha256": "61a2e7881e665c9e08bcae1a379cdc372edd642850abd864217ebb8196558207"
+    },
+    {
+      "name": "oam-A1-range256",
+      "recorded_before_execution": true,
+      "argv_private_paths_replaced_by_documented_placeholders": [
+        "<HEADLESS_34e91e0>",
+        "<GRADIUS_JP_ROM>",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "3",
+        "--skip",
+        "0",
+        "--movie",
+        "<SAME_ANCHOR_SHORT3_MOVIE>",
+        "--work-probe",
+        "<INITIAL_PREFIX_PROBE>",
+        "--experimental-anchored-cpu-speed",
+        "1",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--experimental-candidate-window",
+        "recipes/gradius3-jp-oam-clock-window.json",
+        "--experimental-candidate-access",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "source_commit": "34e91e02ad244f4210740ef02310dbf7d194f756",
+      "expected_binary_sha256": "f4ee575d481a450ac9d2c1343df01ba1636f4b3a625451646d62809dd36b5dd1",
+      "watch_value_min": 0,
+      "watch_from": 0,
+      "report_sha256": "0ccba7ab9aafec95d79f9f8e193fdd09d8c217ab7360959a07a38541ecacb0eb",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5",
+      "command_sidecar_private_original_sha256": "96fecc53a8116cf0ed542704153da1e37e0e5b081abd6f3c262f94f5543350fd"
+    }
+  ],
+  "resource_and_test_records": [
+    {
+      "label": "candidate-access-console-debug",
+      "resources": {
+        "label": "candidate-access-console-debug",
+        "returncode": 0,
+        "elapsed_seconds": 4.205,
+        "max_child_rss_kib_upper_bound": 179380,
+        "memory_available_kib_before": 6319600,
+        "memory_available_kib_after": 6215948,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "623ab2b6a57c92d7b54df2cc00428eac0f066f3b5938f885bd8bf72799dfa71e",
+      "log_utf8_normalized": "1/18 console.test_0...OK\n2/18 console.test.candidate access: normal1x full machine identity complete bytes and separate interrupt writes...OK\n3/18 memory.bus.test_0...OK\n4/18 cpu.wdc65816.test_0...OK\n5/18 cpu.wdc65816.test.candidate access: hooks distinguish immediate fetch both data bytes RMW MVN and stack alias...OK\n6/18 cpu.wdc65816.test.candidate access: observes MMIO addresses without a second bus read...OK\n7/18 memory.cpu_io.test_0...OK\n8/18 ppu.ppu.test_0...OK\n9/18 memory.dma.test_0...OK\n10/18 apu.apu.test_0...OK\n11/18 apu.spc700.test_0...OK\n12/18 apu.dsp.test_0...OK\n13/18 candidate_access.test.candidate access: canonical WRAM and honest other address classes...OK\n14/18 candidate_access.test.candidate access: read ordering stack aliases interrupt mutation and unsupported paths...OK\n15/18 candidate_access.test.candidate access: caps and unobserved or partial roots fail closed...OK\n16/18 candidate_access.test.candidate access: interrupt intersections preserve capture completeness...OK\n17/18 candidate_access.test.candidate access: requires witnessed arming and stops after first validated root...OK\n18/18 ppu.line_render.test_0...OK\nAll 18 tests passed.\n",
+      "log_normalized_sha256": "623ab2b6a57c92d7b54df2cc00428eac0f066f3b5938f885bd8bf72799dfa71e"
+    },
+    {
+      "label": "candidate-access-frontend-debug-compat",
+      "resources": {
+        "label": "candidate-access-frontend-debug-compat",
+        "returncode": 0,
+        "elapsed_seconds": 2.776,
+        "max_child_rss_kib_upper_bound": 148420,
+        "memory_available_kib_before": 6329496,
+        "memory_available_kib_after": 6245008,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "ce226f6835bc1d76e8c890d0994167271e9987d837910af0e76b0230258ca9b3",
+      "log_utf8_normalized": "1/4 main.test_0...OK\n2/4 cli.args.test.candidate access: flag only permits a guarded normal1x candidate window...OK\n3/4 cli.report.test.candidate access: report emits one bounded partial value-free observation...OK\n4/4 cli.report.test.candidate access: disabled report exactly preserves the original JSON contract...OK\nAll 4 tests passed.\n",
+      "log_normalized_sha256": "ce226f6835bc1d76e8c890d0994167271e9987d837910af0e76b0230258ca9b3"
+    },
+    {
+      "label": "candidate-access-frontend-debug-final",
+      "resources": {
+        "label": "candidate-access-frontend-debug-final",
+        "returncode": 1,
+        "elapsed_seconds": 1.337,
+        "max_child_rss_kib_upper_bound": 139228,
+        "memory_available_kib_before": 6322868,
+        "memory_available_kib_after": 6261760,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "e892c6287cc2a0086fec7be1e58f530b85013395416a17fe3acedfa58066a6e9",
+      "log_utf8_normalized": "src/frontends/headless/cli/report.zig:3288:19: error: local constant 'controller' shadows local constant from outer scope\n            const controller = self.controller;\n                  ^~~~~~~~~~\nsrc/frontends/headless/cli/report.zig:3278:11: note: previous declaration here\n    const controller = try gpa.create(core.candidate_timing.Controller);\n          ^~~~~~~~~~\n",
+      "log_normalized_sha256": "e892c6287cc2a0086fec7be1e58f530b85013395416a17fe3acedfa58066a6e9"
+    },
+    {
+      "label": "candidate-access-frontend-debug-fixed",
+      "resources": {
+        "label": "candidate-access-frontend-debug-fixed",
+        "returncode": 0,
+        "elapsed_seconds": 1.452,
+        "max_child_rss_kib_upper_bound": 147540,
+        "memory_available_kib_before": 6304312,
+        "memory_available_kib_after": 6234164,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "bb9c1a6dc14794474f963e95e231f072418ad3c8b6181818f4457d462ebfc0b7",
+      "log_utf8_normalized": "1/3 main.test_0...OK\n2/3 cli.args.test.candidate access: flag only permits a guarded normal1x candidate window...OK\n3/3 cli.report.test.candidate access: report emits one bounded partial value-free observation...OK\nAll 3 tests passed.\n",
+      "log_normalized_sha256": "bb9c1a6dc14794474f963e95e231f072418ad3c8b6181818f4457d462ebfc0b7"
+    },
+    {
+      "label": "candidate-access-frontend-debug-range256",
+      "resources": {
+        "label": "candidate-access-frontend-debug-range256",
+        "returncode": 0,
+        "elapsed_seconds": 1.46,
+        "max_child_rss_kib_upper_bound": 147864,
+        "memory_available_kib_before": 6332000,
+        "memory_available_kib_after": 6260896,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "ce226f6835bc1d76e8c890d0994167271e9987d837910af0e76b0230258ca9b3",
+      "log_utf8_normalized": "1/4 main.test_0...OK\n2/4 cli.args.test.candidate access: flag only permits a guarded normal1x candidate window...OK\n3/4 cli.report.test.candidate access: report emits one bounded partial value-free observation...OK\n4/4 cli.report.test.candidate access: disabled report exactly preserves the original JSON contract...OK\nAll 4 tests passed.\n",
+      "log_normalized_sha256": "ce226f6835bc1d76e8c890d0994167271e9987d837910af0e76b0230258ca9b3"
+    },
+    {
+      "label": "candidate-access-frontend-debug",
+      "resources": {
+        "label": "candidate-access-frontend-debug",
+        "returncode": 1,
+        "elapsed_seconds": 1.549,
+        "max_child_rss_kib_upper_bound": 152024,
+        "memory_available_kib_before": 6338800,
+        "memory_available_kib_after": 6233088,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "cf3a9497ce308d58f42c10858aeeae170a747f2d994cc2b4f134dddb26de2cee",
+      "log_utf8_normalized": "1/3 main.test_0...OK\n2/3 cli.args.test.candidate access: flag only permits a guarded normal1x candidate window...FAIL (ExperimentalAnchoredCpuCaptureBounds)\n<LAB>/candidate-access-model-2026-10-09/src/frontends/headless/cli/args.zig:818:13: 0x128ecca in validateReportArgs (main.zig)\n            return error.ExperimentalAnchoredCpuCaptureBounds;\n            ^\n<LAB>/candidate-access-model-2026-10-09/src/frontends/headless/cli/args.zig:1007:5: 0x12901ed in test.candidate access: flag only permits a guarded normal1x candidate window (main.zig)\n    try validateReportArgs(&args);\n    ^\n3/3 cli.report.test.candidate access: report emits one bounded partial value-free observation...OK\n2 passed; 0 skipped; 1 failed.\nerror: the following test command failed with exit code 1:\n.zig-cache/o/5a8fa5c3ea5fbde8fd3f1879e7f57fa5/root --seed=0x43f48f5d\n",
+      "log_normalized_sha256": "cf56d352ff002d1beb16c54ba01c352ec1b812b2909c688d49cbb91448fd09c5"
+    },
+    {
+      "label": "candidate-access-headless-debug-range256",
+      "resources": {
+        "label": "candidate-access-headless-debug-range256",
+        "returncode": 0,
+        "elapsed_seconds": 5.555,
+        "max_child_rss_kib_upper_bound": 212016,
+        "memory_available_kib_before": 6318312,
+        "memory_available_kib_after": 6263360,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_utf8_normalized": "",
+      "log_normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "candidate-access-headless-debug",
+      "resources": {
+        "label": "candidate-access-headless-debug",
+        "returncode": 0,
+        "elapsed_seconds": 7.318,
+        "max_child_rss_kib_upper_bound": 212072,
+        "memory_available_kib_before": 6336120,
+        "memory_available_kib_after": 6237324,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_utf8_normalized": "",
+      "log_normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "candidate-access-module-debug-final",
+      "resources": {
+        "label": "candidate-access-module-debug-final",
+        "returncode": 0,
+        "elapsed_seconds": 1.392,
+        "max_child_rss_kib_upper_bound": 135152,
+        "memory_available_kib_before": 6325132,
+        "memory_available_kib_after": 6232268,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "ab504aa9743b8707ed836041b5f507cc71a04a985955a6a3c18e83daf1f78e05",
+      "log_utf8_normalized": "1/5 candidate_access.test.candidate access: canonical WRAM and honest other address classes...OK\n2/5 candidate_access.test.candidate access: read ordering stack aliases interrupt mutation and unsupported paths...OK\n3/5 candidate_access.test.candidate access: caps and unobserved or partial roots fail closed...OK\n4/5 candidate_access.test.candidate access: interrupt intersections preserve capture completeness...OK\n5/5 candidate_access.test.candidate access: requires witnessed arming and stops after first validated root...OK\nAll 5 tests passed.\n",
+      "log_normalized_sha256": "ab504aa9743b8707ed836041b5f507cc71a04a985955a6a3c18e83daf1f78e05"
+    },
+    {
+      "label": "candidate-access-module-debug-range256",
+      "resources": {
+        "label": "candidate-access-module-debug-range256",
+        "returncode": 0,
+        "elapsed_seconds": 1.489,
+        "max_child_rss_kib_upper_bound": 135188,
+        "memory_available_kib_before": 6331356,
+        "memory_available_kib_after": 6262232,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "ab504aa9743b8707ed836041b5f507cc71a04a985955a6a3c18e83daf1f78e05",
+      "log_utf8_normalized": "1/5 candidate_access.test.candidate access: canonical WRAM and honest other address classes...OK\n2/5 candidate_access.test.candidate access: read ordering stack aliases interrupt mutation and unsupported paths...OK\n3/5 candidate_access.test.candidate access: caps and unobserved or partial roots fail closed...OK\n4/5 candidate_access.test.candidate access: interrupt intersections preserve capture completeness...OK\n5/5 candidate_access.test.candidate access: requires witnessed arming and stops after first validated root...OK\nAll 5 tests passed.\n",
+      "log_normalized_sha256": "ab504aa9743b8707ed836041b5f507cc71a04a985955a6a3c18e83daf1f78e05"
+    },
+    {
+      "label": "candidate-access-module-debug",
+      "resources": {
+        "label": "candidate-access-module-debug",
+        "returncode": 0,
+        "elapsed_seconds": 6.672,
+        "max_child_rss_kib_upper_bound": 238948,
+        "memory_available_kib_before": 6338088,
+        "memory_available_kib_after": 6223164,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "ab504aa9743b8707ed836041b5f507cc71a04a985955a6a3c18e83daf1f78e05",
+      "log_utf8_normalized": "1/5 candidate_access.test.candidate access: canonical WRAM and honest other address classes...OK\n2/5 candidate_access.test.candidate access: read ordering stack aliases interrupt mutation and unsupported paths...OK\n3/5 candidate_access.test.candidate access: caps and unobserved or partial roots fail closed...OK\n4/5 candidate_access.test.candidate access: interrupt intersections preserve capture completeness...OK\n5/5 candidate_access.test.candidate access: requires witnessed arming and stops after first validated root...OK\nAll 5 tests passed.\n",
+      "log_normalized_sha256": "ab504aa9743b8707ed836041b5f507cc71a04a985955a6a3c18e83daf1f78e05"
+    },
+    {
+      "label": "candidate-access-oam-a1-range256",
+      "resources": {
+        "label": "candidate-access-oam-a1-range256",
+        "returncode": 0,
+        "elapsed_seconds": 0.677,
+        "max_child_rss_kib_upper_bound": 23396,
+        "memory_available_kib_before": 6289552,
+        "memory_available_kib_after": 6253496,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_utf8_normalized": "",
+      "log_normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "candidate-access-wide-a1-range256",
+      "resources": {
+        "label": "candidate-access-wide-a1-range256",
+        "returncode": 0,
+        "elapsed_seconds": 0.794,
+        "max_child_rss_kib_upper_bound": 23524,
+        "memory_available_kib_before": 6265540,
+        "memory_available_kib_after": 6266484,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_utf8_normalized": "",
+      "log_normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "candidate-access-wide-a1",
+      "resources": {
+        "label": "candidate-access-wide-a1",
+        "returncode": 0,
+        "elapsed_seconds": 0.685,
+        "max_child_rss_kib_upper_bound": 23472,
+        "memory_available_kib_before": 6271720,
+        "memory_available_kib_after": 6252104,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_utf8_normalized": "",
+      "log_normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "historical_range128_capture": {
+    "raw_report_sha256": "8c0f12f24537c91bfdef63d3cda2d43c87f847d3fb6603fb1070941afbe78e3a",
+    "observation": {
+      "schema_version": 1,
+      "complete": false,
+      "cpu_byte_capture_complete": true,
+      "range_output_complete": false,
+      "entry_snapshot_sufficiency": "not established by an address census",
+      "window_complete": true,
+      "started": true,
+      "arm_clock": 2294992104,
+      "begin_clock": 2294992104,
+      "end_clock": 2295392558,
+      "access_count": 44280,
+      "access_cap": 2000000,
+      "ranges_per_set_cap": 128,
+      "interrupt_wram_writes_observed": true,
+      "candidate_data_reads_intersect_interrupt_writes": {
+        "unique_bytes": 0,
+        "total_ranges": 0,
+        "ranges_complete": true,
+        "ranges": []
+      },
+      "candidate_data_writes_intersect_interrupt_writes": {
+        "unique_bytes": 0,
+        "total_ranges": 0,
+        "ranges_complete": true,
+        "ranges": []
+      },
+      "entry_snapshot_ambiguous": false,
+      "problems": {
+        "unsupported_mode_or_cart": false,
+        "controller_failed": false,
+        "missed_witnessed_arm": false,
+        "unattributed_clock_gap": false,
+        "capture_ended_without_complete_root": false,
+        "access_capacity": false,
+        "range_capacity": true,
+        "dma_or_hdma": false,
+        "wram_port_2180": false
+      },
+      "traffic": [
+        {
+          "owner": "candidate",
+          "kind": "data",
+          "counts": {
+            "reads": [
+              8156,
+              20,
+              202
+            ],
+            "writes": [
+              3904,
+              20,
+              0
+            ]
+          },
+          "wram_reads": {
+            "unique_bytes": 1200,
+            "total_ranges": 228,
+            "ranges_complete": false,
+            "ranges": [
+              {
+                "start": 8257536,
+                "end_inclusive": 8257541
+              },
+              {
+                "start": 8257544,
+                "end_inclusive": 8257563
+              },
+              {
+                "start": 8257568,
+                "end_inclusive": 8257569
+              },
+              {
+                "start": 8257576,
+                "end_inclusive": 8257577
+              },
+              {
+                "start": 8257586,
+                "end_inclusive": 8257587
+              },
+              {
+                "start": 8257594,
+                "end_inclusive": 8257595
+              },
+              {
+                "start": 8257598,
+                "end_inclusive": 8257599
+              },
+              {
+                "start": 8257610,
+                "end_inclusive": 8257611
+              },
+              {
+                "start": 8257614,
+                "end_inclusive": 8257617
+              },
+              {
+                "start": 8257636,
+                "end_inclusive": 8257639
+              },
+              {
+                "start": 8257648,
+                "end_inclusive": 8257649
+              },
+              {
+                "start": 8257652,
+                "end_inclusive": 8257653
+              },
+              {
+                "start": 8257656,
+                "end_inclusive": 8257659
+              },
+              {
+                "start": 8257670,
+                "end_inclusive": 8257671
+              },
+              {
+                "start": 8257674,
+                "end_inclusive": 8257677
+              },
+              {
+                "start": 8257680,
+                "end_inclusive": 8257681
+              },
+              {
+                "start": 8257696,
+                "end_inclusive": 8257719
+              },
+              {
+                "start": 8257722,
+                "end_inclusive": 8257727
+              },
+              {
+                "start": 8257730,
+                "end_inclusive": 8257733
+              },
+              {
+                "start": 8257742,
+                "end_inclusive": 8257743
+              },
+              {
+                "start": 8257756,
+                "end_inclusive": 8257759
+              },
+              {
+                "start": 8257764,
+                "end_inclusive": 8257769
+              },
+              {
+                "start": 8257774,
+                "end_inclusive": 8257777
+              },
+              {
+                "start": 8257782,
+                "end_inclusive": 8257783
+              },
+              {
+                "start": 8257788,
+                "end_inclusive": 8257791
+              },
+              {
+                "start": 8258056,
+                "end_inclusive": 8258067
+              },
+              {
+                "start": 8258072,
+                "end_inclusive": 8258081
+              },
+              {
+                "start": 8258088,
+                "end_inclusive": 8258091
+              },
+              {
+                "start": 8258094,
+                "end_inclusive": 8258095
+              },
+              {
+                "start": 8258108,
+                "end_inclusive": 8258111
+              },
+              {
+                "start": 8258114,
+                "end_inclusive": 8258115
+              },
+              {
+                "start": 8258122,
+                "end_inclusive": 8258123
+              },
+              {
+                "start": 8258126,
+                "end_inclusive": 8258129
+              },
+              {
+                "start": 8258158,
+                "end_inclusive": 8258159
+              },
+              {
+                "start": 8258172,
+                "end_inclusive": 8258175
+              },
+              {
+                "start": 8258178,
+                "end_inclusive": 8258179
+              },
+              {
+                "start": 8258186,
+                "end_inclusive": 8258187
+              },
+              {
+                "start": 8258190,
+                "end_inclusive": 8258193
+              },
+              {
+                "start": 8258222,
+                "end_inclusive": 8258223
+              },
+              {
+                "start": 8258236,
+                "end_inclusive": 8258239
+              },
+              {
+                "start": 8258242,
+                "end_inclusive": 8258243
+              },
+              {
+                "start": 8258250,
+                "end_inclusive": 8258251
+              },
+              {
+                "start": 8258254,
+                "end_inclusive": 8258257
+              },
+              {
+                "start": 8258286,
+                "end_inclusive": 8258287
+              },
+              {
+                "start": 8258300,
+                "end_inclusive": 8258303
+              },
+              {
+                "start": 8258306,
+                "end_inclusive": 8258307
+              },
+              {
+                "start": 8258314,
+                "end_inclusive": 8258315
+              },
+              {
+                "start": 8258318,
+                "end_inclusive": 8258321
+              },
+              {
+                "start": 8258350,
+                "end_inclusive": 8258351
+              },
+              {
+                "start": 8258364,
+                "end_inclusive": 8258367
+              },
+              {
+                "start": 8258374,
+                "end_inclusive": 8258375
+              },
+              {
+                "start": 8258384,
+                "end_inclusive": 8258385
+              },
+              {
+                "start": 8258420,
+                "end_inclusive": 8258421
+              },
+              {
+                "start": 8258438,
+                "end_inclusive": 8258451
+              },
+              {
+                "start": 8258454,
+                "end_inclusive": 8258455
+              },
+              {
+                "start": 8258464,
+                "end_inclusive": 8258467
+              },
+              {
+                "start": 8258472,
+                "end_inclusive": 8258475
+              },
+              {
+                "start": 8258478,
+                "end_inclusive": 8258479
+              },
+              {
+                "start": 8258482,
+                "end_inclusive": 8258483
+              },
+              {
+                "start": 8258486,
+                "end_inclusive": 8258489
+              },
+              {
+                "start": 8258494,
+                "end_inclusive": 8258495
+              },
+              {
+                "start": 8258504,
+                "end_inclusive": 8258515
+              },
+              {
+                "start": 8258520,
+                "end_inclusive": 8258527
+              },
+              {
+                "start": 8258536,
+                "end_inclusive": 8258539
+              },
+              {
+                "start": 8258542,
+                "end_inclusive": 8258543
+              },
+              {
+                "start": 8258568,
+                "end_inclusive": 8258579
+              },
+              {
+                "start": 8258584,
+                "end_inclusive": 8258591
+              },
+              {
+                "start": 8258600,
+                "end_inclusive": 8258603
+              },
+              {
+                "start": 8258606,
+                "end_inclusive": 8258607
+              },
+              {
+                "start": 8258632,
+                "end_inclusive": 8258643
+              },
+              {
+                "start": 8258648,
+                "end_inclusive": 8258655
+              },
+              {
+                "start": 8258664,
+                "end_inclusive": 8258667
+              },
+              {
+                "start": 8258670,
+                "end_inclusive": 8258671
+              },
+              {
+                "start": 8258696,
+                "end_inclusive": 8258707
+              },
+              {
+                "start": 8258712,
+                "end_inclusive": 8258719
+              },
+              {
+                "start": 8258728,
+                "end_inclusive": 8258731
+              },
+              {
+                "start": 8258734,
+                "end_inclusive": 8258735
+              },
+              {
+                "start": 8258760,
+                "end_inclusive": 8258771
+              },
+              {
+                "start": 8258776,
+                "end_inclusive": 8258783
+              },
+              {
+                "start": 8258792,
+                "end_inclusive": 8258795
+              },
+              {
+                "start": 8258798,
+                "end_inclusive": 8258799
+              },
+              {
+                "start": 8258824,
+                "end_inclusive": 8258835
+              },
+              {
+                "start": 8258840,
+                "end_inclusive": 8258847
+              },
+              {
+                "start": 8258856,
+                "end_inclusive": 8258859
+              },
+              {
+                "start": 8258862,
+                "end_inclusive": 8258863
+              },
+              {
+                "start": 8258888,
+                "end_inclusive": 8258899
+              },
+              {
+                "start": 8258904,
+                "end_inclusive": 8258911
+              },
+              {
+                "start": 8258920,
+                "end_inclusive": 8258923
+              },
+              {
+                "start": 8258926,
+                "end_inclusive": 8258927
+              },
+              {
+                "start": 8258952,
+                "end_inclusive": 8258963
+              },
+              {
+                "start": 8258968,
+                "end_inclusive": 8258975
+              },
+              {
+                "start": 8258984,
+                "end_inclusive": 8258987
+              },
+              {
+                "start": 8258990,
+                "end_inclusive": 8258991
+              },
+              {
+                "start": 8259016,
+                "end_inclusive": 8259027
+              },
+              {
+                "start": 8259032,
+                "end_inclusive": 8259039
+              },
+              {
+                "start": 8259048,
+                "end_inclusive": 8259051
+              },
+              {
+                "start": 8259054,
+                "end_inclusive": 8259055
+              },
+              {
+                "start": 8259080,
+                "end_inclusive": 8259091
+              },
+              {
+                "start": 8259096,
+                "end_inclusive": 8259103
+              },
+              {
+                "start": 8259112,
+                "end_inclusive": 8259115
+              },
+              {
+                "start": 8259118,
+                "end_inclusive": 8259119
+              },
+              {
+                "start": 8259144,
+                "end_inclusive": 8259155
+              },
+              {
+                "start": 8259160,
+                "end_inclusive": 8259167
+              },
+              {
+                "start": 8259176,
+                "end_inclusive": 8259179
+              },
+              {
+                "start": 8259182,
+                "end_inclusive": 8259189
+              },
+              {
+                "start": 8259208,
+                "end_inclusive": 8259219
+              },
+              {
+                "start": 8259224,
+                "end_inclusive": 8259231
+              },
+              {
+                "start": 8259240,
+                "end_inclusive": 8259243
+              },
+              {
+                "start": 8259246,
+                "end_inclusive": 8259253
+              },
+              {
+                "start": 8259272,
+                "end_inclusive": 8259283
+              },
+              {
+                "start": 8259288,
+                "end_inclusive": 8259295
+              },
+              {
+                "start": 8259304,
+                "end_inclusive": 8259307
+              },
+              {
+                "start": 8259310,
+                "end_inclusive": 8259317
+              },
+              {
+                "start": 8259336,
+                "end_inclusive": 8259347
+              },
+              {
+                "start": 8259352,
+                "end_inclusive": 8259359
+              },
+              {
+                "start": 8259368,
+                "end_inclusive": 8259371
+              },
+              {
+                "start": 8259374,
+                "end_inclusive": 8259381
+              },
+              {
+                "start": 8259400,
+                "end_inclusive": 8259411
+              },
+              {
+                "start": 8259416,
+                "end_inclusive": 8259423
+              },
+              {
+                "start": 8259432,
+                "end_inclusive": 8259435
+              },
+              {
+                "start": 8259438,
+                "end_inclusive": 8259445
+              },
+              {
+                "start": 8259472,
+                "end_inclusive": 8259473
+              },
+              {
+                "start": 8259536,
+                "end_inclusive": 8259537
+              },
+              {
+                "start": 8259600,
+                "end_inclusive": 8259601
+              },
+              {
+                "start": 8259664,
+                "end_inclusive": 8259665
+              },
+              {
+                "start": 8259728,
+                "end_inclusive": 8259729
+              },
+              {
+                "start": 8259792,
+                "end_inclusive": 8259793
+              },
+              {
+                "start": 8259856,
+                "end_inclusive": 8259857
+              }
+            ]
+          },
+          "wram_writes": {
+            "unique_bytes": 541,
+            "total_ranges": 106,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 8257536,
+                "end_inclusive": 8257541
+              },
+              {
+                "start": 8257544,
+                "end_inclusive": 8257563
+              },
+              {
+                "start": 8257584,
+                "end_inclusive": 8257585
+              },
+              {
+                "start": 8257594,
+                "end_inclusive": 8257595
+              },
+              {
+                "start": 8257614,
+                "end_inclusive": 8257617
+              },
+              {
+                "start": 8257636,
+                "end_inclusive": 8257637
+              },
+              {
+                "start": 8257656,
+                "end_inclusive": 8257657
+              },
+              {
+                "start": 8257674,
+                "end_inclusive": 8257675
+              },
+              {
+                "start": 8257696,
+                "end_inclusive": 8257705
+              },
+              {
+                "start": 8257754,
+                "end_inclusive": 8257755
+              },
+              {
+                "start": 8257776,
+                "end_inclusive": 8257777
+              },
+              {
+                "start": 8257782,
+                "end_inclusive": 8257783
+              },
+              {
+                "start": 8257788,
+                "end_inclusive": 8257791
+              },
+              {
+                "start": 8258056,
+                "end_inclusive": 8258063
+              },
+              {
+                "start": 8258070,
+                "end_inclusive": 8258079
+              },
+              {
+                "start": 8258082,
+                "end_inclusive": 8258083
+              },
+              {
+                "start": 8258088,
+                "end_inclusive": 8258091
+              },
+              {
+                "start": 8258126,
+                "end_inclusive": 8258127
+              },
+              {
+                "start": 8258138,
+                "end_inclusive": 8258139
+              },
+              {
+                "start": 8258190,
+                "end_inclusive": 8258191
+              },
+              {
+                "start": 8258202,
+                "end_inclusive": 8258203
+              },
+              {
+                "start": 8258254,
+                "end_inclusive": 8258255
+              },
+              {
+                "start": 8258266,
+                "end_inclusive": 8258267
+              },
+              {
+                "start": 8258318,
+                "end_inclusive": 8258319
+              },
+              {
+                "start": 8258330,
+                "end_inclusive": 8258331
+              },
+              {
+                "start": 8258432,
+                "end_inclusive": 8258433
+              },
+              {
+                "start": 8258438,
+                "end_inclusive": 8258439
+              },
+              {
+                "start": 8258442,
+                "end_inclusive": 8258443
+              },
+              {
+                "start": 8258446,
+                "end_inclusive": 8258447
+              },
+              {
+                "start": 8258454,
+                "end_inclusive": 8258455
+              },
+              {
+                "start": 8258464,
+                "end_inclusive": 8258467
+              },
+              {
+                "start": 8258486,
+                "end_inclusive": 8258489
+              },
+              {
+                "start": 8258504,
+                "end_inclusive": 8258511
+              },
+              {
+                "start": 8258568,
+                "end_inclusive": 8258575
+              },
+              {
+                "start": 8258632,
+                "end_inclusive": 8258639
+              },
+              {
+                "start": 8258696,
+                "end_inclusive": 8258703
+              },
+              {
+                "start": 8258760,
+                "end_inclusive": 8258767
+              },
+              {
+                "start": 8258824,
+                "end_inclusive": 8258831
+              },
+              {
+                "start": 8258888,
+                "end_inclusive": 8258895
+              },
+              {
+                "start": 8258952,
+                "end_inclusive": 8258959
+              },
+              {
+                "start": 8259016,
+                "end_inclusive": 8259023
+              },
+              {
+                "start": 8259080,
+                "end_inclusive": 8259087
+              },
+              {
+                "start": 8259144,
+                "end_inclusive": 8259151
+              },
+              {
+                "start": 8259160,
+                "end_inclusive": 8259167
+              },
+              {
+                "start": 8259208,
+                "end_inclusive": 8259215
+              },
+              {
+                "start": 8259224,
+                "end_inclusive": 8259231
+              },
+              {
+                "start": 8259272,
+                "end_inclusive": 8259279
+              },
+              {
+                "start": 8259288,
+                "end_inclusive": 8259295
+              },
+              {
+                "start": 8259336,
+                "end_inclusive": 8259343
+              },
+              {
+                "start": 8259352,
+                "end_inclusive": 8259359
+              },
+              {
+                "start": 8259400,
+                "end_inclusive": 8259407
+              },
+              {
+                "start": 8259416,
+                "end_inclusive": 8259423
+              },
+              {
+                "start": 8259978,
+                "end_inclusive": 8259979
+              },
+              {
+                "start": 8259982,
+                "end_inclusive": 8259983
+              },
+              {
+                "start": 8260014,
+                "end_inclusive": 8260015
+              },
+              {
+                "start": 8260042,
+                "end_inclusive": 8260043
+              },
+              {
+                "start": 8260046,
+                "end_inclusive": 8260047
+              },
+              {
+                "start": 8260078,
+                "end_inclusive": 8260079
+              },
+              {
+                "start": 8260106,
+                "end_inclusive": 8260107
+              },
+              {
+                "start": 8260110,
+                "end_inclusive": 8260111
+              },
+              {
+                "start": 8260142,
+                "end_inclusive": 8260143
+              },
+              {
+                "start": 8260298,
+                "end_inclusive": 8260299
+              },
+              {
+                "start": 8260302,
+                "end_inclusive": 8260303
+              },
+              {
+                "start": 8260334,
+                "end_inclusive": 8260335
+              },
+              {
+                "start": 8260424,
+                "end_inclusive": 8260431
+              },
+              {
+                "start": 8260462,
+                "end_inclusive": 8260463
+              },
+              {
+                "start": 8260616,
+                "end_inclusive": 8260623
+              },
+              {
+                "start": 8260654,
+                "end_inclusive": 8260655
+              },
+              {
+                "start": 8260680,
+                "end_inclusive": 8260687
+              },
+              {
+                "start": 8260718,
+                "end_inclusive": 8260719
+              },
+              {
+                "start": 8260808,
+                "end_inclusive": 8260815
+              },
+              {
+                "start": 8260846,
+                "end_inclusive": 8260847
+              },
+              {
+                "start": 8260872,
+                "end_inclusive": 8260879
+              },
+              {
+                "start": 8260910,
+                "end_inclusive": 8260911
+              },
+              {
+                "start": 8261000,
+                "end_inclusive": 8261007
+              },
+              {
+                "start": 8261038,
+                "end_inclusive": 8261039
+              },
+              {
+                "start": 8261640,
+                "end_inclusive": 8261647
+              },
+              {
+                "start": 8261678,
+                "end_inclusive": 8261679
+              },
+              {
+                "start": 8261704,
+                "end_inclusive": 8261711
+              },
+              {
+                "start": 8261742,
+                "end_inclusive": 8261743
+              },
+              {
+                "start": 8261832,
+                "end_inclusive": 8261839
+              },
+              {
+                "start": 8261870,
+                "end_inclusive": 8261871
+              },
+              {
+                "start": 8261896,
+                "end_inclusive": 8261903
+              },
+              {
+                "start": 8261934,
+                "end_inclusive": 8261935
+              },
+              {
+                "start": 8261960,
+                "end_inclusive": 8261967
+              },
+              {
+                "start": 8261998,
+                "end_inclusive": 8261999
+              },
+              {
+                "start": 8262024,
+                "end_inclusive": 8262031
+              },
+              {
+                "start": 8262062,
+                "end_inclusive": 8262063
+              },
+              {
+                "start": 8262272,
+                "end_inclusive": 8262273
+              },
+              {
+                "start": 8262280,
+                "end_inclusive": 8262283
+              },
+              {
+                "start": 8262290,
+                "end_inclusive": 8262291
+              },
+              {
+                "start": 8262296,
+                "end_inclusive": 8262297
+              },
+              {
+                "start": 8262304,
+                "end_inclusive": 8262311
+              },
+              {
+                "start": 8262314,
+                "end_inclusive": 8262315
+              },
+              {
+                "start": 8262320,
+                "end_inclusive": 8262321
+              },
+              {
+                "start": 8262336,
+                "end_inclusive": 8262337
+              },
+              {
+                "start": 8262344,
+                "end_inclusive": 8262347
+              },
+              {
+                "start": 8262354,
+                "end_inclusive": 8262355
+              },
+              {
+                "start": 8262360,
+                "end_inclusive": 8262361
+              },
+              {
+                "start": 8262368,
+                "end_inclusive": 8262375
+              },
+              {
+                "start": 8262378,
+                "end_inclusive": 8262379
+              },
+              {
+                "start": 8262384,
+                "end_inclusive": 8262385
+              },
+              {
+                "start": 8266498,
+                "end_inclusive": 8266503
+              },
+              {
+                "start": 8266512,
+                "end_inclusive": 8266513
+              },
+              {
+                "start": 8267776,
+                "end_inclusive": 8267786
+              },
+              {
+                "start": 8268800,
+                "end_inclusive": 8268855
+              }
+            ]
+          },
+          "wram_read_before_any_cpu_write": {
+            "unique_bytes": 1100,
+            "total_ranges": 217,
+            "ranges_complete": false,
+            "ranges": [
+              {
+                "start": 8257568,
+                "end_inclusive": 8257569
+              },
+              {
+                "start": 8257576,
+                "end_inclusive": 8257577
+              },
+              {
+                "start": 8257586,
+                "end_inclusive": 8257587
+              },
+              {
+                "start": 8257594,
+                "end_inclusive": 8257595
+              },
+              {
+                "start": 8257598,
+                "end_inclusive": 8257599
+              },
+              {
+                "start": 8257610,
+                "end_inclusive": 8257611
+              },
+              {
+                "start": 8257614,
+                "end_inclusive": 8257617
+              },
+              {
+                "start": 8257636,
+                "end_inclusive": 8257639
+              },
+              {
+                "start": 8257648,
+                "end_inclusive": 8257649
+              },
+              {
+                "start": 8257652,
+                "end_inclusive": 8257653
+              },
+              {
+                "start": 8257656,
+                "end_inclusive": 8257659
+              },
+              {
+                "start": 8257670,
+                "end_inclusive": 8257671
+              },
+              {
+                "start": 8257674,
+                "end_inclusive": 8257677
+              },
+              {
+                "start": 8257680,
+                "end_inclusive": 8257681
+              },
+              {
+                "start": 8257702,
+                "end_inclusive": 8257719
+              },
+              {
+                "start": 8257722,
+                "end_inclusive": 8257727
+              },
+              {
+                "start": 8257730,
+                "end_inclusive": 8257733
+              },
+              {
+                "start": 8257742,
+                "end_inclusive": 8257743
+              },
+              {
+                "start": 8257756,
+                "end_inclusive": 8257759
+              },
+              {
+                "start": 8257764,
+                "end_inclusive": 8257769
+              },
+              {
+                "start": 8257774,
+                "end_inclusive": 8257777
+              },
+              {
+                "start": 8257782,
+                "end_inclusive": 8257783
+              },
+              {
+                "start": 8258056,
+                "end_inclusive": 8258067
+              },
+              {
+                "start": 8258080,
+                "end_inclusive": 8258081
+              },
+              {
+                "start": 8258094,
+                "end_inclusive": 8258095
+              },
+              {
+                "start": 8258108,
+                "end_inclusive": 8258111
+              },
+              {
+                "start": 8258114,
+                "end_inclusive": 8258115
+              },
+              {
+                "start": 8258122,
+                "end_inclusive": 8258123
+              },
+              {
+                "start": 8258126,
+                "end_inclusive": 8258129
+              },
+              {
+                "start": 8258158,
+                "end_inclusive": 8258159
+              },
+              {
+                "start": 8258172,
+                "end_inclusive": 8258175
+              },
+              {
+                "start": 8258178,
+                "end_inclusive": 8258179
+              },
+              {
+                "start": 8258186,
+                "end_inclusive": 8258187
+              },
+              {
+                "start": 8258190,
+                "end_inclusive": 8258193
+              },
+              {
+                "start": 8258222,
+                "end_inclusive": 8258223
+              },
+              {
+                "start": 8258236,
+                "end_inclusive": 8258239
+              },
+              {
+                "start": 8258242,
+                "end_inclusive": 8258243
+              },
+              {
+                "start": 8258250,
+                "end_inclusive": 8258251
+              },
+              {
+                "start": 8258254,
+                "end_inclusive": 8258257
+              },
+              {
+                "start": 8258286,
+                "end_inclusive": 8258287
+              },
+              {
+                "start": 8258300,
+                "end_inclusive": 8258303
+              },
+              {
+                "start": 8258306,
+                "end_inclusive": 8258307
+              },
+              {
+                "start": 8258314,
+                "end_inclusive": 8258315
+              },
+              {
+                "start": 8258318,
+                "end_inclusive": 8258321
+              },
+              {
+                "start": 8258350,
+                "end_inclusive": 8258351
+              },
+              {
+                "start": 8258364,
+                "end_inclusive": 8258367
+              },
+              {
+                "start": 8258374,
+                "end_inclusive": 8258375
+              },
+              {
+                "start": 8258384,
+                "end_inclusive": 8258385
+              },
+              {
+                "start": 8258420,
+                "end_inclusive": 8258421
+              },
+              {
+                "start": 8258438,
+                "end_inclusive": 8258441
+              },
+              {
+                "start": 8258444,
+                "end_inclusive": 8258445
+              },
+              {
+                "start": 8258448,
+                "end_inclusive": 8258451
+              },
+              {
+                "start": 8258454,
+                "end_inclusive": 8258455
+              },
+              {
+                "start": 8258464,
+                "end_inclusive": 8258467
+              },
+              {
+                "start": 8258472,
+                "end_inclusive": 8258475
+              },
+              {
+                "start": 8258478,
+                "end_inclusive": 8258479
+              },
+              {
+                "start": 8258482,
+                "end_inclusive": 8258483
+              },
+              {
+                "start": 8258486,
+                "end_inclusive": 8258489
+              },
+              {
+                "start": 8258494,
+                "end_inclusive": 8258495
+              },
+              {
+                "start": 8258504,
+                "end_inclusive": 8258515
+              },
+              {
+                "start": 8258520,
+                "end_inclusive": 8258527
+              },
+              {
+                "start": 8258536,
+                "end_inclusive": 8258539
+              },
+              {
+                "start": 8258542,
+                "end_inclusive": 8258543
+              },
+              {
+                "start": 8258568,
+                "end_inclusive": 8258579
+              },
+              {
+                "start": 8258584,
+                "end_inclusive": 8258591
+              },
+              {
+                "start": 8258600,
+                "end_inclusive": 8258603
+              },
+              {
+                "start": 8258606,
+                "end_inclusive": 8258607
+              },
+              {
+                "start": 8258632,
+                "end_inclusive": 8258643
+              },
+              {
+                "start": 8258648,
+                "end_inclusive": 8258655
+              },
+              {
+                "start": 8258664,
+                "end_inclusive": 8258667
+              },
+              {
+                "start": 8258670,
+                "end_inclusive": 8258671
+              },
+              {
+                "start": 8258696,
+                "end_inclusive": 8258707
+              },
+              {
+                "start": 8258712,
+                "end_inclusive": 8258719
+              },
+              {
+                "start": 8258728,
+                "end_inclusive": 8258731
+              },
+              {
+                "start": 8258734,
+                "end_inclusive": 8258735
+              },
+              {
+                "start": 8258760,
+                "end_inclusive": 8258771
+              },
+              {
+                "start": 8258776,
+                "end_inclusive": 8258783
+              },
+              {
+                "start": 8258792,
+                "end_inclusive": 8258795
+              },
+              {
+                "start": 8258798,
+                "end_inclusive": 8258799
+              },
+              {
+                "start": 8258824,
+                "end_inclusive": 8258835
+              },
+              {
+                "start": 8258840,
+                "end_inclusive": 8258847
+              },
+              {
+                "start": 8258856,
+                "end_inclusive": 8258859
+              },
+              {
+                "start": 8258862,
+                "end_inclusive": 8258863
+              },
+              {
+                "start": 8258888,
+                "end_inclusive": 8258899
+              },
+              {
+                "start": 8258904,
+                "end_inclusive": 8258911
+              },
+              {
+                "start": 8258920,
+                "end_inclusive": 8258923
+              },
+              {
+                "start": 8258926,
+                "end_inclusive": 8258927
+              },
+              {
+                "start": 8258952,
+                "end_inclusive": 8258963
+              },
+              {
+                "start": 8258968,
+                "end_inclusive": 8258975
+              },
+              {
+                "start": 8258984,
+                "end_inclusive": 8258987
+              },
+              {
+                "start": 8258990,
+                "end_inclusive": 8258991
+              },
+              {
+                "start": 8259016,
+                "end_inclusive": 8259027
+              },
+              {
+                "start": 8259032,
+                "end_inclusive": 8259039
+              },
+              {
+                "start": 8259048,
+                "end_inclusive": 8259051
+              },
+              {
+                "start": 8259054,
+                "end_inclusive": 8259055
+              },
+              {
+                "start": 8259080,
+                "end_inclusive": 8259091
+              },
+              {
+                "start": 8259096,
+                "end_inclusive": 8259103
+              },
+              {
+                "start": 8259112,
+                "end_inclusive": 8259115
+              },
+              {
+                "start": 8259118,
+                "end_inclusive": 8259119
+              },
+              {
+                "start": 8259144,
+                "end_inclusive": 8259155
+              },
+              {
+                "start": 8259176,
+                "end_inclusive": 8259179
+              },
+              {
+                "start": 8259182,
+                "end_inclusive": 8259189
+              },
+              {
+                "start": 8259208,
+                "end_inclusive": 8259219
+              },
+              {
+                "start": 8259240,
+                "end_inclusive": 8259243
+              },
+              {
+                "start": 8259246,
+                "end_inclusive": 8259253
+              },
+              {
+                "start": 8259272,
+                "end_inclusive": 8259283
+              },
+              {
+                "start": 8259304,
+                "end_inclusive": 8259307
+              },
+              {
+                "start": 8259310,
+                "end_inclusive": 8259317
+              },
+              {
+                "start": 8259336,
+                "end_inclusive": 8259347
+              },
+              {
+                "start": 8259368,
+                "end_inclusive": 8259371
+              },
+              {
+                "start": 8259374,
+                "end_inclusive": 8259381
+              },
+              {
+                "start": 8259400,
+                "end_inclusive": 8259411
+              },
+              {
+                "start": 8259432,
+                "end_inclusive": 8259435
+              },
+              {
+                "start": 8259438,
+                "end_inclusive": 8259445
+              },
+              {
+                "start": 8259472,
+                "end_inclusive": 8259473
+              },
+              {
+                "start": 8259536,
+                "end_inclusive": 8259537
+              },
+              {
+                "start": 8259600,
+                "end_inclusive": 8259601
+              },
+              {
+                "start": 8259664,
+                "end_inclusive": 8259665
+              },
+              {
+                "start": 8259728,
+                "end_inclusive": 8259729
+              },
+              {
+                "start": 8259792,
+                "end_inclusive": 8259793
+              },
+              {
+                "start": 8259856,
+                "end_inclusive": 8259857
+              },
+              {
+                "start": 8259920,
+                "end_inclusive": 8259921
+              },
+              {
+                "start": 8259974,
+                "end_inclusive": 8259975
+              },
+              {
+                "start": 8259978,
+                "end_inclusive": 8259979
+              },
+              {
+                "start": 8259982,
+                "end_inclusive": 8259985
+              },
+              {
+                "start": 8260008,
+                "end_inclusive": 8260015
+              },
+              {
+                "start": 8260038,
+                "end_inclusive": 8260039
+              },
+              {
+                "start": 8260042,
+                "end_inclusive": 8260043
+              }
+            ]
+          },
+          "system_reads": {
+            "unique_bytes": 2,
+            "total_ranges": 1,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 16918,
+                "end_inclusive": 16919
+              }
+            ]
+          },
+          "system_writes": {
+            "unique_bytes": 2,
+            "total_ranges": 1,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 16898,
+                "end_inclusive": 16899
+              }
+            ]
+          }
+        },
+        {
+          "owner": "candidate",
+          "kind": "instruction_operand",
+          "counts": {
+            "reads": [
+              0,
+              0,
+              29402
+            ],
+            "writes": [
+              0,
+              0,
+              0
+            ]
+          },
+          "wram_reads": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "wram_writes": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "wram_read_before_any_cpu_write": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "system_reads": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "system_writes": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          }
+        },
+        {
+          "owner": "candidate",
+          "kind": "stack",
+          "counts": {
+            "reads": [
+              1243,
+              0,
+              0
+            ],
+            "writes": [
+              1240,
+              0,
+              0
+            ]
+          },
+          "wram_reads": {
+            "unique_bytes": 22,
+            "total_ranges": 1,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 8265181,
+                "end_inclusive": 8265202
+              }
+            ]
+          },
+          "wram_writes": {
+            "unique_bytes": 19,
+            "total_ranges": 1,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 8265181,
+                "end_inclusive": 8265199
+              }
+            ]
+          },
+          "wram_read_before_any_cpu_write": {
+            "unique_bytes": 3,
+            "total_ranges": 1,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 8265200,
+                "end_inclusive": 8265202
+              }
+            ]
+          },
+          "system_reads": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "system_writes": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          }
+        },
+        {
+          "owner": "interrupt",
+          "kind": "data",
+          "counts": {
+            "reads": [
+              4,
+              1,
+              2
+            ],
+            "writes": [
+              2,
+              0,
+              0
+            ]
+          },
+          "wram_reads": {
+            "unique_bytes": 4,
+            "total_ranges": 2,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 8257596,
+                "end_inclusive": 8257597
+              },
+              {
+                "start": 8265514,
+                "end_inclusive": 8265515
+              }
+            ]
+          },
+          "wram_writes": {
+            "unique_bytes": 2,
+            "total_ranges": 1,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 8257596,
+                "end_inclusive": 8257597
+              }
+            ]
+          },
+          "wram_read_before_any_cpu_write": {
+            "unique_bytes": 4,
+            "total_ranges": 2,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 8257596,
+                "end_inclusive": 8257597
+              },
+              {
+                "start": 8265514,
+                "end_inclusive": 8265515
+              }
+            ]
+          },
+          "system_reads": {
+            "unique_bytes": 1,
+            "total_ranges": 1,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 16912,
+                "end_inclusive": 16912
+              }
+            ]
+          },
+          "system_writes": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          }
+        },
+        {
+          "owner": "interrupt",
+          "kind": "instruction_operand",
+          "counts": {
+            "reads": [
+              0,
+              0,
+              52
+            ],
+            "writes": [
+              0,
+              0,
+              0
+            ]
+          },
+          "wram_reads": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "wram_writes": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "wram_read_before_any_cpu_write": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "system_reads": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "system_writes": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          }
+        },
+        {
+          "owner": "interrupt",
+          "kind": "stack",
+          "counts": {
+            "reads": [
+              16,
+              0,
+              0
+            ],
+            "writes": [
+              16,
+              0,
+              0
+            ]
+          },
+          "wram_reads": {
+            "unique_bytes": 15,
+            "total_ranges": 1,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 8265176,
+                "end_inclusive": 8265190
+              }
+            ]
+          },
+          "wram_writes": {
+            "unique_bytes": 15,
+            "total_ranges": 1,
+            "ranges_complete": true,
+            "ranges": [
+              {
+                "start": 8265176,
+                "end_inclusive": 8265190
+              }
+            ]
+          },
+          "wram_read_before_any_cpu_write": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "system_reads": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          },
+          "system_writes": {
+            "unique_bytes": 0,
+            "total_ranges": 0,
+            "ranges_complete": true,
+            "ranges": []
+          }
+        }
+      ],
+      "count_space_order": [
+        "wram",
+        "system_mmio_or_unmapped",
+        "cartridge_or_unmapped"
+      ],
+      "scope": "First witnessed native JSL-root call only, normal1x, plain cartridge. Starts after caller JSL; includes intervening interrupt traffic separately. No initial unobserved prefix is claimed.",
+      "first_read_semantics": "Unique WRAM bytes read before any earlier observed CPU write since arming, across data, fetch, stack and both owners. Caller JSL writes precede arming. Stack alias writes suppress later first reads. Not a liveness analysis or game input/output set.",
+      "address_semantics": "WRAM canonicalized to 7E0000..7FFFFF; system-bank 2000..5FFF aliases canonicalized to bank 00 and may be MMIO or unmapped. Every other address is cartridge-or-unmapped, not assumed ROM; only counts are retained for that class, no address set. Counts include every actual CPU byte access; data includes interrupt vector reads; opcode and operand fetches share one separate kind.",
+      "completeness_semantics": "complete covers the bounded CPU address census and absence of known indirect WRAM gaps, not all game inputs, outputs or I/O. cpu_byte_capture_complete concerns byte hooks; range_output_complete concerns retained address-set reporting only. Neither proves that an entry snapshot can supply candidate execution.",
+      "limitations": "No RAM values. DMA/HDMA physical accesses and 2180 side effects are not reconstructed and make the footprint incomplete. Intersections of candidate data reads/writes and interrupt WRAM writes conservatively flag candidate-entry snapshot ambiguity; no value dependence or access ordering is inferred from that intersection. Nonintersecting interrupt writes alone do not invalidate capture. Caps, partial roots and validation failures fail closed. No SA-1 benefit or relocation feasibility is inferred."
+    },
+    "not_repaired_or_overwritten": true,
+    "same_counts_and_total_ranges_as_complete_repeat": true
+  },
+  "wide_observed_sets": {
+    "data_reads_unique_bytes": 1200,
+    "data_writes_unique_bytes": 541,
+    "data_read_before_any_CPU_write_unique_bytes": 1100,
+    "data_read_write_union_unique_bytes": 1307,
+    "data_read_write_intersection_unique_bytes": 434,
+    "data_address_span_inclusive": [
+      8257536,
+      8291295
+    ],
+    "system_MMIO_or_unmapped_reads": [
+      "004216",
+      "004217"
+    ],
+    "system_MMIO_or_unmapped_writes": [
+      "004202",
+      "004203"
+    ],
+    "MMIO_read_bytes": 20,
+    "MMIO_write_bytes": 20
+  },
+  "OAM_observed_sets": {
+    "data_reads_unique_bytes": 641,
+    "data_writes_unique_bytes": 578,
+    "data_read_before_any_CPU_write_unique_bytes": 576,
+    "system_MMIO_or_unmapped_data_accesses": 0
+  },
+  "cross_window_set_arithmetic": {
+    "candidate_data_address_union_unique_bytes": 2135,
+    "OAM_first_reads_intersect_wide_data_writes": 146,
+    "OAM_first_reads_not_written_by_wide": 430,
+    "wide_first_reads_union_remaining_OAM_first_reads": 1506,
+    "minimum_input_or_transfer_size_claimed": false,
+    "liveness_or_register_dependencies_solved": false,
+    "scope": "same1x update andnonoverlappingwindows;addresssetrelationonly, notvalueprovenance or working-memory minimum"
+  },
+  "source_classification": "WRAM mirrors canonicalized; all otherbusaddresses are counted only as system-MMIO-or-unmapped orcartridge-or-unmapped; no claim ofROMonly.",
+  "candidate_constraints": {
+    "model_CPU_time_dominant_for_matched_update": true,
+    "wram_layout_requires_design": true,
+    "SCPU_multiply_register_dependency_observed": true,
+    "unsigned_byte_multiplication_numerically_representable_on_signed16_arithmetic_with_zero_extension": true,
+    "SCPU_and_SA1_math_latency_modeled": false,
+    "observed_entry_snapshot_sufficiency": "unknown",
+    "actual_SA1_compute_transfer_sync_contention_costs": "unknown",
+    "actual_SA1_potential": "unknown",
+    "interpretation_origin": "Case-specific reviewed assessment combining census and citedmanual/model source; not an emulator-provided automaticSA1 verdict."
+  },
+  "limitations": [
+    "One witnessedcall perrecipe inoneanchor; not allpaths/allupdates.",
+    "Firstread setsincludeordering afterstack/interruptCPUwrites; not semanticgameinputs/outputs.",
+    "Interrupt data/stack write intersections are reported; zero intersection is not a complete inputproof.",
+    "Instruction/operand andstack traffic remainseparate; nonWRAM addresses havecounts only.",
+    "DMA/HDMA,2180,caps,partialroots failclosed; range128 failure retained.",
+    "Numerical65,536paircheck executesPython arithmetic only, notemulator/hardware orlatency.",
+    "Both emulator multipliers currently produce resultssynchronously; modeled2x outputequivalence cannotvalidatehardwarewaiting.",
+    "No actualSA1conversion or previousport implementation used.",
+    "Everybyte refers to thisCPUimplementation modeled accesses, not externallyverifiedhardwarebuscycles.",
+    "AggregateMMIOcounts do notestablish tenmultiplypairs orarithmeticregister lifetime."
+  ],
+  "independent_read_review": {
+    "source_hooks_lifecycle_and_guards": "clear",
+    "capture_parity_counts_ranges_and_set_algebra": "independently reproduced",
+    "no_build_or_emulation_by_reviewer": true
+  }
+}

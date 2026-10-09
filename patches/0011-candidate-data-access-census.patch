@@ -1,0 +1,1008 @@
+From a6c60af75fe620a10c067ff66e974da6334e76b9 Mon Sep 17 00:00:00 2001
+From: dot <dot@local.invalid>
+Date: Fri, 9 Oct 2026 12:08:52 +0900
+Subject: [PATCH] feat: observe bounded normal1x candidate data access
+ footprints
+
+---
+ src/core/candidate_access.zig         | 419 ++++++++++++++++++++++++++
+ src/core/console.zig                  |  84 ++++++
+ src/core/core.zig                     |   1 +
+ src/core/cpu/wdc65816.zig             |  88 +++++-
+ src/frontends/headless/cli/args.zig   |  31 +-
+ src/frontends/headless/cli/report.zig | 109 ++++++-
+ src/frontends/headless/main.zig       |   5 +-
+ 7 files changed, 730 insertions(+), 7 deletions(-)
+ create mode 100644 src/core/candidate_access.zig
+
+diff --git a/src/core/candidate_access.zig b/src/core/candidate_access.zig
+new file mode 100644
+index 0000000..1e262b0
+--- /dev/null
++++ b/src/core/candidate_access.zig
+@@ -0,0 +1,419 @@
++//! One bounded, passive normal-1x candidate access census; never stores values.
++//! Boundaries come only from CandidateTiming's witnessed native JSL/root RTL.
++//! Ordering starts AFTER the caller JSL: its stack writes are pre-window state.
++//! First-read-before-write means no earlier observed CPU write of ANY kind or
++//! owner to the canonical WRAM byte since arming. It is not program liveness,
++//! a transfer plan, or proof that every byte is an external game input/output.
++//! DMA/HDMA and $2180 indirect WRAM accesses are deliberately unsupported.
++//! SPDX-License-Identifier: GPL-3.0-only
++const std = @import("std");
++const Timing = @import("candidate_timing.zig");
++
++pub const max_accesses: u32 = 2_000_000;
++pub const max_ranges: usize = 128;
++pub const Owner = enum { candidate, interrupt };
++pub const Kind = enum { data, instruction_operand, stack };
++pub const Space = enum { wram, system_mmio_or_unmapped, cartridge_or_unmapped };
++pub const Range = struct { start: u24, end_inclusive: u24 };
++pub const Ranges = struct {
++    unique_bytes: u32 = 0,
++    total_ranges: u32 = 0,
++    ranges: [max_ranges]Range = undefined,
++    count: usize = 0,
++
++    pub fn jsonStringify(self: @This(), jws: anytype) !void {
++        try jws.write(.{ .unique_bytes = self.unique_bytes, .total_ranges = self.total_ranges, .ranges_complete = self.total_ranges == self.count, .ranges = self.ranges[0..self.count] });
++    }
++};
++fn Bits(comptime size: usize) type {
++    return struct {
++        words: [size / 64]u64 = @splat(0),
++        fn has(self: *const @This(), offset: usize) bool {
++            return self.words[offset / 64] & (@as(u64, 1) << @as(u6, @intCast(offset % 64))) != 0;
++        }
++        fn set(self: *@This(), offset: usize) void {
++            self.words[offset / 64] |= @as(u64, 1) << @as(u6, @intCast(offset % 64));
++        }
++        fn summarize(self: *const @This(), base: u24) Ranges {
++            var result: Ranges = .{};
++            var i: usize = 0;
++            while (i < size) {
++                if (!self.has(i)) {
++                    i += 1;
++                    continue;
++                }
++                const start = i;
++                while (i < size and self.has(i)) : (i += 1) result.unique_bytes += 1;
++                result.total_ranges += 1;
++                if (result.count < max_ranges) {
++                    result.ranges[result.count] = .{ .start = base + @as(u24, @intCast(start)), .end_inclusive = base + @as(u24, @intCast(i - 1)) };
++                    result.count += 1;
++                }
++            }
++            return result;
++        }
++    };
++}
++const WramBits = Bits(0x20000);
++const SystemBits = Bits(0x4000);
++pub const Classification = struct { space: Space, offset: usize };
++pub fn classify(addr: u24) Classification {
++    const bank: u8 = @intCast(addr >> 16);
++    const a: u16 = @truncate(addr);
++    if (bank == 0x7e or bank == 0x7f) return .{ .space = .wram, .offset = addr - 0x7e0000 };
++    if ((bank & 0x7f) < 0x40) {
++        if (a < 0x2000) return .{ .space = .wram, .offset = a };
++        if (a < 0x6000) return .{ .space = .system_mmio_or_unmapped, .offset = a - 0x2000 };
++    }
++    return .{ .space = .cartridge_or_unmapped, .offset = 0 };
++}
++pub const Counts = struct {
++    reads: [3]u32 = @splat(0),
++    writes: [3]u32 = @splat(0),
++};
++const Footprint = struct {
++    counts: Counts = .{},
++    reads: WramBits = .{},
++    writes: WramBits = .{},
++    first_reads: WramBits = .{},
++    system_reads: SystemBits = .{},
++    system_writes: SystemBits = .{},
++};
++pub const Summary = struct {
++    owner: Owner,
++    kind: Kind,
++    counts: Counts,
++    wram_reads: Ranges,
++    wram_writes: Ranges,
++    wram_read_before_any_cpu_write: Ranges,
++    system_reads: Ranges,
++    system_writes: Ranges,
++};
++pub const Problems = struct {
++    unsupported_mode_or_cart: bool = false,
++    controller_failed: bool = false,
++    missed_witnessed_arm: bool = false,
++    unattributed_clock_gap: bool = false,
++    capture_ended_without_complete_root: bool = false,
++    access_capacity: bool = false,
++    range_capacity: bool = false,
++    dma_or_hdma: bool = false,
++    wram_port_2180: bool = false,
++};
++pub const Observer = struct {
++    footprints: [2][3]Footprint = .{ @splat(.{}), @splat(.{}) },
++    any_cpu_write: WramBits = .{},
++    summaries: [6]Summary = undefined,
++    access_count: u32 = 0,
++    // Configurable downward only, for deterministic cap tests.
++    access_limit: u32 = max_accesses,
++    started: bool = false,
++    stopped: bool = false,
++    summarized: bool = false,
++    owner: ?Owner = null,
++    root_caller_in_flight: bool = false,
++    arm_clock: ?u64 = null,
++    begin_clock: ?u64 = null,
++    end_clock: ?u64 = null,
++    window_complete: bool = false,
++    problems: Problems = .{},
++    interrupt_wram_writes_observed: bool = false,
++    candidate_data_reads_intersect_interrupt_writes: Ranges = .{},
++    candidate_data_writes_intersect_interrupt_writes: Ranges = .{},
++
++    /// Called after timing.beforeStep, before the CPU executes any byte.
++    pub fn beforeStep(self: *Observer, timing: *const Timing.Controller, baseline_divisor: u8, plain_cart: bool) void {
++        self.owner = null;
++        self.root_caller_in_flight = false;
++        if (self.stopped) return;
++        if (timing.config.divisor != 1 or baseline_divisor != 1 or !plain_cart) {
++            self.problems.unsupported_mode_or_cart = true;
++            self.stopped = true;
++            return;
++        }
++        if (!self.started) {
++            if (timing.pending) |pending| self.root_caller_in_flight = pending.root_caller;
++            return;
++        }
++        if (timing.failure != null) return;
++        if (timing.current_record != 0) return;
++        if (timing.pending) |pending| {
++            if (!pending.root_caller) self.owner = if (pending.owner == .candidate) .candidate else .interrupt;
++        }
++    }
++
++    /// Called after timing.afterStep; only record zero is ever selected.
++    pub fn afterStep(self: *Observer, timing: *const Timing.Controller, dma_cycles: u64) void {
++        self.owner = null;
++        if (self.stopped) return;
++        if (!self.started and timing.record_count != 0) {
++            if (!self.root_caller_in_flight or timing.record_count != 1) {
++                self.problems.missed_witnessed_arm = true;
++                self.stopped = true;
++                return;
++            }
++            self.started = true;
++            self.arm_clock = timing.records[0].arm_clock;
++        } else if (self.started and dma_cycles != 0) self.problems.dma_or_hdma = true;
++        if (self.started) {
++            const record = timing.records[0];
++            if (record.unattributed_master_cycles != 0) self.problems.unattributed_clock_gap = true;
++            self.begin_clock = record.begin_clock;
++            if (record.complete) {
++                self.window_complete = true;
++                self.end_clock = record.end_clock;
++                self.stopped = true;
++            }
++        }
++        if (timing.failure != null) {
++            self.problems.controller_failed = true;
++            self.stopped = true;
++        }
++    }
++
++    pub fn noteDma(self: *Observer, cycles: u64) void {
++        if (self.started and !self.stopped and cycles != 0) self.problems.dma_or_hdma = true;
++    }
++
++    pub inline fn access(self: *Observer, kind: Kind, write: bool, addr: u24) void {
++        const owner = self.owner orelse return;
++        if (self.stopped) return;
++        if (self.access_count >= @min(self.access_limit, max_accesses)) {
++            self.problems.access_capacity = true;
++            self.owner = null;
++            self.stopped = true;
++            return;
++        }
++        self.access_count += 1;
++        const c = classify(addr);
++        const f = &self.footprints[@intFromEnum(owner)][@intFromEnum(kind)];
++        if (write) f.counts.writes[@intFromEnum(c.space)] += 1 else f.counts.reads[@intFromEnum(c.space)] += 1;
++        switch (c.space) {
++            .wram => {
++                if (write) {
++                    f.writes.set(c.offset);
++                    self.any_cpu_write.set(c.offset);
++                    if (owner == .interrupt) self.interrupt_wram_writes_observed = true;
++                } else {
++                    f.reads.set(c.offset);
++                    if (!self.any_cpu_write.has(c.offset)) f.first_reads.set(c.offset);
++                }
++            },
++            .system_mmio_or_unmapped => {
++                if (write) f.system_writes.set(c.offset) else f.system_reads.set(c.offset);
++                if (c.offset == 0x180) self.problems.wram_port_2180 = true;
++            },
++            .cartridge_or_unmapped => {},
++        }
++    }
++
++    pub fn finish(self: *Observer, timing: *const Timing.Controller) void {
++        if (self.summarized) return;
++        self.owner = null;
++        self.stopped = true;
++        if (!self.window_complete) self.problems.capture_ended_without_complete_root = true;
++        // Later timing failures do not retroactively invalidate a completed
++        // first call. Failures before its validated return do invalidate it.
++        if (!self.window_complete and timing.failure != null) self.problems.controller_failed = true;
++        for (&self.footprints, 0..) |*owner, oi| for (owner, 0..) |*f, ki| {
++            const summary = &self.summaries[oi * 3 + ki];
++            summary.* = .{
++                .owner = @enumFromInt(oi),
++                .kind = @enumFromInt(ki),
++                .counts = f.counts,
++                .wram_reads = f.reads.summarize(0x7e0000),
++                .wram_writes = f.writes.summarize(0x7e0000),
++                .wram_read_before_any_cpu_write = f.first_reads.summarize(0x7e0000),
++                .system_reads = f.system_reads.summarize(0x002000),
++                .system_writes = f.system_writes.summarize(0x002000),
++            };
++            inline for (.{ "wram_reads", "wram_writes", "wram_read_before_any_cpu_write", "system_reads", "system_writes" }) |field| {
++                if (@field(summary, field).total_ranges > max_ranges) self.problems.range_capacity = true;
++            }
++        };
++        var reads: WramBits = .{};
++        var writes: WramBits = .{};
++        for (&reads.words, &writes.words, 0..) |*r, *w, i| {
++            const interrupt = self.footprints[1][0].writes.words[i] | self.footprints[1][1].writes.words[i] | self.footprints[1][2].writes.words[i];
++            r.* = self.footprints[0][0].reads.words[i] & interrupt;
++            w.* = self.footprints[0][0].writes.words[i] & interrupt;
++        }
++        self.candidate_data_reads_intersect_interrupt_writes = reads.summarize(0x7e0000);
++        self.candidate_data_writes_intersect_interrupt_writes = writes.summarize(0x7e0000);
++        if (self.candidate_data_reads_intersect_interrupt_writes.total_ranges > max_ranges or
++            self.candidate_data_writes_intersect_interrupt_writes.total_ranges > max_ranges) self.problems.range_capacity = true;
++        self.summarized = true;
++    }
++
++    pub fn cpuByteCaptureComplete(self: *const Observer) bool {
++        return self.summarized and self.window_complete and !self.problems.unsupported_mode_or_cart and
++            !self.problems.controller_failed and !self.problems.missed_witnessed_arm and
++            !self.problems.capture_ended_without_complete_root and !self.problems.access_capacity and
++            !self.problems.unattributed_clock_gap;
++    }
++
++    pub fn complete(self: *const Observer) bool {
++        if (!self.summarized or !self.window_complete) return false;
++        inline for (std.meta.fields(Problems)) |field| if (@field(self.problems, field.name)) return false;
++        return true;
++    }
++
++    pub fn jsonStringify(self: *const Observer, jws: anytype) !void {
++        try jws.write(.{
++            .schema_version = @as(u32, 1),
++            .complete = self.complete(),
++            .cpu_byte_capture_complete = self.cpuByteCaptureComplete(),
++            .range_output_complete = self.summarized and !self.problems.range_capacity,
++            .entry_snapshot_sufficiency = "not established by an address census",
++            .window_complete = self.window_complete,
++            .started = self.started,
++            .arm_clock = self.arm_clock,
++            .begin_clock = self.begin_clock,
++            .end_clock = self.end_clock,
++            .access_count = self.access_count,
++            .access_cap = @min(self.access_limit, max_accesses),
++            .ranges_per_set_cap = max_ranges,
++            .interrupt_wram_writes_observed = self.interrupt_wram_writes_observed,
++            .candidate_data_reads_intersect_interrupt_writes = self.candidate_data_reads_intersect_interrupt_writes,
++            .candidate_data_writes_intersect_interrupt_writes = self.candidate_data_writes_intersect_interrupt_writes,
++            .entry_snapshot_ambiguous = self.candidate_data_reads_intersect_interrupt_writes.unique_bytes != 0 or self.candidate_data_writes_intersect_interrupt_writes.unique_bytes != 0,
++            .problems = self.problems,
++            .traffic = if (self.summarized) self.summaries[0..] else self.summaries[0..0],
++            .count_space_order = [_]Space{ .wram, .system_mmio_or_unmapped, .cartridge_or_unmapped },
++            .scope = "First witnessed native JSL-root call only, normal1x, plain cartridge. Starts after caller JSL; includes intervening interrupt traffic separately. No initial unobserved prefix is claimed.",
++            .first_read_semantics = "Unique WRAM bytes read before any earlier observed CPU write since arming, across data, fetch, stack and both owners. Caller JSL writes precede arming. Stack alias writes suppress later first reads. Not a liveness analysis or game input/output set.",
++            .address_semantics = "WRAM canonicalized to 7E0000..7FFFFF; system-bank 2000..5FFF aliases canonicalized to bank 00 and may be MMIO or unmapped. Every other address is cartridge-or-unmapped, not assumed ROM; only counts are retained for that class, no address set. Counts include every actual CPU byte access; data includes interrupt vector reads; opcode and operand fetches share one separate kind.",
++            .completeness_semantics = "complete covers the bounded CPU address census and absence of known indirect WRAM gaps, not all game inputs, outputs or I/O. cpu_byte_capture_complete concerns byte hooks; range_output_complete concerns retained address-set reporting only. Neither proves that an entry snapshot can supply candidate execution.",
++            .limitations = "No RAM values. DMA/HDMA physical accesses and 2180 side effects are not reconstructed and make the footprint incomplete. Intersections of candidate data reads/writes and interrupt WRAM writes conservatively flag candidate-entry snapshot ambiguity; no value dependence or access ordering is inferred from that intersection. Nonintersecting interrupt writes alone do not invalidate capture. Caps, partial roots and validation failures fail closed. No SA-1 benefit or relocation feasibility is inferred.",
++        });
++    }
++};
++
++test "candidate access: canonical WRAM and honest other address classes" {
++    try std.testing.expectEqualDeep(Classification{ .space = .wram, .offset = 0x1234 }, classify(0x801234));
++    try std.testing.expectEqualDeep(classify(0x7e1234), classify(0x3f1234));
++    try std.testing.expectEqualDeep(Classification{ .space = .wram, .offset = 0x12180 }, classify(0x7f2180));
++    try std.testing.expectEqual(Space.cartridge_or_unmapped, classify(0xfe1234).space);
++    try std.testing.expectEqual(Space.cartridge_or_unmapped, classify(0x006000).space);
++    try std.testing.expectEqual(Space.system_mmio_or_unmapped, classify(0x802180).space);
++    try std.testing.expectEqual(Space.cartridge_or_unmapped, classify(0x402180).space);
++    try std.testing.expect(@sizeOf(Observer) < 1024 * 1024);
++}
++
++test "candidate access: read ordering stack aliases interrupt mutation and unsupported paths" {
++    const a = std.testing.allocator;
++    const o = try a.create(Observer);
++    defer a.destroy(o);
++    o.* = .{ .started = true, .owner = .candidate };
++    o.access(.data, false, 0x7e0010);
++    o.access(.data, true, 0x800011);
++    o.access(.data, false, 0x7e0011);
++    o.access(.stack, true, 0x0012);
++    o.access(.data, false, 0x7e0012);
++    o.owner = .interrupt;
++    o.access(.data, true, 0x0013);
++    o.owner = .candidate;
++    o.access(.data, false, 0x7e0013);
++    o.access(.data, false, 0x802180);
++    o.noteDma(8);
++    try std.testing.expect(o.footprints[0][0].first_reads.has(0x10));
++    for (0x11..0x14) |offset| try std.testing.expect(!o.footprints[0][0].first_reads.has(offset));
++    try std.testing.expect(o.footprints[0][2].writes.has(0x12));
++    try std.testing.expect(o.footprints[1][0].writes.has(0x13));
++    try std.testing.expect(o.interrupt_wram_writes_observed and o.problems.wram_port_2180 and o.problems.dma_or_hdma);
++    var timing = try Timing.Controller.init(.{ .caller_pc = 0x8000, .entry_pc = 0x8100, .return_pc = 0x8004, .divisor = 1 });
++    o.window_complete = true;
++    o.finish(&timing);
++    try std.testing.expect(o.cpuByteCaptureComplete() and !o.complete());
++}
++
++test "candidate access: caps and unobserved or partial roots fail closed" {
++    const a = std.testing.allocator;
++    const o = try a.create(Observer);
++    defer a.destroy(o);
++    var timing = try Timing.Controller.init(.{ .caller_pc = 0x8000, .entry_pc = 0x8100, .return_pc = 0x8004, .divisor = 1 });
++    o.* = .{};
++    o.finish(&timing);
++    try std.testing.expect(!o.complete() and !o.started and o.problems.capture_ended_without_complete_root);
++    o.* = .{ .started = true, .owner = .candidate, .access_limit = 1 };
++    o.access(.data, false, 0);
++    o.access(.data, false, 1);
++    try std.testing.expect(o.problems.access_capacity and o.stopped and o.access_count == 1);
++    o.finish(&timing);
++    try std.testing.expect(!o.complete());
++    o.* = .{ .started = true, .owner = .candidate, .window_complete = true };
++    for (0..max_ranges + 1) |i| o.access(.data, false, @intCast(i * 2));
++    o.finish(&timing);
++    try std.testing.expect(o.problems.range_capacity and !o.complete());
++    try std.testing.expectEqual(@as(u32, max_ranges + 1), o.summaries[0].wram_reads.unique_bytes);
++    o.* = .{};
++    o.beforeStep(&timing, 2, true);
++    try std.testing.expect(o.problems.unsupported_mode_or_cart and o.stopped);
++    o.* = .{};
++    timing.config.divisor = 2;
++    o.beforeStep(&timing, 1, true);
++    try std.testing.expect(o.problems.unsupported_mode_or_cart and o.stopped);
++    o.* = .{};
++    timing.config.divisor = 1;
++    o.beforeStep(&timing, 1, false);
++    try std.testing.expect(o.problems.unsupported_mode_or_cart and o.stopped);
++}
++
++test "candidate access: interrupt intersections preserve capture completeness" {
++    const a = std.testing.allocator;
++    const o = try a.create(Observer);
++    defer a.destroy(o);
++    o.* = .{ .started = true, .owner = .interrupt, .window_complete = true };
++    o.access(.stack, true, 0x0010);
++    o.access(.data, true, 0x7e0011);
++    o.owner = .candidate;
++    o.access(.data, false, 0x8010);
++    o.access(.data, false, 0x800010);
++    o.access(.data, true, 0x7e0011);
++    var timing = try Timing.Controller.init(.{ .caller_pc = 0x8000, .entry_pc = 0x8100, .return_pc = 0x8004, .divisor = 1 });
++    o.finish(&timing);
++    try std.testing.expect(o.complete() and o.interrupt_wram_writes_observed);
++    try std.testing.expectEqual(@as(u32, 1), o.candidate_data_reads_intersect_interrupt_writes.unique_bytes);
++    try std.testing.expectEqual(@as(u32, 1), o.candidate_data_writes_intersect_interrupt_writes.unique_bytes);
++    try std.testing.expectEqual(@as(u32, 0), o.summaries[0].wram_read_before_any_cpu_write.unique_bytes);
++}
++
++test "candidate access: requires witnessed arming and stops after first validated root" {
++    const a = std.testing.allocator;
++    const o = try a.create(Observer);
++    defer a.destroy(o);
++    var t = try Timing.Controller.init(.{ .caller_pc = 0x8000, .entry_pc = 0x8100, .return_pc = 0x8004, .divisor = 1 });
++    o.* = .{};
++    _ = t.beforeStep(.{ .pc = 0x8000, .sp = 0x1ff, .e = false, .opcode = 0x22, .event = .opcode, .clock = 0 });
++    o.beforeStep(&t, 1, true);
++    o.access(.stack, true, 0x1ff); // Caller JSL is outside observation.
++    t.afterStep(.{ .pc = 0x8100, .sp = 0x1fc, .e = false, .clock = 48 });
++    o.afterStep(&t, 0);
++    try std.testing.expect(o.started and o.access_count == 0);
++    _ = t.beforeStep(.{ .pc = 0x8100, .sp = 0x1fc, .e = false, .opcode = 0x6b, .event = .opcode, .clock = 48 });
++    o.beforeStep(&t, 1, true);
++    o.access(.instruction_operand, false, 0x8100);
++    t.afterStep(.{ .pc = 0x8004, .sp = 0x1ff, .e = false, .clock = 84 });
++    o.afterStep(&t, 0);
++    try std.testing.expect(o.window_complete and o.stopped);
++    o.owner = .candidate;
++    o.access(.data, false, 0x7e0000);
++    try std.testing.expectEqual(@as(u32, 1), o.access_count);
++    o.finish(&t);
++    try std.testing.expect(o.complete());
++    // Attaching after the call cannot fabricate a complete empty footprint.
++    o.* = .{};
++    o.afterStep(&t, 0);
++    o.finish(&t);
++    try std.testing.expect(o.problems.missed_witnessed_arm and !o.complete());
++    // An armed but unfinished root is still partial.
++    t = try Timing.Controller.init(.{ .caller_pc = 0x8000, .entry_pc = 0x8100, .return_pc = 0x8004, .divisor = 1 });
++    o.* = .{};
++    _ = t.beforeStep(.{ .pc = 0x8000, .sp = 0x1ff, .e = false, .opcode = 0x22, .event = .opcode, .clock = 0 });
++    o.beforeStep(&t, 1, true);
++    t.afterStep(.{ .pc = 0x8100, .sp = 0x1fc, .e = false, .clock = 48 });
++    o.afterStep(&t, 0);
++    t.finish();
++    o.finish(&t);
++    try std.testing.expect(o.started and !o.complete() and o.problems.capture_ended_without_complete_root);
++}
+diff --git a/src/core/console.zig b/src/core/console.zig
+index a998c18..f0b07ca 100644
+--- a/src/core/console.zig
++++ b/src/core/console.zig
+@@ -26,6 +26,8 @@ const Dma = @import("memory/dma.zig").Dma;
+ const profile = @import("profile.zig");
+ const WorkProbe = @import("work_probe.zig");
+ const CandidateTiming = @import("candidate_timing.zig");
++const CandidateAccess = @import("candidate_access.zig");
++const diagnostics = @import("perf_options").diagnostics;
+ const usage_map = @import("usage_map.zig");
+ const PtrBankTracker = @import("ptr_bank_tracker.zig").PtrBankTracker;
+ 
+@@ -174,6 +176,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+         pub fn postLoad(self: *Self) void {
+             self.bus.cart = &self.cart;
+             self.cpu.bus = &self.bus;
++            if (diagnostics) self.cpu.candidate_access = null;
+             self.bus.postLoad();
+             if (cfg.profile) {
+                 // The saved machine carries no profiler call stack. An old
+@@ -331,6 +334,7 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                 const hdma_cycles = self.bus.clock - hdma_start;
+                 self.prof.noteDmaCycles(.hdma, hdma_cycles);
+                 if (self.candidate_timing) |controller| controller.noteDmaCycles(hdma_cycles);
++                if (diagnostics) if (self.cpu.candidate_access) |observer| observer.noteDma(hdma_cycles);
+             }
+ 
+             if (cfg.accuracy == .fast) self.runLineCpu() else self.runLineCpuAccurate(line);
+@@ -462,6 +466,13 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                     .clock = t0,
+                 });
+             }
++            if (diagnostics) if (self.cpu.candidate_access) |observer| {
++                if (self.candidate_timing) |controller| observer.beforeStep(controller, baseline_divisor, self.cart.chip == .none) else {
++                    observer.problems.unsupported_mode_or_cart = true;
++                    observer.owner = null;
++                    observer.stopped = true;
++                }
++            };
+             self.cpu.step();
+             // Do not reset oc_acc: a half-master-cycle carry belongs to the
+             // CPU model and survives interrupts, DMA, and later invocations.
+@@ -475,6 +486,9 @@ pub fn Console(comptime cfg: CoreConfig) type {
+                 .clock = self.bus.clock,
+                 .dma_master_cycles = gdma,
+             });
++            if (diagnostics) if (self.cpu.candidate_access) |observer| {
++                if (self.candidate_timing) |controller| observer.afterStep(controller, gdma);
++            };
+             // A failed subtraction is observable, never silently clamped into
+             // a convincing CPU percentage. The independent frame delta will
+             // also fail reconciliation when GDMA exceeds this step's time.
+@@ -2326,3 +2340,73 @@ test "SA-1 transfer model: original MVN round trip, guards, observer parity and
+     // A normal-looking duration/source hash must not conceal dropped writes.
+     try Sa1TransferFixture.runCase(256, false, false);
+ }
++
++test "candidate access: normal1x full machine identity complete bytes and separate interrupt writes" {
++    if (!diagnostics) return;
++    @setEvalBranchQuota(20000);
++    const alloc = std.testing.allocator;
++    const rom = try buildCandidateTimingRom(alloc);
++    defer alloc.free(rom);
++    for ([_]bool{ false, true }) |with_interrupt| {
++        const plain = try alloc.create(FastConsole);
++        defer {
++            plain.cart.deinit(alloc);
++            alloc.destroy(plain);
++        }
++        plain.init(try Cartridge.load(alloc, rom));
++        const measured = try alloc.create(ProfilingConsole);
++        defer {
++            measured.cart.deinit(alloc);
++            alloc.destroy(measured);
++        }
++        measured.init(try Cartridge.load(alloc, rom));
++        const observer = try alloc.create(CandidateAccess.Observer);
++        defer alloc.destroy(observer);
++        observer.* = .{};
++        var controller = try CandidateTiming.Controller.init(.{ .caller_pc = 0x8009, .entry_pc = 0x8100, .return_pc = 0x800d, .divisor = 1 });
++        measured.candidate_timing = &controller;
++        measured.cpu.candidate_access = observer;
++        var dispatched = false;
++        var steps: usize = 0;
++        while (controller.counters.completed_calls == 0 and steps < 100) : (steps += 1) {
++            if (with_interrupt and !dispatched and controller.phase == .active) {
++                measured.cpu.setNmi();
++                plain.cpu.setNmi();
++                dispatched = true;
++            }
++            measured.stepCpu();
++            plain.stepCpu();
++        }
++        controller.finish();
++        observer.finish(&controller);
++        try std.testing.expectEqual(@as(u64, 1), controller.counters.completed_calls);
++        try std.testing.expect(observer.complete());
++        try std.testing.expectEqual(@as(u32, 4), observer.summaries[0].counts.reads[0]);
++        try std.testing.expectEqual(@as(u32, 4), observer.summaries[0].counts.writes[0]);
++        try std.testing.expectEqual(@as(u32, 4), observer.summaries[0].wram_read_before_any_cpu_write.unique_bytes);
++        try std.testing.expectEqual(@as(u32, 11), observer.summaries[1].counts.reads[2]);
++        try std.testing.expectEqual(@as(u32, 2), observer.summaries[2].counts.writes[0]);
++        try std.testing.expectEqual(@as(u32, 5), observer.summaries[2].counts.reads[0]);
++        try std.testing.expectEqual(with_interrupt, observer.interrupt_wram_writes_observed);
++        // NMI data is 0204/0205, separate from candidate data 0200..0203.
++        try std.testing.expectEqual(@as(u32, 0), observer.candidate_data_reads_intersect_interrupt_writes.unique_bytes);
++        try std.testing.expectEqual(@as(u32, 0), observer.candidate_data_writes_intersect_interrupt_writes.unique_bytes);
++        if (with_interrupt) {
++            try std.testing.expectEqual(@as(u32, 2), observer.summaries[3].counts.writes[0]);
++            try std.testing.expectEqual(@as(u32, 4), observer.summaries[5].counts.writes[0]);
++            try std.testing.expectEqual(@as(u32, 4), observer.summaries[5].counts.reads[0]);
++        }
++        const n = comptime serialize.byteSize(FastConsole);
++        try std.testing.expectEqual(n, comptime serialize.byteSize(ProfilingConsole));
++        const a = try alloc.alloc(u8, n);
++        defer alloc.free(a);
++        const b = try alloc.alloc(u8, n);
++        defer alloc.free(b);
++        _ = serialize.write(FastConsole, plain, a);
++        _ = serialize.write(ProfilingConsole, measured, b);
++        try std.testing.expectEqualSlices(u8, a, b);
++        // Excluded observer pointers must not survive loading another machine.
++        measured.postLoad();
++        try std.testing.expect(measured.cpu.candidate_access == null);
++    }
++}
+diff --git a/src/core/core.zig b/src/core/core.zig
+index 16d0d07..749b3ab 100644
+--- a/src/core/core.zig
++++ b/src/core/core.zig
+@@ -38,6 +38,7 @@ pub const console = @import("console.zig");
+ pub const profile = @import("profile.zig");
+ pub const work_probe = @import("work_probe.zig");
+ pub const candidate_timing = @import("candidate_timing.zig");
++pub const candidate_access = @import("candidate_access.zig");
+ pub const callgraph = @import("callgraph.zig");
+ pub const usage_map = @import("usage_map.zig");
+ pub const sa1_trace = @import("sa1_trace.zig");
+diff --git a/src/core/cpu/wdc65816.zig b/src/core/cpu/wdc65816.zig
+index ad53648..f0a3841 100644
+--- a/src/core/cpu/wdc65816.zig
++++ b/src/core/cpu/wdc65816.zig
+@@ -17,6 +17,7 @@ const std = @import("std");
+ /// headless runner and the core tests (see build.zig).
+ const diag = @import("perf_options").diagnostics;
+ const ops = @import("ops.zig");
++const CandidateAccess = @import("../candidate_access.zig");
+ 
+ pub const Flags = struct {
+     pub const c: u8 = 0x01;
+@@ -146,8 +147,9 @@ pub fn Cpu(comptime BusT: type) type {
+     return struct {
+         const Self = @This();
+ 
+-        pub const serialize_skip = .{ "bus", "instr_pc" };
++        pub const serialize_skip = .{ "bus", "instr_pc", "candidate_access" };
+ 
++        candidate_access: if (diag) ?*CandidateAccess.Observer else void = if (diag) null else {},
+         bus: *BusT,
+         regs: Regs,
+         state: ExecState,
+@@ -342,6 +344,7 @@ pub fn Cpu(comptime BusT: type) type {
+         }
+ 
+         pub inline fn read8(self: *Self, addr: u24) u8 {
++            self.observeAccess(.data, false, addr);
+             if (diag and dbg_stale != 0) self.noteStale(addr, 'r');
+             if (@hasField(BusT, "last_data_read")) self.bus.last_data_read = addr;
+             if (diag and @hasDecl(BusT, "noteTickRead")) self.bus.noteTickRead(addr);
+@@ -427,7 +430,12 @@ pub fn Cpu(comptime BusT: type) type {
+             if (old == 0) lap_pending = true;
+         }
+ 
++        inline fn observeAccess(self: *Self, kind: CandidateAccess.Kind, write: bool, addr: u24) void {
++            if (diag) if (self.candidate_access) |observer| observer.access(kind, write, addr);
++        }
++
+         pub inline fn write8(self: *Self, addr: u24, value: u8) void {
++            self.observeAccess(.data, true, addr);
+             // Every hook but `last_data_write` (the profiler's, which the
+             // player's FastROM offer uses) is conversion tooling: seven
+             // tests per data write, gone without the `diagnostics` knob.
+@@ -452,7 +460,9 @@ pub fn Cpu(comptime BusT: type) type {
+         /// Buses without the hook are unaffected — the pull is a normal read.
+         fn readVector16(self: *Self, addr: u24) u16 {
+             if (!@hasDecl(BusT, "vectorRead8")) return self.read16(addr);
++            self.observeAccess(.data, false, addr);
+             const lo: u16 = self.bus.vectorRead8(addr);
++            self.observeAccess(.data, false, addr +% 1);
+             const hi: u16 = self.bus.vectorRead8(addr +% 1);
+             return lo | hi << 8;
+         }
+@@ -484,7 +494,9 @@ pub fn Cpu(comptime BusT: type) type {
+         /// An opcode/operand fetch: goes straight to the bus, so it does not
+         /// register as a data read. Identical timing; see `read8`.
+         pub inline fn fetch8(self: *Self) u8 {
+-            const v = self.bus.read8(@as(u24, self.regs.pbr) << 16 | self.regs.pc);
++            const addr = @as(u24, self.regs.pbr) << 16 | self.regs.pc;
++            self.observeAccess(.instruction_operand, false, addr);
++            const v = self.bus.read8(addr);
+             self.regs.pc +%= 1;
+             return v;
+         }
+@@ -514,6 +526,7 @@ pub fn Cpu(comptime BusT: type) type {
+         /// side effects just because it pushed a return address.
+         pub fn push8(self: *Self, value: u8) void {
+             if (diag and dbg_watch_lo != 0) self.dbgWatchWrite(self.regs.s, value);
++            self.observeAccess(.stack, true, self.regs.s);
+             self.bus.write8(self.regs.s, value);
+             if (self.regs.e) {
+                 self.regs.s = 0x0100 | ((self.regs.s -% 1) & 0xFF);
+@@ -528,16 +541,19 @@ pub fn Cpu(comptime BusT: type) type {
+             } else {
+                 self.regs.s +%= 1;
+             }
++            self.observeAccess(.stack, false, self.regs.s);
+             return self.bus.read8(self.regs.s);
+         }
+ 
+         pub fn push8n(self: *Self, value: u8) void {
++            self.observeAccess(.stack, true, self.regs.s);
+             self.bus.write8(self.regs.s, value);
+             self.regs.s -%= 1;
+         }
+ 
+         pub fn pull8n(self: *Self) u8 {
+             self.regs.s +%= 1;
++            self.observeAccess(.stack, false, self.regs.s);
+             return self.bus.read8(self.regs.s);
+         }
+ 
+@@ -726,3 +742,71 @@ test "an NMI that wakes WAI is serviced with no grace instruction" {
+     cpu.step(); // straight into the service sequence
+     try std.testing.expectEqual(@as(u16, 0x9000), cpu.regs.pc);
+ }
++
++test "candidate access: hooks distinguish immediate fetch both data bytes RMW MVN and stack alias" {
++    if (!diag) return;
++    const a = std.testing.allocator;
++    const observer = try a.create(CandidateAccess.Observer);
++    defer a.destroy(observer);
++    observer.* = .{ .started = true, .owner = .candidate };
++    var bus: FlatBus = .{};
++    var cpu = Cpu(FlatBus).init(&bus);
++    cpu.regs.e = false;
++    cpu.regs.p = 0;
++    cpu.regs.pc = 0x8000;
++    cpu.candidate_access = observer;
++    @memcpy(bus.mem[0x8000..0x800c], &[_]u8{
++        0xa9, 0x34, 0x12, // LDA #1234: all instruction/operand fetches.
++        0x8d, 0x00, 0x02, // STA 0200: both data bytes.
++        0xee, 0x00, 0x02, // INC 0200: 16-bit RMW.
++        0x54, 0x7f, 0x7e, // MVN: two iterations, 7E:0200 -> 7F:0300.
++    });
++    cpu.step();
++    try std.testing.expectEqual(@as(u32, 3), observer.footprints[0][1].counts.reads[2]);
++    try std.testing.expectEqual(@as(u32, 0), observer.footprints[0][0].counts.reads[0]);
++    cpu.step();
++    try std.testing.expectEqual(@as(u32, 2), observer.footprints[0][0].counts.writes[0]);
++    cpu.step();
++    try std.testing.expectEqual(@as(u32, 2), observer.footprints[0][0].counts.reads[0]);
++    try std.testing.expectEqual(@as(u32, 4), observer.footprints[0][0].counts.writes[0]);
++    cpu.regs.c = 1;
++    cpu.regs.x = 0x200;
++    cpu.regs.y = 0x300;
++    cpu.step();
++    cpu.step();
++    try std.testing.expectEqual(@as(u32, 4), observer.footprints[0][0].counts.reads[0]);
++    try std.testing.expectEqual(@as(u32, 6), observer.footprints[0][0].counts.writes[0]);
++    try std.testing.expectEqual(@as(u32, 15), observer.footprints[0][1].counts.reads[2]);
++    cpu.regs.s = 0x1000;
++    cpu.push8n(42);
++    _ = cpu.read8(0x7e1000);
++    _ = cpu.pull8n();
++    // A data read after a stack write is not a read-before-write input.
++    var timing = try @import("../candidate_timing.zig").Controller.init(.{ .caller_pc = 0x8000, .entry_pc = 0x8100, .return_pc = 0x8004, .divisor = 1 });
++    observer.window_complete = true;
++    observer.finish(&timing);
++    try std.testing.expectEqual(@as(u32, 0), observer.summaries[0].wram_read_before_any_cpu_write.unique_bytes);
++    try std.testing.expectEqual(@as(u32, 1), observer.summaries[2].wram_writes.unique_bytes);
++    try std.testing.expectEqual(@as(u32, 1), observer.summaries[2].wram_reads.unique_bytes);
++    try std.testing.expectEqual(@as(u32, 4), observer.summaries[0].wram_writes.unique_bytes);
++    try std.testing.expect(observer.complete());
++}
++
++test "candidate access: observes MMIO addresses without a second bus read" {
++    if (!diag) return;
++    const a = std.testing.allocator;
++    const observer = try a.create(CandidateAccess.Observer);
++    defer a.destroy(observer);
++    observer.* = .{ .started = true, .owner = .candidate };
++    var bus: FlatBus = .{};
++    var cpu = Cpu(FlatBus).init(&bus);
++    cpu.candidate_access = observer;
++    _ = cpu.read8(0x802180);
++    try std.testing.expectEqual(@as(u64, 1), bus.clock);
++    try std.testing.expectEqual(@as(u32, 1), observer.access_count);
++    try std.testing.expect(observer.problems.wram_port_2180);
++    _ = cpu.read8(0x7e2180);
++    try std.testing.expectEqual(@as(u64, 2), bus.clock);
++    try std.testing.expectEqual(@as(u32, 1), observer.footprints[0][0].counts.reads[0]);
++    try std.testing.expectEqual(@as(u32, 1), observer.footprints[0][0].counts.reads[1]);
++}
+diff --git a/src/frontends/headless/cli/args.zig b/src/frontends/headless/cli/args.zig
+index 6f2e6ef..ca0bdc1 100644
+--- a/src/frontends/headless/cli/args.zig
++++ b/src/frontends/headless/cli/args.zig
+@@ -53,6 +53,7 @@ pub const Args = struct {
+     experimental_anchor_state_sha256: ?[]const u8 = null,
+     /// Restrict the anchored divisor to a verified native JSL-root window.
+     experimental_candidate_window: ?[]const u8 = null,
++    experimental_candidate_access: bool = false,
+     /// Frames to run before the profiler starts counting. Boot is not gameplay:
+     /// the game is decompressing, clearing RAM, and handshaking with the APU,
+     /// and none of that is representative of the frame budget in play.
+@@ -442,6 +443,9 @@ pub fn parseArgs(init: std.process.Init, gpa: std.mem.Allocator) !Args {
+             const value = it.next() orelse return error.MissingValue;
+             try validateAnchorHash(value);
+             out.experimental_anchor_state_sha256 = value;
++        } else if (std.mem.eql(u8, a, "--experimental-candidate-access")) {
++            if (out.experimental_candidate_access) return error.DuplicateExperimentalCandidateAccess;
++            out.experimental_candidate_access = true;
+         } else if (std.mem.eql(u8, a, "--experimental-candidate-window")) {
+             if (out.experimental_candidate_window != null) return error.DuplicateExperimentalCandidateWindow;
+             out.experimental_candidate_window = it.next() orelse return error.MissingValue;
+@@ -756,7 +760,7 @@ fn evidenceOption(a: []const u8) bool {
+         "--patch-dir",         "--auto-fastrom",           "--usage-map", "--accurate", "--region",
+         "--work-probe",        "--experimental-cpu-speed",
+         "--experimental-anchored-cpu-speed", "--experimental-anchor-state-sha256",
+-        "--experimental-candidate-window",
++        "--experimental-candidate-window", "--experimental-candidate-access",
+         // Existing passive RAM-write diagnostic; it neither pokes nor changes
+         // timing. Its fixed 4096-record cap is checked by the trace consumer.
+         "--watch",
+@@ -781,7 +785,7 @@ fn anchoredCpuExperimentOption(a: []const u8) bool {
+     const supported = [_][]const u8{
+         "--bottleneck-report", "--work-probe", "--experimental-anchored-cpu-speed",
+         "--experimental-anchor-state-sha256", "--movie", "--frames", "--skip",
+-        "--experimental-candidate-window",
++        "--experimental-candidate-window", "--experimental-candidate-access",
+         "--json", "--sa1-report", "--region",
+         "--watch",
+     };
+@@ -800,6 +804,8 @@ fn validateAnchorHash(value: []const u8) !void {
+ }
+ 
+ fn validateReportArgs(args: *Args) !void {
++    if (args.experimental_candidate_access and (args.experimental_candidate_window == null or args.experimental_anchored_cpu_speed != 1))
++        return error.ExperimentalCandidateAccessNeedsNormalWindow;
+     if (args.experimental_candidate_window != null and args.experimental_anchored_cpu_speed == null)
+         return error.ExperimentalCandidateWindowNeedsAnchoredMode;
+     if (args.experimental_anchored_cpu_speed) |speed| {
+@@ -983,3 +989,24 @@ test "candidate window requires the guarded anchored mode and accepts no power-o
+     try std.testing.expect(anchoredCpuExperimentOption("--experimental-candidate-window"));
+     try std.testing.expect(!cpuExperimentOption("--experimental-candidate-window"));
+ }
++
++test "candidate access: flag only permits a guarded normal1x candidate window" {
++    var args: Args = .{ .rom = "fixture.sfc", .experimental_candidate_access = true };
++    try std.testing.expectError(error.ExperimentalCandidateAccessNeedsNormalWindow, validateReportArgs(&args));
++    args.experimental_anchored_cpu_speed = 1;
++    try std.testing.expectError(error.ExperimentalCandidateAccessNeedsNormalWindow, validateReportArgs(&args));
++    args.experimental_candidate_window = "window.json";
++    args.experimental_anchored_cpu_speed = 2;
++    try std.testing.expectError(error.ExperimentalCandidateAccessNeedsNormalWindow, validateReportArgs(&args));
++    args.experimental_anchored_cpu_speed = 1;
++    args.bottleneck_report = true;
++    args.work_probe = "probe.json";
++    args.experimental_anchor_state_sha256 = "0" ** 64;
++    args.frames = 1;
++    args.skip = 0;
++    args.n_movies = 1;
++    try validateReportArgs(&args);
++    try std.testing.expect(evidenceOption("--experimental-candidate-access"));
++    try std.testing.expect(anchoredCpuExperimentOption("--experimental-candidate-access"));
++    try std.testing.expect(!cpuExperimentOption("--experimental-candidate-access"));
++}
+diff --git a/src/frontends/headless/cli/report.zig b/src/frontends/headless/cli/report.zig
+index 1944f20..f4932c4 100644
+--- a/src/frontends/headless/cli/report.zig
++++ b/src/frontends/headless/cli/report.zig
+@@ -985,10 +985,11 @@ const CandidateTimingEvidence = struct {
+     loaded: *const LoadedCandidateWindow,
+     controller: *const core.candidate_timing.Controller,
+     end_divisor_remainder: u32,
++    access_observer: ?*const core.candidate_access.Observer = null,
+ 
+     pub fn jsonStringify(self: @This(), jws: anytype) !void {
+         const controller = self.controller;
+-        try jws.write(.{
++        const base = .{
+             .schema_version = @as(u32, 1),
+             .config = .{
+                 .schema_version = @as(u32, 1),
+@@ -1014,7 +1015,10 @@ const CandidateTimingEvidence = struct {
+             .fixed_peripherals = "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
+             .remainder_semantics = "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
+             .interpretation = "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck.",
+-        });
++        };
++        if (self.access_observer) |observer| {
++            try writeExtendedJson(jws, base, .{ .candidate_access_observation = observer });
++        } else try jws.write(base);
+     }
+ };
+ 
+@@ -1946,6 +1950,7 @@ fn writeBottleneckReport(
+             .candidate = .{
+                 .loaded = config,
+                 .controller = con.candidate_timing.?,
++                .access_observer = con.cpu.candidate_access,
+                 .end_divisor_remainder = con.bus.oc_acc,
+             },
+         };
+@@ -2247,6 +2252,20 @@ pub fn runReport(
+         con.candidate_timing = controller;
+     }
+ 
++    var candidate_access_observer: ?*core.candidate_access.Observer = null;
++    defer if (candidate_access_observer) |observer| {
++        con.cpu.candidate_access = null;
++        gpa.destroy(observer);
++    };
++    if (args.experimental_candidate_access) {
++        if (candidate_controller == null or con.bus.overclock != 1 or candidate_controller.?.config.divisor != 1 or con.cart.chip != .none)
++            return error.ExperimentalCandidateAccessNeedsNormalWindow;
++        const observer = try gpa.create(core.candidate_access.Observer);
++        observer.* = .{};
++        candidate_access_observer = observer;
++        con.cpu.candidate_access = observer;
++    }
++
+     // The observer is diagnostic-only and attached only after all machine
+     // loading and frame-boundary checks. Warm-up starts its epoch inside the
+     // same Console boundary reset used by the physical profiler.
+@@ -2326,6 +2345,7 @@ pub fn runReport(
+     }
+     if (candidate_controller) |controller| {
+         controller.finish();
++        if (candidate_access_observer) |observer| observer.finish(controller);
+         if (controller.failure) |failure| {
+             try out.print("error: candidate CPU timing controller rejected final capture: {s}; no evidence JSON is emitted\n", .{@tagName(failure)});
+             try out.flush();
+@@ -3222,3 +3242,88 @@ pub fn printWramFootprint(out: *std.Io.Writer, fp: core.profile.WramFootprint) !
+         try out.print(")", .{});
+     }
+ }
++
++test "candidate access: report emits one bounded partial value-free observation" {
++    const gpa = testing.allocator;
++    const loaded = try parseCandidateWindowRecipe(gpa, candidate_test_recipe_json, probe_test_rom_sha256, 1);
++    const controller = try gpa.create(core.candidate_timing.Controller);
++    defer gpa.destroy(controller);
++    controller.* = try core.candidate_timing.Controller.init(loaded.config);
++    const observer = try gpa.create(core.candidate_access.Observer);
++    defer gpa.destroy(observer);
++    observer.* = .{};
++    controller.finish();
++    observer.finish(controller);
++    const evidence: CandidateTimingEvidence = .{ .loaded = &loaded, .controller = controller, .end_divisor_remainder = 0, .access_observer = observer };
++    const bytes = try std.fmt.allocPrint(gpa, "{f}", .{std.json.fmt(evidence, .{})});
++    defer gpa.free(bytes);
++    const parsed = try std.json.parseFromSlice(std.json.Value, gpa, bytes, .{});
++    defer parsed.deinit();
++    const result = parsed.value.object.get("candidate_access_observation").?.object;
++    try testing.expect(!result.get("complete").?.bool);
++    try testing.expect(!result.get("window_complete").?.bool);
++    try testing.expect(!result.get("started").?.bool);
++    try testing.expectEqual(@as(i64, 0), result.get("access_count").?.integer);
++    try testing.expectEqual(@as(i64, core.candidate_access.max_accesses), result.get("access_cap").?.integer);
++    try testing.expectEqual(@as(usize, 6), result.get("traffic").?.array.items.len);
++    try testing.expect(result.get("problems").?.object.get("capture_ended_without_complete_root").?.bool);
++    try testing.expect(!result.contains("ram_values"));
++    try testing.expect(bytes.len < 64 * 1024);
++}
++
++
++test "candidate access: disabled report exactly preserves the original JSON contract" {
++    const gpa = testing.allocator;
++    const loaded = try parseCandidateWindowRecipe(gpa, candidate_test_recipe_json, probe_test_rom_sha256, 1);
++    const timing_controller = try gpa.create(core.candidate_timing.Controller);
++    defer gpa.destroy(timing_controller);
++    timing_controller.* = try core.candidate_timing.Controller.init(loaded.config);
++    timing_controller.finish();
++    const Legacy = struct {
++        loaded: *const LoadedCandidateWindow,
++        controller: *const core.candidate_timing.Controller,
++        end_divisor_remainder: u32,
++
++        pub fn jsonStringify(self: @This(), jws: anytype) !void {
++            const controller = self.controller;
++            try jws.write(.{
++                .schema_version = @as(u32, 1),
++                .config = .{
++                    .schema_version = @as(u32, 1),
++                    .caller_pc = self.loaded.config.caller_pc,
++                    .entry_pc = self.loaded.config.entry_pc,
++                    .return_pc = self.loaded.config.return_pc,
++                    .loaded_rom_sha256 = @as([]const u8, &self.loaded.loaded_rom_sha256),
++                },
++                .input_recipe_sha256 = @as([]const u8, &self.loaded.recipe_sha256),
++                .controller_config = controller.config,
++                .requested_inside_divisor = self.loaded.config.divisor,
++                .outside_divisor = @as(u8, 1),
++                .initial_divisor_remainder = @as(u32, 0),
++                .end_divisor_remainder = self.end_divisor_remainder,
++                .failure = controller.failure,
++                .counters = controller.counters,
++                .unobserved_prefix = controller.unobserved_prefix,
++                .record_count = controller.record_count,
++                .records = controller.records[0..controller.record_count],
++                .capture_scope = "Whole bounded run including skipped frames; controller context, counters and remainder persist across the profiling epoch reset.",
++                .window_semantics = "A validated native JSL at caller_pc arms a root; entry_pc begins the candidate window; only a validated root RTL returning to return_pc closes it. Nested calls stay inside. Initial unobserved execution and unclosed final windows have no inferred completion.",
++                .interrupts = "Nested interrupts entered after candidate-call arming remain 1x, including dispatch, handlers, their callees and RTI. A candidate root inside an already-running outer NMI/IRQ remains eligible; pre-anchor outer context is not reconstructed.",
++                .fixed_peripherals = "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
++                .remainder_semantics = "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
++                .interpretation = "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck.",
++            });
++        }
++    };
++
++    const old: Legacy = .{ .loaded = &loaded, .controller = timing_controller, .end_divisor_remainder = 0 };
++    const current: CandidateTimingEvidence = .{ .loaded = &loaded, .controller = timing_controller, .end_divisor_remainder = 0 };
++    const old_bytes = try std.fmt.allocPrint(gpa, "{f}", .{std.json.fmt(old, .{})});
++    defer gpa.free(old_bytes);
++    const current_bytes = try std.fmt.allocPrint(gpa, "{f}", .{std.json.fmt(current, .{})});
++    defer gpa.free(current_bytes);
++    try testing.expectEqualSlices(u8, old_bytes, current_bytes);
++    const parsed = try std.json.parseFromSlice(std.json.Value, gpa, current_bytes, .{});
++    defer parsed.deinit();
++    try testing.expect(!parsed.value.object.contains("candidate_access_observation"));
++}
+diff --git a/src/frontends/headless/main.zig b/src/frontends/headless/main.zig
+index c49831d..1087f58 100644
+--- a/src/frontends/headless/main.zig
++++ b/src/frontends/headless/main.zig
+@@ -247,6 +247,8 @@ pub fn run(init: std.process.Init) !void {
+             try out.print("error: --experimental-anchored-cpu-speed requires explicit --frames >=1 with --skip + --frames <=120\n", .{});
+         } else if (e == error.ExperimentalAnchoredCpuConflict) {
+             try out.print("error: --experimental-anchored-cpu-speed requires one anchored constant-input --movie, fast core and automatic region; power-on experiment/state/SRM/patch/auto-fastrom and other diagnostic modifiers are unsupported\n", .{});
++        } else if (e == error.ExperimentalCandidateAccessNeedsNormalWindow or e == error.DuplicateExperimentalCandidateAccess) {
++            try out.print("error: --experimental-candidate-access is accepted once, only with --experimental-candidate-window and --experimental-anchored-cpu-speed 1\n", .{});
+         } else if (e == error.ExperimentalCandidateWindowNeedsAnchoredMode) {
+             try out.print("error: --experimental-candidate-window requires the bounded --experimental-anchored-cpu-speed mode; its divisor applies only inside the configured native JSL-root window\n", .{});
+         } else if (e == error.DuplicateExperimentalCandidateWindow) {
+@@ -267,7 +269,7 @@ pub fn run(init: std.process.Init) !void {
+             \\       yamabuki-headless <plain.sfc> --bottleneck-report --work-probe recipe.json
+             \\                         --experimental-anchored-cpu-speed 1|2 --movie constant.ymv
+             \\                         --experimental-anchor-state-sha256 HEX64 --skip 1 --frames 119
+-            \\                         [--experimental-candidate-window window.json]
++            \\                         [--experimental-candidate-window window.json] [--experimental-candidate-access]
+             \\       yamabuki-headless <rom.sfc> --gen-fastrom-patch [--out p.bps] [--frames N]
+             \\       yamabuki-headless <rom.sfc> --gen-sa1-patch [--whole-game] [--out p.bps] [--frames N]
+             \\
+@@ -331,6 +333,7 @@ pub fn run(init: std.process.Init) !void {
+             \\  --experimental-anchored-cpu-speed 1|2  apply that model after verified movie-anchor loading;
+             \\                requires --experimental-anchor-state-sha256 HEX64 of the effective baseline state,
+             \\                constant per-frame inputs, exactly skip+frames movie entries, and total <=120
++            \\  --experimental-candidate-access  passive, bounded first-call byte census; candidate window at 1x only
+             \\  --experimental-candidate-window f  optional schema-1 ROM-bound native JSL-root recipe;
+             \\                requires anchored mode; its requested divisor applies only inside that window
+             \\                outside CPU and interrupts dispatched after arming stay 1x; peripherals stay fixed
+-- 
+2.52.0
+

@@ -17,11 +17,14 @@
 | 超魔界村への計測移植 | [要約](../checkpoints/second-title-portability-2026-10-08/README.ja.md)、[再現条件](../checkpoints/second-title-portability-2026-10-08/REPRODUCE.ja.md) | [保存レシピ](../checkpoints/second-title-portability-2026-10-08/recipes) | [数値結果](../checkpoints/second-title-portability-2026-10-08/NUMERICAL-RESULTS.json) |
 | OAM出力一致の限定検査 | [要約・制限](../checkpoints/oam-output-equivalence-2026-10-09/README.ja.md) | [保存checker](../checkpoints/oam-output-equivalence-2026-10-09/check_oam_trace.py) | [比較](../checkpoints/oam-output-equivalence-2026-10-09/comparison.json) |
 | 通常OAM引渡し・転送費用・別候補 | [範囲・再現条件](SA1_TRANSFER_COST_2026-10-09.md) | [合成fixture差分0009](../patches/0009-sa1-shared-ram-transfer-fixture.patch)、[転送設定](../recipes/gradius3-jp-contiguous-copy-partial-costs.json)、[別候補設定](../recipes/gradius3-jp-alternate-work-clock-window.json) | [出典・ファイルmanifest](../results/2026-10-09/sa1-transfer/manifest.json)、[別候補比較](../results/2026-10-09/sa1-transfer/alternate-candidate-comparison.json) |
+| 広い処理群と条件付き予算 | [境界・比較・限界](WIDE_GROUP_EVIDENCE_2026-10-09.md) | [非局所return差分0010](../patches/0010-validated-nonlocal-returns.patch) | [比較・テスト証跡](../results/2026-10-09/wide-group/evidence.json) |
+| 候補のデータ配置・乗算依存 | [観測条件・数値検査の範囲](CANDIDATE_DATA_CONSTRAINTS_2026-10-09.md) | [アクセス観測0011](../patches/0011-candidate-data-access-census.patch)、[範囲上限0012](../patches/0012-bounded-complete-access-ranges.patch)、[数値checker](../tools/check_unsigned_multiply_contract.py) | [全追加成果manifest](../results/2026-10-09/candidate-access/manifest.json)、[観測証跡](../results/2026-10-09/candidate-access/evidence.json)、[数値結果](../results/2026-10-09/candidate-access/multiply-contract.json) |
 
 ## どのコピーを使うか
 
 - 共通Pythonツールとその `test_*.py` はrootの `tools/` を入口とする。同じ階層のimportと、repo内fixtureを前提にしている。checker一つだけを別ディレクトリへコピーしない。
 - rootの `recipes/` は対応資料に示したROM・schema・場面で使う設定。タイトル名だけで他のbuildや状態へ流用しない。
+- `tools/check_unsigned_multiply_contract.py` は外部入力を取らず、全8-bit operand組をゼロ拡張して数値・byte順だけを検査する。ROM、エミュレータ、実機を実行せず、mode/待ち時間/実ゲームoperandの対応や速度向上は検証しない。
 - `checkpoints/` は当時の相対パス、元のbyte列、出典、失敗記録を保つ保存パッケージ。開発用ツールを更新しても、過去の証拠を現在版に置き換えない。
 - 費用評価のrootとcheckpointのtool/test・3レシピ・3文書、および0007/0008パッチの複製は、整理前mainでそれぞれ同じGit blobだった。複製は保存目的であり二つの開発正本ではない。
 - OAMのcheckerはこの時点ではcheckpoint内だけに存在する。この限定試験を再確認するときは、そのREADME・入力条件とセットで使う。汎用現役ツールへ昇格済みとはしない。
@@ -43,8 +46,11 @@
 | [0007](../patches/0007-explicit-unknown-initial-probe-prefix.patch) | 上記 `e67555b...` が親。出力 `0935ea513107b8e59db31f8d5bbc7817ae986147`。[第二タイトル再現](../checkpoints/second-title-portability-2026-10-08/REPRODUCE.ja.md) |
 | [0008](../patches/0008-conditional-offload-budget.patch) | 上記 `0935ea...` が親。Python費用評価器の追加。[費用manifest](../checkpoints/offload-cost-2026-10-08/SOURCE-AND-EVIDENCE-MANIFEST.json) |
 | [0009](../patches/0009-sa1-shared-ram-transfer-fixture.patch) | 親ソース `e40c2e78b2cb47e551764ddfa59de9f9895aef87`、出力 `ba51a1ae7d7d2d11ec3d1d699fa5405543e189f5`。合成転送fixtureと説明文書のみ。[manifest](../results/2026-10-09/sa1-transfer/manifest.json) |
+| [0010](../patches/0010-validated-nonlocal-returns.patch) | 親 `ba51a1ae7d7d2d11ec3d1d699fa5405543e189f5` → `cbf24c8290ef1416d63883d559528e3af48d464d`。一意に検証できる非局所returnのみ。[広い窓manifest](../results/2026-10-09/wide-group/manifest.json) |
+| [0011](../patches/0011-candidate-data-access-census.patch) | 親 `cbf24c8290ef1416d63883d559528e3af48d464d` → `a6c60af75fe620a10c067ff66e974da6334e76b9`。通常1倍・最初の候補1件のアクセス観測、128範囲。[manifest](../results/2026-10-09/candidate-access/manifest.json) |
+| [0012](../patches/0012-bounded-complete-access-ranges.patch) | 親 `a6c60af75fe620a10c067ff66e974da6334e76b9` → `34e91e02ad244f4210740ef02310dbf7d194f756`。固定256範囲と境界試験。旧上限失敗も証跡に保持。[manifest](../results/2026-10-09/candidate-access/manifest.json) |
 
-これは保存済み識別情報の対応表であり、今回の保存で0001–0009の全連結buildを再実行したという意味ではない。復元先で `git apply --check`、対応manifestのハッシュ、必要な段階の試験を確認する。ローカル研究ソースのcommitと、証拠を保存したこのrepoのcommitは別物である。0009の合成試験ソースは `ba51a1ae...`、通常OAM引渡しと別候補の既存実ゲーム記録は資料に示す `0935ea513107b8e59db31f8d5bbc7817ae986147` で、同じ実行buildとは扱わない。
+これは保存済み識別情報の対応表であり、今回の保存で0001–0012の全連結buildを再実行したという意味ではない。復元先で `git apply --check`、対応manifestのハッシュ、必要な段階の試験を確認する。ローカル研究ソースのcommitと、証拠を保存したこのrepoのcommitは別物である。0009の合成試験ソースは `ba51a1ae...`、通常OAM引渡しと別候補の既存実ゲーム記録は資料に示す `0935ea513107b8e59db31f8d5bbc7817ae986147` で、同じ実行buildとは扱わない。
 
 `scripts/check.sh`、`check-phase2a.sh`、`check-phase2b.sh` は各段階の限定試験用。最新成果を全部保証する統一コマンドではない。時間・CPU・メモリ上限を保ち、対応する再現資料の条件に従う。
 

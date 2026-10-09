@@ -1,0 +1,32 @@
+{
+  "schema": "sfc-performance-lab.source-evidence-manifest",
+  "schema_version": 1,
+  "date_utc": "2026-10-09",
+  "license": "GPL-3.0-only",
+  "source_parent": "ba51a1ae7d7d2d11ec3d1d699fa5405543e189f5",
+  "source_commit": "cbf24c8290ef1416d63883d559528e3af48d464d",
+  "source_tree": "05fa99eb936894a7dacaac88ab599bc6cc93d5f2",
+  "patch_application_check": "passed on parent source",
+  "modified_scope": "candidate timing observer plus synthetic tests; not gameROM or SA1port",
+  "independent_review": "source tests and separate raw-capture/budget review clear; cumulative epoch offset and post-run argv provenance retained",
+  "files": [
+    {
+      "path": "patches/0010-validated-nonlocal-returns.patch",
+      "bytes": 20282,
+      "sha256": "21765d4cc746d78f1728b518c52f42955e6faa6f98241238a480191b6fe95dbb",
+      "git_blob_sha": "cb5ca4203f103906a626ead1b1504c8b7f6b2723"
+    },
+    {
+      "path": "docs/WIDE_GROUP_EVIDENCE_2026-10-09.md",
+      "bytes": 7854,
+      "sha256": "c310fabe1234ea3279af29f47a8936da117b63a4cd2247c14c10e1f0b516cbc2",
+      "git_blob_sha": "ec48abee67bf44a3ec924c65f0b1bed11ce9b52b"
+    },
+    {
+      "path": "results/2026-10-09/wide-group/evidence.json",
+      "bytes": 70457,
+      "sha256": "a13a700d0f9f19fc5a233529c9e992f265c23fd1120fe684d2e7aa90db4b043f",
+      "git_blob_sha": "788291c6de527eaa2c3081704f3450ba7fc97c49"
+    }
+  ]
+}

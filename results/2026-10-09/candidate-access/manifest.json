@@ -1,0 +1,144 @@
+{
+  "schema": "sfc-performance-lab.source-evidence-manifest",
+  "schema_version": 1,
+  "date_utc": "2026-10-09",
+  "research_repository": "nabu1979/romhack-sfc-performance-lab",
+  "expected_publication_parent": "c3f8195bc9b4c1feb117ae4a7d0941dc2ec17ae4",
+  "license": "GPL-3.0-only",
+  "upstream_repository": "https://github.com/oldmachines/yamabuki",
+  "upstream_commit": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+  "incremental_patches_after_0009": [
+    {
+      "path": "patches/0010-validated-nonlocal-returns.patch",
+      "parent": "ba51a1ae7d7d2d11ec3d1d699fa5405543e189f5",
+      "source": "cbf24c8290ef1416d63883d559528e3af48d464d",
+      "apply_check": "forward on cleanparent passed"
+    },
+    {
+      "path": "patches/0011-candidate-data-access-census.patch",
+      "parent": "cbf24c8290ef1416d63883d559528e3af48d464d",
+      "source": "a6c60af75fe620a10c067ff66e974da6334e76b9",
+      "apply_check": "forward on cleanparent passed"
+    },
+    {
+      "path": "patches/0012-bounded-complete-access-ranges.patch",
+      "parent": "a6c60af75fe620a10c067ff66e974da6334e76b9",
+      "source": "34e91e02ad244f4210740ef02310dbf7d194f756",
+      "apply_check": "forward against exactparent temporaryindex and reverse against exactfinalsource bothpassed"
+    }
+  ],
+  "final_source_tree": "8c5418d310e36e0c3fc2fb5c676f542278651230",
+  "final_binary_sha256": "f4ee575d481a450ac9d2c1343df01ba1636f4b3a625451646d62809dd36b5dd1",
+  "binary_not_published": true,
+  "primary_documents": [
+    {
+      "name": "Nintendo SNES/SFC Development Manual Book I archived scan",
+      "url": "https://floating.muncher.se/bot/manual/book1_text.pdf",
+      "sha256": "e3b2f00859e39422a36a989bb8b61ab22546a7b7b1b0badc63ec48da44708388",
+      "PDF_pages_visually_checked": [
+        82,
+        141,
+        147
+      ]
+    },
+    {
+      "name": "Nintendo SNES/SFC Development Manual Book II archived scan",
+      "url": "https://floating.muncher.se/bot/manual/book2_text.pdf",
+      "sha256": "887340a415e2c5f377074019cabbb9154b60d69149cb69b4fceb84d3c33d2751",
+      "PDF_pages_visually_checked": [
+        48,
+        49,
+        55,
+        79,
+        80
+      ]
+    }
+  ],
+  "provenance": "Originalsynthetic tests, originalgame suppliedbyuser andour owncaptures; existinggameSA1conversioncode suppliednoimplementationornewconclusion. Prior reference exposure remains disclosed in existingINDEPENDENCE_AND_SCOPE.",
+  "exclusions": [
+    "ROM bodies",
+    "save states",
+    "inputmovie bodies",
+    "raw gameRAM",
+    "raw gameinstruction/write traces",
+    "manual PDFs/images",
+    "credentials",
+    "privatepaths"
+  ],
+  "validation": "TargetedDebug tests/build, normal1xexactreport/watchparity, completebitsets/ranges, capfailurepreserved, independentreadreview, exhaustive65536numericcontract; no fullsuite/CI/hardwareclaim",
+  "actual_SA1_potential": "unknown",
+  "files": [
+    {
+      "path": "docs/CANDIDATE_DATA_CONSTRAINTS_2026-10-09.md",
+      "bytes": 9707,
+      "sha256": "b3bae0cd9ccdf393c24d67655315157249243533eff634ca213d87757a9d33ab",
+      "git_blob_sha": "5f9dc8d6759050780a6ad9f4cf7ca98a79d659c5"
+    },
+    {
+      "path": "docs/WIDE_GROUP_EVIDENCE_2026-10-09.md",
+      "bytes": 7854,
+      "sha256": "c310fabe1234ea3279af29f47a8936da117b63a4cd2247c14c10e1f0b516cbc2",
+      "git_blob_sha": "ec48abee67bf44a3ec924c65f0b1bed11ce9b52b"
+    },
+    {
+      "path": "patches/0010-validated-nonlocal-returns.patch",
+      "bytes": 20282,
+      "sha256": "21765d4cc746d78f1728b518c52f42955e6faa6f98241238a480191b6fe95dbb",
+      "git_blob_sha": "cb5ca4203f103906a626ead1b1504c8b7f6b2723"
+    },
+    {
+      "path": "patches/0011-candidate-data-access-census.patch",
+      "bytes": 54939,
+      "sha256": "d7c57aec93bab020edbcf63ccd6a46315cf7b256fc8c5f4876c9f31ad7e37f21",
+      "git_blob_sha": "e7c3ed100aa89fb7cf04e4b041ba810ddb682f9c"
+    },
+    {
+      "path": "patches/0012-bounded-complete-access-ranges.patch",
+      "bytes": 2518,
+      "sha256": "68ee837196693bba89cf36094df6aa7693b9503aec4afabc833bb7ea0780f6f7",
+      "git_blob_sha": "cc1b763363b1ebc33dfffe34995a4e956eeedc63"
+    },
+    {
+      "path": "results/2026-10-09/candidate-access/evidence.json",
+      "bytes": 74146,
+      "sha256": "3971d6346c51263d1f107625aa41e074ee656c93bb1aff1ae8193b4dba9a4f06",
+      "git_blob_sha": "f65c21e891540459db92277de0ea28fa8a92770f"
+    },
+    {
+      "path": "results/2026-10-09/candidate-access/multiply-contract.json",
+      "bytes": 1744,
+      "sha256": "61f99c2b4185dbbabba569a6c623dca42820b67efd77a3ca6438fed7e87ae2d8",
+      "git_blob_sha": "4ab453406cf93dc37fd7698dc2f0196c70e33382"
+    },
+    {
+      "path": "results/2026-10-09/candidate-access/oam-A1.json",
+      "bytes": 33067,
+      "sha256": "0ccba7ab9aafec95d79f9f8e193fdd09d8c217ab7360959a07a38541ecacb0eb",
+      "git_blob_sha": "659564850addccec67aa9d068db7d3465738a3c5"
+    },
+    {
+      "path": "results/2026-10-09/candidate-access/wide-A1.json",
+      "bytes": 44614,
+      "sha256": "328dbf078b9a2bdbc43aa85f7385071af0bfeac2b990237b1b67510b3a0becc9",
+      "git_blob_sha": "9875da67a0b66b2692b36a23a3db9afca58c3d32"
+    },
+    {
+      "path": "results/2026-10-09/wide-group/evidence.json",
+      "bytes": 70457,
+      "sha256": "a13a700d0f9f19fc5a233529c9e992f265c23fd1120fe684d2e7aa90db4b043f",
+      "git_blob_sha": "788291c6de527eaa2c3081704f3450ba7fc97c49"
+    },
+    {
+      "path": "results/2026-10-09/wide-group/manifest.json",
+      "bytes": 1376,
+      "sha256": "c786b66056e0bd5de34ca1a00e33b8494c005110566d9765775594653ba0c5cb",
+      "git_blob_sha": "52bcdc41d98a094b3e4d5da77628605dd7bf8d54"
+    },
+    {
+      "path": "tools/check_unsigned_multiply_contract.py",
+      "bytes": 2814,
+      "sha256": "386c4bf0c6ab6efaf576e31c379c68229e1fc653cec3b24c35e20c0ace519325",
+      "git_blob_sha": "3ca92ada045706757a534a86adb3f2027d8b9d80"
+    }
+  ]
+}

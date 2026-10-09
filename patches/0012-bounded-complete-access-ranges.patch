@@ -1,0 +1,49 @@
+From 34e91e02ad244f4210740ef02310dbf7d194f756 Mon Sep 17 00:00:00 2001
+From: dot <dot@local.invalid>
+Date: Fri, 9 Oct 2026 12:18:38 +0900
+Subject: [PATCH] fix: retain up to 256 candidate access ranges per set
+
+---
+ src/core/candidate_access.zig | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/src/core/candidate_access.zig b/src/core/candidate_access.zig
+index 1e262b0..73d95dc 100644
+--- a/src/core/candidate_access.zig
++++ b/src/core/candidate_access.zig
+@@ -10,7 +10,7 @@ const std = @import("std");
+ const Timing = @import("candidate_timing.zig");
+ 
+ pub const max_accesses: u32 = 2_000_000;
+-pub const max_ranges: usize = 128;
++pub const max_ranges: usize = 256;
+ pub const Owner = enum { candidate, interrupt };
+ pub const Kind = enum { data, instruction_operand, stack };
+ pub const Space = enum { wram, system_mmio_or_unmapped, cartridge_or_unmapped };
+@@ -341,11 +341,18 @@ test "candidate access: caps and unobserved or partial roots fail closed" {
+     try std.testing.expect(o.problems.access_capacity and o.stopped and o.access_count == 1);
+     o.finish(&timing);
+     try std.testing.expect(!o.complete());
+-    o.* = .{ .started = true, .owner = .candidate, .window_complete = true };
+-    for (0..max_ranges + 1) |i| o.access(.data, false, @intCast(i * 2));
+-    o.finish(&timing);
+-    try std.testing.expect(o.problems.range_capacity and !o.complete());
+-    try std.testing.expectEqual(@as(u32, max_ranges + 1), o.summaries[0].wram_reads.unique_bytes);
++    try std.testing.expectEqual(@as(usize, 256), max_ranges);
++    for ([_]usize{ 256, 257 }) |range_count| {
++        o.* = .{ .started = true, .owner = .candidate, .window_complete = true };
++        for (0..range_count) |i| o.access(.data, false, @intCast(i * 2));
++        o.finish(&timing);
++        try std.testing.expectEqual(range_count > max_ranges, o.problems.range_capacity);
++        try std.testing.expectEqual(range_count <= max_ranges, o.complete());
++        try std.testing.expect(o.cpuByteCaptureComplete());
++        try std.testing.expectEqual(@as(u32, @intCast(range_count)), o.summaries[0].wram_reads.unique_bytes);
++        try std.testing.expectEqual(@as(u32, @intCast(range_count)), o.summaries[0].wram_reads.total_ranges);
++        try std.testing.expectEqual(@min(range_count, max_ranges), o.summaries[0].wram_reads.count);
++    }
+     o.* = .{};
+     o.beforeStep(&timing, 2, true);
+     try std.testing.expect(o.problems.unsupported_mode_or_cart and o.stopped);
+-- 
+2.52.0
+

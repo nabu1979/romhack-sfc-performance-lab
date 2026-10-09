@@ -1,0 +1,358 @@
+From cbf24c8290ef1416d63883d559528e3af48d464d Mon Sep 17 00:00:00 2001
+From: dot <dot@local.invalid>
+Date: Fri, 9 Oct 2026 11:40:18 +0900
+Subject: [PATCH] fix: verify bounded nonlocal RTL returns in candidate timing
+
+---
+ src/core/candidate_timing.zig | 193 +++++++++++++++++++++++++++++++++-
+ src/core/console.zig          |  93 ++++++++++++++++
+ 2 files changed, 282 insertions(+), 4 deletions(-)
+
+diff --git a/src/core/candidate_timing.zig b/src/core/candidate_timing.zig
+index 326f04a..567cc08 100644
+--- a/src/core/candidate_timing.zig
++++ b/src/core/candidate_timing.zig
+@@ -6,6 +6,9 @@
+ //! its matching root RTL belongs to it. Interrupts dispatched after arming,
+ //! including their callees and RTI, stay at 1x. An already-running outer
+ //! interrupt is deliberately outside this local dynamic context.
++//! RTL may discard descendants only when its entry SP identifies one
++//! witnessed root/JSL frame in the current interrupt context and the actual
++//! return PC and caller SP match that frame. RTS and RTI remain exact.
+ //!
+ //! The frame stack is private to this observer and never borrows profiler
+ //! state. There is no epoch reset: warm-up evidence and validation survive a
+@@ -175,6 +178,7 @@ const Pending = struct {
+     before: Before,
+     root_caller: bool = false,
+     owner: Owner = .candidate,
++    return_frame: ?usize = null,
+ };
+ 
+ pub const Controller = struct {
+@@ -262,13 +266,33 @@ pub const Controller = struct {
+         }
+ 
+         if (isCall(op) and self.depth == max_depth) return self.refuse(.frame_capacity);
+-        if (isReturn(op)) {
++        var return_frame: ?usize = null;
++        if (op == 0x6B) {
++            // A caller may discard one or more nested call frames before
++            // RTL. Only an unambiguous witnessed long-call frame can own
++            // that return, and an interrupt is an uncrossable boundary.
++            var index = self.depth;
++            while (index != 0) {
++                index -= 1;
++                const frame = self.frames[index];
++                if (frame.isInterrupt()) break;
++                if (frame.returnOpcode() != op or frame.entry_sp != before.sp) continue;
++                if (return_frame != null) return self.refuse(.return_stack_mismatch);
++                return_frame = index;
++            }
++            if (return_frame == null) {
++                if (self.frames[self.depth - 1].returnOpcode() != op)
++                    return self.refuse(.return_kind_mismatch);
++                return self.refuse(.return_stack_mismatch);
++            }
++        } else if (isReturn(op)) {
+             const frame = self.frames[self.depth - 1];
+             if (op != frame.returnOpcode()) return self.refuse(.return_kind_mismatch);
+             if (before.sp != frame.entry_sp) return self.refuse(.return_stack_mismatch);
++            return_frame = self.depth - 1;
+         }
+         const owner: Owner = if (self.interrupt_depth != 0) .interrupt else .candidate;
+-        self.pending = .{ .before = before, .owner = owner };
++        self.pending = .{ .before = before, .owner = owner, .return_frame = return_frame };
+         return if (owner == .candidate) self.config.divisor else 1;
+     }
+ 
+@@ -340,10 +364,13 @@ pub const Controller = struct {
+                 });
+                 record.descendant_calls += 1;
+             } else if (isReturn(op)) {
+-                const frame = self.frames[self.depth - 1];
++                const index = pending.return_frame.?;
++                const frame = self.frames[index];
+                 if (after.pc != frame.return_pc) return self.fail(.return_pc_mismatch);
+                 if (after.sp != frame.caller_sp) return self.fail(.return_stack_mismatch);
+-                self.depth -= 1;
++                // Keep every frame until the actual CPU result validates
++                // the selected return, including any discarded descendants.
++                self.depth = index;
+                 if (frame.isInterrupt()) {
+                     self.interrupt_depth -= 1;
+                     record.matched_interrupt_returns += 1;
+@@ -512,8 +539,166 @@ const Trace = struct {
+     fn root(self: *Trace) !void {
+         try std.testing.expectEqual(@as(u8, 1), self.step(0x0082A2, 0x1FF0, 0x22, .opcode, 0x008EF1, 0x1FED, 48, 0));
+     }
++
++    fn discardLongFrame(self: *Trace, pc: u24, sp: u16) !void {
++        const divisor: u8 = if (self.controller.interrupt_depth == 0) self.controller.config.divisor else 1;
++        // PHB followed by two 16-bit PLAs removes three stack bytes.
++        try std.testing.expectEqual(divisor, self.step(pc, sp, 0x8B, .opcode, pc + 1, sp - 1, 6, 0));
++        try std.testing.expectEqual(divisor, self.step(pc + 1, sp - 1, 0x68, .opcode, pc + 2, sp + 1, 12, 0));
++        try std.testing.expectEqual(divisor, self.step(pc + 2, sp + 1, 0x68, .opcode, pc + 3, sp + 3, 12, 0));
++    }
++
++    fn nestedLongReturn(self: *Trace) !void {
++        try self.root();
++        const divisor = self.controller.config.divisor;
++        try std.testing.expectEqual(divisor, self.step(0x008EF1, 0x1FED, 0x22, .opcode, 0x009100, 0x1FEA, 24, 0));
++        try std.testing.expectEqual(divisor, self.step(0x009100, 0x1FEA, 0x22, .opcode, 0x029200, 0x1FE7, 24, 0));
++        try self.discardLongFrame(0x029200, 0x1FE7);
++    }
+ };
+ 
++test "candidate timing: nonlocal RTL collapses only its verified ancestor and accounts every step" {
++    for ([_]u8{ 1, 2 }) |divisor| {
++        var trace = try Trace.init(divisor);
++        try trace.nestedLongReturn();
++        try std.testing.expectEqual(@as(usize, 3), trace.controller.depth);
++        trace.clock += 16;
++        trace.controller.noteDmaCycles(16);
++        trace.clock += 5;
++        try std.testing.expectEqual(divisor, trace.controller.beforeStep(.{
++            .pc = 0x029203, .sp = 0x1FEA, .e = false, .opcode = 0x6B, .event = .opcode, .clock = trace.clock,
++        }));
++        // Selection cannot erase descendants before the CPU's return.
++        try std.testing.expectEqual(@as(?usize, 1), trace.controller.pending.?.return_frame);
++        try std.testing.expectEqual(@as(usize, 3), trace.controller.depth);
++        trace.clock += 22;
++        trace.controller.afterStep(.{ .pc = 0x008EF5, .sp = 0x1FED, .e = false, .clock = trace.clock });
++        try std.testing.expectEqual(@as(usize, 1), trace.controller.depth);
++        try std.testing.expect(!trace.controller.records[0].complete);
++        try std.testing.expectEqual(divisor, trace.step(0x008EF5, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0));
++        const r = trace.controller.records[0];
++        try std.testing.expect(r.complete);
++        try std.testing.expectEqual(@as(?Failure, null), trace.controller.failure);
++        try std.testing.expectEqual(@as(u64, 7), r.candidate_steps);
++        try std.testing.expectEqual(@as(u64, 2), r.descendant_calls);
++        try std.testing.expectEqual(@as(usize, 3), r.peak_depth);
++        try std.testing.expectEqual(@as(u64, 122), r.candidate_cpu_master_cycles);
++        try std.testing.expectEqual(@as(u64, 16), r.candidate_dma_master_cycles);
++        try std.testing.expectEqual(@as(u64, 5), r.unattributed_master_cycles);
++        try std.testing.expectEqual(@as(u64, 0), r.interrupt_steps);
++        try std.testing.expectEqual(r.end_clock.? - r.arm_clock, r.candidate_cpu_master_cycles + r.candidate_dma_master_cycles + r.unattributed_master_cycles);
++    }
++}
++
++test "candidate timing: nonlocal RTL can verify root across multiple discarded descendants" {
++    var trace = try Trace.init(2);
++    try trace.nestedLongReturn();
++    try trace.discardLongFrame(0x029203, 0x1FEA);
++    try std.testing.expectEqual(@as(u8, 2), trace.step(0x029206, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0));
++    try std.testing.expectEqual(@as(?Failure, null), trace.controller.failure);
++    try std.testing.expect(trace.controller.records[0].complete);
++    try std.testing.expectEqual(@as(usize, 0), trace.controller.depth);
++    try std.testing.expectEqual(@as(u64, 1), trace.controller.counters.completed_calls);
++}
++
++test "candidate timing: nonlocal RTL wrong PC or caller SP preserves failed frame evidence" {
++    for ([_]bool{ false, true }) |wrong_sp| {
++        var trace = try Trace.init(2);
++        try trace.nestedLongReturn();
++        try std.testing.expectEqual(@as(u8, 2), trace.step(0x029203, 0x1FEA, 0x6B, .opcode,
++            if (wrong_sp) 0x008EF5 else 0x008EF6, if (wrong_sp) 0x1FEE else 0x1FED, 22, 0));
++        try std.testing.expectEqual(@as(?Failure, if (wrong_sp) .return_stack_mismatch else .return_pc_mismatch), trace.controller.failure);
++        try std.testing.expectEqual(@as(usize, 3), trace.controller.depth);
++        try std.testing.expectEqual(@as(usize, 3), trace.controller.records[0].depth_at_end);
++        try std.testing.expectEqual(@as(?u64, null), trace.controller.records[0].end_clock);
++        try std.testing.expectEqual(@as(?PartialReason, .validation_failed), trace.controller.records[0].partial_reason);
++        try std.testing.expectEqual(@as(u64, 0), trace.controller.counters.completed_calls);
++        try std.testing.expectEqual(@as(u8, 1), trace.step(0x008EF5, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 44, 0));
++    }
++}
++
++test "candidate timing: nonlocal RTL unknown or ambiguous entry SP fails before execution" {
++    var unknown = try Trace.init(2);
++    try unknown.nestedLongReturn();
++    _ = unknown.step(0x029203, 0x1FEA, 0x1B, .opcode, 0x029204, 0x1FE9, 6, 0);
++    try std.testing.expectEqual(@as(u8, 1), unknown.step(0x029204, 0x1FE9, 0x6B, .opcode, 0x008EF5, 0x1FEC, 44, 0));
++    try std.testing.expectEqual(@as(?Failure, .return_stack_mismatch), unknown.controller.failure);
++    try std.testing.expectEqual(@as(usize, 3), unknown.controller.depth);
++
++    var ambiguous = try Trace.init(2);
++    try ambiguous.root();
++    try ambiguous.discardLongFrame(0x008EF1, 0x1FED);
++    _ = ambiguous.step(0x008EF4, 0x1FF0, 0x22, .opcode, 0x009100, 0x1FED, 24, 0);
++    // Even an innermost-frame match is refused when an ancestor has the
++    // same entry SP. The later PC must not guess which stack history won.
++    try std.testing.expectEqual(@as(u8, 1), ambiguous.step(0x009100, 0x1FED, 0x6B, .opcode, 0x008EF8, 0x1FF0, 44, 0));
++    try std.testing.expectEqual(@as(?Failure, .return_stack_mismatch), ambiguous.controller.failure);
++    try std.testing.expectEqual(@as(usize, 2), ambiguous.controller.depth);
++    try std.testing.expectEqual(@as(u64, 0), ambiguous.controller.counters.completed_calls);
++}
++
++test "candidate timing: nonlocal RTL never crosses NMI or IRQ frames" {
++    for ([_]Event{ .nmi, .irq }) |event| {
++        var trace = try Trace.init(2);
++        try trace.root();
++        _ = trace.step(0x008EF1, 0x1FED, null, event, 0x00A000, 0x1FE9, 48, 0);
++        _ = trace.step(0x00A000, 0x1FE9, 0x22, .opcode, 0x02A100, 0x1FE6, 48, 0);
++        // Observed stack changes do not authorize erasing an interrupt.
++        _ = trace.step(0x02A100, 0x1FE6, 0x1B, .opcode, 0x02A101, 0x1FED, 12, 0);
++        try std.testing.expectEqual(@as(u8, 1), trace.step(0x02A101, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 44, 0));
++        try std.testing.expectEqual(@as(?Failure, .return_stack_mismatch), trace.controller.failure);
++        try std.testing.expectEqual(@as(usize, 3), trace.controller.depth);
++        try std.testing.expectEqual(@as(usize, 1), trace.controller.interrupt_depth);
++        try std.testing.expectEqual(@as(u64, 0), trace.controller.counters.matched_interrupt_returns);
++        try std.testing.expectEqual(@as(u64, 0), trace.controller.counters.completed_calls);
++    }
++}
++
++test "candidate timing: nonlocal RTL inside a handler stays suspended until exact RTI" {
++    for ([_]u8{ 1, 2 }) |divisor| {
++        var trace = try Trace.init(divisor);
++        try trace.root();
++        _ = trace.step(0x008EF1, 0x1FED, null, .nmi, 0x00A000, 0x1FE9, 48, 0);
++        _ = trace.step(0x00A000, 0x1FE9, 0x22, .opcode, 0x02A100, 0x1FE6, 48, 0);
++        _ = trace.step(0x02A100, 0x1FE6, 0x22, .opcode, 0x02A200, 0x1FE3, 48, 0);
++        try trace.discardLongFrame(0x02A200, 0x1FE3);
++        try std.testing.expectEqual(@as(u8, 1), trace.step(0x02A203, 0x1FE6, 0x6B, .opcode, 0x00A004, 0x1FE9, 44, 0));
++        try std.testing.expectEqual(@as(usize, 2), trace.controller.depth);
++        try std.testing.expectEqual(@as(usize, 1), trace.controller.interrupt_depth);
++        try std.testing.expectEqual(@as(u8, 1), trace.step(0x00A004, 0x1FE9, 0x40, .opcode, 0x008EF1, 0x1FED, 42, 0));
++        try std.testing.expectEqual(divisor, trace.step(0x008EF1, 0x1FED, 0x6B, .opcode, 0x0082A6, 0x1FF0, 22, 0));
++        const r = trace.controller.records[0];
++        try std.testing.expect(r.complete);
++        try std.testing.expectEqual(@as(u64, 1), r.candidate_steps);
++        try std.testing.expectEqual(@as(u64, 8), r.interrupt_steps);
++        try std.testing.expectEqual(@as(u64, 260), r.interrupt_cpu_master_cycles);
++        try std.testing.expectEqual(@as(u64, 22), r.candidate_cpu_master_cycles);
++        try std.testing.expectEqual(@as(u64, 1), r.matched_interrupt_returns);
++        try std.testing.expectEqual(@as(usize, 0), trace.controller.interrupt_depth);
++        try std.testing.expectEqual(@as(?Failure, null), trace.controller.failure);
++    }
++}
++
++test "candidate timing: RTS and RTI cannot use nonlocal frame selection" {
++    var rts = try Trace.init(2);
++    try rts.root();
++    _ = rts.step(0x008EF1, 0x1FED, 0x20, .opcode, 0x009100, 0x1FEB, 20, 0);
++    _ = rts.step(0x009100, 0x1FEB, 0x20, .opcode, 0x009200, 0x1FE9, 20, 0);
++    _ = rts.step(0x009200, 0x1FE9, 0x68, .opcode, 0x009201, 0x1FEB, 12, 0);
++    try std.testing.expectEqual(@as(u8, 1), rts.step(0x009201, 0x1FEB, 0x60, .opcode, 0x008EF4, 0x1FED, 40, 0));
++    try std.testing.expectEqual(@as(?Failure, .return_stack_mismatch), rts.controller.failure);
++
++    var rti = try Trace.init(2);
++    try rti.root();
++    _ = rti.step(0x008EF1, 0x1FED, null, .nmi, 0x00A000, 0x1FE9, 48, 0);
++    _ = rti.step(0x00A000, 0x1FE9, null, .irq, 0x00B000, 0x1FE5, 48, 0);
++    _ = rti.step(0x00B000, 0x1FE5, 0x1B, .opcode, 0x00B001, 0x1FE9, 12, 0);
++    try std.testing.expectEqual(@as(u8, 1), rti.step(0x00B001, 0x1FE9, 0x40, .opcode, 0x008EF1, 0x1FED, 42, 0));
++    try std.testing.expectEqual(@as(?Failure, .return_stack_mismatch), rti.controller.failure);
++    try std.testing.expectEqual(@as(usize, 2), rti.controller.interrupt_depth);
++    try std.testing.expectEqual(@as(u64, 0), rti.controller.counters.matched_interrupt_returns);
++}
++
+ test "candidate timing: strict JSL root, JSR and JSL descendants, RTL inclusion" {
+     var trace = try Trace.init(2);
+     try trace.root();
+diff --git a/src/core/console.zig b/src/core/console.zig
+index 10cced5..a998c18 100644
+--- a/src/core/console.zig
++++ b/src/core/console.zig
+@@ -2041,6 +2041,99 @@ test "candidate timing: real nested NMI and IRQ stay 1x while descendants scale"
+     try std.testing.expectEqual(interrupt_cycles[0], interrupt_cycles[1]);
+ }
+ 
++test "candidate timing: real nonlocal RTL preserves 1x machine identity and scoped 2x accounting" {
++    @setEvalBranchQuota(20000);
++    const alloc = std.testing.allocator;
++    const rom = try buildCandidateTimingRom(alloc);
++    defer alloc.free(rom);
++    // Original synthetic program: root JSL -> outer JSL -> inner routine.
++    // The inner routine discards its own three-byte return frame with
++    // PHB / PLA / PLA (M=16), then RTL returns from the outer call.
++    @memcpy(rom[0x100..0x108], &[_]u8{ 0x22, 0x40, 0x81, 0x02, 0xEE, 0x00, 0x02, 0x6B });
++    @memcpy(rom[0x140..0x148], &[_]u8{ 0x22, 0x80, 0x81, 0x02, 0xEE, 0x08, 0x02, 0x6B });
++    @memcpy(rom[0x180..0x184], &[_]u8{ 0x8B, 0x68, 0x68, 0x6B });
++    const plain = try alloc.create(FastConsole);
++    defer {
++        plain.cart.deinit(alloc);
++        alloc.destroy(plain);
++    }
++    plain.init(try Cartridge.load(alloc, rom));
++    var candidate_cycles: [2]u64 = undefined;
++    var interrupt_cycles: [2]u64 = undefined;
++    var total_cycles: [2]u64 = undefined;
++    for ([_]u8{ 1, 2 }, 0..) |divisor, di| {
++        const con = try alloc.create(ProfilingConsole);
++        defer {
++            con.cart.deinit(alloc);
++            alloc.destroy(con);
++        }
++        con.init(try Cartridge.load(alloc, rom));
++        var controller = try CandidateTiming.Controller.init(.{ .caller_pc = 0x8009, .entry_pc = 0x8100, .return_pc = 0x800D, .divisor = divisor });
++        con.candidate_timing = &controller;
++        var sent_nmi = false;
++        var returned_nonlocal = false;
++        var steps: usize = 0;
++        while (con.cpu.state != .stopped and steps < 100) : (steps += 1) {
++            if (con.cpu.regs.pc == 0x8181 and !sent_nmi) {
++                // Grace executes the first PLA, then NMI interrupts the
++                // discard sequence. The exact RTI restores its live SP.
++                con.cpu.setNmi();
++                if (divisor == 1) plain.cpu.setNmi();
++                sent_nmi = true;
++            }
++            const nonlocal_rtl = con.cpu.regs.pbr == 2 and con.cpu.regs.pc == 0x8183;
++            if (nonlocal_rtl) {
++                try std.testing.expectEqual(@as(u16, 0x01F9), con.cpu.regs.s);
++                try std.testing.expectEqual(@as(usize, 3), controller.depth);
++            }
++            con.stepCpu();
++            if (divisor == 1) plain.stepCpu();
++            try std.testing.expectEqual(@as(u8, 1), con.bus.overclock);
++            if (nonlocal_rtl) {
++                try std.testing.expectEqual(@as(u8, 0), con.cpu.regs.pbr);
++                try std.testing.expectEqual(@as(u16, 0x8104), con.cpu.regs.pc);
++                try std.testing.expectEqual(@as(u16, 0x01FC), con.cpu.regs.s);
++                try std.testing.expectEqual(@as(usize, 1), controller.depth);
++                returned_nonlocal = true;
++            }
++        }
++        try std.testing.expect(steps < 100 and sent_nmi and returned_nonlocal);
++        controller.finish();
++        try std.testing.expectEqual(@as(?CandidateTiming.Failure, null), controller.failure);
++        try std.testing.expectEqual(@as(usize, 1), controller.record_count);
++        const r = controller.records[0];
++        try std.testing.expect(r.complete);
++        try std.testing.expectEqual(@as(u64, 8), r.candidate_steps);
++        try std.testing.expectEqual(@as(u64, 3), r.interrupt_steps);
++        try std.testing.expectEqual(@as(u64, 2), r.descendant_calls);
++        try std.testing.expectEqual(@as(u64, 1), r.matched_interrupt_returns);
++        try std.testing.expectEqual(@as(usize, 4), r.peak_depth);
++        try std.testing.expectEqual(@as(u16, 0x01FF), con.cpu.regs.s);
++        try std.testing.expectEqual(@as(u8, 1), con.bus.wram.data[0x200]);
++        try std.testing.expectEqual(@as(u8, 1), con.bus.wram.data[0x204]);
++        try std.testing.expectEqual(@as(u8, 0), con.bus.wram.data[0x208]);
++        try std.testing.expectEqual(r.end_clock.? - r.arm_clock, r.candidate_cpu_master_cycles + r.interrupt_cpu_master_cycles);
++        candidate_cycles[di] = r.candidate_cpu_master_cycles;
++        interrupt_cycles[di] = r.interrupt_cpu_master_cycles;
++        total_cycles[di] = con.bus.clock;
++        if (divisor == 1) {
++            const n = comptime serialize.byteSize(FastConsole);
++            try std.testing.expectEqual(n, comptime serialize.byteSize(ProfilingConsole));
++            const a = try alloc.alloc(u8, n);
++            defer alloc.free(a);
++            const b = try alloc.alloc(u8, n);
++            defer alloc.free(b);
++            _ = serialize.write(FastConsole, plain, a);
++            _ = serialize.write(ProfilingConsole, con, b);
++            try std.testing.expectEqualSlices(u8, a, b);
++        }
++    }
++    try std.testing.expectEqual(candidate_cycles[0], candidate_cycles[1] * 2);
++    try std.testing.expect(interrupt_cycles[0] > 0);
++    try std.testing.expectEqual(interrupt_cycles[0], interrupt_cycles[1]);
++    try std.testing.expectEqual(total_cycles[0] - total_cycles[1], candidate_cycles[0] - candidate_cycles[1]);
++}
++
+ // Original synthetic S-CPU copy procedure; no game or conversion code.
+ const Sa1TransferFixture = struct {
+     const guard: u8 = 0xA5;
+-- 
+2.52.0
+

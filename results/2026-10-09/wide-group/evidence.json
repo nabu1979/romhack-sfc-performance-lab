@@ -1,0 +1,1590 @@
+{
+  "schema": "sfc-performance-lab.wide-group-evidence",
+  "schema_version": 1,
+  "source_commit": "cbf24c8290ef1416d63883d559528e3af48d464d",
+  "source_tree": "05fa99eb936894a7dacaac88ab599bc6cc93d5f2",
+  "parent_source_commit": "ba51a1ae7d7d2d11ec3d1d699fa5405543e189f5",
+  "source_files_sha256": {
+    "src/core/candidate_timing.zig": "4ce00e6d028c0da47eb011d5facb611d1059be7b5a997b9981a9be315bce11f3",
+    "src/core/console.zig": "a435711c85383a3a8f63b29ac827b70fd5e66508b7de81cbe4bab1f18e4204e4"
+  },
+  "binary_sha256": "261efda34908f7392c36ed65022cb6c660868fcb71687752c26385126c3e4ef4",
+  "binary_build_mode": "Debug all modules",
+  "recipe": {
+    "schema_version": 1,
+    "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "caller_pc": "00829e",
+    "entry_pc": "00878e",
+    "return_pc": "0082a2"
+  },
+  "recipe_sha256": "f56028676d85ff85aa69d46d5ba65937d116c4ca7ad8948af314e87ca622bf19",
+  "ordinary_1x_equal_fields": [
+    "schema",
+    "schema_version",
+    "rom",
+    "settings",
+    "initial_state",
+    "capture",
+    "movie",
+    "work_probes",
+    "summary",
+    "interpretation",
+    "measurement_semantics",
+    "frames"
+  ],
+  "ordinary_1x_metadata_excluded": [
+    "source",
+    "cpu_timing_experiment"
+  ],
+  "ordinary_1x_report_sha256": "37e01cb3cfeb81ce10afc8458f6bd0f08ed552a1d6e57c0304dc1f3c6f2ce415",
+  "ordinary_1x_watch_bytes_equal": true,
+  "three_frame_reports": {
+    "A1": {
+      "schema": "yamabuki.bottleneck-evidence",
+      "schema_version": 1,
+      "source": {
+        "repository": "https://github.com/oldmachines/yamabuki",
+        "upstream_base_sha": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+        "phase1_base_sha": "e0ea80284cd8cfa971c0b00f7ef525d99fad69dc",
+        "phase2a_base_sha": "7e9f076e33510bf09a8358504f52fa2d23bc7e24",
+        "collector_revision": "candidate-window-counterfactual-experimental-uncommitted",
+        "exact_modified_tree_revision": null,
+        "modified_from_upstream": true
+      },
+      "cpu_timing_experiment": {
+        "requested": true,
+        "speed_multiplier": 1,
+        "actual_speed_multiplier": 1,
+        "phase": "after_verified_movie_anchor",
+        "expected_pre_intervention_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "pre_intervention_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "effective_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "constant_movie_inputs_required": true,
+        "source_base_sha": "7e9f076e33510bf09a8358504f52fa2d23bc7e24",
+        "model": "modeled candidate-window S-CPU-owned instruction/internal+bus timing intervention",
+        "cpu_memory_access_waits_scaled": false,
+        "gdma_hdma_bus_access_timing_scaled": false,
+        "gdma_hdma_fixed_costs_scaled": false,
+        "nominal_ppu_apu_scheduler_timing_scaled": false,
+        "cartridge_chip_timing_scaled": false,
+        "applied_at": "controller attached after verified movie anchor; divisor selected only after a validated native JSL root entry and before its next CPU step",
+        "initial_divisor_remainder": 0,
+        "scope": "Only validated candidate-window CPU steps and their memory-access waits scale. Nested interrupts entered after candidate-call arming, outside CPU steps, DMA/HDMA and nominal peripherals stay at baseline timing. A witnessed candidate root inside an already-running outer interrupt remains eligible. This is neither hardware overclock nor an SA-1 proxy.",
+        "apu_dma_restriction": "Experimental captures reject DMA/HDMA accesses to APU ports; inherited APU clock rewind behavior is outside this model's verified scope.",
+        "interpretation": "A single report cannot establish a CPU timing response; probe and configured deadline semantics remain unvalidated.",
+        "requested_mode": "candidate_window",
+        "requested_inside_divisor": 1,
+        "outside_divisor": 1,
+        "initial_bus_divisor": 1,
+        "actual_speed_multiplier_scope": "initial baseline Bus divisor; per-step candidate selection is recorded in candidate_timing_experiment"
+      },
+      "rom": {
+        "sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+        "sha256_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "crc32": 3165235970,
+        "crc32_scope": "loaded post-patch image after copier-header stripping, before mirror padding",
+        "padded_bytes": 524288,
+        "title": "GRADIUS 3",
+        "mapping": "lorom",
+        "chip": "none"
+      },
+      "settings": {
+        "core": "fast",
+        "region": "ntsc",
+        "master_clock_hz": 21477272,
+        "nominal_full_frame_master_cycles": 357368,
+        "patch_requested": false,
+        "auto_patch_requested": false,
+        "auto_fastrom_requested": false,
+        "auto_fastrom_enabled": false,
+        "cpu_overclock_divisor": 1,
+        "rendering": "enabled"
+      },
+      "initial_state": {
+        "source": "movie_anchor",
+        "serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "hash_scope": "effective machine after state, save and movie anchor loading, before input feed",
+        "explicit_state_requested": false,
+        "explicit_srm_requested": false,
+        "emulated_frame_index": 6421,
+        "master_clock": 2294659996,
+        "scanline": 0,
+        "pre_intervention_serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d"
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 3,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 3,
+        "sampled_intervals": 3,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "movie_eof_and_tail",
+        "sample_first_emulated_frame": 6421,
+        "sample_last_emulated_frame": 6423,
+        "sample_start_master_clock": 2294659996,
+        "sample_end_master_clock": 2295681580,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      },
+      "movie": {
+        "normalized_ymv_sha256": "d079786662406ed6553f518edf0b371e084ad17570ff8d4bb97de07e7c1c7cb8",
+        "identity_scope": "canonical encoded movie including anchor; excludes optional start-save sidecar",
+        "input_kind": "per_frame",
+        "entries": 3,
+        "entries_consumed": 3,
+        "tail_frames": 0,
+        "rom_crc32": 3165235970,
+        "core_accuracy_tag": 0,
+        "region_tag": 0,
+        "lap_cell": 0,
+        "anchor_present": true,
+        "start_save_sidecar_sha256": null,
+        "end_frame_hash_recorded": false,
+        "end_audio_hash_recorded": false,
+        "input_complete": true,
+        "tail_complete": true,
+        "synchronization": "sync_unverified",
+        "synchronization_reason": "Report capture does not compare movie end framebuffer or audio hashes; EOF alone does not verify synchronization."
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "e64b888a112cf399004db491f18d5d7bd47c89d1d7c9cd282560453cbeb86ebb",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 33436,
+          "end_pc": 33466,
+          "result_wram_offset": 50,
+          "result_bytes": 160,
+          "max_jobs": 128,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+          "sequence_u16_offset": 8,
+          "allow_initial_unmatched_end": true
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "incomplete_jobs",
+        "completed_jobs": 1,
+        "incomplete_jobs": 1,
+        "jobs_without_observed_deadline": 1,
+        "complete_job_and_deadline_observations": 1,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": 1,
+        "record_count": 2,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": [
+          {
+            "index": 0,
+            "start": {
+              "frame": 6421,
+              "master_clock": 2294992010,
+              "cpu_master_cycles": 319382,
+              "gdma_master_cycles": 12632,
+              "hdma_master_cycles": 0
+            },
+            "end": {
+              "frame": 6423,
+              "master_clock": 2295623188,
+              "cpu_master_cycles": 950560,
+              "gdma_master_cycles": 12632,
+              "hdma_master_cycles": 0
+            },
+            "result_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+            "configured_next_vblank_deadline": {
+              "frame": 6422,
+              "scheduled_master_clock": 2295324212,
+              "observed_master_clock": 2295324226
+            },
+            "measured_deltas": {
+              "elapsed_master_cycles": 631178,
+              "cpu_master_cycles": 631178,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0,
+              "accounting_residual_master_cycles": 0,
+              "accounting_matches": true
+            },
+            "completion_vs_configured_deadline": "completed_after_configured_deadline",
+            "configured_deadline_margin_master_cycles": -298976,
+            "sequence_at_start": 4204,
+            "sequence_at_end": 4205
+          },
+          {
+            "index": 1,
+            "start": {
+              "frame": 6423,
+              "master_clock": 2295700468,
+              "cpu_master_cycles": 1018904,
+              "gdma_master_cycles": 21568,
+              "hdma_master_cycles": 0
+            },
+            "end": null,
+            "result_sha256": null,
+            "configured_next_vblank_deadline": null,
+            "measured_deltas": null,
+            "completion_vs_configured_deadline": "incomplete_job",
+            "configured_deadline_margin_master_cycles": null,
+            "sequence_at_start": 4205,
+            "sequence_at_end": null
+          }
+        ],
+        "initial_unmatched_end_policy": "exclude_one_unknown_start_prefix_before_any_start",
+        "excluded_initial_prefix": {
+          "end": {
+            "frame": 6421,
+            "master_clock": 2294766338,
+            "cpu_master_cycles": 106342,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0
+          },
+          "sequence_at_end": 4204
+        }
+      },
+      "summary": {
+        "measured": {
+          "cpu_master_cycles": 1008952,
+          "gdma_master_cycles": 12632,
+          "hdma_master_cycles": 0,
+          "elapsed_master_cycles": 1021584,
+          "halted_master_cycles": 0,
+          "stopped_master_cycles": 0
+        },
+        "observed_seconds": 0.04756581748371022,
+        "accounting_errors": 0,
+        "accounting_mismatched_intervals": 0,
+        "accounting_matches_observed_clock": true,
+        "initial_partial_intervals": 1,
+        "input_poll_proxy": {
+          "classification": "input_poll_gaps_observed",
+          "input_poll_reads": 8,
+          "intervals_with_poll": 1,
+          "intervals_without_poll": 2,
+          "no_poll_runs": 2,
+          "longest_no_poll_run": 1,
+          "meaning": "Raw controller-register reads in each measured interval, not unique polls, visible slowdown or game-logic completion."
+        }
+      },
+      "interpretation": {
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "reasons": [
+          "Scene labels, game-logic cadence and visible slowdown have not been validated.",
+          "Input polling can continue in interrupts during main-loop overload or be absent by design.",
+          "SA-1 relocation, transfer cost, memory sharing and synchronization feasibility have not been validated.",
+          "A single report does not establish a controlled CPU timing response; no calibrated confidence model is included."
+        ]
+      },
+      "measurement_semantics": {
+        "units": "emulated master cycles, not host CPU time",
+        "exclusive_buckets": "CPU includes running and halted S-CPU time, excludes GDMA; HDMA is measured separately.",
+        "halted_subsets": "halted_master_cycles is a CPU subset; stopped_master_cycles is a halted subset; neither is additive.",
+        "heuristic_annotations": "Work/idle and main/interrupt work are delayed heuristic attribution; not measured per-frame partitions and not additive to exclusive buckets.",
+        "coprocessors": "Only S-CPU and its DMA timing are partitioned; cartridge coprocessor and PPU throughput are not assessed.",
+        "no_poll_runs": "All lengths are retained; no run length is automatically classified as loading, transition or slowdown.",
+        "input_feed": "Per-poll movies use the existing once-per-runFrame poll latch, not an instruction-level input event stream."
+      },
+      "frames": [
+        {
+          "sample_index": 0,
+          "emulated_frame_index": 6421,
+          "interval_start_master_clock": 2294659996,
+          "interval_end_master_clock": 2294966846,
+          "initial_partial": true,
+          "input_poll_reads": 0,
+          "input_poll_observed": false,
+          "measured": {
+            "cpu_master_cycles": 306850,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 306850,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 106986,
+            "idle_master_cycles": 199520,
+            "interrupt_work_master_cycles": 0,
+            "main_work_master_cycles": 106986
+          }
+        },
+        {
+          "sample_index": 1,
+          "emulated_frame_index": 6422,
+          "interval_start_master_clock": 2294966846,
+          "interval_end_master_clock": 2295324226,
+          "initial_partial": false,
+          "input_poll_reads": 8,
+          "input_poll_observed": true,
+          "measured": {
+            "cpu_master_cycles": 344748,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 357380,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 344748,
+            "idle_master_cycles": 344,
+            "interrupt_work_master_cycles": 344748,
+            "main_work_master_cycles": 0
+          }
+        },
+        {
+          "sample_index": 2,
+          "emulated_frame_index": 6423,
+          "interval_start_master_clock": 2295324226,
+          "interval_end_master_clock": 2295681580,
+          "initial_partial": false,
+          "input_poll_reads": 0,
+          "input_poll_observed": false,
+          "measured": {
+            "cpu_master_cycles": 357354,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 357354,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 299882,
+            "idle_master_cycles": 57448,
+            "interrupt_work_master_cycles": 299262,
+            "main_work_master_cycles": 620
+          }
+        }
+      ],
+      "candidate_timing_experiment": {
+        "schema_version": 1,
+        "config": {
+          "schema_version": 1,
+          "caller_pc": 33438,
+          "entry_pc": 34702,
+          "return_pc": 33442,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+        },
+        "input_recipe_sha256": "f56028676d85ff85aa69d46d5ba65937d116c4ca7ad8948af314e87ca622bf19",
+        "controller_config": {
+          "caller_pc": 33438,
+          "entry_pc": 34702,
+          "return_pc": 33442,
+          "divisor": 1
+        },
+        "requested_inside_divisor": 1,
+        "outside_divisor": 1,
+        "initial_divisor_remainder": 0,
+        "end_divisor_remainder": 0,
+        "failure": null,
+        "counters": {
+          "observed_steps": 36009,
+          "caller_hits": 2,
+          "validated_calls": 2,
+          "entries": 2,
+          "completed_calls": 1,
+          "partial_calls": 1,
+          "unarmed_entry_hits": 0,
+          "candidate_steps": 15079,
+          "interrupt_steps": 32,
+          "interrupt_dispatches": 1,
+          "matched_interrupt_returns": 1,
+          "failures": 0,
+          "peak_depth": 7
+        },
+        "unobserved_prefix": {
+          "begin_pc": 37230,
+          "begin_clock": 2294659996,
+          "end_clock": 2294992104,
+          "steps": 10520,
+          "entry_hits": 0,
+          "coverage_claimed": false
+        },
+        "record_count": 2,
+        "records": [
+          {
+            "call_index": 1,
+            "caller_pc": 33438,
+            "entry_pc": 34702,
+            "return_pc": 33442,
+            "caller_sp": 7666,
+            "entry_sp": 7663,
+            "requested_divisor": 1,
+            "arm_clock": 2294992104,
+            "begin_clock": 2294992104,
+            "end_clock": 2295392558,
+            "observed_through_clock": 2295392558,
+            "candidate_cpu_master_cycles": 399526,
+            "interrupt_cpu_master_cycles": 928,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 13995,
+            "interrupt_steps": 32,
+            "descendant_calls": 368,
+            "interrupt_dispatches": 1,
+            "matched_interrupt_returns": 1,
+            "peak_depth": 7,
+            "complete": true,
+            "partial_reason": null,
+            "failure": null,
+            "phase_at_end": "idle",
+            "depth_at_end": 0,
+            "interrupt_depth_at_end": 0
+          },
+          {
+            "call_index": 2,
+            "caller_pc": 33438,
+            "entry_pc": 34702,
+            "return_pc": 33442,
+            "caller_sp": 7666,
+            "entry_sp": 7663,
+            "requested_divisor": 1,
+            "arm_clock": 2295700562,
+            "begin_clock": 2295700562,
+            "end_clock": null,
+            "observed_through_clock": 2295732050,
+            "candidate_cpu_master_cycles": 31488,
+            "interrupt_cpu_master_cycles": 0,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 1084,
+            "interrupt_steps": 0,
+            "descendant_calls": 33,
+            "interrupt_dispatches": 0,
+            "matched_interrupt_returns": 0,
+            "peak_depth": 6,
+            "complete": false,
+            "partial_reason": "capture_ended_active",
+            "failure": null,
+            "phase_at_end": "active",
+            "depth_at_end": 4,
+            "interrupt_depth_at_end": 0
+          }
+        ],
+        "capture_scope": "Whole bounded run including skipped frames; controller context, counters and remainder persist across the profiling epoch reset.",
+        "window_semantics": "A validated native JSL at caller_pc arms a root; entry_pc begins the candidate window; only a validated root RTL returning to return_pc closes it. Nested calls stay inside. Initial unobserved execution and unclosed final windows have no inferred completion.",
+        "interrupts": "Nested interrupts entered after candidate-call arming remain 1x, including dispatch, handlers, their callees and RTI. A candidate root inside an already-running outer NMI/IRQ remains eligible; pre-anchor outer context is not reconstructed.",
+        "fixed_peripherals": "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
+        "remainder_semantics": "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
+        "interpretation": "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck."
+      }
+    },
+    "B2": {
+      "schema": "yamabuki.bottleneck-evidence",
+      "schema_version": 1,
+      "source": {
+        "repository": "https://github.com/oldmachines/yamabuki",
+        "upstream_base_sha": "be4edb712f5c7c0f9c9a8688085f1dd39f6f4843",
+        "phase1_base_sha": "e0ea80284cd8cfa971c0b00f7ef525d99fad69dc",
+        "phase2a_base_sha": "7e9f076e33510bf09a8358504f52fa2d23bc7e24",
+        "collector_revision": "candidate-window-counterfactual-experimental-uncommitted",
+        "exact_modified_tree_revision": null,
+        "modified_from_upstream": true
+      },
+      "cpu_timing_experiment": {
+        "requested": true,
+        "speed_multiplier": 2,
+        "actual_speed_multiplier": 1,
+        "phase": "after_verified_movie_anchor",
+        "expected_pre_intervention_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "pre_intervention_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "effective_state_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "constant_movie_inputs_required": true,
+        "source_base_sha": "7e9f076e33510bf09a8358504f52fa2d23bc7e24",
+        "model": "modeled candidate-window S-CPU-owned instruction/internal+bus timing intervention",
+        "cpu_memory_access_waits_scaled": true,
+        "gdma_hdma_bus_access_timing_scaled": false,
+        "gdma_hdma_fixed_costs_scaled": false,
+        "nominal_ppu_apu_scheduler_timing_scaled": false,
+        "cartridge_chip_timing_scaled": false,
+        "applied_at": "controller attached after verified movie anchor; divisor selected only after a validated native JSL root entry and before its next CPU step",
+        "initial_divisor_remainder": 0,
+        "scope": "Only validated candidate-window CPU steps and their memory-access waits scale. Nested interrupts entered after candidate-call arming, outside CPU steps, DMA/HDMA and nominal peripherals stay at baseline timing. A witnessed candidate root inside an already-running outer interrupt remains eligible. This is neither hardware overclock nor an SA-1 proxy.",
+        "apu_dma_restriction": "Experimental captures reject DMA/HDMA accesses to APU ports; inherited APU clock rewind behavior is outside this model's verified scope.",
+        "interpretation": "A single report cannot establish a CPU timing response; probe and configured deadline semantics remain unvalidated.",
+        "requested_mode": "candidate_window",
+        "requested_inside_divisor": 2,
+        "outside_divisor": 1,
+        "initial_bus_divisor": 1,
+        "actual_speed_multiplier_scope": "initial baseline Bus divisor; per-step candidate selection is recorded in candidate_timing_experiment"
+      },
+      "rom": {
+        "sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+        "sha256_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "crc32": 3165235970,
+        "crc32_scope": "loaded post-patch image after copier-header stripping, before mirror padding",
+        "padded_bytes": 524288,
+        "title": "GRADIUS 3",
+        "mapping": "lorom",
+        "chip": "none"
+      },
+      "settings": {
+        "core": "fast",
+        "region": "ntsc",
+        "master_clock_hz": 21477272,
+        "nominal_full_frame_master_cycles": 357368,
+        "patch_requested": false,
+        "auto_patch_requested": false,
+        "auto_fastrom_requested": false,
+        "auto_fastrom_enabled": false,
+        "cpu_overclock_divisor": 1,
+        "rendering": "enabled"
+      },
+      "initial_state": {
+        "source": "movie_anchor",
+        "serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "hash_scope": "effective machine after state, save and movie anchor loading, before input feed",
+        "explicit_state_requested": false,
+        "explicit_srm_requested": false,
+        "emulated_frame_index": 6421,
+        "master_clock": 2294659996,
+        "scanline": 0,
+        "pre_intervention_serialized_machine_sha256": "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d"
+      },
+      "capture": {
+        "skip_frames_requested": 0,
+        "sample_frame_cap": 3,
+        "frame_cap_explicit": true,
+        "run_frames_completed": 3,
+        "sampled_intervals": 3,
+        "sample_frame_cap_reached": true,
+        "skip_completed": true,
+        "stop_reason": "movie_eof_and_tail",
+        "sample_first_emulated_frame": 6421,
+        "sample_last_emulated_frame": 6423,
+        "sample_start_master_clock": 2294659996,
+        "sample_end_master_clock": 2295681587,
+        "boundary": "VBlank start; whole instruction and DMA overshoot remains visible in measured intervals",
+        "epoch": "Statistics reset at skipped VBlank boundary; machine state and live call context preserved; open calls are truncated to the epoch.",
+        "coverage": "not_requested"
+      },
+      "movie": {
+        "normalized_ymv_sha256": "d079786662406ed6553f518edf0b371e084ad17570ff8d4bb97de07e7c1c7cb8",
+        "identity_scope": "canonical encoded movie including anchor; excludes optional start-save sidecar",
+        "input_kind": "per_frame",
+        "entries": 3,
+        "entries_consumed": 3,
+        "tail_frames": 0,
+        "rom_crc32": 3165235970,
+        "core_accuracy_tag": 0,
+        "region_tag": 0,
+        "lap_cell": 0,
+        "anchor_present": true,
+        "start_save_sidecar_sha256": null,
+        "end_frame_hash_recorded": false,
+        "end_audio_hash_recorded": false,
+        "input_complete": true,
+        "tail_complete": true,
+        "synchronization": "sync_unverified",
+        "synchronization_reason": "Report capture does not compare movie end framebuffer or audio hashes; EOF alone does not verify synchronization."
+      },
+      "work_probes": {
+        "schema_version": 1,
+        "recipe_sha256": "e64b888a112cf399004db491f18d5d7bd47c89d1d7c9cd282560453cbeb86ebb",
+        "recipe_sha256_scope": "exact recipe file bytes",
+        "effective_config": {
+          "schema_version": 1,
+          "start_pc": 33436,
+          "end_pc": 33466,
+          "result_wram_offset": 50,
+          "result_bytes": 160,
+          "max_jobs": 128,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+          "sequence_u16_offset": 8,
+          "allow_initial_unmatched_end": true
+        },
+        "config_address_encoding": "integer CPU bus PCs and physical WRAM byte offset; input addresses are hexadecimal strings",
+        "rom_identity_matches": true,
+        "rom_identity_scope": "loaded post-patch image after copier-header stripping and power-of-two mirror padding",
+        "probe_semantics": "unvalidated",
+        "configured_deadline_semantics": "unvalidated",
+        "configured_deadline": "next observed VBlank after start; compare completion with its scheduled master clock, retaining observed overshoot",
+        "pc_observation_boundary": "before instruction execution; end PC denotes arrival, not execution of that instruction",
+        "result_semantics": "SHA-256 of configured physical WRAM bytes at end-PC observation; equality is not proof of equivalent game logic",
+        "evidence_status": "incomplete_jobs",
+        "completed_jobs": 1,
+        "incomplete_jobs": 1,
+        "jobs_without_observed_deadline": 1,
+        "complete_job_and_deadline_observations": 1,
+        "failure": null,
+        "epoch_enabled": true,
+        "epoch_initial_partial": true,
+        "active_record_index": 1,
+        "record_count": 2,
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "jobs": [
+          {
+            "index": 0,
+            "start": {
+              "frame": 6421,
+              "master_clock": 2294992010,
+              "cpu_master_cycles": 319382,
+              "gdma_master_cycles": 12632,
+              "hdma_master_cycles": 0
+            },
+            "end": {
+              "frame": 6423,
+              "master_clock": 2295423425,
+              "cpu_master_cycles": 750797,
+              "gdma_master_cycles": 12632,
+              "hdma_master_cycles": 0
+            },
+            "result_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+            "configured_next_vblank_deadline": {
+              "frame": 6422,
+              "scheduled_master_clock": 2295324212,
+              "observed_master_clock": 2295324221
+            },
+            "measured_deltas": {
+              "elapsed_master_cycles": 431415,
+              "cpu_master_cycles": 431415,
+              "gdma_master_cycles": 0,
+              "hdma_master_cycles": 0,
+              "accounting_residual_master_cycles": 0,
+              "accounting_matches": true
+            },
+            "completion_vs_configured_deadline": "completed_after_configured_deadline",
+            "configured_deadline_margin_master_cycles": -99213,
+            "sequence_at_start": 4204,
+            "sequence_at_end": 4205
+          },
+          {
+            "index": 1,
+            "start": {
+              "frame": 6423,
+              "master_clock": 2295700453,
+              "cpu_master_cycles": 1018889,
+              "gdma_master_cycles": 21568,
+              "hdma_master_cycles": 0
+            },
+            "end": null,
+            "result_sha256": null,
+            "configured_next_vblank_deadline": null,
+            "measured_deltas": null,
+            "completion_vs_configured_deadline": "incomplete_job",
+            "configured_deadline_margin_master_cycles": null,
+            "sequence_at_start": 4205,
+            "sequence_at_end": null
+          }
+        ],
+        "initial_unmatched_end_policy": "exclude_one_unknown_start_prefix_before_any_start",
+        "excluded_initial_prefix": {
+          "end": {
+            "frame": 6421,
+            "master_clock": 2294766338,
+            "cpu_master_cycles": 106342,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0
+          },
+          "sequence_at_end": 4204
+        }
+      },
+      "summary": {
+        "measured": {
+          "cpu_master_cycles": 1008959,
+          "gdma_master_cycles": 12632,
+          "hdma_master_cycles": 0,
+          "elapsed_master_cycles": 1021591,
+          "halted_master_cycles": 0,
+          "stopped_master_cycles": 0
+        },
+        "observed_seconds": 0.04756614340964718,
+        "accounting_errors": 0,
+        "accounting_mismatched_intervals": 0,
+        "accounting_matches_observed_clock": true,
+        "initial_partial_intervals": 1,
+        "input_poll_proxy": {
+          "classification": "input_poll_gaps_observed",
+          "input_poll_reads": 8,
+          "intervals_with_poll": 1,
+          "intervals_without_poll": 2,
+          "no_poll_runs": 2,
+          "longest_no_poll_run": 1,
+          "meaning": "Raw controller-register reads in each measured interval, not unique polls, visible slowdown or game-logic completion."
+        }
+      },
+      "interpretation": {
+        "causal_bottleneck": "unknown",
+        "sa1_potential": "unknown",
+        "reasons": [
+          "Scene labels, game-logic cadence and visible slowdown have not been validated.",
+          "Input polling can continue in interrupts during main-loop overload or be absent by design.",
+          "SA-1 relocation, transfer cost, memory sharing and synchronization feasibility have not been validated.",
+          "A single report does not establish a controlled CPU timing response; no calibrated confidence model is included."
+        ]
+      },
+      "measurement_semantics": {
+        "units": "emulated master cycles, not host CPU time",
+        "exclusive_buckets": "CPU includes running and halted S-CPU time, excludes GDMA; HDMA is measured separately.",
+        "halted_subsets": "halted_master_cycles is a CPU subset; stopped_master_cycles is a halted subset; neither is additive.",
+        "heuristic_annotations": "Work/idle and main/interrupt work are delayed heuristic attribution; not measured per-frame partitions and not additive to exclusive buckets.",
+        "coprocessors": "Only S-CPU and its DMA timing are partitioned; cartridge coprocessor and PPU throughput are not assessed.",
+        "no_poll_runs": "All lengths are retained; no run length is automatically classified as loading, transition or slowdown.",
+        "input_feed": "Per-poll movies use the existing once-per-runFrame poll latch, not an instruction-level input event stream."
+      },
+      "frames": [
+        {
+          "sample_index": 0,
+          "emulated_frame_index": 6421,
+          "interval_start_master_clock": 2294659996,
+          "interval_end_master_clock": 2294966846,
+          "initial_partial": true,
+          "input_poll_reads": 0,
+          "input_poll_observed": false,
+          "measured": {
+            "cpu_master_cycles": 306850,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 306850,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 106986,
+            "idle_master_cycles": 199520,
+            "interrupt_work_master_cycles": 0,
+            "main_work_master_cycles": 106986
+          }
+        },
+        {
+          "sample_index": 1,
+          "emulated_frame_index": 6422,
+          "interval_start_master_clock": 2294966846,
+          "interval_end_master_clock": 2295324221,
+          "initial_partial": false,
+          "input_poll_reads": 8,
+          "input_poll_observed": true,
+          "measured": {
+            "cpu_master_cycles": 344743,
+            "gdma_master_cycles": 12632,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 357375,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 344743,
+            "idle_master_cycles": 344,
+            "interrupt_work_master_cycles": 344743,
+            "main_work_master_cycles": 0
+          }
+        },
+        {
+          "sample_index": 2,
+          "emulated_frame_index": 6423,
+          "interval_start_master_clock": 2295324221,
+          "interval_end_master_clock": 2295681587,
+          "initial_partial": false,
+          "input_poll_reads": 0,
+          "input_poll_observed": false,
+          "measured": {
+            "cpu_master_cycles": 357366,
+            "gdma_master_cycles": 0,
+            "hdma_master_cycles": 0,
+            "elapsed_master_cycles": 357366,
+            "halted_master_cycles": 0,
+            "stopped_master_cycles": 0
+          },
+          "accounting_residual_master_cycles": 0,
+          "accounting_matches": true,
+          "accounting_errors": 0,
+          "heuristic_annotations": {
+            "work_master_cycles": 100124,
+            "idle_master_cycles": 256968,
+            "interrupt_work_master_cycles": 99504,
+            "main_work_master_cycles": 620
+          }
+        }
+      ],
+      "candidate_timing_experiment": {
+        "schema_version": 1,
+        "config": {
+          "schema_version": 1,
+          "caller_pc": 33438,
+          "entry_pc": 34702,
+          "return_pc": 33442,
+          "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+        },
+        "input_recipe_sha256": "f56028676d85ff85aa69d46d5ba65937d116c4ca7ad8948af314e87ca622bf19",
+        "controller_config": {
+          "caller_pc": 33438,
+          "entry_pc": 34702,
+          "return_pc": 33442,
+          "divisor": 2
+        },
+        "requested_inside_divisor": 2,
+        "outside_divisor": 1,
+        "initial_divisor_remainder": 0,
+        "end_divisor_remainder": 0,
+        "failure": null,
+        "counters": {
+          "observed_steps": 43490,
+          "caller_hits": 2,
+          "validated_calls": 2,
+          "entries": 2,
+          "completed_calls": 1,
+          "partial_calls": 1,
+          "unarmed_entry_hits": 0,
+          "candidate_steps": 16173,
+          "interrupt_steps": 0,
+          "interrupt_dispatches": 0,
+          "matched_interrupt_returns": 0,
+          "failures": 0,
+          "peak_depth": 7
+        },
+        "unobserved_prefix": {
+          "begin_pc": 37230,
+          "begin_clock": 2294659996,
+          "end_clock": 2294992104,
+          "steps": 10520,
+          "entry_hits": 0,
+          "coverage_claimed": false
+        },
+        "record_count": 2,
+        "records": [
+          {
+            "call_index": 1,
+            "caller_pc": 33438,
+            "entry_pc": 34702,
+            "return_pc": 33442,
+            "caller_sp": 7666,
+            "entry_sp": 7663,
+            "requested_divisor": 2,
+            "arm_clock": 2294992104,
+            "begin_clock": 2294992104,
+            "end_clock": 2295191867,
+            "observed_through_clock": 2295191867,
+            "candidate_cpu_master_cycles": 199763,
+            "interrupt_cpu_master_cycles": 0,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 13995,
+            "interrupt_steps": 0,
+            "descendant_calls": 368,
+            "interrupt_dispatches": 0,
+            "matched_interrupt_returns": 0,
+            "peak_depth": 7,
+            "complete": true,
+            "partial_reason": null,
+            "failure": null,
+            "phase_at_end": "idle",
+            "depth_at_end": 0,
+            "interrupt_depth_at_end": 0
+          },
+          {
+            "call_index": 2,
+            "caller_pc": 33438,
+            "entry_pc": 34702,
+            "return_pc": 33442,
+            "caller_sp": 7663,
+            "entry_sp": 7660,
+            "requested_divisor": 2,
+            "arm_clock": 2295700547,
+            "begin_clock": 2295700547,
+            "end_clock": null,
+            "observed_through_clock": 2295732056,
+            "candidate_cpu_master_cycles": 31509,
+            "interrupt_cpu_master_cycles": 0,
+            "candidate_dma_master_cycles": 0,
+            "interrupt_dma_master_cycles": 0,
+            "unattributed_master_cycles": 0,
+            "candidate_steps": 2178,
+            "interrupt_steps": 0,
+            "descendant_calls": 68,
+            "interrupt_dispatches": 0,
+            "matched_interrupt_returns": 0,
+            "peak_depth": 6,
+            "complete": false,
+            "partial_reason": "capture_ended_active",
+            "failure": null,
+            "phase_at_end": "active",
+            "depth_at_end": 3,
+            "interrupt_depth_at_end": 0
+          }
+        ],
+        "capture_scope": "Whole bounded run including skipped frames; controller context, counters and remainder persist across the profiling epoch reset.",
+        "window_semantics": "A validated native JSL at caller_pc arms a root; entry_pc begins the candidate window; only a validated root RTL returning to return_pc closes it. Nested calls stay inside. Initial unobserved execution and unclosed final windows have no inferred completion.",
+        "interrupts": "Nested interrupts entered after candidate-call arming remain 1x, including dispatch, handlers, their callees and RTI. A candidate root inside an already-running outer NMI/IRQ remains eligible; pre-anchor outer context is not reconstructed.",
+        "fixed_peripherals": "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
+        "remainder_semantics": "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
+        "interpretation": "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck."
+      }
+    }
+  },
+  "six_frame_controller": {
+    "schema_version": 1,
+    "config": {
+      "schema_version": 1,
+      "caller_pc": 33438,
+      "entry_pc": 34702,
+      "return_pc": 33442,
+      "loaded_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+    },
+    "input_recipe_sha256": "f56028676d85ff85aa69d46d5ba65937d116c4ca7ad8948af314e87ca622bf19",
+    "controller_config": {
+      "caller_pc": 33438,
+      "entry_pc": 34702,
+      "return_pc": 33442,
+      "divisor": 1
+    },
+    "requested_inside_divisor": 1,
+    "outside_divisor": 1,
+    "initial_divisor_remainder": 0,
+    "end_divisor_remainder": 0,
+    "failure": null,
+    "counters": {
+      "observed_steps": 71823,
+      "caller_hits": 3,
+      "validated_calls": 3,
+      "entries": 3,
+      "completed_calls": 2,
+      "partial_calls": 1,
+      "unarmed_entry_hits": 0,
+      "candidate_steps": 36522,
+      "interrupt_steps": 64,
+      "interrupt_dispatches": 2,
+      "matched_interrupt_returns": 2,
+      "failures": 0,
+      "peak_depth": 7
+    },
+    "unobserved_prefix": {
+      "begin_pc": 37230,
+      "begin_clock": 2294659996,
+      "end_clock": 2294992104,
+      "steps": 10520,
+      "entry_hits": 0,
+      "coverage_claimed": false
+    },
+    "record_count": 3,
+    "records": [
+      {
+        "call_index": 1,
+        "caller_pc": 33438,
+        "entry_pc": 34702,
+        "return_pc": 33442,
+        "caller_sp": 7666,
+        "entry_sp": 7663,
+        "requested_divisor": 1,
+        "arm_clock": 2294992104,
+        "begin_clock": 2294992104,
+        "end_clock": 2295392558,
+        "observed_through_clock": 2295392558,
+        "candidate_cpu_master_cycles": 399526,
+        "interrupt_cpu_master_cycles": 928,
+        "candidate_dma_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0,
+        "candidate_steps": 13995,
+        "interrupt_steps": 32,
+        "descendant_calls": 368,
+        "interrupt_dispatches": 1,
+        "matched_interrupt_returns": 1,
+        "peak_depth": 7,
+        "complete": true,
+        "partial_reason": null,
+        "failure": null,
+        "phase_at_end": "idle",
+        "depth_at_end": 0,
+        "interrupt_depth_at_end": 0
+      },
+      {
+        "call_index": 2,
+        "caller_pc": 33438,
+        "entry_pc": 34702,
+        "return_pc": 33442,
+        "caller_sp": 7666,
+        "entry_sp": 7663,
+        "requested_divisor": 1,
+        "arm_clock": 2295700562,
+        "begin_clock": 2295700562,
+        "end_clock": 2295987996,
+        "observed_through_clock": 2295987996,
+        "candidate_cpu_master_cycles": 287434,
+        "interrupt_cpu_master_cycles": 0,
+        "candidate_dma_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0,
+        "candidate_steps": 9468,
+        "interrupt_steps": 0,
+        "descendant_calls": 183,
+        "interrupt_dispatches": 0,
+        "matched_interrupt_returns": 0,
+        "peak_depth": 6,
+        "complete": true,
+        "partial_reason": null,
+        "failure": null,
+        "phase_at_end": "idle",
+        "depth_at_end": 0,
+        "interrupt_depth_at_end": 0
+      },
+      {
+        "call_index": 3,
+        "caller_pc": 33438,
+        "entry_pc": 34702,
+        "return_pc": 33442,
+        "caller_sp": 7663,
+        "entry_sp": 7660,
+        "requested_divisor": 1,
+        "arm_clock": 2296432254,
+        "begin_clock": 2296432254,
+        "end_clock": null,
+        "observed_through_clock": 2296804166,
+        "candidate_cpu_master_cycles": 370984,
+        "interrupt_cpu_master_cycles": 928,
+        "candidate_dma_master_cycles": 0,
+        "interrupt_dma_master_cycles": 0,
+        "unattributed_master_cycles": 0,
+        "candidate_steps": 13059,
+        "interrupt_steps": 32,
+        "descendant_calls": 324,
+        "interrupt_dispatches": 1,
+        "matched_interrupt_returns": 1,
+        "peak_depth": 6,
+        "complete": false,
+        "partial_reason": "capture_ended_active",
+        "failure": null,
+        "phase_at_end": "active",
+        "depth_at_end": 4,
+        "interrupt_depth_at_end": 0
+      }
+    ],
+    "capture_scope": "Whole bounded run including skipped frames; controller context, counters and remainder persist across the profiling epoch reset.",
+    "window_semantics": "A validated native JSL at caller_pc arms a root; entry_pc begins the candidate window; only a validated root RTL returning to return_pc closes it. Nested calls stay inside. Initial unobserved execution and unclosed final windows have no inferred completion.",
+    "interrupts": "Nested interrupts entered after candidate-call arming remain 1x, including dispatch, handlers, their callees and RTI. A candidate root inside an already-running outer NMI/IRQ remains eligible; pre-anchor outer context is not reconstructed.",
+    "fixed_peripherals": "DMA/HDMA bus accesses and fixed costs, nominal PPU/APU scheduler timing and cartridge chip timing are not scaled.",
+    "remainder_semantics": "The CPU divisor remainder is carried across transitions and profiling epochs; it is not reset on window entry, interrupt or return.",
+    "interpretation": "Experimental local CPU timing counterfactual, not an SA-1 model, relocation result or proof of a causal bottleneck."
+  },
+  "runs": [
+    {
+      "name": "A1-three",
+      "report_sha256": "92bf3ce86ac481a003210492aadca867101bddbd602fd1543736f33c011075b5",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5",
+      "watch_records": 2228
+    },
+    {
+      "name": "B2-three",
+      "report_sha256": "7486184a495d5ff46219f80b3493b3d93235bd5e69edff256e02a7b1e4c07323",
+      "trace_sha256": "87c716695309db0c4bfba401c6c9f8d4ab5c833e8b6ee92558c3640a7d831e02",
+      "watch_records": 2228
+    },
+    {
+      "name": "A1-repeat-three",
+      "report_sha256": "92bf3ce86ac481a003210492aadca867101bddbd602fd1543736f33c011075b5",
+      "trace_sha256": "b4aacbea4568a3997509d529d2a80f6ad2743bf9bf656071c2e7ea52369303a5",
+      "watch_records": 2228
+    }
+  ],
+  "A1_repeat_report_and_trace_bytes_equal": true,
+  "qualified_OAM_rows": {
+    "A1-three": {
+      "index": 0,
+      "sequence_start": 4204,
+      "sequence_end": 4205,
+      "start": {
+        "frame": 6421,
+        "master_clock": 2294992010,
+        "cpu_master_cycles": 319382,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "end": {
+        "frame": 6423,
+        "master_clock": 2295623188,
+        "cpu_master_cycles": 950560,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "management_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+      "oam_writes": 1304,
+      "distinct_oam_bytes": 544,
+      "missing_addresses": [],
+      "port_writes": 0,
+      "gdma_delta": 0,
+      "hdma_delta": 0,
+      "qualified": true,
+      "rejection_reasons": [],
+      "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+    },
+    "B2-three": {
+      "index": 0,
+      "sequence_start": 4204,
+      "sequence_end": 4205,
+      "start": {
+        "frame": 6421,
+        "master_clock": 2294992010,
+        "cpu_master_cycles": 319382,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "end": {
+        "frame": 6423,
+        "master_clock": 2295423425,
+        "cpu_master_cycles": 750797,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "management_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+      "oam_writes": 1304,
+      "distinct_oam_bytes": 544,
+      "missing_addresses": [],
+      "port_writes": 0,
+      "gdma_delta": 0,
+      "hdma_delta": 0,
+      "qualified": true,
+      "rejection_reasons": [],
+      "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+    },
+    "A1-repeat-three": {
+      "index": 0,
+      "sequence_start": 4204,
+      "sequence_end": 4205,
+      "start": {
+        "frame": 6421,
+        "master_clock": 2294992010,
+        "cpu_master_cycles": 319382,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "end": {
+        "frame": 6423,
+        "master_clock": 2295623188,
+        "cpu_master_cycles": 950560,
+        "gdma_master_cycles": 12632,
+        "hdma_master_cycles": 0
+      },
+      "management_sha256": "3e1b0fb9932b28f869e253adc988fe5f83785366a0bb0821573aa6a10a44bc93",
+      "oam_writes": 1304,
+      "distinct_oam_bytes": 544,
+      "missing_addresses": [],
+      "port_writes": 0,
+      "gdma_delta": 0,
+      "hdma_delta": 0,
+      "qualified": true,
+      "rejection_reasons": [],
+      "oam_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae"
+    }
+  },
+  "all544_OAM_bytes_equal": true,
+  "management_comparison": "SHA256 equality of configured160bytes only",
+  "resources": [
+    {
+      "label": "nonlocal-return-module-2026-10-09",
+      "resources": {
+        "label": "nonlocal-return-module-2026-10-09",
+        "returncode": 0,
+        "elapsed_seconds": 5.717,
+        "max_child_rss_kib_upper_bound": 238964,
+        "memory_available_kib_before": 6300948,
+        "memory_available_kib_after": 6263744,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_sha256": "771412485f4042560a4aade67317453a35d0da76a515784d34e62b4d14c6a823"
+    },
+    {
+      "label": "nonlocal-return-console-2026-10-09",
+      "resources": {
+        "label": "nonlocal-return-console-2026-10-09",
+        "returncode": 0,
+        "elapsed_seconds": 2.519,
+        "max_child_rss_kib_upper_bound": 170780,
+        "memory_available_kib_before": 6295700,
+        "memory_available_kib_after": 6276656,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_sha256": "d40636f3e5b94cacdc5251b8e3447c8b37d31ff829a12a6edd5b51b87ca2c12b"
+    },
+    {
+      "label": "nonlocal-return-headless-build-2026-10-09",
+      "resources": {
+        "label": "nonlocal-return-headless-build-2026-10-09",
+        "returncode": 124,
+        "elapsed_seconds": 90.058,
+        "max_child_rss_kib_upper_bound": 983496,
+        "memory_available_kib_before": 6329980,
+        "memory_available_kib_after": 6166512,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "nonlocal-return-headless-debug-build-2026-10-09",
+      "resources": {
+        "label": "nonlocal-return-headless-debug-build-2026-10-09",
+        "returncode": 0,
+        "elapsed_seconds": 5.327,
+        "max_child_rss_kib_upper_bound": 208488,
+        "memory_available_kib_before": 6305232,
+        "memory_available_kib_after": 6219676,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wide-candidate-six-a1",
+      "resources": {
+        "label": "wide-candidate-six-a1",
+        "returncode": 0,
+        "elapsed_seconds": 0.935,
+        "max_child_rss_kib_upper_bound": 20444,
+        "memory_available_kib_before": 6324972,
+        "memory_available_kib_after": 6307104,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wide-candidate-a1-three",
+      "resources": {
+        "label": "wide-candidate-a1-three",
+        "returncode": 0,
+        "elapsed_seconds": 0.663,
+        "max_child_rss_kib_upper_bound": 20444,
+        "memory_available_kib_before": 6333896,
+        "memory_available_kib_after": 6322508,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wide-candidate-b2-three",
+      "resources": {
+        "label": "wide-candidate-b2-three",
+        "returncode": 0,
+        "elapsed_seconds": 0.856,
+        "max_child_rss_kib_upper_bound": 20444,
+        "memory_available_kib_before": 6318776,
+        "memory_available_kib_after": 6318956,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wide-candidate-a1-repeat-three",
+      "resources": {
+        "label": "wide-candidate-a1-repeat-three",
+        "returncode": 0,
+        "elapsed_seconds": 0.85,
+        "max_child_rss_kib_upper_bound": 20444,
+        "memory_available_kib_before": 6329764,
+        "memory_available_kib_after": 6330048,
+        "cpu_affinity": [
+          0
+        ],
+        "nice_increment": 10,
+        "timeout_seconds": 90,
+        "address_space_limit_bytes": 2147483648
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "test_logs": {
+    "nonlocal-return-module-2026-10-09": "1/21 candidate_timing.test.candidate timing: nonlocal RTL collapses only its verified ancestor and accounts every step...OK\n2/21 candidate_timing.test.candidate timing: nonlocal RTL can verify root across multiple discarded descendants...OK\n3/21 candidate_timing.test.candidate timing: nonlocal RTL wrong PC or caller SP preserves failed frame evidence...OK\n4/21 candidate_timing.test.candidate timing: nonlocal RTL unknown or ambiguous entry SP fails before execution...OK\n5/21 candidate_timing.test.candidate timing: nonlocal RTL never crosses NMI or IRQ frames...OK\n6/21 candidate_timing.test.candidate timing: nonlocal RTL inside a handler stays suspended until exact RTI...OK\n7/21 candidate_timing.test.candidate timing: RTS and RTI cannot use nonlocal frame selection...OK\n8/21 candidate_timing.test.candidate timing: strict JSL root, JSR and JSL descendants, RTL inclusion...OK\n9/21 candidate_timing.test.candidate timing: nested NMI IRQ and handler callees suspend through matching RTI...OK\n10/21 candidate_timing.test.candidate timing: interrupt between caller and first entry opcode preserves arming...OK\n11/21 candidate_timing.test.candidate timing: initial outer interrupt does not suppress validated candidate...OK\n12/21 candidate_timing.test.candidate timing: unknown prefix and unarmed entry never claim call coverage...OK\n13/21 candidate_timing.test.candidate timing: wrong root call opcode target and stack fail without arming...OK\n14/21 candidate_timing.test.candidate timing: return kind PC and stack mismatches never invent completion...OK\n15/21 candidate_timing.test.candidate timing: descendant RTS cannot close root and interrupt RTI is exact...OK\n16/21 candidate_timing.test.candidate timing: recursion reentry and external context changes fail closed...OK\n17/21 candidate_timing.test.candidate timing: unsupported opcode and idle states are never accelerated...OK\n18/21 candidate_timing.test.candidate timing: fixed frame capacity and record capacity fail without overwrite...OK\n19/21 candidate_timing.test.candidate timing: capture end leaves armed active and nested interrupt records partial...OK\n20/21 candidate_timing.test.candidate timing: CPU DMA interrupt and unobserved gaps reconcile separately...OK\n21/21 candidate_timing.test.candidate timing: divisor one observes identical boundaries and control flow...OK\nAll 21 tests passed.\n",
+    "nonlocal-return-console-2026-10-09": "1/35 console.test_0...OK\n2/35 console.test.candidate timing: scoped 1x preserves unprofiled machine serialization...OK\n3/35 console.test.candidate timing: real nested NMI and IRQ stay 1x while descendants scale...OK\n4/35 console.test.candidate timing: real nonlocal RTL preserves 1x machine identity and scoped 2x accounting...OK\n5/35 memory.bus.test_0...OK\n6/35 memory.bus.test.candidate timing: odd cycle carry survives baseline and DMA intervals...OK\n7/35 cpu.wdc65816.test_0...OK\n8/35 memory.cpu_io.test_0...OK\n9/35 ppu.ppu.test_0...OK\n10/35 memory.dma.test_0...OK\n11/35 apu.apu.test_0...OK\n12/35 apu.spc700.test_0...OK\n13/35 apu.dsp.test_0...OK\n14/35 candidate_timing.test.candidate timing: nonlocal RTL collapses only its verified ancestor and accounts every step...OK\n15/35 candidate_timing.test.candidate timing: nonlocal RTL can verify root across multiple discarded descendants...OK\n16/35 candidate_timing.test.candidate timing: nonlocal RTL wrong PC or caller SP preserves failed frame evidence...OK\n17/35 candidate_timing.test.candidate timing: nonlocal RTL unknown or ambiguous entry SP fails before execution...OK\n18/35 candidate_timing.test.candidate timing: nonlocal RTL never crosses NMI or IRQ frames...OK\n19/35 candidate_timing.test.candidate timing: nonlocal RTL inside a handler stays suspended until exact RTI...OK\n20/35 candidate_timing.test.candidate timing: RTS and RTI cannot use nonlocal frame selection...OK\n21/35 candidate_timing.test.candidate timing: strict JSL root, JSR and JSL descendants, RTL inclusion...OK\n22/35 candidate_timing.test.candidate timing: nested NMI IRQ and handler callees suspend through matching RTI...OK\n23/35 candidate_timing.test.candidate timing: interrupt between caller and first entry opcode preserves arming...OK\n24/35 candidate_timing.test.candidate timing: initial outer interrupt does not suppress validated candidate...OK\n25/35 candidate_timing.test.candidate timing: unknown prefix and unarmed entry never claim call coverage...OK\n26/35 candidate_timing.test.candidate timing: wrong root call opcode target and stack fail without arming...OK\n27/35 candidate_timing.test.candidate timing: return kind PC and stack mismatches never invent completion...OK\n28/35 candidate_timing.test.candidate timing: descendant RTS cannot close root and interrupt RTI is exact...OK\n29/35 candidate_timing.test.candidate timing: recursion reentry and external context changes fail closed...OK\n30/35 candidate_timing.test.candidate timing: unsupported opcode and idle states are never accelerated...OK\n31/35 candidate_timing.test.candidate timing: fixed frame capacity and record capacity fail without overwrite...OK\n32/35 candidate_timing.test.candidate timing: capture end leaves armed active and nested interrupt records partial...OK\n33/35 candidate_timing.test.candidate timing: CPU DMA interrupt and unobserved gaps reconcile separately...OK\n34/35 candidate_timing.test.candidate timing: divisor one observes identical boundaries and control flow...OK\n35/35 ppu.line_render.test_0...OK\nAll 35 tests passed.\n"
+  },
+  "tests": "module21/21 andConsole35/35; overlapping declarations not56unique tests",
+  "conditional_two_region_budget": {
+    "scope": "one matched A1 update; separate baseline captures, not joint replay",
+    "previous_OAM_comparison_sha256": "987c53f4e52cc5e83941a46c0bbf8b334357adab76ef15941a881febbd6049b6",
+    "absolute_start_end_frame_deadline_hash_and_deltas_equal": true,
+    "cumulative_CPU_counter_offset_new_minus_old": 306850,
+    "cumulative_counters_not_combined": true,
+    "wide_record": {
+      "call_index": 1,
+      "caller_pc": 33438,
+      "entry_pc": 34702,
+      "return_pc": 33442,
+      "caller_sp": 7666,
+      "entry_sp": 7663,
+      "requested_divisor": 1,
+      "arm_clock": 2294992104,
+      "begin_clock": 2294992104,
+      "end_clock": 2295392558,
+      "observed_through_clock": 2295392558,
+      "candidate_cpu_master_cycles": 399526,
+      "interrupt_cpu_master_cycles": 928,
+      "candidate_dma_master_cycles": 0,
+      "interrupt_dma_master_cycles": 0,
+      "unattributed_master_cycles": 0,
+      "candidate_steps": 13995,
+      "interrupt_steps": 32,
+      "descendant_calls": 368,
+      "interrupt_dispatches": 1,
+      "matched_interrupt_returns": 1,
+      "peak_depth": 7,
+      "complete": true,
+      "partial_reason": null,
+      "failure": null,
+      "phase_at_end": "idle",
+      "depth_at_end": 0,
+      "interrupt_depth_at_end": 0
+    },
+    "OAM_record": {
+      "arm_clock": 2295392620,
+      "begin_clock": 2295392620,
+      "call_index": 1,
+      "caller_pc": 33442,
+      "caller_sp": 7666,
+      "candidate_cpu_master_cycles": 225800,
+      "candidate_dma_master_cycles": 0,
+      "candidate_steps": 7996,
+      "complete": true,
+      "depth_at_end": 0,
+      "descendant_calls": 2,
+      "end_clock": 2295618420,
+      "entry_pc": 36593,
+      "entry_sp": 7663,
+      "failure": null,
+      "interrupt_cpu_master_cycles": 0,
+      "interrupt_depth_at_end": 0,
+      "interrupt_dispatches": 0,
+      "interrupt_dma_master_cycles": 0,
+      "interrupt_steps": 0,
+      "matched_interrupt_returns": 0,
+      "observed_through_clock": 2295618420,
+      "partial_reason": null,
+      "peak_depth": 2,
+      "phase_at_end": "idle",
+      "requested_divisor": 1,
+      "return_pc": 33446,
+      "unattributed_master_cycles": 0
+    },
+    "intervals_disjoint_within_same_job": true,
+    "selected_cpu_master_cycles": 625326,
+    "retained_A1_elapsed_master_cycles": 5852,
+    "observed_A1_elapsed_master_cycles": 631178,
+    "available_duration_master_cycles": 332202,
+    "assumed_effective_speed": 2,
+    "conditional_elapsed_zero_added_cost": 318515,
+    "maximum_serial_added_cost_at_frozen_A1_start": 13687,
+    "joint_intervention_executed": false,
+    "actual_SA1_costs_verified": false,
+    "warning": "Do not reuse576/544OAM-onlycopy assumptions for this broadgroup; its data set is unknown.",
+    "epoch_offset_origin": {
+      "new_skip_frames": 0,
+      "old_skip_frames": 1,
+      "new_first_partial_CPU_cycles": 306850,
+      "first_partial_GDMA_HDMA": 0,
+      "origin": "new capture includes the initial partial interval omitted/reset by old skip1 epoch",
+      "new_sample_start_master_clock": 2294659996,
+      "old_sample_start_master_clock": 2294966846,
+      "both_initial_machine_master_clock": 2294659996
+    }
+  },
+  "validation_note": "Full cumulative snapshots differ because new skip0 includes an initial partial306850CPUcycle interval and oldskip1 resets it. Absolute start/end/frame/deadline/hash andinterval deltas match; onlyinterval-ownedCPUcounts are combined, never cumulativecounts.",
+  "limitations": [
+    "One complete matched update has544-byte WRAM OAM equality, not PPU/pixels/fullgame/allupdates.",
+    "Initial unknown prefix and final partial candidate remain explicit; partials excluded from pairedjob and groupbudget.",
+    "Controller runs through frame tail; do not sum it with VBlank sample totals.",
+    "No new direct B2interrupt/guard trace; configureddeadline and aggregate ownership only.",
+    "ReleaseFast build hit90s cap and was not used; Debug succeeded5.327s. Future bounded builds defaultDebug.",
+    "Staticcollector revision labels are older; this manifest pins actualsource andbinary.",
+    "The conditional budget freezes A1 starts, retained work andinterrupts; a real schedulemaydiffer.",
+    "SA1placement,I/O,handshake,bus costs and broad input/output semantics remainunknown."
+  ],
+  "sa1_potential": "unknown",
+  "run_commands": [
+    {
+      "name": "A1-six",
+      "record_origin": "Reconstructed after execution from exact visible tool-call arguments; no claim of a pre-run argv sidecar.",
+      "argv_with_documented_private_path_placeholders": [
+        "<HEADLESS_DEBUG_CBF24C8>",
+        "<GRADIUS_JP_ROM>",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "6",
+        "--skip",
+        "0",
+        "--movie",
+        "<SAME_ANCHOR_SHORT6_MOVIE>",
+        "--work-probe",
+        "<INITIAL_PREFIX_PROBE>",
+        "--experimental-anchored-cpu-speed",
+        "1",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--experimental-candidate-window",
+        "recipes/gradius3-jp-update-clock-window.json",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "stdout_and_stderr": "same sh invocation redirected separately to report JSON and watch file",
+      "wrapper": "timeout90s/killafter5s nice+10 tasksetCPU0 prlimitAS2147483648",
+      "watch_value_min_argument_supplied": false,
+      "watch_from_argument_supplied": false,
+      "source_defaults": {
+        "watch_value_min": 0,
+        "watch_from": 0
+      },
+      "raw_files_unchanged": true
+    },
+    {
+      "name": "A1-three",
+      "record_origin": "Reconstructed after execution from exact visible tool-call arguments; no claim of a pre-run argv sidecar.",
+      "argv_with_documented_private_path_placeholders": [
+        "<HEADLESS_DEBUG_CBF24C8>",
+        "<GRADIUS_JP_ROM>",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "3",
+        "--skip",
+        "0",
+        "--movie",
+        "<SAME_ANCHOR_SHORT3_MOVIE>",
+        "--work-probe",
+        "<INITIAL_PREFIX_PROBE>",
+        "--experimental-anchored-cpu-speed",
+        "1",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--experimental-candidate-window",
+        "recipes/gradius3-jp-update-clock-window.json",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "stdout_and_stderr": "same sh invocation redirected separately to report JSON and watch file",
+      "wrapper": "timeout90s/killafter5s nice+10 tasksetCPU0 prlimitAS2147483648",
+      "watch_value_min_argument_supplied": false,
+      "watch_from_argument_supplied": false,
+      "source_defaults": {
+        "watch_value_min": 0,
+        "watch_from": 0
+      },
+      "raw_files_unchanged": true
+    },
+    {
+      "name": "B2-three",
+      "record_origin": "Reconstructed after execution from exact visible tool-call arguments; no claim of a pre-run argv sidecar.",
+      "argv_with_documented_private_path_placeholders": [
+        "<HEADLESS_DEBUG_CBF24C8>",
+        "<GRADIUS_JP_ROM>",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "3",
+        "--skip",
+        "0",
+        "--movie",
+        "<SAME_ANCHOR_SHORT3_MOVIE>",
+        "--work-probe",
+        "<INITIAL_PREFIX_PROBE>",
+        "--experimental-anchored-cpu-speed",
+        "2",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--experimental-candidate-window",
+        "recipes/gradius3-jp-update-clock-window.json",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "stdout_and_stderr": "same sh invocation redirected separately to report JSON and watch file",
+      "wrapper": "timeout90s/killafter5s nice+10 tasksetCPU0 prlimitAS2147483648",
+      "watch_value_min_argument_supplied": false,
+      "watch_from_argument_supplied": false,
+      "source_defaults": {
+        "watch_value_min": 0,
+        "watch_from": 0
+      },
+      "raw_files_unchanged": true
+    },
+    {
+      "name": "A1-repeat-three",
+      "record_origin": "Reconstructed after execution from exact visible tool-call arguments; no claim of a pre-run argv sidecar.",
+      "argv_with_documented_private_path_placeholders": [
+        "<HEADLESS_DEBUG_CBF24C8>",
+        "<GRADIUS_JP_ROM>",
+        "--bottleneck-report",
+        "--json",
+        "--frames",
+        "3",
+        "--skip",
+        "0",
+        "--movie",
+        "<SAME_ANCHOR_SHORT3_MOVIE>",
+        "--work-probe",
+        "<INITIAL_PREFIX_PROBE>",
+        "--experimental-anchored-cpu-speed",
+        "1",
+        "--experimental-anchor-state-sha256",
+        "6c7f7844db90268c5b2cc22804aa348460bd3d26232b0666fa77e0e35987383d",
+        "--experimental-candidate-window",
+        "recipes/gradius3-jp-update-clock-window.json",
+        "--watch",
+        "2180-3e1f"
+      ],
+      "stdout_and_stderr": "same sh invocation redirected separately to report JSON and watch file",
+      "wrapper": "timeout90s/killafter5s nice+10 tasksetCPU0 prlimitAS2147483648",
+      "watch_value_min_argument_supplied": false,
+      "watch_from_argument_supplied": false,
+      "source_defaults": {
+        "watch_value_min": 0,
+        "watch_from": 0
+      },
+      "raw_files_unchanged": true
+    }
+  ]
+}
