@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "all_recorded_wram_reads_match_anchor_plus_cpu_writes": true,
+  "full_trace_steps": 71823,
+  "full_trace_cpu_events": 80721,
+  "wram_read_events": {
+    "data": 37916,
+    "stack": 9694
+  },
+  "wram_write_events": {
+    "data": 20078,
+    "stack": 9701
+  },
+  "wram_unique_read_bytes": 2275,
+  "wram_unique_written_bytes": 1494,
+  "instruction_fetch_excluded": true,
+  "hdma_enabled_observed": false,
+  "nonzero_hdma_enable_writes": 0,
+  "cpu_wram_port_2180_accesses": 0,
+  "all_gdma_forward_a_to_ppu": true,
+  "gdma_transfers": 17,
+  "gdma_bytes": 5364,
+  "gdma_audit": [
+    {
+      "index": 0,
+      "step": 10289,
+      "channel": 0,
+      "control": 0,
+      "source": "7e3c00",
+      "bytes": 544,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2104": 544
+      }
+    },
+    {
+      "index": 1,
+      "step": 10289,
+      "channel": 1,
+      "control": 0,
+      "source": "7e2200",
+      "bytes": 512,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2122": 512
+      }
+    },
+    {
+      "index": 2,
+      "step": 10318,
+      "channel": 0,
+      "control": 1,
+      "source": "7f2100",
+      "bytes": 128,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 64,
+        "2119": 64
+      }
+    },
+    {
+      "index": 3,
+      "step": 10348,
+      "channel": 0,
+      "control": 1,
+      "source": "7f2300",
+      "bytes": 128,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 64,
+        "2119": 64
+      }
+    },
+    {
+      "index": 4,
+      "step": 10378,
+      "channel": 0,
+      "control": 1,
+      "source": "7f3500",
+      "bytes": 128,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 64,
+        "2119": 64
+      }
+    },
+    {
+      "index": 5,
+      "step": 10408,
+      "channel": 0,
+      "control": 1,
+      "source": "7f3580",
+      "bytes": 128,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 64,
+        "2119": 64
+      }
+    },
+    {
+      "index": 6,
+      "step": 34784,
+      "channel": 0,
+      "control": 0,
+      "source": "7e3c00",
+      "bytes": 544,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2104": 544
+      }
+    },
+    {
+      "index": 7,
+      "step": 34784,
+      "channel": 1,
+      "control": 0,
+      "source": "7e2200",
+      "bytes": 512,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2122": 512
+      }
+    },
+    {
+      "index": 8,
+      "step": 34813,
+      "channel": 0,
+      "control": 1,
+      "source": "7e2c00",
+      "bytes": 56,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 28,
+        "2119": 28
+      }
+    },
+    {
+      "index": 9,
+      "step": 58441,
+      "channel": 0,
+      "control": 0,
+      "source": "7e3c00",
+      "bytes": 544,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2104": 544
+      }
+    },
+    {
+      "index": 10,
+      "step": 58441,
+      "channel": 1,
+      "control": 0,
+      "source": "7e2200",
+      "bytes": 512,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2122": 512
+      }
+    },
+    {
+      "index": 11,
+      "step": 58470,
+      "channel": 0,
+      "control": 1,
+      "source": "7e2c00",
+      "bytes": 60,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 30,
+        "2119": 30
+      }
+    },
+    {
+      "index": 12,
+      "step": 58500,
+      "channel": 0,
+      "control": 1,
+      "source": "7f2100",
+      "bytes": 128,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 64,
+        "2119": 64
+      }
+    },
+    {
+      "index": 13,
+      "step": 58530,
+      "channel": 0,
+      "control": 1,
+      "source": "7f2300",
+      "bytes": 128,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 64,
+        "2119": 64
+      }
+    },
+    {
+      "index": 14,
+      "step": 58560,
+      "channel": 0,
+      "control": 1,
+      "source": "7f3600",
+      "bytes": 128,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 64,
+        "2119": 64
+      }
+    },
+    {
+      "index": 15,
+      "step": 58590,
+      "channel": 0,
+      "control": 1,
+      "source": "7f3680",
+      "bytes": 128,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 64,
+        "2119": 64
+      }
+    },
+    {
+      "index": 16,
+      "step": 58620,
+      "channel": 0,
+      "control": 1,
+      "source": "7f7200",
+      "bytes": 1056,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 528,
+        "2119": 528
+      }
+    }
+  ],
+  "gdma_wram_port_2180_accesses": 0,
+  "source_sha256": {
+    "trace": "a34cee52c2fe62260311541df7a31a666145921b8d32fdb318ef6265133cff00",
+    "anchor_dump": "ea67b612b03f5ba4b8b0c0f0b26afdbab8797782ed456f1551934262ec3b4781",
+    "anchor_wram_first_131072_bytes": "746e5bffe0b38fa36c840e133f8b0fcd5bba57ee33aee1d0bf59a5b7feae796a",
+    "patch_plan": "6ee94418192fa184f92e6bde119fe26716606f94ee625d7f7319cc5ccde5d903",
+    "anchor_dump_log": "807fbda4150dafbaa9cbb677339895fde616838b4b3545052a61b75cc12e17b8"
+  },
+  "checkpoints": {
+    "first-wide-entry": {
+      "step": 10520,
+      "clock": 2294992104,
+      "wram_bytes": 131072,
+      "wram_sha256": "d78bd8e9109bb1f49a4bb64cc033b5f7e919f31a9c7923bcd5510266d206d5d7"
+    },
+    "after-oam-return": {
+      "step": 32544,
+      "clock": 2295618420,
+      "wram_bytes": 131072,
+      "wram_sha256": "faad7c949e1b917ebb84b9b9d6061570f344a3a81b44af2a6f74b340e540bcc6"
+    },
+    "before-accepted-nmi": {
+      "step": 34589,
+      "clock": 2295681624,
+      "wram_bytes": 131072,
+      "wram_sha256": "5efa42042a9bc16af61d3136d3259dd6adbf45c6e0b84a734d1a6663f634da7a"
+    }
+  },
+  "continuation": {
+    "start_step": 32544,
+    "end_step_exclusive": 34925,
+    "original_busy_clear_step": 32721,
+    "original_first_rti_step": 32729,
+    "return_to_main_step": 32730,
+    "accepted_nmi_dispatch_step": 34589,
+    "next_wide_caller_step": 34924,
+    "next_wide_entry_step": 34925,
+    "relocation_sites": 83,
+    "math_patched_sites": 2,
+    "patched_pc_overlap_count": 0,
+    "sections": [
+      {
+        "name": "post_oam_through_busy_clear",
+        "start_step": 32544,
+        "end_step_exclusive": 32722,
+        "start_clock": 2295618420,
+        "end_clock": 2295623220,
+        "cpu_master_cycles": 4800,
+        "dma_master_cycles": 0,
+        "opcode_count": 178,
+        "cpu_data_stack_events": 160
+      },
+      {
+        "name": "restore_and_rti",
+        "start_step": 32722,
+        "end_step_exclusive": 32730,
+        "start_clock": 2295623220,
+        "end_clock": 2295623488,
+        "cpu_master_cycles": 268,
+        "dma_master_cycles": 0,
+        "opcode_count": 8,
+        "cpu_data_stack_events": 13
+      },
+      {
+        "name": "main_until_accepted_nmi",
+        "start_step": 32730,
+        "end_step_exclusive": 34589,
+        "start_clock": 2295623488,
+        "end_clock": 2295681624,
+        "cpu_master_cycles": 58136,
+        "dma_master_cycles": 0,
+        "opcode_count": 1859,
+        "cpu_data_stack_events": 2366
+      },
+      {
+        "name": "accepted_nmi_dispatch",
+        "start_step": 34589,
+        "end_step_exclusive": 34590,
+        "start_clock": 2295681624,
+        "end_clock": 2295681684,
+        "cpu_master_cycles": 60,
+        "dma_master_cycles": 0,
+        "opcode_count": 0,
+        "cpu_data_stack_events": 6
+      },
+      {
+        "name": "accepted_nmi_prelude_until_next_wide_call",
+        "start_step": 34590,
+        "end_step_exclusive": 34924,
+        "start_clock": 2295681684,
+        "end_clock": 2295700500,
+        "cpu_master_cycles": 9880,
+        "dma_master_cycles": 8936,
+        "opcode_count": 334,
+        "cpu_data_stack_events": 331
+      },
+      {
+        "name": "next_wide_caller_jsl",
+        "start_step": 34924,
+        "end_step_exclusive": 34925,
+        "start_clock": 2295700500,
+        "end_clock": 2295700562,
+        "cpu_master_cycles": 62,
+        "dma_master_cycles": 0,
+        "opcode_count": 1,
+        "cpu_data_stack_events": 3
+      }
+    ]
+  },
+  "mmio_read_counts": {
+    "4210": 1,
+    "4212": 1,
+    "4218": 1,
+    "4219": 1,
+    "421a": 1,
+    "421b": 1,
+    "421c": 1,
+    "421d": 1,
+    "421e": 1,
+    "421f": 1
+  },
+  "accepted_nmi_gdma_payloads": [
+    {
+      "index": 6,
+      "step": 34784,
+      "channel": 0,
+      "control": 0,
+      "source": "7e3c00",
+      "bytes": 544,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2104": 544
+      },
+      "after_event_count": 38324,
+      "payload_sha256": "4b0db3f8f490cf7907de6e1a40fbc29df98f6e15288dcbe53809ddd9930f47ae",
+      "source_wram_offsets": [
+        15360,
+        15903
+      ],
+      "wram_at_trigger_sha256": "86b39230c55e82d024ab0d914cb87a27337f6f3e487dc052eb5ac2164e6a035a",
+      "payload_last_writer_phase_byte_counts": {
+        "wide_and_oam": 544
+      }
+    },
+    {
+      "index": 7,
+      "step": 34784,
+      "channel": 1,
+      "control": 0,
+      "source": "7e2200",
+      "bytes": 512,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2122": 512
+      },
+      "after_event_count": 38324,
+      "payload_sha256": "7b5b3a7114861b59f6a08f22c0795346131506fb0669ba28c3d7611c3f436964",
+      "source_wram_offsets": [
+        8704,
+        9215
+      ],
+      "wram_at_trigger_sha256": "86b39230c55e82d024ab0d914cb87a27337f6f3e487dc052eb5ac2164e6a035a",
+      "payload_last_writer_phase_byte_counts": {
+        "anchor": 504,
+        "wide_and_oam": 8
+      }
+    },
+    {
+      "index": 8,
+      "step": 34813,
+      "channel": 0,
+      "control": 1,
+      "source": "7e2c00",
+      "bytes": 56,
+      "all_source_in_wram": true,
+      "ppu_target_counts": {
+        "2118": 28,
+        "2119": 28
+      },
+      "after_event_count": 38354,
+      "payload_sha256": "ae5b2172dfb0ce905d5e3bc644701b547b7c56932a35081d1c879dcd407f566a",
+      "source_wram_offsets": [
+        11264,
+        11319
+      ],
+      "wram_at_trigger_sha256": "1ecebe39075c6be209ccb34e1700af959a62b973b8ded96ee0aa27235649fb3e",
+      "payload_last_writer_phase_byte_counts": {
+        "wide_and_oam": 56
+      }
+    }
+  ],
+  "private_contract_sha256": "394567e865d1b63731a9ee05f9ab3e4297016552de1e6d9944f4c27e81f93f82",
+  "raw_bytes_or_rom_published": false,
+  "limitations": [
+    "Observed data/stack read consistency, not independent CPU replay.",
+    "Instruction and operand fetches are absent from the trace.",
+    "CPU MMIO read byte values are captured privately; restoring a complete peripheral state is not inferred.",
+    "Movie input values are supplied by the parent; no second movie decode in this analysis.",
+    "No emulator execution or timing-equivalence claim."
+  ],
+  "extraction_script_sha256": "4c93c1aabc723ddc1134eaeb4ac7bc9d4db74b45d9651523d2455e290ffe2092",
+  "anchor_dump_clock_and_all_nine_logged_register_fields_match_trace": true
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case": "job1-wide",
+  "mode": "sa1",
+  "source_trace_cpu_mc": 399526,
+  "measured_partition_mc": 132300,
+  "logical_output_and_ABI_match": true,
+  "original_path_matches_after_own_math_shim_filter": true,
+  "A_off_A_pass": false,
+  "input_bytes": 1100,
+  "output_written_bytes": 541,
+  "layout": {
+    "mode": "sa1",
+    "entry_pc": 34702,
+    "return_pc": 1081915,
+    "changed_operand_bytes": 83,
+    "adapter_bytes": 27,
+    "adapter_wait_SA1_cycles": 6,
+    "private_stack_top": 495
+  },
+  "runs": [
+    {
+      "variant": "on1",
+      "measured_partition_mc": 132300,
+      "events": [
+        [
+          1,
+          796
+        ],
+        [
+          2,
+          133442
+        ],
+        [
+          255,
+          133488
+        ]
+      ],
+      "full_memory_sha256": "ddac50ff85f30e412c7a621936b1cae783004b4aec0ca45336fc3279ae44eccb",
+      "full_state_sha256": "07106a1a9799481b4937ef7bcb7f5b3c2fe3aebad862f1ae2f444b96070db41f",
+      "private_report_sha256": "e2b20ddc52f70696d72672501bc6326b0272491af88f7995576c9f3cee22438c",
+      "resources": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/partition-probe",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-sa1-first.sfc",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-sa1-first.input",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-sa1-first-on1.bin",
+          "sa1"
+        ],
+        "executable_sha256": "7ff031dcaa1b51409bf64f1294c78718cb9954b5a66699ee89ce1a4f116bf083",
+        "wall_seconds": 1.4518176000001404,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149088,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      }
+    }
+  ],
+  "scope": "isolated sampled partition; no game pacing, interrupt coexistence, or handoff costs included",
+  "full_nonstack_final_memory_guards": true,
+  "guard_exclusions": {
+    "IRAM": [
+      [
+        469,
+        496
+      ]
+    ],
+    "SCPU_WRAM": []
+  },
+  "post_measurement_metadata_clarification": {
+    "original_aggregate_sha256": "5863570d5a9c2ff26947fbf09099739041f2d414806cc2ef3055152f4394ed2b",
+    "reason": "Rename misleading full-memory label and explicitly list stack exclusions; saved artifacts reverified without emulator execution. No measured number or private artifact hash changed."
+  }
+}

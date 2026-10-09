@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/boundary/source/boundary-probe",
+    "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/boundary/private/final-busy-negative.sfc",
+    "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+    "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/boundary/contract/private/first-wide-entry-wram.bin",
+    "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/boundary/private/final-busy-negative-on1.bin",
+    "combined"
+  ],
+  "executable_sha256": "a3a950ef35c63fe90d2f8e80dd7381cf76b41beb0545e885d9a3c131ae671047",
+  "wall_seconds": 2.1129701640002168,
+  "returncode": 6,
+  "timed_out": false,
+  "max_rss_kib": 151468,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "root": "boundary",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "29adb4555a5bf44829e8c21b63b73519afa58134375657eb763734096e6ba9b5",
+      "bytes": 5062
+    },
+    {
+      "path": "make_boundary_fixture.py",
+      "sha256": "9d2244acbd1f76bf8edecc96f5ef4536cfddccdf098610db03f45b36f6ceedb4",
+      "bytes": 2143
+    },
+    {
+      "path": "check_boundary.py",
+      "sha256": "9fe9dce84ec8f025164190b54a356e8cfd268cad7d9d99cb7b1f70a421e27b75",
+      "bytes": 6435
+    },
+    {
+      "path": "build.py",
+      "sha256": "c6b3d3e051e5a5d2858a6a823e549339fd9801399557c3f83957c79d51bac897",
+      "bytes": 1141
+    },
+    {
+      "path": "source/boundary-harness.cpp",
+      "sha256": "cc6bdb8dfe357615e707e4cd454d175c96166bb7c22ff0d09bc8b0776fa5b1e6",
+      "bytes": 9893
+    },
+    {
+      "path": "source/passive-boundary-dma.patch",
+      "sha256": "f6934d985bfdf82596752662bbf51320d9adc50dc03b862718f00632a5538da2",
+      "bytes": 1034
+    },
+    {
+      "path": "evidence/final-verified.json",
+      "sha256": "65f015d9160f17c6d88ba91405f3ec50e5cd9142f25a0da23f2078561aee848d",
+      "bytes": 14864
+    },
+    {
+      "path": "evidence/final-busy-negative.json",
+      "sha256": "accff7c0e898e7388fe3f187c115a0a4ef5ba492baa90558269abf5624cdd2ca",
+      "bytes": 13517
+    },
+    {
+      "path": "resources/compile-cpu-first.json",
+      "sha256": "d19874ab39d6789153ca24c88627c7635a3d4df8fc7168efebb209d9049580ad",
+      "bytes": 1032
+    },
+    {
+      "path": "resources/compile-phase.json",
+      "sha256": "16dd96baf0fa9ebdfd9481dede318f49a20ba892a6ebd7a9194c73ffacea4efa",
+      "bytes": 1035
+    },
+    {
+      "path": "resources/link-phase.json",
+      "sha256": "db4ba7675d1334b64561512b914108cfa38ff6853b4563191066d7aeab52eb28",
+      "bytes": 2918
+    },
+    {
+      "path": "resources/final-verified-on1.json",
+      "sha256": "7eceb86712d2a96e207680231d92b2203a49df42c1290259e7e1cb9ee12a717c",
+      "bytes": 896
+    },
+    {
+      "path": "resources/final-verified-off.json",
+      "sha256": "f7de0a5a6b408e0cdc0334dc37358fe7e51be154388ec3ad02ad91af3ceb3a83",
+      "bytes": 915
+    },
+    {
+      "path": "resources/final-verified-on2.json",
+      "sha256": "967b8471448371b615c35af547d6e0ddf8f60d1ba9e1254bba90d93a765c8f81",
+      "bytes": 896
+    },
+    {
+      "path": "resources/final-busy-negative-on1.json",
+      "sha256": "6030007209b83ac0be116eae80973d8d9aa6348b3e1a0aa038c7c3246613abd5",
+      "bytes": 906
+    },
+    {
+      "path": "contract/README.md",
+      "sha256": "ad600597159b5feb045ea333668db1909afc4e8b8b0e2b528041c124bdb6f4de",
+      "bytes": 3679
+    },
+    {
+      "path": "contract/extract_boundary_contract.py",
+      "sha256": "4c93c1aabc723ddc1134eaeb4ac7bc9d4db74b45d9651523d2455e290ffe2092",
+      "bytes": 13034
+    },
+    {
+      "path": "contract/verify_boundary_contract.py",
+      "sha256": "b1e4102a86a63fef19f4b464fc6b0a6f2ec793212b24882e410b5e260bd5102d",
+      "bytes": 2201
+    },
+    {
+      "path": "contract/evidence/boundary-contract-summary.json",
+      "sha256": "d48b22bca6947c6c6a874bcb8757d98f6630e16f4dfea8fc42dcafdf3996cdc2",
+      "bytes": 11047
+    },
+    {
+      "path": "contract/evidence/verification-summary.json",
+      "sha256": "d07d49ab4d3284396da60ffed9c4d592fe4e0f5ef608be83dde35c67091e5319",
+      "bytes": 419
+    },
+    {
+      "path": "contract/resources/extract-v3.json",
+      "sha256": "306b4fc46407d01513f3eb82a521f31b8bae632f955bbadfb95001abc7f7f1e0",
+      "bytes": 467
+    }
+  ],
+  "exclude": "All other files, especially private/, upstream/, resources/*.log and compiled objects/executable."
+}

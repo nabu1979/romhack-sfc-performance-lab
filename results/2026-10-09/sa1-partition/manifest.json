@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "checkpoint": "actual sampled Gradius III SA1 partition, retained state, and controlled NMI consumer",
+  "base_repository_commit": "e61e21b5dd44c0bafdb517933d61298cc04455c3",
+  "bsnes_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "source_license": "GPL-3.0-only; preserve existing upstream copyright/license",
+  "manifest_scope": "This allowlisted checkpoint only; manifest excludes itself. Existing untouched repository files retain their own provenance.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5177,
+      "sha256": "8717ec1eaac3406cb66a6ba2f8670a69b06c19942505fb42bb59f37d7e2a7a7e"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 5214,
+      "sha256": "6901bfaae09730db543561bdb46653313831963c128755ee790c966645f3beb7"
+    },
+    {
+      "path": "docs/REPOSITORY_GUIDE.md",
+      "bytes": 14350,
+      "sha256": "2f77eabd96144b280462183c441739f284225f6c90008ea3d6b7cf49523ae1b6"
+    },
+    {
+      "path": "docs/SA1_PARTITION_2026-10-09.md",
+      "bytes": 13302,
+      "sha256": "fca51f167a7745788bd492430f7d038f5aa6ee4b801e3fa74b76113127a9dec5"
+    },
+    {
+      "path": "experiments/sa1-partition/README.md",
+      "bytes": 8343,
+      "sha256": "4504e542793531ae1138ca86e82156781ca8fec71abab93a2d5e1e59ecbde0fe"
+    },
+    {
+      "path": "experiments/sa1-partition/address-audit/analyze_address_modes.py",
+      "bytes": 38862,
+      "sha256": "3fa444cd4db569cbc4a41baeb38aa00e0c09b22dd86ff5ddc14766af22473edd"
+    },
+    {
+      "path": "experiments/sa1-partition/address-audit/validate_address_audit.py",
+      "bytes": 4975,
+      "sha256": "0c73bb4c3f45d3046509d6bae204c0f743eeaaba85ce2be8c65ddb83204fdbb7"
+    },
+    {
+      "path": "experiments/sa1-partition/boundary/README.md",
+      "bytes": 5062,
+      "sha256": "29adb4555a5bf44829e8c21b63b73519afa58134375657eb763734096e6ba9b5"
+    },
+    {
+      "path": "experiments/sa1-partition/boundary/build.py",
+      "bytes": 1141,
+      "sha256": "c6b3d3e051e5a5d2858a6a823e549339fd9801399557c3f83957c79d51bac897"
+    },
+    {
+      "path": "experiments/sa1-partition/boundary/check_boundary.py",
+      "bytes": 6435,
+      "sha256": "9fe9dce84ec8f025164190b54a356e8cfd268cad7d9d99cb7b1f70a421e27b75"
+    },
+    {
+      "path": "experiments/sa1-partition/boundary/contract/README.md",
+      "bytes": 3679,
+      "sha256": "ad600597159b5feb045ea333668db1909afc4e8b8b0e2b528041c124bdb6f4de"
+    },
+    {
+      "path": "experiments/sa1-partition/boundary/contract/extract_boundary_contract.py",
+      "bytes": 13034,
+      "sha256": "4c93c1aabc723ddc1134eaeb4ac7bc9d4db74b45d9651523d2455e290ffe2092"
+    },
+    {
+      "path": "experiments/sa1-partition/boundary/contract/verify_boundary_contract.py",
+      "bytes": 2201,
+      "sha256": "b1e4102a86a63fef19f4b464fc6b0a6f2ec793212b24882e410b5e260bd5102d"
+    },
+    {
+      "path": "experiments/sa1-partition/boundary/make_boundary_fixture.py",
+      "bytes": 2143,
+      "sha256": "9d2244acbd1f76bf8edecc96f5ef4536cfddccdf098610db03f45b36f6ceedb4"
+    },
+    {
+      "path": "experiments/sa1-partition/boundary/source/boundary-harness.cpp",
+      "bytes": 9893,
+      "sha256": "cc6bdb8dfe357615e707e4cd454d175c96166bb7c22ff0d09bc8b0776fa5b1e6"
+    },
+    {
+      "path": "experiments/sa1-partition/boundary/source/passive-boundary-dma.patch",
+      "bytes": 1034,
+      "sha256": "f6934d985bfdf82596752662bbf51320d9adc50dc03b862718f00632a5538da2"
+    },
+    {
+      "path": "experiments/sa1-partition/build.py",
+      "bytes": 1122,
+      "sha256": "7c991e393cb37691d76a4c2b0cc4ab3bc2829dcf69a60255ab7d7dee59618653"
+    },
+    {
+      "path": "experiments/sa1-partition/check_combined.py",
+      "bytes": 5025,
+      "sha256": "455c9a3e48b94fcbeab77083ae561a910e9e28ad2c9882f894c9050540bdd949"
+    },
+    {
+      "path": "experiments/sa1-partition/check_combined_negative.py",
+      "bytes": 1751,
+      "sha256": "73c07fcd092c3e7a577b183419b4d3240a498854ed43a35713382081a2a35055"
+    },
+    {
+      "path": "experiments/sa1-partition/check_context_negative.py",
+      "bytes": 1561,
+      "sha256": "78b87ed2a066756454f28c6863b470e6499eb9c547c4f91fd1acd53fece45078"
+    },
+    {
+      "path": "experiments/sa1-partition/check_partition.py",
+      "bytes": 4555,
+      "sha256": "b14cbfb3a7d93e8be58b6b3a19637c2aeaab334269a0830c9568b0c76e6f9570"
+    },
+    {
+      "path": "experiments/sa1-partition/contracts/extract_contracts.py",
+      "bytes": 16513,
+      "sha256": "ff899290b226cd347981161477ff8decad03c2ad0346c57bff3a8f4b70878fbb"
+    },
+    {
+      "path": "experiments/sa1-partition/contracts/verify_contracts.py",
+      "bytes": 3872,
+      "sha256": "12983639b48f07afeda8b25305b8512df9fab1292c703448afe7b6fa3297c042"
+    },
+    {
+      "path": "experiments/sa1-partition/make_combined_fixture.py",
+      "bytes": 5909,
+      "sha256": "4654590546652699d57712935802e7d1200f4fbe12686f33d224048f986b2135"
+    },
+    {
+      "path": "experiments/sa1-partition/make_partition_fixture.py",
+      "bytes": 4428,
+      "sha256": "9be65091c517f4308f285ecda487e091caa34a1e2c43357f386b431350a62df4"
+    },
+    {
+      "path": "experiments/sa1-partition/resident-chain/README.md",
+      "bytes": 7785,
+      "sha256": "e76a0d01ff99839c8827c3ef17afe72b0f165bfde69de6c8d3fcd970f2dfd28a"
+    },
+    {
+      "path": "experiments/sa1-partition/resident-chain/build_resident.py",
+      "bytes": 988,
+      "sha256": "b4fe1ccde3908c0461e67e81fccfe40a1120beb82b8c965bd43e7100feec5882"
+    },
+    {
+      "path": "experiments/sa1-partition/resident-chain/check_resident.py",
+      "bytes": 13064,
+      "sha256": "18fbe63b98d9c3fce15900e76b425b4abb5c5875aae97956cb5c73fe3fc05fbc"
+    },
+    {
+      "path": "experiments/sa1-partition/resident-chain/make_resident_fixture.py",
+      "bytes": 6949,
+      "sha256": "d779e9f5b5f3b6eef3c0903e2a003a746155834af83df4b9a9e51ece7c826cca"
+    },
+    {
+      "path": "experiments/sa1-partition/resident-chain/source/resident-harness.cpp",
+      "bytes": 7381,
+      "sha256": "c1eb19a40c1ddf0e4c87a7c3fb5a72b948d232d18eba37e6a888b1414c9478ed"
+    },
+    {
+      "path": "experiments/sa1-partition/reuse/README.md",
+      "bytes": 4833,
+      "sha256": "fe368bb2eda7a34da69f13ad2abcea16e83a0debaa25053b7bfb25b099c7b24b"
+    },
+    {
+      "path": "experiments/sa1-partition/reuse/build_reuse.py",
+      "bytes": 982,
+      "sha256": "298b7f04e66cbc4a708b8b88117902c55434ec1a0548361c83d64bf85d783eb6"
+    },
+    {
+      "path": "experiments/sa1-partition/reuse/check_reuse.py",
+      "bytes": 6565,
+      "sha256": "d1e3b86b6bf5d9134d8b6abbd407e83917374f0d657cfed1cbf88a42611ec1b1"
+    },
+    {
+      "path": "experiments/sa1-partition/reuse/make_reuse_fixture.py",
+      "bytes": 5450,
+      "sha256": "d3a7222139bc5a599798a158e3d19431848911a092c1497a4fc646a2bdeeb844"
+    },
+    {
+      "path": "experiments/sa1-partition/reuse/source/reuse-harness.cpp",
+      "bytes": 6542,
+      "sha256": "b778ff986e31d6645042926d2dc27877a5d02d5a18ede454f97bbd65c9b247ee"
+    },
+    {
+      "path": "experiments/sa1-partition/run_bounded.py",
+      "bytes": 1622,
+      "sha256": "f95abfa21039333dfbf6343402a3ddcf26c67e54473e46f5dd50c4f2ffb52447"
+    },
+    {
+      "path": "experiments/sa1-partition/source/manifest.bml",
+      "bytes": 671,
+      "sha256": "015e97d3275bfe1ff5c6d71e587edd388fd62d759b525046b816d680e9422e10"
+    },
+    {
+      "path": "experiments/sa1-partition/source/partition-harness.cpp",
+      "bytes": 7938,
+      "sha256": "cad1b9e4bebf3555c41be60ef49188068ce9c7b5661369129301922102926f87"
+    },
+    {
+      "path": "experiments/sa1-partition/source/passive-partition-hooks.patch",
+      "bytes": 1558,
+      "sha256": "7918c838137d72a5a98e9278d1629cdcdbc7500d01d53b5313692d83c7c96aee"
+    },
+    {
+      "path": "experiments/sa1-partition/verify_published_evidence.py",
+      "bytes": 1925,
+      "sha256": "be2e55e1a7da9c516bb25636b5f0c92ffa43c19834a1956315442d12db6b03e5"
+    },
+    {
+      "path": "experiments/sa1-partition/verify_saved_isolated.py",
+      "bytes": 3086,
+      "sha256": "edf51fb6a7d5b831d977b142766951a3415f2ef7be76b98e4ab1ffdbdd75c889"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/address-audit/address-mode-census.json",
+      "bytes": 973802,
+      "sha256": "6ee94418192fa184f92e6bde119fe26716606f94ee625d7f7319cc5ccde5d903"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/address-audit/validation.json",
+      "bytes": 1349,
+      "sha256": "24dc0b24727e825ba256782d8f0b86e879cf80964024631c24db1d0e470722a1"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/assessment.json",
+      "bytes": 2131,
+      "sha256": "e0b9061923b2b859a5e8504edefd28458b3c2ed44a898315f581c2660f694556"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/contract/evidence/boundary-contract-summary.json",
+      "bytes": 11047,
+      "sha256": "d48b22bca6947c6c6a874bcb8757d98f6630e16f4dfea8fc42dcafdf3996cdc2"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/contract/evidence/verification-summary.json",
+      "bytes": 419,
+      "sha256": "d07d49ab4d3284396da60ffed9c4d592fe4e0f5ef608be83dde35c67091e5319"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/contract/resources/extract-v3.json",
+      "bytes": 467,
+      "sha256": "306b4fc46407d01513f3eb82a521f31b8bae632f955bbadfb95001abc7f7f1e0"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/evidence/final-busy-negative.json",
+      "bytes": 13517,
+      "sha256": "accff7c0e898e7388fe3f187c115a0a4ef5ba492baa90558269abf5624cdd2ca"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/evidence/final-verified.json",
+      "bytes": 14864,
+      "sha256": "65f015d9160f17c6d88ba91405f3ec50e5cd9142f25a0da23f2078561aee848d"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/publication-path-map.json",
+      "bytes": 5059,
+      "sha256": "52f0789497aa5b3b7a403a3a332f8ae2d4831e39417342ff69c83dd47b791b41"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/resources/compile-cpu-first.json",
+      "bytes": 1032,
+      "sha256": "d19874ab39d6789153ca24c88627c7635a3d4df8fc7168efebb209d9049580ad"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/resources/compile-phase.json",
+      "bytes": 1035,
+      "sha256": "16dd96baf0fa9ebdfd9481dede318f49a20ba892a6ebd7a9194c73ffacea4efa"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/resources/dump-anchor.json",
+      "bytes": 695,
+      "sha256": "a5227edace7d16c05565e047a570a80955f44e8350fbfbc76a206da8af25ac80"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/resources/final-busy-negative-on1.json",
+      "bytes": 906,
+      "sha256": "6030007209b83ac0be116eae80973d8d9aa6348b3e1a0aa038c7c3246613abd5"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/resources/final-verified-off.json",
+      "bytes": 915,
+      "sha256": "f7de0a5a6b408e0cdc0334dc37358fe7e51be154388ec3ad02ad91af3ceb3a83"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/resources/final-verified-on1.json",
+      "bytes": 896,
+      "sha256": "7eceb86712d2a96e207680231d92b2203a49df42c1290259e7e1cb9ee12a717c"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/resources/final-verified-on2.json",
+      "bytes": 896,
+      "sha256": "967b8471448371b615c35af547d6e0ddf8f60d1ba9e1254bba90d93a765c8f81"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/resources/link-phase.json",
+      "bytes": 2918,
+      "sha256": "db4ba7675d1334b64561512b914108cfa38ff6853b4563191066d7aeab52eb28"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/boundary/source-publication-allowlist.json",
+      "bytes": 3629,
+      "sha256": "4b4a5e10ea63e928b569e09855cea0b3c750c185ebf9872dc6b57a4264f8357b"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/combined-negative.json",
+      "bytes": 1373,
+      "sha256": "68f13f0e28c89d8c649a4b88eee716220c1a5adf19944aa5ff9b2806169f5957"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/context-negative.json",
+      "bytes": 1273,
+      "sha256": "76ff8bb9855bbe653ccd691d9bf90fcdd76f83ba130061bbc61220cd494eec1f"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/contracts/case-manifest.json",
+      "bytes": 7923,
+      "sha256": "e91b6678a9a279d15907b915da6787986cf3fab3762c78e29b84023b4fe468f2"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/contracts/validation.json",
+      "bytes": 1290,
+      "sha256": "54baa538b5ca55d14d80f504213ee574cf5fd00f100dee5cf5dde3985133faf8"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/independent-audit.json",
+      "bytes": 1307,
+      "sha256": "13da7e1f8cd0fd78a10f2771bd1f4f3c7e17cc221bcda4e6ce2cc15ced8ec9bb"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-combined-all-controls.json",
+      "bytes": 21496,
+      "sha256": "cad665cc81b218e123ef1b689e5608f5a2bc044513a2b57646f6a82968bf10de"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-combined-consumers-context-verified.json",
+      "bytes": 17822,
+      "sha256": "c75dc9310fd0732d617ce38a2eb234fabc0abdf4b4dc2570bebade917e531db2"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-combined-consumers-controls.json",
+      "bytes": 17487,
+      "sha256": "9aff5b51295772c64ced23140d6254537d2bf7fa566cfbabcfeba106271613ab"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-combined-first.json",
+      "bytes": 18439,
+      "sha256": "e1f83221f14d15e560f5e31a67a3e03bb07e34c2b084361a6d90589119545fdc"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-oam-sa1-controls.json",
+      "bytes": 5816,
+      "sha256": "52c508b16651f3bf02d928c304a9117f27cda42f16659d6880ac4c8cf361972f"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-oam-scpu-calibration.json",
+      "bytes": 5910,
+      "sha256": "b28dbe238dd74828d2926efe3153ec538bdaedde05c1db67c4402ee2b9ac8b08"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-oam-scpu-refresh.json",
+      "bytes": 2455,
+      "sha256": "daeda01b8faeabecd830bd55bf57ee6791102324fdcf1a378a29674a3e2ad5df"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-wide-sa1-controls.json",
+      "bytes": 5836,
+      "sha256": "23330cfc1d51613f9d1fb5e09565c4eb8c00781aebcf12ae6e48d3b4f150cd15"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-wide-sa1-first.json",
+      "bytes": 2697,
+      "sha256": "5227359253fb84093c791b6a694b0a583f602739843604f065b7b13c1cea9dda"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-wide-scpu-calibration.json",
+      "bytes": 5920,
+      "sha256": "861ff97bc8fd7b6e8fd8d180df9bd8ff3d0ab4719a9ef2b1ce165960c47fb027"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job1-wide-scpu-refresh.json",
+      "bytes": 2461,
+      "sha256": "341aa43e721a99b6e517aec722d9cd17be9bd2972598b5eda3de47b6d442baec"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job2-combined-all-controls.json",
+      "bytes": 25891,
+      "sha256": "7fa248e797fb41a547d4afc4805bffdf5c5850bba7130977f696323e7110e5e6"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job2-oam-sa1-controls.json",
+      "bytes": 5816,
+      "sha256": "327b30175bbb61440e0f2289c2703d8f8439e6ac038e0032086187849d082ee3"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job2-oam-scpu-calibration.json",
+      "bytes": 5910,
+      "sha256": "9065c059395c456547235d90a0654495d4f1c9d1b37951c042c51f4b659a0d8d"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job2-oam-scpu-refresh.json",
+      "bytes": 2455,
+      "sha256": "cf23e1f7b92bae54de3058597034a93638a5c229ac12068e14172ae9da868a0e"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job2-wide-sa1-controls.json",
+      "bytes": 5827,
+      "sha256": "579433d3e00b8bff034640808a0026e83cd8de70a7e9d5d6789fe749b3dc1dde"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job2-wide-scpu-calibration.json",
+      "bytes": 5921,
+      "sha256": "c5a2c7cf5ccea814e133180233b16c5aa91af0acf036a757ca17726373db3ac4"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/job2-wide-scpu-refresh.json",
+      "bytes": 2459,
+      "sha256": "dbf3613436f31a1eca544fbaa6a81d81bdfe8d0d112253901887816717d4d898"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/refresh-calibration.json",
+      "bytes": 814,
+      "sha256": "7f807ab61561e48132a82a1e10033e08b95b2d61cbc279d66bc04a63f9a87d5d"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/resident-chain/two-jobs-resident-controls.json",
+      "bytes": 33781,
+      "sha256": "9d09ec0459ef1dc6a14bcd6c8bac26b5f2ad243a4a0790d3d0d31cb4e1b65efa"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/resident-chain/two-jobs-resident-relocated.json",
+      "bytes": 34200,
+      "sha256": "43402016fcf91ab3cad6481eed91591e2fb0b2fe115b7a2e465ea19807c8fb6b"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/resource-summary.json",
+      "bytes": 50841,
+      "sha256": "584b043a7d06d66141d23371bd9216f016ea6ed3776acc72c2f28b9967027097"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/resources/public-payload-verification.json",
+      "bytes": 524,
+      "sha256": "a12c3d96896fd0b4cbc2b618cb436cc1cedad60ca21af81b25c03861f19c285f"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/resources/python-tests-partition-checkpoint.json",
+      "bytes": 487,
+      "sha256": "fd5dd712972ebdebfe492eb6073c5e35783aa74c3ffe329c542e243fd115de6a"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/resources/saved-isolated-verification.json",
+      "bytes": 443,
+      "sha256": "beaaadf50bd06a4a7853c98d812a089aa443dda69d8a4a94636ea0ff7d2ab1d7"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/reuse/reuse-summary.json",
+      "bytes": 1706,
+      "sha256": "059dd888c07c5c823f4715c3b3541d9ab18e046f2425a3d60e9283f4c92a7ecf"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/reuse/two-jobs-reuse-controls.json",
+      "bytes": 46251,
+      "sha256": "1012f2c731c784592cdef6c51e2987d79e14c38857d8838da63a2f5e0d77923f"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/reuse/two-jobs-reuse-first.json",
+      "bytes": 19349,
+      "sha256": "91ac0d28ac683e525bca60bdadc62ba725722e459bbd9ce90b2605ae18d4bace"
+    },
+    {
+      "path": "results/2026-10-09/sa1-partition/saved-isolated-revalidation.json",
+      "bytes": 6516,
+      "sha256": "f41e24fe733006027ed605f97afeccb0e4a4df357d410214647beaf15ee4867d"
+    }
+  ],
+  "publication_exclusions": [
+    "commercial ROM bytes",
+    "generated game ROMs",
+    "raw register/RAM/input values",
+    "savestates",
+    "input movies",
+    "raw execution logs",
+    "executables/object files",
+    "secrets"
+  ],
+  "validation": "Private saved-artifact replay guards plus observer A/off/A; 118 existing Python tests; source syntax and public hashes checked separately. See assessment for claim limits."
+}

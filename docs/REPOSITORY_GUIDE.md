@@ -81,3 +81,9 @@ raw traceには値が含まれるためrepoへ入れない。観測した二つ�
 ## Gradius III kernelの実装・校正
 
 現在の対象はGradius IIIまで（2026-10-09利用者指示）。[同じkernelの配置と費用](SA1_KERNEL_2026-10-09.md)、[再現手順](../experiments/sa1-kernel/README.md)、[集計](../results/2026-10-09/sa1-kernel/summary.json)で、210回のwrapped実行、8経路の同一bsnes S-CPU校正、翻訳caller契約の代表経路を区別する。全選択処理のSA-1時間ではない。
+
+## Gradius III combined partitionと判定の到達点
+
+[場面の原因・具体案・費用・結論](SA1_PARTITION_2026-10-09.md)、[再現手順](../experiments/sa1-partition/README.md)、[集計manifest](../results/2026-10-09/sa1-partition/manifest.json)を現在の入口とする。全選択処理の二つのSA-1実行、実転送とdynamic ABI、保持状態を使う二回目、元のtailと次のNMI/DMA消費を区別して保存する。先のkernel・合成transfer資料は、その時点の限定結果として残す。
+
+原ROM・入力値・state・raw trace・生成ROM・バイナリは含めない。観測on/off/on、失敗を検出するnegative control、実行上限、sample固有の所有権と時計差を明記する。現在の有限な完了範囲と残余は[ROADMAP](../ROADMAP.md)に整理した。他タイトルを追加で調査する計画はない。

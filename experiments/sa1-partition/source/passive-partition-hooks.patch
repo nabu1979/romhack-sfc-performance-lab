@@ -1,0 +1,40 @@
+--- a/bsnes/sfc/cpu/cpu.hpp
++++ b/bsnes/sfc/cpu/cpu.hpp
+@@ -5,6 +5,8 @@
+   inline auto synchronizing() const -> bool override { return scheduler.synchronizing(); }
+ 
+   static void (*researchInstruction)(CPU&, bool);
++  static uint64 researchRefreshCycles;
++  auto researchDMA(uint index) const -> uint8;
+   auto researchMasterCycles() const -> uint { return counter.cpu; }
+ 
+   //cpu.cpp
+--- a/bsnes/sfc/cpu/cpu.cpp
++++ b/bsnes/sfc/cpu/cpu.cpp
+@@ -32,6 +32,16 @@
+ }
+ 
+ void (*CPU::researchInstruction)(CPU&, bool) = nullptr;
++uint64 CPU::researchRefreshCycles = 0;
++auto CPU::researchDMA(uint index) const -> uint8 {
++ const auto& c=channels[0];
++ switch(index) {
++ case 0:return c.transferMode|(c.fixedTransfer<<3)|(c.reverseTransfer<<4)|(c.unused<<5)|(c.indirect<<6)|(c.direction<<7);
++ case 1:return c.targetAddress; case 2:return c.sourceAddress; case 3:return c.sourceAddress>>8;
++ case 4:return c.sourceBank; case 5:return c.transferSize; case 6:return c.transferSize>>8;
++ default:return 0;
++ }
++}
+ 
+ auto CPU::main() -> void {
+   if(r.wai) return instructionWait();
+--- a/bsnes/sfc/cpu/timing.cpp
++++ b/bsnes/sfc/cpu/timing.cpp
+@@ -50,6 +50,7 @@
+   }
+ 
+   if(!status.dramRefresh && hcounter() >= status.dramRefreshPosition) {
++    if(sa1.researchEnabled) researchRefreshCycles += 40;
+     //note: pattern should technically be 5-3, 5-3, 5-3, 5-3, 5-3 per logic analyzer
+     //result averages out the same as no coprocessor polls refresh() at > frequency()/2
+     status.dramRefresh = 1; step<6,0>(); status.dramRefresh = 2; step<2,0>(); aluEdge();

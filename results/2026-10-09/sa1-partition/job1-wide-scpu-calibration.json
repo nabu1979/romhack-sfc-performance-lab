@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "case": "job1-wide",
+  "mode": "scpu",
+  "source_trace_cpu_mc": 399526,
+  "measured_partition_mc": 411606,
+  "logical_output_and_ABI_match": true,
+  "original_path_matches_after_own_math_shim_filter": true,
+  "A_off_A_pass": true,
+  "input_bytes": 1100,
+  "output_written_bytes": 541,
+  "layout": {
+    "mode": "scpu",
+    "entry_pc": 34702,
+    "return_pc": 1081408,
+    "changed_operand_bytes": 0,
+    "adapter_bytes": 27,
+    "adapter_wait_SA1_cycles": 6,
+    "private_stack_top": 8191
+  },
+  "runs": [
+    {
+      "variant": "on1",
+      "measured_partition_mc": 411606,
+      "events": [
+        [
+          1,
+          612
+        ],
+        [
+          2,
+          412650
+        ],
+        [
+          255,
+          412704
+        ]
+      ],
+      "full_memory_sha256": "5c59a15558f225785d727df023dc4d2b916414b43941b877938b93de2236e15a",
+      "full_state_sha256": "ba5c73fc83a756821944e86d71981e05f0c5f98b4aa272a4d8bb5d8afe664d5c",
+      "private_report_sha256": "50d9c07a07b762d459cb91770d74b38dfd58b5ee9b8ad013900034c0585a96cb",
+      "resources": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/partition-probe",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-calibration.sfc",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-calibration.input",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-calibration-on1.bin",
+          "scpu"
+        ],
+        "executable_sha256": "7ff031dcaa1b51409bf64f1294c78718cb9954b5a66699ee89ce1a4f116bf083",
+        "wall_seconds": 1.135685014000046,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149308,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      }
+    },
+    {
+      "variant": "off",
+      "measured_partition_mc": 0,
+      "events": [
+        [
+          1,
+          612
+        ],
+        [
+          2,
+          412650
+        ],
+        [
+          255,
+          412704
+        ]
+      ],
+      "full_memory_sha256": "5c59a15558f225785d727df023dc4d2b916414b43941b877938b93de2236e15a",
+      "full_state_sha256": "ba5c73fc83a756821944e86d71981e05f0c5f98b4aa272a4d8bb5d8afe664d5c",
+      "private_report_sha256": "ca4fb4f122273c992bf972342c4a94fe134ebc62d971d4cbfdf32a4e3e263ca0",
+      "resources": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/partition-probe",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-calibration.sfc",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-calibration.input",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-calibration-off.bin",
+          "scpu",
+          "observer-off"
+        ],
+        "executable_sha256": "7ff031dcaa1b51409bf64f1294c78718cb9954b5a66699ee89ce1a4f116bf083",
+        "wall_seconds": 0.7335341350008093,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149104,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      }
+    },
+    {
+      "variant": "on2",
+      "measured_partition_mc": 411606,
+      "events": [
+        [
+          1,
+          612
+        ],
+        [
+          2,
+          412650
+        ],
+        [
+          255,
+          412704
+        ]
+      ],
+      "full_memory_sha256": "5c59a15558f225785d727df023dc4d2b916414b43941b877938b93de2236e15a",
+      "full_state_sha256": "ba5c73fc83a756821944e86d71981e05f0c5f98b4aa272a4d8bb5d8afe664d5c",
+      "private_report_sha256": "50d9c07a07b762d459cb91770d74b38dfd58b5ee9b8ad013900034c0585a96cb",
+      "resources": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/partition-probe",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-calibration.sfc",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-calibration.input",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-calibration-on2.bin",
+          "scpu"
+        ],
+        "executable_sha256": "7ff031dcaa1b51409bf64f1294c78718cb9954b5a66699ee89ce1a4f116bf083",
+        "wall_seconds": 0.8311249399994267,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149232,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      }
+    }
+  ],
+  "scope": "isolated sampled partition; no game pacing, interrupt coexistence, or handoff costs included",
+  "full_nonstack_final_memory_guards": true,
+  "guard_exclusions": {
+    "IRAM": [],
+    "SCPU_WRAM": [
+      [
+        509,
+        512
+      ],
+      [
+        8128,
+        8192
+      ]
+    ]
+  },
+  "post_measurement_metadata_clarification": {
+    "original_aggregate_sha256": "0a29170909885952779a694c4cc6440eebc932abf6d214d5624bc700e5c5342d",
+    "reason": "Rename misleading full-memory label and explicitly list stack exclusions; saved artifacts reverified without emulator execution. No measured number or private artifact hash changed."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "negative": "omit one required consumer-visible returned byte",
+  "omitted_logical_WRAM_offset": "0030",
+  "completion_markers_would_pass": true,
+  "all_SA1_logical_output_bytes_match": true,
+  "consumer_visible_output_mismatch_detected": true,
+  "mismatching_required_bytes": 1,
+  "invalid_for_timing_claim": true,
+  "private_report_sha256": "bf5515d6ae6a7b1e852ba7253f69fb4bfe32b66ee0afa760845f9bb45a101475",
+  "resources": {
+    "argv": [
+      "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/partition-probe",
+      "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-omit-return-negative.sfc",
+      "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+      "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-omit-return-negative.input",
+      "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-omit-return-negative.bin",
+      "combined"
+    ],
+    "executable_sha256": "a8700efe75a8fad32e169c47851357377043fc2062b19fad77f59d99bb663da9",
+    "wall_seconds": 1.1407483250004589,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149404,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  }
+}

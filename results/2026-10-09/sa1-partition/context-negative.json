@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "negative": "wrong DMA channel0 control restore",
+  "completion_and_consumer_outputs_would_pass": true,
+  "DMA_context_mismatch_detected": true,
+  "mismatched_DMA_registers": 1,
+  "invalid_for_timing_claim": true,
+  "private_report_sha256": "e94c9498324275886b371fe2a9c8daf6ad9e2c4ac5f89a9123ec30512134262a",
+  "resources": {
+    "argv": [
+      "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/partition-probe",
+      "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/wrong-dma-restore-negative.sfc",
+      "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+      "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/wrong-dma-restore-negative.input",
+      "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/wrong-dma-restore-negative.bin",
+      "combined"
+    ],
+    "executable_sha256": "45460b3c97fa709c85ba71e919d42b76a531ceef67a8a41c72c42b55df60ccb7",
+    "wall_seconds": 1.179385817000366,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149484,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  }
+}

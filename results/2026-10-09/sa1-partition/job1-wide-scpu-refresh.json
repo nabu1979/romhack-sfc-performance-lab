@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "case": "job1-wide",
+  "mode": "scpu",
+  "source_trace_cpu_mc": 399526,
+  "measured_partition_mc": 411606,
+  "scpu_refresh_mc": 12080,
+  "logical_output_and_ABI_match": true,
+  "original_path_matches_after_own_math_shim_filter": true,
+  "full_nonstack_final_memory_guards": true,
+  "guard_exclusions": {
+    "IRAM": [],
+    "SCPU_WRAM": [
+      [
+        509,
+        512
+      ],
+      [
+        8128,
+        8192
+      ]
+    ]
+  },
+  "A_off_A_pass": false,
+  "input_bytes": 1100,
+  "output_written_bytes": 541,
+  "layout": {
+    "mode": "scpu",
+    "entry_pc": 34702,
+    "return_pc": 1081408,
+    "changed_operand_bytes": 0,
+    "adapter_bytes": 27,
+    "adapter_wait_SA1_cycles": 6,
+    "private_stack_top": 8191
+  },
+  "runs": [
+    {
+      "variant": "on1",
+      "measured_partition_mc": 411606,
+      "scpu_refresh_mc": 12080,
+      "events": [
+        [
+          1,
+          612
+        ],
+        [
+          2,
+          412650
+        ],
+        [
+          255,
+          412704
+        ]
+      ],
+      "full_memory_sha256": "5c59a15558f225785d727df023dc4d2b916414b43941b877938b93de2236e15a",
+      "full_state_sha256": "ba5c73fc83a756821944e86d71981e05f0c5f98b4aa272a4d8bb5d8afe664d5c",
+      "private_report_sha256": "e196b5536faa567772cf3e6ffd05fe5b9d2de8a7cca35140339d683355121ef3",
+      "resources": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/partition-probe",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-refresh.sfc",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-refresh.input",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/private/job1-wide-scpu-refresh-on1.bin",
+          "scpu"
+        ],
+        "executable_sha256": "4c13c04fd6c40bedf7571855d5bd306d674da2a0e6d8445a1b76198a3a5e2183",
+        "wall_seconds": 1.143867793998652,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149300,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      }
+    }
+  ],
+  "scope": "isolated sampled partition; no game pacing, interrupt coexistence, or handoff costs included"
+}

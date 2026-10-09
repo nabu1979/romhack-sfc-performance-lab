@@ -1,0 +1,10 @@
+{
+  "all_artifact_hashes_verified": true,
+  "full_wram_checkpoints_verified": 3,
+  "private_dma_payloads_verified": 3,
+  "full_trigger_snapshots_verified": 2,
+  "earlier_combined_contract_input_bytes_match_first_wide_full_wram": 1506,
+  "earlier_combined_contract_final_write_bytes_match_after_oam_full_wram": 1091,
+  "all_six_sections_contiguous_in_steps_clocks_and_registers": true,
+  "raw_values_published": false
+}

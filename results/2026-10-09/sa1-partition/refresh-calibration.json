@@ -1,0 +1,34 @@
+[
+  {
+    "case": "job1-wide",
+    "original_mc": 399526,
+    "bsnes_mc": 411606,
+    "measured_refresh_mc": 12080,
+    "difference_after_refresh": 0,
+    "counter_addition_full_state_unchanged": true
+  },
+  {
+    "case": "job1-oam",
+    "original_mc": 225800,
+    "bsnes_mc": 232600,
+    "measured_refresh_mc": 6800,
+    "difference_after_refresh": 0,
+    "counter_addition_full_state_unchanged": true
+  },
+  {
+    "case": "job2-wide",
+    "original_mc": 287434,
+    "bsnes_mc": 296114,
+    "measured_refresh_mc": 8680,
+    "difference_after_refresh": 0,
+    "counter_addition_full_state_unchanged": true
+  },
+  {
+    "case": "job2-oam",
+    "original_mc": 223432,
+    "bsnes_mc": 230192,
+    "measured_refresh_mc": 6760,
+    "difference_after_refresh": 0,
+    "counter_addition_full_state_unchanged": true
+  }
+]

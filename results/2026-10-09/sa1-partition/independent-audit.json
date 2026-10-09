@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "review_type": "independent read-only audit",
+  "no_emulator_execution": true,
+  "no_source_or_private_artifact_mutation": true,
+  "quantitative_claims_and_same_job_comparisons_pass": true,
+  "resident_contract_address_census_and_boundary_positive_negative_revalidated": true,
+  "stored_memory_state_log_hash_checks": 106,
+  "boundary_allowlist_hash_checks": 21,
+  "saved_isolated_verifier_reviewed": {
+    "files": 13,
+    "runs": 29,
+    "explicit_stack_exclusions_match_checker": true
+  },
+  "publication_content_audit_pass": true,
+  "finite_first_stage_closure_supported": true,
+  "classification_wording": "conditional high improvement potential for sampled proposal",
+  "critical_limits": [
+    "3300 MC is clear-to-handler, not NMI-edge slack",
+    "cold PPU/stub SPC controlled phase, not uninterrupted gameplay",
+    "364 MC launch and 32 MC trampoline outside 298276 MC interface",
+    "103172 MC cold copy belongs to separate resident fixture",
+    "whole-scene/whole-game/audiovisual/hardware unknown"
+  ],
+  "reproduction_followups_completed": [
+    "exact anchor dump command and required private log documented",
+    "partition-upstream copy and incremental boundary patch documented",
+    "manifest generated and public hash/syntax/consistency check passed"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "sfc-live-contract-20261009/yamabuki/.research-check/yamabuki-headless",
+    "sfc-live-contract-20261009/private/gradius3-jp.sfc",
+    "--state",
+    "sfc-live-contract-20261009/private/bubble-cleared-120.state",
+    "--frames",
+    "0",
+    "--dump-ram",
+    "sfc-sa1-partition-20261009/boundary/private/anchor-ram.bin"
+  ],
+  "executable_sha256": "f27d3074aa50edc62e0f6545fbced9f008261b818951ca27211e6ad5b98bd8dc",
+  "wall_seconds": 1.241983160000018,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 15336,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}

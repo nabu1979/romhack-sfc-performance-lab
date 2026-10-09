@@ -1,0 +1,30 @@
+--- a/bsnes/sfc/cpu/cpu.hpp
++++ b/bsnes/sfc/cpu/cpu.hpp
+@@ -6,6 +6,7 @@
+ 
+   static void (*researchInstruction)(CPU&, bool);
+   static uint64 researchRefreshCycles;
++  static void (*researchDMAWrite)(uint, uint8, uint8);
+   auto researchDMA(uint index) const -> uint8;
+   auto researchMasterCycles() const -> uint { return counter.cpu; }
+ 
+--- a/bsnes/sfc/cpu/cpu.cpp
++++ b/bsnes/sfc/cpu/cpu.cpp
+@@ -33,6 +33,7 @@
+ 
+ void (*CPU::researchInstruction)(CPU&, bool) = nullptr;
+ uint64 CPU::researchRefreshCycles = 0;
++void (*CPU::researchDMAWrite)(uint, uint8, uint8) = nullptr;
+ auto CPU::researchDMA(uint index) const -> uint8 {
+  const auto& c=channels[0];
+  switch(index) {
+--- a/bsnes/sfc/cpu/dma.cpp
++++ b/bsnes/sfc/cpu/dma.cpp
+@@ -98,6 +98,7 @@
+   if(direction == 0) {
+     auto data = readA(addressA);
+     writeB(addressB, data, valid);
++    if(valid && sa1.researchEnabled && cpu.researchDMAWrite) cpu.researchDMAWrite(addressA, addressB, data);
+   } else {
+     auto data = readB(addressB, valid);
+     writeA(addressA, data);

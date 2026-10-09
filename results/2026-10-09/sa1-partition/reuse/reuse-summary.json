@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "result": "two_invoke_A_off_A_pass",
+  "rows": [
+    {
+      "job": 1,
+      "input_bytes": 1506,
+      "candidate_written_bytes": 1091,
+      "returned_consumer_bytes": 633,
+      "source_selected_CPU_mc": 625326,
+      "whole_interface_mc": 298452,
+      "SA1_combined_mc_including_interpartition_JSL": 206948
+    },
+    {
+      "job": 2,
+      "input_bytes": 1706,
+      "candidate_written_bytes": 1293,
+      "returned_consumer_bytes": 634,
+      "source_selected_CPU_mc": 510866,
+      "whole_interface_mc": 275584,
+      "SA1_combined_mc_including_interpartition_JSL": 172348
+    }
+  ],
+  "resource_summary": {
+    "emulator_processes": 4,
+    "successful_emulator_processes": 4,
+    "compile_processes": 2,
+    "initial_compile_failures": 1,
+    "link_processes": 1,
+    "cap_hits": 0,
+    "max_process_wall_seconds": 2.939622668998709,
+    "max_process_rss_kib": 187916
+  },
+  "source_sha256": {
+    "source/reuse-harness.cpp": "b778ff986e31d6645042926d2dc27877a5d02d5a18ede454f97bbd65c9b247ee",
+    "make_reuse_fixture.py": "d3a7222139bc5a599798a158e3d19431848911a092c1497a4fc646a2bdeeb844",
+    "check_reuse.py": "d1e3b86b6bf5d9134d8b6abbd407e83917374f0d657cfed1cbf88a42611ec1b1",
+    "build_reuse.py": "298b7f04e66cbc4a708b8b88117902c55434ec1a0548361c83d64bf85d783eb6",
+    "README.md": "fe368bb2eda7a34da69f13ad2abcea16e83a0debaa25053b7bfb25b099c7b24b"
+  },
+  "evidence_sha256": "1012f2c731c784592cdef6c51e2987d79e14c38857d8838da63a2f5e0d77923f",
+  "initial_compile_failure": "Self-authored JSON array helper collided with nall::array; renamed to printArray. No emulator run occurred until successful compilation and linking.",
+  "private_artifacts_excluded": true
+}

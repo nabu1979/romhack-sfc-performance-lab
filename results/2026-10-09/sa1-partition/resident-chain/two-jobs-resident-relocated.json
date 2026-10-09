@@ -1,0 +1,1625 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "job": 1,
+      "logical_input_bytes": 1506,
+      "runtime_input_bytes": 1506,
+      "candidate_written_bytes": 1091,
+      "returned_consumer_bytes": 633,
+      "source_selected_CPU_mc": 625326,
+      "whole_interface_mc": 298452,
+      "SA1_combined_mc_including_interpartition_JSL": 206948
+    },
+    {
+      "job": 2,
+      "logical_input_bytes": 1706,
+      "runtime_input_bytes": 8,
+      "candidate_written_bytes": 1293,
+      "returned_consumer_bytes": 634,
+      "source_selected_CPU_mc": 510866,
+      "whole_interface_mc": 182958,
+      "SA1_combined_mc_including_interpartition_JSL": 172348
+    }
+  ],
+  "cold_setup": {
+    "BW_RAM_bytes_copied_by_actual_CPU": 1890,
+    "extra_initial_bytes_beyond_first_inputs": 384,
+    "overlapping_initial_values_agree": 860,
+    "measured_copy_plus_DMA0_seed_restore_mc": 103172,
+    "excluded_from_both_job_interfaces": true,
+    "initial_CPU_WRAM_host_seed_bytes": 1890,
+    "host_seed_has_no_emulated_cycle_cost": true,
+    "copied_once_before_jobs": true,
+    "first_job_conservatively_recopies_1506_inputs": true
+  },
+  "job2_input_sources": {
+    "retained_first_candidate_bytes": 454,
+    "cold_or_earlier_bytes": 1244,
+    "outside_fresh_bytes": 8,
+    "fresh_ranges": [
+      [
+        "0020",
+        "0021"
+      ],
+      [
+        "0028",
+        "0029"
+      ],
+      [
+        "004e",
+        "0051"
+      ]
+    ],
+    "retained_inputs_not_exported_to_CPU_after_job1": 318,
+    "all_first_written_bytes_not_exported_after_job1": 458
+  },
+  "A_off_A_pass": true,
+  "same_powered_SA1_worker": true,
+  "no_reset_or_snapshot_restore_between_invocations": true,
+  "request_sequence": [
+    1,
+    2
+  ],
+  "per_job_exact_logical_inputs_outputs_and_dynamic_register_match": true,
+  "per_job_exact_source_path_and_16_instruction_shim_times_10": true,
+  "all_nonstack_WRAM_IRAM_BWRAM_guards": true,
+  "BW_RAM_entire_131072_bytes_checked_at_cold_and_entries_and_returns": true,
+  "CPU_WRAM_accounting": "cold seed + private code + private stack + job1 visible outputs + eight outside bytes + job2 visible outputs; no full second reseed",
+  "private_stack_guard_exclusions": {
+    "SCPU_WRAM": [
+      [
+        8188,
+        8192
+      ]
+    ],
+    "IRAM": [
+      [
+        469,
+        496
+      ]
+    ]
+  },
+  "DMA_channel0_preserved_with_two_distinct_seeds": true,
+  "passive_per_job_memory_snapshots_on_and_off": true,
+  "full_final_state_identity": true,
+  "entry_register_sets_distinct": false,
+  "ownership_check": {
+    "sampled_steps": 71823,
+    "sampled_CPU_data_events": 80721,
+    "sampled_DMA_transfers": 17,
+    "sampled_DMA_source_byte_accesses": 5364,
+    "former_full_bank_DMA_byte_accesses_including_repeats": 2080,
+    "no_CPU_or_DMA_2180_access": true,
+    "regions": {
+      "reserved_CPU_WRAM_code": {
+        "range_inclusive": [
+          "7f8000",
+          "7fbe37"
+        ],
+        "CPU_data": {
+          "distinct_overlap_bytes": 0,
+          "ranges": []
+        },
+        "CPU_instruction_fetch_conservative_four_bytes": {
+          "distinct_overlap_bytes": 0,
+          "ranges": []
+        },
+        "DMA_source": {
+          "distinct_overlap_bytes": 0,
+          "ranges": []
+        }
+      },
+      "CPU_private_stack": {
+        "range_inclusive": [
+          "7e1ffc",
+          "7e1fff"
+        ],
+        "CPU_data": {
+          "distinct_overlap_bytes": 0,
+          "ranges": []
+        },
+        "CPU_instruction_fetch_conservative_four_bytes": {
+          "distinct_overlap_bytes": 0,
+          "ranges": []
+        },
+        "DMA_source": {
+          "distinct_overlap_bytes": 0,
+          "ranges": []
+        }
+      },
+      "former_full_bank_code_copy": {
+        "range_inclusive": [
+          "7f0000",
+          "7fffff"
+        ],
+        "CPU_data": {
+          "distinct_overlap_bytes": 0,
+          "ranges": []
+        },
+        "CPU_instruction_fetch_conservative_four_bytes": {
+          "distinct_overlap_bytes": 0,
+          "ranges": []
+        },
+        "DMA_source": {
+          "distinct_overlap_bytes": 1824,
+          "ranges": [
+            [
+              "7f2100",
+              "7f217f"
+            ],
+            [
+              "7f2300",
+              "7f237f"
+            ],
+            [
+              "7f3500",
+              "7f36ff"
+            ],
+            [
+              "7f7200",
+              "7f761f"
+            ]
+          ]
+        }
+      }
+    },
+    "reserved_code_ownership_pass": true,
+    "private_stack_ownership_pass": true,
+    "no_full_bank_code_install": true,
+    "scope": "Exact installed code span and private CPU stack do not overlap existing six-frame CPU/DMA observations. This is sampled ownership, not universal lifetime ownership or natural game continuation."
+  },
+  "layout": {
+    "mode": "two-invocation-resident-chain",
+    "entry_pc": 34702,
+    "return_pc": 1081939,
+    "changed_operand_bytes": 83,
+    "adapter_bytes": 27,
+    "adapter_wait_SA1_cycles": 6,
+    "private_stack_top": 495,
+    "DMA_channel0_registers_preserved": true,
+    "caller_RTL_included": true,
+    "worker_rearm_loop": true,
+    "WRAM_port_contract": "exclusive scratch port; original sampled window has no $2180 access; address not restored",
+    "interface_start_pc": 8364393,
+    "interpartition_jsl_pc": 1081935,
+    "SCPU_WRAM_code_bytes": 15928,
+    "input_bytes": [
+      1506,
+      8
+    ],
+    "returned_bytes": [
+      633,
+      634
+    ],
+    "return_contract": "consumers",
+    "cold_ready_excluded": true,
+    "dynamic_register_input_output": true,
+    "interface_end_pcs": [
+      8364259,
+      8364376
+    ],
+    "SCPU_WRAM_code_base": 8355840,
+    "SCPU_WRAM_code_install_bytes": 15928,
+    "full_bank_code_copy": false,
+    "SA1_worker_code_bytes": 114,
+    "dma_seeds": [
+      [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      [
+        0,
+        128,
+        86,
+        52,
+        126,
+        18,
+        1
+      ]
+    ],
+    "jobs": [
+      1,
+      2
+    ],
+    "logical_input_bytes": [
+      1506,
+      1706
+    ],
+    "CPU_fresh_update_pc_range": [
+      8364267,
+      8364350
+    ],
+    "outside_fresh_updates_excluded": true,
+    "cold_copy_pc_range": [
+      8355847,
+      8364233
+    ],
+    "cold_copy_bytes": 1890,
+    "cold_initial_overlap_bytes": 860,
+    "cold_extra_beyond_job1_bytes": 384,
+    "cold_copy_includes_DMA0_seed_restore": true,
+    "reset_between_jobs": false,
+    "outer_JSL_excluded": true,
+    "function_RTL_included": true,
+    "scope": "two real sampled jobs chained through resident BW-RAM; only eight outside writes merged before job2; dataflow only, no natural game PPU/NMI continuation",
+    "per_job_copy_shapes": [
+      {
+        "job": 1,
+        "input_spans": [
+          [
+            32,
+            33
+          ],
+          [
+            40,
+            41
+          ],
+          [
+            50,
+            51
+          ],
+          [
+            58,
+            59
+          ],
+          [
+            62,
+            63
+          ],
+          [
+            74,
+            75
+          ],
+          [
+            78,
+            81
+          ],
+          [
+            100,
+            103
+          ],
+          [
+            112,
+            113
+          ],
+          [
+            116,
+            117
+          ],
+          [
+            120,
+            123
+          ],
+          [
+            134,
+            135
+          ],
+          [
+            138,
+            141
+          ],
+          [
+            144,
+            149
+          ],
+          [
+            166,
+            183
+          ],
+          [
+            186,
+            191
+          ],
+          [
+            194,
+            197
+          ],
+          [
+            206,
+            207
+          ],
+          [
+            220,
+            223
+          ],
+          [
+            228,
+            233
+          ],
+          [
+            238,
+            241
+          ],
+          [
+            246,
+            247
+          ],
+          [
+            512,
+            517
+          ],
+          [
+            520,
+            531
+          ],
+          [
+            544,
+            545
+          ],
+          [
+            558,
+            559
+          ],
+          [
+            572,
+            581
+          ],
+          [
+            586,
+            587
+          ],
+          [
+            590,
+            593
+          ],
+          [
+            622,
+            623
+          ],
+          [
+            636,
+            645
+          ],
+          [
+            650,
+            651
+          ],
+          [
+            654,
+            657
+          ],
+          [
+            686,
+            687
+          ],
+          [
+            700,
+            709
+          ],
+          [
+            714,
+            715
+          ],
+          [
+            718,
+            721
+          ],
+          [
+            750,
+            751
+          ],
+          [
+            764,
+            773
+          ],
+          [
+            778,
+            779
+          ],
+          [
+            782,
+            785
+          ],
+          [
+            814,
+            815
+          ],
+          [
+            828,
+            839
+          ],
+          [
+            842,
+            843
+          ],
+          [
+            846,
+            849
+          ],
+          [
+            884,
+            885
+          ],
+          [
+            898,
+            905
+          ],
+          [
+            908,
+            909
+          ],
+          [
+            912,
+            915
+          ],
+          [
+            918,
+            919
+          ],
+          [
+            928,
+            931
+          ],
+          [
+            936,
+            939
+          ],
+          [
+            942,
+            943
+          ],
+          [
+            946,
+            947
+          ],
+          [
+            950,
+            953
+          ],
+          [
+            958,
+            965
+          ],
+          [
+            968,
+            979
+          ],
+          [
+            984,
+            991
+          ],
+          [
+            1000,
+            1003
+          ],
+          [
+            1006,
+            1007
+          ],
+          [
+            1024,
+            1029
+          ],
+          [
+            1032,
+            1043
+          ],
+          [
+            1048,
+            1055
+          ],
+          [
+            1064,
+            1067
+          ],
+          [
+            1070,
+            1071
+          ],
+          [
+            1088,
+            1093
+          ],
+          [
+            1096,
+            1107
+          ],
+          [
+            1112,
+            1119
+          ],
+          [
+            1128,
+            1131
+          ],
+          [
+            1134,
+            1135
+          ],
+          [
+            1152,
+            1157
+          ],
+          [
+            1160,
+            1171
+          ],
+          [
+            1176,
+            1183
+          ],
+          [
+            1192,
+            1195
+          ],
+          [
+            1198,
+            1199
+          ],
+          [
+            1216,
+            1221
+          ],
+          [
+            1224,
+            1235
+          ],
+          [
+            1240,
+            1247
+          ],
+          [
+            1256,
+            1259
+          ],
+          [
+            1262,
+            1263
+          ],
+          [
+            1280,
+            1285
+          ],
+          [
+            1288,
+            1299
+          ],
+          [
+            1304,
+            1311
+          ],
+          [
+            1320,
+            1323
+          ],
+          [
+            1326,
+            1327
+          ],
+          [
+            1344,
+            1349
+          ],
+          [
+            1352,
+            1363
+          ],
+          [
+            1368,
+            1375
+          ],
+          [
+            1384,
+            1387
+          ],
+          [
+            1390,
+            1391
+          ],
+          [
+            1408,
+            1413
+          ],
+          [
+            1416,
+            1427
+          ],
+          [
+            1432,
+            1439
+          ],
+          [
+            1448,
+            1451
+          ],
+          [
+            1454,
+            1455
+          ],
+          [
+            1472,
+            1477
+          ],
+          [
+            1480,
+            1491
+          ],
+          [
+            1496,
+            1503
+          ],
+          [
+            1512,
+            1515
+          ],
+          [
+            1518,
+            1519
+          ],
+          [
+            1536,
+            1541
+          ],
+          [
+            1544,
+            1555
+          ],
+          [
+            1560,
+            1567
+          ],
+          [
+            1576,
+            1579
+          ],
+          [
+            1582,
+            1583
+          ],
+          [
+            1600,
+            1605
+          ],
+          [
+            1608,
+            1619
+          ],
+          [
+            1640,
+            1643
+          ],
+          [
+            1646,
+            1653
+          ],
+          [
+            1664,
+            1669
+          ],
+          [
+            1672,
+            1683
+          ],
+          [
+            1704,
+            1707
+          ],
+          [
+            1710,
+            1717
+          ],
+          [
+            1728,
+            1733
+          ],
+          [
+            1736,
+            1747
+          ],
+          [
+            1768,
+            1771
+          ],
+          [
+            1774,
+            1781
+          ],
+          [
+            1792,
+            1797
+          ],
+          [
+            1800,
+            1811
+          ],
+          [
+            1832,
+            1835
+          ],
+          [
+            1838,
+            1845
+          ],
+          [
+            1856,
+            1861
+          ],
+          [
+            1864,
+            1875
+          ],
+          [
+            1896,
+            1899
+          ],
+          [
+            1902,
+            1909
+          ],
+          [
+            1920,
+            1921
+          ],
+          [
+            1936,
+            1937
+          ],
+          [
+            1984,
+            1985
+          ],
+          [
+            2000,
+            2001
+          ],
+          [
+            2048,
+            2049
+          ],
+          [
+            2064,
+            2065
+          ],
+          [
+            2112,
+            2113
+          ],
+          [
+            2128,
+            2129
+          ],
+          [
+            2176,
+            2177
+          ],
+          [
+            2192,
+            2193
+          ],
+          [
+            2240,
+            2241
+          ],
+          [
+            2256,
+            2257
+          ],
+          [
+            2304,
+            2305
+          ],
+          [
+            2320,
+            2321
+          ],
+          [
+            2368,
+            2369
+          ],
+          [
+            2384,
+            2385
+          ],
+          [
+            2432,
+            2439
+          ],
+          [
+            2442,
+            2443
+          ],
+          [
+            2446,
+            2449
+          ],
+          [
+            2472,
+            2479
+          ],
+          [
+            2496,
+            2503
+          ],
+          [
+            2506,
+            2507
+          ],
+          [
+            2510,
+            2513
+          ],
+          [
+            2536,
+            2543
+          ],
+          [
+            2560,
+            2567
+          ],
+          [
+            2570,
+            2571
+          ],
+          [
+            2574,
+            2577
+          ],
+          [
+            2600,
+            2607
+          ],
+          [
+            2624,
+            2625
+          ],
+          [
+            2640,
+            2641
+          ],
+          [
+            2688,
+            2689
+          ],
+          [
+            2704,
+            2705
+          ],
+          [
+            2752,
+            2759
+          ],
+          [
+            2762,
+            2763
+          ],
+          [
+            2766,
+            2769
+          ],
+          [
+            2792,
+            2799
+          ],
+          [
+            2816,
+            2817
+          ],
+          [
+            2832,
+            2833
+          ],
+          [
+            2880,
+            2897
+          ],
+          [
+            2904,
+            2911
+          ],
+          [
+            2920,
+            2927
+          ],
+          [
+            2944,
+            2945
+          ],
+          [
+            2960,
+            2961
+          ],
+          [
+            3008,
+            3009
+          ],
+          [
+            3024,
+            3025
+          ],
+          [
+            3072,
+            3089
+          ],
+          [
+            3096,
+            3103
+          ],
+          [
+            3112,
+            3119
+          ],
+          [
+            3136,
+            3153
+          ],
+          [
+            3160,
+            3167
+          ],
+          [
+            3176,
+            3183
+          ],
+          [
+            3200,
+            3201
+          ],
+          [
+            3216,
+            3217
+          ],
+          [
+            3264,
+            3281
+          ],
+          [
+            3288,
+            3295
+          ],
+          [
+            3304,
+            3311
+          ],
+          [
+            3328,
+            3345
+          ],
+          [
+            3352,
+            3359
+          ],
+          [
+            3368,
+            3375
+          ],
+          [
+            3392,
+            3393
+          ],
+          [
+            3408,
+            3409
+          ],
+          [
+            3456,
+            3473
+          ],
+          [
+            3480,
+            3487
+          ],
+          [
+            3496,
+            3503
+          ],
+          [
+            3520,
+            3521
+          ],
+          [
+            3536,
+            3537
+          ],
+          [
+            3584,
+            3585
+          ],
+          [
+            3600,
+            3601
+          ],
+          [
+            3648,
+            3649
+          ],
+          [
+            3664,
+            3665
+          ],
+          [
+            3712,
+            3713
+          ],
+          [
+            3728,
+            3729
+          ],
+          [
+            3776,
+            3777
+          ],
+          [
+            3792,
+            3793
+          ],
+          [
+            3840,
+            3841
+          ],
+          [
+            3856,
+            3857
+          ],
+          [
+            3904,
+            3905
+          ],
+          [
+            3920,
+            3921
+          ],
+          [
+            3968,
+            3969
+          ],
+          [
+            3984,
+            3985
+          ],
+          [
+            4032,
+            4033
+          ],
+          [
+            4048,
+            4049
+          ],
+          [
+            4096,
+            4113
+          ],
+          [
+            4120,
+            4127
+          ],
+          [
+            4136,
+            4137
+          ],
+          [
+            4140,
+            4143
+          ],
+          [
+            4160,
+            4177
+          ],
+          [
+            4184,
+            4191
+          ],
+          [
+            4200,
+            4207
+          ],
+          [
+            4224,
+            4225
+          ],
+          [
+            4240,
+            4241
+          ],
+          [
+            4288,
+            4305
+          ],
+          [
+            4312,
+            4319
+          ],
+          [
+            4328,
+            4335
+          ],
+          [
+            4352,
+            4369
+          ],
+          [
+            4376,
+            4383
+          ],
+          [
+            4392,
+            4399
+          ],
+          [
+            4416,
+            4433
+          ],
+          [
+            4440,
+            4447
+          ],
+          [
+            4456,
+            4463
+          ],
+          [
+            4480,
+            4497
+          ],
+          [
+            4504,
+            4511
+          ],
+          [
+            4520,
+            4527
+          ],
+          [
+            4544,
+            4545
+          ],
+          [
+            4560,
+            4561
+          ],
+          [
+            4736,
+            4737
+          ],
+          [
+            4744,
+            4751
+          ],
+          [
+            4760,
+            4761
+          ],
+          [
+            4770,
+            4771
+          ],
+          [
+            4784,
+            4785
+          ],
+          [
+            4788,
+            4795
+          ],
+          [
+            4800,
+            4801
+          ],
+          [
+            4808,
+            4815
+          ],
+          [
+            4834,
+            4835
+          ],
+          [
+            4848,
+            4849
+          ],
+          [
+            4852,
+            4859
+          ],
+          [
+            15744,
+            15871
+          ],
+          [
+            33679,
+            33680
+          ],
+          [
+            33685,
+            33686
+          ],
+          [
+            33691,
+            33692
+          ],
+          [
+            33699,
+            33700
+          ],
+          [
+            33703,
+            33704
+          ],
+          [
+            33707,
+            33708
+          ],
+          [
+            33711,
+            33712
+          ],
+          [
+            33715,
+            33716
+          ],
+          [
+            33719,
+            33720
+          ],
+          [
+            33745,
+            33747
+          ],
+          [
+            33749,
+            33751
+          ],
+          [
+            33753,
+            33755
+          ],
+          [
+            33757,
+            33759
+          ]
+        ],
+        "return_spans": [
+          [
+            48,
+            49
+          ],
+          [
+            78,
+            79
+          ],
+          [
+            120,
+            121
+          ],
+          [
+            4736,
+            4737
+          ],
+          [
+            4760,
+            4761
+          ],
+          [
+            4800,
+            4801
+          ],
+          [
+            4824,
+            4825
+          ],
+          [
+            8962,
+            8967
+          ],
+          [
+            8976,
+            8977
+          ],
+          [
+            10240,
+            10250
+          ],
+          [
+            11264,
+            11319
+          ],
+          [
+            15360,
+            15903
+          ]
+        ]
+      },
+      {
+        "job": 2,
+        "input_spans": [
+          [
+            32,
+            33
+          ],
+          [
+            40,
+            41
+          ],
+          [
+            78,
+            81
+          ]
+        ],
+        "return_spans": [
+          [
+            48,
+            49
+          ],
+          [
+            78,
+            79
+          ],
+          [
+            120,
+            121
+          ],
+          [
+            534,
+            535
+          ],
+          [
+            4736,
+            4737
+          ],
+          [
+            4760,
+            4761
+          ],
+          [
+            4800,
+            4801
+          ],
+          [
+            4824,
+            4825
+          ],
+          [
+            7814,
+            7814
+          ],
+          [
+            8976,
+            8977
+          ],
+          [
+            10240,
+            10250
+          ],
+          [
+            11264,
+            11323
+          ],
+          [
+            15360,
+            15903
+          ]
+        ]
+      }
+    ],
+    "tested_context_fields": [
+      "A",
+      "X",
+      "Y",
+      "P",
+      "D",
+      "DB",
+      "S",
+      "E",
+      "DMA0_4300_through_4306"
+    ]
+  },
+  "runs": [
+    {
+      "variant": "on1",
+      "cold_copy_mc": 103172,
+      "timings": [
+        {
+          "job": 1,
+          "whole_interface_mc": 298452,
+          "SA1_combined_mc_including_interpartition_JSL": 206948
+        },
+        {
+          "job": 2,
+          "whole_interface_mc": 182958,
+          "SA1_combined_mc_including_interpartition_JSL": 172348
+        }
+      ],
+      "entry_snapshots": [
+        {
+          "job": 1,
+          "logical_input_bytes_matched": 1506,
+          "full_memory_sha256": "be1a7c538f35970dca26a584a5c7876963b90dbb2ef71de30acbac7e2c323343"
+        },
+        {
+          "job": 2,
+          "logical_input_bytes_matched": 1706,
+          "full_memory_sha256": "84baab64b35537c7cfa03fa15e915a88db9e3219f4a7be9f65c2ab92f17871a8"
+        }
+      ],
+      "snapshots": [
+        {
+          "job": 1,
+          "full_memory_sha256": "44b300fa0966fe4fc17b701c93726c819de6ec6a66d1dd5635c4977c6c8c7bcd"
+        },
+        {
+          "job": 2,
+          "full_memory_sha256": "c33c81d96c2eda8e9fdb2fabace3a0584f41c0a66c1058b5f65110171bde05cf"
+        }
+      ],
+      "full_memory_sha256": "c33c81d96c2eda8e9fdb2fabace3a0584f41c0a66c1058b5f65110171bde05cf",
+      "full_state_sha256": "07dec817c72b2e3518d2bd48ad967951d63a26d719ddd5b5b5c5f4cca245bbc3",
+      "private_report_sha256": "615d501b2a76697a7f619f45adaf722df4d3ec1c0a80a67cf10cb78c82a70d36",
+      "resources": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/source/resident-probe",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/private/two-jobs-resident-relocated.sfc",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/private/two-jobs-resident-relocated.input",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/private/two-jobs-resident-relocated-on1.bin",
+          "resident"
+        ],
+        "executable_sha256": "6fe77890b6fb3b1c195c660c05f05cbf7f5a314e3090931817533cc9bb27d5e1",
+        "wall_seconds": 1.160951281000962,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149476,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      }
+    },
+    {
+      "variant": "off",
+      "cold_copy_mc": 0,
+      "timings": [],
+      "entry_snapshots": [],
+      "snapshots": [
+        {
+          "job": 1,
+          "full_memory_sha256": "44b300fa0966fe4fc17b701c93726c819de6ec6a66d1dd5635c4977c6c8c7bcd"
+        },
+        {
+          "job": 2,
+          "full_memory_sha256": "c33c81d96c2eda8e9fdb2fabace3a0584f41c0a66c1058b5f65110171bde05cf"
+        }
+      ],
+      "full_memory_sha256": "c33c81d96c2eda8e9fdb2fabace3a0584f41c0a66c1058b5f65110171bde05cf",
+      "full_state_sha256": "07dec817c72b2e3518d2bd48ad967951d63a26d719ddd5b5b5c5f4cca245bbc3",
+      "private_report_sha256": "6714f7fe0971c4d161042591373efc6ab92b24523dcfc221896219a27ad3d3d0",
+      "resources": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/source/resident-probe",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/private/two-jobs-resident-relocated.sfc",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/private/two-jobs-resident-relocated.input",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/private/two-jobs-resident-relocated-off.bin",
+          "resident",
+          "observer-off"
+        ],
+        "executable_sha256": "6fe77890b6fb3b1c195c660c05f05cbf7f5a314e3090931817533cc9bb27d5e1",
+        "wall_seconds": 0.8887237960007042,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149088,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      }
+    },
+    {
+      "variant": "on2",
+      "cold_copy_mc": 103172,
+      "timings": [
+        {
+          "job": 1,
+          "whole_interface_mc": 298452,
+          "SA1_combined_mc_including_interpartition_JSL": 206948
+        },
+        {
+          "job": 2,
+          "whole_interface_mc": 182958,
+          "SA1_combined_mc_including_interpartition_JSL": 172348
+        }
+      ],
+      "entry_snapshots": [
+        {
+          "job": 1,
+          "logical_input_bytes_matched": 1506,
+          "full_memory_sha256": "be1a7c538f35970dca26a584a5c7876963b90dbb2ef71de30acbac7e2c323343"
+        },
+        {
+          "job": 2,
+          "logical_input_bytes_matched": 1706,
+          "full_memory_sha256": "84baab64b35537c7cfa03fa15e915a88db9e3219f4a7be9f65c2ab92f17871a8"
+        }
+      ],
+      "snapshots": [
+        {
+          "job": 1,
+          "full_memory_sha256": "44b300fa0966fe4fc17b701c93726c819de6ec6a66d1dd5635c4977c6c8c7bcd"
+        },
+        {
+          "job": 2,
+          "full_memory_sha256": "c33c81d96c2eda8e9fdb2fabace3a0584f41c0a66c1058b5f65110171bde05cf"
+        }
+      ],
+      "full_memory_sha256": "c33c81d96c2eda8e9fdb2fabace3a0584f41c0a66c1058b5f65110171bde05cf",
+      "full_state_sha256": "07dec817c72b2e3518d2bd48ad967951d63a26d719ddd5b5b5c5f4cca245bbc3",
+      "private_report_sha256": "615d501b2a76697a7f619f45adaf722df4d3ec1c0a80a67cf10cb78c82a70d36",
+      "resources": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/source/resident-probe",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/private/two-jobs-resident-relocated.sfc",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/source/manifest.bml",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/private/two-jobs-resident-relocated.input",
+          "/workspace/scratch/879b949cdddc/sfc-sa1-partition-20261009/resident-chain/private/two-jobs-resident-relocated-on2.bin",
+          "resident"
+        ],
+        "executable_sha256": "6fe77890b6fb3b1c195c660c05f05cbf7f5a314e3090931817533cc9bb27d5e1",
+        "wall_seconds": 0.9982257560004655,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149480,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      }
+    }
+  ],
+  "source_evidence_sha256": {
+    "residency": "5d9be27a9ad2932c2259b50f7bba0fdda44b825f0285b09f54b36dc72d500cb3",
+    "six_frame_private_trace": "a34cee52c2fe62260311541df7a31a666145921b8d32fdb318ef6265133cff00",
+    "fixture_source": "d779e9f5b5f3b6eef3c0903e2a003a746155834af83df4b9a9e51ece7c826cca",
+    "frontend_source": "c1eb19a40c1ddf0e4c87a7c3fb5a72b948d232d18eba37e6a888b1414c9478ed",
+    "checker_source": "18fbe63b98d9c3fce15900e76b425b4abb5c5875aae97956cb5c73fe3fc05fbc",
+    "build_source": "b4fe1ccde3908c0461e67e81fccfe40a1120beb82b8c965bd43e7100feec5882"
+  },
+  "linked_object_sha256": [
+    "3ef0c393bf85cc93d1a9ef0bfb94ad5912e5e26e13f20cd7cffc918bff9ea8c2",
+    "38a01da20bedb75d1470a7ae7a154c278f85b17c6740a5dd40467bd947e7f3b2",
+    "b5e40563f1407525ad55997725fbef97e37a33eb8999d98b780175b1e5ed432a",
+    "2b9121b67a46569cf7b6ca3ea4c854d236bde97bb756ed798c3ad80197c1b6ff",
+    "84e3f9e63d31ec3d91fa3bea499b6354550857a792233529c9a7be576857be7f",
+    "ca8edb4ac41e103b2b6582bb821039f718df81fd2c51482cf9f6fec2c4b60bd3",
+    "64ef68df6c0baf56a96349a936e65f5ff6dff36240ff90883b1f032b1ac8ea4a",
+    "bca719c9139532d1d4cda24defbddd1b9887f6c7d3c1fd71b63abed8e118c558",
+    "8fd730f873ef388e890f16d9d46fc0b0dc04be57c2ed8acba5ace737098f123e",
+    "11fea8686ba4af224b263a84289b0c79f98ca7edc8cda106a088d29e2ef5a4a4",
+    "665e388a534e2570a2b24303715e81a1ef13aba801cd4aebf53181b0b7b54fca",
+    "796198f88b7f29634344ec18ab387394de3661c8a1788910dc11d689702d2ab2",
+    "d3ee62bd5e878de5cc6641c7c5d6b11ea913e9d76e48fe847949c3e63b64c33d",
+    "962fdaea960cc3c343c4a414488e511d3299496c70f95fe9989e8dcaea9ffb54",
+    "59fb7090ae3d984bbd4bbfb2e8cdae1d812acef2ed19d1d96482da9eb82539d0",
+    "4bc05f793f28d9e55e095250c1d0cc36aa06f75885f646b6ac41c0a2047e29c5",
+    "9c16f6049ddd9b0bf3e22f23d363133ee0b0c6a6f60ab54ef81885c64746d8f3",
+    "76a252e8774c44284ec8922c6bf12878de4c208b791aad028a2cc3754c5bcac8",
+    "044f298e5569c3961a84f983026d9f702d1c118c4c0773d74eaf95efd9633b66",
+    "3b6f756f9f95c9c4ba7c0d3fe443ea977c30c293dfdd6b9a8fb9ed3b2da0ba4c",
+    "c6502c75ec46baed8c46708cfba6a09b03fad996592a9f32912e65fa5f4a0f02",
+    "38ba1b8032ce8b526a8570263987d28d9903c6a52be2fc6f274fa4a3b0da2b19",
+    "00fbe3a06f2633bf5a4e8bf6da4be628789adc4c598a05318bf1669ba57c1622",
+    "cd759aca7eca3c749d484e4b134407e416a9da615a6552f18b1662255927f591",
+    "4bfb924516541ad5571160e76900a923da09f79d0e063ce5110ac7f8e4b8f5e8",
+    "b4af3f653c3e52b218ab9124fa9d015784d373e8630bafd35c283aab517705e0",
+    "8bb18066fb9835a359ca1037fe1be3f7b2e717a0a5baea7310ac1a9081bcb74a",
+    "b5379428d3c3498e7b506fe4beab8e2b314bdbfa4bbfc7e8136efc07a54bc7df",
+    "b1b063b95ab3b38497b7d03a35be9ba3c22624b0c29d88ded1b2f0e110b95608",
+    "bc2d2202744bd15ee9c030c985ae8478349a77be0c69dfd78db723b07f5de0d9",
+    "e45b45d3be866e9d9f7a7e45174594b027cd85846920eeedbdc51f0fbb38a566",
+    "45bf3aa1de4c0caf5282b3f39116abf23a3c33a3aa80577a3a33cbefb814236a",
+    "5311eff4f42d11e7018914a3791efacc932321ee2956925e4bcc03e93d7cbd81"
+  ],
+  "scope": "Two original sampled jobs chained with real retained BW state and only eight fresh bytes, with CPU function RTL included; caller JSL, cold setup, and outside fresh writes excluded. Isolated dataflow gate only. Exact relocated code span and private CPU stack pass sampled CPU/DMA ownership checks; natural CPU/PPU/NMI continuation, interrupt reentrancy, frame pacing and whole-game correctness remain unproven."
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "all_checks_pass": true,
+  "isolated_case_count": 4,
+  "combined_case_count": 2,
+  "checks": [
+    {
+      "case_id": "job1-wide",
+      "independent_trace_reconstruction_pass": true,
+      "native_boundaries_pass": true,
+      "private_hash_pass": true,
+      "stack_and_interrupt_proofs_pass": true,
+      "math_transaction_counts_pass": true
+    },
+    {
+      "case_id": "job2-wide",
+      "independent_trace_reconstruction_pass": true,
+      "native_boundaries_pass": true,
+      "private_hash_pass": true,
+      "stack_and_interrupt_proofs_pass": true,
+      "math_transaction_counts_pass": true
+    },
+    {
+      "case_id": "job1-oam",
+      "independent_trace_reconstruction_pass": true,
+      "native_boundaries_pass": true,
+      "private_hash_pass": true,
+      "stack_and_interrupt_proofs_pass": true,
+      "math_transaction_counts_pass": true
+    },
+    {
+      "case_id": "job2-oam",
+      "independent_trace_reconstruction_pass": true,
+      "native_boundaries_pass": true,
+      "private_hash_pass": true,
+      "stack_and_interrupt_proofs_pass": true,
+      "math_transaction_counts_pass": true
+    }
+  ],
+  "checked_script_sha256": "ff899290b226cd347981161477ff8decad03c2ad0346c57bff3a8f4b70878fbb",
+  "completion_equivalence_proven": false
+}

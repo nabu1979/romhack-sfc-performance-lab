@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "game": "Gradius III JP",
+  "current_research_title_scope": "Gradius III only; owner instruction 2026-10-09",
+  "cause": "CPU-side active-update overrun strongly supported in supplied bubble scene",
+  "proposal": "ROM code plus resident BW-RAM with D=0x6000 and selective I-RAM multiply/mailbox",
+  "sa1_potential": "high",
+  "classification_scope": "Two sampled logical jobs and one controlled-phase original tail/NMI/DMA boundary under pinned official bsnes; not all58 updates, whole-game, all launch phases, or hardware",
+  "source_anchor_preparation": "Existing stage-select/invincibility preparation recipe; regenerated anchor hash matched; not unmodified natural play",
+  "source_ROM_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "private_6frame_wide_sha256": "a34cee52c2fe62260311541df7a31a666145921b8d32fdb318ef6265133cff00",
+  "bsnes_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "boundary_interface_mc": 298276,
+  "busy_clear_to_NMI_handler_mc": 3300,
+  "exact_NMI_edge_slack_measured": false,
+  "launch_phase_v_h": [
+    0,
+    412
+  ],
+  "excluded_phase_prefix_mc": 364,
+  "post_interface_trampoline_mc": 32,
+  "cold_setup_and_host_snapshot_outside_interval": true,
+  "actual_next_NMI_DMA_bytes": 1112,
+  "resident_job2_runtime_input_bytes": 8,
+  "remaining_unknown": [
+    "all58 SA1 update improvement rate",
+    "whole-game ownership and audiovisual equivalence",
+    "hardware arithmetic latency and bus arbitration accuracy",
+    "scene per-line PPU overflow"
+  ],
+  "finite_first_stage_goal": "Cause separation plus concrete sampled implementation/transfer/ABI/state/consumer evidence supports bounded potential assessment; full conversion not claimed",
+  "evidence": [
+    "boundary/evidence/final-verified.json",
+    "boundary/evidence/final-busy-negative.json",
+    "resident-chain/two-jobs-resident-relocated.json",
+    "refresh-calibration.json",
+    "saved-isolated-revalidation.json"
+  ],
+  "existing_python_suite": {
+    "tests": 118,
+    "pass": true,
+    "scope": "Existing tools suite; not an all-upstream-emulator test claim"
+  }
+}
