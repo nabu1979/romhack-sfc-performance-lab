@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "sfc-six-title-contracts-20261011/tools",
+    "-p",
+    "test*.py"
+  ],
+  "environment": {},
+  "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+  "wall_seconds": 0.2658563970035175,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 18984,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "dcdcdb7e4869be29d1d27b7f6ddc82176a16ce7e6006bc7cff8a1c6876490f0b"
+}

@@ -10,19 +10,27 @@
 #include <cmath>
 #include <cstring>
 #include <sstream>
+#include "synthetic-save.hpp"
 struct Host : Emulator::Platform {
+ shared_pointer<SyntheticSave> save; unsigned saveReads=0,saveWrites=0,unexpected=0;
+ bool synthetic=false;std::vector<std::pair<std::string,unsigned>> opens;
  std::vector<uint8_t> rom,manifest,ipl; unsigned frame=0,mask=0,w=0,h=0;
  std::vector<uint16_t> pixels; uint64_t samples=0; double energy=0;
  Host(const char* r,const char* m,const char* i) {
+  if(const char* v=getenv("SFC_SYNTHETIC_SAVE")){if(std::string(v)!="0"&&std::string(v)!="1")exit(30);synthetic=true;save=new SyntheticSave(std::stoul(v));}
   for(auto pair:{std::make_pair(r,&rom),std::make_pair(m,&manifest),std::make_pair(i,&ipl)}){
    std::ifstream f(pair.first,std::ios::binary);pair.second->assign(std::istreambuf_iterator<char>(f),{});
   }
  }
  auto load(uint id,string,string,vector<string>) -> Load override {return {id,"NTSC"};}
  auto open(uint id,string name,vfs::file::mode mode,bool required) -> shared_pointer<vfs::file> override {
+  if(synthetic)opens.emplace_back(name.data(),(unsigned)mode);
   if(name=="ipl.rom")return vfs::memory::file::open(ipl.data(),ipl.size());
   if(name=="manifest.bml")return vfs::memory::file::open(manifest.data(),manifest.size());
   if(name=="program.rom")return vfs::memory::file::open(rom.data(),rom.size());
+  if(synthetic&&name=="save.ram") {if(mode==vfs::file::mode::read)++saveReads;else if(mode==vfs::file::mode::write)++saveWrites;else exit(31);save->seek(0);return save;}
+  if(name=="msu1/data.rom"&&mode==vfs::file::mode::read)return {}; // pinned optional probe; explicitly unavailable
+  if(synthetic)++unexpected;
   if(required)std::cerr<<"missing "<<id<<" "<<name.data()<<"\n";return {};
  }
  auto videoFrame(const uint16* data,uint pitch,uint width,uint height,uint scale)->void override{
@@ -52,6 +60,20 @@ struct Access {unsigned pc,address,value;bool write;};
 static std::vector<Access> accesses,saAccesses;
 static unsigned currentFrame=0,entryFrame=0;
 static std::vector<unsigned> seenDescriptors;
+static bool saveWatch=false;static std::string saveMapper;static unsigned saveReadsBus=0,saveWritesBus=0,unsafeTransferPaths=0;static std::ofstream saveEvents;
+static void watchSave(unsigned pc,unsigned address,unsigned value,bool write,unsigned origin){
+ if(!saveWatch)return;unsigned bank=address>>16,lo=address&65535;
+ bool hit=saveMapper=="sa1"?((bank>=0x40&&bank<=(origin==1?0x5f:0x4f))||((bank&0x7f)<0x40&&lo>=0x6000&&lo<0x8000)||(origin==1&&bank>=0x60&&bank<=0x6f)):
+ saveMapper=="hirom"?((bank&0x7f)>=0x20&&(bank&0x7f)<=0x3f&&lo>=0x6000&&lo<0x8000):((bank&0x7f)>=0x70&&(bank&0x7f)<=0x7d||(bank>=0xf0));
+ if(hit){if(write)++saveWritesBus;else ++saveReadsBus;saveEvents<<pc<<" "<<address<<" "<<value<<" "<<write<<" "<<origin<<"\n";}
+ if(write&&((bank&0x7f)<0x40)&&((lo==0x420b&&value)||((lo==0x2230||lo==0x2236||lo==0x2237||lo==0x2247||lo==0x224f)&&saveMapper=="sa1")))++unsafeTransferPaths;
+ if(!write&&saveMapper=="sa1"&&(bank&0x7f)<0x40&&(lo==0x230c||lo==0x230d))++unsafeTransferPaths;
+}
+static void saveSnapshot(const std::string& suffix){
+ auto& c=SuperFamicom::cartridge;auto& a=SuperFamicom::sa1;
+ auto* data=c.has.SA1?a.bwram.data():c.ram.data();auto size=c.has.SA1?a.bwram.size():c.ram.size();
+ std::ofstream f(out+".save-"+suffix,std::ios::binary);f.write((const char*)data,size);
+}
 struct PubConfig {unsigned nmi=0,irq=0,gate=0;std::vector<std::pair<unsigned,unsigned>> ranges;};
 static PubConfig pub;static std::ofstream publog,pubboundaries;static unsigned nmiCount=0,irqCount=0,nmiActive=0,irqActive=0;static std::vector<unsigned> pubEntry;static unsigned pubExpectedReturn=0xffffff;static unsigned pubJob=0,pubRoot=0,pubEvents=0;static bool pubActive=false;static std::vector<unsigned> interruptStack;
 static void pubEvent(SuperFamicom::CPU& c,unsigned address,unsigned value,bool write,unsigned dma){
@@ -63,16 +85,16 @@ static void pubEvent(SuperFamicom::CPU& c,unsigned address,unsigned value,bool w
  publog<<currentFrame<<" "<<prevPC<<" "<<address<<" "<<value<<" "<<write<<" "<<dma<<" "<<interruptStack.size()<<" "<<pubJob<<" "<<pubActive<<" "<<c.researchMasterCycles()<<"\n";
 }
 static void cpuWRAMPort(SuperFamicom::CPU& c,unsigned address,uint8_t value,bool write){pubEvent(c,address,value,write,2);}
-static void cpuTransfer(SuperFamicom::CPU& c,unsigned address,uint8_t value,bool write){pubEvent(c,address,value,write,true);}
+static void cpuTransfer(SuperFamicom::CPU& c,unsigned address,uint8_t value,bool write){pubEvent(c,address,value,write,true);watchSave(prevPC,address,value,write,2);}
 static std::vector<unsigned> seedRegs;
 static std::vector<uint8_t> seedRam;
 template<class T> static std::vector<unsigned> regs(T& c){return {c.r.a.w,c.r.x.w,c.r.y.w,c.r.s.w,c.r.d.w,(uint8_t)c.r.p,c.r.b,(unsigned)c.r.e};}
 static void binary(const std::string& path,const uint8_t* p,size_t n){std::ofstream f(path,std::ios::binary);f.write((const char*)p,n);}
 static void arr(std::ostream& o,const std::vector<unsigned>& a){o<<"[";for(size_t i=0;i<a.size();i++){if(i)o<<",";o<<a[i];}o<<"]";}
-static void result(const std::string& path,const std::vector<unsigned>& in,const std::vector<unsigned>& ex,const std::vector<unsigned>& pcs,uint64_t clocks){std::ofstream f(path);f<<"{\"entry\":";arr(f,in);f<<",\"exit\":";arr(f,ex);f<<",\"cycles\":"<<clocks<<",\"trace\":";arr(f,pcs);f<<"}\n";}
+static void result(const std::string& path,const std::vector<unsigned>& in,const std::vector<unsigned>& ex,const std::vector<unsigned>& pcs,uint64_t clocks,unsigned returnPC){std::ofstream f(path);f<<"{\"entry\":";arr(f,in);f<<",\"exit\":";arr(f,ex);f<<",\"cycles\":"<<clocks<<",\"return_pc\":"<<returnPC<<",\"trace\":";arr(f,pcs);f<<"}\n";}
 static void savebus(const std::string& path,const std::vector<Access>& events){std::ofstream f(path);for(auto e:events)f<<e.pc<<" "<<e.address<<" "<<e.value<<" "<<e.write<<"\n";}
-static void cpuMemory(SuperFamicom::CPU& c,unsigned address,uint8_t value,bool write){pubEvent(c,address,value,write,false);if(active){if(accesses.size()>=500000)exit(14);accesses.push_back({prevPC,address,value,write});}}
-static void saMemory(SuperFamicom::SA1& s,unsigned address,uint8_t value,bool write){if(saActive){if(saAccesses.size()>=500000)exit(15);saAccesses.push_back({saPrev,address,value,write});}}
+static void cpuMemory(SuperFamicom::CPU& c,unsigned address,uint8_t value,bool write){pubEvent(c,address,value,write,false);watchSave(prevPC,address,value,write,0);if(active){if(accesses.size()>=500000)exit(14);accesses.push_back({prevPC,address,value,write});}}
+static void saMemory(SuperFamicom::SA1& s,unsigned address,uint8_t value,bool write){watchSave(saPrev,address,value,write,1);if(saActive){if(saAccesses.size()>=500000)exit(15);saAccesses.push_back({saPrev,address,value,write});}}
 static void observeCPU(SuperFamicom::CPU& c,bool before){
  if(before){
   if(mode=="oracle" && !seeded){
@@ -80,12 +102,12 @@ static void observeCPU(SuperFamicom::CPU& c,bool before){
   }
   prevPC=c.r.pc.d;
   if(publog.is_open()){if(prevPC==pub.nmi){++nmiCount;if(pubActive)++nmiActive;}if(prevPC==pub.irq){++irqCount;if(pubActive)++irqActive;}if(prevPC==pub.nmi||prevPC==pub.irq)interruptStack.push_back(c.r.s.w);if(!pubActive&&prevPC==entryPC){pubActive=true;pubRoot=c.r.s.w;pubEntry=regs(c);pubExpectedReturn=pubRoot+3<0x2000?((c.wram[pubRoot+3]<<16)|(((c.wram[pubRoot+1]|(c.wram[pubRoot+2]<<8))+1)&65535)):0xffffff;++pubJob;}}
-  if(!active && caseIndex<maxCases && prevPC==entryPC && (!getenv("SFC_UNIQUE_DESCRIPTOR") || std::find(seenDescriptors.begin(),seenDescriptors.end(),(c.r.b<<16)|c.r.y.w)==seenDescriptors.end())){seenDescriptors.push_back((c.r.b<<16)|c.r.y.w);entryFrame=currentFrame;active=true;entryRegs=regs(c);rootS=c.r.s.w;beginClock=c.researchMasterCycles();ramBefore.assign(c.wram,c.wram+0x20000);trace.clear();accesses.clear();}
+  if(!active && caseIndex<maxCases && prevPC==entryPC && (!getenv("SFC_UNIQUE_DESCRIPTOR") || std::find(seenDescriptors.begin(),seenDescriptors.end(),(c.r.b<<16)|c.r.y.w)==seenDescriptors.end())){seenDescriptors.push_back((c.r.b<<16)|c.r.y.w);entryFrame=currentFrame;if(saveWatch)saveSnapshot("entry");active=true;entryRegs=regs(c);rootS=c.r.s.w;beginClock=c.researchMasterCycles();ramBefore.assign(c.wram,c.wram+0x20000);trace.clear();accesses.clear();}
   if(active){if(trace.size()>=250000){std::cerr<<"trace overflow\n";exit(12);}trace.push_back(prevPC);}
  }else {
  if(publog.is_open()){if(!interruptStack.empty()&&c.r.s.w==((interruptStack.back()+4)&65535))interruptStack.pop_back();if(pubActive&&std::find(returns.begin(),returns.end(),prevPC)!=returns.end()&&c.r.s.w==((pubRoot+3)&65535)){pubActive=false;pubboundaries<<pubJob<<" "<<currentFrame;for(auto v:pubEntry)pubboundaries<<" "<<v;for(auto v:regs(c))pubboundaries<<" "<<v;pubboundaries<<" "<<pubExpectedReturn<<" "<<c.r.pc.d<<"\n";}}
  if(active && std::find(returns.begin(),returns.end(),prevPC)!=returns.end() && c.r.s.w==((rootS+3)&65535)){
-  std::string stem=out+".case"+std::to_string(caseIndex++);binary(stem+".input",ramBefore.data(),ramBefore.size());binary(stem+".output",c.wram,0x20000);result(stem+".json",entryRegs,regs(c),trace,(uint32_t)(c.researchMasterCycles()-beginClock));savebus(stem+".bus.tsv",accesses);{std::ofstream f(stem+".frames.json");f<<"{\"entry_frame\":"<<entryFrame<<",\"exit_frame\":"<<currentFrame<<"}\n";}active=false;
+  std::string stem=out+".case"+std::to_string(caseIndex++);binary(stem+".input",ramBefore.data(),ramBefore.size());binary(stem+".output",c.wram,0x20000);result(stem+".json",entryRegs,regs(c),trace,(uint32_t)(c.researchMasterCycles()-beginClock),c.r.pc.d);savebus(stem+".bus.tsv",accesses);{std::ofstream f(stem+".frames.json");f<<"{\"entry_frame\":"<<entryFrame<<",\"exit_frame\":"<<currentFrame<<"}\n";}active=false;if(saveWatch)saveSnapshot("exit");
   if(mode!="capture" && caseIndex>=maxCases)c.r.stp=true;
  }
  }
@@ -93,7 +115,7 @@ static void observeCPU(SuperFamicom::CPU& c,bool before){
 static void observeSA1(SuperFamicom::SA1& s,bool before){
  if(before){saPrev=s.r.pc.d;if(!saDone&&!saActive&&saPrev==0x400){saActive=true;saEntry=regs(s);saRootS=s.r.s.w;saBegin=s.researchCycles;saIramBefore.assign(s.iram.data(),s.iram.data()+s.iram.size());saBwBefore.assign(s.bwram.data(),s.bwram.data()+s.bwram.size());}
   if(saActive){if(saTrace.size()>=250000)exit(13);saTrace.push_back(saPrev);}
- }else if(saActive && s.r.s.w==((saRootS+3)&65535) && s.r.pc.d>=0x700 && s.r.pc.d<0x800){saActive=false;saDone=true;result(out+".sa1.json",saEntry,regs(s),saTrace,s.researchCycles-saBegin);savebus(out+".sa1.bus.tsv",saAccesses);binary(out+".sa1.iram.input",saIramBefore.data(),saIramBefore.size());binary(out+".sa1.iram.output",s.iram.data(),s.iram.size());binary(out+".sa1.bwram.input",saBwBefore.data(),saBwBefore.size());binary(out+".sa1.bwram.output",s.bwram.data(),s.bwram.size());}
+ }else if(saActive && s.r.s.w==((saRootS+3)&65535) && s.r.pc.d>=0x700 && s.r.pc.d<0x800){saActive=false;saDone=true;result(out+".sa1.json",saEntry,regs(s),saTrace,s.researchCycles-saBegin,s.r.pc.d);savebus(out+".sa1.bus.tsv",saAccesses);binary(out+".sa1.iram.input",saIramBefore.data(),saIramBefore.size());binary(out+".sa1.iram.output",s.iram.data(),s.iram.size());binary(out+".sa1.bwram.input",saBwBefore.data(),saBwBefore.size());binary(out+".sa1.bwram.output",s.bwram.data(),s.bwram.size());}
 }
 int main(int argc,char** argv){
  if(argc<12){std::cerr<<"rom manifest ipl frames output input-file capture|oracle|fixture entry-pc return-pcs max-cases seed-stem-or-dash\n";return 2;}
@@ -104,15 +126,18 @@ int main(int argc,char** argv){
  for(auto key:{"Hacks/Coprocessor/DelayedSync","Hacks/CPU/FastMath","Hacks/PPU/Fast","Hacks/DSP/Fast","Hacks/Hotfixes","Video/BlurEmulation"})if(!core.configure(key,"false"))return 4;
  core.configure("Hacks/CPU/Overclock","100");core.configure("Hacks/SA1/Overclock","100");core.configure("Hacks/Entropy","None");
  if(!core.load())return 5;core.connect(SuperFamicom::ID::Port::Controller1,SuperFamicom::ID::Device::Gamepad);core.power();SuperFamicom::random.seed(0,0);
+ if(host.synthetic){if(getenv("SFC_RESUME_STATE"))return 32;const char* m=getenv("SFC_SAVE_MAPPER");if(!m)return 33;saveMapper=m;if(saveMapper!="hirom"&&saveMapper!="lorom"&&saveMapper!="sa1")return 34;saveWatch=true;saveEvents.open(out+".save-bus.tsv");saveSnapshot("loaded");{std::ofstream f(out+".allocation.json");auto& c=SuperFamicom::cartridge;f<<"{\"program_bytes\":"<<(c.has.SA1?SuperFamicom::sa1.rom.size():c.rom.size())<<",\"save_bytes\":"<<(c.has.SA1?SuperFamicom::sa1.bwram.size():c.ram.size())<<",\"sa1\":"<<(c.has.SA1?"true":"false")<<"}\n";}}
  if(const char* state=getenv("SFC_RESUME_STATE")){std::ifstream f(state,std::ios::binary);std::vector<uint8_t> b((std::istreambuf_iterator<char>(f)),{});serializer s(b.data(),b.size());if(!core.unserialize(s))return 17;}
  if(seed!="-"){std::ifstream file(seed+".input",std::ios::binary);std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(file)),{});if(bytes.size()!=0x20000)return 7;seedRam=bytes;memcpy(SuperFamicom::cpu.wram,bytes.data(),bytes.size());std::ifstream r(seed+".regs");while(r>>v)seedRegs.push_back(v);if(seedRegs.size()!=8)return 8;}
- if(mode=="fixture"){memset(SuperFamicom::sa1.iram.data(),0xa5,SuperFamicom::sa1.iram.size());memset(SuperFamicom::sa1.bwram.data(),0xa5,SuperFamicom::sa1.bwram.size());}
+ if(mode=="fixture"){memset(SuperFamicom::sa1.iram.data(),0xa5,SuperFamicom::sa1.iram.size());if(!host.synthetic)memset(SuperFamicom::sa1.bwram.data(),0xa5,SuperFamicom::sa1.bwram.size());}
  if(const char* config=getenv("SFC_PUBLICATION_CONFIG")){std::ifstream f(config);f>>std::hex>>pub.nmi>>pub.irq>>pub.gate;unsigned a,b;while(f>>a>>b)pub.ranges.emplace_back(a,b);publog.open(out+".publication.tsv");pubboundaries.open(out+".publication-boundaries.tsv");}
  bool on=getenv("SFC_OBSERVER_OFF")==nullptr;if(!on&&mode!="capture")return 9;
  SuperFamicom::cpu.researchWRAMPort=on?cpuWRAMPort:nullptr;SuperFamicom::cpu.researchTransfer=on?cpuTransfer:nullptr;SuperFamicom::cpu.researchMemory=on?cpuMemory:nullptr;SuperFamicom::sa1.researchMemory=on?saMemory:nullptr;SuperFamicom::sa1.researchEnabled=on;SuperFamicom::cpu.researchInstruction=on?observeCPU:nullptr;SuperFamicom::sa1.researchInstruction=on?observeSA1:nullptr;
+ if(const char* script=getenv("SFC_BUS_PROBE")){std::ifstream input(script);std::ofstream log(out+".mapping.tsv");char op;unsigned address,value;while(input>>op>>std::hex>>address>>value){if(op=='w')SuperFamicom::bus.write(address,value);else if(op=='r')log<<std::dec<<address<<" "<<(unsigned)SuperFamicom::bus.read(address,value)<<"\n";else return 35;}}
  for(unsigned f=0;f<frames;f++){currentFrame=f;host.frame=f;host.mask=masks[f];core.run();}
  if(mode=="fixture"){binary(out+".final.iram",SuperFamicom::sa1.iram.data(),SuperFamicom::sa1.iram.size());binary(out+".final.bwram",SuperFamicom::sa1.bwram.data(),SuperFamicom::sa1.bwram.size());}
+ if(host.synthetic){saveSnapshot("final");core.save();binary(out+".save-file",host.save->bytes.data(),host.save->bytes.size());}
  binary(out+".wram",SuperFamicom::cpu.wram,0x20000);host.screenshot(out+".ppm");std::cout<<"{\"mode\":\""<<mode<<"\",\"frames\":"<<frames<<",\"cases\":"<<caseIndex<<",\"sa1_completed\":"<<(saDone?"true":"false")<<",\"final_pc\":"<<SuperFamicom::cpu.r.pc.d<<"}\n";
  {std::ofstream f(out+".observer-summary.json");f<<"{\"nmi_entries\":"<<nmiCount<<",\"irq_entries\":"<<irqCount<<",\"nmi_during_bridge\":"<<nmiActive<<",\"irq_during_bridge\":"<<irqActive<<",\"publication_jobs\":"<<pubJob<<",\"final_job_active\":"<<(pubActive?"true":"false")<<"}\n";}
- SuperFamicom::cpu.researchWRAMPort=nullptr;SuperFamicom::cpu.researchTransfer=nullptr;SuperFamicom::cpu.researchMemory=nullptr;SuperFamicom::sa1.researchMemory=nullptr;SuperFamicom::cpu.researchInstruction=nullptr;SuperFamicom::sa1.researchInstruction=nullptr;auto s=core.serialize();binary(out+".state",s.data(),s.size());core.unload();return on&&caseIndex<maxCases?10:0;
+ SuperFamicom::cpu.researchWRAMPort=nullptr;SuperFamicom::cpu.researchTransfer=nullptr;SuperFamicom::cpu.researchMemory=nullptr;SuperFamicom::sa1.researchMemory=nullptr;SuperFamicom::cpu.researchInstruction=nullptr;SuperFamicom::sa1.researchInstruction=nullptr;if(!host.synthetic){auto s=core.serialize();binary(out+".state",s.data(),s.size());}core.unload();if(host.synthetic){if(!core.load())return 36;core.power();saveSnapshot("reloaded");core.unload();{std::ofstream log(out+".vfs-opens.tsv");for(auto v:host.opens)log<<v.first<<" "<<v.second<<"\n";}std::ofstream f(out+".save-summary.json");f<<"{\"read_opens\":"<<host.saveReads<<",\"write_opens\":"<<host.saveWrites<<",\"read_bytes\":"<<host.save->reads<<",\"write_bytes\":"<<host.save->writes<<",\"overflow\":"<<host.save->overflow<<",\"unexpected_open_requests\":"<<host.unexpected<<",\"bus_reads\":"<<saveReadsBus<<",\"bus_writes\":"<<saveWritesBus<<",\"unsafe_transfer_or_vbr_accesses\":"<<unsafeTransferPaths<<"}\n";}return on&&caseIndex<maxCases?10:0;
 }

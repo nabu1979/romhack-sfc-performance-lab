@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/bus-probe",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/historical-replay/private/contra-spirits-jp-0.sfc",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/source/sa1-2m.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/historical-replay/private/contra-spirits-jp-0-fixture",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/source/no-input.txt",
+    "fixture",
+    "208200",
+    "208273",
+    "1",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/historical-replay/private/contra-spirits-jp-0-seed"
+  ],
+  "environment": {},
+  "executable_sha256": "a62f4d1399b140d93384e8dd33dd4842db1a1a2bcbbab5856bbc18857f631bdc",
+  "wall_seconds": 0.6173365879949415,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152380,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "caa580038dc8fa86fcabed3ee1caa4438bd2c268f816c3d74c3b5dee1ab7bf39"
+}

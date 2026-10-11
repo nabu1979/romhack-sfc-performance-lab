@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/bus-probe",
+    "sfc-generalization-20261011/private/roms/chou-makaimura-jp.sfc",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/source/lorom-1m.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/historical-replay/private/chou-makaimura-jp-0-oracle",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/source/no-input.txt",
+    "oracle",
+    "18593",
+    "185ba",
+    "1",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/historical-replay/private/chou-makaimura-jp-0-seed"
+  ],
+  "environment": {},
+  "executable_sha256": "a62f4d1399b140d93384e8dd33dd4842db1a1a2bcbbab5856bbc18857f631bdc",
+  "wall_seconds": 0.466530337012955,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149916,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "3c2f70db8a437bf3663c64284d623f63efc200038f7c8f7da38e07c1d022a289"
+}

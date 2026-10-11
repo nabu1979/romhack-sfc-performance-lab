@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "unit_tests": 108,
+  "new_titles": 2,
+  "synthetic_contexts": 8,
+  "original_mapper_oracle": true,
+  "save_patterns": 2,
+  "negative_save_controls": 6,
+  "canonical_roundtrip_offsets": 4194304,
+  "pinned_core_bus_read_assertions": 3278,
+  "historical_profiles_byte_identical": 6,
+  "historical_game_input_replays": 6,
+  "gradius_completed_rom_byte_identical": true,
+  "scope": "isolated kernels / source mapper / save exclusion, not completed new game ports",
+  "review_corrections": [
+    "save watcher SA1 50-5f and indirect-path activation",
+    "DP/stack extraction proof and transfer alias rejection",
+    "source-only hash separated from relocated structure",
+    "synthetic serialization omitted to close observer-off execution",
+    "stack negative tests target intended checker; save corruption persists through reload"
+  ],
+  "historical_development_failures": [
+    "first compiler attempt uintmax stream ambiguity corrected",
+    "initial VFS expected-count assumptions corrected for unload saves and explicitly denied optional MSU1 request",
+    "final reproduction rerun in fresh workspace with final source"
+  ]
+}

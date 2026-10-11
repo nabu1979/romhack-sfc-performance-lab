@@ -31,14 +31,12 @@ def lorom_pc(off):
 
 def admit(source,p):
  require(p.get('schema_version')==1,'unknown profile schema')
- s=p['source'];require(s['mapper']=='lorom','unsupported mapper')
- require(len(source)==s['bytes'],'source length mismatch');require(hashlib.sha256(source).hexdigest()==s['sha256'],'source hash mismatch')
- require(source[0x7fd5]==s['mapmode']==0x20,'source mapmode not admitted')
- require(source[0x7fd6]==s['cartridge_type']==0,'existing cartridge hardware is not admitted')
- require(source[0x7fdb]==s['header_revision'],'source revision mismatch')
+ from source_mapping import validate_source,source_pc
+ source_info=validate_source(source,p);s=p['source'];extracted=source_info['source_image_policy']=='extract-kernel-only'
  k=p['kernel'];require(k['return_opcode']==0x6b,'only RTL root kernels are admitted');require(k['file_offset']>=0 and k['bytes']>0 and k['file_offset']+k['bytes']<=len(source),'kernel outside source')
- require(k['file_offset']//0x8000==(k['file_offset']+k['bytes']-1)//0x8000,'source kernel crosses a LoROM file-bank boundary')
- require(lorom_pc(k['file_offset'])==k['source_pc'],'kernel mapping mismatch')
+ bank_bytes=0x8000 if s['mapper']=='lorom' else 0x10000
+ require(k['file_offset']//bank_bytes==(k['file_offset']+k['bytes']-1)//bank_bytes,'source kernel crosses its mapping bank boundary')
+ require(source_pc(s,k['file_offset'])==k['source_pc'],'kernel mapping mismatch')
  a=p['abi'];require(not a['entry_e'],'emulation mode is not admitted')
  require(a['capture_exit'] in ('known-m16-x16','dynamic'),'unknown result ABI')
  if a['capture_exit']=='known-m16-x16':require(a['exit_mx']==[False,False],'result widths inconsistent')
@@ -49,8 +47,9 @@ def admit(source,p):
  require(a['pass_registers'] in ('p-only','a-x-y-p'),'unknown input ABI')
  l=p['layout'];require(l['kernel_iram']==0x400 and l['worker_iram']==0x700 and l['mailbox_iram']==0x200 and l['sa1_stack_top']==0x1ef,'unsupported reserved layout')
  require(l['image_bytes']==0x400 and k['bytes']<=0x300,'kernel overlaps worker')
- require(len(source)<l['output_bytes']<=0x200000 and l['output_bytes']&(l['output_bytes']-1)==0,'output ROM must be expanded power of two')
- require(l['boot_file_offset']>=len(source) and l['boot_file_offset']+0x200<=l['interface_file_offset'],'boot placement overlap')
+ require(0x100000<=l['output_bytes']<=0x200000 and l['output_bytes']&(l['output_bytes']-1)==0,'target fixture ROM must be supported power of two')
+ if not extracted:require(len(source)<l['output_bytes'],'preserved source ROM must be expanded')
+ require((extracted or l['boot_file_offset']>=len(source)) and l['boot_file_offset']+0x200<=l['interface_file_offset'],'boot placement overlap')
  require(l['interface_file_offset']+0xe00<=l['image_file_offset'] and l['image_file_offset']+l['image_bytes']<=l['output_bytes'],'code placement overlap')
  for key,size in [('boot_file_offset',0x200),('interface_file_offset',0xe00),('image_file_offset',l['image_bytes'])]:
   require(l[key]//0x8000==(l[key]+size-1)//0x8000,'code/image may not cross a LoROM file-bank boundary')
@@ -71,7 +70,7 @@ def admit(source,p):
  if 'dynamic_transfer' in p:
   from dynamic_contract import validate_dynamic
   validate_dynamic(p)
- return {'admitted':True,'mapper':'lorom','existing_special_chip':False,'uses_dma0':uses_dma,'admission_does_not_prove_full_game_safety':True}
+ return {'admitted':True,'source_contract':source_info,'mapper':s['mapper'],'existing_special_chip':False,'uses_dma0':uses_dma,'admission_does_not_prove_full_game_safety':True}
 
 LENGTH_ROWS=['222222221M113334','2222222213113334','324222221M113334','2222222213113334','122232221M113334','2222322213114334','123222221M113334','2222222213113334','223222221M113334','2222222213113334','X2X222221M113334','2222222213113334','X22222221M113334','2222222213113334','X22222221M113334','2222322213114334']
 LENGTHS=''.join(LENGTH_ROWS)
@@ -79,7 +78,7 @@ BRANCHES={0x10,0x30,0x50,0x70,0x90,0xb0,0xd0,0xf0,0x80,0x82}
 CONTEXT_OPS={0x2b,0x5b,0x9a}
 FORBIDDEN={0x00,0x02,0x1b,0x20,0x28,0x3b,0x60,0xba,0x40,0x44,0x4b,0x54,0x62,0x6c,0x7c,0xcb,0xdb,0xdc,0xfb,0xfc}|set(range(0x03,0x100,0x10))
 def audit_kernel(source,p):
- k=p['kernel'];b=source[k['file_offset']:k['file_offset']+k['bytes']];base=k['source_pc'];boundary=tuple(k['entry_mx']);q=deque([(0,*boundary)]);seen=set();decoded={};covered={};control=[];context=[];returns=[]
+ k=p['kernel'];b=source[k['file_offset']:k['file_offset']+k['bytes']];require('sha256' not in k or hashlib.sha256(b).hexdigest()==k['sha256'],'kernel hash mismatch');base=k['source_pc'];boundary=tuple(k['entry_mx']);q=deque([(0,*boundary)]);seen=set();decoded={};covered={};control=[];context=[];returns=[]
  while q:
   off,m,x=q.popleft()
   if (off,m,x) in seen:continue
@@ -108,7 +107,10 @@ def audit_kernel(source,p):
  if 'expected_instruction_sites' in k:require(len(decoded)==k['expected_instruction_sites'],'instruction census changed')
  return {'instructions':[{'offset':off,'opcode':op,'bytes':n} for off,(op,n) in sorted(decoded.items())],'instruction_sites':len(decoded),'width_states':len(seen),'covered_bytes':len(covered),'kernel_bytes':len(b),'control':control,'returns':returns,'reviewed_context_sites':sorted(set(context)),'scope':'restricted structural CFG; data/stack ownership is a separate profile and live verification obligation'}
 def relocate(source,p):
- a=audit_kernel(source,p);k=p['kernel'];b=bytearray(source[k['file_offset']:k['file_offset']+k['bytes']]);base=p['layout']['kernel_iram']
+ a=audit_kernel(source,p)
+ from source_mapping import audit_extraction
+ audit_extraction(p,a,source)
+ k=p['kernel'];b=bytearray(source[k['file_offset']:k['file_offset']+k['bytes']]);base=p['layout']['kernel_iram']
  if k['relocate_internal_control']:
   for c in a['control']:b[c['offset']+1:c['offset']+1+c['operand_width']]=(base+c['target_offset']).to_bytes(c['operand_width'],'little')
  patched=set()
@@ -121,7 +123,7 @@ def relocate(source,p):
   require(0<=at and at+w<=len(b),'relocation outside kernel');old=int.from_bytes(b[at:at+w],'little')
   if 'expected' in f:require(old==f['expected'],'relocation source mismatch')
   value=f.get('replacement',old+f.get('add',0));require(0<=value<1<<(8*w),'relocation overflow');b[at:at+w]=value.to_bytes(w,'little')
- q=copy.deepcopy(p);q['kernel'].update(file_offset=0,source_pc=base);q['kernel']['data_relocations']=[];after=audit_kernel(b,q)
+ q=copy.deepcopy(p);q['kernel'].update(file_offset=0,source_pc=base);q['kernel']['data_relocations']=[];q['kernel'].pop('sha256',None);after=audit_kernel(b,q)
  for key in ['instructions','instruction_sites','width_states','covered_bytes','control','returns','reviewed_context_sites']:require(after[key]==a[key],'relocated control/width structure changed')
  a['relocated_structure_reaudited']=True
  a['modified_bytes']=sum(x!=y for x,y in zip(b,source[k['file_offset']:k['file_offset']+k['bytes']]));return b,a
@@ -187,6 +189,7 @@ def finalize_header(rom,title):
  rom[0x7fd5:0x7fd9]=bytes([0x23,0x34,len(rom).bit_length()-11,7]);rom[0x7fdc:0x7fe0]=bytes([255,255,0,0]);s=sum(rom)&65535;rom[0x7fdc:0x7fe0]=struct.pack('<HH',s^65535,s);return s
 
 def build_live(source,p,baseline=False):
+ require(p.get('source_image_policy','preserve-source')=='preserve-source','extracted source has no live mapper/save adapter')
  require(p.get("integration_status")=="live-hook-validated" and "live_hook" in p,"profile has no admitted live game hook")
  image,interface,info=runtime(source,p);l=p['layout'];boot=p['live_boot'];rom=bytearray(source)+bytearray([255])*(l['output_bytes']-len(source))
  expected=bytes.fromhex(boot['expected_prefix_hex']);off=boot['reset_hook_offset'];require(source[off:off+len(expected)]==expected and len(expected)==4,'reset hook source mismatch')

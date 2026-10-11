@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "ff6-jp-clear-char-prop",
+  "purpose": "isolated source-mapper / mixed-width ABI / synthetic-save exclusion test; not a speedup candidate",
+  "source": {
+    "sha256": "7187333502021addc80ce27d5b0b4316dcac9318871e1c3ed5ed474b10177b65",
+    "bytes": 3145728,
+    "mapper": "hirom",
+    "mapmode": 49,
+    "cartridge_type": 2,
+    "header_revision": 0,
+    "header_offset": 65472,
+    "sram_bytes": 8192
+  },
+  "kernel": {
+    "file_offset": 1362432,
+    "source_pc": 13945344,
+    "bytes": 29,
+    "entry_mx": [
+      true,
+      false
+    ],
+    "return_opcode": 107,
+    "allow_context_opcodes": [],
+    "require_full_byte_coverage": true,
+    "expected_instruction_sites": 15,
+    "relocate_internal_control": true,
+    "data_relocations": [],
+    "sha256": "009edb256cdccb14aa5f36d670ea9cca87a75a1ba1f3f7343afc46e665ab25bc"
+  },
+  "abi": {
+    "entry_d": 0,
+    "entry_dbr": 0,
+    "entry_e": false,
+    "worker_d": 0,
+    "worker_dbr": 0,
+    "pass_registers": "a-x-y-p",
+    "capture_exit": "dynamic",
+    "exit_mx": [
+      true,
+      false
+    ],
+    "output_d_matches_entry": true,
+    "exit_d": 0,
+    "output_dbr_matches_entry": true
+  },
+  "transfers": {
+    "inputs": [
+      {
+        "region": "iram",
+        "wram_offset": 0,
+        "device_offset": 0,
+        "bytes": 2,
+        "method": "cpu16"
+      }
+    ],
+    "outputs": [
+      {
+        "region": "iram",
+        "wram_offset": 105,
+        "device_offset": 105,
+        "bytes": 16,
+        "method": "cpu16"
+      }
+    ]
+  },
+  "layout": {
+    "output_bytes": 1048576,
+    "boot_file_offset": 524288,
+    "interface_file_offset": 524800,
+    "image_file_offset": 528384,
+    "kernel_iram": 1024,
+    "worker_iram": 1792,
+    "image_bytes": 1024,
+    "sa1_stack_top": 495,
+    "mailbox_iram": 512
+  },
+  "live_boot": {
+    "initial_scpu_stack": 7679
+  },
+  "status": "isolated synthetic-input test only; no natural callsite or game/save adapter admitted",
+  "integration_status": "isolated-kernel-only",
+  "ownership_review": {
+    "status": "manual-static-and-execution-contract",
+    "mmio_in_kernel_allowed": false,
+    "stack_scratch_bound_bytes": 32,
+    "title_specific_interrupt_safety": "not established; no live hook admitted",
+    "data_access_proof": "straight-line direct-page non-indexed data only (FF6) or stack-only register leaf (RS1), with original mapper oracle and whole-envelope save exclusion"
+  },
+  "rom_id": "ff6-jp-clear-char-prop",
+  "source_image_policy": "extract-kernel-only",
+  "isolation": {
+    "original_save_access": "excluded",
+    "fixture_memory": "volatile-iram-only",
+    "rom_data_reads": false
+  }
+}

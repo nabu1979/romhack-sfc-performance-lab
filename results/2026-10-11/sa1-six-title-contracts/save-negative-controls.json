@@ -1,0 +1,280 @@
+{
+  "passed": true,
+  "controls": [
+    {
+      "name": "same-value-bank50",
+      "rejected": true,
+      "save_bytes_unchanged": true,
+      "checks": {
+        "passed": false,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "entry": true,
+          "exit": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": false,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 1,
+          "bus_writes": 1,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      }
+    },
+    {
+      "name": "wrong-page-corruption",
+      "rejected": true,
+      "save_bytes_unchanged": false,
+      "checks": {
+        "passed": false,
+        "checks": {
+          "loaded": true,
+          "final": false,
+          "file": false,
+          "reloaded": false,
+          "entry": true,
+          "exit": false,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": false,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 1,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      }
+    },
+    {
+      "name": "unobserved-vbr-path",
+      "rejected": true,
+      "save_bytes_unchanged": true,
+      "checks": {
+        "passed": false,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "entry": true,
+          "exit": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": false
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 1
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      }
+    },
+    {
+      "name": "dma-trigger-register",
+      "rejected": true,
+      "save_bytes_unchanged": true,
+      "checks": {
+        "passed": false,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "entry": true,
+          "exit": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": false
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 1
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      }
+    },
+    {
+      "name": "volatile-save",
+      "rejected": true,
+      "checks": {
+        "passed": false,
+        "checks": {
+          "loaded": false,
+          "final": false,
+          "file": true,
+          "reloaded": false,
+          "entry": false,
+          "exit": false,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": false,
+          "reload_equals_final": true,
+          "read_opens": false,
+          "write_opens": false,
+          "read_bytes": false,
+          "write_bytes": false,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 0,
+          "write_opens": 0,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      }
+    },
+    {
+      "name": "wrong-128k-save-size",
+      "rejected": true,
+      "checks": {
+        "passed": false,
+        "checks": {
+          "loaded": false,
+          "final": false,
+          "file": true,
+          "reloaded": false,
+          "entry": false,
+          "exit": false,
+          "physical_save_allocation": false,
+          "saved_bytes_equal_final": false,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": false,
+          "overflow": false,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 393216,
+          "overflow": 368640,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 131072,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      }
+    }
+  ],
+  "scope": "fault injection into newly generated private fixtures; no original or completed title ROM changed"
+}

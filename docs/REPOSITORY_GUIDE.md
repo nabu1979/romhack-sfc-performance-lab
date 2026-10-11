@@ -4,6 +4,9 @@
 
 ## 最新の共通runtime
 
+[6タイトルのmapper・保存契約](SA1_SIX_TITLE_SOURCE_SAVE_CONTRACTS_2026-10-11.md) → [再現CLI](../experiments/sa1-profile-runtime/README.md) → [集計](../results/2026-10-11/sa1-six-title-contracts/README.md)。共通coreとprofileを継続使用し、元source mapperと独立fixtureを分ける。以下の動的/公開段階のartifact manifestはe66dab5固定時点の記録として読む。
+
+
 [動的参照・割込み公開の結果](SA1_DYNAMIC_AND_PUBLICATION_CONTRACTS_2026-10-11.md) → [現在の再現CLI](../experiments/sa1-profile-runtime/README.md) → [新しい集計](../results/2026-10-11/sa1-dynamic-publication/README.md)。
 
 以下の4タイトル段階はf974時点の履歴として読む。

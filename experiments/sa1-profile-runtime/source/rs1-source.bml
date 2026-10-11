@@ -1,0 +1,11 @@
+game
+  label: Owner-supplied RS1 original source
+  region: NTSC
+  board: LOROM-RAM#A
+    memory type=ROM content=Program size=0x100000
+    memory type=RAM content=Save size=0x2000
+board: LOROM-RAM#A
+  memory type=ROM content=Program
+    map address=00-6f,80-ef:8000-ffff mask=0x8000
+  memory type=RAM content=Save
+    map address=70-7d,f0-ff:0000-ffff mask=0x8000

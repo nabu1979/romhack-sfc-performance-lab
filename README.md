@@ -1,6 +1,6 @@
 # SFC Performance Lab
 
-SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な待機に切り分け、SA-1化の見込みを根拠付きで評価する研究です。目標は、再利用できる解析・判定基盤です。Gradius IIIの実ゲーム用SA-1 OAM版を作成した後、2026-10-11の追加依頼により、最初に提供された4タイトルで汎用性を優先するSA-1研究へ対象を拡げました。
+SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な待機に切り分け、SA-1化の見込みを根拠付きで評価する研究です。目標は、再利用できる解析・判定基盤です。Gradius IIIの実ゲーム用SA-1 OAM版を作成した後、2026-10-11の追加依頼により、提供された4タイトルから、追加のFF6・ロマサガ1を含む6タイトルへ、汎用性を優先するSA-1研究を拡げました。
 
 ## まず読む
 
@@ -9,11 +9,17 @@ SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な�
 - **過去の説明と経緯:** [保存履歴](docs/history/README.md)
 - **研究の独立性と既存資料の扱い:** [方針](docs/INDEPENDENCE_AND_SCOPE.md)
 
-## 最新の成果: 動的参照と割込み公開の共通契約
+## 最新の成果: 6タイトルの source mapper・保存RAM契約
+
+[6作比較・結果・適用条件](docs/SA1_SIX_TITLE_SOURCE_SAVE_CONTRACTS_2026-10-11.md)。FF6/ロマサガ1にも共通coreを再利用し、元mapperでのCPU結果とSA-1を8条件で照合。HiROMのmirror、SRAMのalias、合成保存のload/save/reload、故障を拒否する条件を検証しました。新2作は隔離leafの実証で、ゲーム全体の移植・save adapterは未対応です。
+
+目的は、将来の改造で選べる処理退避手段を増やし、その適用条件を知ること。全改造への必須適用や速度・追加機能の保証にはしません。
+
+## 前段: 動的参照と割込み公開の共通契約
 
 [結果・適用条件](docs/SA1_DYNAMIC_AND_PUBLICATION_CONTRACTS_2026-10-11.md)。魂斗羅の動的palette処理4入力を元CPUと照合し、超魔界村の第1面で元のNMI/IRQを残した回収・公開契約を検証。小仕事が遅くなる条件、負の対照、observerの観測漏れ修正も保存しました。将来の改造設計で選べる処理退避手段を増やす基礎研究です。
 
-追加提供されたFF6・ロマサガ1では、HiROM/FastROMとbattery/save mappingが次の課題です。現coreはまだ対応済みとして受け入れません。
+この前段のコード・manifestはe66dab5に固定。新2作のsource抽出と保存排除は上記の最新段階で追加し、live mapper/save移植は引き続き拒否します。
 
 ## 前段: 4タイトルの共通SA-1 runtime
 

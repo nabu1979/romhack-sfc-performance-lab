@@ -9,7 +9,9 @@ def build_fixture(source,p,r,repeat=False,original_call=False):
  require(r[4]==p['abi']['entry_d'] and r[6]==p['abi']['entry_dbr'],'captured D/DBR contract mismatch')
  if 'entry_decimal' in p['abi']:require(bool(r[5]&8)==p['abi']['entry_decimal'],'captured decimal mode mismatch')
  require([bool(r[5]&32),bool(r[5]&16)]==p['kernel']['entry_mx'],'captured width mismatch')
- image,interface,info=runtime(source,p);l=p['layout'];rom=bytearray(source)+bytearray([255])*(l['output_bytes']-len(source))
+ image,interface,info=runtime(source,p);l=p['layout'];extracted=p.get('source_image_policy')=='extract-kernel-only'
+ require(not(extracted and original_call),'extracted fixture does not contain the original mapped S-CPU program')
+ rom=bytearray([255])*l['output_bytes'] if extracted else bytearray(source)+bytearray([255])*(l['output_bytes']-len(source))
  c=install_boot(Code().emit(0x18,0xfb,0x78,0xd8),p,None)
  c.label("fixture_context")
  c.emit(0xe2,0x20).imm(0xa9,r[6]).emit(0x48,0xab,0xc2,0x30).imm(0xa9,r[4],2).emit(0x5b).imm(0xa2,r[1],2).imm(0xa0,r[2],2).emit(0xe2,0x20).imm(0xa9,r[5]).emit(0x48,0xc2,0x20).imm(0xa9,r[0],2).emit(0x28).addr(0x22,p['kernel']['source_pc'] if original_call else lorom_pc(l['interface_file_offset']),3)

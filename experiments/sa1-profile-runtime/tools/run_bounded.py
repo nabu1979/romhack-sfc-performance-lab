@@ -16,5 +16,5 @@ with log.open('wb') as f:
  try:rc=child.wait(timeout=90)
  except subprocess.TimeoutExpired:
   timed=True;os.killpg(child.pid,signal.SIGKILL);rc=child.wait()
-r={'argv':cmd,'environment':{k:os.environ[k] for k in ['SFC_POKES','SFC_OBSERVER_OFF','SFC_UNIQUE_DESCRIPTOR','SFC_PUBLICATION_CONFIG','SFC_RESUME_STATE'] if k in os.environ},'executable_sha256':executable_sha,'wall_seconds':time.monotonic()-start,'returncode':rc,'timed_out':timed,'max_rss_kib':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'limits':{'affinity_cores':1,'nice':10,'wall_seconds':90,'address_space_bytes':2*1024**3,'runtime_network':'not used'}}
+r={'argv':cmd,'environment':{k:os.environ[k] for k in ['SFC_POKES','SFC_OBSERVER_OFF','SFC_UNIQUE_DESCRIPTOR','SFC_PUBLICATION_CONFIG','SFC_RESUME_STATE','SFC_SYNTHETIC_SAVE','SFC_SAVE_MAPPER','SFC_BUS_PROBE'] if k in os.environ},'executable_sha256':executable_sha,'wall_seconds':time.monotonic()-start,'returncode':rc,'timed_out':timed,'max_rss_kib':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'limits':{'affinity_cores':1,'nice':10,'wall_seconds':90,'address_space_bytes':2*1024**3,'runtime_network':'not used'}}
 Path(a.record).write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r));raise SystemExit(rc if rc>=0 else 128-rc)

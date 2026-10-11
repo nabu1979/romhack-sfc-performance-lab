@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/bus-probe",
+    "${LAB_ROOT}/${PRIVATE_INPUTS}/ff6/normalized/Final-Fantasy-VI-J-normalized.sfc",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/source/ff6-source.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/final-reproduction/private/ff6-case1-source",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/source/no-input.txt",
+    "oracle",
+    "d4ca00",
+    "d4ca1c",
+    "1",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/final-reproduction/private/ff6-case1"
+  ],
+  "environment": {
+    "SFC_SYNTHETIC_SAVE": "1",
+    "SFC_SAVE_MAPPER": "hirom"
+  },
+  "executable_sha256": "a62f4d1399b140d93384e8dd33dd4842db1a1a2bcbbab5856bbc18857f631bdc",
+  "wall_seconds": 1.1683980849920772,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 156840,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "c4d2d3415f185c7bc1caec48be2a1fb680156a8f005be9468f80038617e9dc5f"
+}

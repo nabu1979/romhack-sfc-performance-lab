@@ -1,11 +1,15 @@
 # Profile-driven SA-1 runtime prototype
 
-[動的参照・割込み公開の最新結果](../../docs/SA1_DYNAMIC_AND_PUBLICATION_CONTRACTS_2026-10-11.md) と [前段の4タイトル検証](../../docs/SA1_FOUR_TITLE_GENERALIZATION_2026-10-11.md)。
+[動的参照・割込み公開の前段結果](../../docs/SA1_DYNAMIC_AND_PUBLICATION_CONTRACTS_2026-10-11.md) と [前段の4タイトル検証](../../docs/SA1_FOUR_TITLE_GENERALIZATION_2026-10-11.md)。
 
 将来の改造設計で選べる「処理をSA-1へ逃がす手段」と、その適用条件を把握する基礎研究。全改造への必須適用や速度・機能数の保証を目標にしない。
 
+[最新: 6タイトルのsource/save契約](../../docs/SA1_SIX_TITLE_SOURCE_SAVE_CONTRACTS_2026-10-11.md)。
+
 ## 構成
 
+- `tools/source_mapping.py`: 元source識別/canonical mapping、隔離leaf DP/stack所有権、保存alias・battery/BML拒否
+- `source/synthetic-save.hpp`: run内生成の8KiB VFS。ユーザーsave入力なし
 - `tools/core.py`: ゲーム定数を持たない制限付き admission / CFG / emitter / transfer / mailbox
 - `tools/dynamic_contract.py`: immutable ROM descriptor→ROM count→線形出力のguard
 - `tools/publication_contract.py`: S-CPUのword無効化、フラグを除外した回収、元continuationへの復帰
@@ -23,7 +27,7 @@
 
 正規化ROMはprivate directoryへ置き、profileのSHAと照合する。ROM、SPC IPL、RAM dump、state、画面、binaryを公開repoへ入れない。ユーザーのsaveファイルは入力にしない。
 
-現在のsource admissionはLoROM map `$20` / type `$00` / native / RTL / 最大2MiB生成物に限定。FF6/ロマサガ1のmapper・battery/save契約はこの段階では未対応。未受入profileを通常live builderへ渡すと拒否する。
+通常のsource保持/live系は従来どおりLoROM/type00に限定。新しいextract-kernel-onlyは監査済みFF6 HiROM/type02とRS1 LoROM/type02を元のmapperで読み、別の自作SA-1 fixtureへ小leafだけ抽出する。ROM-data、BW-RAM workspace、DMA、live hookは拒否する。保存canary試験は専用type35/8KiB BMLを使い、ゲームsave adapterとは分ける。
 
 ## 観測器の構築
 
@@ -51,7 +55,7 @@ export SFC_PROBE=$SFC_DYNAMIC_WORK/private/bus-probe
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-77件。旧37件、dynamic/publication admission境界26件、検証器自体の負例14件。合成ログの負例はemulatorでの実現を主張しない。
+108件。旧77件にsource mapper/extraction/DP/stack/saveの31件を追加。合成ログの負例はemulatorでの実現を主張しない。
 
 ## 動的処理の再現
 
@@ -99,3 +103,15 @@ f974時点の4タイトル一括CLI・37テスト・source hash一覧は、そ�
 source hashや静的CFGの受入だけで、任意のdata依存、interrupt ownership、SRAM互換や全場面の正しさは証明できない。title profile監査と実CPU比較が必要。S-CPU hardware interrupt entryのstack pushはvector到達前なので、stackと回収範囲の明示的な非重複も契約に含める。
 
 GPL-3.0-only。自己作成のemitter/検証コード。既存の人間作成SA-1 game port sourceは含めない。
+
+## FF6 / ロマサガ1のsource・保存契約を再現
+
+```sh
+python3 tools/reproduce_six_title.py   --ff6 /private/ff6-normalized.sfc --rs1 /private/rs1-rev1.sfc   --ipl /private/ipl.rom --probe "$SFC_PROBE"   --out /private/six-title-run-new
+```
+
+既存8条件、mapper境界、6故障注入を順に再現。新output directory必須。source filesのSHAを前後照合する。fresh cartridge reloadは同一process内の新loadで、OS保存や実機batteryの検査ではない。original/source-oracleと別SA-1 fixtureを混同しない。
+
+旧profile生成物の比較は `check_historical_regression.py --baseline-root /private/e66-checkout/experiments/sa1-profile-runtime --rom-dir /private/normalized-roms --gradius-artifact /private/fixed-gradius-v01.sfc --out /private/regression.json`。旧3作の自然入力がある場合は `replay_historical_cases.py --baseline-work /private/four-title-work --ipl /private/ipl.rom --probe "$SFC_PROBE" --out /private/replay-new`。
+
+過去のartifact manifestは、4タイトル段階をf9744300、動的/割込み段階をe66dab5の固定treeで確認する。現在の可変coreを過去hashへ照合しない。

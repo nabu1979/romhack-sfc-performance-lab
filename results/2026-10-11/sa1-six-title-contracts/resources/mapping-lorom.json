@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/bus-probe",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/final-reproduction/private/mapping-lorom.sfc",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/source/rs1-source.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "0",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/final-reproduction/private/mapping-lorom",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/source/no-input.txt",
+    "capture",
+    "0",
+    "0",
+    "0",
+    "-"
+  ],
+  "environment": {
+    "SFC_SYNTHETIC_SAVE": "0",
+    "SFC_SAVE_MAPPER": "lorom",
+    "SFC_BUS_PROBE": "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/final-reproduction/private/mapping-lorom.txt"
+  },
+  "executable_sha256": "a62f4d1399b140d93384e8dd33dd4842db1a1a2bcbbab5856bbc18857f631bdc",
+  "wall_seconds": 0.667257774999598,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149348,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "93b03b0927d732e1398499324fcda4aa4146cb20c18d6bffb3f70b54503cb076"
+}

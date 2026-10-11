@@ -19,3 +19,5 @@
 生ROM、IPL、game RAM、画面、state、実行binaryは含めない。ジョブ別bus値はprivateに保持し、公開物にはカウント・判定・hashを残す。
 
 古いv01–v05の公開所有権ログにはWRAM-port内側の観測漏れがあった。ここで公開するpublication集計はv06で再取得したもの。過去の4タイトルcheckpointはcommit f9744300に固定して参照し、以前のmanifestを現在のcore hashとして読まない。
+
+このartifact-manifestは [e66dab5の固定tree](https://github.com/nabu1979/romhack-sfc-performance-lab/tree/e66dab5a4fbe08ed43eaf2f2270a6f7cdba03dd7) に対する履歴。6タイトルsource/save拡張後のcore/READMEは後続成果なので、旧hash対象と混同しない。

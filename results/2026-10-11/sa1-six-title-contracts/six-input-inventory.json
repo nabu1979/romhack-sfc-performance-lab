@@ -1,0 +1,128 @@
+{
+  "source_files_unchanged": true,
+  "identities": [
+    {
+      "id": "akumajou-dracula-jp",
+      "bytes": 1048576,
+      "sha256": "3cb1bb56e18ccea0edf6fbe3b52868272ab47bae3665506a5c055808d282225b",
+      "header_offset": 32704,
+      "mapmode": 32,
+      "cartridge_type": 0,
+      "sram_bytes": 0,
+      "revision": 0,
+      "stored_checksum": 37668,
+      "computed_mirrored_checksum": 37668,
+      "checksum_matches": true
+    },
+    {
+      "id": "chou-makaimura-jp",
+      "bytes": 1048576,
+      "sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+      "header_offset": 32704,
+      "mapmode": 32,
+      "cartridge_type": 0,
+      "sram_bytes": 0,
+      "revision": 0,
+      "stored_checksum": 65039,
+      "computed_mirrored_checksum": 65039,
+      "checksum_matches": true
+    },
+    {
+      "id": "contra-spirits-jp",
+      "bytes": 1048576,
+      "sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+      "header_offset": 32704,
+      "mapmode": 32,
+      "cartridge_type": 0,
+      "sram_bytes": 0,
+      "revision": 0,
+      "stored_checksum": 40617,
+      "computed_mirrored_checksum": 40617,
+      "checksum_matches": true
+    },
+    {
+      "id": "gradius3-jp",
+      "bytes": 524288,
+      "sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+      "header_offset": 32704,
+      "mapmode": 32,
+      "cartridge_type": 0,
+      "sram_bytes": 0,
+      "revision": 0,
+      "stored_checksum": 28560,
+      "computed_mirrored_checksum": 28560,
+      "checksum_matches": true
+    },
+    {
+      "id": "ff6",
+      "bytes": 3145728,
+      "sha256": "7187333502021addc80ce27d5b0b4316dcac9318871e1c3ed5ed474b10177b65",
+      "header_offset": 65472,
+      "mapmode": 49,
+      "cartridge_type": 2,
+      "sram_bytes": 8192,
+      "revision": 0,
+      "stored_checksum": 41330,
+      "computed_mirrored_checksum": 41330,
+      "checksum_matches": true
+    },
+    {
+      "id": "rs1",
+      "bytes": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "header_offset": 32704,
+      "mapmode": 32,
+      "cartridge_type": 2,
+      "sram_bytes": 8192,
+      "revision": 1,
+      "stored_checksum": 59539,
+      "computed_mirrored_checksum": 59539,
+      "checksum_matches": true
+    }
+  ],
+  "scope": "normalized supplied inputs only; original ZIP/SMC are retained separately; no save files used",
+  "private_container_preservation": [
+    {
+      "title": "ff6",
+      "kind": "zip",
+      "bytes": 2259659,
+      "sha256": "aca255022c2c065d1a7463cba0c76d0dfbd3131a50f8cfa8a382a4b55cced5f6",
+      "unchanged": true
+    },
+    {
+      "title": "ff6",
+      "kind": "original_rom",
+      "bytes": 3146240,
+      "sha256": "407610d8ef7f13347ea2609caeb0d66146af12afa69db6859e38dba5332d1cdd",
+      "unchanged": true
+    },
+    {
+      "title": "ff6",
+      "kind": "normalized_rom",
+      "bytes": 3145728,
+      "sha256": "7187333502021addc80ce27d5b0b4316dcac9318871e1c3ed5ed474b10177b65",
+      "unchanged": true
+    },
+    {
+      "title": "rs1",
+      "kind": "zip",
+      "bytes": 658467,
+      "sha256": "9aeb6c3251c1e7b51393e4ed80143a15cb568a93994ba02a8a4a85e7f4a371bf",
+      "unchanged": true
+    },
+    {
+      "title": "rs1",
+      "kind": "original_rom",
+      "bytes": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "unchanged": true
+    },
+    {
+      "title": "rs1",
+      "kind": "normalized_rom",
+      "bytes": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "unchanged": true
+    }
+  ]
+}

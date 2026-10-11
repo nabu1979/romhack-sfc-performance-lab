@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "rs1-jp-rev1-double-x",
+  "purpose": "isolated source-mapper / mixed-width ABI / synthetic-save exclusion test; not a speedup candidate",
+  "source": {
+    "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "bytes": 1048576,
+    "mapper": "lorom",
+    "mapmode": 32,
+    "cartridge_type": 2,
+    "header_revision": 1,
+    "header_offset": 32704,
+    "sram_bytes": 8192
+  },
+  "kernel": {
+    "file_offset": 786,
+    "source_pc": 33554,
+    "bytes": 10,
+    "entry_mx": [
+      true,
+      false
+    ],
+    "return_opcode": 107,
+    "allow_context_opcodes": [],
+    "require_full_byte_coverage": true,
+    "expected_instruction_sites": 8,
+    "relocate_internal_control": true,
+    "data_relocations": [],
+    "sha256": "514e77db9a11ebaffaff2ccc18f815fd508cc4dab34df1aab964a0ece9af712d"
+  },
+  "abi": {
+    "entry_d": 4608,
+    "entry_dbr": 0,
+    "entry_e": false,
+    "worker_d": 4608,
+    "worker_dbr": 0,
+    "pass_registers": "a-x-y-p",
+    "capture_exit": "dynamic",
+    "exit_mx": [
+      true,
+      false
+    ],
+    "output_d_matches_entry": true,
+    "exit_d": 4608,
+    "output_dbr_matches_entry": true
+  },
+  "transfers": {
+    "inputs": [],
+    "outputs": []
+  },
+  "layout": {
+    "output_bytes": 1048576,
+    "boot_file_offset": 524288,
+    "interface_file_offset": 524800,
+    "image_file_offset": 528384,
+    "kernel_iram": 1024,
+    "worker_iram": 1792,
+    "image_bytes": 1024,
+    "sa1_stack_top": 495,
+    "mailbox_iram": 512
+  },
+  "live_boot": {
+    "initial_scpu_stack": 7679
+  },
+  "status": "isolated synthetic-input test only; no natural callsite or game/save adapter admitted",
+  "integration_status": "isolated-kernel-only",
+  "ownership_review": {
+    "status": "manual-static-and-execution-contract",
+    "mmio_in_kernel_allowed": false,
+    "stack_scratch_bound_bytes": 32,
+    "title_specific_interrupt_safety": "not established; no live hook admitted",
+    "data_access_proof": "straight-line direct-page non-indexed data only (FF6) or stack-only register leaf (RS1), with original mapper oracle and whole-envelope save exclusion"
+  },
+  "rom_id": "rs1-jp-rev1-double-x",
+  "source_image_policy": "extract-kernel-only",
+  "isolation": {
+    "original_save_access": "excluded",
+    "fixture_memory": "volatile-iram-only",
+    "rom_data_reads": false
+  }
+}

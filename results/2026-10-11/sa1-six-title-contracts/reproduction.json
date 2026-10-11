@@ -1,0 +1,10 @@
+{
+  "complete": true,
+  "input_sha256": {
+    "ff6": "7187333502021addc80ce27d5b0b4316dcac9318871e1c3ed5ed474b10177b65",
+    "rs1": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+  },
+  "source_files_unchanged": true,
+  "probe_sha256": "a62f4d1399b140d93384e8dd33dd4842db1a1a2bcbbab5856bbc18857f631bdc",
+  "scope": "8 isolated mixed-width cases, 3 mapper fixtures, 6 negative save controls; no game conversion, live hook, user save, OS filesystem persistence, or performance promise"
+}

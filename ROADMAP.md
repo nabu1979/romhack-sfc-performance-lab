@@ -1,6 +1,13 @@
 # 現在の結論と研究・ROM実装の完了範囲
 
-## 最新チェックポイント: 2026-10-11 動的参照・割込み公開
+## 最新: 6タイトルの source mapper・保存境界
+
+[6作の結果と適用条件](docs/SA1_SIX_TITLE_SOURCE_SAVE_CONTRACTS_2026-10-11.md)。FF6/RS1のisolated kernelと元mapper oracleを8条件で照合。4,194,304 offsetのcanonical往復、固定coreの3,278読取assertion、8KiB合成保存2種のload/save/reload、6故障注入、108 unit testsを確認。旧3作6入力の再生と既存コード・完成Gradius版のbyte保持も確認した。
+
+小leafは受渡しで遅くなる。完成した新ゲーム移植は作らず、次は十分な仕事量の候補と自然なcaller入力、動的参照/公開protocol、mapper/save adapterを組にして検証する。SA-1を将来の改造で選べる一手段として扱う。
+
+
+## 前段チェックポイント: 2026-10-11 動的参照・割込み公開
 
 [契約と実測](docs/SA1_DYNAMIC_AND_PUBLICATION_CONTRACTS_2026-10-11.md)。固定kernelに加え、動的ROM/WRAM境界とS-CPU所有の公開処理を実装・検証した。観測器のWRAM-port alias、return PC、途中ジョブの検査も修正し再測定。Gradius完成版はbyte同一で保持。
 

@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/bus-probe",
+    "sfc-generalization-20261011/private/roms/akumajou-dracula-jp.sfc",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/source/lorom-1m.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/historical-replay/private/akumajou-dracula-jp-1-oracle",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/source/no-input.txt",
+    "oracle",
+    "8189",
+    "81b7",
+    "1",
+    "${LAB_ROOT}/sfc-six-title-contracts-20261011/private/historical-replay/private/akumajou-dracula-jp-1-seed"
+  ],
+  "environment": {},
+  "executable_sha256": "a62f4d1399b140d93384e8dd33dd4842db1a1a2bcbbab5856bbc18857f631bdc",
+  "wall_seconds": 0.46610918900114484,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149980,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "3cfcea36f5ba24e951468efb2c3127599fa864369f764a6acd7ed62391215c93"
+}

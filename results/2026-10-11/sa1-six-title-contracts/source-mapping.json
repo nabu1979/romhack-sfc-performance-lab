@@ -1,0 +1,288 @@
+{
+  "passed": true,
+  "mappers": [
+    {
+      "mapper": "hirom",
+      "passed": true,
+      "canonical_roundtrip_physical_bytes": 3145728,
+      "pinned_core_bus_read_assertions": 2035,
+      "native_alias_write_restore": true,
+      "fixture_pattern_sha256": "49a9bb9de7cd05f5f2b05ece307d9392f6de071cf41387e499606b022584af1f",
+      "manifest_sha256": "9872b52a62ed6429eadd60c4bd33c6fe6fdbbbc2181061b3c31a30b027c24115",
+      "synthetic_save": {
+        "passed": true,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 3145728,
+          "save_bytes": 8192,
+          "sa1": false
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      },
+      "special_assertions": [
+        {
+          "bus": 13945344,
+          "expected": 37,
+          "reason": "anchor-ROM:14ca00"
+        },
+        {
+          "bus": 12808327,
+          "expected": 104,
+          "reason": "anchor-ROM:37087"
+        },
+        {
+          "bus": 65280,
+          "expected": 255,
+          "reason": "anchor-ROM:ff00"
+        },
+        {
+          "bus": 65532,
+          "expected": 115,
+          "reason": "anchor-ROM:fffc"
+        },
+        {
+          "bus": 15728639,
+          "expected": 213,
+          "reason": "anchor-ROM:2fffff"
+        },
+        {
+          "bus": 15728640,
+          "expected": 86,
+          "reason": "anchor-ROM:200000"
+        },
+        {
+          "bus": 16777215,
+          "expected": 213,
+          "reason": "anchor-ROM:2fffff"
+        },
+        {
+          "bus": 3170304,
+          "expected": 57,
+          "reason": "native-SRAM-write-alias"
+        },
+        {
+          "bus": 10510336,
+          "expected": 57,
+          "reason": "native-SRAM-write-alias"
+        }
+      ],
+      "scope": "self-authored cartridge, direct bus probes without CPU execution; CPU save-access counters not used as evidence of these explicit probes"
+    },
+    {
+      "mapper": "lorom",
+      "passed": true,
+      "canonical_roundtrip_physical_bytes": 1048576,
+      "pinned_core_bus_read_assertions": 1231,
+      "native_alias_write_restore": true,
+      "fixture_pattern_sha256": "dc4a20eba8c0c6ce02a1df19a544f24eccc45ded455edef29d1cefd4ece9bda7",
+      "manifest_sha256": "7183fb1308cf96ce19ca8f357eeca79eca5266b8620c3162b559df46f318f523",
+      "synthetic_save": {
+        "passed": true,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": false
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      },
+      "special_assertions": [
+        {
+          "bus": 33554,
+          "expected": 9,
+          "reason": "anchor-ROM:312"
+        },
+        {
+          "bus": 39480,
+          "expected": 66,
+          "reason": "anchor-ROM:1a38"
+        },
+        {
+          "bus": 7340032,
+          "expected": 57,
+          "reason": "native-SRAM-write-alias"
+        },
+        {
+          "bus": 7372800,
+          "expected": 57,
+          "reason": "native-SRAM-write-alias"
+        },
+        {
+          "bus": 15761408,
+          "expected": 57,
+          "reason": "native-SRAM-write-alias"
+        }
+      ],
+      "scope": "self-authored cartridge, direct bus probes without CPU execution; CPU save-access counters not used as evidence of these explicit probes"
+    },
+    {
+      "mapper": "sa1",
+      "passed": true,
+      "canonical_roundtrip_physical_bytes": 0,
+      "pinned_core_bus_read_assertions": 12,
+      "native_alias_write_restore": true,
+      "fixture_pattern_sha256": "dc4a20eba8c0c6ce02a1df19a544f24eccc45ded455edef29d1cefd4ece9bda7",
+      "manifest_sha256": "2971259eb93482f728b185524098381814b5c0b3c32d472e80f2fc8eb6c4f6b4",
+      "synthetic_save": {
+        "passed": true,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      },
+      "special_assertions": [
+        {
+          "bus": 65280,
+          "expected": 127,
+          "reason": "SA1-default-ROM"
+        },
+        {
+          "bus": 65532,
+          "expected": 243,
+          "reason": "SA1-default-ROM"
+        },
+        {
+          "bus": 13945344,
+          "expected": 14,
+          "reason": "SA1-default-ROM"
+        },
+        {
+          "bus": 4194304,
+          "expected": 90,
+          "reason": "8KiB-BW-alias"
+        },
+        {
+          "bus": 4202496,
+          "expected": 90,
+          "reason": "8KiB-BW-alias"
+        },
+        {
+          "bus": 4259840,
+          "expected": 90,
+          "reason": "8KiB-BW-alias"
+        },
+        {
+          "bus": 3170304,
+          "expected": 90,
+          "reason": "8KiB-BW-alias"
+        },
+        {
+          "bus": 3170304,
+          "expected": 90,
+          "reason": "SBM1-aliases-save"
+        },
+        {
+          "bus": 4194304,
+          "expected": 57,
+          "reason": "wrong-page-workspace-corrupts-save"
+        },
+        {
+          "bus": 3170304,
+          "expected": 57,
+          "reason": "low-window-alias"
+        },
+        {
+          "bus": 7340032,
+          "expected": 167,
+          "reason": "bank70-unmapped-open-bus"
+        },
+        {
+          "bus": 4194304,
+          "expected": 90,
+          "reason": "bank70-does-not-write-save"
+        }
+      ],
+      "scope": "self-authored cartridge, direct bus probes without CPU execution; CPU save-access counters not used as evidence of these explicit probes"
+    }
+  ]
+}

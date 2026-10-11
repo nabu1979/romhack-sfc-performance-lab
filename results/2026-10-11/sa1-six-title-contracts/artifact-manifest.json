@@ -1,0 +1,401 @@
+{
+  "base_commit": "e66dab5a4fbe08ed43eaf2f2270a6f7cdba03dd7",
+  "scope": "only these text paths added/updated; all other parent blobs retained",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 8920,
+      "sha256": "324679c4dbfb8d7aff3db3b651c2c10d4bab93e2485295709430d2f733aa9184"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 10153,
+      "sha256": "96b4f430ce8e6e8c50b50d893e09b5e982da399c5c46e9046c04655e7f8717e2"
+    },
+    {
+      "path": "docs/REPOSITORY_GUIDE.md",
+      "bytes": 15669,
+      "sha256": "25ae3cc26e61a58c2d575353baebb3e4a3daa35d5b19188c1537228b98c2a8f5"
+    },
+    {
+      "path": "docs/SA1_SIX_TITLE_SOURCE_SAVE_CONTRACTS_2026-10-11.md",
+      "bytes": 11360,
+      "sha256": "afdf444d7bcf94c17c16daa44d99859c627d5ee81be8eef8d876d8f7c10aee28"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/README.md",
+      "bytes": 8256,
+      "sha256": "3d1595f454fd568d6f36db5857fc5c820a267d4df8605de5e660038d139b46d1"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/profiles/ff6-jp-clear-char-prop.json",
+      "bytes": 2654,
+      "sha256": "4bd415c8249c58c98d0fedce584eec3b56f31c4767c8f04b41ac29f6288fb68d"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/profiles/rs1-jp-rev1-double-x.json",
+      "bytes": 2352,
+      "sha256": "699e52d0c73b7a1b682fd7ab7d0be26fa92c1a319dfba582ab4012e5d6ef2762"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/ff6-source.bml",
+      "bytes": 386,
+      "sha256": "9872b52a62ed6429eadd60c4bd33c6fe6fdbbbc2181061b3c31a30b027c24115"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/profile-harness.cpp",
+      "bytes": 16565,
+      "sha256": "40708de0ccbf37ccc8773b3e0f5ecf7dace41db0d6a701975b4b92b4784086a2"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/rs1-source.bml",
+      "bytes": 364,
+      "sha256": "7183fb1308cf96ce19ca8f357eeca79eca5266b8620c3162b559df46f318f523"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/sa1-1m-save-canary.bml",
+      "bytes": 655,
+      "sha256": "2971259eb93482f728b185524098381814b5c0b3c32d472e80f2fc8eb6c4f6b4"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/synthetic-save.hpp",
+      "bytes": 809,
+      "sha256": "0fda6a90d8a4cf3a8de5796d3a3038cb307ed0ae941df0e3916c4e08edada8ef"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/build_fixture.py",
+      "bytes": 2534,
+      "sha256": "4c95162ecaf12a9a9d5aa688058153c8c1e03009bb678463fbaa28c9f99b8d80"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/check_historical_regression.py",
+      "bytes": 2121,
+      "sha256": "4a4d4e49767367c5a978550f1ce084bc1c2363c2009c074f6c2957ffbc36d5a8"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/core.py",
+      "bytes": 16753,
+      "sha256": "f5fff30958a4dcd0116c500611a8072f9965d661858e089d5b7a4dbf506651e5"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/probe_source_mapping.py",
+      "bytes": 3820,
+      "sha256": "077c1aa319e9a09d534adbc52de7cb9fbe2dfa2bbfac721dcb32ec178390896b"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/replay_historical_cases.py",
+      "bytes": 2563,
+      "sha256": "3273a22f2ce646c8cb279528e2be9395116646f6df196fb02a2619a7d804800a"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/reproduce_six_title.py",
+      "bytes": 1827,
+      "sha256": "ae4567001189cf5113416a5713610c0b995e2c72b20dde29abeeeba562c76eef"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/run_bounded.py",
+      "bytes": 1838,
+      "sha256": "351de45e8932a4fce2e89d7e57712aea4157fe55aaf73fc4b75a7a0068c62bd6"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/run_extracted_cases.py",
+      "bytes": 6399,
+      "sha256": "39f0bc58e34b1bab6db6ec4c915181313f2ebcc3d505b7b41c03e166d25f58e2"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/run_save_controls.py",
+      "bytes": 3236,
+      "sha256": "f85f0660151f114cf4d057529f8cafe1c9f6d8c5cfe93614937f1ebaf114d973"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/source_mapping.py",
+      "bytes": 8403,
+      "sha256": "0664b2ed68e5546f756f023d04d24ffd0466dff87e12c9310eee9529ff895705"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/test_source_mapping.py",
+      "bytes": 5865,
+      "sha256": "4398cfe78f08d4482ae816c15ca4e321887b7609059baf86b6f74c00f973e089"
+    },
+    {
+      "path": "results/2026-10-11/sa1-dynamic-publication/README.md",
+      "bytes": 2527,
+      "sha256": "70f58b03315d05042d41b8948ef552cbebf52e263965331c726ac17aa92a9124"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/README.md",
+      "bytes": 1421,
+      "sha256": "a9ca16ab9b16732c531a3e8bfab83bed77fb091d1471b4334b72b9d5a184c138"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/extracted-cases-partial.json",
+      "bytes": 52929,
+      "sha256": "5a643291a502445522f3043342923cab5efbaf54239687cbcba3595f81a6cc46"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/extracted-cases.json",
+      "bytes": 56282,
+      "sha256": "dd793f5909e9ceec5423d5f47a5bd0aad906d6392232782a11916307e3b3badf"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/historical-capture-replay.json",
+      "bytes": 23007,
+      "sha256": "655146fcabc7f8fce45b008fe4848841b9cbeaf9cb8be05edc255aa01cfa4806"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/historical-regression.json",
+      "bytes": 1953,
+      "sha256": "8daab9b90954daf9bd0c704fc265f5c56a9cb0d59475d6248aa1ee430171d371"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/reproduction.json",
+      "bytes": 506,
+      "sha256": "409a5bb24c576108880feaed416e2d83fc911123ca5f0c7e39b80f3b1b89f8e4"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/akumajou-dracula-jp-0-fixture.json",
+      "bytes": 1157,
+      "sha256": "c61efe6fe29b9c6ada4c0c025b2454cbd80e2cff2975cb01378a1c415fb0b40b"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/akumajou-dracula-jp-0-oracle.json",
+      "bytes": 1115,
+      "sha256": "674b89b9cdd773ab7e8246a0bcf2a9d99fe2b27f31cca0e60d292a22a3441681"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/akumajou-dracula-jp-1-fixture.json",
+      "bytes": 1158,
+      "sha256": "e8d232ae507c8dc8cc61dd8e985df50aa390643c6de18ae5cdf4ed6eba42501c"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/akumajou-dracula-jp-1-oracle.json",
+      "bytes": 1115,
+      "sha256": "dcf4690906804198114cca82267f91ac127870f02e93bcf25c8e4664415e79e9"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/chou-makaimura-jp-0-fixture.json",
+      "bytes": 1152,
+      "sha256": "40fb4762b6ad6811c1d4ce93d606b48fcc61d03e2a6fa638cc71142c1b642ee5"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/chou-makaimura-jp-0-oracle.json",
+      "bytes": 1109,
+      "sha256": "8882adeab58df514fc9cd33a52beac70c9f7d9ce7fb8791bb9d86d6a717b77f1"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/chou-makaimura-jp-1-fixture.json",
+      "bytes": 1152,
+      "sha256": "337cc0ee702ba18322c67f69ea189d1d4293ec5d71507f4cd55b13456b8fd37e"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/chou-makaimura-jp-1-oracle.json",
+      "bytes": 1111,
+      "sha256": "39f00ebf695ce87a79a1f33863a7cc847ad5250d8e2a472fed0b91481f8b8bde"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/compile-coprocessor-v08.json",
+      "bytes": 1127,
+      "sha256": "f02793a169fad3365462083f4b82fb829af67527dfad33671c8b689063d472f8"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/compile-cpu-v08.json",
+      "bytes": 1105,
+      "sha256": "85a10843a4986e7522e5c9cf4e3851445094ead2e451624ea762be7de8fbf6d6"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/compile-harness-v08.json",
+      "bytes": 1090,
+      "sha256": "4bd39b65f9ba8fc2b3de35be8f45b81336b11b4cc0abbcfed3d7eca8605b5664"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/contra-spirits-jp-0-fixture.json",
+      "bytes": 1152,
+      "sha256": "7a7cdc9dc0190660296207eedfcd4eb13bb801a546ebbed07fd104255009663d"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/contra-spirits-jp-0-oracle.json",
+      "bytes": 1108,
+      "sha256": "ebb1a7fe0384f84434e455ce280123c0ab3a59134457973463705ea51d1c38fc"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/contra-spirits-jp-1-fixture.json",
+      "bytes": 1152,
+      "sha256": "af6a4a321caa17d14a5c0f461e397465908128fd4a08c0382afb1a60ed0e2543"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/contra-spirits-jp-1-oracle.json",
+      "bytes": 1109,
+      "sha256": "26c6d1e1301c12f71ef5dad0e8bed54d138ad619f4a9c00995557438c04f846b"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/ff6-case0-sa1.json",
+      "bytes": 1191,
+      "sha256": "a4a626b717688c5b5cae50c152ca7e04c570246460ccfe67d8b20ee3358a6d26"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/ff6-case0-source.json",
+      "bytes": 1171,
+      "sha256": "ac225159aa5987d3cbdd22a3850517a6e04d87474dc4ce446e256fd7f39c4ae9"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/ff6-case1-sa1.json",
+      "bytes": 1191,
+      "sha256": "996f0dda6fb2bfb0b34d5ded80305c14caa5a7c1a902057a18a16519e1541387"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/ff6-case1-source.json",
+      "bytes": 1172,
+      "sha256": "52b8acc47216b8ea8bb150181ef4ac9def2367d067a3b181dacca8cf10c433d8"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/ff6-case2-sa1.json",
+      "bytes": 1191,
+      "sha256": "90ac515feca437b6a09084bdf15a522369d23ea9867b75b63446d6d971e5d10a"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/ff6-case2-source.json",
+      "bytes": 1172,
+      "sha256": "936babddd555a955bde8e03c9e9c8e230e9cfbdc970d3b807d5a0ac566fe30ff"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/ff6-case3-sa1.json",
+      "bytes": 1191,
+      "sha256": "025809ae5fc433a4090bb13f5a70fa911d65fe30eb5fa6547d103c0169a09325"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/ff6-case3-source.json",
+      "bytes": 1171,
+      "sha256": "e27e05930c7d9f079c5771ecca88f65ae1552d7826d39b473c02d527c78c8f87"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/link-v08.json",
+      "bytes": 2337,
+      "sha256": "29ecb18dda65eaaec2e90ff22b8238758964b39cdf305212c087ee22eaa0ddd4"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/mapping-hirom.json",
+      "bytes": 1213,
+      "sha256": "8a56250e98aecd3fa39c1cf87018b4650120b3e2d94ce4040f10e68c920b3e55"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/mapping-lorom.json",
+      "bytes": 1212,
+      "sha256": "4666f065a3bbe69e8f45e8db5704c056d3ff52de17e4fcd250807124817d6d5d"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/mapping-sa1.json",
+      "bytes": 1213,
+      "sha256": "e87e84c4fa1f7350ca7a7ffc1ede467b36b4c64ad11acfd14287ea04e17ef04f"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/negative-dma-trigger-register.json",
+      "bytes": 1227,
+      "sha256": "679854b9cbdb0160db5b81079fc17475f7f9ff61bd6c34633b861cd685633139"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/negative-same-value-bank50.json",
+      "bytes": 1220,
+      "sha256": "17efa711aceadb5d0051d9e446c8d4a15dbbd522ec40070e93b07cc6c46b4155"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/negative-unobserved-vbr-path.json",
+      "bytes": 1225,
+      "sha256": "423a8979404457f5993871ade413383192f4ce88704bb8a366b918e9b92ccf0a"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/negative-volatile-save.json",
+      "bytes": 1240,
+      "sha256": "f1181e12a35e6d48def0e23c081c696cf416e67cac609989e40594dd96c85a1f"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/negative-wrong-128k-save-size.json",
+      "bytes": 1254,
+      "sha256": "456acf39b5e68c4bbc4319914242378d675199568ff59079d28ed34d533afd75"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/negative-wrong-page-corruption.json",
+      "bytes": 1227,
+      "sha256": "190feff412c0b917eac0fe6629635e581095e0bb5b9937724ebfa9d4ee1ca636"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/rs1-case0-sa1.json",
+      "bytes": 1191,
+      "sha256": "10b5fc695da0591bd29b83dd5e1b7f142b69d4648c2b79e70f5675d41bdd69c2"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/rs1-case0-source.json",
+      "bytes": 1172,
+      "sha256": "452b43a34f7bc1973f26f44766e6c34654fd7bd9b9deb1ee5eca40ffe7e1cb90"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/rs1-case1-sa1.json",
+      "bytes": 1191,
+      "sha256": "35945f626699c6424d010b66235eb659b252fe6d583a65829d871db84ba2d583"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/rs1-case1-source.json",
+      "bytes": 1171,
+      "sha256": "72a12ac47ce4a21d3a145ed3143be959699f26f2855ea7d6d504cf50a3b4989f"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/rs1-case2-sa1.json",
+      "bytes": 1191,
+      "sha256": "475ffe1fdebef52d22f558d6c221d2b1d232898e39095d8fa21c044f95bd285d"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/rs1-case2-source.json",
+      "bytes": 1171,
+      "sha256": "27ac422bcc273f20edfa901ade740517758c63d58e7d1e637c817f040b767936"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/rs1-case3-sa1.json",
+      "bytes": 1191,
+      "sha256": "c319b53acf3b8c4ca81abeab4bcea54b1f1cb71d51042effd4c24e8554c6da0f"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/rs1-case3-source.json",
+      "bytes": 1172,
+      "sha256": "f846535cab20f28a14c799477e570bca86e069dd5155b3fbee5b79c6257c2c6d"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/unit-tests-current.json",
+      "bytes": 626,
+      "sha256": "0f9f4616a6121820a1b50d897468961774ac7f468015ef4631cbc8f7cee4fb88"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/resources/unit-tests-final.json",
+      "bytes": 626,
+      "sha256": "855411c9e22cbd984f49b10fd6b687b452711e76d962cf153a82cf3da7350aae"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/save-negative-controls.json",
+      "bytes": 8541,
+      "sha256": "7b357f11d1e7c59831acff040c9e71eb551d9ce9b7a9075ed8311e3e659781a6"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/six-input-inventory.json",
+      "bytes": 3641,
+      "sha256": "c6fd93b8685cb90ceb5a31d7494247ce36d3f888b6d2dcd26902e19fb7406bf2"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/source-mapping.json",
+      "bytes": 8529,
+      "sha256": "0e711e954b5fef15d891e0cd601931d8b4a853b2750c6dce688b7e4aae498bd7"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/source-provenance.json",
+      "bytes": 3251,
+      "sha256": "e2fd21130c78e0a15bc40a5c560518fb5d5eda60f9fac6abf9c6657d8b50699c"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/unit-tests.log",
+      "bytes": 208,
+      "sha256": "c23d1f8eff6b56929f4c6d80ea0c00c214287b4592188356cd8a3f044095a280"
+    },
+    {
+      "path": "results/2026-10-11/sa1-six-title-contracts/verification.json",
+      "bytes": 1151,
+      "sha256": "965e62d777cdce44816e7321766a534ff166eee96dfb054388b1953a5480f1b5"
+    }
+  ]
+}
