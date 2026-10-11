@@ -1,0 +1,26 @@
+[
+  {
+    "name": "wrong_dma_value",
+    "exit_code": 1,
+    "passed": false,
+    "detected_checks": [
+      "dma_equals_latest_write"
+    ]
+  },
+  {
+    "name": "missing_dma_byte",
+    "exit_code": 1,
+    "passed": false,
+    "detected_checks": [
+      "512B_DMA_contiguous_order"
+    ]
+  },
+  {
+    "name": "mutation_while_ready",
+    "exit_code": 1,
+    "passed": false,
+    "detected_checks": [
+      "palette_mutation_while_published"
+    ]
+  }
+]

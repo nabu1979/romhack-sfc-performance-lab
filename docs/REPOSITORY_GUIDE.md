@@ -4,6 +4,9 @@
 
 ## 最新の共通runtime
 
+[6タイトル適用matrix](SA1_APPLICABILITY_MATRIX.md) → [FF6 caller/NMI契約](SA1_FF6_PUBLICATION_CONTRACT_2026-10-11.md) → [再現CLI](../experiments/sa1-profile-runtime/README.md)。計算同値・転送費用・consumer公開・全ゲームmapper/saveを別の層で確認する。
+
+
 [RS1 scatter adapter](SA1_SCATTER_JOB_ADAPTER_2026-10-11.md) → [再現CLI](../experiments/sa1-profile-runtime/README.md) → [集計](../results/2026-10-11/sa1-scatter-jobs/README.md)。自然job段階は1c54103固定、現在はRS1隔離workerまで。live mapper/save/HDMA安全性と分けて読む。
 
 

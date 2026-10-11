@@ -1,0 +1,530 @@
+{
+  "files": {
+    "ROADMAP.md": {
+      "bytes": 12651,
+      "sha256": "24f85b357662dafa414eeb58e03273fa7e24c1791cea98e832e039420c36e784"
+    },
+    "README.md": {
+      "bytes": 10483,
+      "sha256": "d99032b44be676d921096909959ad0ed7476df71657f72b1b19082860f1df2ac"
+    },
+    "docs/REPOSITORY_GUIDE.md": {
+      "bytes": 16620,
+      "sha256": "f63af1cc7e0061907dc83a756001fc871f1d3c5aef076be7b37166e6e12f68a0"
+    },
+    "docs/SA1_APPLICABILITY_MATRIX.md": {
+      "bytes": 4067,
+      "sha256": "fd13a2aa82ad2c8ec812f8cf24ac65d23a9d7e1c3b2a394b1f2d1fce1e0fea65"
+    },
+    "docs/FF6_JP_CALLER_NMI_PUBLICATION_AUDIT_2026-10-11.md": {
+      "bytes": 13876,
+      "sha256": "cda9ba9eebb608de7b4b4ab923c7f089faef6576e0124600992802d76dfe763c"
+    },
+    "docs/SA1_FF6_PUBLICATION_CONTRACT_2026-10-11.md": {
+      "bytes": 7604,
+      "sha256": "b1dbe8661eea2edf392fe6add9d07043efae22d26c39f19691ec406851147211"
+    },
+    "experiments/sa1-profile-runtime/README.md": {
+      "bytes": 13488,
+      "sha256": "e28098dc38dfd915d70af4dc04178fc6d2066e353ab243f7449486adc3d1e237"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_scatter_jobs.py": {
+      "bytes": 3278,
+      "sha256": "7fe8a17e7e8c02e0c35ee04053975dfa9bcbf8f9ea3ac12262ad41402f7b7304"
+    },
+    "experiments/sa1-profile-runtime/tools/check_rs1_natural_job.py": {
+      "bytes": 9051,
+      "sha256": "c280a00647820bc1813ec1e6bcf8b92d2af230a9118e117a8159e8094a88273e"
+    },
+    "experiments/sa1-profile-runtime/tools/isolated_job.py": {
+      "bytes": 9802,
+      "sha256": "1e184c3c7519d0235ec3ef244d69cae59dff22e093565dc1e0bca2308c7af166"
+    },
+    "experiments/sa1-profile-runtime/tools/run_ff6_palette_pairs.py": {
+      "bytes": 3664,
+      "sha256": "efba5249c702d5a4e0386fa380da09dee4b44afe4501088535581235970944a3"
+    },
+    "experiments/sa1-profile-runtime/tools/test_return_contract.py": {
+      "bytes": 1529,
+      "sha256": "7bc9434d0fb8a944bc0fe826626b51150d0dc8cf15f56f3a2ea8f06491b924ad"
+    },
+    "experiments/sa1-profile-runtime/tools/run_extracted_cases.py": {
+      "bytes": 6399,
+      "sha256": "39f0bc58e34b1bab6db6ec4c915181313f2ebcc3d505b7b41c03e166d25f58e2"
+    },
+    "experiments/sa1-profile-runtime/tools/check_ff6_all_palette_publication.py": {
+      "bytes": 11848,
+      "sha256": "ad28d716fdc09652593ff73b13942e123b329d5c68a99f42457c5c8971c9da1a"
+    },
+    "experiments/sa1-profile-runtime/tools/test_dynamic_contract.py": {
+      "bytes": 3251,
+      "sha256": "0da65c51690d4b76265b79a95b8e189c0f7eb3271689e184151dce44f27f289b"
+    },
+    "experiments/sa1-profile-runtime/tools/probe_source_mapping.py": {
+      "bytes": 3820,
+      "sha256": "077c1aa319e9a09d534adbc52de7cb9fbe2dfa2bbfac721dcb32ec178390896b"
+    },
+    "experiments/sa1-profile-runtime/tools/test_publication_checker.py": {
+      "bytes": 4045,
+      "sha256": "40f3a9ca6edfc84657248edfc56c1d3dd0321f6eb5d1b34faead420b1012ff21"
+    },
+    "experiments/sa1-profile-runtime/tools/build_publication_probe.py": {
+      "bytes": 3261,
+      "sha256": "2a6ec7bbb5f498e34a8017ec9e9fb269f19c02f76bf0a1ee53003253bdcc271d"
+    },
+    "experiments/sa1-profile-runtime/tools/test_core.py": {
+      "bytes": 4948,
+      "sha256": "6ea23c10f93e4ecc915ba3b297002bb82d67a1ec632b61ca3a941006a3177c9b"
+    },
+    "experiments/sa1-profile-runtime/tools/run_captured_ff6_job.py": {
+      "bytes": 2873,
+      "sha256": "6966ae6e301b597115c61c851768aea0212584574a670c5eadeaeb130d19249d"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_six_title.py": {
+      "bytes": 1827,
+      "sha256": "ae4567001189cf5113416a5713610c0b995e2c72b20dde29abeeeba562c76eef"
+    },
+    "experiments/sa1-profile-runtime/tools/test_ff6_publication.py": {
+      "bytes": 2109,
+      "sha256": "7a532ed49466462abafdc556d39247e2951559c1b25ee2b6d4ded483c7a9180b"
+    },
+    "experiments/sa1-profile-runtime/tools/run_scatter_faults.py": {
+      "bytes": 3797,
+      "sha256": "991c266b1a099525b436728f72878f31aae5cc5cc9167aa8b20b86c0484b5c91"
+    },
+    "experiments/sa1-profile-runtime/tools/check_scatter_artifact_faults.py": {
+      "bytes": 2876,
+      "sha256": "90a94b40105abf59bc531eb13ac97daa0e661a27dd75a317254814744578aae0"
+    },
+    "experiments/sa1-profile-runtime/tools/run_dynamic_rejections.py": {
+      "bytes": 3714,
+      "sha256": "2c050ec2a0abd62ad098ccd0faefbbf6de05097ec70ce19a8f912eaf223c8d19"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_ff6_publication.py": {
+      "bytes": 3749,
+      "sha256": "073e9725ad464257e1cef197e0c274b7ec83fc2815e5e091a8cc826efdf98da5"
+    },
+    "experiments/sa1-profile-runtime/tools/test_ff6_profile_pairs.py": {
+      "bytes": 1310,
+      "sha256": "2cbf096c468643d43086d4a8f3c52cebad20a84ebcac8666c034ad6e09a136a1"
+    },
+    "experiments/sa1-profile-runtime/tools/check_chou_boundaries.py": {
+      "bytes": 1148,
+      "sha256": "e3f1f0642eee48008c105b21b4906648c43c0c9cceaf8954718f5f982f139507"
+    },
+    "experiments/sa1-profile-runtime/tools/run_publication_controls.py": {
+      "bytes": 1665,
+      "sha256": "fd174e0eff9ba2a0f8dda70e73d095a7b99a789c71ab6edb54949981481393bf"
+    },
+    "experiments/sa1-profile-runtime/tools/test_isolated_job.py": {
+      "bytes": 6808,
+      "sha256": "7a437baeeaaf9fc503dfebe3bbff30b78bc388df7536e63286a74590cc8de82c"
+    },
+    "experiments/sa1-profile-runtime/tools/publication_contract.py": {
+      "bytes": 2041,
+      "sha256": "e4067f17f9435d42d230e499ebdb4f2c6b798ea2d8facfd6b7f2675036392f80"
+    },
+    "experiments/sa1-profile-runtime/tools/source_mapping.py": {
+      "bytes": 8991,
+      "sha256": "ca246e21695197530dcd041d978dbc5b735ce4e9709bcd9ff2a12327a42e7226"
+    },
+    "experiments/sa1-profile-runtime/tools/test_source_mapping.py": {
+      "bytes": 5997,
+      "sha256": "c5f74b0725e7d6bb4c709e39f30ca8ff49b8fcbe71f0562a5a87c1b0c81a6d6f"
+    },
+    "experiments/sa1-profile-runtime/tools/build_fixture.py": {
+      "bytes": 2764,
+      "sha256": "39b2b0942c878865a74659db9805171f08ab3f180f11dd628840f04e1dea9068"
+    },
+    "experiments/sa1-profile-runtime/tools/dynamic_contract.py": {
+      "bytes": 6128,
+      "sha256": "49a52a6ca12f5eab2354d140ae60039c70f3c709fbc26dc825482e207c5929be"
+    },
+    "experiments/sa1-profile-runtime/tools/run_save_controls.py": {
+      "bytes": 3236,
+      "sha256": "f85f0660151f114cf4d057529f8cafe1c9f6d8c5cfe93614937f1ebaf114d973"
+    },
+    "experiments/sa1-profile-runtime/tools/core.py": {
+      "bytes": 20203,
+      "sha256": "9d3881524d709953be0162999ae52be3281a20c0fa4f4cf134d70aa63c6f3c2b"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_publication.py": {
+      "bytes": 2990,
+      "sha256": "5277cd26f29c2ccdb3c0c4e65d05833c18b96c541db65e76c394d02f1488cd59"
+    },
+    "experiments/sa1-profile-runtime/tools/run_rs1_scatter.py": {
+      "bytes": 2568,
+      "sha256": "1ee1540dd8026497af3894eef18fac70af8099b02db7d58c6b87e991e24d83a9"
+    },
+    "experiments/sa1-profile-runtime/tools/run_scatter_edges.py": {
+      "bytes": 3796,
+      "sha256": "7e276ed34e3eb8569072f55524f32c9ee9defe4b0c786f7fd12d7ceb8371e6ef"
+    },
+    "experiments/sa1-profile-runtime/tools/check_ff6_natural_publication.py": {
+      "bytes": 14267,
+      "sha256": "16ee22ceb71599d359f74711fab7a531f487f529f4dbe92c694bc22b535704e5"
+    },
+    "experiments/sa1-profile-runtime/tools/workspace.py": {
+      "bytes": 534,
+      "sha256": "dfcbe770f66fce0a2a679688341c85f6b9c7a64dd707ccb113084077930964d0"
+    },
+    "experiments/sa1-profile-runtime/tools/scatter_contract.py": {
+      "bytes": 9291,
+      "sha256": "eb7942188141e2513647621dafcdef65ba594b298d3e70a652d825460afc4bd4"
+    },
+    "experiments/sa1-profile-runtime/tools/check_publication.py": {
+      "bytes": 5634,
+      "sha256": "810d19ff15748822067e2268e59342ba02fe1c93b8b0b498a537be3c47e409a5"
+    },
+    "experiments/sa1-profile-runtime/tools/check_ff6_phase_challenge.py": {
+      "bytes": 14431,
+      "sha256": "df09014a94a1df131df4f92d97abdd73de92ab8877e5353c1f632a1dd1dc0e51"
+    },
+    "experiments/sa1-profile-runtime/tools/run_bounded.py": {
+      "bytes": 1996,
+      "sha256": "afbf2719e202f336b1f8bd8d9a1d3923e2a18cc9a19c7a90d6ff8e33ac4e5f99"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_natural_jobs.py": {
+      "bytes": 3408,
+      "sha256": "2d4fa7de23b39ac2c279bc48c9d51f796dd97d272005d45e610b9a4359988eb5"
+    },
+    "experiments/sa1-profile-runtime/tools/check_ff6_phase_artifact_faults.py": {
+      "bytes": 3662,
+      "sha256": "5b2d0280acb8e3e74e58650962f49f98ca2b9121f97c3d67ae3ec3378f947339"
+    },
+    "experiments/sa1-profile-runtime/tools/check_rs1_transfer_trace.py": {
+      "bytes": 1880,
+      "sha256": "d3d23039e62aa8735b780d0fc69feb54da3597a6485cd7c1304df82596cba5be"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_dynamic.py": {
+      "bytes": 1700,
+      "sha256": "de2294a20f3a0e5ddfc4b6da8864c2f16a3d6a5c5079bd2266d9fc55c985b027"
+    },
+    "experiments/sa1-profile-runtime/tools/run_dynamic_cases.py": {
+      "bytes": 2195,
+      "sha256": "83250a836b2395200d79be186925a90a6ed3a6a80c1769149ecd116f5c23d77e"
+    },
+    "experiments/sa1-profile-runtime/tools/test_scatter_contract.py": {
+      "bytes": 5161,
+      "sha256": "b6b1d4fd22c18ed1b226bf00cd7d546756b90cab7657e46ef479be578f636c97"
+    },
+    "experiments/sa1-profile-runtime/tools/run_captured_job_rejections.py": {
+      "bytes": 2948,
+      "sha256": "ed0b38dd3a765cea6c3af13c739ac5d4aca7f5ba4d19153eed75a26cca0342d0"
+    },
+    "experiments/sa1-profile-runtime/tools/prepare_observer.py": {
+      "bytes": 913,
+      "sha256": "1594ee1b6e34689c692d798e9d915a388fcfc39f36e973e0684a1dd9cd9a5fb6"
+    },
+    "experiments/sa1-profile-runtime/tools/probe_wram_port.py": {
+      "bytes": 2274,
+      "sha256": "6f8bf4316630d5c5b74b4725baf6017d3af8349cf21f937f7f6a1fd6fca82295"
+    },
+    "experiments/sa1-profile-runtime/tools/replay_historical_cases.py": {
+      "bytes": 2930,
+      "sha256": "6981fe3112752664e77bcaaeca018733fce700743e043d503468f72d54cd81d7"
+    },
+    "experiments/sa1-profile-runtime/tools/build_observer.py": {
+      "bytes": 1226,
+      "sha256": "c70503a388b0281413469cdf838daf61bac64b4fa12707ee7c86aeee33c0e7d1"
+    },
+    "experiments/sa1-profile-runtime/tools/verify_cases.py": {
+      "bytes": 6497,
+      "sha256": "8a2fea6be9b87e4c7a4bca85a1e0c993fb6c1dd33ca591d022e8ce41adb16745"
+    },
+    "experiments/sa1-profile-runtime/tools/test_bus_internal_return.py": {
+      "bytes": 1442,
+      "sha256": "c6ee0b8cca9bf59c8fe7a5bb54e0d3f4916eaeac6e191620404652914f8d6668"
+    },
+    "experiments/sa1-profile-runtime/tools/check_historical_regression.py": {
+      "bytes": 2121,
+      "sha256": "4a4d4e49767367c5a978550f1ce084bc1c2363c2009c074f6c2957ffbc36d5a8"
+    },
+    "experiments/sa1-profile-runtime/tools/check_bus_contract.py": {
+      "bytes": 5816,
+      "sha256": "0f4b58017cca3eb489e264c462268e0a7f3db736f10f61f8632e80573a9b1610"
+    },
+    "experiments/sa1-profile-runtime/source/chou-resume-inputs.txt": {
+      "bytes": 5350,
+      "sha256": "aea17938e9cc0c0227d16cb69bd0cbf152e4a0d6d8fcd470902cd91aa7f3e398"
+    },
+    "experiments/sa1-profile-runtime/source/ff6-source.bml": {
+      "bytes": 386,
+      "sha256": "9872b52a62ed6429eadd60c4bd33c6fe6fdbbbc2181061b3c31a30b027c24115"
+    },
+    "experiments/sa1-profile-runtime/source/rs1-source.bml": {
+      "bytes": 364,
+      "sha256": "7183fb1308cf96ce19ca8f357eeca79eca5266b8620c3162b559df46f318f523"
+    },
+    "experiments/sa1-profile-runtime/source/capture-chou-inputs.txt": {
+      "bytes": 11670,
+      "sha256": "eeddf519c457f2faf737ed33f3341a63db097e55ec7447a1c8188110f6cd77e8"
+    },
+    "experiments/sa1-profile-runtime/source/synthetic-save.hpp": {
+      "bytes": 809,
+      "sha256": "0fda6a90d8a4cf3a8de5796d3a3038cb307ed0ae941df0e3916c4e08edada8ef"
+    },
+    "experiments/sa1-profile-runtime/source/passive-bus-hooks.patch": {
+      "bytes": 5679,
+      "sha256": "200feb554eca9caa959497fe78093f4bf0f9bed89f4551ce67bb90835426e1e3"
+    },
+    "experiments/sa1-profile-runtime/source/lorom-1m.bml": {
+      "bytes": 215,
+      "sha256": "c070ade42886f9141f4b17af6f63591a14ace158b357d5bccec2982c03099a6e"
+    },
+    "experiments/sa1-profile-runtime/source/chou-publication-watch.txt": {
+      "bytes": 59,
+      "sha256": "79396ea81da445519fc9b25b5c09082ff3c31e07d740ded4068d4f96e077a315"
+    },
+    "experiments/sa1-profile-runtime/source/profile-harness.cpp": {
+      "bytes": 21622,
+      "sha256": "4d336103d28a6c37b9c26062828e119af07b30612b341755377a0c724d90ce1a"
+    },
+    "experiments/sa1-profile-runtime/source/no-input.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/sa1-profile-runtime/source/sa1-1m-save-canary.bml": {
+      "bytes": 655,
+      "sha256": "2971259eb93482f728b185524098381814b5c0b3c32d472e80f2fc8eb6c4f6b4"
+    },
+    "experiments/sa1-profile-runtime/source/sa1-2m.bml": {
+      "bytes": 671,
+      "sha256": "2e31d104484d85638befc050ef6c2a408b527c68a465a8a9b888f1916f16277f"
+    },
+    "experiments/sa1-profile-runtime/source/passive-bus-hooks-provenance.json": {
+      "bytes": 2078,
+      "sha256": "aa0995f37ec985a55d91377254f07a951bc50261a0f412b86bfc48d704b6289c"
+    },
+    "experiments/sa1-profile-runtime/profiles/contra-spirits-jp-palette-tail.json": {
+      "bytes": 3300,
+      "sha256": "6e24ef4e943aae6c16a397acc8fb73f5de502ad345dc8f461d0cd0b9e1c18d6c"
+    },
+    "experiments/sa1-profile-runtime/profiles/chou-makaimura-jp-oam-init-publication.json": {
+      "bytes": 3438,
+      "sha256": "eb081528de7b50f99d6341b9192c8e7791a6d32ab0fe536e29fba2b33b8eadcf"
+    },
+    "experiments/sa1-profile-runtime/profiles/rs1-jp-rev1-double-x.json": {
+      "bytes": 2428,
+      "sha256": "c1e175053da8cd3624f1a269e23891d5738b9cb23aa310b27a639cde30dafdd7"
+    },
+    "experiments/sa1-profile-runtime/profiles/gradius3-jp-oam-v01.json": {
+      "bytes": 3657,
+      "sha256": "372c570f52758b30b1b703cf57310992075d8c9784dd5a429264a7275c2c9982"
+    },
+    "experiments/sa1-profile-runtime/profiles/contra-spirits-jp-state-leaf.json": {
+      "bytes": 2491,
+      "sha256": "fa73c49f1b25da19408bcde9793970f925e03726e487c208e27ba4b18d766d8c"
+    },
+    "experiments/sa1-profile-runtime/profiles/akumajou-dracula-jp-state-leaf.json": {
+      "bytes": 2499,
+      "sha256": "b4f63c94f64ba1aba65e20359a99d0ea6d2122d4f7710b8554da18c4d50887f0"
+    },
+    "experiments/sa1-profile-runtime/profiles/rs1-jp-rev1-opening-scatter.json": {
+      "bytes": 16824,
+      "sha256": "ae86001b63af4bdccce69e04a5bda1b87d70d79ede9a55b6626572818b475355"
+    },
+    "experiments/sa1-profile-runtime/profiles/ff6-jp-clear-char-prop.json": {
+      "bytes": 2730,
+      "sha256": "084d93c70cf98c3fc783fec33d133c2d58b094fd1a95a7662f336cf3192d4f01"
+    },
+    "experiments/sa1-profile-runtime/profiles/chou-makaimura-jp-oam-init.json": {
+      "bytes": 2997,
+      "sha256": "cdfe83dff84d5df5b5ca4ac5c3b4763cbd20228c9ee235b11731e1b41a45085c"
+    },
+    "experiments/sa1-profile-runtime/profiles/ff6-jp-title-palette-captured.json": {
+      "bytes": 4957,
+      "sha256": "0f81431e35b936be1e404b984b035ee14c559484d46418a4fb7fc91bd4db50dc"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/README.md": {
+      "bytes": 1773,
+      "sha256": "f5947e956eeb06eb61cc0066bd3a2d9eba21abcbe8be1da2aec35d02e0ddbb23"
+    },
+    "results/2026-10-11/sa1-ff6-publication/phase-challenge.json": {
+      "bytes": 9885,
+      "sha256": "a816f6f09f55338435d2b2ccac4413b6915ccb2d084544d4f132a2e3e798c628"
+    },
+    "results/2026-10-11/sa1-ff6-publication/ff6-five-pairs.json": {
+      "bytes": 78098,
+      "sha256": "47115be180da56701e1b8c4adb330cbb2fe2a62cc3b09b510ca21179ada1eba7"
+    },
+    "results/2026-10-11/sa1-ff6-publication/provenance.json": {
+      "bytes": 3695,
+      "sha256": "ca0974c685e77e688c2529159137190ef987abd9d424f9655ac2dbbb726df5fb"
+    },
+    "results/2026-10-11/sa1-ff6-publication/phase-artifact-rejections.json": {
+      "bytes": 1029,
+      "sha256": "2a39345cb15caf20dfa103dde8e6df6027d72c628f57e6e865411e17f6bcf8f7"
+    },
+    "results/2026-10-11/sa1-ff6-publication/input-immutability.json": {
+      "bytes": 4899,
+      "sha256": "51dbf1d610297c90642e3a0ef4f1643d5085bff10522a5e3f8008e4afc50892c"
+    },
+    "results/2026-10-11/sa1-ff6-publication/shared-core-identity.json": {
+      "bytes": 404,
+      "sha256": "5a82f401a8ba7da8af0d264a0ed989c15c0f5ce24c14851ad45e8676736755fd"
+    },
+    "results/2026-10-11/sa1-ff6-publication/independent-phase-review.md": {
+      "bytes": 9220,
+      "sha256": "ee9134ecbb6dfa3c086ffd2be5cda2a13f0c4373f5f17fbaa56583d34ecffcb9"
+    },
+    "results/2026-10-11/sa1-ff6-publication/natural-publication.json": {
+      "bytes": 6317,
+      "sha256": "40db56c4fb0710d4570b653ea818fd3b975d81e8c997753f6b1608829eac63f0"
+    },
+    "results/2026-10-11/sa1-ff6-publication/natural-checker-negative-controls.json": {
+      "bytes": 452,
+      "sha256": "292226f96421fea7ee404ed5ff2c784cdc60be20715f30c97d3ab1f8e7f637c9"
+    },
+    "results/2026-10-11/sa1-ff6-publication/historical-code-regression.json": {
+      "bytes": 1953,
+      "sha256": "8daab9b90954daf9bd0c704fc265f5c56a9cb0d59475d6248aa1ee430171d371"
+    },
+    "results/2026-10-11/sa1-ff6-publication/passive-control-noninterference.json": {
+      "bytes": 1651,
+      "sha256": "98d438377f5c6b57befea825f4b900765ee3e9a79eafe12c5924e89037039950"
+    },
+    "results/2026-10-11/sa1-ff6-publication/failure-and-correction-log.json": {
+      "bytes": 999,
+      "sha256": "017fc08aef0d5babe2e78f108fee2fcbb2dfcf1e001921ded65ce9c7ed2256c9"
+    },
+    "results/2026-10-11/sa1-ff6-publication/source-immutability.json": {
+      "bytes": 129,
+      "sha256": "f8d620cfe2c374d52d4e54d148c875b0e841c9e25cf66bb2048bf1cf73c5aec9"
+    },
+    "results/2026-10-11/sa1-ff6-publication/incomplete-challenge-rejection.json": {
+      "bytes": 632,
+      "sha256": "cc73522fd5291b9c4c92652b21a873109555165f6798c14a9bc18499ed1349af"
+    },
+    "results/2026-10-11/sa1-ff6-publication/unit-tests.log": {
+      "bytes": 99,
+      "sha256": "57281683117fd315fcfd1f339bbf4d5e348e9ef0b57428a2a1c7ba3ef8450c4b"
+    },
+    "results/2026-10-11/sa1-ff6-publication/README.md": {
+      "bytes": 1651,
+      "sha256": "1d0a94691a048d26bf403699c49d9314f2b15964db0bd232c6b20a1940e6af00"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-sa1-8.json": {
+      "bytes": 1206,
+      "sha256": "28b89f27a982b387148aeb9f1bf33ad4346202aed5b7fa4617b35cf747501cf7"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-sa1-0.json": {
+      "bytes": 1206,
+      "sha256": "3a8a116a273d5f39180d0676900048ec1c002254882c7a3ca22264846c01ed05"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-oracle9.json": {
+      "bytes": 1191,
+      "sha256": "e4b45f7062733f15680bba560b7088689ca5680a83816eb2b8e1cbb9bf73984e"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-sa1-2.json": {
+      "bytes": 1206,
+      "sha256": "c2bd24437bca2f9443b7152bc3cd099a6832a5ce3c5254eccb13a8448bb1ae88"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-sa1-9.json": {
+      "bytes": 1206,
+      "sha256": "0f46d9957dd23fc9737700574635b694796b72dae3b45444ba4a024d9174ed17"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/control.json": {
+      "bytes": 1314,
+      "sha256": "982fafefc150c3f79c101372fa43d951106da236e51d5ed17533926c2470c339"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-oracle2.json": {
+      "bytes": 1191,
+      "sha256": "ee5d218feeeb0e6e97c35d583749177597dcd03271e1368fefe5fd529046725e"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/early.json": {
+      "bytes": 1435,
+      "sha256": "4b1f4745970a94a32ba7ccfc8d1028deb4a7c2f69d1ce1b2e96381b87a87ce9b"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-oracle6.json": {
+      "bytes": 1191,
+      "sha256": "aa161664f70ab676e6e7103826cf48e9e1ee94e4025a13804f1dfd1efd038d0f"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-oracle4.json": {
+      "bytes": 1191,
+      "sha256": "6a81937ad3f30ca985cab8de245c8f9e8e74578768e9e55c36305446adf01e9c"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-oracle8.json": {
+      "bytes": 1190,
+      "sha256": "60dc347c747a360ad498249c5f82bf38efbb75ec72b683e54ab37b75fa84a828"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-sa1-5.json": {
+      "bytes": 1206,
+      "sha256": "967c83e7d9f6f13718611c1b730ec8f3dce03b8ab906e22ee2c54f15766d9c9c"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-oracle3.json": {
+      "bytes": 1191,
+      "sha256": "4b340a4a781589c0922d1a7851a727ad53f838c3c9dad481c00fdb8973e32ba1"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/compile-coprocessor-phase-v04.json": {
+      "bytes": 1124,
+      "sha256": "e70dadef986124dc3ee04c07ee6c14b33e91d4b0bc8b6cc9218bcb858cb4396a"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-oracle0.json": {
+      "bytes": 1191,
+      "sha256": "768d1b2340bb785bb9510999f440b7883c26ad58d14ac231fd849e5e03b70e97"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-sa1-3.json": {
+      "bytes": 1206,
+      "sha256": "9bcc9e9c78039f795218fbafc7d886b0b069e8ff5887560e18b278325f05b504"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-sa1-4.json": {
+      "bytes": 1206,
+      "sha256": "fceebbfb0b44df1006e409bf0f6e43c0943677a8c7568f9381745fe6a9c40d4b"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/valid.json": {
+      "bytes": 1434,
+      "sha256": "c2a3df31375cef999d5b7cf196355ac0ae73abde53103b2d721aa0640de4bdb8"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/compile-cpu-phase-v04.json": {
+      "bytes": 1101,
+      "sha256": "35779817b6a226d6b4cc8c1e4290db5e25d7c3916fffb143ae17bae43a6161a7"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/compile-harness-phase-v04.json": {
+      "bytes": 1082,
+      "sha256": "a132f2b229ba52c047de58fc101030b3866ecba5e76b9ed011009a46788423f5"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/link-phase-v04.json": {
+      "bytes": 2321,
+      "sha256": "74fb71066519b61d469752e391bde37c5edb4e8c592699f0c1ca1cd6e9cb6860"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-oracle1.json": {
+      "bytes": 1190,
+      "sha256": "db4a703f4c5b7699f6021ce7f442021a9496b3d2a89221e4bcbd63f5ea134cc2"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-oracle7.json": {
+      "bytes": 1191,
+      "sha256": "2e13b4e671503c8411f65535b75e2eb86c975fecc325f0b6fde3759f99b4a668"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-sa1-6.json": {
+      "bytes": 1206,
+      "sha256": "4fed72c567b883e56f36ea226410a85e29fef10b2cb345e70db708ba1cd0a261"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-sa1-7.json": {
+      "bytes": 1205,
+      "sha256": "ec7c601234c694f7aecb99032f1097bb0e702346ac58ea16f7ef5dee1a890309"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-oracle5.json": {
+      "bytes": 1191,
+      "sha256": "a4dccc0e82c0c4adce689cdfaa061b0a75f533e8cabdddf95f954908a0bd2cd5"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/unfinished.json": {
+      "bytes": 1446,
+      "sha256": "00327b54ada79179f0ddc9f52ebb79cd52977d816ec040082cc447405910cba6"
+    },
+    "results/2026-10-11/sa1-ff6-publication/resources/pair-sa1-1.json": {
+      "bytes": 1206,
+      "sha256": "a0f608d9f9acaeeed3796bf6a5d2fb92e2fc463483920312974dabcf5dab3042"
+    },
+    "results/2026-10-11/sa1-ff6-publication/independent-review/v03-artifact-rejections.json": {
+      "bytes": 1029,
+      "sha256": "2a39345cb15caf20dfa103dde8e6df6027d72c628f57e6e865411e17f6bcf8f7"
+    },
+    "results/2026-10-11/sa1-ff6-publication/independent-review/v03-checks.json": {
+      "bytes": 9885,
+      "sha256": "a816f6f09f55338435d2b2ccac4413b6915ccb2d084544d4f132a2e3e798c628"
+    }
+  },
+  "baseline_commit": "a30fa975be7a6fe305471a60a9cdec4bd17b8704",
+  "scope": "this staged update only"
+}

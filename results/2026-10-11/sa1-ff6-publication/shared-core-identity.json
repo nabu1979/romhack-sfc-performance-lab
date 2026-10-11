@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "same_worker_image_across_ten_cases": true,
+  "worker_image_sha256": "331ca4329b193ec1cdb006149f43e2391edcee78ffb675d6c3def698941c9733",
+  "unchanged_common_modules": {
+    "core.py": true,
+    "isolated_job.py": true,
+    "scatter_contract.py": true,
+    "source_mapping.py": true,
+    "build_fixture.py": true,
+    "verify_cases.py": true,
+    "check_bus_contract.py": true
+  }
+}

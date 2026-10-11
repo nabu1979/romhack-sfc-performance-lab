@@ -1,6 +1,13 @@
 # 現在の結論と研究・ROM実装の完了範囲
 
-## 最新: scatter・異幅helper・logical pointer
+## 最新: FF6の五つの仕事と共有frame-ready
+
+[FF6の有限NMI位相試験](docs/SA1_FF6_PUBLICATION_CONTRACT_2026-10-11.md)、[6タイトルの適用matrix](docs/SA1_APPLICABILITY_MATRIX.md)。共通coreを変えず5pointer pair×2入力を隔離再現。元のframe-readyを保つ遅延と故意の早期公開を比較し、本物のNMI/RTIとCGRAM転送で部分更新の公開を検査した。途中打切りを明示拒否し、194 unit testsと4証拠改変負例も確認。
+
+未対応は、workerを含むlive差込みとconsumer deadline、FF6低bank/vector、RS1 bank70のsave移設。今回の目標は全作品完成移植ではなく、改造で選択可能な処理退避の適用条件。現在地はmatrixを基準とし、異なるtitleのready/ack/level gateを一つのflag方式と決めつけない。
+
+
+## 前段: scatter・異幅helper・logical pointer
 
 [ロマサガ1の隔離worker](docs/SA1_SCATTER_JOB_ADAPTER_2026-10-11.md)。自然4入力、合成境界2入力、実行時故障4件、証拠改変6件を検査。転送込み費用は約6.45%短縮。190 unit tests、既存6profileのcode/完成ROM保持と自然6+FF6自然4+leaf8回帰を確認。
 

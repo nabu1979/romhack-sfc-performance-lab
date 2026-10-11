@@ -1,0 +1,261 @@
+{
+  "scope": "Independent read-only static and existing-capture audit. No emulator run, hook, ROM modification or repository write by this audit. Captures were supplied by the coordinating task.",
+  "passed": true,
+  "failure_count": 0,
+  "failure_examples": [],
+  "source_rom_sha256": "7187333502021addc80ce27d5b0b4316dcac9318871e1c3ed5ed474b10177b65",
+  "trace_rows": 1296328,
+  "root_jobs": 155,
+  "job_frames": 31,
+  "job_frame_range": [
+    367,
+    490
+  ],
+  "publication_transactions": 151,
+  "completed_publications": 150,
+  "completed_palette_dma_bytes": 76800,
+  "publication_batch_histogram": {
+    "0": 120,
+    "5": 31
+  },
+  "pending_publications": [
+    {
+      "frame": 519,
+      "clock": 185476212,
+      "after_job": 155,
+      "new_jobs": [],
+      "dma_count": 0,
+      "clear_clock": null,
+      "first_dma_clock": null,
+      "last_dma_clock": null
+    }
+  ],
+  "nmi": {
+    "reads": 153,
+    "read_value_129": 150,
+    "clears": 153,
+    "read_value_0": 3,
+    "clears_without_ready": 3
+  },
+  "active_events": {
+    "origin0/depth0": 142870
+  },
+  "hardware_transfer_inside_roots": 0,
+  "palette_mutations_pending_publication": 0,
+  "root_palette_writes": 4960,
+  "pointer_pairs": [
+    {
+      "slot": 0,
+      "dst": "7E:30C0",
+      "src": "7E:7BC5",
+      "bytes": 32,
+      "jobs": 31
+    },
+    {
+      "slot": 2,
+      "dst": "7E:3040",
+      "src": "7E:7BE5",
+      "bytes": 32,
+      "jobs": 31
+    },
+    {
+      "slot": 4,
+      "dst": "7E:3060",
+      "src": "7E:7BE5",
+      "bytes": 32,
+      "jobs": 31
+    },
+    {
+      "slot": 6,
+      "dst": "7E:30E0",
+      "src": "7E:7C05",
+      "bytes": 32,
+      "jobs": 31
+    },
+    {
+      "slot": 8,
+      "dst": "7E:30A0",
+      "src": "7E:7BA5",
+      "bytes": 32,
+      "jobs": 31
+    }
+  ],
+  "postfirstjob_palette_nonroot_write_sites": {
+    "0x7e72ba": 1728
+  },
+  "postfirstjob_scratch_nonroot_write_sites": {
+    "0x7e74f4": 12,
+    "0x7e7528": 156,
+    "0x7e7570": 48,
+    "0x7e72b0": 108,
+    "0x7e72b2": 108
+  },
+  "cases": [
+    {
+      "case": 0,
+      "frame": {
+        "entry_frame": 367,
+        "exit_frame": 367
+      },
+      "slot": 0,
+      "dst": "7E:30C0",
+      "src": "7E:7BC5",
+      "fade": 31,
+      "full_wram_changes_confined": true,
+      "HDMA_pending_mask": 0,
+      "gate": 0
+    },
+    {
+      "case": 1,
+      "frame": {
+        "entry_frame": 367,
+        "exit_frame": 367
+      },
+      "slot": 2,
+      "dst": "7E:3040",
+      "src": "7E:7BE5",
+      "fade": 31,
+      "full_wram_changes_confined": true,
+      "HDMA_pending_mask": 0,
+      "gate": 0
+    },
+    {
+      "case": 2,
+      "frame": {
+        "entry_frame": 367,
+        "exit_frame": 367
+      },
+      "slot": 4,
+      "dst": "7E:3060",
+      "src": "7E:7BE5",
+      "fade": 31,
+      "full_wram_changes_confined": true,
+      "HDMA_pending_mask": 0,
+      "gate": 0
+    },
+    {
+      "case": 3,
+      "frame": {
+        "entry_frame": 367,
+        "exit_frame": 367
+      },
+      "slot": 6,
+      "dst": "7E:30E0",
+      "src": "7E:7C05",
+      "fade": 31,
+      "full_wram_changes_confined": true,
+      "HDMA_pending_mask": 0,
+      "gate": 0
+    },
+    {
+      "case": 4,
+      "frame": {
+        "entry_frame": 367,
+        "exit_frame": 367
+      },
+      "slot": 8,
+      "dst": "7E:30A0",
+      "src": "7E:7BA5",
+      "fade": 31,
+      "full_wram_changes_confined": true,
+      "HDMA_pending_mask": 0,
+      "gate": 0
+    },
+    {
+      "case": 5,
+      "frame": {
+        "entry_frame": 371,
+        "exit_frame": 371
+      },
+      "slot": 0,
+      "dst": "7E:30C0",
+      "src": "7E:7BC5",
+      "fade": 30,
+      "full_wram_changes_confined": true,
+      "HDMA_pending_mask": 0,
+      "gate": 0
+    },
+    {
+      "case": 6,
+      "frame": {
+        "entry_frame": 371,
+        "exit_frame": 371
+      },
+      "slot": 2,
+      "dst": "7E:3040",
+      "src": "7E:7BE5",
+      "fade": 30,
+      "full_wram_changes_confined": true,
+      "HDMA_pending_mask": 0,
+      "gate": 0
+    },
+    {
+      "case": 7,
+      "frame": {
+        "entry_frame": 371,
+        "exit_frame": 371
+      },
+      "slot": 4,
+      "dst": "7E:3060",
+      "src": "7E:7BE5",
+      "fade": 30,
+      "full_wram_changes_confined": true,
+      "HDMA_pending_mask": 0,
+      "gate": 0
+    },
+    {
+      "case": 8,
+      "frame": {
+        "entry_frame": 371,
+        "exit_frame": 371
+      },
+      "slot": 6,
+      "dst": "7E:30E0",
+      "src": "7E:7C05",
+      "fade": 30,
+      "full_wram_changes_confined": true,
+      "HDMA_pending_mask": 0,
+      "gate": 0
+    },
+    {
+      "case": 9,
+      "frame": {
+        "entry_frame": 371,
+        "exit_frame": 371
+      },
+      "slot": 8,
+      "dst": "7E:30A0",
+      "src": "7E:7BA5",
+      "fade": 30,
+      "full_wram_changes_confined": true,
+      "HDMA_pending_mask": 0,
+      "gate": 0
+    }
+  ],
+  "noninterference_endpoints": {},
+  "noninterference_comparison_performed": false,
+  "captured_code_region_sha256": {
+    "7189-72AF": "89244b3b9a887dd5cfe670d4cceaea1265f2265dfe2a16545d519caf8aa968ba",
+    "72FD-7333": "2fd042787d40833f9dd4a84d4c468b925586ddafe5e947f84f566bb30db18616",
+    "7334-73D0": "7e03a7a1bd4005c0a0210fbba674de18ab60b53a550b6009ec52ff0fc5f44552",
+    "749B-74EA": "2f8dcf94c7599cf103ddd03b51ceb81338fa2d72aadbbe9363dfc8fae1078af9",
+    "50A5-50DB": "72d65f52f33d5ac460f5da38250ee8c6996e2fa3b7c623a62a19330cf644cc85"
+  },
+  "input_sha256": {
+    ".publication.tsv": "93b9681f2042d5db464a1485aae58359ee35dcd1ef24fbf89b48795125c4531c",
+    ".publication-boundaries.tsv": "192a87e36fc9e53e998f6c2530b7ac99df419925cb94b49173f0c953b6d29269",
+    ".observer-summary.json": "4b43335f6a803f5813123bd716d4e72f0fc57f164ade8cfb92e0dd5bb70c1d4a",
+    ".job-transfer.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "job_data_sha256": "ce5ee759542e0a7611afd4cffa436d7fb62116ccd85b6d1e732c214ebcc6985a",
+  "completed_last_root_watch_to_publish_clocks": {
+    "min": 39702,
+    "max": 39876
+  },
+  "limitations": [
+    "Gaps start at final watched root access, not RTS.",
+    "No induced worker delay or partial-copyback preemption.",
+    "Caller/NMI static analysis and finite observations do not prove full-game safe operation.",
+    "Hardware HDMA state during hypothetical delay not established by a zero pending mask alone."
+  ]
+}

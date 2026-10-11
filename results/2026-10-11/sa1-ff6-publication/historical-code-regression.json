@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "historical_profiles_unchanged": [
+    {
+      "profile": "akumajou-dracula-jp-state-leaf",
+      "image_sha256": "cc5298d949a25dc527c700fe5f2825a114b9cdd301647ec6edf4b46d7024c6b1",
+      "interface_sha256": "d65982bf22c4eccfd19a712a02dfcd35513a31dd503855e44ef770671dc588e5"
+    },
+    {
+      "profile": "chou-makaimura-jp-oam-init-publication",
+      "image_sha256": "ccd85ae289dc4ece1126431ffd0a1a65439b0c43d6c8350a383b55b9a4910db1",
+      "interface_sha256": "64b4d915daa1bf37b9c90bedf479cc711578edf4cd92c991306d8cc095766763",
+      "full_publication_rom_sha256": "aa85998d74305aa57e127bc93f31037d6fb2f06355e103f521da5a82d62168ad"
+    },
+    {
+      "profile": "chou-makaimura-jp-oam-init",
+      "image_sha256": "ccd85ae289dc4ece1126431ffd0a1a65439b0c43d6c8350a383b55b9a4910db1",
+      "interface_sha256": "34da50ecd7045df029506cfbe494f3c1741af42f17ce847369293efc6cfaba91"
+    },
+    {
+      "profile": "contra-spirits-jp-palette-tail",
+      "image_sha256": "e36ce6df961095aefd6d9313d9446953b14d88bee39fe80db55ad2bbdd23cfe1",
+      "interface_sha256": "2c0481a6d7db947e47f4c11f08a5728eea0bd8fb3ea4a911f752db8e1a73ac7a"
+    },
+    {
+      "profile": "contra-spirits-jp-state-leaf",
+      "image_sha256": "8b426bdd916cfa545121c28792040e6c05d69bc9f733626f5bae91ec2bed8bd0",
+      "interface_sha256": "292c5940016fb3cf93579ef10fb6f639d0697bc30357f2da7b82ebb3048abf28"
+    },
+    {
+      "profile": "gradius3-jp-oam-v01",
+      "image_sha256": "fe400aa2424d445298c2f1690594651452cb302cb0aa46e4ec8985701d29555d",
+      "interface_sha256": "7fc215edfb58e4a6166d3bcd8e3dc60834547943fcf8eb8f5aec813c08369f9a",
+      "full_rom_sha256": "d3be649c1e26c62cab0f3091dfa80cb7107169646526df3c3bbfd55183b9e124"
+    }
+  ],
+  "gradius_fixed_completed_artifact_sha256": "d3be649c1e26c62cab0f3091dfa80cb7107169646526df3c3bbfd55183b9e124",
+  "scope": "exact code/image/full-ROM output regression where listed; not a fresh six-title gameplay run"
+}

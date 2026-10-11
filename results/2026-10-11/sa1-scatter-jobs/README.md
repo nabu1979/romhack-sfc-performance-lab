@@ -16,3 +16,5 @@
 - `failure-and-correction-log.json`:誤ったoff設定や未完成build、証拠checker修正を成功結果と区別
 
 公開はcode/profile/aggregateだけ。ROM/table payload/RAM/raw bus/state/画像/binary/本人saveは含めない。原gameのlive同期・mapper・保存adapterは未実装。
+
+このmanifestは[a30fa975の固定tree](https://github.com/nabu1979/romhack-sfc-performance-lab/tree/a30fa975be7a6fe305471a60a9cdec4bd17b8704)を参照。後続のFF6位相test frontendとはhashを区別する。

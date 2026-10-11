@@ -9,7 +9,11 @@ SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な�
 - **過去の説明と経緯:** [保存履歴](docs/history/README.md)
 - **研究の独立性と既存資料の扱い:** [方針](docs/INDEPENDENCE_AND_SCOPE.md)
 
-## 最新の成果: ロマサガ1のscatter jobを共通workerへ
+## 最新の成果: FF6の共有frame公開契約
+
+[6タイトルの適用matrix](docs/SA1_APPLICABILITY_MATRIX.md) / [FF6のNMI位相検証](docs/SA1_FF6_PUBLICATION_CONTRACT_2026-10-11.md)。5種類の自然palette仕事10入力を同じworkerで再現。元のready=0を保った有限遅延ではNMIが途中paletteを転送せず、故意の早期公開では混在paletteの512B CGRAM転送を検出しました。原ゲームの公開契約の試験で、SA1 live組込みやHiROM/save adapterは未実装です。
+
+## 前段: ロマサガ1のscatter jobを共通workerへ
 
 [適用契約・実測・限界](docs/SA1_SCATTER_JOB_ADAPTER_2026-10-11.md)。自然4入力のHDMA表生成を再現し、転送・待機込み20,370対21,774 clocks、約6.45%短縮。bank7F・byte/scatter転送・内部helperの幅・pointer結果変換を追加。190 tests、境界/故障/証拠欠落の負例、旧成果回帰を通過。live HDMA同期と原ゲームのmapper/save移設は未実装です。
 

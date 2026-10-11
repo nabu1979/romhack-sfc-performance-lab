@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "expected_returncode": 48,
+  "observed_returncode": 48,
+  "phase": {
+    "enabled": true,
+    "started": 1,
+    "finished": 0,
+    "byte_left_patched": 1,
+    "final_interrupt_depth": 0,
+    "job": 6,
+    "instruction_pc": 8287046,
+    "visit": 9,
+    "requested_nops": 30000,
+    "executed_nops": 22865,
+    "expected_opcode": 145,
+    "gate_offset": 23,
+    "entry_gate": 0,
+    "forced_gate_value": 256,
+    "start_frame": 371,
+    "end_frame": 0,
+    "start_clock": 132559886,
+    "end_clock": 0,
+    "nmi_during_delay": 0
+  },
+  "scope": "intentionally shortened window; not a successful emulation run"
+}

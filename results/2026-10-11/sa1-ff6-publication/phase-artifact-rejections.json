@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "scope": "Artifact-integrity rejection tests only; no emulator execution.",
+  "tests": [
+    {
+      "case": "wrong_nop_count",
+      "failed_checks": [
+        "challenge_completed_unpatched"
+      ],
+      "passed": true
+    },
+    {
+      "case": "unfinished_patched_summary",
+      "failed_checks": [
+        "challenge_completed_unpatched"
+      ],
+      "passed": true
+    },
+    {
+      "case": "missing_cgram_write",
+      "failed_checks": [
+        "negative_observes_full_partial_palette_consumption",
+        "negative_dma_source_and_destination_equal_partial_snapshot",
+        "negative_dma_each_source_paired_with_cgram_write"
+      ],
+      "passed": true
+    },
+    {
+      "case": "altered_partial_palette_value",
+      "failed_checks": [
+        "exact_partial_prefix_and_suffix",
+        "partial_has_changed_prefix_and_stale_suffix",
+        "palette_unchanged_during_delay",
+        "negative_dma_source_and_destination_equal_partial_snapshot"
+      ],
+      "passed": true
+    }
+  ]
+}

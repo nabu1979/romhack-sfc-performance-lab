@@ -98,6 +98,28 @@ static void result(const std::string& path,const std::vector<unsigned>& in,const
 static void savebus(const std::string& path,const std::vector<Access>& events){std::ofstream f(path);for(auto e:events)f<<e.pc<<" "<<e.address<<" "<<e.value<<" "<<e.write<<"\n";}
 static void cpuMemory(SuperFamicom::CPU& c,unsigned address,uint8_t value,bool write){pubEvent(c,address,value,write,false);watchSave(prevPC,address,value,write,0);if(active){if(accesses.size()>=500000)exit(14);accesses.push_back({prevPC,address,value,write});}}
 static void saMemory(SuperFamicom::SA1& s,unsigned address,uint8_t value,bool write){watchSave(saPrev,address,value,write,1);if(saActive){if(saAccesses.size()>=500000)exit(15);saAccesses.push_back({saPrev,address,value,write});}}
+// Explicit active test mode, never enabled by passive publication capture.
+// Execute real native NOPs, restoring the one temporary WRAM byte and PC before
+// the core may service pending interrupts. This is not a SA-1/live-ROM adapter.
+struct PhaseChallenge {
+ bool enabled=false,started=false,patched=false,finished=false;
+ unsigned job=0,pc=0,visit=0,hits=0,requested=0,done=0,opcode=0;
+ unsigned gate=0,forced=256,entryGate=0,startFrame=0,endFrame=0,startNmi=0,endNmi=0;
+ uint32_t startClock=0,endClock=0;std::vector<unsigned> beforeRegs,initialRegs;
+};
+static PhaseChallenge phase;
+static void phaseBefore(SuperFamicom::CPU& c){
+ if(!phase.enabled||phase.finished||!pubActive||pubJob!=phase.job||prevPC!=phase.pc)return;
+ if(!phase.started){if(++phase.hits!=phase.visit)return;phase.started=true;phase.entryGate=c.wram[phase.gate];if(phase.entryGate!=0)exit(49);phase.startFrame=currentFrame;phase.startClock=c.researchMasterCycles();phase.startNmi=nmiCount;phase.initialRegs=regs(c);binary(out+".phase-start.wram",c.wram,0x20000);if(phase.forced<256)c.wram[phase.gate]=phase.forced;}
+ unsigned off=phase.pc-0x7e0000;if(c.wram[off]!=phase.opcode||phase.patched)exit(45);
+ phase.beforeRegs=regs(c);if(phase.beforeRegs!=phase.initialRegs)exit(50);c.wram[off]=0xea;phase.patched=true;
+}
+static void phaseAfter(SuperFamicom::CPU& c){
+ if(!phase.patched)return;
+ unsigned off=phase.pc-0x7e0000;if(prevPC!=phase.pc||c.r.pc.d!=phase.pc+1||regs(c)!=phase.beforeRegs||c.wram[off]!=0xea)exit(46);
+ c.wram[off]=phase.opcode;c.r.pc.d=phase.pc;phase.patched=false;
+ if(++phase.done==phase.requested){phase.finished=true;phase.endFrame=currentFrame;phase.endClock=c.researchMasterCycles();phase.endNmi=nmiCount;result(out+".phase-registers.json",phase.initialRegs,regs(c),{},(uint32_t)(phase.endClock-phase.startClock),phase.pc);binary(out+".phase-end.wram",c.wram,0x20000);}
+}
 static void observeCPU(SuperFamicom::CPU& c,bool before){
  if(before){
   if(mode=="oracle" && !seeded){
@@ -107,7 +129,9 @@ static void observeCPU(SuperFamicom::CPU& c,bool before){
   if(publog.is_open()){if(prevPC==pub.nmi){++nmiCount;if(pubActive)++nmiActive;}if(prevPC==pub.irq){++irqCount;if(pubActive)++irqActive;}if(prevPC==pub.nmi||prevPC==pub.irq)interruptStack.push_back(c.r.s.w);if(!pubActive&&prevPC==entryPC){pubActive=true;pubRoot=c.r.s.w;pubEntry=regs(c);pubExpectedReturn=pubRoot+rootReturn<0x2000?(((rootReturn==3?c.wram[pubRoot+3]:(prevPC>>16))<<16)|(((c.wram[pubRoot+1]|(c.wram[pubRoot+2]<<8))+1)&65535)):0xffffff;++pubJob;}}
   if(!active && caseIndex<maxCases && prevPC==entryPC && ((captureSeen++ % captureStride)==0) && (!getenv("SFC_UNIQUE_DESCRIPTOR") || std::find(seenDescriptors.begin(),seenDescriptors.end(),(c.r.b<<16)|c.r.y.w)==seenDescriptors.end())){seenDescriptors.push_back((c.r.b<<16)|c.r.y.w);entryFrame=currentFrame;if(saveWatch)saveSnapshot("entry");active=true;entryRegs=regs(c);rootS=c.r.s.w;beginClock=c.researchMasterCycles();ramBefore.assign(c.wram,c.wram+0x20000);trace.clear();accesses.clear();}
   if(active){if(trace.size()>=250000){std::cerr<<"trace overflow\n";exit(12);}trace.push_back(prevPC);}
+  phaseBefore(c);
  }else {
+ phaseAfter(c);
  if(profiling){auto& h=hotspots[profPC];unsigned d=(uint32_t)(c.researchMasterCycles()-instructionStart);h.cycles+=d;h.maximum=std::max(h.maximum,d);if(!h.count)h.first=currentFrame;++h.count;h.last=currentFrame;}
  if(publog.is_open()){if(!interruptStack.empty()&&c.r.s.w==((interruptStack.back()+4)&65535))interruptStack.pop_back();if(pubActive&&std::find(returns.begin(),returns.end(),prevPC)!=returns.end()&&c.r.s.w==((pubRoot+rootReturn)&65535)){pubActive=false;pubboundaries<<pubJob<<" "<<currentFrame;for(auto v:pubEntry)pubboundaries<<" "<<v;for(auto v:regs(c))pubboundaries<<" "<<v;pubboundaries<<" "<<pubExpectedReturn<<" "<<c.r.pc.d<<"\n";}}
  if(active && std::find(returns.begin(),returns.end(),prevPC)!=returns.end() && c.r.s.w==((rootS+rootReturn)&65535)){
@@ -136,6 +160,12 @@ int main(int argc,char** argv){
  if(mode=="fixture"){memset(SuperFamicom::sa1.iram.data(),0xa5,SuperFamicom::sa1.iram.size());if(!host.synthetic)memset(SuperFamicom::sa1.bwram.data(),0xa5,SuperFamicom::sa1.bwram.size());}
  if(const char* config=getenv("SFC_PUBLICATION_CONFIG")){std::ifstream f(config);f>>std::hex>>pub.nmi>>pub.irq>>pub.gate;unsigned a,b;while(f>>a>>b)pub.ranges.emplace_back(a,b);if(const char* v=getenv("SFC_PUBLICATION_GATE_BYTES"))pub.gateBytes=std::stoul(v);if(pub.gateBytes!=1&&pub.gateBytes!=2)return 43;publog.open(out+".publication.tsv");pubboundaries.open(out+".publication-boundaries.tsv");}
  if(getenv("SFC_TRANSFER_JOB_TRACE"))jobTransfers.open(out+".job-transfer.tsv");
+ if(const char* config=getenv("SFC_PHASE_CHALLENGE")){
+  std::ifstream f(config);unsigned expectedGate;f>>std::hex>>phase.job>>phase.pc>>phase.visit>>phase.requested>>phase.opcode>>phase.gate>>phase.forced>>expectedGate;
+  if(!f||!publog.is_open()||mode!="capture"||!host.synthetic||phase.job<1||phase.pc<0x7e0000||phase.pc>=0x7fffff||phase.visit<1||phase.requested<1||phase.requested>50000||phase.opcode>255||phase.gate>=0x20000||phase.forced>256||expectedGate!=0)return 47;
+  phase.enabled=true;
+ }
+
  if(const char* v=getenv("SFC_ROOT_RETURN_BYTES"))rootReturn=std::stoul(v);if(rootReturn!=2&&rootReturn!=3)return 40;
  if(const char* v=getenv("SFC_SA1_RETURN_BYTES"))saReturn=std::stoul(v);if(saReturn!=2&&saReturn!=3)return 41;
  if(const char* v=getenv("SFC_CAPTURE_STRIDE"))captureStride=std::stoul(v);if(captureStride<1||captureStride>10000)return 42;
@@ -149,5 +179,6 @@ int main(int argc,char** argv){
  if(host.synthetic){saveSnapshot("final");core.save();binary(out+".save-file",host.save->bytes.data(),host.save->bytes.size());}
  binary(out+".wram",SuperFamicom::cpu.wram,0x20000);host.screenshot(out+".ppm");std::cout<<"{\"mode\":\""<<mode<<"\",\"frames\":"<<frames<<",\"cases\":"<<caseIndex<<",\"sa1_completed\":"<<(saDone?"true":"false")<<",\"final_pc\":"<<SuperFamicom::cpu.r.pc.d<<"}\n";
  {std::ofstream f(out+".observer-summary.json");f<<"{\"nmi_entries\":"<<nmiCount<<",\"irq_entries\":"<<irqCount<<",\"nmi_during_bridge\":"<<nmiActive<<",\"irq_during_bridge\":"<<irqActive<<",\"publication_jobs\":"<<pubJob<<",\"final_job_active\":"<<(pubActive?"true":"false")<<"}\n";}
+ if(phase.enabled){std::ofstream f(out+".phase-summary.json");f<<"{\"enabled\":true,\"started\":"<<phase.started<<",\"finished\":"<<phase.finished<<",\"byte_left_patched\":"<<phase.patched<<",\"final_interrupt_depth\":"<<interruptStack.size()<<",\"job\":"<<phase.job<<",\"instruction_pc\":"<<phase.pc<<",\"visit\":"<<phase.visit<<",\"requested_nops\":"<<phase.requested<<",\"executed_nops\":"<<phase.done<<",\"expected_opcode\":"<<phase.opcode<<",\"gate_offset\":"<<phase.gate<<",\"entry_gate\":"<<phase.entryGate<<",\"forced_gate_value\":"<<phase.forced<<",\"start_frame\":"<<phase.startFrame<<",\"end_frame\":"<<phase.endFrame<<",\"start_clock\":"<<phase.startClock<<",\"end_clock\":"<<phase.endClock<<",\"nmi_during_delay\":"<<((phase.finished?phase.endNmi:nmiCount)-phase.startNmi)<<"}\n";if(!phase.finished||phase.patched||phase.entryGate!=0||!interruptStack.empty())return 48;}
  SuperFamicom::cpu.researchWRAMPort=nullptr;SuperFamicom::cpu.researchTransfer=nullptr;SuperFamicom::cpu.researchMemory=nullptr;SuperFamicom::sa1.researchMemory=nullptr;SuperFamicom::cpu.researchInstruction=nullptr;SuperFamicom::sa1.researchInstruction=nullptr;if(!host.synthetic){auto s=core.serialize();binary(out+".state",s.data(),s.size());}core.unload();if(host.synthetic){if(!core.load())return 36;core.power();saveSnapshot("reloaded");core.unload();{std::ofstream log(out+".vfs-opens.tsv");for(auto v:host.opens)log<<v.first<<" "<<v.second<<"\n";}std::ofstream f(out+".save-summary.json");f<<"{\"read_opens\":"<<host.saveReads<<",\"write_opens\":"<<host.saveWrites<<",\"read_bytes\":"<<host.save->reads<<",\"write_bytes\":"<<host.save->writes<<",\"overflow\":"<<host.save->overflow<<",\"unexpected_open_requests\":"<<host.unexpected<<",\"bus_reads\":"<<saveReadsBus<<",\"bus_writes\":"<<saveWritesBus<<",\"unsafe_transfer_or_vbr_accesses\":"<<unsafeTransferPaths<<"}\n";}return on&&caseIndex<maxCases?10:0;
 }

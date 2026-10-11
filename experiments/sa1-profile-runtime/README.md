@@ -145,3 +145,17 @@ python3 tools/reproduce_scatter_jobs.py   --rs1 /private/rs1-rev1.sfc --ipl /pri
 `fixture_allocation` は物理BW-RAMとbattery属性を明示する。FF6/RS1隔離profilesは8 KiB、旧profileのdefault128 KiB非batteryは不変。`verify_cases.py` は全input/output snapshotの正確なextentを必須とする。`check_bus_contract.py` に監査済みcode imageを渡した場合は実instruction read値とopcode列を照合し、渡さない旧callerは`instruction_fetch_values_verified=false`と明記する。
 
 fixtureは原本そのもののSA-1 mapper化ではない。RS1のsave bank70、FF6のHiROM reset/low-bank alias、原ゲームHDMA/NMIへのlive adapterは別途必要。
+
+## FF6全paletteと元NMIへの公開を再現
+
+[5pointer pairと有限位相試験](../../docs/SA1_FF6_PUBLICATION_CONTRACT_2026-10-11.md)。共通core/workerは前段と不変。同じ正確な二window profileを5自然pointer pairへ限定する。194 unit tests。
+
+```sh
+python3 tools/reproduce_ff6_publication.py   --ff6 /private/ff6-normalized.sfc --ipl /private/ipl.rom   --probe "$SFC_PROBE" --out /private/ff6-publication-new
+```
+
+新probeは明示した`SFC_PHASE_CHALLENGE`時だけ能動的な遅延を入れる。無指定は従来passive動作のまま。scriptは介入なしcontrol、gate0を保つ30,000 NOP、故意の早期gate81、372frame途中打切り（期待exit48）を分ける。自然な初回起動から始め、元ROMやsaveをpatchしない。検査用WRAMの1命令byteは各after callbackで復元し、完了/未復元/割込み復帰を明示検査する。保存されるraw介入traceを消したり自然runとして読み替えたりしない。
+
+続いて5pair×2の同じ自然入力を元CPUとSA1workerへ渡し、全出力/ABI/bus/saveを比較する。`check_ff6_all_palette_publication.py` は自然155jobs/150×512B公開、`check_ff6_phase_challenge.py` は84項目のnativeNMI/RTI/部分palette/consumer検査、`check_ff6_phase_artifact_faults.py` は証拠改変4件の拒否を検査する。active試験と隔離SA1比較の両方が通っても、FF6live SA1版という意味ではない。
+
+frame-readyはOAM等を含むcallerの共有公開単位。1jobが勝手にpublishしない。IRQ/NMI禁止で競合を隠さず、元continuationへ戻す条件を先に監査する。形状・mapper・consumerが違うタイトルには個別adapterが要る。

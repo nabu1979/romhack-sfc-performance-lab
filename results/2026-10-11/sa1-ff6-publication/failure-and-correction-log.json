@@ -1,0 +1,19 @@
+{
+  "first_orchestration": {
+    "completed": false,
+    "reason": "phase checker had not yet been delivered when the completed runs reached verification",
+    "resolution": "added preflight checker existence check; complete fresh v04 suite with all checkers passed"
+  },
+  "unfinished_run_counter": {
+    "accepted_as_success": false,
+    "reason": "initial failed-window summary subtracted an uninitialized end NMI count and underflowed",
+    "resolution": "v04 uses observed count for unfinished diagnostic; expected exit48 preserved; fresh shortened run records0"
+  },
+  "first_fade_coverage": {
+    "reason": "first fade31 job would not show changed prefix at selected mid-job boundary",
+    "resolution": "selected natural job6 fade30; checker requires changed prefix AND stale suffix"
+  },
+  "active_test_distinction": {
+    "note": "temporary emulated WRAM opcode/PC and explicit early gate injection are test interventions; original ROM and normal core interrupt servicing unchanged"
+  }
+}
