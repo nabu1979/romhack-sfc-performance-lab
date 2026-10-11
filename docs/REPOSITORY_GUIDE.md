@@ -4,6 +4,9 @@
 
 ## 最新の共通runtime
 
+[RS1 scatter adapter](SA1_SCATTER_JOB_ADAPTER_2026-10-11.md) → [再現CLI](../experiments/sa1-profile-runtime/README.md) → [集計](../results/2026-10-11/sa1-scatter-jobs/README.md)。自然job段階は1c54103固定、現在はRS1隔離workerまで。live mapper/save/HDMA安全性と分けて読む。
+
+
 [自然な仕事量と必要adapter](SA1_NATURAL_JOB_ADAPTERS_2026-10-11.md) → [再現CLI](../experiments/sa1-profile-runtime/README.md) → [集計](../results/2026-10-11/sa1-natural-jobs/README.md)。展開code/RTS/DBR/pointerの狭い共通契約と、RS1のHDMA候補を区別する。前段source/saveのmanifestはa212263固定時点。
 
 

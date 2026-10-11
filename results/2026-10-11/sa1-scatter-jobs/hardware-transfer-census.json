@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "complete_jobs": 236,
+  "hardware_transfer_events": 85,
+  "jobs_with_events": [
+    1
+  ],
+  "frames_with_events": [
+    124
+  ],
+  "read_events": 51,
+  "write_events": 34,
+  "groups": 17,
+  "source_ranges": [
+    {
+      "first": "7F0074",
+      "last": "7F0095",
+      "reads": 34
+    },
+    {
+      "address": "7F0003",
+      "reads": 17
+    }
+  ],
+  "destinations": {
+    "002126": 17,
+    "002127": 17
+  },
+  "watched_job_data_hardware_accesses": 0,
+  "raw_sha256": "2bf19e21798eb59ff3ac881dfe821e1a2b5a20efd5f1cefa1930147c4d683971",
+  "scope": "unfiltered transfer bus hook while original source job active; hardware HDMA, not CPU instruction reads/writes",
+  "timing_limit": "coincides with first natural case extra 700 master clocks; no measured exact transfer/alignment decomposition, isolated oracle is the comparison baseline",
+  "live_integration_validated": false
+}

@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "g++",
+    "-c",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/source/profile-harness.cpp",
+    "-o",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/harness.o",
+    "-std=c++17",
+    "-O0",
+    "-fno-strict-aliasing",
+    "-fwrapv",
+    "-Wno-multichar",
+    "-Wno-narrowing",
+    "-DGB_INTERNAL",
+    "-DGB_DISABLE_DEBUGGER",
+    "-DGB_DISABLE_CHEATS",
+    "-D_GNU_SOURCE",
+    "-DGB_VERSION=\"1.0.2\"",
+    "-DNDEBUG",
+    "-I${LAB_ROOT}/sfc-dynamic-contracts-20261011/private/observer-upstream",
+    "-I${LAB_ROOT}/sfc-dynamic-contracts-20261011/private/observer-upstream/bsnes"
+  ],
+  "environment": {},
+  "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+  "wall_seconds": 1.3686683790001553,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 224736,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "f22045bd0bde2a50a96ad56f787c5590a17c61af989c518d4a1071a7dddb5cb2"
+}

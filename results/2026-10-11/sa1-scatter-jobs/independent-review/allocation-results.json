@@ -1,0 +1,36 @@
+{
+  "scope": "Static/in-memory fixture/header and existing allocation metadata verification",
+  "profile_sha256": "ae86001b63af4bdccce69e04a5bda1b87d70d79ede9a55b6626572818b475355",
+  "fixture_allocation": {
+    "bwram_bytes": 8192,
+    "battery": true
+  },
+  "explicit_header_and_checksum_match": true,
+  "default_nonbattery_128KiB_header_unchanged": true,
+  "recorded_physical_allocations": [
+    {
+      "case": 0,
+      "physical_allocation_matches": true
+    },
+    {
+      "case": 1,
+      "physical_allocation_matches": true
+    },
+    {
+      "case": 2,
+      "physical_allocation_matches": true
+    },
+    {
+      "case": 3,
+      "physical_allocation_matches": true
+    }
+  ],
+  "reviewed_module_sha256": {
+    "core.py": "9d3881524d709953be0162999ae52be3281a20c0fa4f4cf134d70aa63c6f3c2b",
+    "scatter_contract.py": "eb7942188141e2513647621dafcdef65ba594b298d3e70a652d825460afc4bd4",
+    "source_mapping.py": "ca246e21695197530dcd041d978dbc5b735ce4e9709bcd9ff2a12327a42e7226",
+    "build_fixture.py": "39b2b0942c878865a74659db9805171f08ab3f180f11dd628840f04e1dea9068",
+    "verify_cases.py": "8a2fea6be9b87e4c7a4bca85a1e0c993fb6c1dd33ca591d022e8ce41adb16745",
+    "check_bus_contract.py": "0f4b58017cca3eb489e264c462268e0a7f3db736f10f61f8632e80573a9b1610"
+  }
+}

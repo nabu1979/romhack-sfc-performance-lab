@@ -1,0 +1,24 @@
+{
+  "evidence_consistency_findings": {
+    "fixed": [
+      "instruction value unchecked",
+      "owned worker output snapshot not compared",
+      "truncated snapshot tails ignored by zip"
+    ],
+    "effect": "previous executed outputs did not change; stronger evidence acceptance now rejects contradictory copies"
+  },
+  "counter_diagnostic_build_v02": {
+    "completed": false,
+    "reason": "frontend attempted private CPU timing fields and did not compile",
+    "resolution": "removed diagnostic field access; v03 rebuild leaves pinned core unchanged; exact first-job 700-clock decomposition not claimed"
+  },
+  "first_reproduction_on_off": {
+    "valid_noninterference_test": false,
+    "reason": "presence-based environment flag set to string 0 still enabled trace",
+    "resolution": "final v02 reproduction omits variable for off and asserts trace file absence; reran both source captures"
+  },
+  "default_header_test": {
+    "reason": "test expected old missing battery header before repair",
+    "resolution": "explicit allocation now emits correct header directly; test separately corrupts header and confirms refusal and repair"
+  }
+}

@@ -1,0 +1,630 @@
+{
+  "files": {
+    "ROADMAP.md": {
+      "bytes": 11816,
+      "sha256": "19697fef73f4687b5619bfcdb599ddf7400d48e4112e9c55c6461b7c213b510b"
+    },
+    "README.md": {
+      "bytes": 9969,
+      "sha256": "8e7029f7cfa8b315da7f078b1649054bf79d6d0b6f32e4b8e7d50bb345a679d6"
+    },
+    "docs/REPOSITORY_GUIDE.md": {
+      "bytes": 16325,
+      "sha256": "7e8f1f19d2916631189b7f4c3fdbe156ab848cbb11c422147a11e9d40a7285c2"
+    },
+    "docs/SA1_SCATTER_JOB_ADAPTER_2026-10-11.md": {
+      "bytes": 8712,
+      "sha256": "e6cf4fb4340cb7a6710513452759558ae02d75773883e017e25c7a12616f1edb"
+    },
+    "experiments/sa1-profile-runtime/README.md": {
+      "bytes": 11772,
+      "sha256": "25f965bb702b2f3228072af7b5d52b802314a68f618ceed05f8d4e6b63baad8d"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_scatter_jobs.py": {
+      "bytes": 3278,
+      "sha256": "7fe8a17e7e8c02e0c35ee04053975dfa9bcbf8f9ea3ac12262ad41402f7b7304"
+    },
+    "experiments/sa1-profile-runtime/tools/check_rs1_natural_job.py": {
+      "bytes": 9051,
+      "sha256": "c280a00647820bc1813ec1e6bcf8b92d2af230a9118e117a8159e8094a88273e"
+    },
+    "experiments/sa1-profile-runtime/tools/isolated_job.py": {
+      "bytes": 9802,
+      "sha256": "1e184c3c7519d0235ec3ef244d69cae59dff22e093565dc1e0bca2308c7af166"
+    },
+    "experiments/sa1-profile-runtime/tools/test_return_contract.py": {
+      "bytes": 1529,
+      "sha256": "7bc9434d0fb8a944bc0fe826626b51150d0dc8cf15f56f3a2ea8f06491b924ad"
+    },
+    "experiments/sa1-profile-runtime/tools/run_extracted_cases.py": {
+      "bytes": 6399,
+      "sha256": "39f0bc58e34b1bab6db6ec4c915181313f2ebcc3d505b7b41c03e166d25f58e2"
+    },
+    "experiments/sa1-profile-runtime/tools/test_dynamic_contract.py": {
+      "bytes": 3251,
+      "sha256": "0da65c51690d4b76265b79a95b8e189c0f7eb3271689e184151dce44f27f289b"
+    },
+    "experiments/sa1-profile-runtime/tools/probe_source_mapping.py": {
+      "bytes": 3820,
+      "sha256": "077c1aa319e9a09d534adbc52de7cb9fbe2dfa2bbfac721dcb32ec178390896b"
+    },
+    "experiments/sa1-profile-runtime/tools/test_publication_checker.py": {
+      "bytes": 4045,
+      "sha256": "40f3a9ca6edfc84657248edfc56c1d3dd0321f6eb5d1b34faead420b1012ff21"
+    },
+    "experiments/sa1-profile-runtime/tools/build_publication_probe.py": {
+      "bytes": 3261,
+      "sha256": "2a6ec7bbb5f498e34a8017ec9e9fb269f19c02f76bf0a1ee53003253bdcc271d"
+    },
+    "experiments/sa1-profile-runtime/tools/test_core.py": {
+      "bytes": 4948,
+      "sha256": "6ea23c10f93e4ecc915ba3b297002bb82d67a1ec632b61ca3a941006a3177c9b"
+    },
+    "experiments/sa1-profile-runtime/tools/run_captured_ff6_job.py": {
+      "bytes": 2873,
+      "sha256": "6966ae6e301b597115c61c851768aea0212584574a670c5eadeaeb130d19249d"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_six_title.py": {
+      "bytes": 1827,
+      "sha256": "ae4567001189cf5113416a5713610c0b995e2c72b20dde29abeeeba562c76eef"
+    },
+    "experiments/sa1-profile-runtime/tools/test_ff6_publication.py": {
+      "bytes": 2109,
+      "sha256": "7a532ed49466462abafdc556d39247e2951559c1b25ee2b6d4ded483c7a9180b"
+    },
+    "experiments/sa1-profile-runtime/tools/run_scatter_faults.py": {
+      "bytes": 3797,
+      "sha256": "991c266b1a099525b436728f72878f31aae5cc5cc9167aa8b20b86c0484b5c91"
+    },
+    "experiments/sa1-profile-runtime/tools/check_scatter_artifact_faults.py": {
+      "bytes": 2876,
+      "sha256": "90a94b40105abf59bc531eb13ac97daa0e661a27dd75a317254814744578aae0"
+    },
+    "experiments/sa1-profile-runtime/tools/run_dynamic_rejections.py": {
+      "bytes": 3714,
+      "sha256": "2c050ec2a0abd62ad098ccd0faefbbf6de05097ec70ce19a8f912eaf223c8d19"
+    },
+    "experiments/sa1-profile-runtime/tools/check_chou_boundaries.py": {
+      "bytes": 1148,
+      "sha256": "e3f1f0642eee48008c105b21b4906648c43c0c9cceaf8954718f5f982f139507"
+    },
+    "experiments/sa1-profile-runtime/tools/run_publication_controls.py": {
+      "bytes": 1665,
+      "sha256": "fd174e0eff9ba2a0f8dda70e73d095a7b99a789c71ab6edb54949981481393bf"
+    },
+    "experiments/sa1-profile-runtime/tools/test_isolated_job.py": {
+      "bytes": 6808,
+      "sha256": "7a437baeeaaf9fc503dfebe3bbff30b78bc388df7536e63286a74590cc8de82c"
+    },
+    "experiments/sa1-profile-runtime/tools/publication_contract.py": {
+      "bytes": 2041,
+      "sha256": "e4067f17f9435d42d230e499ebdb4f2c6b798ea2d8facfd6b7f2675036392f80"
+    },
+    "experiments/sa1-profile-runtime/tools/source_mapping.py": {
+      "bytes": 8991,
+      "sha256": "ca246e21695197530dcd041d978dbc5b735ce4e9709bcd9ff2a12327a42e7226"
+    },
+    "experiments/sa1-profile-runtime/tools/test_source_mapping.py": {
+      "bytes": 5997,
+      "sha256": "c5f74b0725e7d6bb4c709e39f30ca8ff49b8fcbe71f0562a5a87c1b0c81a6d6f"
+    },
+    "experiments/sa1-profile-runtime/tools/build_fixture.py": {
+      "bytes": 2764,
+      "sha256": "39b2b0942c878865a74659db9805171f08ab3f180f11dd628840f04e1dea9068"
+    },
+    "experiments/sa1-profile-runtime/tools/dynamic_contract.py": {
+      "bytes": 6128,
+      "sha256": "49a52a6ca12f5eab2354d140ae60039c70f3c709fbc26dc825482e207c5929be"
+    },
+    "experiments/sa1-profile-runtime/tools/run_save_controls.py": {
+      "bytes": 3236,
+      "sha256": "f85f0660151f114cf4d057529f8cafe1c9f6d8c5cfe93614937f1ebaf114d973"
+    },
+    "experiments/sa1-profile-runtime/tools/core.py": {
+      "bytes": 20203,
+      "sha256": "9d3881524d709953be0162999ae52be3281a20c0fa4f4cf134d70aa63c6f3c2b"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_publication.py": {
+      "bytes": 2990,
+      "sha256": "5277cd26f29c2ccdb3c0c4e65d05833c18b96c541db65e76c394d02f1488cd59"
+    },
+    "experiments/sa1-profile-runtime/tools/run_rs1_scatter.py": {
+      "bytes": 2568,
+      "sha256": "1ee1540dd8026497af3894eef18fac70af8099b02db7d58c6b87e991e24d83a9"
+    },
+    "experiments/sa1-profile-runtime/tools/run_scatter_edges.py": {
+      "bytes": 3796,
+      "sha256": "7e276ed34e3eb8569072f55524f32c9ee9defe4b0c786f7fd12d7ceb8371e6ef"
+    },
+    "experiments/sa1-profile-runtime/tools/check_ff6_natural_publication.py": {
+      "bytes": 14267,
+      "sha256": "16ee22ceb71599d359f74711fab7a531f487f529f4dbe92c694bc22b535704e5"
+    },
+    "experiments/sa1-profile-runtime/tools/workspace.py": {
+      "bytes": 534,
+      "sha256": "dfcbe770f66fce0a2a679688341c85f6b9c7a64dd707ccb113084077930964d0"
+    },
+    "experiments/sa1-profile-runtime/tools/scatter_contract.py": {
+      "bytes": 9291,
+      "sha256": "eb7942188141e2513647621dafcdef65ba594b298d3e70a652d825460afc4bd4"
+    },
+    "experiments/sa1-profile-runtime/tools/check_publication.py": {
+      "bytes": 5634,
+      "sha256": "810d19ff15748822067e2268e59342ba02fe1c93b8b0b498a537be3c47e409a5"
+    },
+    "experiments/sa1-profile-runtime/tools/run_bounded.py": {
+      "bytes": 1974,
+      "sha256": "1ef16ce0d5a43f6749228abbd70051812c76a4739f1cc391ba4b5c9f265a9aa6"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_natural_jobs.py": {
+      "bytes": 3408,
+      "sha256": "2d4fa7de23b39ac2c279bc48c9d51f796dd97d272005d45e610b9a4359988eb5"
+    },
+    "experiments/sa1-profile-runtime/tools/check_rs1_transfer_trace.py": {
+      "bytes": 1880,
+      "sha256": "d3d23039e62aa8735b780d0fc69feb54da3597a6485cd7c1304df82596cba5be"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_dynamic.py": {
+      "bytes": 1700,
+      "sha256": "de2294a20f3a0e5ddfc4b6da8864c2f16a3d6a5c5079bd2266d9fc55c985b027"
+    },
+    "experiments/sa1-profile-runtime/tools/run_dynamic_cases.py": {
+      "bytes": 2195,
+      "sha256": "83250a836b2395200d79be186925a90a6ed3a6a80c1769149ecd116f5c23d77e"
+    },
+    "experiments/sa1-profile-runtime/tools/test_scatter_contract.py": {
+      "bytes": 5161,
+      "sha256": "b6b1d4fd22c18ed1b226bf00cd7d546756b90cab7657e46ef479be578f636c97"
+    },
+    "experiments/sa1-profile-runtime/tools/run_captured_job_rejections.py": {
+      "bytes": 2948,
+      "sha256": "ed0b38dd3a765cea6c3af13c739ac5d4aca7f5ba4d19153eed75a26cca0342d0"
+    },
+    "experiments/sa1-profile-runtime/tools/prepare_observer.py": {
+      "bytes": 913,
+      "sha256": "1594ee1b6e34689c692d798e9d915a388fcfc39f36e973e0684a1dd9cd9a5fb6"
+    },
+    "experiments/sa1-profile-runtime/tools/probe_wram_port.py": {
+      "bytes": 2274,
+      "sha256": "6f8bf4316630d5c5b74b4725baf6017d3af8349cf21f937f7f6a1fd6fca82295"
+    },
+    "experiments/sa1-profile-runtime/tools/replay_historical_cases.py": {
+      "bytes": 2930,
+      "sha256": "6981fe3112752664e77bcaaeca018733fce700743e043d503468f72d54cd81d7"
+    },
+    "experiments/sa1-profile-runtime/tools/build_observer.py": {
+      "bytes": 1226,
+      "sha256": "c70503a388b0281413469cdf838daf61bac64b4fa12707ee7c86aeee33c0e7d1"
+    },
+    "experiments/sa1-profile-runtime/tools/verify_cases.py": {
+      "bytes": 6497,
+      "sha256": "8a2fea6be9b87e4c7a4bca85a1e0c993fb6c1dd33ca591d022e8ce41adb16745"
+    },
+    "experiments/sa1-profile-runtime/tools/test_bus_internal_return.py": {
+      "bytes": 1442,
+      "sha256": "c6ee0b8cca9bf59c8fe7a5bb54e0d3f4916eaeac6e191620404652914f8d6668"
+    },
+    "experiments/sa1-profile-runtime/tools/check_historical_regression.py": {
+      "bytes": 2121,
+      "sha256": "4a4d4e49767367c5a978550f1ce084bc1c2363c2009c074f6c2957ffbc36d5a8"
+    },
+    "experiments/sa1-profile-runtime/tools/check_bus_contract.py": {
+      "bytes": 5816,
+      "sha256": "0f4b58017cca3eb489e264c462268e0a7f3db736f10f61f8632e80573a9b1610"
+    },
+    "experiments/sa1-profile-runtime/source/chou-resume-inputs.txt": {
+      "bytes": 5350,
+      "sha256": "aea17938e9cc0c0227d16cb69bd0cbf152e4a0d6d8fcd470902cd91aa7f3e398"
+    },
+    "experiments/sa1-profile-runtime/source/ff6-source.bml": {
+      "bytes": 386,
+      "sha256": "9872b52a62ed6429eadd60c4bd33c6fe6fdbbbc2181061b3c31a30b027c24115"
+    },
+    "experiments/sa1-profile-runtime/source/rs1-source.bml": {
+      "bytes": 364,
+      "sha256": "7183fb1308cf96ce19ca8f357eeca79eca5266b8620c3162b559df46f318f523"
+    },
+    "experiments/sa1-profile-runtime/source/capture-chou-inputs.txt": {
+      "bytes": 11670,
+      "sha256": "eeddf519c457f2faf737ed33f3341a63db097e55ec7447a1c8188110f6cd77e8"
+    },
+    "experiments/sa1-profile-runtime/source/synthetic-save.hpp": {
+      "bytes": 809,
+      "sha256": "0fda6a90d8a4cf3a8de5796d3a3038cb307ed0ae941df0e3916c4e08edada8ef"
+    },
+    "experiments/sa1-profile-runtime/source/passive-bus-hooks.patch": {
+      "bytes": 5679,
+      "sha256": "200feb554eca9caa959497fe78093f4bf0f9bed89f4551ce67bb90835426e1e3"
+    },
+    "experiments/sa1-profile-runtime/source/lorom-1m.bml": {
+      "bytes": 215,
+      "sha256": "c070ade42886f9141f4b17af6f63591a14ace158b357d5bccec2982c03099a6e"
+    },
+    "experiments/sa1-profile-runtime/source/chou-publication-watch.txt": {
+      "bytes": 59,
+      "sha256": "79396ea81da445519fc9b25b5c09082ff3c31e07d740ded4068d4f96e077a315"
+    },
+    "experiments/sa1-profile-runtime/source/profile-harness.cpp": {
+      "bytes": 18332,
+      "sha256": "20496d53dd364f4a6259b85f7f97a3dca8bb14b1e718852f8264c523d1c9558f"
+    },
+    "experiments/sa1-profile-runtime/source/no-input.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/sa1-profile-runtime/source/sa1-1m-save-canary.bml": {
+      "bytes": 655,
+      "sha256": "2971259eb93482f728b185524098381814b5c0b3c32d472e80f2fc8eb6c4f6b4"
+    },
+    "experiments/sa1-profile-runtime/source/sa1-2m.bml": {
+      "bytes": 671,
+      "sha256": "2e31d104484d85638befc050ef6c2a408b527c68a465a8a9b888f1916f16277f"
+    },
+    "experiments/sa1-profile-runtime/source/passive-bus-hooks-provenance.json": {
+      "bytes": 2078,
+      "sha256": "aa0995f37ec985a55d91377254f07a951bc50261a0f412b86bfc48d704b6289c"
+    },
+    "experiments/sa1-profile-runtime/profiles/contra-spirits-jp-palette-tail.json": {
+      "bytes": 3300,
+      "sha256": "6e24ef4e943aae6c16a397acc8fb73f5de502ad345dc8f461d0cd0b9e1c18d6c"
+    },
+    "experiments/sa1-profile-runtime/profiles/chou-makaimura-jp-oam-init-publication.json": {
+      "bytes": 3438,
+      "sha256": "eb081528de7b50f99d6341b9192c8e7791a6d32ab0fe536e29fba2b33b8eadcf"
+    },
+    "experiments/sa1-profile-runtime/profiles/rs1-jp-rev1-double-x.json": {
+      "bytes": 2428,
+      "sha256": "c1e175053da8cd3624f1a269e23891d5738b9cb23aa310b27a639cde30dafdd7"
+    },
+    "experiments/sa1-profile-runtime/profiles/gradius3-jp-oam-v01.json": {
+      "bytes": 3657,
+      "sha256": "372c570f52758b30b1b703cf57310992075d8c9784dd5a429264a7275c2c9982"
+    },
+    "experiments/sa1-profile-runtime/profiles/contra-spirits-jp-state-leaf.json": {
+      "bytes": 2491,
+      "sha256": "fa73c49f1b25da19408bcde9793970f925e03726e487c208e27ba4b18d766d8c"
+    },
+    "experiments/sa1-profile-runtime/profiles/akumajou-dracula-jp-state-leaf.json": {
+      "bytes": 2499,
+      "sha256": "b4f63c94f64ba1aba65e20359a99d0ea6d2122d4f7710b8554da18c4d50887f0"
+    },
+    "experiments/sa1-profile-runtime/profiles/rs1-jp-rev1-opening-scatter.json": {
+      "bytes": 16824,
+      "sha256": "ae86001b63af4bdccce69e04a5bda1b87d70d79ede9a55b6626572818b475355"
+    },
+    "experiments/sa1-profile-runtime/profiles/ff6-jp-clear-char-prop.json": {
+      "bytes": 2730,
+      "sha256": "084d93c70cf98c3fc783fec33d133c2d58b094fd1a95a7662f336cf3192d4f01"
+    },
+    "experiments/sa1-profile-runtime/profiles/chou-makaimura-jp-oam-init.json": {
+      "bytes": 2997,
+      "sha256": "cdfe83dff84d5df5b5ca4ac5c3b4763cbd20228c9ee235b11731e1b41a45085c"
+    },
+    "experiments/sa1-profile-runtime/profiles/ff6-jp-title-palette-captured.json": {
+      "bytes": 4957,
+      "sha256": "0f81431e35b936be1e404b984b035ee14c559484d46418a4fb7fc91bd4db50dc"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/provenance.json": {
+      "bytes": 3370,
+      "sha256": "280dd9e97aa08663b9c20a2d438a21accd8a4881dd2c92d47fb838f0fbacfe28"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/input-immutability.json": {
+      "bytes": 4899,
+      "sha256": "dcab073c8e636643d76ad8a2ae6e26dfb32c1729bc5afcad96ca119f627e8981"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/rs1-scatter.json": {
+      "bytes": 30736,
+      "sha256": "afbabb56bc4142df19ecd633104e61df70d2c48003b242205cfc58a3b1421219"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/ff6-natural-regression.json": {
+      "bytes": 30955,
+      "sha256": "d5a71c3023f371beb91822b8e191c5d68f772f2c82a286b8ff48a6c6f068fb68"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/scatter-faults.json": {
+      "bytes": 7178,
+      "sha256": "58b972c14a9680a02b8f7a594c3452b5e05406d5018963f686556b6c3adad5a3"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/scatter-edges.json": {
+      "bytes": 15513,
+      "sha256": "691d529057756aca253ea998e466c77cc8e3b5cd459abd456fcbb2dff622cac0"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/historical-code-regression.json": {
+      "bytes": 1953,
+      "sha256": "8daab9b90954daf9bd0c704fc265f5c56a9cb0d59475d6248aa1ee430171d371"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/historical-natural-regression.json": {
+      "bytes": 28713,
+      "sha256": "549ee9c45362f5801150972a0360f1e9472c535426a96b317deeb5ff9e2fd533"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/failure-and-correction-log.json": {
+      "bytes": 1149,
+      "sha256": "818dca3c8638f78dfb4223547ae05f6baea738ef68456a615fdeb96305c7bd80"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/rs1-natural-job.json": {
+      "bytes": 6750,
+      "sha256": "abe805757c2f0d5be944cf2e996ee6da19ec7641bd05854b6cd22bd639d7798f"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/contradictory-artifact-controls.json": {
+      "bytes": 603,
+      "sha256": "fda064f95c6e7958dccfce094b00cfff48b6fa0aad60191caec0c61620ee9c59"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/source-immutability.json": {
+      "bytes": 129,
+      "sha256": "9d287d9350aaf1140c683c1b5133ce0281e2e520deb5fbb439d16343f2060569"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/hardware-transfer-census.json": {
+      "bytes": 901,
+      "sha256": "b58ffc992eeef03ca582d128e25625f40faf46538fcd1ba0422ae7e7b7b98867"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/unit-tests.log": {
+      "bytes": 99,
+      "sha256": "fdc6b485a494282dbb4109a6fe68592cffbfb9222b9010fbe7906529c65f0d66"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/README.md": {
+      "bytes": 1557,
+      "sha256": "18382093f6cb774016bacb0642905405d283387340e8247b06aa8e919e135b6d"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/synthetic-leaf-regression.json": {
+      "bytes": 62506,
+      "sha256": "e4f102de79de837be45be8759154a51029e7eb1b654f2b4e1a52060cb04a5ec0"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/observer-noninterference.json": {
+      "bytes": 681,
+      "sha256": "8fcb4066eeb7d90af4aa2447382d5f384077ed0178eb1aa54c78c0a05c392012"
+    },
+    "results/2026-10-11/sa1-natural-jobs/README.md": {
+      "bytes": 1656,
+      "sha256": "14fd5403147fa7e4765ed22e2b30dea414f5ff01aaa27e3cab4ad519db5f35c1"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/rs1-on.json": {
+      "bytes": 1326,
+      "sha256": "0ae6d0e9038ee450753614c5bdbfef95b07f34dbf6a5b20cfcb7dd5db260aaff"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/palette-sa1-2.json": {
+      "bytes": 1181,
+      "sha256": "6dd63d90eec68ac4f005696f292e73e9461d62f7d1cbe2405b13d1509b8a6305"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/akumajou-dracula-jp-1-oracle.json": {
+      "bytes": 1087,
+      "sha256": "6c5b9c8847b8e94f39e1a521dbd29832c8930f5543c8ad7fd51b59f03748351b"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/fault-table-arithmetic.json": {
+      "bytes": 1217,
+      "sha256": "5a94f2c69316c97f2c3e13486302de2543f513bb6ebaf3cc7726025885b28d1f"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/edge-wrap-oracle.json": {
+      "bytes": 1188,
+      "sha256": "7bea4b838835e8642914b7fb2484736a6105084a877aa9de8e560759647079fa"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/chou-makaimura-jp-1-oracle.json": {
+      "bytes": 1083,
+      "sha256": "9408eca8ca98023702f92ddf9cdfda6d9b5ac3209834d7160459bd6351084c8d"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/edge-signed-overflow-oracle.json": {
+      "bytes": 1210,
+      "sha256": "fd0366ad07487f36110fd36bf0fbda0b7c60318b692871da46c4d866665517ab"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/palette-sa1-1.json": {
+      "bytes": 1179,
+      "sha256": "0a4099b94f7ab350b1ff890e7b58c82f2e4716b67faffe57990605d82dd5a4d5"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/ff6-case1-source.json": {
+      "bytes": 1130,
+      "sha256": "6fdeb54b5b1c803c4c50fe176b75b0ef06f1c1895f1daffed7d2f1dd57019211"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/scatter-sa1-1.json": {
+      "bytes": 1197,
+      "sha256": "9a14360ad28753b8c86f5315be22bf9c5e682241005c2253ac3df1eb9e0167d9"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/ff6-case3-source.json": {
+      "bytes": 1131,
+      "sha256": "2ca35969d8d91afdd1f005c03f42715b0549be8b02a199eb1a8cfff8794305cd"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/rs1-case3-sa1.json": {
+      "bytes": 1140,
+      "sha256": "e0c8e5782f17e672f669163efdba37ae8f1d816e45150aa40ca3f2b4141ae3ec"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/rs1-off.json": {
+      "bytes": 1292,
+      "sha256": "e6b856a1b52720b452817d115998b58b7ec36da1c629c38bd4e0bc71e1146ce4"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/akumajou-dracula-jp-0-oracle.json": {
+      "bytes": 1088,
+      "sha256": "1199197f3518d7531c993b4f7b2c63f5139d8ad97be6c5d76db3085e3e98ea9b"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/edge-signed-overflow-sa1.json": {
+      "bytes": 1232,
+      "sha256": "79ee673baa8398e4e9bc9d4c9f6950d9b62a75d7027e34031d370da50e54d7cf"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/chou-makaimura-jp-0-oracle.json": {
+      "bytes": 1084,
+      "sha256": "e4768c235243c74e1896003ce6bb81251662b64f4fde003a9a48210cbef7ead0"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/scatter-oracle0.json": {
+      "bytes": 1186,
+      "sha256": "816c78739a7aa1e2a6ce7c6f006ca068fc85818b66a3d753d28ad39ae310f366"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/palette-oracle3.json": {
+      "bytes": 1154,
+      "sha256": "8364d2cc2b625871b989dbea0d2f7973466ac302fc9f1d2bc76f1d990e249a6d"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/scatter-sa1-2.json": {
+      "bytes": 1197,
+      "sha256": "c0dbd7d91c7c702f1634a89e164351156b23fd7522999a042c4be04751047a1a"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/ff6-case1-sa1.json": {
+      "bytes": 1140,
+      "sha256": "141e25093dea59f7e158daac74a3a9a038beba323b6d22c1d9793d46ba631e5d"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/rs1-case1-source.json": {
+      "bytes": 1131,
+      "sha256": "29271c4a35acecb687ff64fb00fa6aa87ca23a2316888a8096c56a5f544de1fc"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/scatter-oracle3.json": {
+      "bytes": 1186,
+      "sha256": "6f04f7a8030c918cb88ef600f5e570a459bb08641ce7684ba0ef89c1ea83d0ea"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/rs1-case2-sa1.json": {
+      "bytes": 1140,
+      "sha256": "964b13d2aa6099294a0017879de0b56f4b0ee1d21c86da1d659c4a45af32ff16"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/rs1-case0-source.json": {
+      "bytes": 1131,
+      "sha256": "232a4d2a537d71ef013f37f59fa4e654478e980844757ccca50dd04bd7c674b2"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/compile-cpu-scatter-v03.json": {
+      "bytes": 1098,
+      "sha256": "e6168826a9ea6d7e12f2f2a9f58d40e90975eac56efd07b8ec77a64e3d046a26"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/edge-wrap-sa1.json": {
+      "bytes": 1199,
+      "sha256": "1f6ffc344c9f9514583fe28d2cca73190f2923959da96fd8a49bd32c097bd8e8"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/compile-coprocessor-scatter-v03.json": {
+      "bytes": 1121,
+      "sha256": "6f788296bc3a0e8cf17bd99ecf05b2ff7c55873f2d9d802bd76ba432ff5ef1ed"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/scatter-sa1-3.json": {
+      "bytes": 1197,
+      "sha256": "4b58f6873d70ecfca30dc451f01de5fccb7121c2a3b65cbac0c01fe491ff3019"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/palette-sa1-3.json": {
+      "bytes": 1181,
+      "sha256": "a18c90471f54f5724f44f0206e9ce961444a61a5283c246fcc25d952a76f4743"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/contra-spirits-jp-0-fixture.json": {
+      "bytes": 1122,
+      "sha256": "05992922b5708a715146804572b5db0fad362e58c19c706e93be11311543bfcc"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/ff6-case2-sa1.json": {
+      "bytes": 1139,
+      "sha256": "4607db854949e4c04be3ead03ce7bf52e5808ed64b27e6058501d6b9ba265311"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/compile-harness-scatter-v03.json": {
+      "bytes": 1076,
+      "sha256": "1ca31c295fe170358d022b0bfaebfcf320976cf1a0aa86ef1ae207a23244026f"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/fault-pointer-result.json": {
+      "bytes": 1213,
+      "sha256": "d4a64dd23480dee2dfa8632c613a94119e187204a3c10fc2d09c1f75a8012b20"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/chou-makaimura-jp-1-fixture.json": {
+      "bytes": 1122,
+      "sha256": "7cf17bb136bd54c85b020d68e63943fe7756d5772f658007ffb515995e46da8b"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/palette-oracle2.json": {
+      "bytes": 1153,
+      "sha256": "a51337f407cf9f6487cbbda7338ad81a5feb62fa6c72ecab1fe7951ad7efa788"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/fault-scatter-hole-copy.json": {
+      "bytes": 1219,
+      "sha256": "d263354e2d0deefb05d8b3abd375db208c11b4e36ccaa49c75629eff9f281949"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/ff6-case3-sa1.json": {
+      "bytes": 1140,
+      "sha256": "51c58bb7b0acab3675b18b06fd69d863e2780b6685761c27a0f90b021ae44c21"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/scatter-sa1-0.json": {
+      "bytes": 1197,
+      "sha256": "9e6e63b2b28dbab21fa538c4fa261968770eb1e4748739df1b9d7cbfd62d2f07"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/scatter-oracle2.json": {
+      "bytes": 1186,
+      "sha256": "b1b9e28181c0f9253de759cc219c78cde9e9941d7b7747ecb06a322f838c4781"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/palette-oracle0.json": {
+      "bytes": 1154,
+      "sha256": "4c2550b111b3af3d8e847f864761864a4388db065e503f163b053652f558b426"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/akumajou-dracula-jp-1-fixture.json": {
+      "bytes": 1128,
+      "sha256": "e8b83e143214ad38eb6b0d333219268cd2ed27967fb5e80f8669ccfc7a34bf62"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/rs1-case2-source.json": {
+      "bytes": 1131,
+      "sha256": "49b874150cfca8a7872f0e43cccbb5e4dc5373b3593a3b95c662b85501cf5999"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/chou-makaimura-jp-0-fixture.json": {
+      "bytes": 1122,
+      "sha256": "c2ad768d2bd66a8773880df54c57fd08fafcb98ba3f1b110ec525813244d6e52"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/palette-oracle1.json": {
+      "bytes": 1153,
+      "sha256": "ba64d773d8d81b3df86cc43f806d7f3a60a460be20f3d8f8d79a0cc08da476da"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/contra-spirits-jp-1-oracle.json": {
+      "bytes": 1081,
+      "sha256": "634a0e45010bc8146ab0becdcff4cc31c25c0bf7b1641b1ab6a0f06040626ebf"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/contra-spirits-jp-0-oracle.json": {
+      "bytes": 1082,
+      "sha256": "1dab6d3599cd5d8296b2715c55b70290c6f2e21b7cd97d05e2ddc51fadea8d1b"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/palette-sa1-0.json": {
+      "bytes": 1181,
+      "sha256": "42cc9aa55dcaa99f1cc0ec9560bb907a0ffd7bcd8dbc90bc66fbe44ce260094b"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/link-scatter-v03.json": {
+      "bytes": 2308,
+      "sha256": "aac11cb28824c66b713d84f9bda3d140d6bc0adc2e2ba4c6ddabfa4d31770bc5"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/ff6-case0-source.json": {
+      "bytes": 1131,
+      "sha256": "50df1d9f0233e63d83e00d50f2ba5d1208345bdd53e0177d2ae7ca39391779c8"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/contra-spirits-jp-1-fixture.json": {
+      "bytes": 1122,
+      "sha256": "f92a5f54b978f83f5033f6a79ab926ae75422452079c4f0d5c9ae3e5451cab24"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/ff6-case0-sa1.json": {
+      "bytes": 1140,
+      "sha256": "a6ffd4440d227233594a63e75925674fd8e7fcfac95bffdd80e078dfea7e9f4e"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/ff6-case2-source.json": {
+      "bytes": 1130,
+      "sha256": "8b6ee2878a1234f6b58f2937bc8d11123a12cd0b83d56c8efd15efdf0c68db71"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/rs1-case1-sa1.json": {
+      "bytes": 1138,
+      "sha256": "ac096ea691d5812db4787591f33bd938b35b5988624bbc5902d871b935975b55"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/scatter-oracle1.json": {
+      "bytes": 1186,
+      "sha256": "c967ee0c5464819d1307250cdeec8cb220d98f25f20e560e35054c6565f08e2a"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/fault-native-pointer-copy.json": {
+      "bytes": 1223,
+      "sha256": "c44b4e5d115d276750f1f54cc8ee18ef789f74968a112b644d3cd6a57d4ca38b"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/rs1-case3-source.json": {
+      "bytes": 1131,
+      "sha256": "9a621d88f6f0b15dfc8b89b4b0bd4859e1c24588e865efe22e8bb37a56953cf4"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/rs1-case0-sa1.json": {
+      "bytes": 1139,
+      "sha256": "c03438619288add176e6b6d382c677eab4b0a1ba99c0ebc1777e48c1b77c89f0"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/resources/akumajou-dracula-jp-0-fixture.json": {
+      "bytes": 1128,
+      "sha256": "6c4127921afcc14d47e23d8e41cc02e7aaeaaaf5f0b599a4b5ecc1b7f939ee16"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/independent-review/allocation-results.json": {
+      "bytes": 1273,
+      "sha256": "a166257fbfc05a39862e613430017b009998dbe917400ac1f9b36dcaaf4d65a3"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/independent-review/completeness-results.json": {
+      "bytes": 1520,
+      "sha256": "7a6780372013c5d655e43a26c1c38cd905e4bf75a552e598db2e78d3194b8b67"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/independent-review/REVIEW.md": {
+      "bytes": 1977,
+      "sha256": "5d9cd90173ed3e23f724cc2161ddad48fb403c4355004bc95239b9499bc69f7f"
+    },
+    "results/2026-10-11/sa1-scatter-jobs/independent-review/mutation-results.json": {
+      "bytes": 9971,
+      "sha256": "45ed716b46f61302854295ad671baeaf4ddaa613bed7e089372e303c15d34ae1"
+    }
+  },
+  "baseline_commit": "1c54103e4291d90f81dac517f66b1774aeabf6f3",
+  "scope": "this staged update only; unchanged repository paths excluded"
+}

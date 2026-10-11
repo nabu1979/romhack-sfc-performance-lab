@@ -13,3 +13,5 @@
 - `failure-and-correction-log.json`:未完成採取と受入/検証器の修正を完了結果から区別
 
 ROM、RAM、state、raw bus、画像、バイナリ、本人のsave、DriveのIDや権限情報は含めない。実測はエミュレータの限定条件であり、live FF6/RS1ゲーム移植や全場面・実機の保証ではない。
+
+この段階のmanifest/code hashは[1c54103の固定tree](https://github.com/nabu1979/romhack-sfc-performance-lab/tree/1c54103e4291d90f81dac517f66b1774aeabf6f3)を参照。後続scatter段階の可変runtimeと混同しない。

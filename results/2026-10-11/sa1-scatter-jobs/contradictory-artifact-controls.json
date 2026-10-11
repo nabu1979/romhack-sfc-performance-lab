@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "worker-output",
+      "contradiction_detected": true
+    },
+    {
+      "case": "instruction-value",
+      "contradiction_detected": true
+    },
+    {
+      "case": "missing-opcode-fetch",
+      "contradiction_detected": true
+    },
+    {
+      "case": "truncated-wram",
+      "contradiction_detected": true
+    },
+    {
+      "case": "truncated-iram",
+      "contradiction_detected": true
+    },
+    {
+      "case": "empty-bwram",
+      "contradiction_detected": true
+    }
+  ],
+  "scope": "tampered copies of evidence, not emulated game faults"
+}

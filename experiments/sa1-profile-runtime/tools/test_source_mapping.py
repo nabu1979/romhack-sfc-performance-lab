@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 import unittest,copy,json,hashlib
 from pathlib import Path
-from core import ContractError,runtime,build_live
+from core import ContractError,runtime,build_live,finalize_header
 from source_mapping import *
 from build_fixture import build_fixture
 from run_extracted_cases import battery_fixture
@@ -56,7 +56,7 @@ class SourceContracts(unittest.TestCase):
  def test_bank_crossing(self):self.bad(lambda:self.p['kernel'].update(file_offset=0x14fffd,source_pc=0xd4fffd))
  def test_no_original_call(self):self.assertRaises(ContractError,build_fixture,self.s,self.p,[0,0,0,0x1dfc,0,0x20,0,0],original_call=True)
  def test_canary_header(self):
-  rom,_=build_fixture(self.s,self.p,[0,0,0,0x1dfc,0,0x20,0,0]);bml=(R/'source/sa1-1m-save-canary.bml').read_text();self.assertRaises(ContractError,validate_canary_manifest,rom,bml);battery_fixture(rom);self.assertTrue(validate_canary_manifest(rom,bml)['nonvolatile'])
+  rom,_=build_fixture(self.s,self.p,[0,0,0,0x1dfc,0,0x20,0,0]);bml=(R/'source/sa1-1m-save-canary.bml').read_text();self.assertTrue(validate_canary_manifest(rom,bml)['nonvolatile']);finalize_header(rom,'WRONG ALLOCATION'.ljust(21));self.assertRaises(ContractError,validate_canary_manifest,rom,bml);battery_fixture(rom);self.assertTrue(validate_canary_manifest(rom,bml)['nonvolatile'])
   self.assertRaises(ContractError,validate_canary_manifest,rom,bml.replace('Save size=0x2000','Save size=0x20000'));self.assertRaises(ContractError,validate_canary_manifest,rom,bml.replace('Save size=0x2000','Save size=0x2000\n      volatile'))
  def test_save_aliases_rejected(self):
   for a in [0x400000,0x402000,0x410000,0x306000,0x700000]:self.assertRaises(ContractError,reject_save_overlap,a,2)

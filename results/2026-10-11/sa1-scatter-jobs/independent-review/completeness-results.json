@@ -1,0 +1,55 @@
+{
+  "scope": "Read-only existing cases plus privately copied artifact mutations; no emulator or repository writes",
+  "all_four_positive_cases": [
+    {
+      "case": 0,
+      "passed": true,
+      "source_code_reads_verified": true,
+      "worker_code_reads_verified": true,
+      "source_distinct_code_bytes": 94,
+      "worker_distinct_code_bytes": 94
+    },
+    {
+      "case": 1,
+      "passed": true,
+      "source_code_reads_verified": true,
+      "worker_code_reads_verified": true,
+      "source_distinct_code_bytes": 94,
+      "worker_distinct_code_bytes": 94
+    },
+    {
+      "case": 2,
+      "passed": true,
+      "source_code_reads_verified": true,
+      "worker_code_reads_verified": true,
+      "source_distinct_code_bytes": 94,
+      "worker_distinct_code_bytes": 94
+    },
+    {
+      "case": 3,
+      "passed": true,
+      "source_code_reads_verified": true,
+      "worker_code_reads_verified": true,
+      "source_distinct_code_bytes": 94,
+      "worker_distinct_code_bytes": 94
+    }
+  ],
+  "missing_opcode_rejected": true,
+  "snapshot_extent_probes": [
+    {
+      "name": "truncated_fixture_wram",
+      "rejected": true,
+      "reason": "interface-output snapshot extent mismatch: 77824 != 131072"
+    },
+    {
+      "name": "truncated_worker_iram",
+      "rejected": true,
+      "reason": "iram-output snapshot extent mismatch: 1024 != 2048"
+    },
+    {
+      "name": "empty_worker_bwram",
+      "rejected": true,
+      "reason": "bwram-output snapshot extent mismatch: 0 != 8192"
+    }
+  ]
+}

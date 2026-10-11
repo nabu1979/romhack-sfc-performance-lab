@@ -1,0 +1,866 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": 0,
+      "passed": true,
+      "state": {
+        "passed": true,
+        "checks": {
+          "exact_wram_snapshot_extents": true,
+          "oracle_entry_registers": true,
+          "oracle_full_wram_input": true,
+          "oracle_full_wram_output": true,
+          "oracle_exit_registers": true,
+          "interface_input_bytes": true,
+          "sa1_entry_axy_p": true,
+          "sa1_entry_d_dbr": true,
+          "interface_entry_context": true,
+          "interface_output_bytes": true,
+          "interface_exit_context": true,
+          "sa1_exit_context": true,
+          "all_three_stack_deltas": true,
+          "executed_relative_instruction_trace": true,
+          "capture_actual_return_pc_and_stack": true,
+          "oracle_actual_return_pc_and_stack": true,
+          "interface_actual_return_pc_and_stack": true,
+          "worker_actual_return_pc_and_stack": true,
+          "no_uncontracted_wram_mutation": true,
+          "iram_exact_snapshot_extents": true,
+          "sa1_iram_input_bytes": true,
+          "sa1_iram_output_bytes": true,
+          "source_iram_logical_pointer_values": true,
+          "no_uncontracted_sa1_iram_mutation": true,
+          "bwram_exact_snapshot_extents": true,
+          "sa1_bwram_input_bytes": true,
+          "sa1_bwram_output_bytes": true,
+          "source_bwram_logical_pointer_values": true,
+          "no_uncontracted_sa1_bwram_mutation": true
+        },
+        "output_bytes_checked": 185,
+        "output_sha256": "c41ebcfb1913c2736bbe0b27803b8bd24ae31004ea7f9d883a2f0678f9090808",
+        "capture_input_sha256": "3d397777ef2d02fc6a008c67a0c686c05f0b8bf0a04e43247af39d050345df81",
+        "capture_output_sha256": "bcd7cd9b983a02703f9190155160b73047c3d0df8c7c07dd8b80faee8c19403d",
+        "oracle_wram_sha256": "bcd7cd9b983a02703f9190155160b73047c3d0df8c7c07dd8b80faee8c19403d",
+        "fixture_wram_sha256": "a0cb2e03510a034cf460d7d2775ab9930180abf76f077b5befb6401dcb628b72",
+        "entry_registers": [
+          65400,
+          0,
+          0,
+          7963,
+          4608,
+          33,
+          0,
+          0
+        ],
+        "exit_registers": [
+          1,
+          576,
+          10,
+          7965,
+          4608,
+          34,
+          0,
+          0
+        ],
+        "stack_scratch_window_bytes": 32,
+        "source_kernel_instructions": 749,
+        "cycles": {
+          "live_scpu_kernel_master": 22474,
+          "isolated_scpu_kernel_master": 21774,
+          "sa1_kernel_clock_counter": 5596,
+          "scpu_interface_including_transfer_wait_master": 20370
+        },
+        "sa1_mutation_census": {
+          "iram": {
+            "changed_bytes": 182,
+            "unexpected_offsets": []
+          },
+          "bwram": {
+            "changed_bytes": 0,
+            "unexpected_offsets": []
+          }
+        },
+        "uncontracted_wram_offsets": []
+      },
+      "bus": {
+        "passed": true,
+        "checks": {
+          "ordered_data_reads_writes_equal": true,
+          "normalized_stack_accesses_equal": true,
+          "bus_class_census_equal": true
+        },
+        "scpu": {
+          "passed": true,
+          "events": 2230,
+          "classes": {
+            "instruction": 1324,
+            "game_data": 862,
+            "immutable_rom": 22,
+            "stack": 22
+          },
+          "logical_data_events": 884,
+          "logical_data_sha256": "51b67ef671978d12ae8b0a2248b2188aa8952a45097854cb9aea96fee9e82ced",
+          "logical_stack_sha256": "b460bcd83c76bad5c71cc37e847ff51ae0232387fa995cec1677f447663f85ba",
+          "instruction_fetch_values_verified": true,
+          "distinct_instruction_bytes_observed": 94,
+          "output_bytes_written": 185,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "sa1": {
+          "passed": true,
+          "events": 2230,
+          "classes": {
+            "instruction": 1324,
+            "game_data": 862,
+            "immutable_rom": 22,
+            "stack": 22
+          },
+          "logical_data_events": 884,
+          "logical_data_sha256": "51b67ef671978d12ae8b0a2248b2188aa8952a45097854cb9aea96fee9e82ced",
+          "logical_stack_sha256": "b460bcd83c76bad5c71cc37e847ff51ae0232387fa995cec1677f447663f85ba",
+          "instruction_fetch_values_verified": true,
+          "distinct_instruction_bytes_observed": 94,
+          "output_bytes_written": 185,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "scope": "instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines; instruction values checked only when audited code images supplied"
+      },
+      "save": [
+        {
+          "passed": true,
+          "checks": {
+            "loaded": true,
+            "final": true,
+            "file": true,
+            "reloaded": true,
+            "entry": true,
+            "exit": true,
+            "physical_save_allocation": true,
+            "saved_bytes_equal_final": true,
+            "reload_equals_final": true,
+            "read_opens": true,
+            "write_opens": true,
+            "read_bytes": true,
+            "write_bytes": true,
+            "overflow": true,
+            "unexpected": true,
+            "no_bus_access": true,
+            "no_unsafe_indirect_path": true
+          },
+          "synthetic_seed": 0,
+          "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+          "vfs": {
+            "read_opens": 2,
+            "write_opens": 3,
+            "read_bytes": 16384,
+            "write_bytes": 24576,
+            "overflow": 0,
+            "unexpected_open_requests": 0,
+            "bus_reads": 0,
+            "bus_writes": 0,
+            "unsafe_transfer_or_vbr_accesses": 0
+          },
+          "allocation": {
+            "program_bytes": 1048576,
+            "save_bytes": 8192,
+            "sa1": false
+          },
+          "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "loaded": true,
+            "final": true,
+            "file": true,
+            "reloaded": true,
+            "entry": true,
+            "exit": true,
+            "physical_save_allocation": true,
+            "saved_bytes_equal_final": true,
+            "reload_equals_final": true,
+            "read_opens": true,
+            "write_opens": true,
+            "read_bytes": true,
+            "write_bytes": true,
+            "overflow": true,
+            "unexpected": true,
+            "no_bus_access": true,
+            "no_unsafe_indirect_path": true
+          },
+          "synthetic_seed": 0,
+          "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+          "vfs": {
+            "read_opens": 2,
+            "write_opens": 3,
+            "read_bytes": 16384,
+            "write_bytes": 24576,
+            "overflow": 0,
+            "unexpected_open_requests": 0,
+            "bus_reads": 0,
+            "bus_writes": 0,
+            "unsafe_transfer_or_vbr_accesses": 0
+          },
+          "allocation": {
+            "program_bytes": 1048576,
+            "save_bytes": 8192,
+            "sa1": true
+          },
+          "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+        }
+      ],
+      "status_zero": true,
+      "private_fixture_sha256": "57012ce3eae5cccd2bfd5ec20553621c78affff7b33ccfd1fd5515ffe1bb2406",
+      "input_kind": "natural original capture"
+    },
+    {
+      "case": 1,
+      "passed": true,
+      "state": {
+        "passed": true,
+        "checks": {
+          "exact_wram_snapshot_extents": true,
+          "oracle_entry_registers": true,
+          "oracle_full_wram_input": true,
+          "oracle_full_wram_output": true,
+          "oracle_exit_registers": true,
+          "interface_input_bytes": true,
+          "sa1_entry_axy_p": true,
+          "sa1_entry_d_dbr": true,
+          "interface_entry_context": true,
+          "interface_output_bytes": true,
+          "interface_exit_context": true,
+          "sa1_exit_context": true,
+          "all_three_stack_deltas": true,
+          "executed_relative_instruction_trace": true,
+          "capture_actual_return_pc_and_stack": true,
+          "oracle_actual_return_pc_and_stack": true,
+          "interface_actual_return_pc_and_stack": true,
+          "worker_actual_return_pc_and_stack": true,
+          "no_uncontracted_wram_mutation": true,
+          "iram_exact_snapshot_extents": true,
+          "sa1_iram_input_bytes": true,
+          "sa1_iram_output_bytes": true,
+          "source_iram_logical_pointer_values": true,
+          "no_uncontracted_sa1_iram_mutation": true,
+          "bwram_exact_snapshot_extents": true,
+          "sa1_bwram_input_bytes": true,
+          "sa1_bwram_output_bytes": true,
+          "source_bwram_logical_pointer_values": true,
+          "no_uncontracted_sa1_bwram_mutation": true
+        },
+        "output_bytes_checked": 185,
+        "output_sha256": "2129aaf1064d056ef530c5a2f7c502ddf0d4e8e586c574cd75195d1ae55fffed",
+        "capture_input_sha256": "9281be61bf44efed02267ee5c24b28d489d31ef628510ddfffb5afa3b21270f3",
+        "capture_output_sha256": "dc7fe6f7cf3bac31c1edb859b92a954b72ae999235d989ace8c3964b59f1783d",
+        "oracle_wram_sha256": "dc7fe6f7cf3bac31c1edb859b92a954b72ae999235d989ace8c3964b59f1783d",
+        "fixture_wram_sha256": "2c2d68d4f89305091c78710115c62bade10a3e343b1963b5f2a67bc893077003",
+        "entry_registers": [
+          0,
+          0,
+          10,
+          7963,
+          4608,
+          32,
+          0,
+          0
+        ],
+        "exit_registers": [
+          61,
+          576,
+          10,
+          7965,
+          4608,
+          34,
+          0,
+          0
+        ],
+        "stack_scratch_window_bytes": 32,
+        "source_kernel_instructions": 749,
+        "cycles": {
+          "live_scpu_kernel_master": 21774,
+          "isolated_scpu_kernel_master": 21774,
+          "sa1_kernel_clock_counter": 5596,
+          "scpu_interface_including_transfer_wait_master": 20370
+        },
+        "sa1_mutation_census": {
+          "iram": {
+            "changed_bytes": 182,
+            "unexpected_offsets": []
+          },
+          "bwram": {
+            "changed_bytes": 0,
+            "unexpected_offsets": []
+          }
+        },
+        "uncontracted_wram_offsets": []
+      },
+      "bus": {
+        "passed": true,
+        "checks": {
+          "ordered_data_reads_writes_equal": true,
+          "normalized_stack_accesses_equal": true,
+          "bus_class_census_equal": true
+        },
+        "scpu": {
+          "passed": true,
+          "events": 2230,
+          "classes": {
+            "instruction": 1324,
+            "game_data": 862,
+            "immutable_rom": 22,
+            "stack": 22
+          },
+          "logical_data_events": 884,
+          "logical_data_sha256": "e44f06bf4d3f19c502de81bb171167be085cf2357c09c7544090a782676d2efe",
+          "logical_stack_sha256": "b460bcd83c76bad5c71cc37e847ff51ae0232387fa995cec1677f447663f85ba",
+          "instruction_fetch_values_verified": true,
+          "distinct_instruction_bytes_observed": 94,
+          "output_bytes_written": 185,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "sa1": {
+          "passed": true,
+          "events": 2230,
+          "classes": {
+            "instruction": 1324,
+            "game_data": 862,
+            "immutable_rom": 22,
+            "stack": 22
+          },
+          "logical_data_events": 884,
+          "logical_data_sha256": "e44f06bf4d3f19c502de81bb171167be085cf2357c09c7544090a782676d2efe",
+          "logical_stack_sha256": "b460bcd83c76bad5c71cc37e847ff51ae0232387fa995cec1677f447663f85ba",
+          "instruction_fetch_values_verified": true,
+          "distinct_instruction_bytes_observed": 94,
+          "output_bytes_written": 185,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "scope": "instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines; instruction values checked only when audited code images supplied"
+      },
+      "save": [
+        {
+          "passed": true,
+          "checks": {
+            "loaded": true,
+            "final": true,
+            "file": true,
+            "reloaded": true,
+            "entry": true,
+            "exit": true,
+            "physical_save_allocation": true,
+            "saved_bytes_equal_final": true,
+            "reload_equals_final": true,
+            "read_opens": true,
+            "write_opens": true,
+            "read_bytes": true,
+            "write_bytes": true,
+            "overflow": true,
+            "unexpected": true,
+            "no_bus_access": true,
+            "no_unsafe_indirect_path": true
+          },
+          "synthetic_seed": 1,
+          "synthetic_sha256": "9ef802750822c7f28fb5ad3a0e83132fd3e297976539a0393e434fe142e9f4cc",
+          "vfs": {
+            "read_opens": 2,
+            "write_opens": 3,
+            "read_bytes": 16384,
+            "write_bytes": 24576,
+            "overflow": 0,
+            "unexpected_open_requests": 0,
+            "bus_reads": 0,
+            "bus_writes": 0,
+            "unsafe_transfer_or_vbr_accesses": 0
+          },
+          "allocation": {
+            "program_bytes": 1048576,
+            "save_bytes": 8192,
+            "sa1": false
+          },
+          "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "loaded": true,
+            "final": true,
+            "file": true,
+            "reloaded": true,
+            "entry": true,
+            "exit": true,
+            "physical_save_allocation": true,
+            "saved_bytes_equal_final": true,
+            "reload_equals_final": true,
+            "read_opens": true,
+            "write_opens": true,
+            "read_bytes": true,
+            "write_bytes": true,
+            "overflow": true,
+            "unexpected": true,
+            "no_bus_access": true,
+            "no_unsafe_indirect_path": true
+          },
+          "synthetic_seed": 1,
+          "synthetic_sha256": "9ef802750822c7f28fb5ad3a0e83132fd3e297976539a0393e434fe142e9f4cc",
+          "vfs": {
+            "read_opens": 2,
+            "write_opens": 3,
+            "read_bytes": 16384,
+            "write_bytes": 24576,
+            "overflow": 0,
+            "unexpected_open_requests": 0,
+            "bus_reads": 0,
+            "bus_writes": 0,
+            "unsafe_transfer_or_vbr_accesses": 0
+          },
+          "allocation": {
+            "program_bytes": 1048576,
+            "save_bytes": 8192,
+            "sa1": true
+          },
+          "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+        }
+      ],
+      "status_zero": true,
+      "private_fixture_sha256": "02446123b4ed19ccddaf77703e57f6ca72e41ae87fbafe69bbecddcf48e8c977",
+      "input_kind": "natural original capture"
+    },
+    {
+      "case": 2,
+      "passed": true,
+      "state": {
+        "passed": true,
+        "checks": {
+          "exact_wram_snapshot_extents": true,
+          "oracle_entry_registers": true,
+          "oracle_full_wram_input": true,
+          "oracle_full_wram_output": true,
+          "oracle_exit_registers": true,
+          "interface_input_bytes": true,
+          "sa1_entry_axy_p": true,
+          "sa1_entry_d_dbr": true,
+          "interface_entry_context": true,
+          "interface_output_bytes": true,
+          "interface_exit_context": true,
+          "sa1_exit_context": true,
+          "all_three_stack_deltas": true,
+          "executed_relative_instruction_trace": true,
+          "capture_actual_return_pc_and_stack": true,
+          "oracle_actual_return_pc_and_stack": true,
+          "interface_actual_return_pc_and_stack": true,
+          "worker_actual_return_pc_and_stack": true,
+          "no_uncontracted_wram_mutation": true,
+          "iram_exact_snapshot_extents": true,
+          "sa1_iram_input_bytes": true,
+          "sa1_iram_output_bytes": true,
+          "source_iram_logical_pointer_values": true,
+          "no_uncontracted_sa1_iram_mutation": true,
+          "bwram_exact_snapshot_extents": true,
+          "sa1_bwram_input_bytes": true,
+          "sa1_bwram_output_bytes": true,
+          "source_bwram_logical_pointer_values": true,
+          "no_uncontracted_sa1_bwram_mutation": true
+        },
+        "output_bytes_checked": 185,
+        "output_sha256": "e09b1a28ffac2fa3e437ff43d86d4d2d1dabe33bf164b31551997fc14742b252",
+        "capture_input_sha256": "5b31db73981fa12316240340107cb994ccc3dba79573a036d72b0ecb6a5f6c69",
+        "capture_output_sha256": "c9ab9a2bc6c7da887a50bb89dcab3feff3ec262c8ee9c936c1ccd40d9f159827",
+        "oracle_wram_sha256": "c9ab9a2bc6c7da887a50bb89dcab3feff3ec262c8ee9c936c1ccd40d9f159827",
+        "fixture_wram_sha256": "4fb900e6f24e612b83838b3618715aa1d0dd225f82f42ed29c615b73bb65ea20",
+        "entry_registers": [
+          30,
+          2,
+          10,
+          7963,
+          4608,
+          32,
+          0,
+          0
+        ],
+        "exit_registers": [
+          121,
+          576,
+          10,
+          7965,
+          4608,
+          34,
+          0,
+          0
+        ],
+        "stack_scratch_window_bytes": 32,
+        "source_kernel_instructions": 749,
+        "cycles": {
+          "live_scpu_kernel_master": 21774,
+          "isolated_scpu_kernel_master": 21774,
+          "sa1_kernel_clock_counter": 5596,
+          "scpu_interface_including_transfer_wait_master": 20370
+        },
+        "sa1_mutation_census": {
+          "iram": {
+            "changed_bytes": 182,
+            "unexpected_offsets": []
+          },
+          "bwram": {
+            "changed_bytes": 0,
+            "unexpected_offsets": []
+          }
+        },
+        "uncontracted_wram_offsets": []
+      },
+      "bus": {
+        "passed": true,
+        "checks": {
+          "ordered_data_reads_writes_equal": true,
+          "normalized_stack_accesses_equal": true,
+          "bus_class_census_equal": true
+        },
+        "scpu": {
+          "passed": true,
+          "events": 2230,
+          "classes": {
+            "instruction": 1324,
+            "game_data": 862,
+            "immutable_rom": 22,
+            "stack": 22
+          },
+          "logical_data_events": 884,
+          "logical_data_sha256": "eacc05b58f908f0b11b62c2aef97f77054f77c883cbaac8c6732a127a196bf7a",
+          "logical_stack_sha256": "b460bcd83c76bad5c71cc37e847ff51ae0232387fa995cec1677f447663f85ba",
+          "instruction_fetch_values_verified": true,
+          "distinct_instruction_bytes_observed": 94,
+          "output_bytes_written": 185,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "sa1": {
+          "passed": true,
+          "events": 2230,
+          "classes": {
+            "instruction": 1324,
+            "game_data": 862,
+            "immutable_rom": 22,
+            "stack": 22
+          },
+          "logical_data_events": 884,
+          "logical_data_sha256": "eacc05b58f908f0b11b62c2aef97f77054f77c883cbaac8c6732a127a196bf7a",
+          "logical_stack_sha256": "b460bcd83c76bad5c71cc37e847ff51ae0232387fa995cec1677f447663f85ba",
+          "instruction_fetch_values_verified": true,
+          "distinct_instruction_bytes_observed": 94,
+          "output_bytes_written": 185,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "scope": "instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines; instruction values checked only when audited code images supplied"
+      },
+      "save": [
+        {
+          "passed": true,
+          "checks": {
+            "loaded": true,
+            "final": true,
+            "file": true,
+            "reloaded": true,
+            "entry": true,
+            "exit": true,
+            "physical_save_allocation": true,
+            "saved_bytes_equal_final": true,
+            "reload_equals_final": true,
+            "read_opens": true,
+            "write_opens": true,
+            "read_bytes": true,
+            "write_bytes": true,
+            "overflow": true,
+            "unexpected": true,
+            "no_bus_access": true,
+            "no_unsafe_indirect_path": true
+          },
+          "synthetic_seed": 0,
+          "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+          "vfs": {
+            "read_opens": 2,
+            "write_opens": 3,
+            "read_bytes": 16384,
+            "write_bytes": 24576,
+            "overflow": 0,
+            "unexpected_open_requests": 0,
+            "bus_reads": 0,
+            "bus_writes": 0,
+            "unsafe_transfer_or_vbr_accesses": 0
+          },
+          "allocation": {
+            "program_bytes": 1048576,
+            "save_bytes": 8192,
+            "sa1": false
+          },
+          "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "loaded": true,
+            "final": true,
+            "file": true,
+            "reloaded": true,
+            "entry": true,
+            "exit": true,
+            "physical_save_allocation": true,
+            "saved_bytes_equal_final": true,
+            "reload_equals_final": true,
+            "read_opens": true,
+            "write_opens": true,
+            "read_bytes": true,
+            "write_bytes": true,
+            "overflow": true,
+            "unexpected": true,
+            "no_bus_access": true,
+            "no_unsafe_indirect_path": true
+          },
+          "synthetic_seed": 0,
+          "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+          "vfs": {
+            "read_opens": 2,
+            "write_opens": 3,
+            "read_bytes": 16384,
+            "write_bytes": 24576,
+            "overflow": 0,
+            "unexpected_open_requests": 0,
+            "bus_reads": 0,
+            "bus_writes": 0,
+            "unsafe_transfer_or_vbr_accesses": 0
+          },
+          "allocation": {
+            "program_bytes": 1048576,
+            "save_bytes": 8192,
+            "sa1": true
+          },
+          "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+        }
+      ],
+      "status_zero": true,
+      "private_fixture_sha256": "2a8f06e23092e4a69e2c9b349b2a7f5d54420b6d88012d51cc3160845cce73a6",
+      "input_kind": "natural original capture"
+    },
+    {
+      "case": 3,
+      "passed": true,
+      "state": {
+        "passed": true,
+        "checks": {
+          "exact_wram_snapshot_extents": true,
+          "oracle_entry_registers": true,
+          "oracle_full_wram_input": true,
+          "oracle_full_wram_output": true,
+          "oracle_exit_registers": true,
+          "interface_input_bytes": true,
+          "sa1_entry_axy_p": true,
+          "sa1_entry_d_dbr": true,
+          "interface_entry_context": true,
+          "interface_output_bytes": true,
+          "interface_exit_context": true,
+          "sa1_exit_context": true,
+          "all_three_stack_deltas": true,
+          "executed_relative_instruction_trace": true,
+          "capture_actual_return_pc_and_stack": true,
+          "oracle_actual_return_pc_and_stack": true,
+          "interface_actual_return_pc_and_stack": true,
+          "worker_actual_return_pc_and_stack": true,
+          "no_uncontracted_wram_mutation": true,
+          "iram_exact_snapshot_extents": true,
+          "sa1_iram_input_bytes": true,
+          "sa1_iram_output_bytes": true,
+          "source_iram_logical_pointer_values": true,
+          "no_uncontracted_sa1_iram_mutation": true,
+          "bwram_exact_snapshot_extents": true,
+          "sa1_bwram_input_bytes": true,
+          "sa1_bwram_output_bytes": true,
+          "source_bwram_logical_pointer_values": true,
+          "no_uncontracted_sa1_bwram_mutation": true
+        },
+        "output_bytes_checked": 185,
+        "output_sha256": "c7326343c1df05f2e62e04bb5ba99b4412e31446c3c32c7762c7640334372c1e",
+        "capture_input_sha256": "a8f3cbeb7cd4fc74c20be629193c2bc2ad7d539e19e1b73c5ca322983add15d5",
+        "capture_output_sha256": "dffe2cf41089c8264dae4ed2dd3eb6e4532d3ce6e2fa2cf87fd58921e02c3335",
+        "oracle_wram_sha256": "dffe2cf41089c8264dae4ed2dd3eb6e4532d3ce6e2fa2cf87fd58921e02c3335",
+        "fixture_wram_sha256": "9869abb308b3b73508d6e7aba54eed0a4675b89c9dd1d144249a67ef8a4606b4",
+        "entry_registers": [
+          0,
+          4,
+          10,
+          7963,
+          4608,
+          32,
+          0,
+          0
+        ],
+        "exit_registers": [
+          181,
+          576,
+          10,
+          7965,
+          4608,
+          34,
+          0,
+          0
+        ],
+        "stack_scratch_window_bytes": 32,
+        "source_kernel_instructions": 749,
+        "cycles": {
+          "live_scpu_kernel_master": 21774,
+          "isolated_scpu_kernel_master": 21774,
+          "sa1_kernel_clock_counter": 5596,
+          "scpu_interface_including_transfer_wait_master": 20370
+        },
+        "sa1_mutation_census": {
+          "iram": {
+            "changed_bytes": 182,
+            "unexpected_offsets": []
+          },
+          "bwram": {
+            "changed_bytes": 0,
+            "unexpected_offsets": []
+          }
+        },
+        "uncontracted_wram_offsets": []
+      },
+      "bus": {
+        "passed": true,
+        "checks": {
+          "ordered_data_reads_writes_equal": true,
+          "normalized_stack_accesses_equal": true,
+          "bus_class_census_equal": true
+        },
+        "scpu": {
+          "passed": true,
+          "events": 2230,
+          "classes": {
+            "instruction": 1324,
+            "game_data": 862,
+            "immutable_rom": 22,
+            "stack": 22
+          },
+          "logical_data_events": 884,
+          "logical_data_sha256": "8af21718a6372f471cb2958169be16027b28c3dfc4e9e06c80d79696ed0b5603",
+          "logical_stack_sha256": "b460bcd83c76bad5c71cc37e847ff51ae0232387fa995cec1677f447663f85ba",
+          "instruction_fetch_values_verified": true,
+          "distinct_instruction_bytes_observed": 94,
+          "output_bytes_written": 185,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "sa1": {
+          "passed": true,
+          "events": 2230,
+          "classes": {
+            "instruction": 1324,
+            "game_data": 862,
+            "immutable_rom": 22,
+            "stack": 22
+          },
+          "logical_data_events": 884,
+          "logical_data_sha256": "8af21718a6372f471cb2958169be16027b28c3dfc4e9e06c80d79696ed0b5603",
+          "logical_stack_sha256": "b460bcd83c76bad5c71cc37e847ff51ae0232387fa995cec1677f447663f85ba",
+          "instruction_fetch_values_verified": true,
+          "distinct_instruction_bytes_observed": 94,
+          "output_bytes_written": 185,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "scope": "instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines; instruction values checked only when audited code images supplied"
+      },
+      "save": [
+        {
+          "passed": true,
+          "checks": {
+            "loaded": true,
+            "final": true,
+            "file": true,
+            "reloaded": true,
+            "entry": true,
+            "exit": true,
+            "physical_save_allocation": true,
+            "saved_bytes_equal_final": true,
+            "reload_equals_final": true,
+            "read_opens": true,
+            "write_opens": true,
+            "read_bytes": true,
+            "write_bytes": true,
+            "overflow": true,
+            "unexpected": true,
+            "no_bus_access": true,
+            "no_unsafe_indirect_path": true
+          },
+          "synthetic_seed": 1,
+          "synthetic_sha256": "9ef802750822c7f28fb5ad3a0e83132fd3e297976539a0393e434fe142e9f4cc",
+          "vfs": {
+            "read_opens": 2,
+            "write_opens": 3,
+            "read_bytes": 16384,
+            "write_bytes": 24576,
+            "overflow": 0,
+            "unexpected_open_requests": 0,
+            "bus_reads": 0,
+            "bus_writes": 0,
+            "unsafe_transfer_or_vbr_accesses": 0
+          },
+          "allocation": {
+            "program_bytes": 1048576,
+            "save_bytes": 8192,
+            "sa1": false
+          },
+          "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "loaded": true,
+            "final": true,
+            "file": true,
+            "reloaded": true,
+            "entry": true,
+            "exit": true,
+            "physical_save_allocation": true,
+            "saved_bytes_equal_final": true,
+            "reload_equals_final": true,
+            "read_opens": true,
+            "write_opens": true,
+            "read_bytes": true,
+            "write_bytes": true,
+            "overflow": true,
+            "unexpected": true,
+            "no_bus_access": true,
+            "no_unsafe_indirect_path": true
+          },
+          "synthetic_seed": 1,
+          "synthetic_sha256": "9ef802750822c7f28fb5ad3a0e83132fd3e297976539a0393e434fe142e9f4cc",
+          "vfs": {
+            "read_opens": 2,
+            "write_opens": 3,
+            "read_bytes": 16384,
+            "write_bytes": 24576,
+            "overflow": 0,
+            "unexpected_open_requests": 0,
+            "bus_reads": 0,
+            "bus_writes": 0,
+            "unsafe_transfer_or_vbr_accesses": 0
+          },
+          "allocation": {
+            "program_bytes": 1048576,
+            "save_bytes": 8192,
+            "sa1": true
+          },
+          "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+        }
+      ],
+      "status_zero": true,
+      "private_fixture_sha256": "da25e684ffd23a177961bf6d3c7096dd4ec611f46f4eb22dcb9cf2ade89d3950",
+      "input_kind": "natural original capture"
+    }
+  ],
+  "scope": "isolated shared worker only, no live HDMA or game/save adapter"
+}

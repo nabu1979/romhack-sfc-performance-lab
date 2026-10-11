@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/bus-probe",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/final-reproduction-v02/private/edge-wrap.sfc",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/source/sa1-1m-save-canary.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/final-reproduction-v02/private/edge-wrap-sa1",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/source/no-input.txt",
+    "fixture",
+    "108200",
+    "1086eb",
+    "1",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/final-reproduction-v02/private/edge-wrap-seed"
+  ],
+  "environment": {
+    "SFC_SYNTHETIC_SAVE": "0",
+    "SFC_SAVE_MAPPER": "sa1",
+    "SFC_SA1_RETURN_BYTES": "2"
+  },
+  "executable_sha256": "1c695ae0dcaf7ba9bceae29f636d174de397de90624958e7871ba8d790352be4",
+  "wall_seconds": 0.6671112549956888,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 150840,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "7b022dd1c3a4871e22941d1e70dd8460f88ab8aec04610b0db3f99ada5e5a4b2"
+}

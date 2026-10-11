@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 import unittest
-from verify_cases import expected_return_pc,valid_return
+from verify_cases import expected_return_pc,valid_return,check_extent
 class NativeReturn(unittest.TestCase):
  def setUp(self):
   self.raw=bytearray(0x20000);self.raw[0x101:0x104]=bytes([255,255,0x42]);self.r=[0,0,0,0x100,0,0,0,0]
@@ -14,4 +14,9 @@ class NativeReturn(unittest.TestCase):
   e=self.r.copy();e[3]+=2;self.assertTrue(valid_return(dict(entry=self.r,exit=e,return_pc=0x7e0000),self.raw,2,0x7e1234))
  def test_non_low_ram_frame_rejected(self):
   self.r[3]=0x1ffe;self.assertRaises(ValueError,expected_return_pc,self.raw,self.r,3,0x7e1234)
+class SnapshotExtent(unittest.TestCase):
+ def test_exact(self):check_extent(bytes(8192),8192,'save')
+ def test_short(self):self.assertRaises(ValueError,check_extent,bytes(8191),8192,'save')
+ def test_empty(self):self.assertRaises(ValueError,check_extent,b'',8192,'save')
+ def test_long(self):self.assertRaises(ValueError,check_extent,bytes(8193),8192,'save')
 if __name__=='__main__':unittest.main()

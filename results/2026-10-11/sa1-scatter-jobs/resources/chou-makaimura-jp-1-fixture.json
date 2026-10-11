@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/bus-probe",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/historical-regression/private/chou-makaimura-jp-1.sfc",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/source/sa1-2m.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/historical-regression/private/chou-makaimura-jp-1-fixture",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/source/no-input.txt",
+    "fixture",
+    "208200",
+    "2082fb",
+    "1",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/historical-regression/private/chou-makaimura-jp-1-seed"
+  ],
+  "environment": {},
+  "executable_sha256": "1c695ae0dcaf7ba9bceae29f636d174de397de90624958e7871ba8d790352be4",
+  "wall_seconds": 0.6173748090077424,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152304,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "018ece2fa27aff0beb07855578d969bc47e20090ad9b46e5774ec16e31d6c784"
+}

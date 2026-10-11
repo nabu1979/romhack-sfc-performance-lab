@@ -26,7 +26,10 @@ def validate_source(source,p):
  require(size==s.get('sram_bytes',0),'source SRAM extent must be explicit')
  require((s['cartridge_type']==0 and size==0) or (s['cartridge_type']==2 and size==0x2000),'only reviewed ROM-only or 8KiB battery source classes admitted')
  policy=p.get('source_image_policy','preserve-source')
- require(policy in ['preserve-source','extract-kernel-only','isolated-captured-job'],'unknown source image strategy')
+ require(policy in ['preserve-source','extract-kernel-only','isolated-captured-job','isolated-rom-window-job'],'unknown source image strategy')
+ if policy=='isolated-rom-window-job':
+  require(isinstance(p.get('scatter_job_contract'),dict),'ROM-window extraction lacks reviewed job contract')
+  return {'mapper':mapper,'header_offset':h,'source_battery':bool(size),'source_sram_bytes':size,'source_image_policy':policy,'source_image_bytes_preserved':False,'whole_game_mapping_admitted':False}
  if policy=='preserve-source':require(mapper=='lorom' and s['cartridge_type']==0 and not size,'no live mapper/battery adapter exists for this source')
  else:
   if policy=='isolated-captured-job':require(isinstance(p.get('isolated_job_contract'),dict) and p['kernel'].get('origin')=='captured-wram','captured policy lacks its closed job contract')

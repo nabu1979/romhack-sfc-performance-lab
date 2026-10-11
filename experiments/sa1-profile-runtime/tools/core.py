@@ -33,7 +33,8 @@ def admit(source,p):
  require(p.get('schema_version')==1,'unknown profile schema')
  from source_mapping import validate_source,source_pc
  source_info=validate_source(source,p);s=p['source'];extracted=source_info['source_image_policy']!='preserve-source'
- k=p['kernel'];require(k['return_opcode'] in [0x60,0x6b] and (k['return_opcode']==0x6b or p.get('isolated_job_contract',{}).get('rts_root') is True),'root return has no reviewed ABI');require(k['file_offset']>=0 and k['bytes']>0 and k['file_offset']+k['bytes']<=len(source),'kernel outside source')
+ k=p['kernel'];require(k['return_opcode'] in [0x60,0x6b] and (k['return_opcode']==0x6b or (p.get('isolated_job_contract',{}).get('rts_root') is True or p.get('scatter_job_contract',{}).get('rts_root') is True)),'root return has no reviewed ABI');require(k['file_offset']>=0 and k['bytes']>0 and k['file_offset']+k['bytes']<=len(source),'kernel outside source')
+ require(not (k.get('call_mx_by_offset') or k.get('return_mx_by_offset')) or 'scatter_job_contract' in p,'per-site widths require a reviewed scatter contract')
  bank_bytes=0x8000 if s['mapper']=='lorom' else 0x10000
  require(k['file_offset']//bank_bytes==(k['file_offset']+k['bytes']-1)//bank_bytes,'source kernel crosses its mapping bank boundary')
  if k.get('origin')=='captured-wram':
@@ -49,6 +50,7 @@ def admit(source,p):
  require(isinstance(a['entry_dbr'],int) and 0<=a['entry_dbr']<=255,'entry DBR out of range')
  require(a.get('scpu_mailbox_dbr_adapter') is True or (a['entry_dbr']&0x7f)<0x40,'entry DBR needs an explicit mailbox adapter')
  require(a['pass_registers'] in ('p-only','a-x-y-p'),'unknown input ABI')
+ allocation=p.get('fixture_allocation',{'bwram_bytes':0x20000,'battery':False});require(set(allocation)=={'bwram_bytes','battery'} and allocation['bwram_bytes'] in [0x2000,0x20000] and isinstance(allocation['battery'],bool),'unsupported fixture allocation')
  l=p['layout'];require(l['kernel_iram']==0x400 and l['worker_iram']==0x700 and l['mailbox_iram']==0x200 and l['sa1_stack_top']==0x1ef,'unsupported reserved layout')
  require(l['image_bytes']==0x400 and k['bytes']<=0x300,'kernel overlaps worker')
  require(0x100000<=l['output_bytes']<=0x200000 and l['output_bytes']&(l['output_bytes']-1)==0,'target fixture ROM must be supported power of two')
@@ -60,13 +62,14 @@ def admit(source,p):
  uses_dma=False
  for direction in ('inputs','outputs'):
   for t in p['transfers'][direction]:
-   n=t['bytes'];w=t['wram_offset'];d=t['device_offset'];require(n>0 and w>=0 and w+n<=0x10000,'WRAM transfer bounds')
-   require(t['region'] in ('iram','bwram') and t['method'] in ('cpu16','dma'),'unknown transfer')
-   if t['region']=='iram':require((d>=0 and d+n<=0x100) or (d>=0x280 and d+n<=0x400),'I-RAM data would overlap stack/mailbox/code');require(t['method']=='cpu16','I-RAM DMA not implemented')
+   n=t['bytes'];w=t['wram_offset'];d=t['device_offset'];require(n>0 and w>=0 and w+n<=0x20000,'WRAM transfer bounds')
+   require(t['region'] in ('iram','bwram') and t['method'] in ('cpu8','cpu16','dma'),'unknown transfer')
+   if t['region']=='iram':require((d>=0 and d+n<=0x100) or (d>=0x280 and d+n<=0x400),'I-RAM data would overlap stack/mailbox/code');require(t['method'] in ('cpu8','cpu16'),'I-RAM DMA not implemented')
    else:require(d>=0 and d+n<=0x20000,'BW-RAM bounds')
    if t['method']=='dma':
-    uses_dma=True;require(d==w and n<=0xffff,'DMA strategy requires equal low-bank offsets')
-   else:require(not (n&1),'cpu16 transfers must have even lengths')
+    uses_dma=True;require(w+n<=0x10000 and d==w and n<=0xffff,'DMA strategy requires equal low-bank offsets')
+   elif t['method']=='cpu16':require(not (n&1),'cpu16 transfers must have even lengths')
+   require('value_translation' not in t or direction=='outputs' and 'scatter_job_contract' in p,'unreviewed output value translation')
  if uses_dma:require(p['transfers'].get('dma_channel')==0 and p['transfers'].get('requires_hdma_disabled'),'DMA0 ownership/HDMA contract missing')
  if 'publication' in p:
   from publication_contract import validate_publication
@@ -77,6 +80,9 @@ def admit(source,p):
  if 'isolated_job_contract' in p:
   from isolated_job import validate_job
   validate_job(p)
+ if 'scatter_job_contract' in p:
+  from scatter_contract import validate_scatter
+  validate_scatter(source,p)
  return {'admitted':True,'source_contract':source_info,'mapper':s['mapper'],'existing_special_chip':False,'uses_dma0':uses_dma,'admission_does_not_prove_full_game_safety':True}
 
 LENGTH_ROWS=['222222221M113334','2222222213113334','324222221M113334','2222222213113334','122232221M113334','2222322213114334','123222221M113334','2222222213113334','223222221M113334','2222222213113334','X2X222221M113334','2222222213113334','X22222221M113334','2222222213113334','X22222221M113334','2222322213114334']
@@ -90,7 +96,7 @@ def audit_kernel(source,p):
   off,m,x=q.popleft()
   if (off,m,x) in seen:continue
   seen.add((off,m,x));require(0<=off<len(b),'control leaves kernel')
-  op=b[off];allowed_internal=p.get('isolated_job_contract',{}).get('internal_jsr_rts') is True;require(op not in (FORBIDDEN-{0x20,0x60} if allowed_internal else FORBIDDEN),'unsupported context/control instruction')
+  op=b[off];allowed_internal=p.get('isolated_job_contract',{}).get('internal_jsr_rts') is True or 'scatter_job_contract' in p;require(op not in (FORBIDDEN-{0x20,0x60} if allowed_internal else FORBIDDEN),'unsupported context/control instruction')
   if op in CONTEXT_OPS:
    require(op in k.get('allow_context_opcodes',[]),'context-changing instruction needs explicit reviewed contract');context.append(off)
   spec=LENGTHS[op];n=(2 if (m if spec=='M' else x) else 3) if spec in 'MX' else int(spec)
@@ -99,12 +105,12 @@ def audit_kernel(source,p):
   arg=int.from_bytes(b[off+1:off+n],'little')
   if op==0xc2:m=m and not(arg&0x20);x=x and not(arg&0x10)
   if op==0xe2:m=m or bool(arg&0x20);x=x or bool(arg&0x10)
-  if op in (0x60,0x6b):require((m,x)==tuple(p['abi']['exit_mx']),'return width contract mismatch');returns.append((off,op));continue
+  if op in (0x60,0x6b):require((m,x)==tuple(k.get('return_mx_by_offset',{}).get(str(off),p['abi']['exit_mx'])),'return width contract mismatch');returns.append((off,op));continue
   if op in BRANCHES:
    q.append((off+n+int.from_bytes(b[off+1:off+n],'little',signed=True),m,x))
    if op in (0x80,0x82):continue
   if op in (0x20,0x22,0x4c,0x5c):
-   require((m,x)==boundary,'internal control must satisfy declared width contract')
+   require((m,x)==tuple(k.get('call_mx_by_offset',{}).get(str(off),boundary)),'internal control must satisfy declared width contract')
    target=(arg if n==4 else (base&0xff0000)|arg)-base;require(0<=target<len(b),'external call/jump needs separate contract')
    control.append({'offset':off,'operand_width':n-1,'target_offset':target,'opcode':op});q.append((target,m,x))
    if op in (0x4c,0x5c):continue
@@ -117,6 +123,9 @@ def relocate(source,p,captured_code=None):
  if p['kernel'].get('origin')=='captured-wram':
   require(captured_code is not None and len(captured_code)==0x20000,'captured WRAM code payload is required');source=captured_code
  a=audit_kernel(source,p)
+ if 'scatter_job_contract' in p:
+  from scatter_contract import audit_scatter
+  audit_scatter(source,p,a)
  if 'isolated_job_contract' in p:
   from isolated_job import validate_job_kernel
   validate_job_kernel(source,p,a)
@@ -145,8 +154,12 @@ def dma(c,direction,addr,n):
 def transfer(c,t,to_device):
  if t['method']=='dma':dma(c,0x80 if to_device else 0,t['wram_offset'],t['bytes']);return
  cpu=0x7e0000+t['wram_offset'];dev=(0x003000 if t['region']=='iram' else 0x400000)+t['device_offset'];src,dst=(cpu,dev) if to_device else (dev,cpu)
- c.emit(0xc2,0x20)
- for off in range(0,t['bytes'],2):c.addr(0xaf,src+off,3).addr(0x8f,dst+off,3)
+ width=1 if t['method']=='cpu8' else 2;c.emit(0xe2 if width==1 else 0xc2,0x20)
+ for off in range(0,t['bytes'],width):
+  if 'value_translation' in t:
+   require(not to_device,'translation only applies to outputs');c.imm(0xa9,(t['value_translation']['source_value']>>(8*off))&((1<<(8*width))-1),width)
+  else:c.addr(0xaf,src+off,3)
+  c.addr(0x8f,dst+off,3)
  c.emit(0xe2,0x20)
 def runtime(source,p,captured_code=None):
  admission=admit(source,p);kernel,audit=relocate(source,p,captured_code);a=p['abi'];l=p['layout'];full=a['pass_registers']=='a-x-y-p';dynamic='dynamic_transfer' in p
@@ -182,6 +195,9 @@ def runtime(source,p,captured_code=None):
   c.emit(0xc2,0x20).imm(0xa9,fix['worker_value'],2).addr(0x8d,0x3000+fix['device_offset']).emit(0xe2,0x20)
 
  c.store(0x2202,0x80).addr(0xee,0x3200);c.label('done').addr(0xad,0x2300).branch(0x10,'done')
+ if 'scatter_job_contract' in p:
+  from scatter_contract import emit_result_guard
+  emit_result_guard(c,p)
  for t in p['transfers']['outputs']:transfer(c,t,False)
  if dynamic:emit_copy(c,False)
  if admission['uses_dma0']:
@@ -194,10 +210,10 @@ def runtime(source,p,captured_code=None):
  else:c.addr(0xad,0x3212).emit(0x48,0xc2,0x20).addr(0xad,0x320c).emit(0x28,0x6b)
  normal_return=len(c.b)-1
  if dynamic:emit_rejection(c)
- if 'isolated_job_contract' in p:
+ if 'isolated_job_contract' in p or 'scatter_job_contract' in p:
   from isolated_job import emit_job_rejection
   emit_job_rejection(c,p)
- rejected_return=len(c.b)-1 if dynamic or 'isolated_job_contract' in p else None
+ rejected_return=len(c.b)-1 if dynamic or 'isolated_job_contract' in p or 'scatter_job_contract' in p else None
  interface=c.finish();require(len(interface)<0xe00,'interface overlaps image')
  return image,interface,{'admission':admission,'audit':audit,'interface_normal_return_offset':normal_return,'interface_reject_return_offset':rejected_return,'worker_bytes':len(worker),'interface_bytes':len(interface),'input_bytes':sum(t['bytes'] for t in p['transfers']['inputs']),'output_bytes':sum(t['bytes'] for t in p['transfers']['outputs'])}
 def install_boot(c,p,resume_pc):
@@ -209,9 +225,9 @@ def install_boot(c,p,resume_pc):
  if resume_pc is not None:c.addr(0x5c,resume_pc,3)
  return c
 
-def finalize_header(rom,title):
+def finalize_header(rom,title,bwram_bytes=0x20000,battery=False):
  name=title.encode('ascii');require(len(name)==21,'header title must be exactly 21 ASCII bytes');rom[0x7fc0:0x7fd5]=name
- rom[0x7fd5:0x7fd9]=bytes([0x23,0x34,len(rom).bit_length()-11,7]);rom[0x7fdc:0x7fe0]=bytes([255,255,0,0]);s=sum(rom)&65535;rom[0x7fdc:0x7fe0]=struct.pack('<HH',s^65535,s);return s
+ require(bwram_bytes in [0x2000,0x20000] and isinstance(battery,bool),'unsupported header memory contract');rom[0x7fd5:0x7fd9]=bytes([0x23,0x35 if battery else 0x34,len(rom).bit_length()-11,bwram_bytes.bit_length()-11]);rom[0x7fdc:0x7fe0]=bytes([255,255,0,0]);s=sum(rom)&65535;rom[0x7fdc:0x7fe0]=struct.pack('<HH',s^65535,s);return s
 
 def build_live(source,p,baseline=False):
  require(p.get('source_image_policy','preserve-source')=='preserve-source','extracted source has no live mapper/save adapter')

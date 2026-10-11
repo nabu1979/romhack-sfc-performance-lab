@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/bus-probe",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/leaf-regression/private/rs1-case3.sfc",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/source/sa1-1m-save-canary.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/leaf-regression/private/rs1-case3-sa1",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/source/no-input.txt",
+    "fixture",
+    "108200",
+    "108237",
+    "1",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/leaf-regression/private/rs1-case3"
+  ],
+  "environment": {
+    "SFC_SYNTHETIC_SAVE": "1",
+    "SFC_SAVE_MAPPER": "sa1"
+  },
+  "executable_sha256": "1c695ae0dcaf7ba9bceae29f636d174de397de90624958e7871ba8d790352be4",
+  "wall_seconds": 0.6673189809953328,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 150748,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "aaf19ccaa03b35acee567deb835eab0a24ef13510047435932afc851b452f08e"
+}

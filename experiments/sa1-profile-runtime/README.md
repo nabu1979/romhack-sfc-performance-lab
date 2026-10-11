@@ -131,3 +131,17 @@ python3 tools/reproduce_natural_jobs.py   --ff6 /private/ff6-normalized.sfc --rs
 古い自然captureにはreturn_pc記録がない。`replay_historical_cases.py` はその旧項目だけを未観測と明記し、新oracle/interface/workerの実PC検査は必須のまま維持する。旧資料の欠測を成功値で埋めない。
 
 source/save段階のartifact manifestは[a212263の固定tree](https://github.com/nabu1979/romhack-sfc-performance-lab/tree/a212263127bf8dcf172d26ef06c0ee3cd5640683)に対する履歴。今回の可変core/READMEのhashとは分ける。
+
+## RS1の自然scatter workerを再現
+
+[今回の適用契約と実測](../../docs/SA1_SCATTER_JOB_ADAPTER_2026-10-11.md)。`scatter_contract.py` は固定ROM tableを使う有限banded-fill形だけを認める。元Dとworker D、helper幅、scatter holes、3-byte logical pointerを明示し、live組込みを拒否する。190 unit tests。
+
+```sh
+python3 tools/reproduce_scatter_jobs.py   --rs1 /private/rs1-rev1.sfc --ipl /private/ipl.rom   --probe "$SFC_PROBE" --out /private/scatter-jobs-new
+```
+
+原本600framesの追加transfer trace on/off、4自然入力のoracle/worker、2合成境界、4実行時故障、6証拠改変、immutable input検査を新private directoryで実行する。`check_rs1_transfer_trace.py` は対象外hardware busのcensus。追加traceは環境変数`SFC_TRANSFER_JOB_TRACE`が存在すると有効（`0`という文字列でも有効）なので、off runでは変数を除外する。
+
+`fixture_allocation` は物理BW-RAMとbattery属性を明示する。FF6/RS1隔離profilesは8 KiB、旧profileのdefault128 KiB非batteryは不変。`verify_cases.py` は全input/output snapshotの正確なextentを必須とする。`check_bus_contract.py` に監査済みcode imageを渡した場合は実instruction read値とopcode列を照合し、渡さない旧callerは`instruction_fetch_values_verified=false`と明記する。
+
+fixtureは原本そのもののSA-1 mapper化ではない。RS1のsave bank70、FF6のHiROM reset/low-bank alias、原ゲームHDMA/NMIへのlive adapterは別途必要。

@@ -1,0 +1,771 @@
+{
+  "schema_version": 1,
+  "id": "rs1-jp-rev1-opening-scatter",
+  "purpose": "isolated natural banded HDMA table job; no live consumer or save adapter",
+  "source": {
+    "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "bytes": 1048576,
+    "mapper": "lorom",
+    "mapmode": 32,
+    "cartridge_type": 2,
+    "header_revision": 1,
+    "header_offset": 32704,
+    "sram_bytes": 8192
+  },
+  "kernel": {
+    "file_offset": 100294,
+    "source_pc": 231366,
+    "bytes": 94,
+    "entry_mx": [
+      true,
+      false
+    ],
+    "return_opcode": 96,
+    "allow_context_opcodes": [],
+    "require_full_byte_coverage": true,
+    "expected_instruction_sites": 49,
+    "relocate_internal_control": true,
+    "data_relocations": [
+      {
+        "offset": 1,
+        "width": 1,
+        "expected": 127,
+        "replacement": 0
+      },
+      {
+        "offset": 15,
+        "width": 2,
+        "expected": 11088,
+        "replacement": 96
+      },
+      {
+        "offset": 82,
+        "width": 3,
+        "expected": 8323592,
+        "replacement": 384
+      }
+    ],
+    "sha256": "40898e77eb36274b58ddadafb03f034ebbcf78ba5a63dcf339c287e5e8b3e076",
+    "call_mx_by_offset": {
+      "57": [
+        false,
+        false
+      ]
+    },
+    "return_mx_by_offset": {
+      "76": [
+        true,
+        false
+      ],
+      "93": [
+        false,
+        false
+      ]
+    }
+  },
+  "abi": {
+    "entry_d": 4608,
+    "entry_dbr": 0,
+    "entry_e": false,
+    "worker_d": 0,
+    "worker_dbr": 0,
+    "pass_registers": "a-x-y-p",
+    "capture_exit": "dynamic",
+    "exit_mx": [
+      true,
+      false
+    ],
+    "output_d_matches_entry": true,
+    "exit_d": 4608,
+    "output_dbr_matches_entry": true,
+    "worker_exit_d": 0,
+    "entry_decimal": false
+  },
+  "transfers": {
+    "inputs": [
+      {
+        "region": "iram",
+        "wram_offset": 76624,
+        "device_offset": 96,
+        "bytes": 10,
+        "method": "cpu16"
+      }
+    ],
+    "outputs": [
+      {
+        "region": "iram",
+        "wram_offset": 4636,
+        "device_offset": 28,
+        "bytes": 3,
+        "method": "cpu8"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 4639,
+        "device_offset": 31,
+        "bytes": 3,
+        "method": "cpu8"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 4642,
+        "device_offset": 34,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 4645,
+        "device_offset": 37,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 4648,
+        "device_offset": 40,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 4651,
+        "device_offset": 43,
+        "bytes": 3,
+        "method": "cpu8",
+        "value_translation": {
+          "worker_value": 96,
+          "source_value": 8334160
+        }
+      },
+      {
+        "region": "iram",
+        "wram_offset": 76624,
+        "device_offset": 96,
+        "bytes": 10,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66312,
+        "device_offset": 640,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66316,
+        "device_offset": 644,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66320,
+        "device_offset": 648,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66324,
+        "device_offset": 652,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66328,
+        "device_offset": 656,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66332,
+        "device_offset": 660,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66336,
+        "device_offset": 664,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66340,
+        "device_offset": 668,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66344,
+        "device_offset": 672,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66348,
+        "device_offset": 676,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66352,
+        "device_offset": 680,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66356,
+        "device_offset": 684,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66360,
+        "device_offset": 688,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66364,
+        "device_offset": 692,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66368,
+        "device_offset": 696,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66372,
+        "device_offset": 700,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66376,
+        "device_offset": 704,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66380,
+        "device_offset": 708,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66384,
+        "device_offset": 712,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66388,
+        "device_offset": 716,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66392,
+        "device_offset": 720,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66396,
+        "device_offset": 724,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66400,
+        "device_offset": 728,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66404,
+        "device_offset": 732,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66408,
+        "device_offset": 736,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66412,
+        "device_offset": 740,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66416,
+        "device_offset": 744,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66420,
+        "device_offset": 748,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66424,
+        "device_offset": 752,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66428,
+        "device_offset": 756,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66432,
+        "device_offset": 760,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66436,
+        "device_offset": 764,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66440,
+        "device_offset": 768,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66444,
+        "device_offset": 772,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66448,
+        "device_offset": 776,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66452,
+        "device_offset": 780,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66456,
+        "device_offset": 784,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66460,
+        "device_offset": 788,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66464,
+        "device_offset": 792,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66468,
+        "device_offset": 796,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66472,
+        "device_offset": 800,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66476,
+        "device_offset": 804,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66480,
+        "device_offset": 808,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66484,
+        "device_offset": 812,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66488,
+        "device_offset": 816,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66492,
+        "device_offset": 820,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66496,
+        "device_offset": 824,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66500,
+        "device_offset": 828,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66504,
+        "device_offset": 832,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66508,
+        "device_offset": 836,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66512,
+        "device_offset": 840,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66516,
+        "device_offset": 844,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66520,
+        "device_offset": 848,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66524,
+        "device_offset": 852,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66528,
+        "device_offset": 856,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66532,
+        "device_offset": 860,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66536,
+        "device_offset": 864,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66540,
+        "device_offset": 868,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66544,
+        "device_offset": 872,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66548,
+        "device_offset": 876,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66552,
+        "device_offset": 880,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66556,
+        "device_offset": 884,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66560,
+        "device_offset": 888,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66564,
+        "device_offset": 892,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66568,
+        "device_offset": 896,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66572,
+        "device_offset": 900,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66576,
+        "device_offset": 904,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66580,
+        "device_offset": 908,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66584,
+        "device_offset": 912,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66588,
+        "device_offset": 916,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66592,
+        "device_offset": 920,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66596,
+        "device_offset": 924,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66600,
+        "device_offset": 928,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66604,
+        "device_offset": 932,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66608,
+        "device_offset": 936,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66612,
+        "device_offset": 940,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66616,
+        "device_offset": 944,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66620,
+        "device_offset": 948,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66624,
+        "device_offset": 952,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 66628,
+        "device_offset": 956,
+        "bytes": 2,
+        "method": "cpu16"
+      }
+    ]
+  },
+  "layout": {
+    "output_bytes": 1048576,
+    "boot_file_offset": 524288,
+    "interface_file_offset": 524800,
+    "image_file_offset": 528384,
+    "kernel_iram": 1024,
+    "worker_iram": 1792,
+    "image_bytes": 1024,
+    "sa1_stack_top": 495,
+    "mailbox_iram": 512
+  },
+  "live_boot": {
+    "initial_scpu_stack": 7679
+  },
+  "status": "experimental isolated worker",
+  "integration_status": "isolated-kernel-only",
+  "ownership_review": {
+    "status": "semantic-shape-and-execution-contract",
+    "mmio_in_kernel_allowed": false,
+    "stack_scratch_bound_bytes": 32,
+    "title_specific_interrupt_safety": "not established; no live hook admitted",
+    "data_access_proof": "fixed immutable ROM-table geometry, exact DP/position/scatter ownership, translated materialized pointer and ordered CPU/SA1 bus comparison"
+  },
+  "rom_id": "rs1-jp-rev1",
+  "source_image_policy": "isolated-rom-window-job",
+  "isolation": {
+    "original_save_access": "excluded",
+    "fixture_memory": "volatile-iram-only",
+    "rom_data_reads": true
+  },
+  "scatter_job_contract": {
+    "kind": "constant-table-banded-fill-v1",
+    "rts_root": true,
+    "bands": 5,
+    "dp": {
+      "position": 43,
+      "count": 28,
+      "step": 31,
+      "value": 34,
+      "inner": 37,
+      "outer": 40
+    },
+    "positions_source_pc": 8334160,
+    "positions_device_offset": 96,
+    "scatter_source_base_pc": 8323592,
+    "scatter_device_first": 640,
+    "count_table_pc": 241729,
+    "step_table_pc": 241741,
+    "rom_windows": [
+      {
+        "file_offset": 110657,
+        "source_pc": 241729,
+        "bytes": 22,
+        "sha256": "e2454c932d02b27612b6115251676f8683deda23bd86c384fca7a9c7df359603"
+      }
+    ]
+  },
+  "fixture_allocation": {
+    "bwram_bytes": 8192,
+    "battery": true
+  }
+}

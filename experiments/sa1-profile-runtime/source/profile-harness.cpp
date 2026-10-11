@@ -78,7 +78,7 @@ static void saveSnapshot(const std::string& suffix){
  std::ofstream f(out+".save-"+suffix,std::ios::binary);f.write((const char*)data,size);
 }
 struct PubConfig {unsigned nmi=0,irq=0,gate=0,gateBytes=2;std::vector<std::pair<unsigned,unsigned>> ranges;};
-static PubConfig pub;static std::ofstream publog,pubboundaries;static unsigned nmiCount=0,irqCount=0,nmiActive=0,irqActive=0;static std::vector<unsigned> pubEntry;static unsigned pubExpectedReturn=0xffffff;static unsigned pubJob=0,pubRoot=0,pubEvents=0;static bool pubActive=false;static std::vector<unsigned> interruptStack;
+static PubConfig pub;static std::ofstream publog,pubboundaries,jobTransfers;static unsigned jobTransferEvents=0;static unsigned nmiCount=0,irqCount=0,nmiActive=0,irqActive=0;static std::vector<unsigned> pubEntry;static unsigned pubExpectedReturn=0xffffff;static unsigned pubJob=0,pubRoot=0,pubEvents=0;static bool pubActive=false;static std::vector<unsigned> interruptStack;
 static void pubEvent(SuperFamicom::CPU& c,unsigned address,unsigned value,bool write,unsigned dma){
  if(!publog.is_open())return;unsigned bank=address>>16,lo=address&65535,off=0xffffffff;
  if(bank==0x7e||bank==0x7f)off=address-0x7e0000;else if((bank&0x7f)<0x40&&lo<0x2000)off=lo;
@@ -88,7 +88,7 @@ static void pubEvent(SuperFamicom::CPU& c,unsigned address,unsigned value,bool w
  publog<<currentFrame<<" "<<prevPC<<" "<<address<<" "<<value<<" "<<write<<" "<<dma<<" "<<interruptStack.size()<<" "<<pubJob<<" "<<pubActive<<" "<<c.researchMasterCycles()<<"\n";
 }
 static void cpuWRAMPort(SuperFamicom::CPU& c,unsigned address,uint8_t value,bool write){pubEvent(c,address,value,write,2);}
-static void cpuTransfer(SuperFamicom::CPU& c,unsigned address,uint8_t value,bool write){pubEvent(c,address,value,write,true);watchSave(prevPC,address,value,write,2);}
+static void cpuTransfer(SuperFamicom::CPU& c,unsigned address,uint8_t value,bool write){if(pubActive&&jobTransfers.is_open()){if(++jobTransferEvents>500000)exit(44);jobTransfers<<pubJob<<" "<<currentFrame<<" "<<prevPC<<" "<<address<<" "<<(unsigned)value<<" "<<write<<" "<<c.researchMasterCycles()<<"\n";}pubEvent(c,address,value,write,true);watchSave(prevPC,address,value,write,2);}
 static std::vector<unsigned> seedRegs;
 static std::vector<uint8_t> seedRam;
 template<class T> static std::vector<unsigned> regs(T& c){return {c.r.a.w,c.r.x.w,c.r.y.w,c.r.s.w,c.r.d.w,(uint8_t)c.r.p,c.r.b,(unsigned)c.r.e};}
@@ -135,6 +135,7 @@ int main(int argc,char** argv){
  if(seed!="-"){std::ifstream file(seed+".input",std::ios::binary);std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(file)),{});if(bytes.size()!=0x20000)return 7;seedRam=bytes;memcpy(SuperFamicom::cpu.wram,bytes.data(),bytes.size());std::ifstream r(seed+".regs");while(r>>v)seedRegs.push_back(v);if(seedRegs.size()!=8)return 8;}
  if(mode=="fixture"){memset(SuperFamicom::sa1.iram.data(),0xa5,SuperFamicom::sa1.iram.size());if(!host.synthetic)memset(SuperFamicom::sa1.bwram.data(),0xa5,SuperFamicom::sa1.bwram.size());}
  if(const char* config=getenv("SFC_PUBLICATION_CONFIG")){std::ifstream f(config);f>>std::hex>>pub.nmi>>pub.irq>>pub.gate;unsigned a,b;while(f>>a>>b)pub.ranges.emplace_back(a,b);if(const char* v=getenv("SFC_PUBLICATION_GATE_BYTES"))pub.gateBytes=std::stoul(v);if(pub.gateBytes!=1&&pub.gateBytes!=2)return 43;publog.open(out+".publication.tsv");pubboundaries.open(out+".publication-boundaries.tsv");}
+ if(getenv("SFC_TRANSFER_JOB_TRACE"))jobTransfers.open(out+".job-transfer.tsv");
  if(const char* v=getenv("SFC_ROOT_RETURN_BYTES"))rootReturn=std::stoul(v);if(rootReturn!=2&&rootReturn!=3)return 40;
  if(const char* v=getenv("SFC_SA1_RETURN_BYTES"))saReturn=std::stoul(v);if(saReturn!=2&&saReturn!=3)return 41;
  if(const char* v=getenv("SFC_CAPTURE_STRIDE"))captureStride=std::stoul(v);if(captureStride<1||captureStride>10000)return 42;

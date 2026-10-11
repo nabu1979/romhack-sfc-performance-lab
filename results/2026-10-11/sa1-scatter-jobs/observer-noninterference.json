@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checks": {
+    ".wram": true,
+    ".ppm": true,
+    ".save-final": true,
+    ".save-file": true,
+    ".save-reloaded": true,
+    ".case0.input": true,
+    ".case0.output": true,
+    ".case0.json": true,
+    ".case0.bus.tsv": true,
+    ".case1.input": true,
+    ".case1.output": true,
+    ".case1.json": true,
+    ".case1.bus.tsv": true,
+    ".case2.input": true,
+    ".case2.output": true,
+    ".case2.json": true,
+    ".case2.bus.tsv": true,
+    ".case3.input": true,
+    ".case3.output": true,
+    ".case3.json": true,
+    ".case3.bus.tsv": true
+  },
+  "scope": "unfiltered hardware-transfer trace on/off; unchanged publication observer enabled in both"
+}

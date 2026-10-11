@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/bus-probe",
+    "sfc-generalization-20261011/private/roms/akumajou-dracula-jp.sfc",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/source/lorom-1m.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/historical-regression/private/akumajou-dracula-jp-1-oracle",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/source/no-input.txt",
+    "oracle",
+    "8189",
+    "81b7",
+    "1",
+    "${LAB_ROOT}/sfc-scatter-jobs-20261011/private/historical-regression/private/akumajou-dracula-jp-1-seed"
+  ],
+  "environment": {},
+  "executable_sha256": "1c695ae0dcaf7ba9bceae29f636d174de397de90624958e7871ba8d790352be4",
+  "wall_seconds": 0.4663255140039837,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149948,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "d3c937f368e770dadf91c2f870798eeaf528d7238f0eaa2b56685f6daf525e8c"
+}

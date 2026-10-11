@@ -1,0 +1,366 @@
+{
+  "scope": "Static/in-memory admission and existing-artifact mutation review; no emulator, no repository writes, no ROM file writes",
+  "baseline_existing_case_passed": true,
+  "rejection_tests": [
+    {
+      "name": "E1",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "emulation mode is not admitted"
+    },
+    {
+      "name": "decimal1",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter requires native binary mode"
+    },
+    {
+      "name": "Dwrong",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter D/DBR contract unsupported"
+    },
+    {
+      "name": "DBRwrong",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "worker DBR must retain mailbox mirrors"
+    },
+    {
+      "name": "source_D_outside",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter D/DBR contract unsupported"
+    },
+    {
+      "name": "worker_exit_D_wrong",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "explicit worker result D required"
+    },
+    {
+      "name": "M16root",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter endpoint widths unsupported"
+    },
+    {
+      "name": "M8helper",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "per-site width contract mismatch"
+    },
+    {
+      "name": "M8helperreturn",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "per-site width contract mismatch"
+    },
+    {
+      "name": "extra_call_width",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "per-site width contract mismatch"
+    },
+    {
+      "name": "unknown_kind",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "unreviewed scatter kind"
+    },
+    {
+      "name": "captured_origin",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "captured WRAM code identity mismatch"
+    },
+    {
+      "name": "live_status",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter has no live adapter"
+    },
+    {
+      "name": "source_preservation",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "no live mapper/battery adapter exists for this source"
+    },
+    {
+      "name": "save_borrow",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter save exclusion is mandatory"
+    },
+    {
+      "name": "no_rom_data",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter save exclusion is mandatory"
+    },
+    {
+      "name": "band0",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "unsupported band count"
+    },
+    {
+      "name": "band17",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "unsupported band count"
+    },
+    {
+      "name": "DP_alias",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "DP fields alias"
+    },
+    {
+      "name": "position_DP_alias",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "position array aliases DP/reserved I-RAM"
+    },
+    {
+      "name": "position_reserved",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "position array aliases DP/reserved I-RAM"
+    },
+    {
+      "name": "scatter_mailbox",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter leaves private I-RAM"
+    },
+    {
+      "name": "scatter_code",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter leaves private I-RAM"
+    },
+    {
+      "name": "stack_alias",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "transfer overlaps CPU stack"
+    },
+    {
+      "name": "table_wronghash",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "immutable table hash mismatch"
+    },
+    {
+      "name": "table_wrong_mapping",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "invalid table window mapping"
+    },
+    {
+      "name": "table_oversize",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "invalid table window mapping"
+    },
+    {
+      "name": "pointer_wrong_source",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "transfers do not exactly express DP/position/scatter ownership"
+    },
+    {
+      "name": "pointer_wrong_worker",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "transfers do not exactly express DP/position/scatter ownership"
+    },
+    {
+      "name": "DP_tail_four_bytes",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "transfers do not exactly express DP/position/scatter ownership"
+    },
+    {
+      "name": "input_bank_overflow",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "WRAM transfer bounds"
+    },
+    {
+      "name": "input_BWRAM",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "transfers do not exactly express DP/position/scatter ownership"
+    },
+    {
+      "name": "scatter_gap_copy",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "transfers do not exactly express DP/position/scatter ownership"
+    },
+    {
+      "name": "ROM_relocation_wrong",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "unknown scatter operand relocation"
+    },
+    {
+      "name": "unknown_relocation",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "unknown scatter operand relocation"
+    },
+    {
+      "name": "DMA_bank7F",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "DMA strategy requires equal low-bank offsets"
+    },
+    {
+      "name": "extra_output",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "transfers do not exactly express DP/position/scatter ownership"
+    },
+    {
+      "name": "publication_borrow",
+      "rejected": true,
+      "error_type": "KeyError",
+      "reason": "'kind'"
+    },
+    {
+      "name": "remove_pointer_translation",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "transfers do not exactly express DP/position/scatter ownership"
+    },
+    {
+      "name": "zero_count",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "band count must be finite positive"
+    },
+    {
+      "name": "huge_count",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "band count must be finite positive"
+    },
+    {
+      "name": "start_overflow",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter X wraps"
+    },
+    {
+      "name": "scatter_overflow",
+      "rejected": true,
+      "error_type": "ContractError",
+      "reason": "scatter leaves private I-RAM"
+    },
+    {
+      "name": "fixture_E1",
+      "rejected": true,
+      "reason": "fixture requires native captured context"
+    },
+    {
+      "name": "fixture_decimal1",
+      "rejected": true,
+      "reason": "captured decimal mode mismatch"
+    },
+    {
+      "name": "fixture_X8",
+      "rejected": true,
+      "reason": "captured width mismatch"
+    },
+    {
+      "name": "fixture_M16",
+      "rejected": true,
+      "reason": "captured width mismatch"
+    },
+    {
+      "name": "fixture_Dwrong",
+      "rejected": true,
+      "reason": "captured D/DBR contract mismatch"
+    },
+    {
+      "name": "fixture_DBRwrong",
+      "rejected": true,
+      "reason": "captured D/DBR contract mismatch"
+    },
+    {
+      "name": "bus_pointer_bank_write",
+      "rejected": true,
+      "reason": "pointer fixup value mismatch"
+    },
+    {
+      "name": "bus_pointer_low_write",
+      "rejected": true,
+      "reason": "pointer fixup value mismatch"
+    },
+    {
+      "name": "bus_pointer_bank_read",
+      "rejected": true,
+      "reason": "pointer fixup value mismatch"
+    },
+    {
+      "name": "bus_position_write",
+      "rejected": true,
+      "reason": "comparison mismatch"
+    },
+    {
+      "name": "bus_scatter_write",
+      "rejected": true,
+      "reason": "comparison mismatch"
+    },
+    {
+      "name": "bus_ROM_table_read",
+      "rejected": true,
+      "reason": "comparison mismatch"
+    },
+    {
+      "name": "bus_internal_return_push",
+      "rejected": true,
+      "reason": "internal return frame corrupted,invalid internal return push"
+    },
+    {
+      "name": "bus_extra_gap_read",
+      "rejected": true,
+      "reason": "uncontracted effective bus address"
+    },
+    {
+      "name": "bus_extra_outside_ROM",
+      "rejected": true,
+      "reason": "uncontracted effective bus address"
+    },
+    {
+      "name": "bus_ROM_write",
+      "rejected": true,
+      "reason": "ROM write"
+    }
+  ],
+  "rejection_test_count": 59,
+  "all_rejected": true,
+  "evidence_scope_probes": [
+    {
+      "name": "scope_probe_opcode_fetch_value",
+      "rejected": true,
+      "reason": "instruction fetch byte differs from audited image"
+    },
+    {
+      "name": "scope_probe_worker_snapshot_owned_value",
+      "rejected": true,
+      "reason": "exact worker output snapshot check"
+    }
+  ],
+  "reviewed_source_sha256": {
+    "core.py": "9d3881524d709953be0162999ae52be3281a20c0fa4f4cf134d70aa63c6f3c2b",
+    "scatter_contract.py": "eb7942188141e2513647621dafcdef65ba594b298d3e70a652d825460afc4bd4",
+    "source_mapping.py": "ca246e21695197530dcd041d978dbc5b735ce4e9709bcd9ff2a12327a42e7226",
+    "build_fixture.py": "39b2b0942c878865a74659db9805171f08ab3f180f11dd628840f04e1dea9068",
+    "verify_cases.py": "8a2fea6be9b87e4c7a4bca85a1e0c993fb6c1dd33ca591d022e8ce41adb16745",
+    "check_bus_contract.py": "0f4b58017cca3eb489e264c462268e0a7f3db736f10f61f8632e80573a9b1610"
+  }
+}

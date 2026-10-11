@@ -1,6 +1,13 @@
 # 現在の結論と研究・ROM実装の完了範囲
 
-## 最新: 自然なjobと必要adapter
+## 最新: scatter・異幅helper・logical pointer
+
+[ロマサガ1の隔離worker](docs/SA1_SCATTER_JOB_ADAPTER_2026-10-11.md)。自然4入力、合成境界2入力、実行時故障4件、証拠改変6件を検査。転送込み費用は約6.45%短縮。190 unit tests、既存6profileのcode/完成ROM保持と自然6+FF6自然4+leaf8回帰を確認。
+
+次の検討点はlive consumerとの公開位相。RS1では対象表のアクセスがないjob中にも別HDMAが存在する。FF6は仕事量の余裕が大きいが、同じ入力処理の成功だけではNMI下の差込みを許可できない。mapper/save移設と無関係な、元caller continuation・owned output・deadline/拒否方針の限定実証から進める。
+
+
+## 前段: 自然なjobと必要adapter
 
 [FF6/ロマサガ1の自然実行](docs/SA1_NATURAL_JOB_ADAPTERS_2026-10-11.md)。FF6の自然4入力は共通runtimeの隔離比較で受渡し費用を回収。RTS・展開code・DBR/pointer変換を狭い受入契約と負例付きで追加。ロマサガ1は236回の実HDMA表生成をモデル照合し、現在のcoreに足りないscatter/DP/pointer/異幅helper/公開条件を記録した。156 unit tests、6実行拒否、旧6profileと完成Gradius版保持、旧自然6入力と新leaf8入力の回帰を確認。
 

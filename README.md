@@ -9,7 +9,11 @@ SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な�
 - **過去の説明と経緯:** [保存履歴](docs/history/README.md)
 - **研究の独立性と既存資料の扱い:** [方針](docs/INDEPENDENCE_AND_SCOPE.md)
 
-## 最新の成果: 自然なFF6/ロマサガ1の仕事量とadapter
+## 最新の成果: ロマサガ1のscatter jobを共通workerへ
+
+[適用契約・実測・限界](docs/SA1_SCATTER_JOB_ADAPTER_2026-10-11.md)。自然4入力のHDMA表生成を再現し、転送・待機込み20,370対21,774 clocks、約6.45%短縮。bank7F・byte/scatter転送・内部helperの幅・pointer結果変換を追加。190 tests、境界/故障/証拠欠落の負例、旧成果回帰を通過。live HDMA同期と原ゲームのmapper/save移設は未実装です。
+
+## 前段: 自然なFF6/ロマサガ1の仕事量とadapter
 
 [結果・費用・安全な適用条件](docs/SA1_NATURAL_JOB_ADAPTERS_2026-10-11.md)。FF6の自然なpalette計算4入力を共通workerで再現し、受渡し込みで元CPUより約43–46%短い条件を確認。展開WRAM code・RTS・DBR・pointer変換を追加しました。ゲームROMへのlive組込みやFPS改善は未測定です。ロマサガ1は236回のHDMA表生成を監査し、scatterと走査線consumerに必要なadapterを整理。SA-1での速度はまだ測っていません。
 
