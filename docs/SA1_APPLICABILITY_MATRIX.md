@@ -44,3 +44,7 @@ ROM内の場所、entryのD/DBR/M/X、bufferの所有範囲、mapper alias、公
 - [FF6の全palette/NMI公開](SA1_FF6_PUBLICATION_CONTRACT_2026-10-11.md)
 
 日付付き文書は各段階の履歴。現在地はこの表と最新報告を優先し、昔の「未実装」をその後の成果へ上書き解釈しない。
+
+## HiROM配置の追加設計検証
+
+[MMC設定後のROM view保持](SA1_HIROM_LAYOUT_FEASIBILITY_2026-10-11.md)は記号比較で成立した。4MiBのlow-bank用配置と元3MiBのlinear配置を8MiB内に置く方式。ただし40–7Dの元ROM aliasは標準SA1 mappingと衝突し、reset/bootstrap・header検出・save・open-bus等は未対応。実ROM生成や起動確認をした成果ではない。

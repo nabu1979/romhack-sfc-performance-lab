@@ -1,0 +1,41 @@
+{
+  "files": {
+    "ROADMAP.md": {
+      "bytes": 13141,
+      "sha256": "4203f99cfb10977ffd51d91ae9ec7d918d890344f1e5b41c7b9f72067521f6a9"
+    },
+    "docs/REPOSITORY_GUIDE.md": {
+      "bytes": 16986,
+      "sha256": "9441c1243a527b2468c4c8bc645f8e6a886e166525968a973ceb2e80ac594278"
+    },
+    "docs/SA1_APPLICABILITY_MATRIX.md": {
+      "bytes": 4480,
+      "sha256": "a2d4986861c8bc251f82d78e20b8fcc78283ef8ba11068ab8f3975e51965f4f5"
+    },
+    "docs/SA1_HIROM_LAYOUT_FEASIBILITY_2026-10-11.md": {
+      "bytes": 13258,
+      "sha256": "0802135447afb946c1daf5ad860ccf85ac0371fe3ab99e8fddf7251106620a8b"
+    },
+    "experiments/sa1-profile-runtime/tools/check_hirom_layout.py": {
+      "bytes": 4151,
+      "sha256": "d610eb8b7c4f62154d6bc43ca1ad5fda1147f73ff45051eff83225f961030477"
+    },
+    "results/2026-10-11/sa1-hirom-layout/provenance.json": {
+      "bytes": 392,
+      "sha256": "c1b25260872c0eb6ba4b9064c731369820ac8e74c983f83bdc18ee41038c8702"
+    },
+    "results/2026-10-11/sa1-hirom-layout/check_result.json": {
+      "bytes": 686,
+      "sha256": "8499e9e32f77f49f30c05e1bd313af6c92de07be2f6d43d52b089b8c02cc2643"
+    },
+    "results/2026-10-11/sa1-hirom-layout/resource.json": {
+      "bytes": 561,
+      "sha256": "e3724a896e1471cda2b4fe459e3f68f32f42c8e8e6a2bbb818eeb1558dd63c7e"
+    },
+    "results/2026-10-11/sa1-hirom-layout/README.md": {
+      "bytes": 870,
+      "sha256": "5d818b92027625c1c612cb38d07a0387e213adeaa018f3df3a96179cef417e3e"
+    }
+  },
+  "baseline_commit": "564450d14e784bc4d3d266fbf58545143dcf9dac"
+}

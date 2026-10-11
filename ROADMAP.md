@@ -105,3 +105,7 @@ Gradius III日本版の固定した泡場面では、busyによる更新拒否�
 
 一つのbounded processは1 core、nice +10、90秒、2GiB、GUI/runtime networkなし。上限拡大は行わない。商用ROM・state・raw値・録画・実行binaryはrepoへ保存しない。GPLと固定版の出典を維持する。
 
+
+## HiROM mapperを進める前の受入条件
+
+[配置の記号検査](docs/SA1_HIROM_LAYOUT_FEASIBILITY_2026-10-11.md)では、low/highの主要ROM viewを別physical領域で保持する方式が成立した。次の実装へ進むには、未保持40–7Dアクセスの実証的な扱い、reset前後のMMC切替、patch例外のalias伝播、通常.sfcのheader/board検出、8KiB save保護を別々に閉じる。今回の数式結果を理由にlive build guardを緩めない。

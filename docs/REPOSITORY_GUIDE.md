@@ -108,3 +108,7 @@ raw traceには値が含まれるためrepoへ入れない。観測した二つ�
 
 原ROM・入力値・state・raw trace・生成ROM・バイナリは含めない。観測on/off/on、失敗を検出するnegative control、実行上限、sample固有の所有権と時計差を明記する。現在の有限な完了範囲と残余は[ROADMAP](../ROADMAP.md)に整理した。当時は他タイトルの追加計画がなかった。現在は2026-10-11の明示依頼に基づく4タイトル段階を上記に記録している。
 
+
+## HiROM設計の有限検査
+
+[配置の記号検証](SA1_HIROM_LAYOUT_FEASIBILITY_2026-10-11.md)は、原本を読まず全8,388,608対象addressのsource-offset identityを比較する。MMC設定後のROM read関係に限定し、whole-game admissionは解除しない。コピーされた0x40FFC0 headerのExHiROM自動判定hazardも別gateとして記録。

@@ -1,0 +1,9 @@
+{
+  "baseline_main": "564450d14e784bc4d3d266fbf58545143dcf9dac",
+  "bsnes_upstream_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "checker_sha256": "d610eb8b7c4f62154d6bc43ca1ad5fda1147f73ff45051eff83225f961030477",
+  "input": "unique symbolic source-offset integers; no game ROM input",
+  "emulator_run": false,
+  "rom_image_created": false,
+  "whole_game_mapping_admitted": false
+}
