@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${WORK}/private/profile-probe",
+    "${WORK}/private/reproduction-final/fixture-contra-spirits-jp-0.sfc",
+    "${WORK}/source/sa1-2m.bml",
+    "sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${WORK}/private/reproduction-final/fixture-contra-spirits-jp-0",
+    "${WORK}/private/reproduction-final/contra-spirits-jp.inputs.txt",
+    "fixture",
+    "208200",
+    "208273",
+    "1",
+    "${WORK}/private/reproduction-final/capture-contra-spirits-jp.case0"
+  ],
+  "environment": {},
+  "executable_sha256": "617bd349db04ea0298b54c94f8b2a19b0b5243e365d113172a94623003cbee24",
+  "wall_seconds": 0.6174532889999682,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152308,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "3e30878f8c7fedb30e8d422fca6215c1a25d021769c1a72e9f2898a2929a2bca"
+}

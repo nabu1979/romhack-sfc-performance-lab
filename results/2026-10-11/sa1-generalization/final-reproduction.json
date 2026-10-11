@@ -1,0 +1,60 @@
+{
+  "six_cases_passed": true,
+  "gradius_golden_preserved": true,
+  "final_capture_vs_off_checks": [
+    {
+      "title": "akumajou-dracula-jp",
+      "kind": "wram",
+      "sha256": "18235e02c7dee471aab58e5665f9608e27e7e9b4f6f566bf4d22f55a299b8a5b",
+      "final_frontend_on_equals_capture_v02_off": true
+    },
+    {
+      "title": "akumajou-dracula-jp",
+      "kind": "ppm",
+      "sha256": "ad7ce280645a904ef8d019087a0e82e0b1200e22f731afb72ed8a3e8c3f9aad2",
+      "final_frontend_on_equals_capture_v02_off": true
+    },
+    {
+      "title": "akumajou-dracula-jp",
+      "kind": "state",
+      "sha256": "9aafb6a5f7ab5922578530068f26f7cc911e0211714f49e8303f157bb526c4f1",
+      "final_frontend_on_equals_capture_v02_off": true
+    },
+    {
+      "title": "contra-spirits-jp",
+      "kind": "wram",
+      "sha256": "ccd11a8e038b8850c8f5fd184ad28a932e3eb7b536b97eee86b84750edcfdeb3",
+      "final_frontend_on_equals_capture_v02_off": true
+    },
+    {
+      "title": "contra-spirits-jp",
+      "kind": "ppm",
+      "sha256": "e6014e27b256dc942b9e5992f17bcd2cad4aa5fc43e3d0941ac17724bf8f4bda",
+      "final_frontend_on_equals_capture_v02_off": true
+    },
+    {
+      "title": "contra-spirits-jp",
+      "kind": "state",
+      "sha256": "06c7d6c712633e113b9fd73b2ae23d4c4117fa2694c37b2ae494a6068c9ec2fd",
+      "final_frontend_on_equals_capture_v02_off": true
+    },
+    {
+      "title": "chou-makaimura-jp",
+      "kind": "wram",
+      "sha256": "89c7baeb506003776ddc29b6ecab4f6a3bb0069758ca22999e03e862c90140ca",
+      "final_frontend_on_equals_capture_v02_off": true
+    },
+    {
+      "title": "chou-makaimura-jp",
+      "kind": "ppm",
+      "sha256": "28bd879b238d04b9c434eec86ca2e5f6453827b4c25b0c02d12f4d7542ab712c",
+      "final_frontend_on_equals_capture_v02_off": true
+    },
+    {
+      "title": "chou-makaimura-jp",
+      "kind": "state",
+      "sha256": "5475019d90c2961cbb6c1cb1110ab321316b43da5e59e41c9c7e3c68ba388883",
+      "final_frontend_on_equals_capture_v02_off": true
+    }
+  ]
+}

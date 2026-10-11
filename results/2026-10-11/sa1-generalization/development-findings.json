@@ -1,0 +1,31 @@
+{
+  "retained_findings": [
+    {
+      "finding": "360-frame Chou capture had no calls",
+      "resolution": "boot/decompression had not reached kernel; 900-frame final capture yields two real calls; no game-state pokes"
+    },
+    {
+      "finding": "early oracle full-WRAM equality failed at reset scratch $01FD",
+      "resolution": "seeded full WRAM at first oracle instruction after reset, then compared all 128KiB successfully; selected output-only equality was not sufficient"
+    },
+    {
+      "finding": "one early capture resource hashed the executable after it had been rebuilt",
+      "resolution": "discarded from final evidence; bounded runner now hashes at launch; final captures used stable binary and repeat correctly"
+    },
+    {
+      "finding": "review found unsafe DBR, code/source bank crossings and opcode-changing relocation admission",
+      "resolution": "explicit mirrored DBR, source/destination bank limits, operand-only relocation and post-relocation structural re-audit with negative unit cases"
+    },
+    {
+      "finding": "position/stack-dependent operations and near return conventions were not covered",
+      "resolution": "PHK/PER/TSC/TSX/stack-relative/TCS/JSR/RTS and unsupported indirect/context forms rejected; root RTL only"
+    },
+    {
+      "finding": "first live inputs missed shared leaf BCC-taken edge and each fixture was first job",
+      "resolution": "4 separately labeled synthetic input tests and two 258-job sequential tests, including request wrap"
+    }
+  ],
+  "static_test_count": 37,
+  "static_test_log": ".....................................\n----------------------------------------------------------------------\nRan 37 tests in 0.030s\n\nOK\n",
+  "scope": "bounded research checkpoint, not arbitrary-code safety proof or full-game integration"
+}

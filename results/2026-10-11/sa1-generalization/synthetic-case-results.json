@@ -1,0 +1,309 @@
+{
+  "all_passed": true,
+  "vectors_e8_3a_ea_p": [
+    [
+      0,
+      0,
+      32768,
+      0
+    ],
+    [
+      0,
+      32768,
+      32768,
+      1
+    ],
+    [
+      32768,
+      1,
+      65535,
+      0
+    ],
+    [
+      65535,
+      65535,
+      65535,
+      197
+    ]
+  ],
+  "cases": [
+    {
+      "passed": true,
+      "checks": {
+        "oracle_entry_registers": true,
+        "oracle_full_wram_input": true,
+        "oracle_full_wram_output": true,
+        "oracle_exit_registers": true,
+        "interface_input_bytes": true,
+        "sa1_entry_axy_p": true,
+        "sa1_entry_d_dbr": true,
+        "interface_entry_context": true,
+        "interface_output_bytes": true,
+        "interface_exit_context": true,
+        "sa1_exit_context": true,
+        "all_three_stack_deltas": true,
+        "executed_relative_instruction_trace": true,
+        "no_uncontracted_wram_mutation": true,
+        "sa1_iram_input_bytes": true,
+        "no_uncontracted_sa1_iram_mutation": true,
+        "sa1_bwram_input_bytes": true,
+        "no_uncontracted_sa1_bwram_mutation": true
+      },
+      "output_bytes_checked": 6,
+      "output_sha256": "ee49891bd5c553846d9bcb762f2766f5213074357fd66d63d48db3cefbce6eae",
+      "capture_input_sha256": "b919c6b4579ccaa11aad83566252f32a3526e84cb244bf2d1f80b7b59d44174c",
+      "capture_output_sha256": "a642da4ea684e3f16973c7e11051ce309421d9e88390ae7b9f61a3a9d4f42514",
+      "oracle_wram_sha256": "a642da4ea684e3f16973c7e11051ce309421d9e88390ae7b9f61a3a9d4f42514",
+      "fixture_wram_sha256": "8a8f47892758a3573b10eec262a2c00b9a24614e2b53f4aea1b174662303ea9e",
+      "stack_scratch_window_bytes": 32,
+      "source_kernel_instructions": 23,
+      "cycles": {
+        "live_scpu_kernel_master": 782,
+        "isolated_scpu_kernel_master": 782,
+        "sa1_kernel_clock_counter": 190,
+        "scpu_interface_including_transfer_wait_master": 1848
+      },
+      "sa1_mutation_census": {
+        "iram": {
+          "changed_bytes": 8,
+          "unexpected_offsets": []
+        },
+        "bwram": {
+          "changed_bytes": 0,
+          "unexpected_offsets": []
+        }
+      },
+      "uncontracted_wram_offsets": [],
+      "case": 0,
+      "input_kind": "explicitly synthetic, not a captured live game job",
+      "branch_offsets": [
+        0,
+        2,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13,
+        15,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        37,
+        39,
+        41,
+        44,
+        46
+      ]
+    },
+    {
+      "passed": true,
+      "checks": {
+        "oracle_entry_registers": true,
+        "oracle_full_wram_input": true,
+        "oracle_full_wram_output": true,
+        "oracle_exit_registers": true,
+        "interface_input_bytes": true,
+        "sa1_entry_axy_p": true,
+        "sa1_entry_d_dbr": true,
+        "interface_entry_context": true,
+        "interface_output_bytes": true,
+        "interface_exit_context": true,
+        "sa1_exit_context": true,
+        "all_three_stack_deltas": true,
+        "executed_relative_instruction_trace": true,
+        "no_uncontracted_wram_mutation": true,
+        "sa1_iram_input_bytes": true,
+        "no_uncontracted_sa1_iram_mutation": true,
+        "sa1_bwram_input_bytes": true,
+        "no_uncontracted_sa1_bwram_mutation": true
+      },
+      "output_bytes_checked": 6,
+      "output_sha256": "ec64248dbf1401f793897b74db864d4b572d4a8b54187ea8aa843fb672a2f032",
+      "capture_input_sha256": "5e1d0f4ed46d666e45b0ec8d2c5f3cbd4efcc00536187528304447bef28a287d",
+      "capture_output_sha256": "f6b29afbf7ef2ebb290c5b635bcdc637c1327d7f7e9d422f53113562cbe61f82",
+      "oracle_wram_sha256": "f6b29afbf7ef2ebb290c5b635bcdc637c1327d7f7e9d422f53113562cbe61f82",
+      "fixture_wram_sha256": "1390ac7c0c836a71f38098ff0f8c871a866cf95e9c9da3857a14701102a583ad",
+      "stack_scratch_window_bytes": 32,
+      "source_kernel_instructions": 17,
+      "cycles": {
+        "live_scpu_kernel_master": 612,
+        "isolated_scpu_kernel_master": 612,
+        "sa1_kernel_clock_counter": 148,
+        "scpu_interface_including_transfer_wait_master": 1796
+      },
+      "sa1_mutation_census": {
+        "iram": {
+          "changed_bytes": 6,
+          "unexpected_offsets": []
+        },
+        "bwram": {
+          "changed_bytes": 0,
+          "unexpected_offsets": []
+        }
+      },
+      "uncontracted_wram_offsets": [],
+      "case": 1,
+      "input_kind": "explicitly synthetic, not a captured live game job",
+      "branch_offsets": [
+        0,
+        2,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13,
+        15,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        46
+      ]
+    },
+    {
+      "passed": true,
+      "checks": {
+        "oracle_entry_registers": true,
+        "oracle_full_wram_input": true,
+        "oracle_full_wram_output": true,
+        "oracle_exit_registers": true,
+        "interface_input_bytes": true,
+        "sa1_entry_axy_p": true,
+        "sa1_entry_d_dbr": true,
+        "interface_entry_context": true,
+        "interface_output_bytes": true,
+        "interface_exit_context": true,
+        "sa1_exit_context": true,
+        "all_three_stack_deltas": true,
+        "executed_relative_instruction_trace": true,
+        "no_uncontracted_wram_mutation": true,
+        "sa1_iram_input_bytes": true,
+        "no_uncontracted_sa1_iram_mutation": true,
+        "sa1_bwram_input_bytes": true,
+        "no_uncontracted_sa1_bwram_mutation": true
+      },
+      "output_bytes_checked": 6,
+      "output_sha256": "c55e24d241d550fcf92f429e45d44282ef3e0e9191577c60459a316ed8ea1306",
+      "capture_input_sha256": "910223dbb0e7077948f170ab63d527056056b952d2e668b986f24cddbdcc9c0b",
+      "capture_output_sha256": "1523f1959e9c6d0b400b3498d763cf4137e3719768eafc13a9021adb2b337bed",
+      "oracle_wram_sha256": "1523f1959e9c6d0b400b3498d763cf4137e3719768eafc13a9021adb2b337bed",
+      "fixture_wram_sha256": "9ae239ca45ba02401087e1fe1b1215940cb2fa13af1b47f2670f2c4dd542e067",
+      "stack_scratch_window_bytes": 32,
+      "source_kernel_instructions": 15,
+      "cycles": {
+        "live_scpu_kernel_master": 554,
+        "isolated_scpu_kernel_master": 554,
+        "sa1_kernel_clock_counter": 134,
+        "scpu_interface_including_transfer_wait_master": 1796
+      },
+      "sa1_mutation_census": {
+        "iram": {
+          "changed_bytes": 5,
+          "unexpected_offsets": []
+        },
+        "bwram": {
+          "changed_bytes": 0,
+          "unexpected_offsets": []
+        }
+      },
+      "uncontracted_wram_offsets": [],
+      "case": 2,
+      "input_kind": "explicitly synthetic, not a captured live game job",
+      "branch_offsets": [
+        0,
+        2,
+        5,
+        6,
+        7,
+        9,
+        15,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        46
+      ]
+    },
+    {
+      "passed": true,
+      "checks": {
+        "oracle_entry_registers": true,
+        "oracle_full_wram_input": true,
+        "oracle_full_wram_output": true,
+        "oracle_exit_registers": true,
+        "interface_input_bytes": true,
+        "sa1_entry_axy_p": true,
+        "sa1_entry_d_dbr": true,
+        "interface_entry_context": true,
+        "interface_output_bytes": true,
+        "interface_exit_context": true,
+        "sa1_exit_context": true,
+        "all_three_stack_deltas": true,
+        "executed_relative_instruction_trace": true,
+        "no_uncontracted_wram_mutation": true,
+        "sa1_iram_input_bytes": true,
+        "no_uncontracted_sa1_iram_mutation": true,
+        "sa1_bwram_input_bytes": true,
+        "no_uncontracted_sa1_bwram_mutation": true
+      },
+      "output_bytes_checked": 6,
+      "output_sha256": "aa896389eb77b0a86f68d3ef0e3f833747c80a852784b3865a08e3f278d8cd33",
+      "capture_input_sha256": "c1f132c4d32c37d91c4d82cdfd979ccdded26b850df8cbf1f4fa1ee091bc6135",
+      "capture_output_sha256": "fbd5019ec65c9136a3e4259eea8c8757c607eaacde866eb8ac9b9e49bd2e72b1",
+      "oracle_wram_sha256": "fbd5019ec65c9136a3e4259eea8c8757c607eaacde866eb8ac9b9e49bd2e72b1",
+      "fixture_wram_sha256": "8161e8c9152a75ea934b692987fe84bc4fc4d3437824e9f38a0a61fea321c706",
+      "stack_scratch_window_bytes": 32,
+      "source_kernel_instructions": 15,
+      "cycles": {
+        "live_scpu_kernel_master": 554,
+        "isolated_scpu_kernel_master": 554,
+        "sa1_kernel_clock_counter": 134,
+        "scpu_interface_including_transfer_wait_master": 1796
+      },
+      "sa1_mutation_census": {
+        "iram": {
+          "changed_bytes": 5,
+          "unexpected_offsets": []
+        },
+        "bwram": {
+          "changed_bytes": 0,
+          "unexpected_offsets": []
+        }
+      },
+      "uncontracted_wram_offsets": [],
+      "case": 3,
+      "input_kind": "explicitly synthetic, not a captured live game job",
+      "branch_offsets": [
+        0,
+        2,
+        5,
+        6,
+        7,
+        9,
+        15,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        46
+      ]
+    }
+  ]
+}

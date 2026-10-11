@@ -1,0 +1,183 @@
+{
+  "upstream_repository": "https://github.com/bsnes-emu/bsnes",
+  "upstream_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "core_objects": [
+    {
+      "index": 0,
+      "role": "original-core",
+      "sha256": "b5e40563f1407525ad55997725fbef97e37a33eb8999d98b780175b1e5ed432a"
+    },
+    {
+      "index": 1,
+      "role": "original-core",
+      "sha256": "2b9121b67a46569cf7b6ca3ea4c854d236bde97bb756ed798c3ad80197c1b6ff"
+    },
+    {
+      "index": 2,
+      "role": "original-core",
+      "sha256": "84e3f9e63d31ec3d91fa3bea499b6354550857a792233529c9a7be576857be7f"
+    },
+    {
+      "index": 3,
+      "role": "original-core",
+      "sha256": "ca8edb4ac41e103b2b6582bb821039f718df81fd2c51482cf9f6fec2c4b60bd3"
+    },
+    {
+      "index": 4,
+      "role": "original-core",
+      "sha256": "64ef68df6c0baf56a96349a936e65f5ff6dff36240ff90883b1f032b1ac8ea4a"
+    },
+    {
+      "index": 5,
+      "role": "original-core",
+      "sha256": "bca719c9139532d1d4cda24defbddd1b9887f6c7d3c1fd71b63abed8e118c558"
+    },
+    {
+      "index": 6,
+      "role": "original-core",
+      "sha256": "8fd730f873ef388e890f16d9d46fc0b0dc04be57c2ed8acba5ace737098f123e"
+    },
+    {
+      "index": 7,
+      "role": "original-core",
+      "sha256": "11fea8686ba4af224b263a84289b0c79f98ca7edc8cda106a088d29e2ef5a4a4"
+    },
+    {
+      "index": 8,
+      "role": "original-core",
+      "sha256": "665e388a534e2570a2b24303715e81a1ef13aba801cd4aebf53181b0b7b54fca"
+    },
+    {
+      "index": 9,
+      "role": "original-core",
+      "sha256": "796198f88b7f29634344ec18ab387394de3661c8a1788910dc11d689702d2ab2"
+    },
+    {
+      "index": 10,
+      "role": "original-core",
+      "sha256": "d3ee62bd5e878de5cc6641c7c5d6b11ea913e9d76e48fe847949c3e63b64c33d"
+    },
+    {
+      "index": 11,
+      "role": "original-core",
+      "sha256": "962fdaea960cc3c343c4a414488e511d3299496c70f95fe9989e8dcaea9ffb54"
+    },
+    {
+      "index": 12,
+      "role": "original-core",
+      "sha256": "59fb7090ae3d984bbd4bbfb2e8cdae1d812acef2ed19d1d96482da9eb82539d0"
+    },
+    {
+      "index": 13,
+      "role": "original-core",
+      "sha256": "4bc05f793f28d9e55e095250c1d0cc36aa06f75885f646b6ac41c0a2047e29c5"
+    },
+    {
+      "index": 14,
+      "role": "original-core",
+      "sha256": "9c16f6049ddd9b0bf3e22f23d363133ee0b0c6a6f60ab54ef81885c64746d8f3"
+    },
+    {
+      "index": 15,
+      "role": "original-core",
+      "sha256": "76a252e8774c44284ec8922c6bf12878de4c208b791aad028a2cc3754c5bcac8"
+    },
+    {
+      "index": 16,
+      "role": "original-core",
+      "sha256": "044f298e5569c3961a84f983026d9f702d1c118c4c0773d74eaf95efd9633b66"
+    },
+    {
+      "index": 17,
+      "role": "original-core",
+      "sha256": "3b6f756f9f95c9c4ba7c0d3fe443ea977c30c293dfdd6b9a8fb9ed3b2da0ba4c"
+    },
+    {
+      "index": 18,
+      "role": "original-core",
+      "sha256": "c6502c75ec46baed8c46708cfba6a09b03fad996592a9f32912e65fa5f4a0f02"
+    },
+    {
+      "index": 19,
+      "role": "original-core",
+      "sha256": "38ba1b8032ce8b526a8570263987d28d9903c6a52be2fc6f274fa4a3b0da2b19"
+    },
+    {
+      "index": 20,
+      "role": "original-core",
+      "sha256": "00fbe3a06f2633bf5a4e8bf6da4be628789adc4c598a05318bf1669ba57c1622"
+    },
+    {
+      "index": 21,
+      "role": "original-core",
+      "sha256": "cd759aca7eca3c749d484e4b134407e416a9da615a6552f18b1662255927f591"
+    },
+    {
+      "index": 22,
+      "role": "boundary-passive-cpu",
+      "sha256": "a78b2d6d7d16ae91a6827bd59395c135e248c803f332d409d80c862fcdbd8ed0"
+    },
+    {
+      "index": 23,
+      "role": "original-core",
+      "sha256": "4bfb924516541ad5571160e76900a923da09f79d0e063ce5110ac7f8e4b8f5e8"
+    },
+    {
+      "index": 24,
+      "role": "original-core",
+      "sha256": "b4af3f653c3e52b218ab9124fa9d015784d373e8630bafd35c283aab517705e0"
+    },
+    {
+      "index": 25,
+      "role": "original-core",
+      "sha256": "8bb18066fb9835a359ca1037fe1be3f7b2e717a0a5baea7310ac1a9081bcb74a"
+    },
+    {
+      "index": 26,
+      "role": "original-core",
+      "sha256": "b5379428d3c3498e7b506fe4beab8e2b314bdbfa4bbfc7e8136efc07a54bc7df"
+    },
+    {
+      "index": 27,
+      "role": "original-core",
+      "sha256": "b1b063b95ab3b38497b7d03a35be9ba3c22624b0c29d88ded1b2f0e110b95608"
+    },
+    {
+      "index": 28,
+      "role": "kernel-passive-coprocessor",
+      "sha256": "38a01da20bedb75d1470a7ae7a154c278f85b17c6740a5dd40467bd947e7f3b2"
+    },
+    {
+      "index": 29,
+      "role": "original-core",
+      "sha256": "bc2d2202744bd15ee9c030c985ae8478349a77be0c69dfd78db723b07f5de0d9"
+    },
+    {
+      "index": 30,
+      "role": "original-core",
+      "sha256": "e45b45d3be866e9d9f7a7e45174594b027cd85846920eeedbdc51f0fbb38a566"
+    },
+    {
+      "index": 31,
+      "role": "original-core",
+      "sha256": "45bf3aa1de4c0caf5282b3f39116abf23a3c33a3aa80577a3a33cbefb814236a"
+    },
+    {
+      "index": 32,
+      "role": "original-core",
+      "sha256": "5311eff4f42d11e7018914a3791efacc932321ee2956925e4bcc03e93d7cbd81"
+    }
+  ],
+  "old_source_record_sha256": "fa768fa097109a987e7d7b3d977a04cad81e8ad04a75709fb6d8eea7642ed603",
+  "common_core_sha256": "3a940840dd73d7b58496ce865eb33a885555caa907596acd057118796de48501",
+  "final_frontend_sha256": "da976ee5625a3be7e5ef55cb8c4a260469c00d338df961d070eed116ae791167",
+  "capture_v02_frontend_sha256": "6939f3ab608341984b4722fdb9dbf5a688e9d4387974c8aadc43af008d5ee577",
+  "capture_v02_binary_sha256": "5f9fb5082d554505b967cb2e4c95a075e09ff61f5c0a662ffc46051b261e46b2",
+  "final_frontend_binary_sha256": "617bd349db04ea0298b54c94f8b2a19b0b5243e365d113172a94623003cbee24",
+  "scope": "same approved core objects as Gradius v0.1; new authored frontend and profile emitter; no new third-party executable/source run",
+  "frontend_changes_from_capture_v02": [
+    "oracle restores captured WRAM again after reset before first kernel instruction; otherwise reset writes one stack byte at $01FD",
+    "non-capture fixture halts only after maxCases, permitting repeated ROM calls; capture callback remains unchanged"
+  ],
+  "final_source_fixture_identity": "all six final source-generated fixture ROMs byte-equal to executed artifacts; old Gradius v0.1 also byte-equal"
+}

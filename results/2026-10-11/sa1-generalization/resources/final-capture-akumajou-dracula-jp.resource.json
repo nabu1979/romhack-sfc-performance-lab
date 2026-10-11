@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${WORK}/private/profile-probe",
+    "${WORK}/private/roms/akumajou-dracula-jp.sfc",
+    "${WORK}/source/lorom-1m.bml",
+    "sfc-sa1-rom-20261011/private/ipl.rom",
+    "360",
+    "${WORK}/private/reproduction-final/capture-akumajou-dracula-jp",
+    "${WORK}/private/reproduction-final/akumajou-dracula-jp.inputs.txt",
+    "capture",
+    "8189",
+    "81b7",
+    "2",
+    "-"
+  ],
+  "environment": {},
+  "executable_sha256": "617bd349db04ea0298b54c94f8b2a19b0b5243e365d113172a94623003cbee24",
+  "wall_seconds": 12.500207935998333,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149648,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "9690bb1d4a423966a7453b49e4786db34c465f9f874b55532c64490f2a9f6f65"
+}

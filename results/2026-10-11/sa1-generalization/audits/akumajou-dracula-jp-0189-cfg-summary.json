@@ -1,0 +1,26 @@
+{
+  "title": "akumajou-dracula-jp",
+  "source_sha256": "3cb1bb56e18ccea0edf6fbe3b52868272ab47bae3665506a5c055808d282225b",
+  "source_start": "0x189",
+  "source_end_exclusive": "0x1b8",
+  "byte_count": 47,
+  "block_sha256": "801da479c7346d9007eb7ad38bb365b0af852ef49df2a8d1ef416b54cbdd5ee4",
+  "instruction_sites": 23,
+  "cfg_context_states": 23,
+  "covered_bytes": 47,
+  "all_block_bytes_covered_once": true,
+  "external_calls": false,
+  "max_jsr_depth": 0,
+  "calls": [],
+  "returns": [
+    {
+      "source": "0x1b7",
+      "kind": "rtl",
+      "m8": false,
+      "x8": false
+    }
+  ],
+  "errors": [],
+  "scope": "Structural width/control-flow audit only. No emulator execution, value-dependent effective-address proof, or all-game semantic proof.",
+  "full_private_census_sha256": "259d959188d01083832056e53f86c3f8942b667a2cd9bb62a17f51785b46533c"
+}

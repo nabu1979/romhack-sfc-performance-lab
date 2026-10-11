@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "chou-makaimura-jp-oam-init",
+  "purpose": "isolated cross-title shared runtime experiment; no whole-game patch",
+  "source": {
+    "sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+    "bytes": 1048576,
+    "mapper": "lorom",
+    "mapmode": 32,
+    "cartridge_type": 0,
+    "header_revision": 0
+  },
+  "kernel": {
+    "file_offset": 34195,
+    "source_pc": 99731,
+    "bytes": 40,
+    "entry_mx": [
+      true,
+      true
+    ],
+    "return_opcode": 107,
+    "allow_context_opcodes": [],
+    "require_full_byte_coverage": true,
+    "expected_instruction_sites": 17,
+    "relocate_internal_control": true,
+    "data_relocations": [
+      {
+        "offset": 26,
+        "width": 1,
+        "expected": 126,
+        "replacement": 64,
+        "reason": "explicit long WRAM output to BW-RAM"
+      }
+    ]
+  },
+  "abi": {
+    "entry_d": 0,
+    "entry_dbr": 0,
+    "entry_e": false,
+    "worker_d": 0,
+    "worker_dbr": 0,
+    "pass_registers": "a-x-y-p",
+    "capture_exit": "dynamic",
+    "exit_mx": [
+      true,
+      true
+    ],
+    "output_d_matches_entry": true,
+    "exit_d": 0,
+    "output_dbr_matches_entry": true
+  },
+  "transfers": {
+    "inputs": [],
+    "outputs": [
+      {
+        "region": "iram",
+        "wram_offset": 66,
+        "device_offset": 66,
+        "bytes": 4,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 836,
+        "device_offset": 836,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 884,
+        "device_offset": 884,
+        "bytes": 4,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 889,
+        "device_offset": 889,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "bwram",
+        "wram_offset": 62208,
+        "device_offset": 62208,
+        "bytes": 32,
+        "method": "cpu16"
+      }
+    ]
+  },
+  "layout": {
+    "output_bytes": 2097152,
+    "boot_file_offset": 1048576,
+    "interface_file_offset": 1049088,
+    "image_file_offset": 1052672,
+    "kernel_iram": 1024,
+    "worker_iram": 1792,
+    "image_bytes": 1024,
+    "sa1_stack_top": 495,
+    "mailbox_iram": 512
+  },
+  "live_boot": {
+    "initial_scpu_stack": 7679
+  },
+  "status": "fixture-only; live hook rejected until interrupt-publication and full-ROM layout proven",
+  "integration_status": "isolated-kernel-only",
+  "ownership_review": {
+    "status": "manual-static-and-execution-contract",
+    "mmio_in_kernel_allowed": false,
+    "stack_scratch_bound_bytes": 32,
+    "title_specific_interrupt_safety": "not established; no live hook admitted",
+    "data_access_proof": "fixed absolute/direct writes; X is initialized to 0x1e and decremented by two to enumerate 32-byte output"
+  },
+  "rom_id": "chou-makaimura-jp",
+  "capture_recipe": {
+    "frames": 900,
+    "cases": 2,
+    "start_frames": [
+      240,
+      300,
+      600
+    ]
+  }
+}

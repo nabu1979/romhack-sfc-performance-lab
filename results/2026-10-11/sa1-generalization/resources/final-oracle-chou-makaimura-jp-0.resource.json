@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${WORK}/private/profile-probe",
+    "${WORK}/private/roms/chou-makaimura-jp.sfc",
+    "${WORK}/source/lorom-1m.bml",
+    "sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${WORK}/private/reproduction-final/oracle-chou-makaimura-jp-0",
+    "${WORK}/private/reproduction-final/chou-makaimura-jp.inputs.txt",
+    "oracle",
+    "18593",
+    "185ba",
+    "1",
+    "${WORK}/private/reproduction-final/capture-chou-makaimura-jp.case0"
+  ],
+  "environment": {},
+  "executable_sha256": "617bd349db04ea0298b54c94f8b2a19b0b5243e365d113172a94623003cbee24",
+  "wall_seconds": 0.46674980901298113,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149844,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "5dd44f27db185207e632c9666b3bafba3f72fbb2d5ce5b54b51506a1379de83c"
+}

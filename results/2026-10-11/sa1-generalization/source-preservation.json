@@ -1,0 +1,26 @@
+{
+  "originals": [
+    {
+      "title": "gradius3-jp",
+      "source_sha256_after": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+      "unchanged": true
+    },
+    {
+      "title": "contra-spirits-jp",
+      "source_sha256_after": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+      "unchanged": true
+    },
+    {
+      "title": "akumajou-dracula-jp",
+      "source_sha256_after": "3cb1bb56e18ccea0edf6fbe3b52868272ab47bae3665506a5c055808d282225b",
+      "unchanged": true
+    },
+    {
+      "title": "chou-makaimura-jp",
+      "source_sha256_after": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+      "unchanged": true
+    }
+  ],
+  "gradius_v01_unchanged": true,
+  "final_generators_reproduce_all_executed_fixtures": true
+}

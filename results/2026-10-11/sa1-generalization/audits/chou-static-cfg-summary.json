@@ -1,0 +1,30 @@
+{
+  "culling": {
+    "entry": "0184c3",
+    "exclusive_end": "018593",
+    "instruction_sites": 90,
+    "width_states": 90,
+    "covered_bytes": 208,
+    "span_bytes": 208,
+    "uncovered": []
+  },
+  "oam_initialize": {
+    "entry": "018593",
+    "exclusive_end": "0185bb",
+    "instruction_sites": 17,
+    "width_states": 17,
+    "covered_bytes": 40,
+    "span_bytes": 40,
+    "uncovered": []
+  },
+  "oam_build": {
+    "entry": "0185bb",
+    "exclusive_end": "0187db",
+    "instruction_sites": 258,
+    "width_states": 258,
+    "covered_bytes": 544,
+    "span_bytes": 544,
+    "uncovered": []
+  },
+  "full_private_census_sha256": "3027655487eb8a9ce8772bcb4f352a66f77095744485ed64fa4a878da9a1acc2"
+}

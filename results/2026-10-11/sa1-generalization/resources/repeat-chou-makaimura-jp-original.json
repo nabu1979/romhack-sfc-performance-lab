@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${WORK}/private/profile-probe",
+    "${WORK}/private/repeat-chou-makaimura-jp-original.sfc",
+    "${WORK}/source/sa1-2m.bml",
+    "${RESEARCH_PARENT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "8",
+    "${WORK}/private/repeat-chou-makaimura-jp-original",
+    "${WORK}/source/capture-inputs.txt",
+    "fixture",
+    "18593",
+    "185ba",
+    "258",
+    "${WORK}/private/capture-chou-makaimura-jp.case0"
+  ],
+  "environment": {},
+  "executable_sha256": "617bd349db04ea0298b54c94f8b2a19b0b5243e365d113172a94623003cbee24",
+  "wall_seconds": 0.8675327539967839,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152088,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "33f7f057cec30bb41ebdfd5bacea86f658d1db49d70a0d633fa707325a736406"
+}

@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${WORK}/private/profile-probe",
+    "${WORK}/private/repeat-contra-spirits-jp-original.sfc",
+    "${WORK}/source/sa1-2m.bml",
+    "${RESEARCH_PARENT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "8",
+    "${WORK}/private/repeat-contra-spirits-jp-original",
+    "${WORK}/source/capture-inputs.txt",
+    "fixture",
+    "816c",
+    "819a",
+    "258",
+    "${WORK}/private/capture-contra-spirits-jp.case0"
+  ],
+  "environment": {},
+  "executable_sha256": "617bd349db04ea0298b54c94f8b2a19b0b5243e365d113172a94623003cbee24",
+  "wall_seconds": 0.867217299004551,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152084,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "a132691f0fd788b5bc9e77d0022d79b40df280279d34cdcc5b3de2bff527081a"
+}

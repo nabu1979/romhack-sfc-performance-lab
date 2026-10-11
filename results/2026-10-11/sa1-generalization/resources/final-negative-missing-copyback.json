@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${WORK}/private/profile-probe",
+    "${WORK}/private/reproduction-final/negative-missing-copyback.sfc",
+    "${WORK}/source/sa1-2m.bml",
+    "${RESEARCH_PARENT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${WORK}/private/reproduction-final/negative-missing-copyback",
+    "${WORK}/source/capture-inputs.txt",
+    "fixture",
+    "208200",
+    "208257",
+    "1",
+    "${WORK}/private/reproduction-final/capture-contra-spirits-jp.case0"
+  ],
+  "environment": {},
+  "executable_sha256": "617bd349db04ea0298b54c94f8b2a19b0b5243e365d113172a94623003cbee24",
+  "wall_seconds": 0.6170246599940583,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152248,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "d7d71d37f7766d571cacd759f3e218820ef599d64008fa2dab3ce4d7bad167dd"
+}

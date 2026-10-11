@@ -1,0 +1,116 @@
+{
+  "admission": {
+    "admitted": true,
+    "mapper": "lorom",
+    "existing_special_chip": false,
+    "uses_dma0": true,
+    "admission_does_not_prove_full_game_safety": true
+  },
+  "audit": {
+    "instruction_sites": 314,
+    "width_states": 314,
+    "covered_bytes": 678,
+    "kernel_bytes": 678,
+    "control": [
+      {
+        "offset": 48,
+        "operand_width": 3,
+        "target_offset": 303,
+        "opcode": 34
+      },
+      {
+        "offset": 34,
+        "operand_width": 3,
+        "target_offset": 311,
+        "opcode": 34
+      },
+      {
+        "offset": 54,
+        "operand_width": 3,
+        "target_offset": 311,
+        "opcode": 34
+      },
+      {
+        "offset": 40,
+        "operand_width": 3,
+        "target_offset": 303,
+        "opcode": 34
+      },
+      {
+        "offset": 343,
+        "operand_width": 3,
+        "target_offset": 399,
+        "opcode": 34
+      },
+      {
+        "offset": 387,
+        "operand_width": 3,
+        "target_offset": 399,
+        "opcode": 34
+      },
+      {
+        "offset": 355,
+        "operand_width": 3,
+        "target_offset": 399,
+        "opcode": 34
+      },
+      {
+        "offset": 367,
+        "operand_width": 3,
+        "target_offset": 399,
+        "opcode": 34
+      },
+      {
+        "offset": 528,
+        "operand_width": 2,
+        "target_offset": 663,
+        "opcode": 76
+      },
+      {
+        "offset": 536,
+        "operand_width": 2,
+        "target_offset": 663,
+        "opcode": 76
+      },
+      {
+        "offset": 671,
+        "operand_width": 2,
+        "target_offset": 455,
+        "opcode": 76
+      },
+      {
+        "offset": 675,
+        "operand_width": 2,
+        "target_offset": 430,
+        "opcode": 76
+      }
+    ],
+    "returns": [
+      [
+        113,
+        107
+      ],
+      [
+        444,
+        107
+      ],
+      [
+        302,
+        107
+      ]
+    ],
+    "reviewed_context_sites": [],
+    "scope": "restricted structural CFG; data/stack ownership is a separate profile and live verification obligation",
+    "relocated_structure_reaudited": true,
+    "modified_bytes": 28
+  },
+  "worker_bytes": 95,
+  "interface_bytes": 438,
+  "input_bytes": 5664,
+  "output_bytes": 578,
+  "checksum": 63782,
+  "boot_bytes": 115,
+  "output_sha256": "d3be649c1e26c62cab0f3091dfa80cb7107169646526df3c3bbfd55183b9e124",
+  "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "baseline": false
+}

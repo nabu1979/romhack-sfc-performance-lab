@@ -1,6 +1,6 @@
 # SFC Performance Lab
 
-SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な待機に切り分け、SA-1化の見込みを根拠付きで評価する研究です。目標は、再利用できる解析・判定基盤です。2026-10-09の利用者指示により、現在の研究対象はGradius IIIまでです。他タイトルの既存結果は履歴として保持します。2026-10-11の追加依頼により、Gradius IIIの実ゲーム用SA-1 ROM作成へ進みました。
+SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な待機に切り分け、SA-1化の見込みを根拠付きで評価する研究です。目標は、再利用できる解析・判定基盤です。Gradius IIIの実ゲーム用SA-1 OAM版を作成した後、2026-10-11の追加依頼により、最初に提供された4タイトルで汎用性を優先するSA-1研究へ対象を拡げました。
 
 ## まず読む
 
@@ -9,7 +9,17 @@ SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な�
 - **過去の説明と経緯:** [保存履歴](docs/history/README.md)
 - **研究の独立性と既存資料の扱い:** [方針](docs/INDEPENDENCE_AND_SCOPE.md)
 
-## 最新の成果: 実ゲーム用SA-1 OAM ROM
+## 最新の成果: 4タイトルの共通SA-1 runtime
+
+2026-10-11。ゲーム定数を持たないcoreとtitle profileへ分離し、完成済みGradius v0.1を全byte同一で再生成。超魔界村・悪魔城・魂斗羅の元ゲームから各2入力を採取し、同じcoreによる実SA-1 kernel結果/ABIを照合しました。別途、合成branch、258回連続受渡し、負の対照と受入拒否も検証しています。
+
+- [結論・4作比較・まだ汎用化できていない部分](docs/SA1_FOUR_TITLE_GENERALIZATION_2026-10-11.md)
+- [共通core / profiles / 再現CLI](experiments/sa1-profile-runtime/README.md)
+- [実測・識別・検証の集計](results/2026-10-11/sa1-generalization/README.md)
+
+新3作は隔離kernel実証まで。小処理は受渡し費用で遅くなるため、高速化ROMの成果とはしません。4作とも通常LoROM・SRAMなしで、悪魔城/魂斗羅の選択leafは同一コードです。全SFCへの自動適用を保証しません。
+
+## 完成済み: Gradius III 実ゲーム用SA-1 OAM ROM
 
 2026-10-11。本人提供の日本版から、毎回の実ゲーム状態を受け取りOAM生成をSA-1で動かすROMを作成しました。通常起動・操作・代表的な泡場面を確認し、元処理とのlive入力照合と負荷比較を保存しています。ゲームロジック全体の移植や全場面保証とはしていません。
 
@@ -32,7 +42,7 @@ ROM本体は私的なDrive受け渡しです。repoに商用ROMやstateは含み
 - 実転送・同期・DMA register復元・CPU returnを含む第1更新の境界試験は298,276 master cycles。その後の元のtail、busy解除、次のNMI受付とOAM/CGRAM/VRAMへの1,112 bytesの実DMAを確認しました。制御された開始位相で、busy解除は次のNMI handler到達より3,300 cycles早くなりました。
 - 同じworkerで第2更新も実行し、外で変わった8 bytesだけを渡して、必要な1,706 bytesの状態を一致させました。うち318 bytesは第1更新後にCPUへ戻さず保持したものです。この常駐状態試験での初期コピー103,172 cyclesは各呼出しと分けて明記しています。上のNMI境界試験とは別のfixtureです。
 - 長いCPU校正で見つかった時間差は、bsnesが加算するDRAM refresh時間と全4例で一致しました。観測on/off/onでstate・RAMが一致し、戻し忘れ・DMA復元誤り・busy解除忘れをnegative controlで検出しました。
-- 共通の観測・比較・費用評価器、ゲーム別設定、合成試験と再現コードを保存しています。根拠が不足する候補はunknownのまま保持します。過去の他タイトル結果は履歴で、現在の追加研究対象ではありません。
+- 共通の観測・比較・費用評価器、ゲーム別設定、合成試験と再現コードを保存しています。根拠が不足する候補はunknownのまま保持します。この箇条書きは当時の研究範囲を記録したものです。4タイトルへの追加研究は上記の2026-10-11段階を参照します。
 
 **ここでのhighは、この配置案・観測した更新・固定版エミュレータの条件に限ります。全58更新のSA-1化、ゲーム全体の画面・音声同等性、実機のタイミングや完成した移植を保証しません。** 全体をunknownとするのではなく、支持された部分と未確認部分を分けています。
 
@@ -55,3 +65,4 @@ ROM本体は私的なDrive受け渡しです。repoに商用ROMやstateは含み
 商用ROM・セーブ・state・録画・実行バイナリは収録しません。本人のゲームデータはGoogle Driveの `マイドライブ / Projects / romhack-sfc-performance-lab` で受け渡し、repoには識別ハッシュと再現条件を残します。
 
 Yamabuki由来の変更はGPL-3.0-only。[LICENSE](LICENSE)と各出典記録を保持します。固定原版は [oldmachines/yamabuki](https://github.com/oldmachines/yamabuki) の `be4edb712f5c7c0f9c9a8688085f1dd39f6f4843`、ツールチェーンはZig 0.16.0です。全Git履歴を取り込んだforkではなく、固定版・差分・証拠を保存する構成です。
+

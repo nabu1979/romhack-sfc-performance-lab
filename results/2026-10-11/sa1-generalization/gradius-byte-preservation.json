@@ -1,0 +1,7 @@
+{
+  "same_bytes": true,
+  "bytes": 1048576,
+  "sha256": "d3be649c1e26c62cab0f3091dfa80cb7107169646526df3c3bbfd55183b9e124",
+  "comparison": "entire regenerated ROM vs fixed v0.1 original artifact",
+  "original_source_unchanged": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+}

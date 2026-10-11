@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${WORK}/private/profile-probe",
+    "${WORK}/private/roms/contra-spirits-jp.sfc",
+    "${WORK}/source/lorom-1m.bml",
+    "${RESEARCH_PARENT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${WORK}/private/synthetic-2-oracle",
+    "${WORK}/source/capture-inputs.txt",
+    "oracle",
+    "816c",
+    "819a",
+    "1",
+    "${WORK}/private/synthetic-2"
+  ],
+  "environment": {},
+  "executable_sha256": "d90494022e05d7d00832ac4c816f1be8596493a4a67535f2c9d7cc5e6b6eb8b4",
+  "wall_seconds": 0.4668900800024858,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149832,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "b1f5d4e516569f86d6fcccbd961e4e9658826c24b024303d7c14c6cd57a26a51"
+}

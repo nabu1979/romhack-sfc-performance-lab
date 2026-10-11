@@ -1,0 +1,55 @@
+{
+  "all_detected": true,
+  "cases": [
+    {
+      "title": "chou-makaimura-jp",
+      "mutation": "missing-bank-relocation",
+      "detected": true,
+      "checks": {
+        "oracle_entry_registers": true,
+        "oracle_full_wram_input": true,
+        "oracle_full_wram_output": true,
+        "oracle_exit_registers": true,
+        "interface_input_bytes": true,
+        "sa1_entry_axy_p": true,
+        "sa1_entry_d_dbr": true,
+        "interface_entry_context": true,
+        "interface_output_bytes": false,
+        "interface_exit_context": true,
+        "sa1_exit_context": true,
+        "all_three_stack_deltas": true,
+        "executed_relative_instruction_trace": true,
+        "no_uncontracted_wram_mutation": true,
+        "sa1_iram_input_bytes": true,
+        "no_uncontracted_sa1_iram_mutation": true,
+        "sa1_bwram_input_bytes": true,
+        "no_uncontracted_sa1_bwram_mutation": true
+      }
+    },
+    {
+      "title": "contra-spirits-jp",
+      "mutation": "missing-copyback",
+      "detected": true,
+      "checks": {
+        "oracle_entry_registers": true,
+        "oracle_full_wram_input": true,
+        "oracle_full_wram_output": true,
+        "oracle_exit_registers": true,
+        "interface_input_bytes": true,
+        "sa1_entry_axy_p": true,
+        "sa1_entry_d_dbr": true,
+        "interface_entry_context": true,
+        "interface_output_bytes": false,
+        "interface_exit_context": true,
+        "sa1_exit_context": true,
+        "all_three_stack_deltas": true,
+        "executed_relative_instruction_trace": true,
+        "no_uncontracted_wram_mutation": true,
+        "sa1_iram_input_bytes": true,
+        "no_uncontracted_sa1_iram_mutation": true,
+        "sa1_bwram_input_bytes": true,
+        "no_uncontracted_sa1_bwram_mutation": true
+      }
+    }
+  ]
+}

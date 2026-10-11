@@ -1,0 +1,26 @@
+{
+  "title": "contra-spirits-jp",
+  "source_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "source_start": "0x1a53",
+  "source_end_exclusive": "0x1a81",
+  "byte_count": 46,
+  "block_sha256": "58276f630f750a062f5c16a9f5c7b6b10cb11ad9895ab570fed2b90be2cf8366",
+  "instruction_sites": 20,
+  "cfg_context_states": 20,
+  "covered_bytes": 46,
+  "all_block_bytes_covered_once": true,
+  "external_calls": false,
+  "max_jsr_depth": 0,
+  "calls": [],
+  "returns": [
+    {
+      "source": "0x1a80",
+      "kind": "rtl",
+      "m8": false,
+      "x8": false
+    }
+  ],
+  "errors": [],
+  "scope": "Structural width/control-flow audit only. No emulator execution, value-dependent effective-address proof, or all-game semantic proof.",
+  "full_private_census_sha256": "5c509eec2495220c1394b0768a1a45f78943d51d75030ef1a5794d533d408789"
+}

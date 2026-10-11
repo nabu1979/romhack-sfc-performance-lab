@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "id": "gradius3-jp-oam-v01",
+  "purpose": "exact reproduction of the fixed published OAM v0.1",
+  "source": {
+    "sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "bytes": 524288,
+    "mapper": "lorom",
+    "mapmode": 32,
+    "cartridge_type": 0,
+    "header_revision": 0
+  },
+  "kernel": {
+    "file_offset": 3825,
+    "source_pc": 36593,
+    "bytes": 678,
+    "entry_mx": [
+      false,
+      false
+    ],
+    "return_opcode": 107,
+    "allow_context_opcodes": [],
+    "require_full_byte_coverage": true,
+    "expected_instruction_sites": 314,
+    "relocate_internal_control": true,
+    "data_relocations": [
+      {
+        "offset": 17,
+        "width": 1,
+        "expected": 126,
+        "replacement": 64,
+        "reason": "explicit DBR setup WRAM to BW-RAM"
+      },
+      {
+        "offset": 169,
+        "width": 3,
+        "add": 24576,
+        "reason": "long low-WRAM alias to BW-RAM window"
+      },
+      {
+        "offset": 312,
+        "width": 3,
+        "add": 24576,
+        "reason": "long low-WRAM alias to BW-RAM window"
+      },
+      {
+        "offset": 321,
+        "width": 3,
+        "add": 24576,
+        "reason": "long low-WRAM alias to BW-RAM window"
+      }
+    ]
+  },
+  "abi": {
+    "entry_d": 0,
+    "entry_dbr": 1,
+    "entry_e": false,
+    "worker_d": 24576,
+    "worker_dbr": 1,
+    "pass_registers": "p-only",
+    "capture_exit": "known-m16-x16",
+    "exit_mx": [
+      false,
+      false
+    ],
+    "output_d_matches_entry": true,
+    "output_dbr_matches_entry": true
+  },
+  "transfers": {
+    "inputs": [
+      {
+        "region": "bwram",
+        "wram_offset": 0,
+        "device_offset": 0,
+        "bytes": 5120,
+        "method": "dma"
+      },
+      {
+        "region": "bwram",
+        "wram_offset": 15360,
+        "device_offset": 15360,
+        "bytes": 544,
+        "method": "dma"
+      }
+    ],
+    "outputs": [
+      {
+        "region": "bwram",
+        "wram_offset": 0,
+        "device_offset": 0,
+        "bytes": 32,
+        "method": "cpu16"
+      },
+      {
+        "region": "bwram",
+        "wram_offset": 252,
+        "device_offset": 252,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "bwram",
+        "wram_offset": 15360,
+        "device_offset": 15360,
+        "bytes": 544,
+        "method": "dma"
+      }
+    ],
+    "dma_channel": 0,
+    "requires_hdma_disabled": true
+  },
+  "layout": {
+    "output_bytes": 1048576,
+    "boot_file_offset": 524288,
+    "interface_file_offset": 524800,
+    "image_file_offset": 528384,
+    "kernel_iram": 1024,
+    "worker_iram": 1792,
+    "image_bytes": 1024,
+    "sa1_stack_top": 495,
+    "mailbox_iram": 512
+  },
+  "live_boot": {
+    "reset_hook_offset": 0,
+    "expected_prefix_hex": "18fb78d8",
+    "resume_pc": 32772,
+    "initial_scpu_stack": 7679
+  },
+  "live_hook": {
+    "file_offset": 674,
+    "expected_hex": "22f18e00",
+    "return_pc": 33446
+  },
+  "header_title": "GRADIUS3 SA1 OAM v0.1",
+  "expected_output_sha256": "d3be649c1e26c62cab0f3091dfa80cb7107169646526df3c3bbfd55183b9e124",
+  "integration_status": "live-hook-validated",
+  "ownership_review": {
+    "status": "manual-static-and-execution-contract",
+    "mmio_in_kernel_allowed": false,
+    "stack_scratch_bound_bytes": 32,
+    "title_specific_interrupt_safety": "representative Gradius v0.1 evidence only",
+    "data_access_proof": "existing restricted CFG and live output validation; data-dependent addresses remain profile obligations"
+  },
+  "rom_id": "gradius3-jp",
+  "capture_recipe": {
+    "frames": 360,
+    "cases": 2,
+    "start_frames": [
+      240,
+      300
+    ]
+  }
+}

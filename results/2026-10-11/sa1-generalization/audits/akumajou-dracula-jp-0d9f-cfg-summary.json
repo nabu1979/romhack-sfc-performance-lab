@@ -1,0 +1,49 @@
+{
+  "title": "akumajou-dracula-jp",
+  "source_sha256": "3cb1bb56e18ccea0edf6fbe3b52868272ab47bae3665506a5c055808d282225b",
+  "source_start": "0xd9f",
+  "source_end_exclusive": "0xf63",
+  "byte_count": 452,
+  "block_sha256": "18ec18e9d02ade3018ac90ce401a9b19efa82bebc370f8b8e75be2d55b325bae",
+  "instruction_sites": 227,
+  "cfg_context_states": 650,
+  "covered_bytes": 452,
+  "all_block_bytes_covered_once": true,
+  "external_calls": false,
+  "max_jsr_depth": 1,
+  "calls": [
+    {
+      "source": "0xdd8",
+      "target": "0xe40"
+    },
+    {
+      "source": "0xddd",
+      "target": "0xe38"
+    },
+    {
+      "source": "0xde2",
+      "target": "0xe48"
+    },
+    {
+      "source": "0xde9",
+      "target": "0xe50"
+    }
+  ],
+  "returns": [
+    {
+      "source": "0xe37",
+      "kind": "rtl",
+      "m8": false,
+      "x8": false
+    },
+    {
+      "source": "0xe8f",
+      "kind": "rts",
+      "m8": false,
+      "x8": false
+    }
+  ],
+  "errors": [],
+  "scope": "Structural width/control-flow audit only. No emulator execution, value-dependent effective-address proof, or all-game semantic proof.",
+  "full_private_census_sha256": "9043a6e18c4f643792fde208440e95ccaa097c26b656c7d13eb2dbbd83548284"
+}

@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "scope": "four-title generic SA1 checkpoint; source/docs/aggregates only",
+  "base_commit": "b421c00dac74887297468a61eac5e6461e2aac8a",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7526,
+      "sha256": "95df2caafc10bd16a492b88e7f2e4f3deb06642b9d52ccef29179b6e02b0f7a1",
+      "git_blob_sha1": "09ea085058c593a73cafeb1f111023cf5ae85fbb"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 8555,
+      "sha256": "36b06f4f803224833982b0ac218a520fe7e3108a35bcd6a06f7390eab9fecaf7",
+      "git_blob_sha1": "253b86cb65079970e28ef9a52a49b01b93e67e7b"
+    },
+    {
+      "path": "docs/REPOSITORY_GUIDE.md",
+      "bytes": 14937,
+      "sha256": "07077e751b5c65738af8d1e1b9bd3a3e88862d357f307d5c474feab0f20387da",
+      "git_blob_sha1": "498f439c9ea1a95b1e460e52bfd14abd21216d39"
+    },
+    {
+      "path": "docs/SA1_FOUR_TITLE_GENERALIZATION_2026-10-11.md",
+      "bytes": 13364,
+      "sha256": "8168a65f2c88a5bf5a8fc64efe06865ca5d7270f90f24775f0e3e0c57ae15879",
+      "git_blob_sha1": "879d687ce17a7bbebb3bf1fc85431579328df045"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/README.md",
+      "bytes": 5061,
+      "sha256": "ed079fa5c98e1fefb939b476308f876c299df2d6fcf4c4b2f9ee7b1694a60dd1",
+      "git_blob_sha1": "e61d3aeca6e4fbd69213781814ff974b6578fb4a"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/profiles/akumajou-dracula-jp-state-leaf.json",
+      "bytes": 2499,
+      "sha256": "b4f63c94f64ba1aba65e20359a99d0ea6d2122d4f7710b8554da18c4d50887f0",
+      "git_blob_sha1": "c0025b8fabb90d53ba84c9913a5486c2720cb995"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/profiles/chou-makaimura-jp-oam-init.json",
+      "bytes": 2997,
+      "sha256": "cdfe83dff84d5df5b5ca4ac5c3b4763cbd20228c9ee235b11731e1b41a45085c",
+      "git_blob_sha1": "7d747a6e41cd24789d7849b6a714aa42d7e4340e"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/profiles/contra-spirits-jp-state-leaf.json",
+      "bytes": 2491,
+      "sha256": "fa73c49f1b25da19408bcde9793970f925e03726e487c208e27ba4b18d766d8c",
+      "git_blob_sha1": "244e1d4f803e18168aba25b47c21a54e7b3b0cef"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/profiles/gradius3-jp-oam-v01.json",
+      "bytes": 3657,
+      "sha256": "372c570f52758b30b1b703cf57310992075d8c9784dd5a429264a7275c2c9982",
+      "git_blob_sha1": "e95bde9c25a7c660761baf5e0cc1f3ce703e8567"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/capture-chou-inputs.txt",
+      "bytes": 11670,
+      "sha256": "eeddf519c457f2faf737ed33f3341a63db097e55ec7447a1c8188110f6cd77e8",
+      "git_blob_sha1": "ffc966d8d8c07222dd298669d3a455d5a40c8333"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/capture-inputs.txt",
+      "bytes": 2110,
+      "sha256": "55de3760b3f9de291065d5dde2ee1ce2610bfe985de6e8eef9acf4be135bc784",
+      "git_blob_sha1": "bb6841121c62bd4b22eece116d35cd5d3c64a870"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/lorom-1m.bml",
+      "bytes": 215,
+      "sha256": "c070ade42886f9141f4b17af6f63591a14ace158b357d5bccec2982c03099a6e",
+      "git_blob_sha1": "cf946b92a20daf367246270f1b656c84387290a6"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/profile-harness-capture-v02.cpp",
+      "bytes": 7717,
+      "sha256": "6939f3ab608341984b4722fdb9dbf5a688e9d4387974c8aadc43af008d5ee577",
+      "git_blob_sha1": "85b66d2ad028136408950066f6c9cd66e49b9584"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/profile-harness.cpp",
+      "bytes": 7836,
+      "sha256": "da976ee5625a3be7e5ef55cb8c4a260469c00d338df961d070eed116ae791167",
+      "git_blob_sha1": "2ab7f36ac726ff4f48cb30d21d22c755011b36e9"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/source/sa1-2m.bml",
+      "bytes": 671,
+      "sha256": "2e31d104484d85638befc050ef6c2a408b527c68a465a8a9b888f1916f16277f",
+      "git_blob_sha1": "484b0a8a6cff7076bd17b4bc6e503936745927cb"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/build_fixture.py",
+      "bytes": 2018,
+      "sha256": "81c3813140c7d266cd93d3ec33f767723930ace17b3aea873011929783c33827",
+      "git_blob_sha1": "22152aba6706b546ef0d9582316896153e0369bf"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/build_harness.py",
+      "bytes": 1216,
+      "sha256": "5a52e1cfc4458a333356c389b20b3f87c2abdf9527379de4e0bac5b8b180108b",
+      "git_blob_sha1": "eeeb8662de4195124fb0ed64c91db62df24e3a36"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/build_profile.py",
+      "bytes": 485,
+      "sha256": "71abef231937aa56970643d5317b278cedb8f53b9c81fa33106e4a310253232c",
+      "git_blob_sha1": "2df8d75f59c3878a69d3519c2f290b3ba88e1433"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/core.py",
+      "bytes": 15532,
+      "sha256": "3a940840dd73d7b58496ce865eb33a885555caa907596acd057118796de48501",
+      "git_blob_sha1": "5191f2ce9c2fab7ec7611c17b48c94a36b694ee9"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/negative_execution.py",
+      "bytes": 1897,
+      "sha256": "3575e88fc3e1c7e1a9bbb1c15cf429fe46762cc2946efdd835ed3a3806ff3c78",
+      "git_blob_sha1": "ade0926e876b9a8af5bb20bd59c56739e0911225"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/repeat_protocol.py",
+      "bytes": 2685,
+      "sha256": "383dccf7c44305fcbe43169d11e843a5c035fbc41aca45579bf360d6f36edbee",
+      "git_blob_sha1": "486d1c3c89b90be8fef6c5912c1a14a7aa2e8736"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/reproduce.py",
+      "bytes": 3243,
+      "sha256": "b378da7711ed27d8937a4e6db430dfdde38d4e365a4967bd9e463e7d53e17b80",
+      "git_blob_sha1": "de0d9ff47bc48ab08bfed7151c66abfdc69a5873"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/run_bounded.py",
+      "bytes": 1715,
+      "sha256": "d5a4707067f3e121c8ccec799fbfd4cc1acf82cd3921511ade9f1f0d75aed44e",
+      "git_blob_sha1": "1398b2502421ca28a012823f3936817d412748b1"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/synthetic_branches.py",
+      "bytes": 2490,
+      "sha256": "8c6847c33b041a316e4605b9cde497ccc24ad70f5bce0e0c0001bb7a14c48223",
+      "git_blob_sha1": "915e170633e1fbf0cb0f37fb84bb87da8ab578e5"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/test_core.py",
+      "bytes": 4948,
+      "sha256": "6ea23c10f93e4ecc915ba3b297002bb82d67a1ec632b61ca3a941006a3177c9b",
+      "git_blob_sha1": "1e32bd92e94072217fb34de4472050f948cb093c"
+    },
+    {
+      "path": "experiments/sa1-profile-runtime/tools/verify_cases.py",
+      "bytes": 3844,
+      "sha256": "dfe4cb5d094eb209303ab4b7a036a9f4d778eeb63d9793f38f6bd18b1d8ade64",
+      "git_blob_sha1": "79031f4979e2761a712153c8f505aa28b66e2b4f"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/README.md",
+      "bytes": 1666,
+      "sha256": "cf15df2f90e5e828eefd017dbafd8de67ab3b0dfa9cccca56bbb26d655ae0385",
+      "git_blob_sha1": "277a30fc35330c3826ef96c311afd90856e6f33b"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/audits/CHOU_BOUNDARIES.md",
+      "bytes": 13121,
+      "sha256": "64cf96bd457bf51dc45110a072b9256a4aa0b909b7d7bd4a7c1d726922b26444",
+      "git_blob_sha1": "0cd45befd99b47aaad4de0af3cf9ce4101e353e4"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/audits/KONAMI_BOUNDARIES.md",
+      "bytes": 15206,
+      "sha256": "d7f40fb21c8d357050ae67de0e2af327f83732b6435250a39a206c96dbcb9c6e",
+      "git_blob_sha1": "a41b9e8924078f51f66e9bddae0cfe86cfc9da88"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/audits/akumajou-dracula-jp-0189-cfg-summary.json",
+      "bytes": 853,
+      "sha256": "a7810b7857eb96df829ec5b934f9c9a20bf635fed922f483b94c33756ba5d402",
+      "git_blob_sha1": "7b77e91f4ae39eefd2fb5300f7a8e5dee969c005"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/audits/akumajou-dracula-jp-0d9f-cfg-summary.json",
+      "bytes": 1203,
+      "sha256": "ebf030cf65019b719831e4a39daba463ca9edfba9ec4c2ef58224ed8ac79f35c",
+      "git_blob_sha1": "919de0f39698410d53f7ccd6e918fe5dd535420b"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/audits/chou-static-cfg-summary.json",
+      "bytes": 700,
+      "sha256": "ac79885500eeaf17e8a16fa9816916c32c816074759f2ea6f3f0c771f9df3180",
+      "git_blob_sha1": "eac1c33fa525a488b0061610e9f03d364c10543f"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/audits/contra-spirits-jp-016c-cfg-summary.json",
+      "bytes": 851,
+      "sha256": "7a203a2df7777010e4e7002cd5e8afe6f382f8ec7dfa06b3250154f9dcd0742a",
+      "git_blob_sha1": "a90d57cc038d0fc76f475f912293aca3865f32c2"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/audits/contra-spirits-jp-1a53-cfg-summary.json",
+      "bytes": 854,
+      "sha256": "2bd72eeabd890a57b300e6ffa2bc405fdd53556fdbd90b46f2fe29c299949cfd",
+      "git_blob_sha1": "f0c8245cb32bb614449adb3e39976beefd857391"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/development-findings.json",
+      "bytes": 1814,
+      "sha256": "5adb64ef419377cbb84a18e6d40c42031231c86ae69ac1ae8fb7b88530992c5f",
+      "git_blob_sha1": "c4f853aee541063645c0735e3c9ac3aa7f8a23b8"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/final-reproduction.json",
+      "bytes": 2002,
+      "sha256": "7a1a7aa08cb41cf5aa7f88be898f8b5b1178832f052a5f0b93a37791b4c4f19e",
+      "git_blob_sha1": "6260835be95da91b44279c39938b32e7987f614d"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/gradius-byte-preservation.json",
+      "bytes": 298,
+      "sha256": "7c7d4ea17f8e22e67aeeab34b0ea3c2120ea7b34d82381695ba0a40adf27d464",
+      "git_blob_sha1": "692c75daec15a595d77441649f4af86d0c25727d"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/gradius-final-build.json",
+      "bytes": 2455,
+      "sha256": "b20d27d793e5c4cc999de23f07e231b429811bb0395589709eb69928204a0c69",
+      "git_blob_sha1": "4588b64925a10773b0283a1fd371901de40cb61f"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/input-inventory.json",
+      "bytes": 4248,
+      "sha256": "de1eabc5ae234f2151ccf789890159ac58a277ea9c9ad03b096068e40f0ddf9a",
+      "git_blob_sha1": "fd35999b8746153185285074710269594eebfb11"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/live-case-results.json",
+      "bytes": 12153,
+      "sha256": "c2e2efb03a149804e9f07cf6092be92a5f3608752a8268c9ed74697417196209",
+      "git_blob_sha1": "0a4b145e9e1bef0a378721688c584408be5e8711"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/negative-execution.json",
+      "bytes": 1805,
+      "sha256": "5c35dcaedd85c9dccf96cd313e5a0697aa3c01f7c956d5b64150307f61d789cc",
+      "git_blob_sha1": "203b6c7a5525e32d8627075dbcfd3a31f4ac685b"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/noninterference.json",
+      "bytes": 2689,
+      "sha256": "c2a19a1b4dcbb809274404b6e6512e08e5e91fbc0892bcab2c3987bd35988fc4",
+      "git_blob_sha1": "fc515ea480630ddb892b737bf452fb143ab18434"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/repeat-protocol.json",
+      "bytes": 19877,
+      "sha256": "5c8a274ce3eb2b10de18e26e73b49b3d492eff2f38d99afae7d1ed9fa2a39a4a",
+      "git_blob_sha1": "f80d6f819a9b2520b0a20192ea494ed39cca486e"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/compile-v04.json",
+      "bytes": 1006,
+      "sha256": "3d004b5b93633af1c0e68d7dcebbcace722b1b3943b93e5babfd37e0dd20670d",
+      "git_blob_sha1": "d08a49da20d31eaaf53f4b7abbd990a11571eb9f"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-capture-akumajou-dracula-jp.resource.json",
+      "bytes": 867,
+      "sha256": "41b9dc17bbb345238bed0ffda3221b2b8a503da300cd4ec96d960eeb1b0901d5",
+      "git_blob_sha1": "53b1f171cff539d48278fef414615d6fbce637dc"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-capture-chou-makaimura-jp.resource.json",
+      "bytes": 863,
+      "sha256": "1bf6aed190488fc01ba8d2c9838f3a21f9cf9513a53faf05477761eee62f437d",
+      "git_blob_sha1": "3ed5879fd3a87783725690d47daa9ea3eb5f2bc0"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-capture-contra-spirits-jp.resource.json",
+      "bytes": 861,
+      "sha256": "1455d416f65678c4203d6581164e74c89cb96b686b4baf2d5cbaf3182d9bde51",
+      "git_blob_sha1": "649fe6cef10c33790a6adf8232e3fd00991b17e1"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-fixture-akumajou-dracula-jp-0.resource.json",
+      "bytes": 960,
+      "sha256": "9306de292d6b9607fca69353cf03dfdd9b49fe863217e04772c698b36e0fe3af",
+      "git_blob_sha1": "fd39ab9a389ca1cba5e6e58b94d3a47d0b847cf2"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-fixture-akumajou-dracula-jp-1.resource.json",
+      "bytes": 960,
+      "sha256": "a7c3522d47725619e5052ddd72fcbda61fca8f758f48125aa7a86cb8d68ec25f",
+      "git_blob_sha1": "585a38f9763b4e959080def77981f08f128aa6e5"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-fixture-chou-makaimura-jp-0.resource.json",
+      "bytes": 952,
+      "sha256": "b2e534b863b2cd23a20c0348e92fe29a616c46d6c1cee1350d80d760772d8991",
+      "git_blob_sha1": "0c6d5ba9ce032f04c510b44ba9cf4ee1b91f9096"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-fixture-chou-makaimura-jp-1.resource.json",
+      "bytes": 952,
+      "sha256": "0f71af3e89a6ef9e1b9beb164258ad9a71679110abaa3203fb29b7e35c0bf0d5",
+      "git_blob_sha1": "7bd9bef8492f1c34a633d97a1296f9fd209fd0fc"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-fixture-contra-spirits-jp-0.resource.json",
+      "bytes": 952,
+      "sha256": "d6fbc114793a690bf76aca2157110e996009a257eb851d3775eeb167e75d5948",
+      "git_blob_sha1": "34062b87f8d4d828397b0740f07182f6988ad2e7"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-fixture-contra-spirits-jp-1.resource.json",
+      "bytes": 952,
+      "sha256": "a878d761fcac73f703f907979a751c3bb91ec412969aa4b90dbb033e7f5efaca",
+      "git_blob_sha1": "0583641828544b837e1dd3ab5543c914d68577bf"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-negative-missing-bank-relocation.json",
+      "bytes": 951,
+      "sha256": "ee53f79fb8285e1abd0d134b4e5b84248ea4be936b6346b4b3866291f1dc526f",
+      "git_blob_sha1": "88851e1d4aefa7223f089f12a719fe9808f4e437"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-negative-missing-copyback.json",
+      "bytes": 937,
+      "sha256": "5ae3024c3247d0c67b2c47488fbe5ac4a511284152fd952cd2cc833390b4677a",
+      "git_blob_sha1": "8a81d444cad85c661d430ea0cfb0bfd332a7f601"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-oracle-akumajou-dracula-jp-0.resource.json",
+      "bytes": 932,
+      "sha256": "c17e9f8206e56e1e95c7ef9cf00df3c96d664dcc33ad41c16623086d70a06f1a",
+      "git_blob_sha1": "8f58bfe18b04533cc21208e92286c6bd9dac3d54"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-oracle-akumajou-dracula-jp-1.resource.json",
+      "bytes": 933,
+      "sha256": "4b670e9b6b6b38c06b14a118d36938d6a55e6fcafa46836ea7a238786cb246cc",
+      "git_blob_sha1": "10aa39bf769e8c2c28e408fa1945bd7496e39f91"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-oracle-chou-makaimura-jp-0.resource.json",
+      "bytes": 927,
+      "sha256": "bec7ab6207cc881a05fccddd514831e5a70c4278f0e5b8a7c4571bbd411e1a02",
+      "git_blob_sha1": "b9d6a084eec262ce305c88014b6c81fa65e3478a"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-oracle-chou-makaimura-jp-1.resource.json",
+      "bytes": 927,
+      "sha256": "a0d0038c5c09a4f9e6809e3d7c9c9c73263211eb697a663a440cab01f1048300",
+      "git_blob_sha1": "c8fd4c5104e6386608dd3fb5289ecddccc5dd6dc"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-oracle-contra-spirits-jp-0.resource.json",
+      "bytes": 925,
+      "sha256": "bacb664b89152233e14730d57ed8a59328ccb7ba99873c4943975c30a440ca78",
+      "git_blob_sha1": "431dd9a04930e49ff583f70322331511e4324f5d"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/final-oracle-contra-spirits-jp-1.resource.json",
+      "bytes": 925,
+      "sha256": "5823f91100062bc357a20ef1151bc202b77fe9c23067dc989db4da063304deaf",
+      "git_blob_sha1": "3fa725bd8f17eb3265614051becc7402bf35288c"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/link-v04.json",
+      "bytes": 2490,
+      "sha256": "eaae933496e4a94f765e4f46c9c48b04df1f8d40db980b36c0698bf947670c95",
+      "git_blob_sha1": "4a3f19d579dcda10e5b2ff0f8aa5f03e7f862553"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/noninterference-akumajou-dracula-jp-off.json",
+      "bytes": 859,
+      "sha256": "e4b4fba0e10225c013e9ea54a77b404bbf43d373396265616c015ef2fb8d5ea0",
+      "git_blob_sha1": "04adabd90799edaa6986da8df10417a8a198e0b3"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/noninterference-akumajou-dracula-jp-on.json",
+      "bytes": 827,
+      "sha256": "5c46e910156d0c8a1dddbd8dde400bdf88869140ddee46ffd51f300b01b27e44",
+      "git_blob_sha1": "e0ab5f42463d9f461d9c5924bf27ac4625fa7a6e"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/noninterference-chou-makaimura-jp-off.json",
+      "bytes": 862,
+      "sha256": "3e3b7e96db75a483651148e8d450d553a7f88cad73e585d2eaa57f543e8b48cb",
+      "git_blob_sha1": "b9397c9a41b696f144011f3ac9e543cbdd4b49af"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/noninterference-chou-makaimura-jp-on.json",
+      "bytes": 830,
+      "sha256": "cabbf33fc75adc232ffe8445f594c21e1f28b6565cc53f21c5f7767432bac189",
+      "git_blob_sha1": "c95d9f8723254dcf6ef64ea967c4f812d607b457"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/noninterference-contra-spirits-jp-off.json",
+      "bytes": 855,
+      "sha256": "d29e725dad479c2e35971d076974cdd4c2b72aad35146d0261b81c76004d9b2f",
+      "git_blob_sha1": "64e44bc0283827526f46c18467758e85ef095258"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/noninterference-contra-spirits-jp-on.json",
+      "bytes": 822,
+      "sha256": "5185320a4956b268509d9880dddadcf1ff3fef9e3fcaaf1e24ea19e3337180e1",
+      "git_blob_sha1": "03692d717372ada030b9171e913520984f0c7663"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/repeat-chou-makaimura-jp-original.json",
+      "bytes": 896,
+      "sha256": "41adc305633222be270c1d05dcfe210cb8dfd9edaba13ee39cab94274cdee995",
+      "git_blob_sha1": "94365bd1081477448b5a7d8548971ac7c29c2451"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/repeat-chou-makaimura-jp-sa1.json",
+      "bytes": 887,
+      "sha256": "826293e334651a183163a3c98cae9b73bdbb1cb9c3e33900e5d29619a3dfbd22",
+      "git_blob_sha1": "fa24cc814c4caef8d70ae019ca471ab84d72c98a"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/repeat-contra-spirits-jp-original.json",
+      "bytes": 893,
+      "sha256": "acfff14ddfb2c86b762b21efc3e50036a653f5efca1db581ed93b29d91c8f8b6",
+      "git_blob_sha1": "b0809ff624439e6b633701042265238ac331bf21"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/repeat-contra-spirits-jp-sa1.json",
+      "bytes": 887,
+      "sha256": "4a1ecabe51174933ac7eecb4b76824f01df7cda539dae913b22fbdd523318027",
+      "git_blob_sha1": "9d5f1e3b807df4eb389b0946b8c1b3a0bfbd5806"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/synthetic-0-fixture.json",
+      "bytes": 840,
+      "sha256": "76b281158c32c24f78771703f6f8384a478c4d6d5dc8652c940548ab2857a7de",
+      "git_blob_sha1": "4dd10126ef21f77edce2162275f068fa39576e57"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/synthetic-0-oracle.json",
+      "bytes": 848,
+      "sha256": "8e198890636136e6ad79f14cf7daf755122cecc86e3bf8a6c19368ac3f25d56b",
+      "git_blob_sha1": "d6f890b032d4dd6c2a179ef409ea652c9d8bb477"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/synthetic-1-fixture.json",
+      "bytes": 840,
+      "sha256": "301a1d01e2f22eca18b6bd153eccee7d5d09503caaa9746ed028e7e892c71b9d",
+      "git_blob_sha1": "b5e3babbea868dc7f5f280da5f3ecb8c8a77768f"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/synthetic-1-oracle.json",
+      "bytes": 848,
+      "sha256": "0bbf75791690a218788e6182ee359af8e52c7c50e219fcccaf5c604c00c9e1eb",
+      "git_blob_sha1": "83b531a01831237bfebd01427f849c86b609d3d2"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/synthetic-2-fixture.json",
+      "bytes": 840,
+      "sha256": "564260f3610f6fbdca4c891312e41cdc74c4400de393bff9c167b883a8a3121b",
+      "git_blob_sha1": "1a9258314040a9f17eb6c09a1b50dc1e12de33f5"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/synthetic-2-oracle.json",
+      "bytes": 847,
+      "sha256": "7325b7a823adb0d6de4346e8dcdccda9ef1bfe14b46eb2bb291e854427d4b824",
+      "git_blob_sha1": "e228942429495dc9c36a410bc564e0b7fc1b72f9"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/synthetic-3-fixture.json",
+      "bytes": 839,
+      "sha256": "ec17607d5157bef85d92f3229208970b20b811c49e410b62c0be97d7ff4cda63",
+      "git_blob_sha1": "5285ba8b98ed0e3692c2189cf948f12687c3264e"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/synthetic-3-oracle.json",
+      "bytes": 848,
+      "sha256": "6ea893df16e07789e410ba2d30ce3b70cdd73bae7aa861f7bb72ddb65ccba22c",
+      "git_blob_sha1": "169f31ec00563ad55043fdbcc9aecf38fc77a3c5"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/resources/unit-core-release.json",
+      "bytes": 537,
+      "sha256": "2ec75341650b24c952ee3d3e7205c398e759a9228c5c5cf8b18d8ccdee0b8429",
+      "git_blob_sha1": "44dc02b35b9fe30f2dcf342644418dd38ef85c19"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/source-preservation.json",
+      "bytes": 793,
+      "sha256": "77f082883014a9fea83bb548fa68d5f39b90fe2132ec0aa631a7336b2fdc4b38",
+      "git_blob_sha1": "89df5cdc58113249ee1aa50da68df21abf5ce428"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/source-provenance.json",
+      "bytes": 6161,
+      "sha256": "f6cbee33fe311b4a31d4163f598b0eb99c73ffaa957a9572d696575829b4e944",
+      "git_blob_sha1": "799e573259b86128e67ee70c5ae761b8fe37756e"
+    },
+    {
+      "path": "results/2026-10-11/sa1-generalization/synthetic-case-results.json",
+      "bytes": 9114,
+      "sha256": "ecb64877517c56a2551e03a4d9683fca3d2dba7ff72e924c9f057fa1f0987c5d",
+      "git_blob_sha1": "3b3e7b2d8f47422053bc0978347b6ddcc5e3b36b"
+    }
+  ],
+  "rom_raw_ram_state_firmware_executables_included": false,
+  "profile_runtime_core_game_constants_check": "passed",
+  "tests": {
+    "unit": 37,
+    "real_captured_jobs": 6,
+    "synthetic_branch_jobs": 4,
+    "repeat_protocol_jobs": 516,
+    "negative_execution_cases": 2,
+    "gradius_original_v01_preserved": true
+  }
+}

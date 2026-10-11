@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "contra-spirits-jp-state-leaf",
+  "purpose": "isolated cross-title shared runtime experiment; no whole-game patch",
+  "source": {
+    "sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+    "bytes": 1048576,
+    "mapper": "lorom",
+    "mapmode": 32,
+    "cartridge_type": 0,
+    "header_revision": 0
+  },
+  "kernel": {
+    "file_offset": 364,
+    "source_pc": 33132,
+    "bytes": 47,
+    "entry_mx": [
+      false,
+      false
+    ],
+    "return_opcode": 107,
+    "allow_context_opcodes": [
+      43
+    ],
+    "require_full_byte_coverage": true,
+    "expected_instruction_sites": 23,
+    "relocate_internal_control": true,
+    "data_relocations": []
+  },
+  "abi": {
+    "entry_d": 0,
+    "entry_dbr": 5,
+    "entry_e": false,
+    "worker_d": 0,
+    "worker_dbr": 5,
+    "pass_registers": "a-x-y-p",
+    "capture_exit": "known-m16-x16",
+    "exit_mx": [
+      false,
+      false
+    ],
+    "output_d_matches_entry": true,
+    "exit_d": 0,
+    "output_dbr_matches_entry": true
+  },
+  "transfers": {
+    "inputs": [
+      {
+        "region": "iram",
+        "wram_offset": 58,
+        "device_offset": 58,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 232,
+        "device_offset": 232,
+        "bytes": 4,
+        "method": "cpu16"
+      }
+    ],
+    "outputs": [
+      {
+        "region": "iram",
+        "wram_offset": 230,
+        "device_offset": 230,
+        "bytes": 6,
+        "method": "cpu16"
+      }
+    ]
+  },
+  "layout": {
+    "output_bytes": 2097152,
+    "boot_file_offset": 1048576,
+    "interface_file_offset": 1049088,
+    "image_file_offset": 1052672,
+    "kernel_iram": 1024,
+    "worker_iram": 1792,
+    "image_bytes": 1024,
+    "sa1_stack_top": 495,
+    "mailbox_iram": 512
+  },
+  "live_boot": {
+    "initial_scpu_stack": 7679
+  },
+  "status": "fixture-only; live hook rejected until interrupt-publication and full-ROM layout proven",
+  "integration_status": "isolated-kernel-only",
+  "ownership_review": {
+    "status": "manual-static-and-execution-contract",
+    "mmio_in_kernel_allowed": false,
+    "stack_scratch_bound_bytes": 32,
+    "title_specific_interrupt_safety": "not established; no live hook admitted",
+    "data_access_proof": "fixed direct-page operands and explicit context reset"
+  },
+  "rom_id": "contra-spirits-jp",
+  "capture_recipe": {
+    "frames": 360,
+    "cases": 2,
+    "start_frames": [
+      240,
+      300
+    ]
+  }
+}

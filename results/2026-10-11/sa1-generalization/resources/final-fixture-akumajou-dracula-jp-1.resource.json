@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${WORK}/private/profile-probe",
+    "${WORK}/private/reproduction-final/fixture-akumajou-dracula-jp-1.sfc",
+    "${WORK}/source/sa1-2m.bml",
+    "sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${WORK}/private/reproduction-final/fixture-akumajou-dracula-jp-1",
+    "${WORK}/private/reproduction-final/akumajou-dracula-jp.inputs.txt",
+    "fixture",
+    "208200",
+    "208279",
+    "1",
+    "${WORK}/private/reproduction-final/capture-akumajou-dracula-jp.case1"
+  ],
+  "environment": {},
+  "executable_sha256": "617bd349db04ea0298b54c94f8b2a19b0b5243e365d113172a94623003cbee24",
+  "wall_seconds": 0.6175297959998716,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152372,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "cae393dcd07e68e8aeff9c1081aabddac86000a86bf69604674c055ec4d7af53"
+}

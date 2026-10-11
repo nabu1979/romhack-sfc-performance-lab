@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${WORK}/private/profile-probe",
+    "${WORK}/private/synthetic-2.sfc",
+    "${WORK}/source/sa1-2m.bml",
+    "${RESEARCH_PARENT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${WORK}/private/synthetic-2-fixture",
+    "${WORK}/source/capture-inputs.txt",
+    "fixture",
+    "208200",
+    "208273",
+    "1",
+    "${WORK}/private/synthetic-2"
+  ],
+  "environment": {},
+  "executable_sha256": "d90494022e05d7d00832ac4c816f1be8596493a4a67535f2c9d7cc5e6b6eb8b4",
+  "wall_seconds": 0.5669403670035535,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152232,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "7797ab7de842d4409bf621a1c012aafb10308904e531fac4d296ff7f6e4ea97a"
+}
