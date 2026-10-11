@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/private/bus-probe",
+    "${LAB_ROOT}/${PRIVATE_INPUTS}/rs1/normalized/Romancing-Sa-Ga-J-Rev1-normalized.sfc",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/source/rs1-source.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "600",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/private/final-reproduction/private/rs1-on",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/source/no-input.txt",
+    "capture",
+    "0387c6",
+    "038812",
+    "4",
+    "-"
+  ],
+  "environment": {
+    "SFC_PUBLICATION_CONFIG": "${LAB_ROOT}/sfc-natural-jobs-20261011/private/final-reproduction/private/rs1-publication.config",
+    "SFC_SYNTHETIC_SAVE": "0",
+    "SFC_SAVE_MAPPER": "lorom",
+    "SFC_ROOT_RETURN_BYTES": "2",
+    "SFC_CAPTURE_STRIDE": "60",
+    "SFC_PUBLICATION_GATE_BYTES": "1"
+  },
+  "executable_sha256": "c9d18bf26518d3d9c4e2dde1e07137e8f330b9af28ffc4a8475c81381c3c9826",
+  "wall_seconds": 24.436323062996962,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 150656,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "9b3f22a4b5a492a0d5c82ec5aaf1fbad978ee8df92597ad997f6c303a1d93e86"
+}

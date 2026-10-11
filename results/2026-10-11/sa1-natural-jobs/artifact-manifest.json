@@ -1,0 +1,538 @@
+{
+  "files": {
+    "ROADMAP.md": {
+      "bytes": 11073,
+      "sha256": "d950c7e0debf955f2036a252aa23b46e889c62e207505039030bcb073ca3c95e"
+    },
+    "README.md": {
+      "bytes": 9493,
+      "sha256": "4ca50d4f02b43dc3f405b00e57268c3ae3cadbe6203c6b0980d397fec704b24f"
+    },
+    "docs/REPOSITORY_GUIDE.md": {
+      "bytes": 16016,
+      "sha256": "964a7c056869d46b5a795185455d049055582e4ac638c06c70d54c3e0a290147"
+    },
+    "docs/SA1_NATURAL_JOB_ADAPTERS_2026-10-11.md": {
+      "bytes": 12213,
+      "sha256": "971a0558e5ba648bb8469d30ad6a9b9ed1763eb3a61dfb21f109bd7963c77970"
+    },
+    "experiments/sa1-profile-runtime/README.md": {
+      "bytes": 10230,
+      "sha256": "adb82a68086bb294024bf99856d1c1c8d62ea12f08af104aae2ac7159c7f70a9"
+    },
+    "experiments/sa1-profile-runtime/tools/check_rs1_natural_job.py": {
+      "bytes": 9051,
+      "sha256": "c280a00647820bc1813ec1e6bcf8b92d2af230a9118e117a8159e8094a88273e"
+    },
+    "experiments/sa1-profile-runtime/tools/isolated_job.py": {
+      "bytes": 9802,
+      "sha256": "1e184c3c7519d0235ec3ef244d69cae59dff22e093565dc1e0bca2308c7af166"
+    },
+    "experiments/sa1-profile-runtime/tools/test_return_contract.py": {
+      "bytes": 1157,
+      "sha256": "6666f81cee4c9d6e5d7cc0f29660f4310cd639418ea0b67d59b32b6097317bba"
+    },
+    "experiments/sa1-profile-runtime/tools/run_extracted_cases.py": {
+      "bytes": 6399,
+      "sha256": "39f0bc58e34b1bab6db6ec4c915181313f2ebcc3d505b7b41c03e166d25f58e2"
+    },
+    "experiments/sa1-profile-runtime/tools/test_dynamic_contract.py": {
+      "bytes": 3251,
+      "sha256": "0da65c51690d4b76265b79a95b8e189c0f7eb3271689e184151dce44f27f289b"
+    },
+    "experiments/sa1-profile-runtime/tools/probe_source_mapping.py": {
+      "bytes": 3820,
+      "sha256": "077c1aa319e9a09d534adbc52de7cb9fbe2dfa2bbfac721dcb32ec178390896b"
+    },
+    "experiments/sa1-profile-runtime/tools/test_publication_checker.py": {
+      "bytes": 4045,
+      "sha256": "40f3a9ca6edfc84657248edfc56c1d3dd0321f6eb5d1b34faead420b1012ff21"
+    },
+    "experiments/sa1-profile-runtime/tools/build_publication_probe.py": {
+      "bytes": 3261,
+      "sha256": "2a6ec7bbb5f498e34a8017ec9e9fb269f19c02f76bf0a1ee53003253bdcc271d"
+    },
+    "experiments/sa1-profile-runtime/tools/test_core.py": {
+      "bytes": 4948,
+      "sha256": "6ea23c10f93e4ecc915ba3b297002bb82d67a1ec632b61ca3a941006a3177c9b"
+    },
+    "experiments/sa1-profile-runtime/tools/run_captured_ff6_job.py": {
+      "bytes": 2719,
+      "sha256": "4d9c06e526e4cfbbd2818cba6c82345b2f9fc1edf092ef04f825d8a9d45fb267"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_six_title.py": {
+      "bytes": 1827,
+      "sha256": "ae4567001189cf5113416a5713610c0b995e2c72b20dde29abeeeba562c76eef"
+    },
+    "experiments/sa1-profile-runtime/tools/test_ff6_publication.py": {
+      "bytes": 2109,
+      "sha256": "7a532ed49466462abafdc556d39247e2951559c1b25ee2b6d4ded483c7a9180b"
+    },
+    "experiments/sa1-profile-runtime/tools/run_dynamic_rejections.py": {
+      "bytes": 3714,
+      "sha256": "2c050ec2a0abd62ad098ccd0faefbbf6de05097ec70ce19a8f912eaf223c8d19"
+    },
+    "experiments/sa1-profile-runtime/tools/check_chou_boundaries.py": {
+      "bytes": 1148,
+      "sha256": "e3f1f0642eee48008c105b21b4906648c43c0c9cceaf8954718f5f982f139507"
+    },
+    "experiments/sa1-profile-runtime/tools/run_publication_controls.py": {
+      "bytes": 1665,
+      "sha256": "fd174e0eff9ba2a0f8dda70e73d095a7b99a789c71ab6edb54949981481393bf"
+    },
+    "experiments/sa1-profile-runtime/tools/test_isolated_job.py": {
+      "bytes": 6808,
+      "sha256": "7a437baeeaaf9fc503dfebe3bbff30b78bc388df7536e63286a74590cc8de82c"
+    },
+    "experiments/sa1-profile-runtime/tools/publication_contract.py": {
+      "bytes": 2041,
+      "sha256": "e4067f17f9435d42d230e499ebdb4f2c6b798ea2d8facfd6b7f2675036392f80"
+    },
+    "experiments/sa1-profile-runtime/tools/source_mapping.py": {
+      "bytes": 8616,
+      "sha256": "d1f7f5cf2ff370029f4ca1597b27405871f2ee1170b4402dcc2d4e3c989d297c"
+    },
+    "experiments/sa1-profile-runtime/tools/test_source_mapping.py": {
+      "bytes": 5865,
+      "sha256": "4398cfe78f08d4482ae816c15ca4e321887b7609059baf86b6f74c00f973e089"
+    },
+    "experiments/sa1-profile-runtime/tools/build_fixture.py": {
+      "bytes": 2581,
+      "sha256": "d05244f389a6c260252a43362d4f388a661c57640ad9e028c4f63f451d3a6b84"
+    },
+    "experiments/sa1-profile-runtime/tools/dynamic_contract.py": {
+      "bytes": 6128,
+      "sha256": "49a52a6ca12f5eab2354d140ae60039c70f3c709fbc26dc825482e207c5929be"
+    },
+    "experiments/sa1-profile-runtime/tools/run_save_controls.py": {
+      "bytes": 3236,
+      "sha256": "f85f0660151f114cf4d057529f8cafe1c9f6d8c5cfe93614937f1ebaf114d973"
+    },
+    "experiments/sa1-profile-runtime/tools/core.py": {
+      "bytes": 18573,
+      "sha256": "81440ffae53c74bccdc163b68c34bb6f42f8472dfb2e6a003ca8d45a1429406d"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_publication.py": {
+      "bytes": 2990,
+      "sha256": "5277cd26f29c2ccdb3c0c4e65d05833c18b96c541db65e76c394d02f1488cd59"
+    },
+    "experiments/sa1-profile-runtime/tools/check_ff6_natural_publication.py": {
+      "bytes": 14267,
+      "sha256": "16ee22ceb71599d359f74711fab7a531f487f529f4dbe92c694bc22b535704e5"
+    },
+    "experiments/sa1-profile-runtime/tools/workspace.py": {
+      "bytes": 534,
+      "sha256": "dfcbe770f66fce0a2a679688341c85f6b9c7a64dd707ccb113084077930964d0"
+    },
+    "experiments/sa1-profile-runtime/tools/check_publication.py": {
+      "bytes": 5634,
+      "sha256": "810d19ff15748822067e2268e59342ba02fe1c93b8b0b498a537be3c47e409a5"
+    },
+    "experiments/sa1-profile-runtime/tools/run_bounded.py": {
+      "bytes": 1949,
+      "sha256": "2efd43ba30939ca1e415165a9db7cfb6787d60bd359d67e846ec8293674b6350"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_natural_jobs.py": {
+      "bytes": 3408,
+      "sha256": "2d4fa7de23b39ac2c279bc48c9d51f796dd97d272005d45e610b9a4359988eb5"
+    },
+    "experiments/sa1-profile-runtime/tools/reproduce_dynamic.py": {
+      "bytes": 1700,
+      "sha256": "de2294a20f3a0e5ddfc4b6da8864c2f16a3d6a5c5079bd2266d9fc55c985b027"
+    },
+    "experiments/sa1-profile-runtime/tools/run_dynamic_cases.py": {
+      "bytes": 2195,
+      "sha256": "83250a836b2395200d79be186925a90a6ed3a6a80c1769149ecd116f5c23d77e"
+    },
+    "experiments/sa1-profile-runtime/tools/run_captured_job_rejections.py": {
+      "bytes": 2948,
+      "sha256": "ed0b38dd3a765cea6c3af13c739ac5d4aca7f5ba4d19153eed75a26cca0342d0"
+    },
+    "experiments/sa1-profile-runtime/tools/prepare_observer.py": {
+      "bytes": 913,
+      "sha256": "1594ee1b6e34689c692d798e9d915a388fcfc39f36e973e0684a1dd9cd9a5fb6"
+    },
+    "experiments/sa1-profile-runtime/tools/probe_wram_port.py": {
+      "bytes": 2274,
+      "sha256": "6f8bf4316630d5c5b74b4725baf6017d3af8349cf21f937f7f6a1fd6fca82295"
+    },
+    "experiments/sa1-profile-runtime/tools/replay_historical_cases.py": {
+      "bytes": 2930,
+      "sha256": "6981fe3112752664e77bcaaeca018733fce700743e043d503468f72d54cd81d7"
+    },
+    "experiments/sa1-profile-runtime/tools/build_observer.py": {
+      "bytes": 1226,
+      "sha256": "c70503a388b0281413469cdf838daf61bac64b4fa12707ee7c86aeee33c0e7d1"
+    },
+    "experiments/sa1-profile-runtime/tools/verify_cases.py": {
+      "bytes": 5283,
+      "sha256": "eeeae488dec6bcf7df1b852846661bb79b942533352e9b2975436eec6a8c3228"
+    },
+    "experiments/sa1-profile-runtime/tools/test_bus_internal_return.py": {
+      "bytes": 1442,
+      "sha256": "c6ee0b8cca9bf59c8fe7a5bb54e0d3f4916eaeac6e191620404652914f8d6668"
+    },
+    "experiments/sa1-profile-runtime/tools/check_historical_regression.py": {
+      "bytes": 2121,
+      "sha256": "4a4d4e49767367c5a978550f1ce084bc1c2363c2009c074f6c2957ffbc36d5a8"
+    },
+    "experiments/sa1-profile-runtime/tools/check_bus_contract.py": {
+      "bytes": 4767,
+      "sha256": "de299e3b32d19cce93ef96c2e3a0ef877c36fe0b93be3b9f0135e506738931a8"
+    },
+    "experiments/sa1-profile-runtime/source/chou-resume-inputs.txt": {
+      "bytes": 5350,
+      "sha256": "aea17938e9cc0c0227d16cb69bd0cbf152e4a0d6d8fcd470902cd91aa7f3e398"
+    },
+    "experiments/sa1-profile-runtime/source/ff6-source.bml": {
+      "bytes": 386,
+      "sha256": "9872b52a62ed6429eadd60c4bd33c6fe6fdbbbc2181061b3c31a30b027c24115"
+    },
+    "experiments/sa1-profile-runtime/source/rs1-source.bml": {
+      "bytes": 364,
+      "sha256": "7183fb1308cf96ce19ca8f357eeca79eca5266b8620c3162b559df46f318f523"
+    },
+    "experiments/sa1-profile-runtime/source/capture-chou-inputs.txt": {
+      "bytes": 11670,
+      "sha256": "eeddf519c457f2faf737ed33f3341a63db097e55ec7447a1c8188110f6cd77e8"
+    },
+    "experiments/sa1-profile-runtime/source/synthetic-save.hpp": {
+      "bytes": 809,
+      "sha256": "0fda6a90d8a4cf3a8de5796d3a3038cb307ed0ae941df0e3916c4e08edada8ef"
+    },
+    "experiments/sa1-profile-runtime/source/passive-bus-hooks.patch": {
+      "bytes": 5679,
+      "sha256": "200feb554eca9caa959497fe78093f4bf0f9bed89f4551ce67bb90835426e1e3"
+    },
+    "experiments/sa1-profile-runtime/source/lorom-1m.bml": {
+      "bytes": 215,
+      "sha256": "c070ade42886f9141f4b17af6f63591a14ace158b357d5bccec2982c03099a6e"
+    },
+    "experiments/sa1-profile-runtime/source/chou-publication-watch.txt": {
+      "bytes": 59,
+      "sha256": "79396ea81da445519fc9b25b5c09082ff3c31e07d740ded4068d4f96e077a315"
+    },
+    "experiments/sa1-profile-runtime/source/profile-harness.cpp": {
+      "bytes": 17986,
+      "sha256": "6261e39928810a6b65a0096268577e14fa33f8972ee33ce7e340061049652bf5"
+    },
+    "experiments/sa1-profile-runtime/source/no-input.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/sa1-profile-runtime/source/sa1-1m-save-canary.bml": {
+      "bytes": 655,
+      "sha256": "2971259eb93482f728b185524098381814b5c0b3c32d472e80f2fc8eb6c4f6b4"
+    },
+    "experiments/sa1-profile-runtime/source/sa1-2m.bml": {
+      "bytes": 671,
+      "sha256": "2e31d104484d85638befc050ef6c2a408b527c68a465a8a9b888f1916f16277f"
+    },
+    "experiments/sa1-profile-runtime/source/passive-bus-hooks-provenance.json": {
+      "bytes": 2078,
+      "sha256": "aa0995f37ec985a55d91377254f07a951bc50261a0f412b86bfc48d704b6289c"
+    },
+    "experiments/sa1-profile-runtime/profiles/contra-spirits-jp-palette-tail.json": {
+      "bytes": 3300,
+      "sha256": "6e24ef4e943aae6c16a397acc8fb73f5de502ad345dc8f461d0cd0b9e1c18d6c"
+    },
+    "experiments/sa1-profile-runtime/profiles/chou-makaimura-jp-oam-init-publication.json": {
+      "bytes": 3438,
+      "sha256": "eb081528de7b50f99d6341b9192c8e7791a6d32ab0fe536e29fba2b33b8eadcf"
+    },
+    "experiments/sa1-profile-runtime/profiles/rs1-jp-rev1-double-x.json": {
+      "bytes": 2352,
+      "sha256": "699e52d0c73b7a1b682fd7ab7d0be26fa92c1a319dfba582ab4012e5d6ef2762"
+    },
+    "experiments/sa1-profile-runtime/profiles/gradius3-jp-oam-v01.json": {
+      "bytes": 3657,
+      "sha256": "372c570f52758b30b1b703cf57310992075d8c9784dd5a429264a7275c2c9982"
+    },
+    "experiments/sa1-profile-runtime/profiles/contra-spirits-jp-state-leaf.json": {
+      "bytes": 2491,
+      "sha256": "fa73c49f1b25da19408bcde9793970f925e03726e487c208e27ba4b18d766d8c"
+    },
+    "experiments/sa1-profile-runtime/profiles/akumajou-dracula-jp-state-leaf.json": {
+      "bytes": 2499,
+      "sha256": "b4f63c94f64ba1aba65e20359a99d0ea6d2122d4f7710b8554da18c4d50887f0"
+    },
+    "experiments/sa1-profile-runtime/profiles/ff6-jp-clear-char-prop.json": {
+      "bytes": 2654,
+      "sha256": "4bd415c8249c58c98d0fedce584eec3b56f31c4767c8f04b41ac29f6288fb68d"
+    },
+    "experiments/sa1-profile-runtime/profiles/chou-makaimura-jp-oam-init.json": {
+      "bytes": 2997,
+      "sha256": "cdfe83dff84d5df5b5ca4ac5c3b4763cbd20228c9ee235b11731e1b41a45085c"
+    },
+    "experiments/sa1-profile-runtime/profiles/ff6-jp-title-palette-captured.json": {
+      "bytes": 4881,
+      "sha256": "c0cf91f38302cedc80dd48556dcbb9a970b65c046b6532e017127bef29661def"
+    },
+    "results/2026-10-11/sa1-six-title-contracts/README.md": {
+      "bytes": 1656,
+      "sha256": "86a6dc9690a3d01ee3980165e6beee5198260eca8caa1d4f94e6ebf264e098d2"
+    },
+    "results/2026-10-11/sa1-natural-jobs/provenance.json": {
+      "bytes": 3451,
+      "sha256": "96c04642805bd6efc5add4da1dc217651895a9ecc35aed481a66158074fe610f"
+    },
+    "results/2026-10-11/sa1-natural-jobs/input-immutability.json": {
+      "bytes": 4903,
+      "sha256": "f61c512e1aa4ad34d27c8b3dc85e4a1b24a2637964bf45e35c7c95c983da84d3"
+    },
+    "results/2026-10-11/sa1-natural-jobs/historical-code-regression.json": {
+      "bytes": 1953,
+      "sha256": "8daab9b90954daf9bd0c704fc265f5c56a9cb0d59475d6248aa1ee430171d371"
+    },
+    "results/2026-10-11/sa1-natural-jobs/historical-capture-replay.json": {
+      "bytes": 25023,
+      "sha256": "c27403753ffdaa98ae2547dd2156838b1a2f6f42e2c83d5e93e542ed20d7740e"
+    },
+    "results/2026-10-11/sa1-natural-jobs/ff6-observer-noninterference.json": {
+      "bytes": 5567,
+      "sha256": "3ac88186e7b9c688165b8e4fac9ac04b26b0353ffac063c78c54158642710875"
+    },
+    "results/2026-10-11/sa1-natural-jobs/captured-job-rejections.json": {
+      "bytes": 11433,
+      "sha256": "7b1823855929f016a7beaac9eb1283a2a77a2db597c477f67b65633f19b9c921"
+    },
+    "results/2026-10-11/sa1-natural-jobs/ff6-natural-job.json": {
+      "bytes": 28495,
+      "sha256": "1d0607ba597a92fc1ec90b0e7ca79cdf7fc4833b290485f1f56f603367115753"
+    },
+    "results/2026-10-11/sa1-natural-jobs/failure-and-correction-log.json": {
+      "bytes": 805,
+      "sha256": "f164eb639f56fe88653a6553b5e62c05b942b41916f812dd9de134f3fe2d9787"
+    },
+    "results/2026-10-11/sa1-natural-jobs/rs1-natural-job.json": {
+      "bytes": 6750,
+      "sha256": "abe805757c2f0d5be944cf2e996ee6da19ec7641bd05854b6cd22bd639d7798f"
+    },
+    "results/2026-10-11/sa1-natural-jobs/rs1-checker-negatives.json": {
+      "bytes": 712,
+      "sha256": "51b55f083ffbda717fd0d42136d369d19ba2038a5558750c2b555de9490a6bdd"
+    },
+    "results/2026-10-11/sa1-natural-jobs/source-immutability.json": {
+      "bytes": 225,
+      "sha256": "ae93b8b6dd6943fd18c4e040a5f596f04be13663ae5a860fe1b1cb9ede46ed99"
+    },
+    "results/2026-10-11/sa1-natural-jobs/unit-tests.log": {
+      "bytes": 99,
+      "sha256": "c32f90e688f5c4d3fb061f625b50bf822cf95dd0276f6146d1713f1bc887bc16"
+    },
+    "results/2026-10-11/sa1-natural-jobs/README.md": {
+      "bytes": 1425,
+      "sha256": "7d665ed2f4f16979c36a43efcf6d3db17ed0942bda89da905d91f2db056ec326"
+    },
+    "results/2026-10-11/sa1-natural-jobs/ff6-original-publication.json": {
+      "bytes": 2811,
+      "sha256": "7e72c0156bd0135fe7b66ea83bb4478061638b21b711692e53bce471502b20b8"
+    },
+    "results/2026-10-11/sa1-natural-jobs/synthetic-leaf-regression.json": {
+      "bytes": 57586,
+      "sha256": "185ecfb480e6382f5515d3e7e6373e716a5e019c48b64ff4e1ab0c49f796b507"
+    },
+    "results/2026-10-11/sa1-natural-jobs/observer-noninterference.json": {
+      "bytes": 661,
+      "sha256": "8919f2b0fd9a99784ad3d3df2ea066e216165fe4e606ddad80b9af68975842fc"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/compile-cpu-natural-v04.json": {
+      "bytes": 1098,
+      "sha256": "4ea2498ad79fce7e64d42d5e88f262ee7419fd75fb544a6426ea4c7c17e9a57a"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/rs1-on.json": {
+      "bytes": 1287,
+      "sha256": "0d97f308ccf4f7ea94e9c1d11a774b0fbbf46a09b4564bd42f89114e47232997"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/reject-counter32.json": {
+      "bytes": 1204,
+      "sha256": "0d04b79ca32a2bde91e14b7985f7e57ad1c8306d60c3b8457d489e8fce22cfa0"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/palette-sa1-2.json": {
+      "bytes": 1193,
+      "sha256": "901c503b86a32de10c4594c78b62e539ae09259ec55592c05efc60f835abbf1d"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/akumajou-dracula-jp-1-oracle.json": {
+      "bytes": 1087,
+      "sha256": "0e792955b22515563b3a3e4e5f35d1c5c95470be3d7f7174318b969dd29565fc"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/chou-makaimura-jp-1-oracle.json": {
+      "bytes": 1084,
+      "sha256": "8802cfa341a8d224993500aa4078ba54671c455c35913df057b5c030841ab5ec"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/palette-sa1-1.json": {
+      "bytes": 1193,
+      "sha256": "9390abf9ae4ca06c7e1edf806a90d9f55c1414997bc4970f2d27217e1d664987"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/ff6-on.json": {
+      "bytes": 1282,
+      "sha256": "dbf2ce0eb96561106eaaa314ccfe92edd0aca53b05a709fdd21bc0014087ecf8"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/reject-index_nonzero.json": {
+      "bytes": 1215,
+      "sha256": "ed128be0afaf13fe993d388f1ebbeaaac10433220d389baae7e6f66616979121"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/ff6-case1-source.json": {
+      "bytes": 1141,
+      "sha256": "09dad9902669949ff327f70487c3b5b78639267308956fc3b8ee89b40a9e0121"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/ff6-case3-source.json": {
+      "bytes": 1141,
+      "sha256": "6046b1d34fc468f7fdf6c6552774133a067e17a2c3551dbc875634ff212dbc34"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/rs1-case3-sa1.json": {
+      "bytes": 1155,
+      "sha256": "762af984bb8b7b159ccca0028d78e279326b072edb1fc45ef7d24f47cf54cd7a"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/reject-counter_ffff.json": {
+      "bytes": 1213,
+      "sha256": "d1ca04ac8e1b20918fb711e709b755864db40f6f588f6ffd88d1ef20e3079ceb"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/link-natural-v04.json": {
+      "bytes": 2309,
+      "sha256": "666b6d637469c54dab21f76b821a2c15a03396b2da07df2657e67e54dbe6dbd8"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/akumajou-dracula-jp-0-oracle.json": {
+      "bytes": 1087,
+      "sha256": "cd0a7e2552aea91b647a8bd5138a27feeb9901d158c40148fba5aa1dc1543954"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/chou-makaimura-jp-0-oracle.json": {
+      "bytes": 1083,
+      "sha256": "2031ce432651d777a742d132bf68484689f93a62babd87f88060014c321fe3a0"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/palette-oracle3.json": {
+      "bytes": 1173,
+      "sha256": "52e1087354c0feb502f71d64fad149ba71b537329c0b7422af0fbe731e796dae"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/ff6-case1-sa1.json": {
+      "bytes": 1155,
+      "sha256": "5c519035716bb6c43881565fe8e4bfd5224733b59fa02e483dbd869a907a0b5f"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/rs1-case1-source.json": {
+      "bytes": 1141,
+      "sha256": "0fd123e892446334a84e6ae550eca41474df71798a5bb2c9a8a7ed493bc1a8af"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/rs1-case2-sa1.json": {
+      "bytes": 1155,
+      "sha256": "50eb394aed3a908dc58068f5f7ba50a18bb1cff2a7a8ee83e0f3685502ad9bd1"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/rs1-case0-source.json": {
+      "bytes": 1141,
+      "sha256": "cc44c598b35476f1018b03373463611732b0ee4822caadc5ad33664b031c2fc9"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/reject-current_pointer.json": {
+      "bytes": 1222,
+      "sha256": "b6a5a2d18162e68e32ec4ea1c573a06adc1ddce7d7a0719c0150786b901969c9"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/palette-sa1-3.json": {
+      "bytes": 1193,
+      "sha256": "509a63149f2d15eba32a8a54fae64bc403712c255730d3ba323ee859c972e887"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/contra-spirits-jp-0-fixture.json": {
+      "bytes": 1122,
+      "sha256": "5a37e720813837ed2fdd2a4eea7253a3fba713490370585bc6f88792e01e4e85"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/ff6-case2-sa1.json": {
+      "bytes": 1155,
+      "sha256": "efb05638804eff69fcab612a4aaa6940ee7d03eeb0bea9d3d35f9a7ef8654e95"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/compile-harness-natural-v04.json": {
+      "bytes": 1076,
+      "sha256": "d77c1cc310f88fb09182054c7fa445fbffb11e0465cc3cfb52b0702550043dc5"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/chou-makaimura-jp-1-fixture.json": {
+      "bytes": 1122,
+      "sha256": "a971d9fc52cc9df16c12e08c66ac86749ca82fdbded8473e183eef67ed30bd41"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/palette-oracle2.json": {
+      "bytes": 1174,
+      "sha256": "34a65527fd4de93cef637880a8f0c22d64df5d63af4a5bda52a697b5669287cd"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/ff6-case3-sa1.json": {
+      "bytes": 1155,
+      "sha256": "5d454bf83db42deb9026b338c9a7c23db7bbf78669e4383389f2a88ffd72c188"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/palette-oracle0.json": {
+      "bytes": 1174,
+      "sha256": "d80a13f93abed3a98b8a43f387ee50fadec5dedb770995ac17e349f022b52af7"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/akumajou-dracula-jp-1-fixture.json": {
+      "bytes": 1128,
+      "sha256": "6259d24c4ecc06bb27d6fe7c0ff09c9ee9c782fb01905f1d05ce2d569d1f82eb"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/rs1-case2-source.json": {
+      "bytes": 1141,
+      "sha256": "b5780dfd615464d9cf41cf05c906097cbf8ebaac9a467e924ad0f1b71039f2be"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/chou-makaimura-jp-0-fixture.json": {
+      "bytes": 1121,
+      "sha256": "92cb01c8565950dc9092e631bd2513aaf564d4afc8f86ab49f649f3218c93b9f"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/palette-oracle1.json": {
+      "bytes": 1174,
+      "sha256": "11b75279a44e980941ad1336cb8bbf00a92342b208b80bd50b210f28204fbce2"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/contra-spirits-jp-1-oracle.json": {
+      "bytes": 1081,
+      "sha256": "a05ac299a43add2dee0fe5b29617e1d0e70770faee0fca3e55a7e9281df7b748"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/reject-already_published.json": {
+      "bytes": 1228,
+      "sha256": "90bd57734e45bd396dcfafeb07e5e2240fcd53ab6668c5463e2a30f06f4cecb7"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/contra-spirits-jp-0-oracle.json": {
+      "bytes": 1081,
+      "sha256": "9c354dc677c2c4c5ef327fa185afd2ae8b94e9115cf8afc940a624449d85a3b7"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/reject-target_pointer.json": {
+      "bytes": 1219,
+      "sha256": "2d746f768afa4022887c2c1474313a6d0e17613e8a9a183d5fedceed45e91bed"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/palette-sa1-0.json": {
+      "bytes": 1193,
+      "sha256": "84d79bfc95d40570e08e8088197ca28562f6d568a2f2479fc6abdb666ed9f585"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/compile-coprocessor-natural-v04.json": {
+      "bytes": 1122,
+      "sha256": "dea69acbd33d4aff804e77eb05d910fe8e787cd4de8417f2e952946965b4dcf0"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/ff6-case0-source.json": {
+      "bytes": 1141,
+      "sha256": "4cdccdeb3cafe85a4cc8a394a88fc2df407ac5d8af0569967848a5a0c4b8e305"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/contra-spirits-jp-1-fixture.json": {
+      "bytes": 1122,
+      "sha256": "8e252ed4a9529a4ad28f1270746d0bf18589957de3d8a200ab9bf9285d644bbf"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/ff6-case0-sa1.json": {
+      "bytes": 1155,
+      "sha256": "5c9088b4e0584ecd110d8edde9976cb0f786dd283714dd4c1980470f88ad5d95"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/ff6-case2-source.json": {
+      "bytes": 1141,
+      "sha256": "a8352d5afc94baeedd3f4c5cf346ecd6ac93ba26941de8a19e1e58968a842739"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/rs1-case1-sa1.json": {
+      "bytes": 1155,
+      "sha256": "691b889335402d6903d1713ba823c2286bac1184a9616bb02daba30d2d0c31af"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/ff6-off.json": {
+      "bytes": 1155,
+      "sha256": "a7dc96ac634c40be255dbdd595f1d089c020dc09672122568def292fb581e81c"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/rs1-case3-source.json": {
+      "bytes": 1141,
+      "sha256": "133f0383dc87184348ddbc3575e307e83f3dc417a9c97fa640342703e953d6f4"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/rs1-case0-sa1.json": {
+      "bytes": 1155,
+      "sha256": "b8aa1e7d00b0aa90432e67031d61d8fd8cd2e1e25d58eaf2b1c8015b9e23c073"
+    },
+    "results/2026-10-11/sa1-natural-jobs/resources/akumajou-dracula-jp-0-fixture.json": {
+      "bytes": 1128,
+      "sha256": "0b7fa335799d44831d8bdcf4f0d724fcd38e02a7de78758cd3f9700a23c0e85d"
+    }
+  },
+  "baseline_commit": "a212263127bf8dcf172d26ef06c0ee3cd5640683",
+  "scope": "only this staged update; untouched repository files are not listed"
+}

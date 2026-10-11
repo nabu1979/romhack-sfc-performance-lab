@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "id": "ff6-jp-title-palette-captured",
+  "purpose": "natural title palette job; isolated captured-WRAM/RTS/pointer/DBR adapters only",
+  "source": {
+    "sha256": "7187333502021addc80ce27d5b0b4316dcac9318871e1c3ed5ed474b10177b65",
+    "bytes": 3145728,
+    "mapper": "hirom",
+    "mapmode": 49,
+    "cartridge_type": 2,
+    "header_revision": 0,
+    "header_offset": 65472,
+    "sram_bytes": 8192
+  },
+  "kernel": {
+    "file_offset": 29492,
+    "source_pc": 8287028,
+    "bytes": 157,
+    "entry_mx": [
+      false,
+      false
+    ],
+    "return_opcode": 96,
+    "allow_context_opcodes": [],
+    "require_full_byte_coverage": true,
+    "expected_instruction_sites": 82,
+    "relocate_internal_control": true,
+    "data_relocations": [],
+    "sha256": "7e03a7a1bd4005c0a0210fbba674de18ab60b53a550b6009ec52ff0fc5f44552",
+    "origin": "captured-wram"
+  },
+  "abi": {
+    "entry_d": 0,
+    "entry_dbr": 126,
+    "entry_e": false,
+    "worker_d": 0,
+    "worker_dbr": 0,
+    "pass_registers": "a-x-y-p",
+    "capture_exit": "dynamic",
+    "exit_mx": [
+      false,
+      false
+    ],
+    "output_d_matches_entry": true,
+    "exit_d": 0,
+    "output_dbr_matches_entry": true,
+    "entry_decimal": false,
+    "scpu_mailbox_dbr_adapter": true
+  },
+  "transfers": {
+    "inputs": [
+      {
+        "region": "iram",
+        "wram_offset": 0,
+        "device_offset": 0,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 224,
+        "device_offset": 224,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 227,
+        "device_offset": 227,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 241,
+        "device_offset": 241,
+        "bytes": 2,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 12480,
+        "device_offset": 640,
+        "bytes": 32,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 31685,
+        "device_offset": 672,
+        "bytes": 32,
+        "method": "cpu16"
+      }
+    ],
+    "outputs": [
+      {
+        "region": "iram",
+        "wram_offset": 231,
+        "device_offset": 231,
+        "bytes": 10,
+        "method": "cpu16"
+      },
+      {
+        "region": "iram",
+        "wram_offset": 12480,
+        "device_offset": 640,
+        "bytes": 32,
+        "method": "cpu16"
+      }
+    ]
+  },
+  "layout": {
+    "output_bytes": 1048576,
+    "boot_file_offset": 524288,
+    "interface_file_offset": 524800,
+    "image_file_offset": 528384,
+    "kernel_iram": 1024,
+    "worker_iram": 1792,
+    "image_bytes": 1024,
+    "sa1_stack_top": 495,
+    "mailbox_iram": 512
+  },
+  "live_boot": {
+    "initial_scpu_stack": 7679
+  },
+  "status": "natural input, isolated worker only; not a full title or live call-site patch",
+  "integration_status": "isolated-kernel-only",
+  "ownership_review": {
+    "status": "manual-static-and-execution-contract",
+    "mmio_in_kernel_allowed": false,
+    "stack_scratch_bound_bytes": 32,
+    "title_specific_interrupt_safety": "not established; no live hook admitted",
+    "data_access_proof": "natural CPU/SA1 ordered-bus verification for exact guarded pointers; no arbitrary pointer generalization"
+  },
+  "rom_id": "ff6-jp-clear-char-prop",
+  "source_image_policy": "isolated-captured-job",
+  "isolation": {
+    "original_save_access": "excluded",
+    "fixture_memory": "volatile-iram-only",
+    "rom_data_reads": false
+  },
+  "isolated_job_contract": {
+    "rts_root": true,
+    "internal_jsr_rts": true,
+    "window_bytes": 32,
+    "guards": [
+      {
+        "kind": "word-equals",
+        "offset": 0,
+        "value": 0
+      },
+      {
+        "kind": "word-equals",
+        "offset": 224,
+        "value": 12480
+      },
+      {
+        "kind": "word-equals",
+        "offset": 227,
+        "value": 31685
+      },
+      {
+        "kind": "word-range",
+        "offset": 241,
+        "minimum": 0,
+        "maximum": 31
+      },
+      {
+        "kind": "byte-equals",
+        "offset": 23,
+        "value": 0
+      }
+    ],
+    "worker_input_fixups": [
+      {
+        "device_offset": 224,
+        "source_wram_offset": 224,
+        "source_value": 12480,
+        "worker_value": 640,
+        "bytes": 2
+      },
+      {
+        "device_offset": 227,
+        "source_wram_offset": 227,
+        "source_value": 31685,
+        "worker_value": 672,
+        "bytes": 2
+      }
+    ],
+    "publication": "caller owns DP17; synchronous isolated job does not publish",
+    "source_payload": "kernel bytes from natural original-game WRAM capture; stable code SHA required before and after",
+    "kind": "indexed-two-window-transform-v1",
+    "zero_index_offset": 0,
+    "publication_gate": 23,
+    "comparison_word": 241
+  }
+}

@@ -9,7 +9,11 @@ SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な�
 - **過去の説明と経緯:** [保存履歴](docs/history/README.md)
 - **研究の独立性と既存資料の扱い:** [方針](docs/INDEPENDENCE_AND_SCOPE.md)
 
-## 最新の成果: 6タイトルの source mapper・保存RAM契約
+## 最新の成果: 自然なFF6/ロマサガ1の仕事量とadapter
+
+[結果・費用・安全な適用条件](docs/SA1_NATURAL_JOB_ADAPTERS_2026-10-11.md)。FF6の自然なpalette計算4入力を共通workerで再現し、受渡し込みで元CPUより約43–46%短い条件を確認。展開WRAM code・RTS・DBR・pointer変換を追加しました。ゲームROMへのlive組込みやFPS改善は未測定です。ロマサガ1は236回のHDMA表生成を監査し、scatterと走査線consumerに必要なadapterを整理。SA-1での速度はまだ測っていません。
+
+## 前段: 6タイトルの source mapper・保存RAM契約
 
 [6作比較・結果・適用条件](docs/SA1_SIX_TITLE_SOURCE_SAVE_CONTRACTS_2026-10-11.md)。FF6/ロマサガ1にも共通coreを再利用し、元mapperでのCPU結果とSA-1を8条件で照合。HiROMのmirror、SRAMのalias、合成保存のload/save/reload、故障を拒否する条件を検証しました。新2作は隔離leafの実証で、ゲーム全体の移植・save adapterは未対応です。
 

@@ -1,0 +1,708 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "title": "chou-makaimura-jp",
+      "case": 0,
+      "state": {
+        "passed": true,
+        "checks": {
+          "oracle_entry_registers": true,
+          "oracle_full_wram_input": true,
+          "oracle_full_wram_output": true,
+          "oracle_exit_registers": true,
+          "interface_input_bytes": true,
+          "sa1_entry_axy_p": true,
+          "sa1_entry_d_dbr": true,
+          "interface_entry_context": true,
+          "interface_output_bytes": true,
+          "interface_exit_context": true,
+          "sa1_exit_context": true,
+          "all_three_stack_deltas": true,
+          "executed_relative_instruction_trace": true,
+          "oracle_actual_return_pc_and_stack": true,
+          "interface_actual_return_pc_and_stack": true,
+          "worker_actual_return_pc_and_stack": true,
+          "no_uncontracted_wram_mutation": true,
+          "sa1_iram_input_bytes": true,
+          "no_uncontracted_sa1_iram_mutation": true,
+          "sa1_bwram_input_bytes": true,
+          "no_uncontracted_sa1_bwram_mutation": true
+        },
+        "output_bytes_checked": 44,
+        "output_sha256": "32a48d659d01e55d8c065440f481d37392aac81012af81a07836cc0a0402e75e",
+        "capture_input_sha256": "324591d4199a984a32e50371ec4ac5fe63bf7d9fb32f7fc6213d8baffdad6def",
+        "capture_output_sha256": "5995e1c0f76be8c144f20fc0c2fbae0b04a978ccf9a3be670be2be5fb0efbffe",
+        "oracle_wram_sha256": "5995e1c0f76be8c144f20fc0c2fbae0b04a978ccf9a3be670be2be5fb0efbffe",
+        "fixture_wram_sha256": "9a3fc565a2cfe2c5a5275a80f0ec91ddf34f03f8395da3f832acf5d62ddc2146",
+        "entry_registers": [
+          0,
+          4,
+          144,
+          280,
+          0,
+          50,
+          0,
+          0
+        ],
+        "exit_registers": [
+          128,
+          254,
+          144,
+          283,
+          0,
+          48,
+          0,
+          0
+        ],
+        "stack_scratch_window_bytes": 32,
+        "source_kernel_instructions": 77,
+        "cycles": {
+          "live_scpu_kernel_master": 2042,
+          "isolated_scpu_kernel_master": 2042,
+          "sa1_kernel_clock_counter": 580,
+          "scpu_interface_including_transfer_wait_master": 3916
+        },
+        "sa1_mutation_census": {
+          "iram": {
+            "changed_bytes": 12,
+            "unexpected_offsets": []
+          },
+          "bwram": {
+            "changed_bytes": 32,
+            "unexpected_offsets": []
+          }
+        },
+        "uncontracted_wram_offsets": [],
+        "unobserved_historical_fields": [
+          "original capture actual return PC absent in historical format; fresh oracle/interface/worker returns checked"
+        ]
+      },
+      "bus": {
+        "passed": true,
+        "checks": {
+          "ordered_data_reads_writes_equal": true,
+          "normalized_stack_accesses_equal": true,
+          "bus_class_census_equal": true
+        },
+        "scpu": {
+          "passed": true,
+          "events": 207,
+          "classes": {
+            "instruction": 160,
+            "game_data": 44,
+            "stack": 3
+          },
+          "logical_data_events": 44,
+          "logical_data_sha256": "e9bf2347cdd1e3e3eb39622d67e2b8161670f616c24c5f060288b625099b9139",
+          "logical_stack_sha256": "85737b5ab2ab735cfcc34a153384d00abd73d62a7b7e4a6b71611dd14e8d9368",
+          "output_bytes_written": 44,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "sa1": {
+          "passed": true,
+          "events": 207,
+          "classes": {
+            "instruction": 160,
+            "game_data": 44,
+            "stack": 3
+          },
+          "logical_data_events": 44,
+          "logical_data_sha256": "e9bf2347cdd1e3e3eb39622d67e2b8161670f616c24c5f060288b625099b9139",
+          "logical_stack_sha256": "85737b5ab2ab735cfcc34a153384d00abd73d62a7b7e4a6b71611dd14e8d9368",
+          "output_bytes_written": 44,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "scope": "instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines"
+      }
+    },
+    {
+      "title": "chou-makaimura-jp",
+      "case": 1,
+      "state": {
+        "passed": true,
+        "checks": {
+          "oracle_entry_registers": true,
+          "oracle_full_wram_input": true,
+          "oracle_full_wram_output": true,
+          "oracle_exit_registers": true,
+          "interface_input_bytes": true,
+          "sa1_entry_axy_p": true,
+          "sa1_entry_d_dbr": true,
+          "interface_entry_context": true,
+          "interface_output_bytes": true,
+          "interface_exit_context": true,
+          "sa1_exit_context": true,
+          "all_three_stack_deltas": true,
+          "executed_relative_instruction_trace": true,
+          "oracle_actual_return_pc_and_stack": true,
+          "interface_actual_return_pc_and_stack": true,
+          "worker_actual_return_pc_and_stack": true,
+          "no_uncontracted_wram_mutation": true,
+          "sa1_iram_input_bytes": true,
+          "no_uncontracted_sa1_iram_mutation": true,
+          "sa1_bwram_input_bytes": true,
+          "no_uncontracted_sa1_bwram_mutation": true
+        },
+        "output_bytes_checked": 44,
+        "output_sha256": "32a48d659d01e55d8c065440f481d37392aac81012af81a07836cc0a0402e75e",
+        "capture_input_sha256": "ba8dcbd384fbe60f43e04294a5f3b514b6b377fb7dca5f8efce7d6597e75dfa1",
+        "capture_output_sha256": "97bf1f2bebd7869394353e8aff02fa7440aab0b24d3a4c71d7c668a6344d93b7",
+        "oracle_wram_sha256": "97bf1f2bebd7869394353e8aff02fa7440aab0b24d3a4c71d7c668a6344d93b7",
+        "fixture_wram_sha256": "41902561efbc3a34ed62286bc2c6acf978df1139921e540342faa7b841758fc1",
+        "entry_registers": [
+          0,
+          0,
+          6,
+          280,
+          0,
+          51,
+          0,
+          0
+        ],
+        "exit_registers": [
+          128,
+          254,
+          6,
+          283,
+          0,
+          49,
+          0,
+          0
+        ],
+        "stack_scratch_window_bytes": 32,
+        "source_kernel_instructions": 77,
+        "cycles": {
+          "live_scpu_kernel_master": 2042,
+          "isolated_scpu_kernel_master": 2042,
+          "sa1_kernel_clock_counter": 580,
+          "scpu_interface_including_transfer_wait_master": 3916
+        },
+        "sa1_mutation_census": {
+          "iram": {
+            "changed_bytes": 12,
+            "unexpected_offsets": []
+          },
+          "bwram": {
+            "changed_bytes": 32,
+            "unexpected_offsets": []
+          }
+        },
+        "uncontracted_wram_offsets": [],
+        "unobserved_historical_fields": [
+          "original capture actual return PC absent in historical format; fresh oracle/interface/worker returns checked"
+        ]
+      },
+      "bus": {
+        "passed": true,
+        "checks": {
+          "ordered_data_reads_writes_equal": true,
+          "normalized_stack_accesses_equal": true,
+          "bus_class_census_equal": true
+        },
+        "scpu": {
+          "passed": true,
+          "events": 207,
+          "classes": {
+            "instruction": 160,
+            "game_data": 44,
+            "stack": 3
+          },
+          "logical_data_events": 44,
+          "logical_data_sha256": "e9bf2347cdd1e3e3eb39622d67e2b8161670f616c24c5f060288b625099b9139",
+          "logical_stack_sha256": "85737b5ab2ab735cfcc34a153384d00abd73d62a7b7e4a6b71611dd14e8d9368",
+          "output_bytes_written": 44,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "sa1": {
+          "passed": true,
+          "events": 207,
+          "classes": {
+            "instruction": 160,
+            "game_data": 44,
+            "stack": 3
+          },
+          "logical_data_events": 44,
+          "logical_data_sha256": "e9bf2347cdd1e3e3eb39622d67e2b8161670f616c24c5f060288b625099b9139",
+          "logical_stack_sha256": "85737b5ab2ab735cfcc34a153384d00abd73d62a7b7e4a6b71611dd14e8d9368",
+          "output_bytes_written": 44,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "scope": "instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines"
+      }
+    },
+    {
+      "title": "akumajou-dracula-jp",
+      "case": 0,
+      "state": {
+        "passed": true,
+        "checks": {
+          "oracle_entry_registers": true,
+          "oracle_full_wram_input": true,
+          "oracle_full_wram_output": true,
+          "oracle_exit_registers": true,
+          "interface_input_bytes": true,
+          "sa1_entry_axy_p": true,
+          "sa1_entry_d_dbr": true,
+          "interface_entry_context": true,
+          "interface_output_bytes": true,
+          "interface_exit_context": true,
+          "sa1_exit_context": true,
+          "all_three_stack_deltas": true,
+          "executed_relative_instruction_trace": true,
+          "oracle_actual_return_pc_and_stack": true,
+          "interface_actual_return_pc_and_stack": true,
+          "worker_actual_return_pc_and_stack": true,
+          "no_uncontracted_wram_mutation": true,
+          "sa1_iram_input_bytes": true,
+          "no_uncontracted_sa1_iram_mutation": true,
+          "sa1_bwram_input_bytes": true,
+          "no_uncontracted_sa1_bwram_mutation": true
+        },
+        "output_bytes_checked": 6,
+        "output_sha256": "ee49891bd5c553846d9bcb762f2766f5213074357fd66d63d48db3cefbce6eae",
+        "capture_input_sha256": "47b9f72d8ecbe9fadbf93f9f271fa085aedc440abb4459a2613eb2c7e441fb05",
+        "capture_output_sha256": "b579596370b6c21f53a738b35c05ad4c24f617ce67244ddcaa871c0250993e32",
+        "oracle_wram_sha256": "b579596370b6c21f53a738b35c05ad4c24f617ce67244ddcaa871c0250993e32",
+        "fixture_wram_sha256": "3f0ffde5c83584d69f1216aebfcac43ff5ef6885b01fd7113b0b7315f9b42cda",
+        "entry_registers": [
+          0,
+          0,
+          7936,
+          7676,
+          7936,
+          3,
+          1,
+          0
+        ],
+        "exit_registers": [
+          4112,
+          0,
+          7936,
+          7679,
+          0,
+          1,
+          1,
+          0
+        ],
+        "stack_scratch_window_bytes": 32,
+        "source_kernel_instructions": 23,
+        "cycles": {
+          "live_scpu_kernel_master": 782,
+          "isolated_scpu_kernel_master": 782,
+          "sa1_kernel_clock_counter": 190,
+          "scpu_interface_including_transfer_wait_master": 1948
+        },
+        "sa1_mutation_census": {
+          "iram": {
+            "changed_bytes": 8,
+            "unexpected_offsets": []
+          },
+          "bwram": {
+            "changed_bytes": 0,
+            "unexpected_offsets": []
+          }
+        },
+        "uncontracted_wram_offsets": [],
+        "unobserved_historical_fields": [
+          "original capture actual return PC absent in historical format; fresh oracle/interface/worker returns checked"
+        ]
+      },
+      "bus": {
+        "passed": true,
+        "checks": {
+          "ordered_data_reads_writes_equal": true,
+          "normalized_stack_accesses_equal": true,
+          "bus_class_census_equal": true
+        },
+        "scpu": {
+          "passed": true,
+          "events": 86,
+          "classes": {
+            "instruction": 47,
+            "stack": 7,
+            "game_data": 32
+          },
+          "logical_data_events": 32,
+          "logical_data_sha256": "fc5e29ae2a772b41b1a78df835f5800bc2e325c7527aa6a6f6296d055c8615df",
+          "logical_stack_sha256": "2eb04a31f1b49564b660485a7257deb38a1e3127418772ca64c16b121ff953db",
+          "output_bytes_written": 6,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "sa1": {
+          "passed": true,
+          "events": 86,
+          "classes": {
+            "instruction": 47,
+            "stack": 7,
+            "game_data": 32
+          },
+          "logical_data_events": 32,
+          "logical_data_sha256": "fc5e29ae2a772b41b1a78df835f5800bc2e325c7527aa6a6f6296d055c8615df",
+          "logical_stack_sha256": "2eb04a31f1b49564b660485a7257deb38a1e3127418772ca64c16b121ff953db",
+          "output_bytes_written": 6,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "scope": "instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines"
+      }
+    },
+    {
+      "title": "akumajou-dracula-jp",
+      "case": 1,
+      "state": {
+        "passed": true,
+        "checks": {
+          "oracle_entry_registers": true,
+          "oracle_full_wram_input": true,
+          "oracle_full_wram_output": true,
+          "oracle_exit_registers": true,
+          "interface_input_bytes": true,
+          "sa1_entry_axy_p": true,
+          "sa1_entry_d_dbr": true,
+          "interface_entry_context": true,
+          "interface_output_bytes": true,
+          "interface_exit_context": true,
+          "sa1_exit_context": true,
+          "all_three_stack_deltas": true,
+          "executed_relative_instruction_trace": true,
+          "oracle_actual_return_pc_and_stack": true,
+          "interface_actual_return_pc_and_stack": true,
+          "worker_actual_return_pc_and_stack": true,
+          "no_uncontracted_wram_mutation": true,
+          "sa1_iram_input_bytes": true,
+          "no_uncontracted_sa1_iram_mutation": true,
+          "sa1_bwram_input_bytes": true,
+          "no_uncontracted_sa1_bwram_mutation": true
+        },
+        "output_bytes_checked": 6,
+        "output_sha256": "d40ecbc8a518715f0efb5c6ae3db4caeac3d938553fe9ac3797b13d6f033af0c",
+        "capture_input_sha256": "9cbf3ef8938047b3da3d3531d66b09bf3b53463b9dc1ca8e0c7deb04b29c5c39",
+        "capture_output_sha256": "69010efc2557057e94d62378aa6692685c7afc92d59d945999f6838864d6eb65",
+        "oracle_wram_sha256": "69010efc2557057e94d62378aa6692685c7afc92d59d945999f6838864d6eb65",
+        "fixture_wram_sha256": "93b5be88d666606f5d432ee6f7e22c57fc1ffdcf2bf529b97085992cbea60973",
+        "entry_registers": [
+          0,
+          0,
+          7936,
+          7676,
+          7936,
+          3,
+          1,
+          0
+        ],
+        "exit_registers": [
+          12336,
+          0,
+          7936,
+          7679,
+          0,
+          1,
+          1,
+          0
+        ],
+        "stack_scratch_window_bytes": 32,
+        "source_kernel_instructions": 21,
+        "cycles": {
+          "live_scpu_kernel_master": 684,
+          "isolated_scpu_kernel_master": 724,
+          "sa1_kernel_clock_counter": 176,
+          "scpu_interface_including_transfer_wait_master": 1948
+        },
+        "sa1_mutation_census": {
+          "iram": {
+            "changed_bytes": 8,
+            "unexpected_offsets": []
+          },
+          "bwram": {
+            "changed_bytes": 0,
+            "unexpected_offsets": []
+          }
+        },
+        "uncontracted_wram_offsets": [],
+        "unobserved_historical_fields": [
+          "original capture actual return PC absent in historical format; fresh oracle/interface/worker returns checked"
+        ]
+      },
+      "bus": {
+        "passed": true,
+        "checks": {
+          "ordered_data_reads_writes_equal": true,
+          "normalized_stack_accesses_equal": true,
+          "bus_class_census_equal": true
+        },
+        "scpu": {
+          "passed": true,
+          "events": 78,
+          "classes": {
+            "instruction": 43,
+            "stack": 7,
+            "game_data": 28
+          },
+          "logical_data_events": 28,
+          "logical_data_sha256": "9e72fc450e9915aa7bf7ae709208a266a711845ed45c8d6e7c293146a4428467",
+          "logical_stack_sha256": "2eb04a31f1b49564b660485a7257deb38a1e3127418772ca64c16b121ff953db",
+          "output_bytes_written": 6,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "sa1": {
+          "passed": true,
+          "events": 78,
+          "classes": {
+            "instruction": 43,
+            "stack": 7,
+            "game_data": 28
+          },
+          "logical_data_events": 28,
+          "logical_data_sha256": "9e72fc450e9915aa7bf7ae709208a266a711845ed45c8d6e7c293146a4428467",
+          "logical_stack_sha256": "2eb04a31f1b49564b660485a7257deb38a1e3127418772ca64c16b121ff953db",
+          "output_bytes_written": 6,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "scope": "instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines"
+      }
+    },
+    {
+      "title": "contra-spirits-jp",
+      "case": 0,
+      "state": {
+        "passed": true,
+        "checks": {
+          "oracle_entry_registers": true,
+          "oracle_full_wram_input": true,
+          "oracle_full_wram_output": true,
+          "oracle_exit_registers": true,
+          "interface_input_bytes": true,
+          "sa1_entry_axy_p": true,
+          "sa1_entry_d_dbr": true,
+          "interface_entry_context": true,
+          "interface_output_bytes": true,
+          "interface_exit_context": true,
+          "sa1_exit_context": true,
+          "all_three_stack_deltas": true,
+          "executed_relative_instruction_trace": true,
+          "oracle_actual_return_pc_and_stack": true,
+          "interface_actual_return_pc_and_stack": true,
+          "worker_actual_return_pc_and_stack": true,
+          "no_uncontracted_wram_mutation": true,
+          "sa1_iram_input_bytes": true,
+          "no_uncontracted_sa1_iram_mutation": true,
+          "sa1_bwram_input_bytes": true,
+          "no_uncontracted_sa1_bwram_mutation": true
+        },
+        "output_bytes_checked": 6,
+        "output_sha256": "31da5025fc076927660f7c8ad63bb6e33b466f711ea0fef0779990f4561d9cd2",
+        "capture_input_sha256": "c078fe760048d89ff8dad9614af4bb7bfa6eef0fe80a64f9856ab4a1cda0240d",
+        "capture_output_sha256": "d3854bc53fbfc39faa80fb245f233dc780600c05178b75da9320fd458193b012",
+        "oracle_wram_sha256": "d3854bc53fbfc39faa80fb245f233dc780600c05178b75da9320fd458193b012",
+        "fixture_wram_sha256": "3123413447a20801e9469ff48c52c6f2952bda62cebf268f07352532b488907e",
+        "entry_registers": [
+          5,
+          62733,
+          0,
+          7658,
+          0,
+          0,
+          5,
+          0
+        ],
+        "exit_registers": [
+          4112,
+          0,
+          0,
+          7661,
+          0,
+          1,
+          5,
+          0
+        ],
+        "stack_scratch_window_bytes": 32,
+        "source_kernel_instructions": 23,
+        "cycles": {
+          "live_scpu_kernel_master": 742,
+          "isolated_scpu_kernel_master": 782,
+          "sa1_kernel_clock_counter": 190,
+          "scpu_interface_including_transfer_wait_master": 1848
+        },
+        "sa1_mutation_census": {
+          "iram": {
+            "changed_bytes": 8,
+            "unexpected_offsets": []
+          },
+          "bwram": {
+            "changed_bytes": 0,
+            "unexpected_offsets": []
+          }
+        },
+        "uncontracted_wram_offsets": [],
+        "unobserved_historical_fields": [
+          "original capture actual return PC absent in historical format; fresh oracle/interface/worker returns checked"
+        ]
+      },
+      "bus": {
+        "passed": true,
+        "checks": {
+          "ordered_data_reads_writes_equal": true,
+          "normalized_stack_accesses_equal": true,
+          "bus_class_census_equal": true
+        },
+        "scpu": {
+          "passed": true,
+          "events": 86,
+          "classes": {
+            "instruction": 47,
+            "stack": 7,
+            "game_data": 32
+          },
+          "logical_data_events": 32,
+          "logical_data_sha256": "00c49ee3b5a24bfdc336531295181d907da0628996f5fb517ee37bed49888c51",
+          "logical_stack_sha256": "2eb04a31f1b49564b660485a7257deb38a1e3127418772ca64c16b121ff953db",
+          "output_bytes_written": 6,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "sa1": {
+          "passed": true,
+          "events": 86,
+          "classes": {
+            "instruction": 47,
+            "stack": 7,
+            "game_data": 32
+          },
+          "logical_data_events": 32,
+          "logical_data_sha256": "00c49ee3b5a24bfdc336531295181d907da0628996f5fb517ee37bed49888c51",
+          "logical_stack_sha256": "2eb04a31f1b49564b660485a7257deb38a1e3127418772ca64c16b121ff953db",
+          "output_bytes_written": 6,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "scope": "instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines"
+      }
+    },
+    {
+      "title": "contra-spirits-jp",
+      "case": 1,
+      "state": {
+        "passed": true,
+        "checks": {
+          "oracle_entry_registers": true,
+          "oracle_full_wram_input": true,
+          "oracle_full_wram_output": true,
+          "oracle_exit_registers": true,
+          "interface_input_bytes": true,
+          "sa1_entry_axy_p": true,
+          "sa1_entry_d_dbr": true,
+          "interface_entry_context": true,
+          "interface_output_bytes": true,
+          "interface_exit_context": true,
+          "sa1_exit_context": true,
+          "all_three_stack_deltas": true,
+          "executed_relative_instruction_trace": true,
+          "oracle_actual_return_pc_and_stack": true,
+          "interface_actual_return_pc_and_stack": true,
+          "worker_actual_return_pc_and_stack": true,
+          "no_uncontracted_wram_mutation": true,
+          "sa1_iram_input_bytes": true,
+          "no_uncontracted_sa1_iram_mutation": true,
+          "sa1_bwram_input_bytes": true,
+          "no_uncontracted_sa1_bwram_mutation": true
+        },
+        "output_bytes_checked": 6,
+        "output_sha256": "76e9adfc9fe5e75abfbceadc0b70993364af7cabe9d5148db35cd2b50edf7374",
+        "capture_input_sha256": "60690843c8db6f3350ea486c3505d0955f95161a7f17aefef028bcc491d9caa1",
+        "capture_output_sha256": "6ddbeff0d29efb2b488d846829aef730bd36ece10a86a6554b9dbb8ba2b400cf",
+        "oracle_wram_sha256": "6ddbeff0d29efb2b488d846829aef730bd36ece10a86a6554b9dbb8ba2b400cf",
+        "fixture_wram_sha256": "52ced0d558f8dfecaf4ed0e81ec61792aa2a690f0024a8b64facc4d89299d6a6",
+        "entry_registers": [
+          0,
+          4608,
+          34651,
+          7658,
+          0,
+          2,
+          5,
+          0
+        ],
+        "exit_registers": [
+          12336,
+          0,
+          34651,
+          7661,
+          0,
+          1,
+          5,
+          0
+        ],
+        "stack_scratch_window_bytes": 32,
+        "source_kernel_instructions": 21,
+        "cycles": {
+          "live_scpu_kernel_master": 684,
+          "isolated_scpu_kernel_master": 724,
+          "sa1_kernel_clock_counter": 176,
+          "scpu_interface_including_transfer_wait_master": 1848
+        },
+        "sa1_mutation_census": {
+          "iram": {
+            "changed_bytes": 8,
+            "unexpected_offsets": []
+          },
+          "bwram": {
+            "changed_bytes": 0,
+            "unexpected_offsets": []
+          }
+        },
+        "uncontracted_wram_offsets": [],
+        "unobserved_historical_fields": [
+          "original capture actual return PC absent in historical format; fresh oracle/interface/worker returns checked"
+        ]
+      },
+      "bus": {
+        "passed": true,
+        "checks": {
+          "ordered_data_reads_writes_equal": true,
+          "normalized_stack_accesses_equal": true,
+          "bus_class_census_equal": true
+        },
+        "scpu": {
+          "passed": true,
+          "events": 78,
+          "classes": {
+            "instruction": 43,
+            "stack": 7,
+            "game_data": 28
+          },
+          "logical_data_events": 28,
+          "logical_data_sha256": "e605a031b0f2b7f9d21e86ec07b890a2380f9a224783e49dbacf6965f63e6f60",
+          "logical_stack_sha256": "2eb04a31f1b49564b660485a7257deb38a1e3127418772ca64c16b121ff953db",
+          "output_bytes_written": 6,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "sa1": {
+          "passed": true,
+          "events": 78,
+          "classes": {
+            "instruction": 43,
+            "stack": 7,
+            "game_data": 28
+          },
+          "logical_data_events": 28,
+          "logical_data_sha256": "e605a031b0f2b7f9d21e86ec07b890a2380f9a224783e49dbacf6965f63e6f60",
+          "logical_stack_sha256": "2eb04a31f1b49564b660485a7257deb38a1e3127418772ca64c16b121ff953db",
+          "output_bytes_written": 6,
+          "read_before_write_violations": 0,
+          "unexpected_effective_addresses": 0
+        },
+        "scope": "instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines"
+      }
+    }
+  ],
+  "scope": "same existing original-game inputs, fresh isolated oracle and SA1 worker; not new gameplay coverage"
+}

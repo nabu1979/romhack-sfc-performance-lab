@@ -1,0 +1,378 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "index_nonzero",
+      "mutation": {
+        "wram_offset": 0,
+        "value": 1,
+        "bytes": 2
+      },
+      "passed": true,
+      "checks": {
+        "rejection_status": true,
+        "no_dispatch": true,
+        "no_worker_execution": true,
+        "no_input_copy": true,
+        "no_game_data_mutation": true,
+        "caller_registers_preserved": true,
+        "actual_native_return": true,
+        "save_preserved": true
+      },
+      "save": {
+        "passed": true,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "entry": true,
+          "exit": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      },
+      "cycles": 1146,
+      "fixture_sha256": "04a7739127316e36dcb8fadcfd0b6fdba1f1fe66bd3e5b50e6002173d8743277"
+    },
+    {
+      "case": "current_pointer",
+      "mutation": {
+        "wram_offset": 224,
+        "value": 12482,
+        "bytes": 2
+      },
+      "passed": true,
+      "checks": {
+        "rejection_status": true,
+        "no_dispatch": true,
+        "no_worker_execution": true,
+        "no_input_copy": true,
+        "no_game_data_mutation": true,
+        "caller_registers_preserved": true,
+        "actual_native_return": true,
+        "save_preserved": true
+      },
+      "save": {
+        "passed": true,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "entry": true,
+          "exit": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      },
+      "cycles": 1262,
+      "fixture_sha256": "04a7739127316e36dcb8fadcfd0b6fdba1f1fe66bd3e5b50e6002173d8743277"
+    },
+    {
+      "case": "target_pointer",
+      "mutation": {
+        "wram_offset": 227,
+        "value": 31687,
+        "bytes": 2
+      },
+      "passed": true,
+      "checks": {
+        "rejection_status": true,
+        "no_dispatch": true,
+        "no_worker_execution": true,
+        "no_input_copy": true,
+        "no_game_data_mutation": true,
+        "caller_registers_preserved": true,
+        "actual_native_return": true,
+        "save_preserved": true
+      },
+      "save": {
+        "passed": true,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "entry": true,
+          "exit": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      },
+      "cycles": 1378,
+      "fixture_sha256": "04a7739127316e36dcb8fadcfd0b6fdba1f1fe66bd3e5b50e6002173d8743277"
+    },
+    {
+      "case": "counter32",
+      "mutation": {
+        "wram_offset": 241,
+        "value": 32,
+        "bytes": 2
+      },
+      "passed": true,
+      "checks": {
+        "rejection_status": true,
+        "no_dispatch": true,
+        "no_worker_execution": true,
+        "no_input_copy": true,
+        "no_game_data_mutation": true,
+        "caller_registers_preserved": true,
+        "actual_native_return": true,
+        "save_preserved": true
+      },
+      "save": {
+        "passed": true,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "entry": true,
+          "exit": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      },
+      "cycles": 1540,
+      "fixture_sha256": "04a7739127316e36dcb8fadcfd0b6fdba1f1fe66bd3e5b50e6002173d8743277"
+    },
+    {
+      "case": "counter_ffff",
+      "mutation": {
+        "wram_offset": 241,
+        "value": 65535,
+        "bytes": 2
+      },
+      "passed": true,
+      "checks": {
+        "rejection_status": true,
+        "no_dispatch": true,
+        "no_worker_execution": true,
+        "no_input_copy": true,
+        "no_game_data_mutation": true,
+        "caller_registers_preserved": true,
+        "actual_native_return": true,
+        "save_preserved": true
+      },
+      "save": {
+        "passed": true,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "entry": true,
+          "exit": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      },
+      "cycles": 1540,
+      "fixture_sha256": "04a7739127316e36dcb8fadcfd0b6fdba1f1fe66bd3e5b50e6002173d8743277"
+    },
+    {
+      "case": "already_published",
+      "mutation": {
+        "wram_offset": 23,
+        "value": 129,
+        "bytes": 1
+      },
+      "passed": true,
+      "checks": {
+        "rejection_status": true,
+        "no_dispatch": true,
+        "no_worker_execution": true,
+        "no_input_copy": true,
+        "no_game_data_mutation": true,
+        "caller_registers_preserved": true,
+        "actual_native_return": true,
+        "save_preserved": true
+      },
+      "save": {
+        "passed": true,
+        "checks": {
+          "loaded": true,
+          "final": true,
+          "file": true,
+          "reloaded": true,
+          "entry": true,
+          "exit": true,
+          "physical_save_allocation": true,
+          "saved_bytes_equal_final": true,
+          "reload_equals_final": true,
+          "read_opens": true,
+          "write_opens": true,
+          "read_bytes": true,
+          "write_bytes": true,
+          "overflow": true,
+          "unexpected": true,
+          "no_bus_access": true,
+          "no_unsafe_indirect_path": true
+        },
+        "synthetic_seed": 0,
+        "synthetic_sha256": "e5a90a7debc416f0b7555545b92faa06bb5cf48ca8826ac0659b9e3f37852f82",
+        "vfs": {
+          "read_opens": 2,
+          "write_opens": 3,
+          "read_bytes": 16384,
+          "write_bytes": 24576,
+          "overflow": 0,
+          "unexpected_open_requests": 0,
+          "bus_reads": 0,
+          "bus_writes": 0,
+          "unsafe_transfer_or_vbr_accesses": 0
+        },
+        "allocation": {
+          "program_bytes": 1048576,
+          "save_bytes": 8192,
+          "sa1": true
+        },
+        "scope": "run-local in-memory VFS load, save, fresh cartridge reload; not a user save or filesystem persistence"
+      },
+      "cycles": 1640,
+      "fixture_sha256": "04a7739127316e36dcb8fadcfd0b6fdba1f1fe66bd3e5b50e6002173d8743277"
+    }
+  ],
+  "scope": "guarded scalar/pointer/publication inputs; fixed native ABI admitted at fixture construction"
+}

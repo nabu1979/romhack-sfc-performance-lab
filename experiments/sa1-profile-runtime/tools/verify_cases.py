@@ -13,6 +13,15 @@ def ranges(profile,direction,region=None):
   elif t['region']==region:s.update(range(t['device_offset'],t['device_offset']+t['bytes']))
  return s
 
+def expected_return_pc(raw,entry,return_bytes,entry_pc):
+ s=entry[3]
+ if return_bytes not in (2,3) or s<31 or s+return_bytes>=min(len(raw),0x2000):raise ValueError('unsupported non-contiguous or non-low-RAM native return frame')
+ bank=raw[s+3] if return_bytes==3 else entry_pc>>16
+ return (bank<<16)|((int.from_bytes(raw[s+1:s+3],'little')+1)&65535)
+
+def valid_return(meta,raw,return_bytes,entry_pc):
+ return meta.get('return_pc')==expected_return_pc(raw,meta['entry'],return_bytes,entry_pc) and ((meta['exit'][3]-meta['entry'][3])&65535)==return_bytes
+
 def verify(p,capture,oracle,fixture):
  c,o,f=[jread(x) for x in (capture,oracle,fixture)];sa=jread(Path(str(fixture).replace('.case0','')+'.sa1'));ix=[0,1,2,4,5,6,7]
  out=ranges(p,'outputs');ci,co=read(capture,'.input'),read(capture,'.output');oi,oo=read(oracle,'.input'),read(oracle,'.output');fi,fo=read(fixture,'.input'),read(fixture,'.output')
@@ -27,10 +36,14 @@ def verify(p,capture,oracle,fixture):
   'interface_entry_context':all(c['entry'][i]==f['entry'][i] for i in ix),
   'interface_output_bytes':all(co[i]==fo[i] for i in out),
   'interface_exit_context':all(c['exit'][i]==f['exit'][i] for i in ix),
-  'sa1_exit_context':all(c['exit'][i]==sa['exit'][i] for i in ix),
-  'all_three_stack_deltas':all(((v['exit'][3]-v['entry'][3])&65535)==3 for v in [o,f,sa]),
+  'sa1_exit_context':all(c['exit'][i]==sa['exit'][i] for i in ix if i!=6) and sa['exit'][6]==p['abi']['worker_dbr'],
+  'all_three_stack_deltas':all(((v['exit'][3]-v['entry'][3])&65535)==n for v,n in zip([o,f,sa],[2 if p['kernel']['return_opcode']==0x60 else 3,3,2 if p['kernel']['return_opcode']==0x60 else 3])),
   'executed_relative_instruction_trace': [v-p['kernel']['source_pc'] for v in c['trace']]==[v-p['layout']['kernel_iram'] for v in sa['trace']],
  }
+ root_bytes=2 if p['kernel']['return_opcode']==0x60 else 3
+ from core import lorom_pc
+ for name,meta,raw,n,pc in [('capture',c,ci,root_bytes,p['kernel']['source_pc']),('oracle',o,oi,root_bytes,p['kernel']['source_pc']),('interface',f,fi,3,lorom_pc(p['layout']['interface_file_offset'])),('worker',sa,read(Path(str(fixture).replace('.case0','')+'.sa1.iram'),'.input'),root_bytes,p['layout']['kernel_iram'])]:
+  checks[name+'_actual_return_pc_and_stack']=valid_return(meta,raw,n,pc)
  # The caller's return stack is local scratch, not a transferred game-data result.
  # Validate the explicit 32-byte reserved scratch extent, not arbitrary RAM changes.
  stack=set(range(f['entry'][3]-31,f['entry'][3]+1));changed={i for i,(a,b) in enumerate(zip(fi,fo)) if a!=b}
@@ -39,7 +52,8 @@ def verify(p,capture,oracle,fixture):
  for region in ['iram','bwram']:
   stem=Path(str(fixture).replace('.case0','')+'.sa1.'+region);a,b=read(stem,'.input'),read(stem,'.output');mut={i for i,(x,y) in enumerate(zip(a,b)) if x!=y};allowed=ranges(p,'outputs',region)
   if region=='iram':allowed|=set(range(sa['entry'][3]-31,sa['entry'][3]+1))
-  checks[f'sa1_{region}_input_bytes']=all(a[t['device_offset']+i]==ci[t['wram_offset']+i] for t in p['transfers']['inputs'] if t['region']==region for i in range(t['bytes']))
+  fixes={f['device_offset']+j:(f['worker_value']>>(8*j))&255 for f in p.get('isolated_job_contract',{}).get('worker_input_fixups',[]) for j in range(f['bytes'])}
+  checks[f'sa1_{region}_input_bytes']=all(a[t['device_offset']+i]==(fixes[t['device_offset']+i] if region=='iram' and t['device_offset']+i in fixes else ci[t['wram_offset']+i]) for t in p['transfers']['inputs'] if t['region']==region for i in range(t['bytes']))
   checks[f'no_uncontracted_sa1_{region}_mutation']=not(mut-allowed);diffs[region]={'changed_bytes':len(mut),'unexpected_offsets':sorted(mut-allowed)}
  sha=lambda b:hashlib.sha256(b).hexdigest()
  return {'passed':all(checks.values()),'checks':checks,'output_bytes_checked':len(out),'output_sha256':sha(bytes(co[i] for i in sorted(out))),'capture_input_sha256':sha(ci),'capture_output_sha256':sha(co),'oracle_wram_sha256':sha(oo),'fixture_wram_sha256':sha(fo),'entry_registers':c['entry'],'exit_registers':c['exit'],'stack_scratch_window_bytes':32,'source_kernel_instructions':len(c['trace']),'cycles':{'live_scpu_kernel_master':c['cycles'],'isolated_scpu_kernel_master':o['cycles'],'sa1_kernel_clock_counter':sa['cycles'],'scpu_interface_including_transfer_wait_master':f['cycles']},'sa1_mutation_census':diffs,'uncontracted_wram_offsets':sorted(changed-out-stack)}

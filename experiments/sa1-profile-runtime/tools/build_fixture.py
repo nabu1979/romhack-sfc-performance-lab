@@ -4,12 +4,12 @@
 import json,hashlib,sys
 from pathlib import Path
 from core import *
-def build_fixture(source,p,r,repeat=False,original_call=False):
+def build_fixture(source,p,r,repeat=False,original_call=False,captured_code=None):
  require(len(r)==8 and r[7]==0,'fixture requires native captured context')
  require(r[4]==p['abi']['entry_d'] and r[6]==p['abi']['entry_dbr'],'captured D/DBR contract mismatch')
  if 'entry_decimal' in p['abi']:require(bool(r[5]&8)==p['abi']['entry_decimal'],'captured decimal mode mismatch')
  require([bool(r[5]&32),bool(r[5]&16)]==p['kernel']['entry_mx'],'captured width mismatch')
- image,interface,info=runtime(source,p);l=p['layout'];extracted=p.get('source_image_policy')=='extract-kernel-only'
+ image,interface,info=runtime(source,p,captured_code);l=p['layout'];extracted=p.get('source_image_policy','preserve-source')!='preserve-source'
  require(not(extracted and original_call),'extracted fixture does not contain the original mapped S-CPU program')
  rom=bytearray([255])*l['output_bytes'] if extracted else bytearray(source)+bytearray([255])*(l['output_bytes']-len(source))
  c=install_boot(Code().emit(0x18,0xfb,0x78,0xd8),p,None)

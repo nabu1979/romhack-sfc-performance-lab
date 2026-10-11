@@ -1,0 +1,223 @@
+{
+  "scope": "Independent read-only actual-ROM and existing 600-frame trace audit. No new emulator run or changes to ROM/repository/save. Natural source only; no inserted delay or live SA-1 publication proof.",
+  "source_rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "samples": [
+    {
+      "case": 0,
+      "frame": 124,
+      "cycles": 22474,
+      "input_position_words": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output_position_words": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "trace_instruction_sites": 49,
+      "rom_table_reads": 22,
+      "unique_written_bytes": 187,
+      "changed_snapshot_bytes": 97,
+      "input_sha256": "3d397777ef2d02fc6a008c67a0c686c05f0b8bf0a04e43247af39d050345df81",
+      "output_sha256": "bcd7cd9b983a02703f9190155160b73047c3d0df8c7c07dd8b80faee8c19403d",
+      "checks": {
+        "full_128KiB_snapshot_model": true,
+        "exact_unique_write_set": true,
+        "rom_table_exact_22B": true,
+        "no_other_ram_reads": true,
+        "entry_native_M8_X16_binary_D1200_DBR0": true,
+        "exit_ABI_exact": true,
+        "return_pc": true,
+        "instruction_count_749": true,
+        "helper_count_5": true,
+        "store_count_80": true,
+        "root_RTS_last": true,
+        "no_frame_crossing": true,
+        "gate_unchanged_zero": true,
+        "scatter_holes_preserved": true
+      },
+      "model_mismatch_count": 0
+    },
+    {
+      "case": 1,
+      "frame": 244,
+      "cycles": 21774,
+      "input_position_words": [
+        300,
+        240,
+        180,
+        120,
+        60
+      ],
+      "output_position_words": [
+        305,
+        244,
+        183,
+        122,
+        61
+      ],
+      "trace_instruction_sites": 49,
+      "rom_table_reads": 22,
+      "unique_written_bytes": 187,
+      "changed_snapshot_bytes": 88,
+      "input_sha256": "9281be61bf44efed02267ee5c24b28d489d31ef628510ddfffb5afa3b21270f3",
+      "output_sha256": "dc7fe6f7cf3bac31c1edb859b92a954b72ae999235d989ace8c3964b59f1783d",
+      "checks": {
+        "full_128KiB_snapshot_model": true,
+        "exact_unique_write_set": true,
+        "rom_table_exact_22B": true,
+        "no_other_ram_reads": true,
+        "entry_native_M8_X16_binary_D1200_DBR0": true,
+        "exit_ABI_exact": true,
+        "return_pc": true,
+        "instruction_count_749": true,
+        "helper_count_5": true,
+        "store_count_80": true,
+        "root_RTS_last": true,
+        "no_frame_crossing": true,
+        "gate_unchanged_zero": true,
+        "scatter_holes_preserved": true
+      },
+      "model_mismatch_count": 0
+    },
+    {
+      "case": 2,
+      "frame": 365,
+      "cycles": 21774,
+      "input_position_words": [
+        600,
+        480,
+        360,
+        240,
+        120
+      ],
+      "output_position_words": [
+        605,
+        484,
+        363,
+        242,
+        121
+      ],
+      "trace_instruction_sites": 49,
+      "rom_table_reads": 22,
+      "unique_written_bytes": 187,
+      "changed_snapshot_bytes": 88,
+      "input_sha256": "5b31db73981fa12316240340107cb994ccc3dba79573a036d72b0ecb6a5f6c69",
+      "output_sha256": "c9ab9a2bc6c7da887a50bb89dcab3feff3ec262c8ee9c936c1ccd40d9f159827",
+      "checks": {
+        "full_128KiB_snapshot_model": true,
+        "exact_unique_write_set": true,
+        "rom_table_exact_22B": true,
+        "no_other_ram_reads": true,
+        "entry_native_M8_X16_binary_D1200_DBR0": true,
+        "exit_ABI_exact": true,
+        "return_pc": true,
+        "instruction_count_749": true,
+        "helper_count_5": true,
+        "store_count_80": true,
+        "root_RTS_last": true,
+        "no_frame_crossing": true,
+        "gate_unchanged_zero": true,
+        "scatter_holes_preserved": true
+      },
+      "model_mismatch_count": 0
+    },
+    {
+      "case": 3,
+      "frame": 486,
+      "cycles": 21774,
+      "input_position_words": [
+        900,
+        720,
+        540,
+        360,
+        180
+      ],
+      "output_position_words": [
+        905,
+        724,
+        543,
+        362,
+        181
+      ],
+      "trace_instruction_sites": 49,
+      "rom_table_reads": 22,
+      "unique_written_bytes": 187,
+      "changed_snapshot_bytes": 88,
+      "input_sha256": "a8f3cbeb7cd4fc74c20be629193c2bc2ad7d539e19e1b73c5ca322983add15d5",
+      "output_sha256": "dffe2cf41089c8264dae4ed2dd3eb6e4532d3ce6e2fa2cf87fd58921e02c3335",
+      "checks": {
+        "full_128KiB_snapshot_model": true,
+        "exact_unique_write_set": true,
+        "rom_table_exact_22B": true,
+        "no_other_ram_reads": true,
+        "entry_native_M8_X16_binary_D1200_DBR0": true,
+        "exit_ABI_exact": true,
+        "return_pc": true,
+        "instruction_count_749": true,
+        "helper_count_5": true,
+        "store_count_80": true,
+        "root_RTS_last": true,
+        "no_frame_crossing": true,
+        "gate_unchanged_zero": true,
+        "scatter_holes_preserved": true
+      },
+      "model_mismatch_count": 0
+    }
+  ],
+  "boundaries": {
+    "rows": 236,
+    "job_ids_contiguous_1_to_236": true,
+    "all_exact_native_ABI_and_return": true,
+    "all_root_exits_A_equals_job_index": true,
+    "frame_range": [
+      124,
+      598
+    ],
+    "observer_jobs_agree": true,
+    "final_job_active": false,
+    "observer_summary": {
+      "nmi_entries": 563,
+      "irq_entries": 0,
+      "nmi_during_bridge": 0,
+      "irq_during_bridge": 0,
+      "publication_jobs": 236,
+      "final_job_active": false
+    }
+  },
+  "publication": {
+    "watched_event_rows": 363461,
+    "origin_counts": {
+      "0": 212411,
+      "1": 151050
+    },
+    "active_job_foreign_events": 0,
+    "active_job_gate_writes": 0,
+    "completed_jobs_checked": 236,
+    "all_checks_pass": true,
+    "HDMA_watched_range_reads_after_first_entry": 151050,
+    "last_scatter_write_to_first_HDMA_read_clocks": {
+      "min": 104898,
+      "max": 355074,
+      "median": 108952.0
+    },
+    "last_scatter_write_to_first_038862_queue_write_clocks": {
+      "min": 3196,
+      "max": 3332
+    },
+    "note": "Gate is one byte at $1205; it is the pending HDMA mask, not hardware $420C. Gaps start at final observed scatter store, not root return. Origin1 PC values identify the interrupted CPU location and do not make those hardware reads software instructions."
+  },
+  "jobs_sha256": "1b1d55723891c1ee9b2c9b64cf305c8e5a0ce8599aa1243fe8858285f73b5e05",
+  "input_artifact_sha256": {
+    ".publication.tsv": "3c7ef5953226f6ca2e47409fe3c111a8f5656f8f0587f6361cd51b2e5f3e91eb",
+    ".publication-boundaries.tsv": "67b5ecfe57341ab265bfa2030dd92e27a7e0ab3889c1ded95e7589a5ce5dd6bd",
+    ".observer-summary.json": "27e0c60739923c461e4b4571964c72f0fae2e2ea2754c55ffd0047396c8c6f93"
+  },
+  "passed": true
+}

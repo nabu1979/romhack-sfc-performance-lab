@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "g++",
+    "-c",
+    "${LAB_ROOT}/sfc-dynamic-contracts-20261011/private/observer-upstream/bsnes/sfc/cpu/cpu.cpp",
+    "-o",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/private/cpu.o",
+    "-std=c++17",
+    "-O0",
+    "-fno-strict-aliasing",
+    "-fwrapv",
+    "-Wno-multichar",
+    "-Wno-narrowing",
+    "-DGB_INTERNAL",
+    "-DGB_DISABLE_DEBUGGER",
+    "-DGB_DISABLE_CHEATS",
+    "-D_GNU_SOURCE",
+    "-DGB_VERSION=\"1.0.2\"",
+    "-DNDEBUG",
+    "-I${LAB_ROOT}/sfc-dynamic-contracts-20261011/private/observer-upstream",
+    "-I${LAB_ROOT}/sfc-dynamic-contracts-20261011/private/observer-upstream/bsnes"
+  ],
+  "environment": {},
+  "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+  "wall_seconds": 1.1684817209898029,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 191608,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "3785a991f770c8a0e0615e9a6429547906ba8eeb0c8061acc02fecd07f6e7a7d"
+}

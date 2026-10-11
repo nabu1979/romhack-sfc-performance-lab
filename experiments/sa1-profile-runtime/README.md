@@ -55,7 +55,7 @@ export SFC_PROBE=$SFC_DYNAMIC_WORK/private/bus-probe
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-108件。旧77件にsource mapper/extraction/DP/stack/saveの31件を追加。合成ログの負例はemulatorでの実現を主張しない。
+156件。source/saveまでの108件に、captured-jobの受入、正確なreturn、内部JSR byte正規化、公開checkerの自己作成負例を追加。合成ログの負例はemulatorでの実現を主張しない。
 
 ## 動的処理の再現
 
@@ -115,3 +115,19 @@ python3 tools/reproduce_six_title.py   --ff6 /private/ff6-normalized.sfc --rs1 /
 旧profile生成物の比較は `check_historical_regression.py --baseline-root /private/e66-checkout/experiments/sa1-profile-runtime --rom-dir /private/normalized-roms --gradius-artifact /private/fixed-gradius-v01.sfc --out /private/regression.json`。旧3作の自然入力がある場合は `replay_historical_cases.py --baseline-work /private/four-title-work --ipl /private/ipl.rom --probe "$SFC_PROBE" --out /private/replay-new`。
 
 過去のartifact manifestは、4タイトル段階をf9744300、動的/割込み段階をe66dab5の固定treeで確認する。現在の可変coreを過去hashへ照合しない。
+
+## 自然なFF6 / ロマサガ1のjobを再現
+
+[今回の結果・限界](../../docs/SA1_NATURAL_JOB_ADAPTERS_2026-10-11.md)。`isolated_job.py` は固定幅二window＋前向き算術helperの狭い契約。展開WRAM code、RTS/JSR、DBR/pointerをprofileで明示し、live builderは拒否する。RS1 HDMA jobは監査までで、このworkerへ未対応。
+
+```sh
+python3 tools/reproduce_natural_jobs.py   --ff6 /private/ff6-normalized.sfc --rs1 /private/rs1-rev1.sfc   --ipl /private/ipl.rom --probe "$SFC_PROBE"   --out /private/natural-jobs-new
+```
+
+新directoryを使う。順にFF6の原本520framesをobserver on/off、4自然入力の元mapper oracle/独立SA-1、6拒否入力、RS1原本600framesとモデル/consumer照合を実行。原本hashを前後検査し、合成save以外を入力しない。coreの一度だけのinstall時間は各job費用に含めない。原本が自然に行うsave初期化と、隔離workerによるsave無アクセス試験は別。
+
+`check_ff6_natural_publication.py` と `check_rs1_natural_job.py` は実busログのread-only checker。両方title-specificで、ゲーム定数はここまたはprofileに置く。`verify_cases.py` はRTS/RTLの実return PCをstackから照合し、対応外のstack wrapping/low-RAM外を拒否。`check_bus_contract.py` は単一内部JSRのreturn-byte位置と、明示pointer変換だけを正規化する。
+
+古い自然captureにはreturn_pc記録がない。`replay_historical_cases.py` はその旧項目だけを未観測と明記し、新oracle/interface/workerの実PC検査は必須のまま維持する。旧資料の欠測を成功値で埋めない。
+
+source/save段階のartifact manifestは[a212263の固定tree](https://github.com/nabu1979/romhack-sfc-performance-lab/tree/a212263127bf8dcf172d26ef06c0ee3cd5640683)に対する履歴。今回の可変core/READMEのhashとは分ける。

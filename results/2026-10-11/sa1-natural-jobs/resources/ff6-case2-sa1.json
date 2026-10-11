@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/private/bus-probe",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/private/extracted-replay-v01/private/ff6-case2.sfc",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/source/sa1-1m-save-canary.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "2",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/private/extracted-replay-v01/private/ff6-case2-sa1",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/source/no-input.txt",
+    "fixture",
+    "108200",
+    "108287",
+    "1",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/private/extracted-replay-v01/private/ff6-case2"
+  ],
+  "environment": {
+    "SFC_SYNTHETIC_SAVE": "0",
+    "SFC_SAVE_MAPPER": "sa1"
+  },
+  "executable_sha256": "c9d18bf26518d3d9c4e2dde1e07137e8f330b9af28ffc4a8475c81381c3c9826",
+  "wall_seconds": 0.7176390579988947,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 150808,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "c7e8f82ccba8974ac6c55ce130b04f938a609abcaf0df7431ba8d113b8838b32"
+}

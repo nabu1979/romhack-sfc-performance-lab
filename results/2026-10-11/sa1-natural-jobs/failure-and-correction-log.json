@@ -1,0 +1,22 @@
+{
+  "rs1_initial_two_byte_gate_watch": {
+    "reason": "adjacent $1206 busywait exceeded 2,000,000-event observer cap; final complete run uses one-byte gate",
+    "counted_as_complete": false
+  },
+  "historical_replay_first_attempt": {
+    "reason": "historical capture lacks actual return_pc; fresh return checks passed, legacy field explicitly marked unobserved on rerun",
+    "counted_as_full_pass": false
+  },
+  "admission_review": {
+    "fixed": [
+      "pointer materialization",
+      "read-before-definite-write",
+      "direct-page nonidentity mapping",
+      "wrong source DBR",
+      "caller gate in outputs",
+      "conditionally uninitialized copyback",
+      "invented D result"
+    ],
+    "remaining_claim": "narrow reviewed shape plus finite executions, not arbitrary-program proof"
+  }
+}

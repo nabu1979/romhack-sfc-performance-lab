@@ -13,6 +13,9 @@ from verify_cases import ranges
 def check(p,job,stem,device=False):
  s=Path(stem);meta=json.loads(s.with_suffix(s.suffix+'.json').read_text());regs=meta['entry'];root=regs[3]
  origin=p['layout']['kernel_iram'] if device else p['kernel']['source_pc'];size=p['kernel']['bytes']
+ push_counts=collections.Counter();root_bytes=2 if p['kernel']['return_opcode']==0x60 else 3;stack_tokens={}
+ fixups={f['source_wram_offset']+i:((f['source_value']>>(8*i))&255,(f['worker_value']>>(8*i))&255) for f in p.get('isolated_job_contract',{}).get('worker_input_fixups',[]) for i in range(f['bytes'])}
+ internal_jsrs={a['offset'] for a in p.get('_audit_control',[]) if a['opcode']==0x20}
  inputs=ranges(p,'inputs');outputs=ranges(p,'outputs');written=set();counts=collections.Counter();data=[];stack=[];errors=[]
  rom=set()
  for a,n in job['descriptor_bus_ranges']+[job['source_bus_range']]:rom.update(range(a,a+n))
@@ -45,11 +48,20 @@ def check(p,job,stem,device=False):
    if loc:
     region,off=loc
     # Exactly audited native stack: local scratch and caller return frame.
-    if region==('iram' if device else 'wram') and root-31<=off<=root+3:
+    if region==('iram' if device else 'wram') and root-31<=off<=root+root_bytes:
      kind='stack'
      if w and off>root:errors.append('write caller return frame')
      # Return target necessarily differs in isolated fixture; exclude its values.
-     stack.append((relpc,off-root,None if off>root else v,w))
+     token=v
+     if p.get('isolated_job_contract',{}).get('internal_jsr_rts') and w and relpc in internal_jsrs:
+      ret=(pc+2)&65535;part=1-(push_counts[relpc]%2);push_counts[relpc]+=1
+      if v!=((ret>>(8*part))&255):errors.append('invalid internal return push')
+      token=('internal-return',relpc,part);stack_tokens[off]=(v,token)
+     elif not w and off in stack_tokens:
+      raw,token=stack_tokens[off]
+      if v!=raw:errors.append('internal return frame corrupted')
+     elif w:stack_tokens.pop(off,None)
+     stack.append((relpc,off-root,None if off>root else token,w))
     else:
      ix=map_output(region,off) if device else off
      if ix is not None and ix in inputs|outputs:
@@ -58,6 +70,10 @@ def check(p,job,stem,device=False):
        if ix not in outputs:errors.append('write input-only byte')
        written.add(ix)
       elif ix not in inputs|written:errors.append('read-before-write outside inputs')
+      if not w and ix in fixups:
+       original,translated=fixups[ix]
+       if v!=(translated if device else original):errors.append('pointer fixup value mismatch')
+       v=original
       data.append((relpc,'ram',ix,v,w))
    if kind is None:errors.append('uncontracted effective bus address')
   counts[kind or 'unexpected']+=1

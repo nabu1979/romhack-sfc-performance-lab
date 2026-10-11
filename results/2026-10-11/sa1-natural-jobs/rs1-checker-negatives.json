@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "wrong-return",
+      "rejected": true,
+      "exit_code": 1,
+      "reason": "AssertionError: boundary/publication aggregate did not pass"
+    },
+    {
+      "case": "wrong-consumer",
+      "rejected": true,
+      "exit_code": 1,
+      "reason": "AssertionError: (1, {'exact_160_scatter_writes': True, 'five_position_model': True, 'no_active_foreign_access': True, 'no_active_gate_write': True, 'HDMA_reads_only_after_output_complete': True, 'HDMA_reads_match_new_output': False, 'all_160_output_bytes_consumed': True, 'original_HDMa1_and7_mask_setup_seen': True})"
+    }
+  ],
+  "scope": "deliberately altered copies of existing logs, not emulator faults"
+}

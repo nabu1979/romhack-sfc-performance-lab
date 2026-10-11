@@ -4,6 +4,9 @@
 
 ## 最新の共通runtime
 
+[自然な仕事量と必要adapter](SA1_NATURAL_JOB_ADAPTERS_2026-10-11.md) → [再現CLI](../experiments/sa1-profile-runtime/README.md) → [集計](../results/2026-10-11/sa1-natural-jobs/README.md)。展開code/RTS/DBR/pointerの狭い共通契約と、RS1のHDMA候補を区別する。前段source/saveのmanifestはa212263固定時点。
+
+
 [6タイトルのmapper・保存契約](SA1_SIX_TITLE_SOURCE_SAVE_CONTRACTS_2026-10-11.md) → [再現CLI](../experiments/sa1-profile-runtime/README.md) → [集計](../results/2026-10-11/sa1-six-title-contracts/README.md)。共通coreとprofileを継続使用し、元source mapperと独立fixtureを分ける。以下の動的/公開段階のartifact manifestはe66dab5固定時点の記録として読む。
 
 

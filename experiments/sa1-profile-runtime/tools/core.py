@@ -32,18 +32,22 @@ def lorom_pc(off):
 def admit(source,p):
  require(p.get('schema_version')==1,'unknown profile schema')
  from source_mapping import validate_source,source_pc
- source_info=validate_source(source,p);s=p['source'];extracted=source_info['source_image_policy']=='extract-kernel-only'
- k=p['kernel'];require(k['return_opcode']==0x6b,'only RTL root kernels are admitted');require(k['file_offset']>=0 and k['bytes']>0 and k['file_offset']+k['bytes']<=len(source),'kernel outside source')
+ source_info=validate_source(source,p);s=p['source'];extracted=source_info['source_image_policy']!='preserve-source'
+ k=p['kernel'];require(k['return_opcode'] in [0x60,0x6b] and (k['return_opcode']==0x6b or p.get('isolated_job_contract',{}).get('rts_root') is True),'root return has no reviewed ABI');require(k['file_offset']>=0 and k['bytes']>0 and k['file_offset']+k['bytes']<=len(source),'kernel outside source')
  bank_bytes=0x8000 if s['mapper']=='lorom' else 0x10000
  require(k['file_offset']//bank_bytes==(k['file_offset']+k['bytes']-1)//bank_bytes,'source kernel crosses its mapping bank boundary')
- require(source_pc(s,k['file_offset'])==k['source_pc'],'kernel mapping mismatch')
+ if k.get('origin')=='captured-wram':
+  require(source_info['source_image_policy']=='isolated-captured-job' and k['source_pc']==0x7e0000+k['file_offset'] and k['file_offset']+k['bytes']<=0x20000,'captured WRAM code identity mismatch')
+ else:require(source_pc(s,k['file_offset'])==k['source_pc'],'kernel mapping mismatch')
  a=p['abi'];require(not a['entry_e'],'emulation mode is not admitted')
  require(a['capture_exit'] in ('known-m16-x16','dynamic'),'unknown result ABI')
  if a['capture_exit']=='known-m16-x16':require(a['exit_mx']==[False,False],'result widths inconsistent')
  require(a['output_dbr_matches_entry'],'caller DBR-changing kernels need an adapter')
  require(a['output_d_matches_entry'] or isinstance(a.get('exit_d'),int) and 0<=a['exit_d']<=65535,'D-changing kernel needs explicit constant output contract')
  require(all(isinstance(a[n],int) and 0<=a[n]<=65535 for n in ('entry_d','worker_d')),'D contract out of range')
- require(all(isinstance(a[n],int) and (0<=a[n]<=0x3f or 0x80<=a[n]<=0xbf) for n in ('entry_dbr','worker_dbr')),'DBR must retain low-I/O and mailbox mirrors')
+ require(isinstance(a['worker_dbr'],int) and (0<=a['worker_dbr']<=0x3f or 0x80<=a['worker_dbr']<=0xbf),'worker DBR must retain mailbox mirrors')
+ require(isinstance(a['entry_dbr'],int) and 0<=a['entry_dbr']<=255,'entry DBR out of range')
+ require(a.get('scpu_mailbox_dbr_adapter') is True or (a['entry_dbr']&0x7f)<0x40,'entry DBR needs an explicit mailbox adapter')
  require(a['pass_registers'] in ('p-only','a-x-y-p'),'unknown input ABI')
  l=p['layout'];require(l['kernel_iram']==0x400 and l['worker_iram']==0x700 and l['mailbox_iram']==0x200 and l['sa1_stack_top']==0x1ef,'unsupported reserved layout')
  require(l['image_bytes']==0x400 and k['bytes']<=0x300,'kernel overlaps worker')
@@ -70,6 +74,9 @@ def admit(source,p):
  if 'dynamic_transfer' in p:
   from dynamic_contract import validate_dynamic
   validate_dynamic(p)
+ if 'isolated_job_contract' in p:
+  from isolated_job import validate_job
+  validate_job(p)
  return {'admitted':True,'source_contract':source_info,'mapper':s['mapper'],'existing_special_chip':False,'uses_dma0':uses_dma,'admission_does_not_prove_full_game_safety':True}
 
 LENGTH_ROWS=['222222221M113334','2222222213113334','324222221M113334','2222222213113334','122232221M113334','2222322213114334','123222221M113334','2222222213113334','223222221M113334','2222222213113334','X2X222221M113334','2222222213113334','X22222221M113334','2222222213113334','X22222221M113334','2222322213114334']
@@ -83,7 +90,7 @@ def audit_kernel(source,p):
   off,m,x=q.popleft()
   if (off,m,x) in seen:continue
   seen.add((off,m,x));require(0<=off<len(b),'control leaves kernel')
-  op=b[off];require(op not in FORBIDDEN,'unsupported context/control instruction')
+  op=b[off];allowed_internal=p.get('isolated_job_contract',{}).get('internal_jsr_rts') is True;require(op not in (FORBIDDEN-{0x20,0x60} if allowed_internal else FORBIDDEN),'unsupported context/control instruction')
   if op in CONTEXT_OPS:
    require(op in k.get('allow_context_opcodes',[]),'context-changing instruction needs explicit reviewed contract');context.append(off)
   spec=LENGTHS[op];n=(2 if (m if spec=='M' else x) else 3) if spec in 'MX' else int(spec)
@@ -106,8 +113,13 @@ def audit_kernel(source,p):
  if k.get('require_full_byte_coverage'):require(len(covered)==len(b),'unclassified bytes in kernel')
  if 'expected_instruction_sites' in k:require(len(decoded)==k['expected_instruction_sites'],'instruction census changed')
  return {'instructions':[{'offset':off,'opcode':op,'bytes':n} for off,(op,n) in sorted(decoded.items())],'instruction_sites':len(decoded),'width_states':len(seen),'covered_bytes':len(covered),'kernel_bytes':len(b),'control':control,'returns':returns,'reviewed_context_sites':sorted(set(context)),'scope':'restricted structural CFG; data/stack ownership is a separate profile and live verification obligation'}
-def relocate(source,p):
+def relocate(source,p,captured_code=None):
+ if p['kernel'].get('origin')=='captured-wram':
+  require(captured_code is not None and len(captured_code)==0x20000,'captured WRAM code payload is required');source=captured_code
  a=audit_kernel(source,p)
+ if 'isolated_job_contract' in p:
+  from isolated_job import validate_job_kernel
+  validate_job_kernel(source,p,a)
  from source_mapping import audit_extraction
  audit_extraction(p,a,source)
  k=p['kernel'];b=bytearray(source[k['file_offset']:k['file_offset']+k['bytes']]);base=p['layout']['kernel_iram']
@@ -136,8 +148,8 @@ def transfer(c,t,to_device):
  c.emit(0xc2,0x20)
  for off in range(0,t['bytes'],2):c.addr(0xaf,src+off,3).addr(0x8f,dst+off,3)
  c.emit(0xe2,0x20)
-def runtime(source,p):
- admission=admit(source,p);kernel,audit=relocate(source,p);a=p['abi'];l=p['layout'];full=a['pass_registers']=='a-x-y-p';dynamic='dynamic_transfer' in p
+def runtime(source,p,captured_code=None):
+ admission=admit(source,p);kernel,audit=relocate(source,p,captured_code);a=p['abi'];l=p['layout'];full=a['pass_registers']=='a-x-y-p';dynamic='dynamic_transfer' in p
  if dynamic:
   from dynamic_contract import emit_guard,emit_copy,emit_rejection
  s=Code().emit(0x78,0x18,0xfb,0xd8,0xc2,0x30).imm(0xa2,l['sa1_stack_top'],2).emit(0x9a,0xe2,0x20)
@@ -151,16 +163,23 @@ def runtime(source,p):
  if a['capture_exit']=='known-m16-x16':s.emit(0x08)
  s.emit(0xe2,0x20,0x68).addr(0x8d,0x0212);s.addr(0xad,0x0203).addr(0x8d,0x0201).imm(0xa9,0x80).addr(0x8f,0x002209,3).addr(0x4c,l['worker_iram']+s.labels['request'])
  worker=s.finish();require(len(worker)<=0x100,'worker too large');image=bytearray([0xea])*l['image_bytes'];image[:len(kernel)]=kernel;image[l['worker_iram']-l['kernel_iram']:l['worker_iram']-l['kernel_iram']+len(worker)]=worker
- c=Code().emit(0x08);c.base=lorom_pc(l['interface_file_offset'])&65535
+ c=Code().emit(0x08)
+ if a.get('scpu_mailbox_dbr_adapter'):c.emit(0xc2,0x30,0x48,0xe2,0x20).imm(0xa9,0).emit(0x48,0xab,0xc2,0x20,0x68)
+ c.base=lorom_pc(l['interface_file_offset'])&65535
  if full:c.emit(0xc2,0x30).addr(0x8d,0x3204).addr(0x8e,0x3206).addr(0x8c,0x3208)
  c.emit(0xe2,0x20,0x68).addr(0x8d,0x320a).emit(0xc2,0x30,0xe2,0x20)
  if dynamic:emit_guard(c,p)
+ if 'isolated_job_contract' in p:
+  from isolated_job import emit_job_guard
+  emit_job_guard(c,p)
  if 'publication' in p:
   from publication_contract import emit_invalidation
   emit_invalidation(c,p)
  if admission['uses_dma0']:
   for i in range(7):c.addr(0xad,0x4300+i).addr(0x8d,0x3220+i)
  for t in p['transfers']['inputs']:transfer(c,t,True)
+ for fix in p.get('isolated_job_contract',{}).get('worker_input_fixups',[]):
+  c.emit(0xc2,0x20).imm(0xa9,fix['worker_value'],2).addr(0x8d,0x3000+fix['device_offset']).emit(0xe2,0x20)
 
  c.store(0x2202,0x80).addr(0xee,0x3200);c.label('done').addr(0xad,0x2300).branch(0x10,'done')
  for t in p['transfers']['outputs']:transfer(c,t,False)
@@ -169,10 +188,16 @@ def runtime(source,p):
   for i in range(7):c.addr(0xad,0x3220+i).addr(0x8d,0x4300+i)
  
  if not a['output_d_matches_entry']:c.emit(0xc2,0x20).imm(0xa9,a['exit_d'],2).emit(0x5b)
- c.emit(0xc2,0x30).addr(0xae,0x320e).addr(0xac,0x3210).emit(0xe2,0x20).addr(0xad,0x3212).emit(0x48,0xc2,0x20).addr(0xad,0x320c).emit(0x28,0x6b)
+ c.emit(0xc2,0x30).addr(0xae,0x320e).addr(0xac,0x3210).emit(0xe2,0x20)
+ if a.get('scpu_mailbox_dbr_adapter'):
+  c.imm(0xa9,a['entry_dbr']).emit(0x48,0xab).addr(0xaf,0x003212,3).emit(0x48,0xc2,0x20).addr(0xaf,0x00320c,3).emit(0x28,0x6b)
+ else:c.addr(0xad,0x3212).emit(0x48,0xc2,0x20).addr(0xad,0x320c).emit(0x28,0x6b)
  normal_return=len(c.b)-1
  if dynamic:emit_rejection(c)
- rejected_return=len(c.b)-1 if dynamic else None
+ if 'isolated_job_contract' in p:
+  from isolated_job import emit_job_rejection
+  emit_job_rejection(c,p)
+ rejected_return=len(c.b)-1 if dynamic or 'isolated_job_contract' in p else None
  interface=c.finish();require(len(interface)<0xe00,'interface overlaps image')
  return image,interface,{'admission':admission,'audit':audit,'interface_normal_return_offset':normal_return,'interface_reject_return_offset':rejected_return,'worker_bytes':len(worker),'interface_bytes':len(interface),'input_bytes':sum(t['bytes'] for t in p['transfers']['inputs']),'output_bytes':sum(t['bytes'] for t in p['transfers']['outputs'])}
 def install_boot(c,p,resume_pc):

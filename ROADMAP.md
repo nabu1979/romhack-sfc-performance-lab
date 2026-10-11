@@ -1,6 +1,13 @@
 # 現在の結論と研究・ROM実装の完了範囲
 
-## 最新: 6タイトルの source mapper・保存境界
+## 最新: 自然なjobと必要adapter
+
+[FF6/ロマサガ1の自然実行](docs/SA1_NATURAL_JOB_ADAPTERS_2026-10-11.md)。FF6の自然4入力は共通runtimeの隔離比較で受渡し費用を回収。RTS・展開code・DBR/pointer変換を狭い受入契約と負例付きで追加。ロマサガ1は236回の実HDMA表生成をモデル照合し、現在のcoreに足りないscatter/DP/pointer/異幅helper/公開条件を記録した。156 unit tests、6実行拒否、旧6profileと完成Gradius版保持、旧自然6入力と新leaf8入力の回帰を確認。
+
+次の技術課題は、RS1のadapterを1条件ずつ実装して転送込み費用を測るか、FF6の元publishを保つ位相試験を行うこと。無制限の全ゲーム移植へは拡げず、未対応mapper/saveとlive組込みは引き続き別gateにする。SA-1は将来の改造で選べる処理退避手段として評価する。
+
+
+## 前段: 6タイトルの source mapper・保存境界
 
 [6作の結果と適用条件](docs/SA1_SIX_TITLE_SOURCE_SAVE_CONTRACTS_2026-10-11.md)。FF6/RS1のisolated kernelと元mapper oracleを8条件で照合。4,194,304 offsetのcanonical往復、固定coreの3,278読取assertion、8KiB合成保存2種のload/save/reload、6故障注入、108 unit testsを確認。旧3作6入力の再生と既存コード・完成Gradius版のbyte保持も確認した。
 

@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "violation_count": 0,
+  "violation_examples": [],
+  "trace_rows": 1135732,
+  "input_sha256": {
+    "publication_trace": "e1d4044df56fe78060cfcdb7ce673f56bec1de8e3f92ae8c326ac1be56ed0abc",
+    "return_boundaries": "192a87e36fc9e53e998f6c2530b7ac99df419925cb94b49173f0c953b6d29269",
+    "observer_summary": "4b43335f6a803f5813123bd716d4e72f0fc57f164ade8cfb92e0dd5bb70c1d4a"
+  },
+  "observer_summary": {
+    "nmi_entries": 153,
+    "irq_entries": 0,
+    "nmi_during_bridge": 0,
+    "irq_during_bridge": 0,
+    "publication_jobs": 155,
+    "final_job_active": false
+  },
+  "completed_root_jobs": 155,
+  "frames_with_root_jobs": 31,
+  "root_jobs_per_frame_histogram": {
+    "5": 31
+  },
+  "selected_palette_update_jobs": 31,
+  "other_root_jobs_outside_selected_palette_watch": 124,
+  "counts": {
+    "selected_palette_cpu_wram_port_events": 32,
+    "nmi_gate_reads": 153,
+    "nmi_ready_gate_reads": 150,
+    "selected_palette_dma_bytes": 4800,
+    "nmi_gate_clears": 153,
+    "active_watched_events": 106476,
+    "root_selected_palette_byte_writes": 992,
+    "nmi_zero_gate_reads": 3,
+    "nmi_clears_without_pending_publish": 3
+  },
+  "publication_count": 151,
+  "completed_publication_transactions": 150,
+  "pending_final_publications": [
+    {
+      "transaction": 151,
+      "frame": 519,
+      "last_completed_job": 155,
+      "observed_dma_bytes": 0
+    }
+  ],
+  "dma_first_last_frame": [
+    367,
+    519
+  ],
+  "zero_gate_nmi_frames": [
+    427,
+    428,
+    429
+  ],
+  "captured_cases_compared": [
+    {
+      "case": 0,
+      "source_master_clocks": 24856,
+      "destination": "7E:30C0",
+      "target": "7E:7BC5",
+      "fade_counter": 31
+    },
+    {
+      "case": 1,
+      "source_master_clocks": 25460,
+      "destination": "7E:30C0",
+      "target": "7E:7BC5",
+      "fade_counter": 23
+    },
+    {
+      "case": 2,
+      "source_master_clocks": 26072,
+      "destination": "7E:30C0",
+      "target": "7E:7BC5",
+      "fade_counter": 15
+    },
+    {
+      "case": 3,
+      "source_master_clocks": 27926,
+      "destination": "7E:30C0",
+      "target": "7E:7BC5",
+      "fade_counter": 7
+    }
+  ],
+  "scope": "Finite natural original-ROM run. Selected32-byte palette plus gate/scratch watch. No live SA-1 worker, induced delay, induced job preemption, or full-scene/save proof.",
+  "important_limits": [
+    "Root jobs and selected-destination updates are different counts.",
+    "Multiple root jobs share one publication; publication also occurs without new jobs.",
+    "Zero NMI inside jobs is observed absence, not delayed-worker safety evidence.",
+    "A final unconsumed ready publication is reported as pending, not as completed.",
+    "Origin2 is a CPU WRAM-port alias, not DMA.",
+    "Optional four captures may sample one pointer pair at different fade phases."
+  ]
+}

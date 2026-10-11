@@ -14,3 +14,5 @@
 - `artifact-manifest.json`: 今回追加/変更text whitelist。自身は対象外
 
 ROM、IPL、save bytes、RAM、state、raw bus logs、binaryは非公開。in-memory VFS保存試験をOSファイルや実機batteryの証明としない。前段のNMI/IRQ gameplay測定はe66dab5固定記録であり、今回再実行した範囲とは分ける。
+
+このmanifestは[a212263の固定tree](https://github.com/nabu1979/romhack-sfc-performance-lab/tree/a212263127bf8dcf172d26ef06c0ee3cd5640683)に対する履歴。自然job adapter追加後のcode/READMEは別段階として読む。

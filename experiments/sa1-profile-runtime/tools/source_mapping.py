@@ -26,9 +26,10 @@ def validate_source(source,p):
  require(size==s.get('sram_bytes',0),'source SRAM extent must be explicit')
  require((s['cartridge_type']==0 and size==0) or (s['cartridge_type']==2 and size==0x2000),'only reviewed ROM-only or 8KiB battery source classes admitted')
  policy=p.get('source_image_policy','preserve-source')
- require(policy in ['preserve-source','extract-kernel-only'],'unknown source image strategy')
+ require(policy in ['preserve-source','extract-kernel-only','isolated-captured-job'],'unknown source image strategy')
  if policy=='preserve-source':require(mapper=='lorom' and s['cartridge_type']==0 and not size,'no live mapper/battery adapter exists for this source')
  else:
+  if policy=='isolated-captured-job':require(isinstance(p.get('isolated_job_contract'),dict) and p['kernel'].get('origin')=='captured-wram','captured policy lacks its closed job contract')
   q=p.get('isolation',{});require(p.get('integration_status')=='isolated-kernel-only','extracted-source profile is fixture-only')
   require(q.get('original_save_access')=='excluded' and q.get('fixture_memory')=='volatile-iram-only','save ownership not excluded')
   require(not p['kernel']['data_relocations'],'kernel-only extraction does not admit operand relocation')

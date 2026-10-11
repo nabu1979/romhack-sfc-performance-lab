@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/private/bus-probe",
+    "${LAB_ROOT}/${PRIVATE_INPUTS}/ff6/normalized/Final-Fantasy-VI-J-normalized.sfc",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/source/ff6-source.bml",
+    "${LAB_ROOT}/sfc-sa1-rom-20261011/private/ipl.rom",
+    "520",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/private/final-reproduction/private/ff6-on",
+    "${LAB_ROOT}/sfc-natural-jobs-20261011/source/no-input.txt",
+    "capture",
+    "7e7334",
+    "7e734d",
+    "4",
+    "-"
+  ],
+  "environment": {
+    "SFC_PUBLICATION_CONFIG": "${LAB_ROOT}/sfc-natural-jobs-20261011/private/final-reproduction/private/ff6-publication.config",
+    "SFC_SYNTHETIC_SAVE": "0",
+    "SFC_SAVE_MAPPER": "hirom",
+    "SFC_ROOT_RETURN_BYTES": "2",
+    "SFC_CAPTURE_STRIDE": "40",
+    "SFC_PUBLICATION_GATE_BYTES": "2"
+  },
+  "executable_sha256": "c9d18bf26518d3d9c4e2dde1e07137e8f330b9af28ffc4a8475c81381c3c9826",
+  "wall_seconds": 21.87701134099916,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 156704,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "e759d1aabe1485500b8edfab594ce486716d6648ffdd59628b993a5c9efa6d75"
+}
