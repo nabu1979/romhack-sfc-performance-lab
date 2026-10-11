@@ -1,33 +1,49 @@
-# Profile-driven SA-1 runtime prototype
+# Profile-driven SA-1 runtime
 
-[動的参照・割込み公開の前段結果](../../docs/SA1_DYNAMIC_AND_PUBLICATION_CONTRACTS_2026-10-11.md) と [前段の4タイトル検証](../../docs/SA1_FOUR_TITLE_GENERALIZATION_2026-10-11.md)。
+[現在地](../../docs/CURRENT_STATUS.md) / [6タイトル表](../../docs/SA1_APPLICABILITY_MATRIX.md) / [全体の検査案内](../../docs/USAGE.md)。将来の改造で選べる処理退避手段の研究実装。任意ROMの自動SA-1変換器ではない。
 
-将来の改造設計で選べる「処理をSA-1へ逃がす手段」と、その適用条件を把握する基礎研究。全改造への必須適用や速度・機能数の保証を目標にしない。
+## 作業directoryと入力
 
-[最新: 6タイトルのsource/save契約](../../docs/SA1_SIX_TITLE_SOURCE_SAVE_CONTRACTS_2026-10-11.md)。
+以下のコマンドは、repo rootから次を実行したdirectoryを基準にする。
 
-## 構成
+```sh
+cd experiments/sa1-profile-runtime
+```
 
-- `tools/source_mapping.py`: 元source識別/canonical mapping、隔離leaf DP/stack所有権、保存alias・battery/BML拒否
-- `source/synthetic-save.hpp`: run内生成の8KiB VFS。ユーザーsave入力なし
-- `tools/core.py`: ゲーム定数を持たない制限付き admission / CFG / emitter / transfer / mailbox
-- `tools/dynamic_contract.py`: immutable ROM descriptor→ROM count→線形出力のguard
-- `tools/publication_contract.py`: S-CPUのword無効化、フラグを除外した回収、元continuationへの復帰
-- `profiles/*.json`: ROM/revision、境界、ABI、relocation、所有者、配置、到達レシピ
-- `tools/build_profile.py`: 受入済みGradius v0.1だけのlive builder
-- `tools/build_fixture.py`: 隔離kernel比較。完成ゲームROMではない
-- `tools/build_publication_probe.py`: 超魔界村専用reset/call adapter付きの私的試験。通常live builderとは別の入口
-- `source/profile-harness.cpp`: 固定bsnes frontend。CPU/SA-1命令・memory、S-CPU DMA/HDMA、WRAM-portの内側のアドレス、公開/戻り境界を観測
-- `tools/verify_cases.py`: 同一入力のRAM/CPU状態/経路比較
-- `tools/check_bus_contract.py`: kernelの順序付き実効read/writeとwrite-before-read検査
-- `tools/check_publication.py`: 完了/途中ジョブ、無効化、回収hash、割込みアクセス、元公開点の検査
-- `tools/check_chou_boundaries.py`: 監査済みのタイトルABI、native入口条件、実return PCの照合
+正規化ROMはprivate directoryへ置き、profileのSHAと照合する。ROM、IPL、RAM dump、state、画面、binaryをrepoへ入れない。ユーザーsaveは入力しない。新しい再現output directoryを使い、元ファイルを保持する。
 
-## 私的入力
+## 共通部と個別契約
 
-正規化ROMはprivate directoryへ置き、profileのSHAと照合する。ROM、SPC IPL、RAM dump、state、画面、binaryを公開repoへ入れない。ユーザーのsaveファイルは入力にしない。
+| 場所 | 責任 |
+| --- | --- |
+| `tools/core.py` | 制限付きadmission、CFG、emitter、transfer、mailbox |
+| `tools/source_mapping.py` | 元source識別/canonical mapping、DP/stack所有権、save alias・battery/BML拒否 |
+| `tools/dynamic_contract.py` | immutable ROM descriptor→count→線形出力のguard |
+| `tools/isolated_job.py` / `tools/scatter_contract.py` | 監査済み二window/前向きhelper形状、有限banded scatter形状 |
+| `tools/publication_contract.py` | S-CPU先行無効化、flagを除外する回収、元continuationへの復帰 |
+| `profiles/*.json` | hash/revision、境界、ABI、relocation、所有範囲、配置、到達recipe |
+| `source/profile-harness.cpp` | 固定bsnes frontend、CPU/SA-1・DMA/HDMA・WRAM-port内部・公開/return観測。明示flag時のみ能動phase試験 |
+| `source/synthetic-save.hpp` | run-local合成8KiB VFS。原game save adapterではない |
+| `tools/verify_cases.py` / `tools/check_bus_contract.py` | 全snapshot extent、出力/ABI/実return、順序付き実効アクセス/命令値の比較 |
+| `tools/check_*publication*.py` 等 | title固有caller/consumer、途中job、負対照。title定数は共通emitterへ混ぜない |
 
-通常のsource保持/live系は従来どおりLoROM/type00に限定。新しいextract-kernel-onlyは監査済みFF6 HiROM/type02とRS1 LoROM/type02を元のmapperで読み、別の自作SA-1 fixtureへ小leafだけ抽出する。ROM-data、BW-RAM workspace、DMA、live hookは拒否する。保存canary試験は専用type35/8KiB BMLを使い、ゲームsave adapterとは分ける。
+### 10 profilesと受入の層
+
+| Profile | 受入範囲 |
+| --- | --- |
+| [gradius3-jp-oam-v01](profiles/gradius3-jp-oam-v01.json) | `build_profile.py` が受入済みのlive OAM版 |
+| [chou oam-init](profiles/chou-makaimura-jp-oam-init.json) / [publication](profiles/chou-makaimura-jp-oam-init-publication.json) | 隔離初期化job / 専用 `build_publication_probe.py` の限定公開試験 |
+| [akumajou state-leaf](profiles/akumajou-dracula-jp-state-leaf.json) / [contra state-leaf](profiles/contra-spirits-jp-state-leaf.json) | 同一leafの別タイトル入力。同一コードを構造の異なる2例とは数えない |
+| [contra palette-tail](profiles/contra-spirits-jp-palette-tail.json) | ROM descriptor/countと動的出力の隔離比較 |
+| [ff6 clear-char-prop](profiles/ff6-jp-clear-char-prop.json) / [rs1 double-x](profiles/rs1-jp-rev1-double-x.json) | source mapper/save契約用の小leaf |
+| [ff6 captured palette](profiles/ff6-jp-title-palette-captured.json) | 自然入力の隔離job。5組のpointerは監査済み範囲へ限定specialize |
+| [rs1 opening-scatter](profiles/rs1-jp-rev1-opening-scatter.json) | 自然scatter、異幅helper、logical pointerの隔離比較 |
+
+`build_fixture.py` の生成物は比較用カート。`build_profile.py` のlive受入はGradiusだけ。source保持/live経路のLoROM/type00制約と、FF6 HiROM/type02・RS1 LoROM/type02から別fixtureへ抽出する経路を分ける。extract-kernel-onlyの小leaf制約と、その後のcaptured/scatter adapterを混同しない。保存RAMを使う原ゲームのlive buildは引き続き拒否する。
+
+## 再現を選ぶ
+
+最新の自然jobは[FF6 5組/元NMI](../../docs/SA1_FF6_PUBLICATION_CONTRACT_2026-10-11.md)と[RS1 scatter](../../docs/SA1_SCATTER_JOB_ADAPTER_2026-10-11.md)。下の各CLIは段階ごとに目的が異なる。過去の小leaf試験は現行完成移植数を表さない。
 
 ## 観測器の構築
 
@@ -55,7 +71,7 @@ export SFC_PROBE=$SFC_DYNAMIC_WORK/private/bus-probe
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-156件。source/saveまでの108件に、captured-jobの受入、正確なreturn、内部JSR byte正規化、公開checkerの自己作成負例を追加。合成ログの負例はemulatorでの実現を主張しない。
+現行は194件。source/save、captured/scatter job、正確なreturn、内部JSR byte正規化、公開checker等を検査する。合成ログの負例はemulatorでの実現を主張しない。
 
 ## 動的処理の再現
 
@@ -98,7 +114,7 @@ python3 tools/probe_wram_port.py
 
 ## 過去結果の再現と限界
 
-f974時点の4タイトル一括CLI・37テスト・source hash一覧は、そのcommitへ固定して読む。現在のcore更新後に、過去のartifact manifestを現在のファイルhashとして解釈しない。Gradius v0.1のbyte同一性は今回も再確認した。
+旧 `tools/reproduce.py` は全profileに旧schemaのcapture recipeを要求するため、現行10 profilesの一括入口として実行しない。f974時点の4タイトル一括CLI・37テスト・source hash一覧は、そのcommitへ固定して読む。現在のcore更新後に、過去のartifact manifestを現在のファイルhashとして解釈しない。Gradius v0.1のbyte同一性は当該研究段階で再確認済み。今回の案内整理で新たにROMを再生成した意味ではない。
 
 source hashや静的CFGの受入だけで、任意のdata依存、interrupt ownership、SRAM互換や全場面の正しさは証明できない。title profile監査と実CPU比較が必要。S-CPU hardware interrupt entryのstack pushはvector到達前なので、stackと回収範囲の明示的な非重複も契約に含める。
 
@@ -112,13 +128,13 @@ python3 tools/reproduce_six_title.py   --ff6 /private/ff6-normalized.sfc --rs1 /
 
 既存8条件、mapper境界、6故障注入を順に再現。新output directory必須。source filesのSHAを前後照合する。fresh cartridge reloadは同一process内の新loadで、OS保存や実機batteryの検査ではない。original/source-oracleと別SA-1 fixtureを混同しない。
 
-旧profile生成物の比較は `check_historical_regression.py --baseline-root /private/e66-checkout/experiments/sa1-profile-runtime --rom-dir /private/normalized-roms --gradius-artifact /private/fixed-gradius-v01.sfc --out /private/regression.json`。旧3作の自然入力がある場合は `replay_historical_cases.py --baseline-work /private/four-title-work --ipl /private/ipl.rom --probe "$SFC_PROBE" --out /private/replay-new`。
+旧profile生成物の比較は `python3 tools/check_historical_regression.py --baseline-root /private/e66-checkout/experiments/sa1-profile-runtime --rom-dir /private/normalized-roms --gradius-artifact /private/fixed-gradius-v01.sfc --out /private/regression.json`。旧3作の自然入力がある場合は `python3 tools/replay_historical_cases.py --baseline-work /private/four-title-work --ipl /private/ipl.rom --probe "$SFC_PROBE" --out /private/replay-new`。
 
 過去のartifact manifestは、4タイトル段階をf9744300、動的/割込み段階をe66dab5の固定treeで確認する。現在の可変coreを過去hashへ照合しない。
 
 ## 自然なFF6 / ロマサガ1のjobを再現
 
-[今回の結果・限界](../../docs/SA1_NATURAL_JOB_ADAPTERS_2026-10-11.md)。`isolated_job.py` は固定幅二window＋前向き算術helperの狭い契約。展開WRAM code、RTS/JSR、DBR/pointerをprofileで明示し、live builderは拒否する。RS1 HDMA jobは監査までで、このworkerへ未対応。
+[今回の結果・限界](../../docs/SA1_NATURAL_JOB_ADAPTERS_2026-10-11.md)。`isolated_job.py` は固定幅二window＋前向き算術helperの狭い契約。展開WRAM code、RTS/JSR、DBR/pointerをprofileで明示し、live builderは拒否する。この再現CLIでのRS1は元CPU監査まで。現行のSA-1比較は後述の `reproduce_scatter_jobs.py` を使う。
 
 ```sh
 python3 tools/reproduce_natural_jobs.py   --ff6 /private/ff6-normalized.sfc --rs1 /private/rs1-rev1.sfc   --ipl /private/ipl.rom --probe "$SFC_PROBE"   --out /private/natural-jobs-new
@@ -134,7 +150,7 @@ source/save段階のartifact manifestは[a212263の固定tree](https://github.co
 
 ## RS1の自然scatter workerを再現
 
-[今回の適用契約と実測](../../docs/SA1_SCATTER_JOB_ADAPTER_2026-10-11.md)。`scatter_contract.py` は固定ROM tableを使う有限banded-fill形だけを認める。元Dとworker D、helper幅、scatter holes、3-byte logical pointerを明示し、live組込みを拒否する。190 unit tests。
+[今回の適用契約と実測](../../docs/SA1_SCATTER_JOB_ADAPTER_2026-10-11.md)。`scatter_contract.py` は固定ROM tableを使う有限banded-fill形だけを認める。元Dとworker D、helper幅、scatter holes、3-byte logical pointerを明示し、live組込みを拒否する。段階当時は190 tests、現行suiteは194件。
 
 ```sh
 python3 tools/reproduce_scatter_jobs.py   --rs1 /private/rs1-rev1.sfc --ipl /private/ipl.rom   --probe "$SFC_PROBE" --out /private/scatter-jobs-new
@@ -148,7 +164,7 @@ fixtureは原本そのもののSA-1 mapper化ではない。RS1のsave bank70、
 
 ## FF6全paletteと元NMIへの公開を再現
 
-[5pointer pairと有限位相試験](../../docs/SA1_FF6_PUBLICATION_CONTRACT_2026-10-11.md)。共通core/workerは前段と不変。同じ正確な二window profileを5自然pointer pairへ限定する。194 unit tests。
+[5pointer pairと有限位相試験](../../docs/SA1_FF6_PUBLICATION_CONTRACT_2026-10-11.md)。共通core/workerは前段と不変。同じ正確な二window profileを5自然pointer pairへ限定する。
 
 ```sh
 python3 tools/reproduce_ff6_publication.py   --ff6 /private/ff6-normalized.sfc --ipl /private/ipl.rom   --probe "$SFC_PROBE" --out /private/ff6-publication-new
@@ -159,3 +175,11 @@ python3 tools/reproduce_ff6_publication.py   --ff6 /private/ff6-normalized.sfc -
 続いて5pair×2の同じ自然入力を元CPUとSA1workerへ渡し、全出力/ABI/bus/saveを比較する。`check_ff6_all_palette_publication.py` は自然155jobs/150×512B公開、`check_ff6_phase_challenge.py` は84項目のnativeNMI/RTI/部分palette/consumer検査、`check_ff6_phase_artifact_faults.py` は証拠改変4件の拒否を検査する。active試験と隔離SA1比較の両方が通っても、FF6live SA1版という意味ではない。
 
 frame-readyはOAM等を含むcallerの共有公開単位。1jobが勝手にpublishしない。IRQ/NMI禁止で競合を隠さず、元continuationへ戻す条件を先に監査する。形状・mapper・consumerが違うタイトルには個別adapterが要る。
+
+## HiROMのROM不要な記号検査
+
+```sh
+python3 tools/check_hirom_layout.py
+```
+
+[配置の成立条件](../../docs/SA1_HIROM_LAYOUT_FEASIBILITY_2026-10-11.md)と[保存結果](../../results/2026-10-11/sa1-hirom-layout/README.md)。原ROMを読まず、MMC設定後の主要ROM viewを比較する。ROM生成・起動・save互換は検証しない。

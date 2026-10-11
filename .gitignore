@@ -1,0 +1,17 @@
+# Local reproduction artifacts; commercial game/firmware/save data stay private.
+__pycache__/
+*.py[cod]
+.venv/
+private/
+build/
+*.sfc
+*.smc
+*.rom
+*.srm
+*.sav
+*.state
+*.wram
+*.iram
+*.bwram
+*.o
+*.exe

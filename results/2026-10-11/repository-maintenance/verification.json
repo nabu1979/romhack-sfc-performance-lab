@@ -1,0 +1,105 @@
+{
+  "scope": "repository organization and ROM-free regression only",
+  "baseline_commit": "ef273cb65301aef211c4bcce821fdabcc278dd56",
+  "suites": [
+    {
+      "suite": "bsnes-fixture-tests",
+      "discovered": 6,
+      "skipped": 0,
+      "passed": 6
+    },
+    {
+      "suite": "diagnostic-tests",
+      "discovered": 118,
+      "skipped": 0,
+      "passed": 118
+    },
+    {
+      "suite": "gradius-synthetic-tests",
+      "discovered": 11,
+      "skipped": 7,
+      "passed": 4
+    },
+    {
+      "suite": "navigation-tests",
+      "discovered": 15,
+      "skipped": 0,
+      "passed": 15
+    },
+    {
+      "suite": "oam-checker-tests",
+      "discovered": 7,
+      "skipped": 0,
+      "passed": 7
+    },
+    {
+      "suite": "runtime-tests",
+      "discovered": 194,
+      "skipped": 0,
+      "passed": 194
+    }
+  ],
+  "tests_discovered": 351,
+  "tests_passed": 344,
+  "tests_skipped": 7,
+  "cli_help_allowlisted_successes": 33,
+  "source_preservation": {
+    "passed": true,
+    "base_commit": "ef273cb65301aef211c4bcce821fdabcc278dd56",
+    "base_blobs": 1000,
+    "unchanged_base_blobs": 992,
+    "modified_base_paths": [
+      "README.md",
+      "ROADMAP.md",
+      "docs/GRADIUS3_JP_PROBE_SEMANTICS.md",
+      "docs/REPOSITORY_GUIDE.md",
+      "docs/SA1_APPLICABILITY_MATRIX.md",
+      "docs/history/README.md",
+      "experiments/gradius3-sa1-rom/README.md",
+      "experiments/sa1-profile-runtime/README.md"
+    ],
+    "archived_originals_verified": 4,
+    "removed_paths": [],
+    "all_existing_runtime_profiles_results_patches_recipes_unchanged": true,
+    "syntax": {
+      "shell_syntax": 4,
+      "python_syntax": 145,
+      "json_parsed": 631
+    }
+  },
+  "navigation": {
+    "passed": true,
+    "markdown_files": 89,
+    "local_links_checked": 457,
+    "anchors_checked": 2,
+    "errors": [],
+    "scope": "inline Markdown local/main links, ATX headings, required entries, artifact suffixes; no external network, emulator or historical-manifest verification",
+    "excluded_local_directory_names": [
+      ".git",
+      ".venv",
+      "__pycache__",
+      "build",
+      "private"
+    ]
+  },
+  "all_bounded_checks_exit_zero": true,
+  "bounded_checks": [
+    "navigation",
+    "diagnostic-tests",
+    "oam-checker-tests",
+    "navigation-tests",
+    "multiply-numeric",
+    "hirom-symbolic",
+    "gradius-synthetic-tests",
+    "runtime-tests",
+    "bsnes-fixture-tests",
+    "navigation-complete"
+  ],
+  "game_rom_read": false,
+  "emulator_executed": false,
+  "research_runtime_modified": false,
+  "historical_evidence_rewritten": false,
+  "external_urls_checked": false,
+  "negative_controls": "15 navigation tests include missing target/anchor, escaping path, missing entry and forbidden ROM suffix; existing runtime negatives remain in their unit suite",
+  "known_legacy_limit": "verify_saved_isolated.py can emit zero-run success for empty historical evidence; excluded from public quickcheck, documented count=29 prerequisite; existing script unchanged"
+}

@@ -1,4 +1,19 @@
-# 整理前の記録
+# 研究経緯と原文保存
+
+[段階別の報告・固定commit](RESEARCH_STAGES.md) / [現在地](../CURRENT_STATUS.md)。原文中の未達・次の課題は保存時点の記述であり、現在の作業指示ではない。
+
+## 2026-10-11の全体整理
+
+基準main `ef273cb65301aef211c4bcce821fdabcc278dd56` の入口4文書をbyte不変で保存した。[hash/元パス一覧](cleanup-2026-10-11.json)。
+
+- [README原文](README.before-cleanup-2026-10-11.txt)
+- [ROADMAP原文](ROADMAP.before-cleanup-2026-10-11.txt)
+- [案内原文](docs--REPOSITORY_GUIDE.before-cleanup-2026-10-11.txt)
+- [runtime README原文](experiments--sa1-profile-runtime--README.before-cleanup-2026-10-11.txt)
+
+`.txt`内のリンクは元のpath基準。[固定版のtree](https://github.com/nabu1979/romhack-sfc-performance-lab/tree/ef273cb65301aef211c4bcce821fdabcc278dd56)では元の相対リンクで読める。コード・profile・既存結果・checkpointの移動や重複削除は行わず、現在の入口とhistorical evidenceを区別した。
+
+## 2026-10-09の案内整理
 
 2026-10-09の案内整理に伴い、main `2ba2b5e0e4b9f390624afe6132b900b08abd85c2` のREADMEとROADMAPを内容の変更なしで保存しました。
 

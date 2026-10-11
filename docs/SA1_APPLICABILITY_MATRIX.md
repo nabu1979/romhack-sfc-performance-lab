@@ -1,6 +1,6 @@
 # SA-1適用の現在地：6タイトル
 
-更新 2026-10-11。[最新のFF6公開契約](SA1_FF6_PUBLICATION_CONTRACT_2026-10-11.md)までの成果をまとめる。SA-1は将来の改造設計で選べる計算の退避先であり、全作品を自動変換する仕組みや、機能追加の性能保証ではない。
+更新 2026-10-11。[現在地と完了条件](CURRENT_STATUS.md) / [利用手順](USAGE.md)。FF6公開契約とHiROMの記号配置までの成果をまとめる。SA-1は将来の改造設計で選べる計算の退避先であり、全作品を自動変換する仕組みや、機能追加の性能保証ではない。
 
 | 提供入力 | 実証した層 | 共通化で増えた条件 | 残る主な境界 |
 |---|---|---|---|
@@ -12,6 +12,8 @@
 | ロマサガ1 JP rev1 | 自然scatter 4入力、境界2入力の隔離比較 | bank7F、byte/stride転送、異幅helper、logical pointerの復元 | HDMAとのlive位相、bank70 save・mapper |
 
 最初の4作品はLoROM・save無し。FF6はHiROM/FastROM＋8KiB battery SRAM、RS1はLoROM/SlowROM＋8KiB battery SRAM。SA-1以外の特殊chipを持つ入力は、この6作品には含まれない。
+
+隔離jobは別fixtureの同一入力比較、公開probeは元consumerへ未完成結果を渡さないための限定試験、live移植は毎回の実ゲーム入力を扱う実装を指す。HiROM記号検査はこれらと別の設計証拠。性能値の分母・区間は[README](../README.md#数値の読み方)と各報告を参照する。
 
 ## 再利用できる層
 

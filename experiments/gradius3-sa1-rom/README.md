@@ -8,7 +8,7 @@
 
 ## ROM の再生成
 
-Python 3 標準ライブラリのみ。元 ROM は変更しません。作業ディレクトリで以下を実行します。
+Python 3 標準ライブラリのみ。元 ROM は変更しません。repo rootから `cd experiments/gradius3-sa1-rom` を実行したdirectoryで以下を実行します。
 
 ```sh
 mkdir -p private

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "base_commit": "ef273cb65301aef211c4bcce821fdabcc278dd56",
+  "base_blobs": 1000,
+  "unchanged_base_blobs": 992,
+  "modified_base_paths": [
+    "README.md",
+    "ROADMAP.md",
+    "docs/GRADIUS3_JP_PROBE_SEMANTICS.md",
+    "docs/REPOSITORY_GUIDE.md",
+    "docs/SA1_APPLICABILITY_MATRIX.md",
+    "docs/history/README.md",
+    "experiments/gradius3-sa1-rom/README.md",
+    "experiments/sa1-profile-runtime/README.md"
+  ],
+  "archived_originals_verified": 4,
+  "removed_paths": [],
+  "all_existing_runtime_profiles_results_patches_recipes_unchanged": true,
+  "syntax": {
+    "shell_syntax": 4,
+    "python_syntax": 145,
+    "json_parsed": 631
+  }
+}

@@ -1,0 +1,11 @@
+test_bounds (test_fixtures.Fixtures.test_bounds) ... ok
+test_determinism (test_fixtures.Fixtures.test_determinism) ... ok
+test_empty_handshake (test_fixtures.Fixtures.test_empty_handshake) ... ok
+test_grid (test_fixtures.Fixtures.test_grid) ... ok
+test_mvn_operand_order_db (test_fixtures.Fixtures.test_mvn_operand_order_db) ... ok
+test_unequal_dma (test_fixtures.Fixtures.test_unequal_dma) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

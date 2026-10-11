@@ -52,7 +52,7 @@ Other tail descriptions are inferred from operations, not original symbol names:
 
 ## Timebase and actual readiness test
 
-See [`timing.zig`](../src/core/timing.zig), [`console.zig`](../src/core/console.zig), [`wdc65816.zig`](../src/core/cpu/wdc65816.zig), and [`work_probe.zig`](../src/core/work_probe.zig).
+These paths refer to the separately reconstructed Yamabuki source: `src/core/timing.zig`, `src/core/console.zig`, `src/core/cpu/wdc65816.zig`, and `src/core/work_probe.zig`. This research repository stores the [guard-stage source identity](../metadata/upstream/UPSTREAM-GUARD.json) and [observer patch](../patches/0005-guard-and-candidate-evidence.patch), not a root `src/` checkout.
 
 - The inspected NTSC model uses 21,477,272 master cycles/second, 1,364 cycles/scanline, and 262 lines/frame: 357,368 cycles, approximately 16.639 ms, per scheduled frame. With 224-line output, VBlank begins at scheduler line 225. This is the emulator's timebase, not a claim of measured hardware timing.
 - `Observer.onPc` runs immediately before an actual opcode executes. `Observer.onVBlank` assigns the first subsequent VBlank using its scheduled `line_start`, while retaining the later observed CPU clock. Whole-instruction/DMA overshoot remains observable.

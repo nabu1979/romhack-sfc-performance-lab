@@ -1,0 +1,34 @@
+{
+  "source_commit": "ef273cb65301aef211c4bcce821fdabcc278dd56",
+  "relative_paths_are_relative_to": "original_path, not archive directory",
+  "files": [
+    {
+      "original_path": "README.md",
+      "archive": "docs/history/README.before-cleanup-2026-10-11.txt",
+      "git_blob_sha1": "809120c2b5dab0e4779946bfa162dfc58120445b",
+      "sha256": "d99032b44be676d921096909959ad0ed7476df71657f72b1b19082860f1df2ac",
+      "bytes": 10483
+    },
+    {
+      "original_path": "ROADMAP.md",
+      "archive": "docs/history/ROADMAP.before-cleanup-2026-10-11.txt",
+      "git_blob_sha1": "2234294a4cd156c0f28eb2ab5ef1e42338ff4ebb",
+      "sha256": "4203f99cfb10977ffd51d91ae9ec7d918d890344f1e5b41c7b9f72067521f6a9",
+      "bytes": 13141
+    },
+    {
+      "original_path": "docs/REPOSITORY_GUIDE.md",
+      "archive": "docs/history/docs--REPOSITORY_GUIDE.before-cleanup-2026-10-11.txt",
+      "git_blob_sha1": "5df3bdcda5e4782f28cc5dc60124045105faca0e",
+      "sha256": "9441c1243a527b2468c4c8bc645f8e6a886e166525968a973ceb2e80ac594278",
+      "bytes": 16986
+    },
+    {
+      "original_path": "experiments/sa1-profile-runtime/README.md",
+      "archive": "docs/history/experiments--sa1-profile-runtime--README.before-cleanup-2026-10-11.txt",
+      "git_blob_sha1": "9e24f6314cb2fa53b789ef40379123dae2471469",
+      "sha256": "e28098dc38dfd915d70af4dc04178fc6d2066e353ab243f7449486adc3d1e237",
+      "bytes": 13488
+    }
+  ]
+}

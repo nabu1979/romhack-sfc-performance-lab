@@ -1,0 +1,12 @@
+test_bank40_cannot_supply_wram_coverage (test_check_oam_trace.Tests.test_bank40_cannot_supply_wram_coverage) ... ok
+test_cap_and_truncation_fail_closed (test_check_oam_trace.Tests.test_cap_and_truncation_fail_closed) ... ok
+test_clock_and_range_fail_closed (test_check_oam_trace.Tests.test_clock_and_range_fail_closed) ... ok
+test_comparison_reports_actual_mismatch_addresses (test_check_oam_trace.Tests.test_comparison_reports_actual_mismatch_addresses) ... ok
+test_complete_overwrite_is_last_write_and_boundary_exact (test_check_oam_trace.Tests.test_complete_overwrite_is_last_write_and_boundary_exact) ... ok
+test_conservation_and_sequence_are_checked (test_check_oam_trace.Tests.test_conservation_and_sequence_are_checked) ... ok
+test_missing_port_and_dma_are_not_guessed (test_check_oam_trace.Tests.test_missing_port_and_dma_are_not_guessed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+OK

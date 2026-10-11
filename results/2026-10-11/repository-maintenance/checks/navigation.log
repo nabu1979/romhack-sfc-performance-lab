@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "markdown_files": 89,
+  "local_links_checked": 455,
+  "anchors_checked": 2,
+  "errors": [],
+  "scope": "inline Markdown local/main links, ATX headings, required entries, artifact suffixes; no external network, emulator or historical-manifest verification",
+  "excluded_local_directory_names": [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "build",
+    "private"
+  ]
+}

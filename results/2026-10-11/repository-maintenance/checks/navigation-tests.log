@@ -1,0 +1,20 @@
+test_duplicate_heading (test_check_repository.NavigationTests.test_duplicate_heading) ... ok
+test_escape_rejected (test_check_repository.NavigationTests.test_escape_rejected) ... ok
+test_explicit_anchor (test_check_repository.NavigationTests.test_explicit_anchor) ... ok
+test_external_and_pinned_are_not_current_tree (test_check_repository.NavigationTests.test_external_and_pinned_are_not_current_tree) ... ok
+test_fenced_example_not_link (test_check_repository.NavigationTests.test_fenced_example_not_link) ... ok
+test_ignored_private_directory (test_check_repository.NavigationTests.test_ignored_private_directory) ... ok
+test_main_link_is_checked (test_check_repository.NavigationTests.test_main_link_is_checked) ... ok
+test_missing_heading_rejected (test_check_repository.NavigationTests.test_missing_heading_rejected) ... ok
+test_missing_target_rejected (test_check_repository.NavigationTests.test_missing_target_rejected) ... ok
+test_percent_encoded_target (test_check_repository.NavigationTests.test_percent_encoded_target) ... ok
+test_required_file (test_check_repository.NavigationTests.test_required_file) ... ok
+test_rom_suffix_rejected (test_check_repository.NavigationTests.test_rom_suffix_rejected) ... ok
+test_slug_punctuation (test_check_repository.NavigationTests.test_slug_punctuation) ... ok
+test_tilde_fence (test_check_repository.NavigationTests.test_tilde_fence) ... ok
+test_valid_relative_and_heading (test_check_repository.NavigationTests.test_valid_relative_and_heading) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.004s
+
+OK

@@ -1,0 +1,473 @@
+=== tools/assess_offload_budget.py --help [exit 0]
+usage: assess_offload_budget.py [-h] --comparison COMPARISON
+                                --expected-comparison-sha256
+                                EXPECTED_COMPARISON_SHA256 [--recipe RECIPE]
+                                [--output OUTPUT]
+
+Bounded, offline conditional replacement budgets in modeled master cycles.
+Input is the phase6 candidate-clock-comparison (not raw emulator evidence). An
+expected SHA binds bytes, not provenance. Scenario references are annotations,
+not authentication. There is no emulation, replay, overlap credit, or SA-1
+model. CLI: assess_offload_budget.py --comparison FILE --expected-comparison-
+sha256 HEX [--recipe FILE] [--output NEW_FILE] Exit 0: a conditional
+assessment (possibly unknown); 2: refused input/output. SPDX-License-
+Identifier: GPL-3.0-only
+
+options:
+  -h, --help            show this help message and exit
+  --comparison COMPARISON
+  --expected-comparison-sha256 EXPECTED_COMPARISON_SHA256
+  --recipe RECIPE
+  --output OUTPUT
+=== tools/check_anchored_cpu_counterfactual.py --help [exit 0]
+usage: check_anchored_cpu_counterfactual.py [-h] --headless HEADLESS --rom ROM
+                                            --movie MOVIE --probe PROBE
+                                            --output-dir OUTPUT_DIR
+                                            [--reference-headless REFERENCE_HEADLESS]
+                                            --expected-state-sha256
+                                            EXPECTED_STATE_SHA256
+
+Private bounded movie-anchor CPU 1x/2x/1x observations (Linux, stdlib).
+
+An exact 120-entry constant-input anchored movie and a bounded WRAM recipe
+with sequence_u16_offset are required. The sequence is a case-supplied u16
+counter: this checker requires one increment per complete job, including wrap.
+A new private output directory holds pinned inputs and separate raw reports;
+result.json is path-free. Nothing is published. All subprocesses run sequentially
+on one CPU, nice +10, with 90-second wall/CPU and 2-GiB address-space ceilings.
+Optional --reference-headless executes the prior ordinary 1x report path, using
+an exactly derived recipe without the new optional sequence observation.
+
+Counter alignment, projection equality and deadline recovery are observations,
+not proof of whole-game equivalence, CPU causality, or SA-1 suitability.
+SPDX-License-Identifier: GPL-3.0-only
+
+options:
+  -h, --help            show this help message and exit
+  --headless HEADLESS
+  --rom ROM
+  --movie MOVIE
+  --probe PROBE
+  --output-dir OUTPUT_DIR
+  --reference-headless REFERENCE_HEADLESS
+  --expected-state-sha256 EXPECTED_STATE_SHA256
+=== tools/check_bottleneck_evidence.py --help [exit 0]
+usage: check_bottleneck_evidence.py [-h] [--example EXAMPLE] headless
+
+positional arguments:
+  headless
+
+options:
+  -h, --help         show this help message and exit
+  --example EXAMPLE
+=== tools/check_candidate_clock_comparison.py --help [exit 0]
+usage: check_candidate_clock_comparison.py [-h] --a1 A1 --b2 B2 --a1-repeat
+                                           A1_REPEAT --guard-a1 GUARD_A1
+                                           --guard-b2 GUARD_B2
+                                           --guard-a1-repeat GUARD_A1_REPEAT
+                                           [--ordinary-reference ORDINARY_REFERENCE]
+                                           [--output OUTPUT]
+
+Offline A1/B2/A1 candidate-window comparison; no emulator or private-input
+staging. Reports and successful guard observations are bounded to 8 MiB each.
+Counters must implement the explicitly supported contiguous modulo-u16 +1
+protocol. The optional reference is the earlier anchored global-1x report, not
+global 2x. SPDX-License-Identifier: GPL-3.0-only
+
+options:
+  -h, --help            show this help message and exit
+  --a1 A1
+  --b2 B2
+  --a1-repeat A1_REPEAT
+  --guard-a1 GUARD_A1
+  --guard-b2 GUARD_B2
+  --guard-a1-repeat GUARD_A1_REPEAT
+  --ordinary-reference ORDINARY_REFERENCE
+  --output OUTPUT
+=== tools/check_candidate_partition.py --help [exit 0]
+usage: check_candidate_partition.py [-h] --outer-report OUTER_REPORT
+                                    --inner-report INNER_REPORT
+                                    --guard-observations GUARD_OBSERVATIONS
+                                    --sequence-offset SEQUENCE_OFFSET
+                                    [--output OUTPUT]
+
+Bounded offline candidate partition of two work-probe reports. Usage:
+check_candidate_partition.py --outer-report outer.json --inner-report
+candidate.json --guard-observations guard.json --sequence-offset 1 [--output
+partition.json] The modulo-u16 offset is required; neither PCs nor an outer
+counter increment are hardcoded. Guard observations must be successful
+check_guard_trace.py v1 output bound to the exact outer-report bytes. All
+three inputs are limited to 8 MiB, and each probe to 128 records. This is
+schedule pruning, not an offload implementation, speedup prediction, or proof
+of trace provenance/completeness. No emulator, ROM, state, subprocess, or
+network access is used. SPDX-License-Identifier: GPL-3.0-only
+
+options:
+  -h, --help            show this help message and exit
+  --outer-report OUTER_REPORT
+  --inner-report INNER_REPORT
+  --guard-observations GUARD_OBSERVATIONS
+  --sequence-offset SEQUENCE_OFFSET
+  --output OUTPUT
+=== tools/check_cpu_counterfactual.py --help [exit 0]
+usage: check_cpu_counterfactual.py [-h]
+                                   [--reference-headless REFERENCE_HEADLESS]
+                                   [--output OUTPUT]
+                                   headless
+
+Bounded A1/B2/A1 timing-model controls built entirely from local source. This
+is fixture-specific mechanism evidence, not a game classifier, hardware
+overclock benchmark, or SA-1 proxy. Invoke under the same one-core, low-
+priority, memory/time limits as the phase2A checks. Every emulator invocation
+is sequential. SPDX-License-Identifier: GPL-3.0-only
+
+positional arguments:
+  headless
+
+options:
+  -h, --help            show this help message and exit
+  --reference-headless REFERENCE_HEADLESS
+                        Prior unmodified phase2A binary for exact 1x
+                        observation regression
+  --output OUTPUT
+=== tools/check_guard_trace.py --help [exit 0]
+usage: check_guard_trace.py [-h] --trace TRACE --report REPORT --recipe RECIPE
+                            [--output OUTPUT]
+
+Bounded offline observations from Yamabuki --watch stderr and work probes.
+Usage: check_guard_trace.py --trace run.stderr --report report.json --recipe
+guard-recipe.json [--output observations.json] Recipe v1 has exactly:
+schema_version=1, loaded_rom_sha256, expected_work_probe_config (the full
+numeric effective_config from the report, including sequence_u16_offset),
+guard_bus_address (six hex digits),
+pc_observation_boundary="advanced_pc_at_write_hook",
+max_post_capture_master_cycles (a declared envelope, at most one nominal
+report frame), and writers. Each writer contains kind, label, pc (six hex
+digits), value (two hex digits). The four required kinds are accepted,
+busy_reject, clear, intentional_sync; multiple writers may share a kind.
+Labels and kinds are caller-supplied interpretations, never game validation.
+No ROM, emulator, subprocess, network, or game-name-specific logic is used.
+Plain logs do not establish trace completeness or same-run provenance. A valid
+result describes observed writes, not CPU causality or SA-1 suitability. SPDX-
+License-Identifier: GPL-3.0-only
+
+options:
+  -h, --help       show this help message and exit
+  --trace TRACE
+  --report REPORT
+  --recipe RECIPE
+  --output OUTPUT
+=== tools/check_scene_replay.py --help [exit 0]
+usage: check_scene_replay.py [-h] --headless HEADLESS --rom ROM --recipe
+                             RECIPE --output-dir OUTPUT_DIR [--anchor ANCHOR]
+                             [--source-root SOURCE_ROOT]
+
+Bounded, private, same-build normal-timing scene replay (Linux, stdlib only).
+
+Recipe (unknown/duplicate keys and booleans-as-integers are rejected):
+  {"schema_version":1,"rom_sha256":"<SHA256 OF EXACT FILE>",
+   "accuracy":"fast","region":"ntsc","frames":2,"inputs":[[0,0],[0,0]]}
+Instead of inputs, use holds=[{"start":0,"end":2,"port0":128,"port1":0}].
+Holds are sorted, disjoint, zero-based half-open intervals; gaps are neutral.
+An anchor requires anchor_sha256 and --anchor. Versions 9/10 are supported.
+No battery-save sidecar, extra emulator flags, patch, poke, or speed override.
+
+Example: python3 check_scene_replay.py --headless BUILD/yamabuki-headless
+  --rom PRIVATE/game.sfc --recipe recipe.json --output-dir PRIVATE/fresh-run
+--source-root defaults to the nearest binary ancestor containing src/.
+
+The output directory MUST NOT EXIST. Everything in it is private except the
+path-free result.json, which contains only identities/configuration/results.
+Nothing is uploaded. Two processes run sequentially, each pinned to one CPU,
+nice +10, 90-second wall/CPU ceiling, 2 GiB address-space ceiling. Successful
+replay means reproducibility of this configured scene only; semantics and
+CPU/SA-1 causation remain unknown. Headless is not wall-clock paced: 'normal'
+means unmodified emulated CPU timing, not host execution speed.
+
+options:
+  -h, --help            show this help message and exit
+  --headless HEADLESS
+  --rom ROM
+  --recipe RECIPE
+  --output-dir OUTPUT_DIR
+  --anchor ANCHOR
+  --source-root SOURCE_ROOT
+=== tools/check_work_probes.py --help [exit 0]
+usage: check_work_probes.py [-h] [--output OUTPUT] headless
+
+positional arguments:
+  headless
+
+options:
+  -h, --help       show this help message and exit
+  --output OUTPUT
+=== tools/make_frame_movie.py --help [exit 0]
+usage: make_frame_movie.py [-h] --rom ROM --recipe RECIPE --output OUTPUT
+
+Create a bounded power-on input movie; does not run an emulator. Recipe uses
+the same input fields as check_scene_replay, but permits 1..1800 setup frames
+and no anchor. ROM SHA256 is of the exact supplied file. For a copier-headered
+image, first create a private stripped copy matching the published recipe;
+preserve the original archive. Output is created exclusively.
+
+options:
+  -h, --help       show this help message and exit
+  --rom ROM
+  --recipe RECIPE
+  --output OUTPUT
+=== experiments/gradius3-sa1-rom/tools/audit_oam_graph.py --help [exit 0]
+usage: audit_oam_graph.py [-h] [--output-rom OUTPUT_ROM] --report REPORT
+                          source
+
+positional arguments:
+  source
+
+options:
+  -h, --help            show this help message and exit
+  --output-rom OUTPUT_ROM
+  --report REPORT
+=== experiments/gradius3-sa1-rom/tools/bps_patch.py --help [exit 0]
+usage: bps_patch.py [-h] {create,apply} ...
+
+positional arguments:
+  {create,apply}
+
+options:
+  -h, --help      show this help message and exit
+=== experiments/gradius3-sa1-rom/tools/build_rom.py --help [exit 0]
+usage: build_rom.py [-h] [--baseline] source output
+
+positional arguments:
+  source
+  output
+
+options:
+  -h, --help  show this help message and exit
+  --baseline
+=== experiments/gradius3-sa1-rom/tools/make_inputs.py --help [exit 0]
+usage: make_inputs.py [-h] recipe output_dir
+
+positional arguments:
+  recipe
+  output_dir
+
+options:
+  -h, --help  show this help message and exit
+=== experiments/gradius3-sa1-rom/tools/run_bounded.py --help [exit 0]
+usage: run_bounded.py [-h] --record RECORD ...
+
+positional arguments:
+  command
+
+options:
+  -h, --help       show this help message and exit
+  --record RECORD
+=== experiments/sa1-profile-runtime/tools/build_profile.py --help [exit 0]
+usage: build_profile.py [-h] source profile output
+
+positional arguments:
+  source
+  profile
+  output
+
+options:
+  -h, --help  show this help message and exit
+=== experiments/sa1-profile-runtime/tools/check_ff6_all_palette_publication.py --help [exit 0]
+usage: check_ff6_all_palette_publication.py [-h] --prefix PREFIX --rom ROM
+                                            [--compare-prefix COMPARE_PREFIX]
+                                            --out OUT
+
+Read-only audit of the finite FF6 JP 520-frame, all-five-palette capture.
+Reads caller-supplied private artifacts. Writes only --out (aggregate JSON).
+No emulator, ROM patch, repository edit, proprietary payload, or network use.
+The fixed addresses/hashes describe one reviewed source continuation; passing
+this audit is not admission of a live SA-1 hook or arbitrary pointer
+contracts.
+
+options:
+  -h, --help            show this help message and exit
+  --prefix PREFIX       Existing expanded private capture stem
+  --rom ROM             Immutable normalized FF6 JP original
+  --compare-prefix COMPARE_PREFIX
+                        Earlier natural capture stem for final endpoint
+                        comparison
+  --out OUT             Only written file: public-safe aggregate JSON
+=== experiments/sa1-profile-runtime/tools/check_ff6_natural_publication.py --help [exit 0]
+usage: check_ff6_natural_publication.py [-h] --prefix PREFIX --out OUT
+                                        [--compare-prefix COMPARE_PREFIX]
+
+Audit an existing FF6 JP original-title publication trace, without emulation.
+Title-specific addresses are the reviewed Japanese ROM contract. Input
+filenames are derived only from --prefix and optional --compare-prefix. No
+input is edited. Only --out is written. Exit 0 means the stated finite-
+observation checks passed; it does not establish live SA-1 or induced-
+preemption safety.
+
+options:
+  -h, --help            show this help message and exit
+  --prefix PREFIX       Existing private capture stem
+  --out OUT             Only output: aggregate JSON path
+  --compare-prefix COMPARE_PREFIX
+                        Optional existing stem for four source captures
+=== experiments/sa1-profile-runtime/tools/check_ff6_phase_artifact_faults.py --help [exit 0]
+usage: check_ff6_phase_artifact_faults.py [-h] --control CONTROL --valid VALID
+                                          --early EARLY --out OUT
+
+Four private-artifact rejection tests; no emulator or source-input writes.
+Required evidence is symlinked into a temporary directory. Only the selected
+mutant artifact is copied and changed there. Temporary private data is removed
+on completion. Output contains pass flags and failed-check names, not
+payloads.
+
+options:
+  -h, --help         show this help message and exit
+  --control CONTROL
+  --valid VALID
+  --early EARLY
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/check_ff6_phase_challenge.py --help [exit 0]
+usage: check_ff6_phase_challenge.py [-h] --control CONTROL --valid VALID
+                                    --early EARLY --out OUT
+
+Read-only audit of the finite FF6 job-6 native-NMI phase challenge. All inputs
+remain private. The aggregate contains booleans, counts, timing, and SHA-256
+only, never ROM bytes, WRAM bytes, raw registers, or bus payloads. This
+supports the explicit 30,000-NOP job-6 experiment, not a general adapter. Only
+--out is written. No emulator, compiler, or external service is invoked.
+
+options:
+  -h, --help         show this help message and exit
+  --control CONTROL
+  --valid VALID
+  --early EARLY
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/check_historical_regression.py --help [exit 0]
+usage: check_historical_regression.py [-h] --baseline-root BASELINE_ROOT
+                                      --rom-dir ROM_DIR --gradius-artifact
+                                      GRADIUS_ARTIFACT --out OUT
+
+options:
+  -h, --help            show this help message and exit
+  --baseline-root BASELINE_ROOT
+  --rom-dir ROM_DIR
+  --gradius-artifact GRADIUS_ARTIFACT
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/check_rs1_natural_job.py --help [exit 0]
+usage: check_rs1_natural_job.py [-h] --prefix PREFIX --rom ROM --out OUT
+
+options:
+  -h, --help       show this help message and exit
+  --prefix PREFIX
+  --rom ROM
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/check_rs1_transfer_trace.py --help [exit 0]
+usage: check_rs1_transfer_trace.py [-h] --prefix PREFIX --out OUT
+
+options:
+  -h, --help       show this help message and exit
+  --prefix PREFIX
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/check_scatter_artifact_faults.py --help [exit 0]
+usage: check_scatter_artifact_faults.py [-h] --rom ROM --capture CAPTURE
+                                        --oracle ORACLE --fixture FIXTURE
+                                        --out OUT
+
+options:
+  -h, --help         show this help message and exit
+  --rom ROM
+  --capture CAPTURE
+  --oracle ORACLE
+  --fixture FIXTURE
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/replay_historical_cases.py --help [exit 0]
+usage: replay_historical_cases.py [-h] --baseline-work BASELINE_WORK --ipl IPL
+                                  --probe PROBE --out OUT
+
+options:
+  -h, --help            show this help message and exit
+  --baseline-work BASELINE_WORK
+  --ipl IPL
+  --probe PROBE
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/reproduce.py --help [exit 0]
+usage: reproduce.py [-h] --rom-dir ROM_DIR --probe PROBE --ipl IPL --out OUT
+                    [--observer-check]
+
+options:
+  -h, --help         show this help message and exit
+  --rom-dir ROM_DIR
+  --probe PROBE
+  --ipl IPL
+  --out OUT
+  --observer-check
+=== experiments/sa1-profile-runtime/tools/reproduce_dynamic.py --help [exit 0]
+usage: reproduce_dynamic.py [-h] --rom-dir ROM_DIR --ipl IPL --probe PROBE
+                            --out OUT
+
+options:
+  -h, --help         show this help message and exit
+  --rom-dir ROM_DIR
+  --ipl IPL
+  --probe PROBE
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/reproduce_ff6_publication.py --help [exit 0]
+usage: reproduce_ff6_publication.py [-h] --ff6 FF6 --ipl IPL --probe PROBE
+                                    --out OUT
+
+options:
+  -h, --help     show this help message and exit
+  --ff6 FF6
+  --ipl IPL
+  --probe PROBE
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/reproduce_natural_jobs.py --help [exit 0]
+usage: reproduce_natural_jobs.py [-h] --ff6 FF6 --rs1 RS1 --ipl IPL --probe
+                                 PROBE --out OUT
+
+options:
+  -h, --help     show this help message and exit
+  --ff6 FF6
+  --rs1 RS1
+  --ipl IPL
+  --probe PROBE
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/reproduce_publication.py --help [exit 0]
+usage: reproduce_publication.py [-h] --rom-dir ROM_DIR --ipl IPL --probe PROBE
+                                --out OUT
+
+options:
+  -h, --help         show this help message and exit
+  --rom-dir ROM_DIR
+  --ipl IPL
+  --probe PROBE
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/reproduce_scatter_jobs.py --help [exit 0]
+usage: reproduce_scatter_jobs.py [-h] --rs1 RS1 --ipl IPL --probe PROBE --out
+                                 OUT
+
+options:
+  -h, --help     show this help message and exit
+  --rs1 RS1
+  --ipl IPL
+  --probe PROBE
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/reproduce_six_title.py --help [exit 0]
+usage: reproduce_six_title.py [-h] --ff6 FF6 --rs1 RS1 --ipl IPL --probe PROBE
+                              --out OUT
+
+options:
+  -h, --help     show this help message and exit
+  --ff6 FF6
+  --rs1 RS1
+  --ipl IPL
+  --probe PROBE
+  --out OUT
+=== experiments/sa1-profile-runtime/tools/run_bounded.py --help [exit 0]
+usage: run_bounded.py [-h] --record RECORD ...
+
+positional arguments:
+  command
+
+options:
+  -h, --help       show this help message and exit
+  --record RECORD

@@ -1,0 +1,23 @@
+{
+  "result": "PASS: specified post-MMC ROM content-layout identity only",
+  "low_rom_addresses": 4194304,
+  "high_rom_addresses": 4194304,
+  "incompatible_original_rom_addresses": {
+    "bwram": 1048576,
+    "no_sa1_cartridge_mapping": 3014656
+  },
+  "packed_physical_bytes": 4194304,
+  "linear_source_copy_bytes": 3145728,
+  "declared_program_allocation_bytes": 8388608,
+  "bwram_page_alias_comparisons": 262144,
+  "negative_cases": [
+    "literal_3MiB_packed_extent",
+    "power_on_high_pages",
+    "bmode_enabled",
+    "fb_page_7_instead_of_6"
+  ],
+  "rom_input_read": false,
+  "rom_image_created": false,
+  "emulator_run": false,
+  "boot_or_hardware_compatibility_proven": false
+}
