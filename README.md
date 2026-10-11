@@ -14,6 +14,7 @@ SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な�
 2026-10-11。本人提供の日本版から、毎回の実ゲーム状態を受け取りOAM生成をSA-1で動かすROMを作成しました。通常起動・操作・代表的な泡場面を確認し、元処理とのlive入力照合と負荷比較を保存しています。ゲームロジック全体の移植や全場面保証とはしていません。
 
 - [実装範囲・実測値・残る制約](docs/GRADIUS3_SA1_ROM_2026-10-11.md)
+- [既存SA1-Rootとのsource/docs比較](docs/GRADIUS3_EXISTING_SA1_COMPARISON_2026-10-11.md)：移植範囲・共有RAM・互換性実績・再利用許諾を整理。既存版の実行ベンチマークは未実施
 - [ROM/BPS生成器と再現手順](experiments/gradius3-sa1-rom/README.md)
 - [集計・検証証拠](results/2026-10-11/gradius3-sa1-rom/)
 - [REA/Ghidra等のツール調査](docs/research/RETRO_REVERSE_TOOLS_2026-10-10.md)・[自作fixture](experiments/retro-re-tools-poc/POC_2026-10-10.md)・[Ghidra実測](experiments/ghidra-snes-poc/GHIDRA_POC_2026-10-11.md)・[REA実測と制約](experiments/rea-native-poc/README.md)

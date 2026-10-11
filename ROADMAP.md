@@ -14,6 +14,12 @@ SFCの処理落ちをCPU・DMA/PPU・意図的な待機に分け、SA-1化の改
 
 REAを含む[静的ツール調査](docs/research/RETRO_REVERSE_TOOLS_2026-10-10.md)と[自作fixtureの実測](experiments/retro-re-tools-poc/POC_2026-10-10.md)も追加。[Ghidra/SNES拡張の実測](experiments/ghidra-snes-poc/GHIDRA_POC_2026-10-11.md)ではCPYの幅不整合を再現しました。[REA/native ELF実測](experiments/rea-native-poc/README.md)はCLIとGhidra解析まで到達し、bridge用Unix socketの環境制約で残り未完了です。
 
+## 既存プロジェクトとの比較（2026-10-11）
+
+完成候補と実測commitを固定した後、本人の依頼で[SA1-Rootとのsource/docs比較](docs/GRADIUS3_EXISTING_SA1_COMPARISON_2026-10-11.md)を行いました。既存版は広いゲーム処理と共有BW-RAM、S-CPU callbackを使う移植で、今回のOAM-only版より移植範囲が広く、公表された互換性実績もあります。今回の+17.1%を既存版への性能比とは扱いません。
+
+既存パッチの適用・実行・追加最適化は行っていません。固定treeで明示的なsource再利用licenseを確認できなかったため、既存sourceを今回のGPLコードへ転用する許諾は未確認です。既知の閲覧履歴と今回の比較段階は[独立性記録](docs/INDEPENDENCE_AND_SCOPE.md)へ分けて記載しました。
+
 ## 先行研究の結論（2026-10-09）
 
 Gradius III日本版の固定した泡場面では、busyによる更新拒否の主因はCPU側の実行時間と判断できる。独立に導いた広いゲーム処理＋OAMの具体的SA-1案は、実測した更新に対して改善見込みが高い。具体的な意味・数値・限界は[結論資料](docs/SA1_PARTITION_2026-10-09.md)を正本とする。
