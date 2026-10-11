@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "metadata_checks": {
+    "boundary_and_summary_present": true,
+    "unique_returns": true,
+    "job_count_matches": true,
+    "only_final_job_may_be_open": true
+  },
+  "observer_summary": {
+    "nmi_entries": 755,
+    "irq_entries": 673,
+    "nmi_during_bridge": 225,
+    "irq_during_bridge": 428,
+    "publication_jobs": 225,
+    "final_job_active": false
+  },
+  "jobs_seen": 225,
+  "completed_jobs": 225,
+  "partial_final_jobs": 0,
+  "preempted_complete_jobs": 225,
+  "nmi_gate_reads_during_complete_jobs": 225,
+  "watched_output_bytes": 42,
+  "raw_trace_sha256": "bdb0c54fd1596305c768a619bbb8621cd3589820d88424bd6f2a74da09687fe3",
+  "scope": "bounded live execution; watched delayed outputs, flags, OAM region and CPU/DMA/HDMA hooks, not full-scene exhaustive proof",
+  "private_job_summaries_sha256": "7341fdadde3dc01cfc44ec20ed73bf1e060b45c48a58dec4670f74a8d0a1329b",
+  "job_aggregate": {
+    "returned_jobs": 225,
+    "original_publications_observed": 225,
+    "publication_pcs": [
+      98365,
+      98494,
+      110151,
+      111139
+    ],
+    "copyback_sha256_values": [
+      "73eced8001693647e137e33a848c48ac56ff79c254ffdb394a2e24f804d46063"
+    ],
+    "nmi_gate_reads_during_partial_copy_all": 0,
+    "nmi_gate_reads_during_partial_copy_returned": 0,
+    "foreign_accesses": 0,
+    "failed_check_counts": {
+      "word_invalidated_before_return": 0,
+      "all_42_bytes_copied": 0,
+      "invalidation_precedes_copyback": 0,
+      "interrupt_consumer_gate_zero": 0,
+      "no_interrupt_or_dma_access_to_delayed_outputs": 0,
+      "no_wrapper_republish": 0,
+      "publication_pc_allowlist": 0,
+      "constant_copyback_value": 0
+    }
+  },
+  "failed_job_count": 0
+}

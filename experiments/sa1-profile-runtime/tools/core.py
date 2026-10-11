@@ -11,16 +11,18 @@ class ContractError(ValueError): pass
 def require(v,msg):
  if not v:raise ContractError(msg)
 class Code:
- def __init__(self):self.b=bytearray();self.labels={};self.fix=[]
+ def __init__(self):self.b=bytearray();self.labels={};self.fix=[];self.absolute_fix=[];self.base=0
  def emit(self,*b):self.b.extend(b);return self
  def imm(self,op,v,w=1):return self.emit(op,*v.to_bytes(w,'little'))
  def addr(self,op,v,w=2):return self.imm(op,v,w)
  def label(self,n):require(n not in self.labels,'duplicate label');self.labels[n]=len(self.b);return self
  def branch(self,op,n):self.fix.append((len(self.b)+1,n));return self.emit(op,0)
+ def jump(self,n):self.absolute_fix.append((len(self.b)+1,n));return self.emit(0x4c,0,0)
  def store(self,a,v):return self.imm(0xa9,v).addr(0x8d,a)
  def finish(self):
   for p,n in self.fix:
    d=self.labels[n]-p-1;require(-128<=d<=127,'relative branch overflow');self.b[p]=d&255
+  for p,n in self.absolute_fix:self.b[p:p+2]=(self.base+self.labels[n]).to_bytes(2,"little")
   return self.b
 
 def lorom_pc(off):
@@ -63,6 +65,12 @@ def admit(source,p):
     uses_dma=True;require(d==w and n<=0xffff,'DMA strategy requires equal low-bank offsets')
    else:require(not (n&1),'cpu16 transfers must have even lengths')
  if uses_dma:require(p['transfers'].get('dma_channel')==0 and p['transfers'].get('requires_hdma_disabled'),'DMA0 ownership/HDMA contract missing')
+ if 'publication' in p:
+  from publication_contract import validate_publication
+  validate_publication(p)
+ if 'dynamic_transfer' in p:
+  from dynamic_contract import validate_dynamic
+  validate_dynamic(p)
  return {'admitted':True,'mapper':'lorom','existing_special_chip':False,'uses_dma0':uses_dma,'admission_does_not_prove_full_game_safety':True}
 
 LENGTH_ROWS=['222222221M113334','2222222213113334','324222221M113334','2222222213113334','122232221M113334','2222322213114334','123222221M113334','2222222213113334','223222221M113334','2222222213113334','X2X222221M113334','2222222213113334','X22222221M113334','2222222213113334','X22222221M113334','2222322213114334']
@@ -127,7 +135,9 @@ def transfer(c,t,to_device):
  for off in range(0,t['bytes'],2):c.addr(0xaf,src+off,3).addr(0x8f,dst+off,3)
  c.emit(0xe2,0x20)
 def runtime(source,p):
- admission=admit(source,p);kernel,audit=relocate(source,p);a=p['abi'];l=p['layout'];full=a['pass_registers']=='a-x-y-p'
+ admission=admit(source,p);kernel,audit=relocate(source,p);a=p['abi'];l=p['layout'];full=a['pass_registers']=='a-x-y-p';dynamic='dynamic_transfer' in p
+ if dynamic:
+  from dynamic_contract import emit_guard,emit_copy,emit_rejection
  s=Code().emit(0x78,0x18,0xfb,0xd8,0xc2,0x30).imm(0xa2,l['sa1_stack_top'],2).emit(0x9a,0xe2,0x20)
  for addr,v in [(0x222a,255),(0x2227,0x80),(0x2225,0),(0x0202,1)]:s.store(addr,v)
  s.label('request').addr(0xad,0x0200).addr(0xcd,0x0201).branch(0xf0,'request');s.addr(0x8d,0x0203).imm(0xa9,a['worker_dbr']).emit(0x48,0xab,0xc2,0x30).imm(0xa9,a['worker_d'],2).emit(0x5b)
@@ -139,20 +149,30 @@ def runtime(source,p):
  if a['capture_exit']=='known-m16-x16':s.emit(0x08)
  s.emit(0xe2,0x20,0x68).addr(0x8d,0x0212);s.addr(0xad,0x0203).addr(0x8d,0x0201).imm(0xa9,0x80).addr(0x8f,0x002209,3).addr(0x4c,l['worker_iram']+s.labels['request'])
  worker=s.finish();require(len(worker)<=0x100,'worker too large');image=bytearray([0xea])*l['image_bytes'];image[:len(kernel)]=kernel;image[l['worker_iram']-l['kernel_iram']:l['worker_iram']-l['kernel_iram']+len(worker)]=worker
- c=Code().emit(0x08)
+ c=Code().emit(0x08);c.base=lorom_pc(l['interface_file_offset'])&65535
  if full:c.emit(0xc2,0x30).addr(0x8d,0x3204).addr(0x8e,0x3206).addr(0x8c,0x3208)
  c.emit(0xe2,0x20,0x68).addr(0x8d,0x320a).emit(0xc2,0x30,0xe2,0x20)
+ if dynamic:emit_guard(c,p)
+ if 'publication' in p:
+  from publication_contract import emit_invalidation
+  emit_invalidation(c,p)
  if admission['uses_dma0']:
   for i in range(7):c.addr(0xad,0x4300+i).addr(0x8d,0x3220+i)
  for t in p['transfers']['inputs']:transfer(c,t,True)
+
  c.store(0x2202,0x80).addr(0xee,0x3200);c.label('done').addr(0xad,0x2300).branch(0x10,'done')
  for t in p['transfers']['outputs']:transfer(c,t,False)
+ if dynamic:emit_copy(c,False)
  if admission['uses_dma0']:
   for i in range(7):c.addr(0xad,0x3220+i).addr(0x8d,0x4300+i)
  
  if not a['output_d_matches_entry']:c.emit(0xc2,0x20).imm(0xa9,a['exit_d'],2).emit(0x5b)
- c.emit(0xc2,0x30).addr(0xae,0x320e).addr(0xac,0x3210).emit(0xe2,0x20).addr(0xad,0x3212).emit(0x48,0xc2,0x20).addr(0xad,0x320c).emit(0x28,0x6b);interface=c.finish();require(len(interface)<0xe00,'interface overlaps image')
- return image,interface,{'admission':admission,'audit':audit,'worker_bytes':len(worker),'interface_bytes':len(interface),'input_bytes':sum(t['bytes'] for t in p['transfers']['inputs']),'output_bytes':sum(t['bytes'] for t in p['transfers']['outputs'])}
+ c.emit(0xc2,0x30).addr(0xae,0x320e).addr(0xac,0x3210).emit(0xe2,0x20).addr(0xad,0x3212).emit(0x48,0xc2,0x20).addr(0xad,0x320c).emit(0x28,0x6b)
+ normal_return=len(c.b)-1
+ if dynamic:emit_rejection(c)
+ rejected_return=len(c.b)-1 if dynamic else None
+ interface=c.finish();require(len(interface)<0xe00,'interface overlaps image')
+ return image,interface,{'admission':admission,'audit':audit,'interface_normal_return_offset':normal_return,'interface_reject_return_offset':rejected_return,'worker_bytes':len(worker),'interface_bytes':len(interface),'input_bytes':sum(t['bytes'] for t in p['transfers']['inputs']),'output_bytes':sum(t['bytes'] for t in p['transfers']['outputs'])}
 def install_boot(c,p,resume_pc):
  l=p['layout'];c.emit(0xc2,0x30).imm(0xa2,p['live_boot']['initial_scpu_stack'],2).emit(0x9a).imm(0xa9,0,2).emit(0x5b,0xe2,0x20,0x48,0xab)
  for a,v in [(0x4200,0),(0x420b,0),(0x420c,0),(0x2200,0x20),(0x2201,0),(0x2229,255),(0x2226,0x80),(0x2224,0),(0x3200,0),(0x3201,0),(0x3202,0)]:c.store(a,v)

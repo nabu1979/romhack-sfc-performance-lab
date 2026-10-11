@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": {
+    ".wram": {
+      "equal": true,
+      "sha256": "8f92e3ed19d5774198b6ac6dfc1a584e34b20a174bb7ec258f62952d823678d8"
+    },
+    ".ppm": {
+      "equal": true,
+      "sha256": "b096180116c0b5f26a96b59bbe99c72317f186ec429d1bf230042082ece36058"
+    },
+    ".state": {
+      "equal": true,
+      "sha256": "fbf60b55fcda2bc402f7ebd502086ccb2932ea801c41abf84f23403a06865521"
+    }
+  }
+}

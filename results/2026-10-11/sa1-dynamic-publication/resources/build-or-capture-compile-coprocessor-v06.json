@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "g++",
+    "-c",
+    "${EXPERIMENT}/private/observer-upstream/bsnes/sfc/coprocessor/coprocessor.cpp",
+    "-o",
+    "${EXPERIMENT}/private/coprocessor.o",
+    "-std=c++17",
+    "-O0",
+    "-fno-strict-aliasing",
+    "-fwrapv",
+    "-Wno-multichar",
+    "-Wno-narrowing",
+    "-DGB_INTERNAL",
+    "-DGB_DISABLE_DEBUGGER",
+    "-DGB_DISABLE_CHEATS",
+    "-D_GNU_SOURCE",
+    "-DGB_VERSION=\"1.0.2\"",
+    "-DNDEBUG",
+    "-I${EXPERIMENT}/private/observer-upstream",
+    "-I${EXPERIMENT}/private/observer-upstream/bsnes"
+  ],
+  "environment": {},
+  "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+  "wall_seconds": 5.786329508002382,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 319020,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "private_record_sha256": "99b81518407934b788adb439b1754f786fb3a408cf1ba59b30b1466742c81be1"
+}

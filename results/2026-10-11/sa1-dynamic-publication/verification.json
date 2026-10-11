@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "unit_tests": 77,
+  "unit_test_log_sha256": "144b4021ef29c062ef3c4a6bf1a69b6e67b855674da2e3439d1b13866d38514d",
+  "patch_application_passed": true,
+  "patch_application_log_sha256": "2dc2e0510c66fbbc3377fbaa116eaef2d12a7d98ab74fb7195c82e00b920f247",
+  "final_dynamic_cases": 4,
+  "runtime_rejection_cases": 17,
+  "publication_reproducer_completed": true,
+  "gameplay_returns": 326,
+  "return_pc_verified": true,
+  "wram_port_alias_control_passed": true,
+  "observer_on_off_full_state_equal": true,
+  "negative_control_expected_failure": true,
+  "resource_records": 38,
+  "all_final_processes_successful": true,
+  "max_wall_seconds": 87.3174545570073,
+  "max_rss_kib": 319020
+}

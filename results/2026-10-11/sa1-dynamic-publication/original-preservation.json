@@ -1,0 +1,37 @@
+{
+  "checked_inputs": [
+    {
+      "id": "gradius3-jp",
+      "bytes": 524288,
+      "sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043"
+    },
+    {
+      "id": "contra-spirits-jp",
+      "bytes": 1048576,
+      "sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+    },
+    {
+      "id": "akumajou-dracula-jp",
+      "bytes": 1048576,
+      "sha256": "3cb1bb56e18ccea0edf6fbe3b52868272ab47bae3665506a5c055808d282225b"
+    },
+    {
+      "id": "chou-makaimura-jp",
+      "bytes": 1048576,
+      "sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378"
+    },
+    {
+      "id": "ff6",
+      "bytes": 3145728,
+      "sha256": "7187333502021addc80ce27d5b0b4316dcac9318871e1c3ed5ed474b10177b65"
+    },
+    {
+      "id": "rs1",
+      "bytes": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    }
+  ],
+  "all_original_hashes_match_prior_manifests": true,
+  "private_completed_gradius_v01_sha256": "d3be649c1e26c62cab0f3091dfa80cb7107169646526df3c3bbfd55183b9e124",
+  "save_files_used": false
+}

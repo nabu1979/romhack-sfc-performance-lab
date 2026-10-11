@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${EXPERIMENT}/private/bus-probe-v06",
+    "${DYNAMIC_CASES}/private/reject-source_low.sfc",
+    "${EXPERIMENT}/source/sa1-2m.bml",
+    "${IPL}",
+    "2",
+    "${DYNAMIC_CASES}/private/reject-source_low",
+    "${EXPERIMENT}/source/no-input.txt",
+    "fixture",
+    "208200",
+    "20833f",
+    "1",
+    "${DYNAMIC_CASES}/private/palette-tail-unique-2400.case0"
+  ],
+  "environment": {},
+  "executable_sha256": "c424d54404abdb97ebe8c6bf41622d48536a123a615a3f90d1c46ed441176db8",
+  "wall_seconds": 0.6165272219950566,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152188,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "private_record_sha256": "fb2637fdb3e2fe9f0540111090e1c48410360e58a24ce926495d2af34be92012"
+}

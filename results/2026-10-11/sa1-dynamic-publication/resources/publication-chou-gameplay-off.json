@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "${EXPERIMENT}/private/bus-probe-v06",
+    "${PUBLICATION_CASES}/private/chou-publication-delayed.sfc",
+    "${EXPERIMENT}/source/sa1-2m.bml",
+    "${IPL}",
+    "600",
+    "${PUBLICATION_CASES}/private/chou-gameplay-off",
+    "${EXPERIMENT}/source/no-input.txt",
+    "capture",
+    "208200",
+    "2082f6",
+    "2",
+    "-"
+  ],
+  "environment": {
+    "SFC_OBSERVER_OFF": "1",
+    "SFC_PUBLICATION_CONFIG": "${EXPERIMENT}/source/chou-publication-watch.txt",
+    "SFC_RESUME_STATE": "${PUBLICATION_CASES}/private/chou-chain-2.state"
+  },
+  "executable_sha256": "c424d54404abdb97ebe8c6bf41622d48536a123a615a3f90d1c46ed441176db8",
+  "wall_seconds": 31.612640699007898,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152152,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "private_record_sha256": "7c6901bbf7cc1c647b20f2cacb27fe309727ed7c9a90003a3aeb01a0a9d44693"
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "observed_returns": 326,
+  "violations": [],
+  "native_rtl_stack_delta": 3,
+  "native_entry_d_dbr_widths_checked": true,
+  "return_destination_pc_checked": true,
+  "preserved_flags": "C/V/D(decimal)/I; fixed M8/X8; cleared N/Z",
+  "raw_boundaries_sha256": "fcdf0738f760489bad1e15e5e05c4272acb64e646d5b2fe92bddfba10971816a"
+}

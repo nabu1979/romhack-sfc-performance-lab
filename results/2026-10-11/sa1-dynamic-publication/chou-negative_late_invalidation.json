@@ -1,0 +1,76 @@
+{
+  "passed": false,
+  "metadata_checks": {
+    "boundary_and_summary_present": true,
+    "unique_returns": true,
+    "job_count_matches": true,
+    "only_final_job_may_be_open": true
+  },
+  "observer_summary": {
+    "nmi_entries": 357,
+    "irq_entries": 0,
+    "nmi_during_bridge": 33,
+    "irq_during_bridge": 0,
+    "publication_jobs": 33,
+    "final_job_active": false
+  },
+  "jobs_seen": 33,
+  "completed_jobs": 33,
+  "partial_final_jobs": 0,
+  "preempted_complete_jobs": 33,
+  "nmi_gate_reads_during_complete_jobs": 33,
+  "watched_output_bytes": 42,
+  "raw_trace_sha256": "97f9eb603a9c4fbed50e1c2d077192a9b61e36853b89feb4db23b504ba1618a1",
+  "scope": "bounded live execution; watched delayed outputs, flags, OAM region and CPU/DMA/HDMA hooks, not full-scene exhaustive proof",
+  "expected_to_pass": false,
+  "expected_result_observed": true,
+  "test_parameters": {
+    "admission": {
+      "admitted": true,
+      "mapper": "lorom",
+      "existing_special_chip": false,
+      "uses_dma0": false,
+      "admission_does_not_prove_full_game_safety": true
+    },
+    "interface_normal_return_offset": 246,
+    "interface_reject_return_offset": null,
+    "worker_bytes": 122,
+    "interface_bytes": 247,
+    "input_bytes": 0,
+    "output_bytes": 42,
+    "scope": "private whole-game interrupt contract experiment, not a release",
+    "baseline": false,
+    "test_sa1_delay_iterations": 65535,
+    "test_copy_delay_iterations": 0,
+    "intentional_omit_invalidation": true,
+    "boot_bytes": 120,
+    "entry_pc": 2130432,
+    "return_pc": 2130678,
+    "output_sha256": "ff0befd34d4a4dfdaa7ba13f2ae4c1ab2be4455b710383610b53f0feeeb353bb"
+  },
+  "private_job_summaries_sha256": "548d8add2325c18bf3b1294c8197b2aa97f56cb9ddb5a3cc157ac7a384a1b859",
+  "job_aggregate": {
+    "returned_jobs": 33,
+    "original_publications_observed": 32,
+    "publication_pcs": [
+      98365
+    ],
+    "copyback_sha256_values": [
+      "73eced8001693647e137e33a848c48ac56ff79c254ffdb394a2e24f804d46063"
+    ],
+    "nmi_gate_reads_during_partial_copy_all": 0,
+    "nmi_gate_reads_during_partial_copy_returned": 0,
+    "foreign_accesses": 1056,
+    "failed_check_counts": {
+      "word_invalidated_before_return": 33,
+      "all_42_bytes_copied": 0,
+      "invalidation_precedes_copyback": 33,
+      "interrupt_consumer_gate_zero": 33,
+      "no_interrupt_or_dma_access_to_delayed_outputs": 33,
+      "no_wrapper_republish": 0,
+      "publication_pc_allowlist": 0,
+      "constant_copyback_value": 0
+    }
+  },
+  "failed_job_count": 33
+}

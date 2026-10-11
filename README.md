@@ -9,7 +9,13 @@ SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な�
 - **過去の説明と経緯:** [保存履歴](docs/history/README.md)
 - **研究の独立性と既存資料の扱い:** [方針](docs/INDEPENDENCE_AND_SCOPE.md)
 
-## 最新の成果: 4タイトルの共通SA-1 runtime
+## 最新の成果: 動的参照と割込み公開の共通契約
+
+[結果・適用条件](docs/SA1_DYNAMIC_AND_PUBLICATION_CONTRACTS_2026-10-11.md)。魂斗羅の動的palette処理4入力を元CPUと照合し、超魔界村の第1面で元のNMI/IRQを残した回収・公開契約を検証。小仕事が遅くなる条件、負の対照、observerの観測漏れ修正も保存しました。将来の改造設計で選べる処理退避手段を増やす基礎研究です。
+
+追加提供されたFF6・ロマサガ1では、HiROM/FastROMとbattery/save mappingが次の課題です。現coreはまだ対応済みとして受け入れません。
+
+## 前段: 4タイトルの共通SA-1 runtime
 
 2026-10-11。ゲーム定数を持たないcoreとtitle profileへ分離し、完成済みGradius v0.1を全byte同一で再生成。超魔界村・悪魔城・魂斗羅の元ゲームから各2入力を採取し、同じcoreによる実SA-1 kernel結果/ABIを照合しました。別途、合成branch、258回連続受渡し、負の対照と受入拒否も検証しています。
 
@@ -17,7 +23,7 @@ SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な�
 - [共通core / profiles / 再現CLI](experiments/sa1-profile-runtime/README.md)
 - [実測・識別・検証の集計](results/2026-10-11/sa1-generalization/README.md)
 
-新3作は隔離kernel実証まで。小処理は受渡し費用で遅くなるため、高速化ROMの成果とはしません。4作とも通常LoROM・SRAMなしで、悪魔城/魂斗羅の選択leafは同一コードです。全SFCへの自動適用を保証しません。
+この前段時点の新3作は隔離kernel実証まで。小処理は受渡し費用で遅くなるため、高速化ROMの成果とはしません。4作とも通常LoROM・SRAMなしで、悪魔城/魂斗羅の選択leafは同一コードです。全SFCへの自動適用を保証しません。
 
 ## 完成済み: Gradius III 実ゲーム用SA-1 OAM ROM
 

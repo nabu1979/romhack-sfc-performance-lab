@@ -1,0 +1,374 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "a32",
+      "intentional_mutation": {
+        "r": {
+          "0": 32
+        }
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "f70e378ef5f9b304e0d9a5f3b336c488c91b37e18112273fd322788e4643cda7",
+      "cycles": 914
+    },
+    {
+      "case": "descriptor_low",
+      "intentional_mutation": {
+        "r": {
+          "2": 32767
+        }
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "e392a567d3d2e5cea7f4f7fe1434a7207e81942dc0c6b205e98675fbad79afbb",
+      "cycles": 996
+    },
+    {
+      "case": "descriptor_cross",
+      "intentional_mutation": {
+        "r": {
+          "2": 65532
+        }
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "c2ee536a755801a8ba91fa20c5c127452b5df7a1aed67f0acaca26228c0beffd",
+      "cycles": 1042
+    },
+    {
+      "case": "source_low",
+      "intentional_mutation": {
+        "patch": [
+          [
+            174081,
+            32767
+          ]
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "5019572f31c059a7e9c5aef0cf8737ad53d2141813bc3f445387aeb15b3998ec",
+      "cycles": 1252
+    },
+    {
+      "case": "source_end",
+      "intentional_mutation": {
+        "patch": [
+          [
+            174081,
+            65534
+          ]
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "ab3f796b18f03dd8680b5cadb4875d8a0f5c010d16839ebac38cf473825e682a",
+      "cycles": 1298
+    },
+    {
+      "case": "count_even",
+      "intentional_mutation": {
+        "patch": [
+          [
+            262740,
+            0
+          ]
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "5c3a3f2cf24f34195583beb6e7a18fad3c061233ca22ab3f0fc928b87542f08b",
+      "cycles": 1442
+    },
+    {
+      "case": "count_over",
+      "intentional_mutation": {
+        "patch": [
+          [
+            262740,
+            513
+          ]
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "fe7cee55288ea3fbb167ee6a7bc2d836f5617e83aa570841135819fd1d652454",
+      "cycles": 1524
+    },
+    {
+      "case": "count_signed_negative",
+      "intentional_mutation": {
+        "patch": [
+          [
+            262740,
+            65535
+          ]
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "d7a86ff47dc4cde9143db293a275e4bb7a2da9dd2234ea4f602b47e1604dc413",
+      "cycles": 1524
+    },
+    {
+      "case": "source_wrap",
+      "intentional_mutation": {
+        "patch": [
+          [
+            174081,
+            65533
+          ],
+          [
+            294909,
+            3
+          ]
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "272c5008258a7aa5c04d174571a3938ee5038a525aa96984f8c6da6132597ed4",
+      "cycles": 1646
+    },
+    {
+      "case": "destination_low",
+      "intentional_mutation": {
+        "patch": [
+          [
+            174083,
+            8702
+          ]
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "8df9a038996e817e8d6afa49765407ef2e3f6379bce7acefb8beb186a0738c8a",
+      "cycles": 1910
+    },
+    {
+      "case": "destination_high",
+      "intentional_mutation": {
+        "patch": [
+          [
+            174083,
+            9216
+          ]
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "6a0e11d21d57f4288dce14488477024752890640dba580c91685bb30d3198de1",
+      "cycles": 2064
+    },
+    {
+      "case": "destination_odd",
+      "intentional_mutation": {
+        "patch": [
+          [
+            174083,
+            9121
+          ]
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "a52255b8aa5f0852eefb780dbf28328fb8753f9269def42640767360ac55b838",
+      "cycles": 1788
+    },
+    {
+      "case": "destination_wrap",
+      "intentional_mutation": {
+        "patch": [
+          [
+            174083,
+            65534
+          ]
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "6b6a88c9779b5752adcb8123bccb43210049f6e282a15c3da2a5dd180738a347",
+      "cycles": 1982
+    },
+    {
+      "case": "forbidden_destination",
+      "intentional_mutation": {
+        "forbidden": [
+          9120,
+          9122
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "6fcf7c88d57f1566b392f18b788e03505464b1e1738357326175e3440ed7886a",
+      "cycles": 2222
+    },
+    {
+      "case": "decimal_mode",
+      "intentional_mutation": {
+        "test_p": 8
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "8e56f8097b3d620200b5fead21a50b89b1a33e6c74d7008c4be300ae6401328e",
+      "cycles": 832
+    },
+    {
+      "case": "index_width8",
+      "intentional_mutation": {
+        "test_p": 16
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "ca949ffb62b4dedb4864ce4976c0f0d37764ad87058002597ff7af63e6b65d4d",
+      "cycles": 832
+    },
+    {
+      "case": "accumulator_width8",
+      "intentional_mutation": {
+        "test_p": 32
+      },
+      "passed": true,
+      "checks": {
+        "failure_status": true,
+        "no_worker_dispatch": true,
+        "no_sa1_kernel": true,
+        "bwram_unchanged": true,
+        "no_game_wram_writes": true,
+        "caller_context_preserved": true,
+        "native_return_frame": true
+      },
+      "fixture_sha256": "f050a8e5e688e296f4d1c5e3b6c25b5c27dc1ad2d70e61c929280b69b50d40c1",
+      "cycles": 832
+    }
+  ]
+}

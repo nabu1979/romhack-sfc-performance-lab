@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Validate every observed kernel CPU read/write, not only final RAM differences.
+
+Passive CPU memory accesses only. This is not DMA/HDMA or whole-game ownership
+coverage. Raw addresses/values remain private; only counts and digests publish.
+"""
+import collections,hashlib,json
+from pathlib import Path
+from core import require
+from verify_cases import ranges
+
+def check(p,job,stem,device=False):
+ s=Path(stem);meta=json.loads(s.with_suffix(s.suffix+'.json').read_text());regs=meta['entry'];root=regs[3]
+ origin=p['layout']['kernel_iram'] if device else p['kernel']['source_pc'];size=p['kernel']['bytes']
+ inputs=ranges(p,'inputs');outputs=ranges(p,'outputs');written=set();counts=collections.Counter();data=[];stack=[];errors=[]
+ rom=set()
+ for a,n in job['descriptor_bus_ranges']+[job['source_bus_range']]:rom.update(range(a,a+n))
+ def logical(address):
+  bank=address>>16;lo=address&65535
+  if device:
+   if bank in [0,0x80] and lo<0x800:return ('iram',lo)
+   if bank in [0x40,0x41]:return ('bwram',address-0x400000)
+  else:
+   if bank in [0x7e,0x7f]:return ('wram',address-0x7e0000)
+   if (bank&0x7f)<0x40 and lo<0x2000:return ('wram',lo)
+  return None
+ def map_output(region,off):
+  for d in ['inputs','outputs']:
+   for t in p['transfers'][d]:
+    if t['region']==region and t['device_offset']<=off<t['device_offset']+t['bytes']:return off-t['device_offset']+t['wram_offset']
+  return None
+ for line in Path(str(s)+'.bus.tsv').read_text().splitlines():
+  pc,a,v,w=map(int,line.split());relpc=pc-origin;kind=None
+  if not(0<=relpc<size):errors.append('instruction outside kernel');continue
+  if origin<=a<origin+size:
+   kind='instruction';
+   if w:errors.append('kernel code write')
+  elif a in rom:
+   kind='immutable_rom'
+   if w:errors.append('ROM write')
+   data.append((relpc,'rom',a,v,w))
+  else:
+   loc=logical(a)
+   if loc:
+    region,off=loc
+    # Exactly audited native stack: local scratch and caller return frame.
+    if region==('iram' if device else 'wram') and root-31<=off<=root+3:
+     kind='stack'
+     if w and off>root:errors.append('write caller return frame')
+     # Return target necessarily differs in isolated fixture; exclude its values.
+     stack.append((relpc,off-root,None if off>root else v,w))
+    else:
+     ix=map_output(region,off) if device else off
+     if ix is not None and ix in inputs|outputs:
+      kind='game_data'
+      if w:
+       if ix not in outputs:errors.append('write input-only byte')
+       written.add(ix)
+      elif ix not in inputs|written:errors.append('read-before-write outside inputs')
+      data.append((relpc,'ram',ix,v,w))
+   if kind is None:errors.append('uncontracted effective bus address')
+  counts[kind or 'unexpected']+=1
+ require(not errors,','.join(sorted(set(errors))))
+ require(outputs<=written,'declared output never written')
+ digest=lambda x:hashlib.sha256(json.dumps(x,separators=(',',':')).encode()).hexdigest()
+ return {'passed':True,'events':sum(counts.values()),'classes':dict(counts),'logical_data_events':len(data),'logical_data_sha256':digest(data),'logical_stack_sha256':digest(stack),'output_bytes_written':len(written),'read_before_write_violations':0,'unexpected_effective_addresses':0},data,stack
+
+def compare(p,job,cpu,sa):
+ a,ad,ast=check(p,job,cpu);b,bd,bst=check(p,job,sa,True)
+ checks={'ordered_data_reads_writes_equal':ad==bd,'normalized_stack_accesses_equal':ast==bst,'bus_class_census_equal':a['classes']==b['classes']}
+ return {'passed':all(checks.values()),'checks':checks,'scpu':a,'sa1':b,'scope':'instruction CPU memory hooks while kernel active; excludes DMA/HDMA and other routines'}

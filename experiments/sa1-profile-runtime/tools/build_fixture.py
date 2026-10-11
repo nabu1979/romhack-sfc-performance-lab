@@ -7,6 +7,7 @@ from core import *
 def build_fixture(source,p,r,repeat=False,original_call=False):
  require(len(r)==8 and r[7]==0,'fixture requires native captured context')
  require(r[4]==p['abi']['entry_d'] and r[6]==p['abi']['entry_dbr'],'captured D/DBR contract mismatch')
+ if 'entry_decimal' in p['abi']:require(bool(r[5]&8)==p['abi']['entry_decimal'],'captured decimal mode mismatch')
  require([bool(r[5]&32),bool(r[5]&16)]==p['kernel']['entry_mx'],'captured width mismatch')
  image,interface,info=runtime(source,p);l=p['layout'];rom=bytearray(source)+bytearray([255])*(l['output_bytes']-len(source))
  c=install_boot(Code().emit(0x18,0xfb,0x78,0xd8),p,None)
@@ -17,6 +18,6 @@ def build_fixture(source,p,r,repeat=False,original_call=False):
  boot=c.finish();require(len(boot)<0x200,'fixture boot overlap')
  for off,b in [(l['boot_file_offset'],boot),(l['interface_file_offset'],interface),(l['image_file_offset'],image)]:rom[off:off+len(b)]=b
  rom[0:4]=bytes([0x5c])+lorom_pc(l['boot_file_offset']).to_bytes(3,'little');rom[0x7ffc:0x7ffe]=b'\x00\x80';finalize_header(rom,'SA1 CONTRACT FIXTURE ')
- info.update(scope='isolated kernel fixture only; no game-loop integration',entry_pc=lorom_pc(l['interface_file_offset']),return_pc=lorom_pc(l['interface_file_offset']+len(interface)-1),output_sha256=hashlib.sha256(rom).hexdigest());return rom,info
+ info.update(scope='isolated kernel fixture only; no game-loop integration',entry_pc=lorom_pc(l['interface_file_offset']),return_pc=lorom_pc(l['interface_file_offset']+info['interface_normal_return_offset']),reject_pc=lorom_pc(l['interface_file_offset']+info['interface_reject_return_offset']) if info['interface_reject_return_offset'] is not None else None,output_sha256=hashlib.sha256(rom).hexdigest());return rom,info
 if __name__=='__main__':
  src,profile,case,out=sys.argv[1:];p=json.loads(Path(profile).read_text());r=json.loads(Path(case).read_text())['entry'];rom,info=build_fixture(Path(src).read_bytes(),p,r);Path(out).write_bytes(rom);print(json.dumps(info))

@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${EXPERIMENT}/private/bus-probe-v06",
+    "${ROM_DIR}/contra-spirits-jp.sfc",
+    "${EXPERIMENT}/source/lorom-1m.bml",
+    "${IPL}",
+    "2",
+    "${DYNAMIC_CASES}/private/dynamic-oracle-0",
+    "${EXPERIMENT}/source/no-input.txt",
+    "oracle",
+    "9aca",
+    "9b36",
+    "1",
+    "${DYNAMIC_CASES}/private/palette-tail-unique-2400.case0"
+  ],
+  "environment": {},
+  "executable_sha256": "c424d54404abdb97ebe8c6bf41622d48536a123a615a3f90d1c46ed441176db8",
+  "wall_seconds": 0.46619466300762724,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 150028,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "private_record_sha256": "66276df35899c68f3dcc17b0017ed951bb9d465c568d225001472dd8730b6e7f"
+}

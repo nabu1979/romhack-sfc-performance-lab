@@ -1,78 +1,101 @@
 # Profile-driven SA-1 runtime prototype
 
-[4タイトルの結果・適合限界](../../docs/SA1_FOUR_TITLE_GENERALIZATION_2026-10-11.md) を先に読む。
+[動的参照・割込み公開の最新結果](../../docs/SA1_DYNAMIC_AND_PUBLICATION_CONTRACTS_2026-10-11.md) と [前段の4タイトル検証](../../docs/SA1_FOUR_TITLE_GENERALIZATION_2026-10-11.md)。
 
-- `tools/core.py`: ゲーム定数を持たない制限付き emitter / admission / CFG / transfer / mailbox。
-- `profiles/*.json`: ROM識別、処理境界、ABI、data relocation、転送、配置、capture recipe。
-- `tools/build_profile.py`: live-hook admission済み profileだけをゲームROMへ適用。現在はGradius v0.1だけ。
-- `tools/build_fixture.py`: 元kernelを共通coreで実行する隔離fixture。新3作の完成ゲームROMではない。
-- `source/profile-harness.cpp`: 固定bsnes coreを使うcapture・元S-CPU oracle・SA-1 fixture frontend。
-- `tools/verify_cases.py`: 同じ入力、出力/CPU状態/経路、最終RAM差分を検査。全busアクセスの観測器ではない。
-- `tools/reproduce.py`: 4本をprofileから一括再現。最終保存前にこのCLIで再実行した。
-- `tools/test_core.py`: 自作byteだけを使う37件の制限/拒否テスト。商用ROM不要。
+将来の改造設計で選べる「処理をSA-1へ逃がす手段」と、その適用条件を把握する基礎研究。全改造への必須適用や速度・機能数の保証を目標にしない。
 
-## 必要な入力
+## 構成
 
-本人所有の正規化ROMをprivate directoryへ置く。Gradiusの元`.smc`だけ512-byte copier headerを除去し、inventoryのSHAと照合する。他3本はheaderless。各ファイル名はprofileの`rom_id`に`.sfc`を付けたもの。
+- `tools/core.py`: ゲーム定数を持たない制限付き admission / CFG / emitter / transfer / mailbox
+- `tools/dynamic_contract.py`: immutable ROM descriptor→ROM count→線形出力のguard
+- `tools/publication_contract.py`: S-CPUのword無効化、フラグを除外した回収、元continuationへの復帰
+- `profiles/*.json`: ROM/revision、境界、ABI、relocation、所有者、配置、到達レシピ
+- `tools/build_profile.py`: 受入済みGradius v0.1だけのlive builder
+- `tools/build_fixture.py`: 隔離kernel比較。完成ゲームROMではない
+- `tools/build_publication_probe.py`: 超魔界村専用reset/call adapter付きの私的試験。通常live builderとは別の入口
+- `source/profile-harness.cpp`: 固定bsnes frontend。CPU/SA-1命令・memory、S-CPU DMA/HDMA、WRAM-portの内側のアドレス、公開/戻り境界を観測
+- `tools/verify_cases.py`: 同一入力のRAM/CPU状態/経路比較
+- `tools/check_bus_contract.py`: kernelの順序付き実効read/writeとwrite-before-read検査
+- `tools/check_publication.py`: 完了/途中ジョブ、無効化、回収hash、割込みアクセス、元公開点の検査
+- `tools/check_chou_boundaries.py`: 監査済みのタイトルABI、native入口条件、実return PCの照合
 
-SPC700 IPLは本人のprivate資料として別途用意する。このrepoにはROM、IPL、state、RAM、画面、実行binaryを含めない。
+## 私的入力
 
-## 固定coreとfrontend build
+正規化ROMはprivate directoryへ置き、profileのSHAと照合する。ROM、SPC IPL、RAM dump、state、画面、binaryを公開repoへ入れない。ユーザーのsaveファイルは入力にしない。
 
-今回使ったcoreは公式bsnes `78474e5d39f58872dc21aca18cf9eb583b147fe7` に、既存研究のpassive CPU/SA-1 instruction hooksを適用したもの。[旧buildの入口](../gradius3-sa1-rom/README.md)と[出典・object hash](../../results/2026-10-11/sa1-generalization/source-provenance.json)を参照する。異なる版のobjectを混ぜない。
+現在のsource admissionはLoROM map `$20` / type `$00` / native / RTL / 最大2MiB生成物に限定。FF6/ロマサガ1のmapper・battery/save契約はこの段階では未対応。未受入profileを通常live builderへ渡すと拒否する。
 
-既存の承認済みbuild workspaceを指定する。`SFC_BSNES_WORK`に`build/0.o..32.o`、`SFC_BOUNDARY_WORK`に`upstream/`と`source/cpu.o`、`SFC_KERNEL_WORK`に`source/coprocessor.o`が必要。上流のfixture mainであるobject33はリンクしない。
+## 観測器の構築
+
+公式bsnes固定commit `78474e5d39f58872dc21aca18cf9eb583b147fe7` と、以前に承認・構築したpassive instruction版を使用する。旧buildの詳細は [Gradius build](../gradius3-sa1-rom/README.md) と [f974時点のprovenance](https://github.com/nabu1979/romhack-sfc-performance-lab/blob/f97443000fbae9949858b057da35d5dd81153543/results/2026-10-11/sa1-generalization/source-provenance.json)。
+
+既存のsourceを新しいprivate directoryへコピーし、差分だけを適用する。baseと適用後の8ファイルをSHAで照合する。source/tool/ROMの自動downloadやinstallは行わない。
 
 ```sh
-export SFC_BSNES_WORK=/private/pinned-bsnes
-export SFC_BOUNDARY_WORK=/private/passive-cpu-build
-export SFC_KERNEL_WORK=/private/passive-sa1-build
-python3 tools/build_harness.py local-build-1
+export SFC_BSNES_WORK=/private/pinned-bsnes-build
+export SFC_DYNAMIC_WORK=/private/sa1-observer-build
+export SFC_OBSERVER_SOURCE=$SFC_DYNAMIC_WORK/private/observer-upstream
+mkdir -p "$SFC_DYNAMIC_WORK/private" "$SFC_DYNAMIC_WORK/resources"
+python3 tools/prepare_observer.py /private/approved-passive-source "$SFC_OBSERVER_SOURCE"
+python3 tools/build_observer.py build-1
+export SFC_PROBE=$SFC_DYNAMIC_WORK/private/bus-probe
 ```
 
-buildと全emulator実行は`run_bounded.py`経由。1 core、nice+10、90秒、2GiB。既存resource recordの上書きを拒否する。ネットワークからのROM/tool取得やインストールは行わない。
+`SFC_BSNES_WORK/build/0.o..32.o`のうちCPU(22)・coprocessor(28)を現在のpassive sourceから再構築し、frontendをリンクする。object33は旧fixture mainなので使わない。
 
-## 再現
+全compiler/emulator実行は`run_bounded.py`で1 core / nice+10 / 90秒 / 2GiB。既存resource記録の上書きを拒否する。大きいcaptureを同時実行するとwall上限へ近づくため、再現CLIは順番に実行する。
 
-このディレクトリをcwdにし、空の新しいprivate出力先を指定する。
+## ROM不要の検査
 
 ```sh
-python3 tools/test_core.py
-python3 tools/reproduce.py \
-  --rom-dir /private/normalized-roms \
-  --probe private/profile-probe \
-  --ipl /private/ipl.rom \
-  --out /private/sa1-reproduction-new \
-  --observer-check
+python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-1. Gradius完成版を再生成し、固定SHAと照合。
-2. 新3タイトルを元ROMでcold bootし、profileの最初の2呼出しを採取。
-3. 同一入力を元S-CPUと共通coreのSA-1へ渡し、検証。
-4. `--observer-check`指定時はcaptureをobserver offでも実行し、WRAM/画面/stateをbyte比較。
+77件。旧37件、dynamic/publication admission境界26件、検証器自体の負例14件。合成ログの負例はemulatorでの実現を主張しない。
 
-出力directoryのROMや`.input/.output/.state/.ppm`はprivateのまま扱う。`summary.json`も公開する前に生のregister値などを整理する。公開用集計は`results/`に分けている。
+## 動的処理の再現
 
-## 負の対照・合成branch・連続protocol
-
-上のCLIが作ったprivate directoryを使用する。これらは自動公開せず、新しいresource記録を作る。再実行には別出力コピーか別directoryが必要。
+出力先は存在しない新しいprivate directoryを指定する。
 
 ```sh
-export SFC_CASE_DIR=/private/sa1-reproduction-new
+python3 tools/reproduce_dynamic.py \
+  --rom-dir /private/normalized-roms --ipl /private/ipl.rom \
+  --probe "$SFC_PROBE" --out /private/dynamic-run-new
+```
+
+入力なしの2400 framesから4種類のdescriptorを採取し、元S-CPU oracleとSA-1を同一入力で比較。17種類の意図的な不正条件で、guardの拒否と副作用不在を確認する。生成されたROMは処理単位のfixtureで、paletteをlive移植したゲームROMではない。
+
+## 割込み公開契約の再現
+
+```sh
+python3 tools/reproduce_publication.py \
+  --rom-dir /private/normalized-roms --ipl /private/ipl.rom \
+  --probe "$SFC_PROBE" --out /private/publication-run-new
+```
+
+1. 超魔界村の原本から私的な試験ROMを作る
+2. 900 frames×3を元controller入力とstate継続で実行し、第1面へ進める
+3. 同じstateから600 framesをobserver on/offで実行し、WRAM・画面・stateを完全比較
+4. 全戻りについて元stack上のreturn addressと実PC、entry条件・exit ABIを照合
+5. 部分回収でのpreemption、先行無効化を削除した負の対照を別ROMで試す
+
+フレーム境界で保存したstateを次へ渡す。ゲームRAMを任意状態へ書換えて到達したことにはしない。SA-1/回収のdelayは試験用として明記し、性能測定や完成ROMへ流用しない。
+
+WRAM-portの観測器自体の対照は、上記private workspaceを指定して実行できる。
+
+```sh
+export SFC_DYNAMIC_WORK=/private/publication-run-new
 export SFC_ROM_DIR=/private/normalized-roms
-export SFC_PROBE=/path/to/this/experiment/private/profile-probe
 export SFC_IPL=/private/ipl.rom
-python3 tools/negative_execution.py
-python3 tools/synthetic_branches.py
-python3 tools/repeat_protocol.py
+python3 tools/probe_wram_port.py
 ```
 
-negativeは超魔界村のbank変換忘れと魂斗羅copyback忘れ。合成branchは実captureで通らなかったKonami leafの分岐を含む。repeatは魂斗羅と超魔界村各258回、初期値以外は前回出力を次の入力へ渡し、元S-CPU系列とSA-1系列を比較する。IRQ/NMI競合を含む元ゲーム進行ではない。
+これは生成fixtureへ意図的な`$2180`readを加え、内側のWRAMアドレスが記録されるかを調べる。生のログはprivateに保持する。
 
-## 現在の受入制限
+## 過去結果の再現と限界
 
-LoROM map `$20` / type `$00`、native mode、root RTL、追加領域を使う最大2MiBの配置、固定予約I-RAM ABIに限定する。opcode/controlと混同するdata relocation、bank跨ぎ、危険なDBR、未対応のPC/stack依存命令などを拒否する。
+f974時点の4タイトル一括CLI・37テスト・source hash一覧は、そのcommitへ固定して読む。現在のcore更新後に、過去のartifact manifestを現在のファイルhashとして解釈しない。Gradius v0.1のbyte同一性は今回も再確認した。
 
-この静的検査だけで、任意のdata依存、stack discipline、ROM mirror、MMIO所有権や割込み安全性が証明されるわけではない。profile監査と実CPU比較が必要。未実証の新タイトルprofileは`isolated-kernel-only`で、live ROM生成器に渡しても拒否される。
+source hashや静的CFGの受入だけで、任意のdata依存、interrupt ownership、SRAM互換や全場面の正しさは証明できない。title profile監査と実CPU比較が必要。S-CPU hardware interrupt entryのstack pushはvector到達前なので、stackと回収範囲の明示的な非重複も契約に含める。
 
-GPL-3.0-only。自己作成のemitter/検証コード。既存の人間作成SA-1 game portのsourceを含めない。
+GPL-3.0-only。自己作成のemitter/検証コード。既存の人間作成SA-1 game port sourceは含めない。

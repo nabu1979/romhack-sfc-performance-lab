@@ -1,0 +1,18 @@
+{
+  "upstream_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "base_checkpoint": "f97443000fbae9949858b057da35d5dd81153543",
+  "observer_version": "v06",
+  "observer_executable_sha256": "c424d54404abdb97ebe8c6bf41622d48536a123a615a3f90d1c46ed441176db8",
+  "frontend_sha256": "a5672391f6c76ecca05bae32e03205f5c1c113561a6d01035f469eb6210b8ca2",
+  "passive_patch_sha256": "200feb554eca9caa959497fe78093f4bf0f9bed89f4551ce67bb90835426e1e3",
+  "passive_patch_file_manifest_sha256": "aa0995f37ec985a55d91377254f07a951bc50261a0f412b86bfc48d704b6289c",
+  "compiled_source_objects": {
+    "cpu": "dfbfcadbd9df5f12d55a76af68c42f5822e5e05cdea499480232ccd6cb86c35b",
+    "coprocessor": "34c350911fdac5a1b12dfba850745088c11956d33f8c733d9c9ab9fe97498cc2",
+    "harness": "30f91407a94e1d0efcb1e5ee48623a7b3e8ba6b0a131494c46490bb0254b1ddd"
+  },
+  "dynamic_capture_observer_version": "v05; ordinary original-ROM capture; dynamic kernel contains no WMDATA access; final oracle/SA1/rejection runs v06",
+  "publication_capture_observer_version": "v06 from cold boot and chained whole-system state",
+  "runtime_network": "none",
+  "binary_not_published": true
+}

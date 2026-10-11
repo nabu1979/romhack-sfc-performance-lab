@@ -4,6 +4,10 @@
 
 ## 最新の共通runtime
 
+[動的参照・割込み公開の結果](SA1_DYNAMIC_AND_PUBLICATION_CONTRACTS_2026-10-11.md) → [現在の再現CLI](../experiments/sa1-profile-runtime/README.md) → [新しい集計](../results/2026-10-11/sa1-dynamic-publication/README.md)。
+
+以下の4タイトル段階はf974時点の履歴として読む。
+
 [4タイトルの到達点と制約](SA1_FOUR_TITLE_GENERALIZATION_2026-10-11.md) → [core/profile/reproduce CLI](../experiments/sa1-profile-runtime/README.md) → [集計とmanifest](../results/2026-10-11/sa1-generalization/README.md)。独立したprototypeを一つのexperiment内にまとめ、root toolsとの二重正本は作らない。既存Gradius ROM generatorは固定成果として保持し、新coreによるbyte一致を検査する。
 
 ## 実装・結果・再現を選ぶ

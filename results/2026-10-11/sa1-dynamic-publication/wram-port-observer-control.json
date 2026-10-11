@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "intentional_generated_test": "WMDATA read of watched WRAM during active bridge",
+  "expected_underlying_address": 8319744,
+  "alias_events": 1,
+  "event_origin_tag": 2,
+  "fixture_sha256": "0124b8b15a1c66e3dfa09b83f45f5af5b8f526e61bf2047d4524962d5dc83c7a",
+  "scope": "observer alias detection control, not a safe production operation"
+}

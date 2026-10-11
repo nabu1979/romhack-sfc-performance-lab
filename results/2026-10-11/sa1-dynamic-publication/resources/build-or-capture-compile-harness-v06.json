@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "g++",
+    "-c",
+    "${EXPERIMENT}/source/profile-harness.cpp",
+    "-o",
+    "${EXPERIMENT}/private/harness.o",
+    "-std=c++17",
+    "-O0",
+    "-fno-strict-aliasing",
+    "-fwrapv",
+    "-Wno-multichar",
+    "-Wno-narrowing",
+    "-DGB_INTERNAL",
+    "-DGB_DISABLE_DEBUGGER",
+    "-DGB_DISABLE_CHEATS",
+    "-D_GNU_SOURCE",
+    "-DGB_VERSION=\"1.0.2\"",
+    "-DNDEBUG",
+    "-I${EXPERIMENT}/private/observer-upstream",
+    "-I${EXPERIMENT}/private/observer-upstream/bsnes"
+  ],
+  "environment": {},
+  "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+  "wall_seconds": 2.578808680991642,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 197256,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "private_record_sha256": "3d6999a1a44f6125a43ff00afd82c265c76ab298b289309f7e2a1af861e5411e"
+}

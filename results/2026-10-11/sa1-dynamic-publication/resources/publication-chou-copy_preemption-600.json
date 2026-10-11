@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "${EXPERIMENT}/private/bus-probe-v06",
+    "${PUBLICATION_CASES}/private/chou-copy_preemption.sfc",
+    "${EXPERIMENT}/source/sa1-2m.bml",
+    "${IPL}",
+    "600",
+    "${PUBLICATION_CASES}/private/chou-copy_preemption-600",
+    "${EXPERIMENT}/source/capture-chou-inputs.txt",
+    "capture",
+    "208200",
+    "208302",
+    "0",
+    "-"
+  ],
+  "environment": {
+    "SFC_PUBLICATION_CONFIG": "${EXPERIMENT}/source/chou-publication-watch.txt"
+  },
+  "executable_sha256": "c424d54404abdb97ebe8c6bf41622d48536a123a615a3f90d1c46ed441176db8",
+  "wall_seconds": 35.93960116899689,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 151868,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "private_record_sha256": "281515101050acc55eed68376e4222762dd58e3347b4ca12853debf191b731fd"
+}

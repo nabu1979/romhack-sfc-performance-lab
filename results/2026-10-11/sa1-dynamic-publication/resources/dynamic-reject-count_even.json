@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "${EXPERIMENT}/private/bus-probe-v06",
+    "${DYNAMIC_CASES}/private/reject-count_even.sfc",
+    "${EXPERIMENT}/source/sa1-2m.bml",
+    "${IPL}",
+    "2",
+    "${DYNAMIC_CASES}/private/reject-count_even",
+    "${EXPERIMENT}/source/no-input.txt",
+    "fixture",
+    "208200",
+    "20833f",
+    "1",
+    "${DYNAMIC_CASES}/private/palette-tail-unique-2400.case0"
+  ],
+  "environment": {},
+  "executable_sha256": "c424d54404abdb97ebe8c6bf41622d48536a123a615a3f90d1c46ed441176db8",
+  "wall_seconds": 0.6174182309914613,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 152248,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "private_record_sha256": "eac0d7f504f01a33fbe8ac8bbf84d501fdf9d53050b4d66a6b7c05f49a6cbd8f"
+}
