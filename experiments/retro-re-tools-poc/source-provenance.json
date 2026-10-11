@@ -1,0 +1,14 @@
+{
+  "sampler_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+  "upstream_repository": "https://github.com/bsnes-emu/bsnes",
+  "source_tree_record_sha256": "2827475f275c23e99f073ba1b8d37f6172243a0c6589906470671016926499be",
+  "verified_upstream_record_sha256": "b4d9de08f7fc78f385e60a50019db0bca108a42378ec10a1db07f2ff78904a7a",
+  "passive_timing_patch_sha256": "86472260d1ca280b2638786262358edc32a5d92596dbb1d06aeaa3f6bd84c864",
+  "harness_source_sha256": "da5e3921058e844e729bb40bd4051aaadb9749262a8229fd739490204d97c8c9",
+  "manifest_sha256": "eb5326f84c6e54b45c9f0e2c64b9ad4b113d4d28141b4ec79d712d7cd9c5d8e5",
+  "resource_runner_sha256": "f95abfa21039333dfbf6343402a3ddcf26c67e54473e46f5dd50c4f2ffb52447",
+  "rom_assets_included": false,
+  "raw_memory_included": false,
+  "compiled_binary_included": false,
+  "upstream_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7"
+}

@@ -1,0 +1,380 @@
+{
+  "policy": "Authored sources, documentation, generated metadata and aggregate verification only. No ROM/state/raw memory/firmware/third-party executables.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6291,
+      "sha256": "dbcb75a441e2f43e8f4cc6c3e98f39ea41bc35551353e7a1bc4b9d6653a54593"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 6569,
+      "sha256": "e2ab9517073b457ed1f3bab361ad330c3996c1a79d544f808cca1debad764a8d"
+    },
+    {
+      "path": "docs/GRADIUS3_SA1_ROM_2026-10-11.md",
+      "bytes": 10568,
+      "sha256": "b431b60dcb5694b9b691efc092f8719e87252374b0421b533f6db74c478d5498"
+    },
+    {
+      "path": "docs/research/RETRO_REVERSE_TOOLS_2026-10-10.md",
+      "bytes": 18930,
+      "sha256": "206d26cfb2bc27f5d763b582735ee8989e5c316243fb8fc75e54278fc94cd5cb"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/GHIDRA_POC_2026-10-11.md",
+      "bytes": 8248,
+      "sha256": "8f743db2f9e43050eeb6ca07205761eb37bf49e79f8d37fa5df6a4ce4e0aa2c5"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/attempt-summary.json",
+      "bytes": 3025,
+      "sha256": "9669682e5ae1eb3fdee393ecceab4d87e58dd680248608651ebd7cf7d23d4612"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/context-results-valid.json",
+      "bytes": 8038,
+      "sha256": "d3ff04c1296f8bbc0ad485e9e65761f16272520ed1786d0fbcbf02a6d4ebae04"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/generate_header_fixture.py",
+      "bytes": 923,
+      "sha256": "be6fe873f407a8d9fa4cafef2a418207065ad53ce4df95dffbf9f88a35cc6aa5"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/header-fixture.json",
+      "bytes": 262,
+      "sha256": "4838490ce8b3e74cb2641c043570ee3dbce267fc04a5ca8d61428b3c246df7c9"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/map-results-valid.json",
+      "bytes": 1903,
+      "sha256": "c88fc1352f22d89efaf4ee102134424592651a3559a8fa86095a7304c0eda4c2"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/public-artifacts.json",
+      "bytes": 2199,
+      "sha256": "f31b4967bf7552ddb360dcbc73864da574750b98c637418b76b2fd752ce3c9bc"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/resources/context-probe-3.json",
+      "bytes": 1009,
+      "sha256": "63ef132fdba1bed0135842145d7443f0f1ab9934cdb090dd1b18b3ec4270e824"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/resources/map-probe-3.json",
+      "bytes": 914,
+      "sha256": "2787980c8e01bfd88550a239e79d80a3e49c65dbc502c8e9e0f0936563ce9257"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/scripts/ContextProbe.java",
+      "bytes": 3707,
+      "sha256": "1510bbb465a232e1d5c82d022641ef164cfc407b0b6f26f7e23a216b88e1622c"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/scripts/MapProbe.java",
+      "bytes": 1779,
+      "sha256": "9ce2ed63dc70a1969c1190003981ca884dcac03ee454ccad4e8938fe379c5eb3"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/source-provenance.json",
+      "bytes": 1577,
+      "sha256": "5cdd78d2fe88c1331099750f61623b2b330aaa8d4e16b10fa0d469e0a3cb44e6"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/validate_results.py",
+      "bytes": 1237,
+      "sha256": "35aca398e75e0d753d56204bd39abf863cc0a2d366608e4847f7d63b7aae3819"
+    },
+    {
+      "path": "experiments/ghidra-snes-poc/validation.json",
+      "bytes": 361,
+      "sha256": "09e15896b582f4cd96607d11751e66fa7d3a2c9770ead7bbc45447d31cce6b56"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/.gitignore",
+      "bytes": 100,
+      "sha256": "d30e4e7cdf47cd3d4be1566251daf75881b761bb77cf0394630fce01f0b45562"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/README.md",
+      "bytes": 4871,
+      "sha256": "82f6bd1a338a0d126c126dbff985504e4735ce115981ff796c78a198bf856aef"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/scene-recipe.json",
+      "bytes": 4059,
+      "sha256": "3fb80f34ab968e7ae0f7ab243b3124f8bce69c94129533163f6aaa8581986c83"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/source/game-harness.cpp",
+      "bytes": 8773,
+      "sha256": "a151fbbc009b5e8e27eaabde5ee0afaeb52fdeadf43b70fe2fd29874731cf25d"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/source/lorom.bml",
+      "bytes": 220,
+      "sha256": "5cd7145b938642cbea42094e5f8c26cf1447d7e88b406e4261fc96eb7239b7fd"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/source/sa1.bml",
+      "bytes": 671,
+      "sha256": "015e97d3275bfe1ff5c6d71e587edd388fd62d759b525046b816d680e9422e10"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/tools/audit_oam_graph.py",
+      "bytes": 3682,
+      "sha256": "5d15c41663556b06902298183a9af26035ad6090f6ce17916bb312f2e337200d"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/tools/bps_patch.py",
+      "bytes": 4412,
+      "sha256": "3838b98b5135daf6ba55949a75eddd58806e06473e1eb8f7d66f9915f39d6a36"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/tools/build_harness.py",
+      "bytes": 1210,
+      "sha256": "363fbd6ad088112937ae76f0ec18a6d2aad72291bdce1e0e88d421e8ed0f5ccc"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/tools/build_rom.py",
+      "bytes": 5749,
+      "sha256": "40551fdaca316bdaedb8ac0095a5cbc4534e09490369eb9b4764394f2bcd29cd"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/tools/check_live_case_oracle.py",
+      "bytes": 2897,
+      "sha256": "b0863afa351c2636ad58ce265e4524a3ad601be4ab600533b552fa853931ddeb"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/tools/make_inputs.py",
+      "bytes": 729,
+      "sha256": "d60849a3b3a4342421893045ecbedf9d1aea32190c1f4b7eb411d3465a06f2b2"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/tools/run_bounded.py",
+      "bytes": 1715,
+      "sha256": "5e2611abe660ea8551baf54d5ca553d47af9c7a8b468cdf4b0de2613df0dd9b1"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/tools/summarize_evidence.py",
+      "bytes": 5003,
+      "sha256": "ec1fc0fade813fab5a35a30bd8c082a875455321cb857e74fd22ad3c1bac7b44"
+    },
+    {
+      "path": "experiments/gradius3-sa1-rom/tools/test_rom_tools.py",
+      "bytes": 2528,
+      "sha256": "710d954851601a3fa99b10f8c4db81151c43f9d2b71bdd2de22bf16ae85578dc"
+    },
+    {
+      "path": "experiments/rea-native-poc/README.md",
+      "bytes": 7284,
+      "sha256": "b4cfad5c8eb3dd8d68a22fc21d7cbf35f8cf926863c725e39e7b764643b2c17d"
+    },
+    {
+      "path": "experiments/rea-native-poc/SHA256SUMS",
+      "bytes": 330,
+      "sha256": "a9dafe533f7b29620042deb4e30a4b8dd26898e5bbc2b54c121028ff2fa70469"
+    },
+    {
+      "path": "experiments/rea-native-poc/java-resource-adapter.mjs",
+      "bytes": 831,
+      "sha256": "40b57924a2642e287d04032624783ac4a7950bf0399e177147f891eead91f661"
+    },
+    {
+      "path": "experiments/rea-native-poc/native-fixture.c",
+      "bytes": 847,
+      "sha256": "febb13dda15875581b10970371ca14bff9cc5dbc3c898459a13b9beb88142041"
+    },
+    {
+      "path": "experiments/rea-native-poc/results.json",
+      "bytes": 9090,
+      "sha256": "68e3d44fca60f48ecf830aaefe29d38ce4f43f65322ddfd938613e723dd028b6"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/CompilerProbe.java",
+      "bytes": 513,
+      "sha256": "50c6c387403fbe8a64e60be4fc332dbeabb4b87132d4ceb0dcee03cfd744186d"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/POC_2026-10-10.md",
+      "bytes": 6708,
+      "sha256": "dfc90a628ff3dc06f7ea53b8728060bda0ab0a8f15e248fe7008212c5073ed6b"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/fixture.json",
+      "bytes": 909,
+      "sha256": "dea0b2dd598e976a8b5a5bfff0e27106b399f45334d803e517a41b0b5ac550ac"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/generate.py",
+      "bytes": 3696,
+      "sha256": "7035a9933b4bceac1bd5543331320c475950d796b28d07dd4bfb2091a8ee241c"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/native-baseline.json",
+      "bytes": 609,
+      "sha256": "7880defc5d55345544932c232ac6561db18bfd6fbe358716ae4fcddd58056cb9"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/native-fixture.c",
+      "bytes": 847,
+      "sha256": "febb13dda15875581b10970371ca14bff9cc5dbc3c898459a13b9beb88142041"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/public-artifacts.json",
+      "bytes": 3222,
+      "sha256": "67d5c6f4c3abb0fcfc7982a7072e79ffcb6e4d99ce8e3e9da1efc7b9837917a5"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/resources/generate-resource.json",
+      "bytes": 607,
+      "sha256": "657fdafd83efc25cbec4d9c94491500eed9148ddcdfe4ee6c95fbe6aa8a8bd9f"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/resources/java-compile-resource.json",
+      "bytes": 786,
+      "sha256": "8e76bf74e21efd7bf739d926902e381af0afa92bbafd6affc2fbb57b175d0004"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/resources/java-run-resource.json",
+      "bytes": 716,
+      "sha256": "95751646850cd98fcaf6df4d5fd11df1e14a330358f97d2939779ac96791b114"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/resources/native-build-resource.json",
+      "bytes": 830,
+      "sha256": "631576f8ebf4f9a8910b3f05b4cd531b605a81daca0e00356e7f43fa30b2b1de"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/resources/native-run-resource.json",
+      "bytes": 600,
+      "sha256": "8e3827c10a0d621e513e0b7d7e3965ccebd20158215113e08d148b098cd4266f"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/resources/negative-resource.json",
+      "bytes": 732,
+      "sha256": "75138ec5f4591e8b8def43adab4cfc5b13f7a084ee551dc4a8bb7f7bab2f690f"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/resources/negative-resource.log",
+      "bytes": 113,
+      "sha256": "d4bc2da710fda7ff880d4b63836345eca75e14f3f17e672f813a070211b82ef2"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/resources/positive-resource.json",
+      "bytes": 731,
+      "sha256": "f4ac1b4a8498a1302e9b08b225301b9d107eb0268801f1b116d3c2f67352bd7f"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/resources/positive-resource.log",
+      "bytes": 113,
+      "sha256": "d4bc2da710fda7ff880d4b63836345eca75e14f3f17e672f813a070211b82ef2"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/resources/verify-resource.json",
+      "bytes": 604,
+      "sha256": "5057ffd2c7e152cd0aca81a8030caf781b50e4a789dbc8fbf319339707bedb6a"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/results.json",
+      "bytes": 1770,
+      "sha256": "ddf3bb243e87ff3b3296f7600b952ad1c9319b9c20d1992a0649377b79e17119"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/source-provenance.json",
+      "bytes": 905,
+      "sha256": "64b603141d50d8a462dbce9c0a4c5ebbb21683d19e4e65742230c579edbe3cd4"
+    },
+    {
+      "path": "experiments/retro-re-tools-poc/verify.py",
+      "bytes": 1177,
+      "sha256": "ff9d9dbfa653d5d7ad043308e2a25ca54cb4f683e76761c65a715f1a8ad132a2"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/boot-visual-check.json",
+      "bytes": 284,
+      "sha256": "dbad4b1d3336caec45734c3aa39a8aecb9d903ff51040a757b156fc3479249e6"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/bounded-resources.json",
+      "bytes": 28151,
+      "sha256": "bec99a10848e655c0b87575850a429a803bfff2b6d9e205fa6e422226743509a"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/bps-roundtrip.json",
+      "bytes": 446,
+      "sha256": "5a9803fc95ea6906692b1b40266b06b0d7d742b9a9c0823622bf63d35bb46402"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/input-recipe.json",
+      "bytes": 102,
+      "sha256": "e0585d66da9f69c0ab190111b7977d4841e1a3642d40f979d8f2b0334c6f2a24"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/manifest.json",
+      "bytes": 1062,
+      "sha256": "c6a91837695a3bda5a586642acc25ad737f558845345c5a2d64c1c1baed74884"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/oam-static-audit.json",
+      "bytes": 612,
+      "sha256": "c42842326601a83e5c4bd10fef3b18ac61b02c57aec72bd4e52ee704fe4dbe58"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/observer-noninterference.json",
+      "bytes": 1436,
+      "sha256": "2a041878c3da596ea41cd8002fc6e8c95b8584437a78173fdbd7e5d41131330d"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/oracle-bubble-first.json",
+      "bytes": 746,
+      "sha256": "72b4eb8945901b7f5e5ade08c499a29ffad51a9692959e5104ea4b958b8669bb"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/oracle-bubble-held-max.json",
+      "bytes": 742,
+      "sha256": "6cb8efee726a51c08b515675fa6591ecf5b2244676dd46107db518c6a1284542"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/oracle-bubble-max.json",
+      "bytes": 745,
+      "sha256": "4494cab35ec04e6e3ecbce0048730724c4baaa6b8bdc59b729947575722c6363"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/oracle-bubble-negative.json",
+      "bytes": 738,
+      "sha256": "3004da75d4020a93ebc74fcd0220f52bc7eb527167a58839ac2dae1effb239bf"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/oracle-power-max.json",
+      "bytes": 740,
+      "sha256": "2a41890e7011f30d38f205d9af1d7281256dd96860adeccccbaaaf897fb72093"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/oracle-start-max.json",
+      "bytes": 740,
+      "sha256": "8397850a944b04ea45701aa3ea2844ad1034c68282bc2a82697d2a0c9fa132ce"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/runtime-aggregates.json",
+      "bytes": 17116,
+      "sha256": "0ff056b081bc9a85846f5307bb52b45f1040f6abc603b7cbe8feb7436f31f782"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/same-state-design.json",
+      "bytes": 777,
+      "sha256": "aa2da44ac18d700b3daca5231221ba1d52fbf5059dbfdb137b5816c1d58d11d0"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/source-provenance.json",
+      "bytes": 5400,
+      "sha256": "fa768fa097109a987e7d7b3d977a04cad81e8ad04a75709fb6d8eea7642ed603"
+    },
+    {
+      "path": "results/2026-10-11/gradius3-sa1-rom/unit-tests.log",
+      "bytes": 1138,
+      "sha256": "ea74fc6b40c90252f5c063ebda50260cb132a9398fee11332f64be325fe5579a"
+    }
+  ]
+}

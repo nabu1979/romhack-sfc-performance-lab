@@ -1,0 +1,45 @@
+{
+  "frames": 24,
+  "same_anchor": true,
+  "same_inputs_and_setup_pokes": true,
+  "observer_modes": [
+    "on",
+    "off",
+    "on"
+  ],
+  "checks": {
+    "wram": {
+      "hashes": {
+        "on1": "922e6cc183e384cd2899b4f0c39644ff58aca8d7b65d4bed1448dd1af98fdb86",
+        "off": "922e6cc183e384cd2899b4f0c39644ff58aca8d7b65d4bed1448dd1af98fdb86",
+        "on2": "922e6cc183e384cd2899b4f0c39644ff58aca8d7b65d4bed1448dd1af98fdb86"
+      },
+      "equal": true
+    },
+    "iram": {
+      "hashes": {
+        "on1": "8ef44c9ce65f266c00b3f8dcbeeda0174e987005f5d2510fd3e71d0822955439",
+        "off": "8ef44c9ce65f266c00b3f8dcbeeda0174e987005f5d2510fd3e71d0822955439",
+        "on2": "8ef44c9ce65f266c00b3f8dcbeeda0174e987005f5d2510fd3e71d0822955439"
+      },
+      "equal": true
+    },
+    "ppm": {
+      "hashes": {
+        "on1": "7e483c14dfc20384ab6de4f26a8fb5bcd704f15b62ef3cc1dd5573450b1f5449",
+        "off": "7e483c14dfc20384ab6de4f26a8fb5bcd704f15b62ef3cc1dd5573450b1f5449",
+        "on2": "7e483c14dfc20384ab6de4f26a8fb5bcd704f15b62ef3cc1dd5573450b1f5449"
+      },
+      "equal": true
+    },
+    "state": {
+      "hashes": {
+        "on1": "2fe214fa2a38d0d057e151826cb9c4c1751cdf71a0d75b95a0223bf585a0f89f",
+        "off": "2fe214fa2a38d0d057e151826cb9c4c1751cdf71a0d75b95a0223bf585a0f89f",
+        "on2": "2fe214fa2a38d0d057e151826cb9c4c1751cdf71a0d75b95a0223bf585a0f89f"
+      },
+      "equal": true
+    }
+  },
+  "pass": true
+}

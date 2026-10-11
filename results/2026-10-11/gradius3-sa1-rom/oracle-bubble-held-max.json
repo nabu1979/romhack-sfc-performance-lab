@@ -1,0 +1,16 @@
+{
+  "source_live_case": "bubble-held-sa1-600.max-case",
+  "live_case_index": 26,
+  "input_sha256": "074e451f749585cafb0a99bfe863e4680aa64eec452233627dc58da2e54b2654",
+  "original_output_sha256": "7e2b96170e0f98cadb734a830c66d9f747d1d6eed7b672e6d0e4c91b42f5664b",
+  "converted_output_sha256": "7e2b96170e0f98cadb734a830c66d9f747d1d6eed7b672e6d0e4c91b42f5664b",
+  "output_bytes": 578,
+  "all_output_bytes_equal": true,
+  "A_X_Y_P_D_DBR_E_equal": true,
+  "stack_scope": "isolated original uses independent test stack; caller return and live stack checked separately",
+  "original_scpu_oam_mc": 242808,
+  "live_sa1_interface_mc": 134564,
+  "same_input_compute_check": true,
+  "not_whole_game_or_same_clock_deadline_claim": true,
+  "pass": true
+}

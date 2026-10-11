@@ -1,0 +1,18 @@
+{
+  "input_source_sha256": "febb13dda15875581b10970371ca14bff9cc5dbc3c898459a13b9beb88142041",
+  "elf_sha256": "8e72e408a879d6950ef9f0f5f295e8337ddf59369b283adb5936bc1d85b4e0f1",
+  "expected_result_hex": "a5581c3d",
+  "observed_exit_status": 0,
+  "symbols": {
+    "rotate_xor": "0x401000",
+    "choose_path": "0x40100b",
+    "evaluate": "0x401019",
+    "_start": "0x40102e",
+    "salt": "0x402000",
+    "input_seed": "0x402004",
+    "observed_result": "0x402008"
+  },
+  "reference_tools": "existing GNU readelf, objdump, nm",
+  "conditional_lowering": "CMOVNE, not a branch",
+  "ghidra_rea_analyzed": false
+}

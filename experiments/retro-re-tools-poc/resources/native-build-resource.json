@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "gcc",
+    "-O1",
+    "-g",
+    "-fno-inline",
+    "-fno-stack-protector",
+    "-fno-pie",
+    "-no-pie",
+    "-nostdlib",
+    "-fno-asynchronous-unwind-tables",
+    "-Wl,-e,_start",
+    "-o",
+    "${POC_DIR}/native-fixture.elf",
+    "${POC_DIR}/native-fixture.c"
+  ],
+  "executable_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+  "wall_seconds": 0.1188741069927346,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 14464,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "67458b8b018d4b45ab2a0aa891cf266cabff4f1431bcb41055a938b9e2b7090f",
+  "publication_transform": "Only command paths normalized; original record SHA-256 retained."
+}

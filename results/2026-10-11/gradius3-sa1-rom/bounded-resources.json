@@ -1,0 +1,838 @@
+[
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/boot-oam-v02-600",
+      "${ROM_WORK}/private/inputs-boot600.txt"
+    ],
+    "executable_sha256": "a5f1d89efa1d89c64c9597b62b8fff1de6ec2b1475d495649329f2397e30d4f1",
+    "wall_seconds": 52.47282301800442,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149772,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "boot-oam-v02-600",
+    "original_record_sha256": "ccee9d3e2066a0cbd26751d98dc4e7a3192c3596b447eb8a3de69dd9576f36b9"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${OWNER_SOURCE_ROM}",
+      "${ROM_WORK}/source/lorom.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/boot-original-input600",
+      "${ROM_WORK}/private/inputs-boot600.txt"
+    ],
+    "executable_sha256": "a5f1d89efa1d89c64c9597b62b8fff1de6ec2b1475d495649329f2397e30d4f1",
+    "wall_seconds": 40.39432450399909,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 148388,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "boot-original-input600",
+    "original_record_sha256": "cb943131a4f91635db9996bcabc63002fb7e051c45375d54ec7ca40dc8995827"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${OWNER_SOURCE_ROM}",
+      "${ROM_WORK}/source/lorom.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/menu-final-original-600",
+      "${ROM_WORK}/private/inputs-next600.txt",
+      "${ROM_WORK}/private/boot-original-input600.state"
+    ],
+    "environment": {},
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 25.84459329499805,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 148912,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "menu-final-original-600",
+    "original_record_sha256": "4b3e250fdc0c49a616ea1d54c57f7b86f1425d16fdffce91d5fdc9dfc62b2931"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/menu-final-sa1-600",
+      "${ROM_WORK}/private/inputs-next600.txt",
+      "${ROM_WORK}/private/boot-oam-v02-600.state"
+    ],
+    "environment": {},
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 35.57482951399288,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150100,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "menu-final-sa1-600",
+    "original_record_sha256": "174d68febc97280619ebe3f405a7dbbe3bfa76952a1168b1d945d14bc6f57d8f"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "780",
+      "${ROM_WORK}/private/bubble-setup-stage-select-sa1",
+      "${ROM_WORK}/private/inputs-stage2-select780.txt",
+      "${ROM_WORK}/private/boot-oam-v02-600.state"
+    ],
+    "environment": {
+      "SFC_POKES": "86=1"
+    },
+    "executable_sha256": "1368485cd97e29d6618c796da730db861165bfb92aa41ae3933f5db4aab199ff",
+    "wall_seconds": 42.69199437700445,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150188,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-setup-stage-select-sa1",
+    "original_record_sha256": "84461cf3ce3e4d8f3366013e175f6e28c2ce33d2835d4dc39372d98f517c111f"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-power-sa1",
+      "${ROM_WORK}/private/inputs-power600.txt",
+      "${ROM_WORK}/private/bubble-setup-stage-select-sa1.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "3930f67c1709011e0c3fcd255d12ba1055001e8d4915e7e4d596fcbbbebd37a9",
+    "wall_seconds": 33.665539204987,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150204,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-power-sa1",
+    "original_record_sha256": "8b9dd7ce3247bb554d66d3d0f3b888ac65f92e6f177675c9ad01c3242548454d"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-traverse-sa1-1",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-power-sa1.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "3930f67c1709011e0c3fcd255d12ba1055001e8d4915e7e4d596fcbbbebd37a9",
+    "wall_seconds": 34.97526356700109,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150156,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-traverse-sa1-1",
+    "original_record_sha256": "d7e8390f1b8df95484247c4c902d1fc6dc65b186d3b6a80073d3435ad4b63ed4"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-traverse-sa1-2",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-1.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "3930f67c1709011e0c3fcd255d12ba1055001e8d4915e7e4d596fcbbbebd37a9",
+    "wall_seconds": 35.77450715099985,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150188,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-traverse-sa1-2",
+    "original_record_sha256": "e498ab384dfdefa84abc342b3e0a58bb9eb0b2e528e868457da915abe513bd10"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-traverse-sa1-3",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-2.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "3930f67c1709011e0c3fcd255d12ba1055001e8d4915e7e4d596fcbbbebd37a9",
+    "wall_seconds": 35.326227800003835,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150196,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-traverse-sa1-3",
+    "original_record_sha256": "c550015c0ec890411c8538cc48486784a67d7af3f45a4e07ecfcdafdf600aa56"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-traverse-sa1-4",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-3.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "3930f67c1709011e0c3fcd255d12ba1055001e8d4915e7e4d596fcbbbebd37a9",
+    "wall_seconds": 34.37648165501014,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150260,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-traverse-sa1-4",
+    "original_record_sha256": "adc45f78206a51f2632abf4e58bafd1f6242df93907404a92e7e04b96122ff01"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-traverse-sa1-5",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-4.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "d20b1e5c7847dd1a3f1ccfc14fcca59239e4551b776154671754f4a7ec549761",
+    "wall_seconds": 36.38120935700135,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150188,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-traverse-sa1-5",
+    "original_record_sha256": "301fdf1ff43e59adcd8887d416d026e9bb4a9f006ea893add1ec19982a36e1f7"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-traverse-sa1-6",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-5.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 36.729204154005856,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150128,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-traverse-sa1-6",
+    "original_record_sha256": "7b04696d6aad3dae160d5d817f6dcfba55022d563ca0d40fb5fd248cb40fe8e9"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-held-sa1-600",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-6.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 36.9320539959881,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150100,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-held-sa1-600",
+    "original_record_sha256": "1e174e5ef391e968efbe0b75607327c61d23b50ba44b0d79e6047051747d11bb"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-baseline-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-held-scpu-600",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-6.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 35.88737180600583,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150200,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-held-scpu-600",
+    "original_record_sha256": "fc390af85abacc4160e6239a5e98c3e70c33ba61d06b6004110d84723a736a24"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-compare-sa1-600",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-6.state"
+    ],
+    "environment": {},
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 35.92635608000273,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150228,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-compare-sa1-600",
+    "original_record_sha256": "382012314067a3131c42332f91d86133af87a63b7eb75b5a2697128308b7a146"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-baseline-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "600",
+      "${ROM_WORK}/private/bubble-compare-scpu-600",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-6.state"
+    ],
+    "environment": {},
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 34.36913590799668,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150152,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "bubble-compare-scpu-600",
+    "original_record_sha256": "49375a4f7218fadba766557765d5053b286af758f1cdc79c651fa0b741bc637b"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "300",
+      "${ROM_WORK}/private/post-death-sa1-300",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-compare-sa1-600.state"
+    ],
+    "environment": {},
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 16.414784160006093,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150224,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "post-death-sa1-300",
+    "original_record_sha256": "e98642aee723530240bfbe3f64511c9646a98a6d7cda7adaa3256ed83a353cd4"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "24",
+      "${ROM_WORK}/private/observer-bubble-on1",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-6.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 1.873737390997121,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150124,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "observer-bubble-on1",
+    "original_record_sha256": "7f35b5b545766eed58482bb89da3032967a763da20ee0e2f111fddc153710719"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "24",
+      "${ROM_WORK}/private/observer-bubble-off",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-6.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2",
+      "SFC_OBSERVER_OFF": "1"
+    },
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 1.9742442120041233,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149852,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "observer-bubble-off",
+    "original_record_sha256": "fe5c7aa31413c8eddc43b1ebc445869347d03139e39ab3ca99adf3a5d88e18c7"
+  },
+  {
+    "argv": [
+      "${ROM_WORK}/private/game-probe",
+      "${ROM_WORK}/private/gradius3-sa1-oam-v02.sfc",
+      "${ROM_WORK}/source/sa1.bml",
+      "${ROM_WORK}/private/ipl.rom",
+      "24",
+      "${ROM_WORK}/private/observer-bubble-on2",
+      "${ROM_WORK}/private/inputs-fire600.txt",
+      "${ROM_WORK}/private/bubble-traverse-sa1-6.state"
+    ],
+    "environment": {
+      "SFC_POKES": "346=2,350=2"
+    },
+    "executable_sha256": "98d355b4dc7e7eb65ed0d7a05de098477aa9d849b3d2eced8e247f64108b2a9a",
+    "wall_seconds": 2.178137811992201,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150184,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "observer-bubble-on2",
+    "original_record_sha256": "9e06d6debaf9f354bbd96e974c05d308780eceba962e596b98acd49613450113"
+  },
+  {
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "${ROM_WORK}/tools",
+      "-p",
+      "test_rom_tools.py",
+      "-v"
+    ],
+    "environment": {},
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "wall_seconds": 0.5540318090061191,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 18656,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "unit-tests-final",
+    "original_record_sha256": "a2841b3f7456311477adcbb06765167b57c9e859ef3f94e73615b211eeaf297f"
+  },
+  {
+    "argv": [
+      "g++",
+      "-c",
+      "${WORKSPACE}/${ROM_WORK}/source/game-harness.cpp",
+      "-o",
+      "${WORKSPACE}/${ROM_WORK}/private/harness.o",
+      "-std=c++17",
+      "-O0",
+      "-fno-strict-aliasing",
+      "-fwrapv",
+      "-Wno-multichar",
+      "-Wno-narrowing",
+      "-DGB_INTERNAL",
+      "-DGB_DISABLE_DEBUGGER",
+      "-DGB_DISABLE_CHEATS",
+      "-D_GNU_SOURCE",
+      "-DGB_VERSION=\"1.0.2\"",
+      "-DNDEBUG",
+      "-I${WORKSPACE}/sfc-sa1-partition-20261009/boundary/upstream",
+      "-I${WORKSPACE}/sfc-sa1-partition-20261009/boundary/upstream/bsnes"
+    ],
+    "environment": {},
+    "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "wall_seconds": 1.2201390449918108,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 195736,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "compile-dma-context-8",
+    "original_record_sha256": "b719f706cbeae9e00c8c7e329d63bc97e348ed8c6d3901693fed5b3aa40cd32f"
+  },
+  {
+    "argv": [
+      "g++",
+      "-o",
+      "${WORKSPACE}/${ROM_WORK}/private/game-probe",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/0.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/1.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/2.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/3.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/4.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/5.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/6.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/7.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/8.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/9.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/10.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/11.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/12.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/13.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/14.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/15.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/16.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/17.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/18.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/19.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/20.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/21.o",
+      "${WORKSPACE}/sfc-sa1-partition-20261009/boundary/source/cpu.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/23.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/24.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/25.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/26.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/27.o",
+      "${WORKSPACE}/sfc-sa1-kernel-20261009/source/coprocessor.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/29.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/30.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/31.o",
+      "${WORKSPACE}/sfc-bsnes-20261009/build/32.o",
+      "${WORKSPACE}/${ROM_WORK}/private/harness.o",
+      "-ldl",
+      "-lm",
+      "-pthread"
+    ],
+    "environment": {},
+    "executable_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "wall_seconds": 0.16737658000783995,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 40076,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "link-dma-context-8",
+    "original_record_sha256": "8402e2708a00a372e6c5caf7d83e1c85dd55aa70cd5313d5ae72dc7b9e6f8fc9"
+  },
+  {
+    "argv": [
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/partition-probe",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-max.sfc",
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/manifest.bml",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-max.input",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-max.ram",
+      "scpu"
+    ],
+    "environment": {},
+    "executable_sha256": "45460b3c97fa709c85ba71e919d42b76a531ceef67a8a41c72c42b55df60ccb7",
+    "wall_seconds": 0.932607052003732,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149320,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "oracle-bubble-max",
+    "original_record_sha256": "664b49c391031d3e00cba219f4d208676981eb2a42ec560b5284e9ab8aec906d"
+  },
+  {
+    "argv": [
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/partition-probe",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-first.sfc",
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/manifest.bml",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-first.input",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-first.ram",
+      "scpu"
+    ],
+    "environment": {},
+    "executable_sha256": "45460b3c97fa709c85ba71e919d42b76a531ceef67a8a41c72c42b55df60ccb7",
+    "wall_seconds": 1.1816081460128771,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149308,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "oracle-bubble-first",
+    "original_record_sha256": "b7c0c416efa5ad082fb820f5b3274cbcd5b2135eb02c7c797acdba382daae0bc"
+  },
+  {
+    "argv": [
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/partition-probe",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-power-max.sfc",
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/manifest.bml",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-power-max.input",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-power-max.ram",
+      "scpu"
+    ],
+    "executable_sha256": "45460b3c97fa709c85ba71e919d42b76a531ceef67a8a41c72c42b55df60ccb7",
+    "wall_seconds": 0.47009838999656495,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149244,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "oracle-power-max",
+    "original_record_sha256": "b8d9495d5947ad8d0058ef4d5e24b7842f091c7a0c69625c4641a4692d1dc652"
+  },
+  {
+    "argv": [
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/partition-probe",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-negative.sfc",
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/manifest.bml",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-negative.input",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-negative.ram",
+      "scpu"
+    ],
+    "environment": {},
+    "executable_sha256": "45460b3c97fa709c85ba71e919d42b76a531ceef67a8a41c72c42b55df60ccb7",
+    "wall_seconds": 1.0283661010034848,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149284,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "oracle-bubble-negative",
+    "original_record_sha256": "895bb72a560cb07233cb61a86ee27779b85e175ba8b965a34ec2a5f0dd274d38"
+  },
+  {
+    "argv": [
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/partition-probe",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-start-max.sfc",
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/manifest.bml",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-start-max.input",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-start-max.ram",
+      "scpu"
+    ],
+    "executable_sha256": "45460b3c97fa709c85ba71e919d42b76a531ceef67a8a41c72c42b55df60ccb7",
+    "wall_seconds": 0.42079267899680417,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149320,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "oracle-start-max",
+    "original_record_sha256": "f1b701acdf873e4600bb81a258fb180ffab4884fe9cb79709bbc58b8eee0a836"
+  },
+  {
+    "argv": [
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/partition-probe",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-held-max.sfc",
+      "${WORKSPACE}/sfc-sa1-partition-20261009/source/manifest.bml",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-held-max.input",
+      "${WORKSPACE}/${ROM_WORK}/private/oracle-bubble-held-max.ram",
+      "scpu"
+    ],
+    "environment": {},
+    "executable_sha256": "45460b3c97fa709c85ba71e919d42b76a531ceef67a8a41c72c42b55df60ccb7",
+    "wall_seconds": 0.41945942799793556,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149256,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    },
+    "record_id": "oracle-bubble-held-max",
+    "original_record_sha256": "404ed0a5a4ea27394125f8a9eb48e6fe5b9e07c98bbe1324b7d75aa2a61397a8"
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "policy": "Explicit whitelist; self-authored test sources and derived evidence only. No ROM, ELF, RAM, project or tool binaries.",
+  "files": [
+    {
+      "path": "GHIDRA_POC_2026-10-11.md",
+      "bytes": 8248,
+      "sha256": "8f743db2f9e43050eeb6ca07205761eb37bf49e79f8d37fa5df6a4ce4e0aa2c5"
+    },
+    {
+      "path": "attempt-summary.json",
+      "bytes": 3025,
+      "sha256": "9669682e5ae1eb3fdee393ecceab4d87e58dd680248608651ebd7cf7d23d4612"
+    },
+    {
+      "path": "context-results-valid.json",
+      "bytes": 8038,
+      "sha256": "d3ff04c1296f8bbc0ad485e9e65761f16272520ed1786d0fbcbf02a6d4ebae04"
+    },
+    {
+      "path": "generate_header_fixture.py",
+      "bytes": 923,
+      "sha256": "be6fe873f407a8d9fa4cafef2a418207065ad53ce4df95dffbf9f88a35cc6aa5"
+    },
+    {
+      "path": "header-fixture.json",
+      "bytes": 262,
+      "sha256": "4838490ce8b3e74cb2641c043570ee3dbce267fc04a5ca8d61428b3c246df7c9"
+    },
+    {
+      "path": "map-results-valid.json",
+      "bytes": 1903,
+      "sha256": "c88fc1352f22d89efaf4ee102134424592651a3559a8fa86095a7304c0eda4c2"
+    },
+    {
+      "path": "resources/context-probe-3.json",
+      "bytes": 1009,
+      "sha256": "63ef132fdba1bed0135842145d7443f0f1ab9934cdb090dd1b18b3ec4270e824"
+    },
+    {
+      "path": "resources/map-probe-3.json",
+      "bytes": 914,
+      "sha256": "2787980c8e01bfd88550a239e79d80a3e49c65dbc502c8e9e0f0936563ce9257"
+    },
+    {
+      "path": "scripts/ContextProbe.java",
+      "bytes": 3707,
+      "sha256": "1510bbb465a232e1d5c82d022641ef164cfc407b0b6f26f7e23a216b88e1622c"
+    },
+    {
+      "path": "scripts/MapProbe.java",
+      "bytes": 1779,
+      "sha256": "9ce2ed63dc70a1969c1190003981ca884dcac03ee454ccad4e8938fe379c5eb3"
+    },
+    {
+      "path": "source-provenance.json",
+      "bytes": 1577,
+      "sha256": "5cdd78d2fe88c1331099750f61623b2b330aaa8d4e16b10fa0d469e0a3cb44e6"
+    },
+    {
+      "path": "validate_results.py",
+      "bytes": 1237,
+      "sha256": "35aca398e75e0d753d56204bd39abf863cc0a2d366608e4847f7d63b7aae3819"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 361,
+      "sha256": "09e15896b582f4cd96607d11751e66fa7d3a2c9770ead7bbc45447d31cce6b56"
+    }
+  ]
+}

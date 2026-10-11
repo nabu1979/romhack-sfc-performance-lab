@@ -1,0 +1,83 @@
+[
+  {
+    "attempt": "ghidra-help",
+    "interpretation": "Existing Java not recognized as full JDK; no Ghidra execution.",
+    "record_sha256": "45d9dc3bc8e9481b4bcd6b805fcb36b9ba5f773516355584a4843359bfde19a0",
+    "returncode": 1,
+    "wall_seconds": 0.21972579599241726,
+    "max_rss_kib": 35132,
+    "timed_out": false
+  },
+  {
+    "attempt": "ghidra-help-jdk",
+    "interpretation": "Inherited XDG_CONFIG_HOME unwritable; no completed launch.",
+    "record_sha256": "f362b3982cc1791f19d5adac7d015b7d85166e9a2b8a47b542e9b645e22aa415",
+    "returncode": 1,
+    "wall_seconds": 0.2686195809947094,
+    "max_rss_kib": 41228,
+    "timed_out": false
+  },
+  {
+    "attempt": "ghidra-help-jdk-xdg",
+    "interpretation": "Usage displayed successfully; no input; expected usage exit 1.",
+    "record_sha256": "01428b09dcd1af68059c0c93627884fae5a769765f3c32a6a8eecc41e23bfa58",
+    "returncode": 1,
+    "wall_seconds": 1.1199951820017304,
+    "max_rss_kib": 58472,
+    "timed_out": false
+  },
+  {
+    "attempt": "context-probe-1",
+    "interpretation": "Harness initialization error: null emulator context; no valid result.",
+    "record_sha256": "a2116bc544a50f8e5f3639bd5fcde104120961877458a90d21083340b283f5f2",
+    "returncode": 0,
+    "wall_seconds": 11.004377279998153,
+    "max_rss_kib": 293148,
+    "timed_out": false
+  },
+  {
+    "attempt": "context-probe-2",
+    "interpretation": "INVALID harness used raw contextreg values as CPU P bits; excluded.",
+    "record_sha256": "bfc64dfbbaadc4c9c8b4e78d80cbebd93579815d7346b88ab2d551dd1c32e037",
+    "returncode": 0,
+    "wall_seconds": 19.02035402400361,
+    "max_rss_kib": 288836,
+    "timed_out": false
+  },
+  {
+    "attempt": "context-probe-3",
+    "interpretation": "Valid field-based contexts; CPY mismatches and CPX controls reproduced.",
+    "record_sha256": "3fc1d469b7179840e3ee45a4e3d561f4139efd722ab42ad2f20417e4b0ae6a32",
+    "returncode": 0,
+    "wall_seconds": 10.499053823994473,
+    "max_rss_kib": 294784,
+    "timed_out": false
+  },
+  {
+    "attempt": "map-probe-1",
+    "interpretation": "INVALID fixture generator had 22-byte title, producing 32769-byte input; loader correctly rejected.",
+    "record_sha256": "3395854ca6c4834e43b3d5d5eb853567caf77db824409af68aa80cf23b886348",
+    "returncode": 0,
+    "wall_seconds": 4.982179373007966,
+    "max_rss_kib": 182580,
+    "timed_out": false
+  },
+  {
+    "attempt": "map-probe-2",
+    "interpretation": "Corrected 32768-byte fixture recognized; block mapping reported.",
+    "record_sha256": "23e394fa9fd62c186fa6c954dc907548b6cbd8379a34d0f9a4e33a4eb177f347",
+    "returncode": 0,
+    "wall_seconds": 9.744165828989935,
+    "max_rss_kib": 301504,
+    "timed_out": false
+  },
+  {
+    "attempt": "map-probe-3",
+    "interpretation": "Final mapping result additionally validates reads through ROM alias.",
+    "record_sha256": "16a7fbb659e15fa8d33e62fb71129c9234992eb5b060167f4a31c5e2a833c673",
+    "returncode": 0,
+    "wall_seconds": 9.79509105400939,
+    "max_rss_kib": 302376,
+    "timed_out": false
+  }
+]

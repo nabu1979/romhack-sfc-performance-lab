@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "${BSNES_ROOT}/build/sa1-probe",
+    "${POC_DIR}/context-fixture.sfc",
+    "${BSNES_ROOT}/research/manifest.bml",
+    "${POC_DIR}/positive.dump",
+    "cpy-context"
+  ],
+  "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+  "wall_seconds": 0.9746275270008482,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 147108,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "3d9de4d11614ef80e84e024afed82e80d737b73a53946bc81b143f616953b175",
+  "publication_transform": "Only command paths normalized; original record SHA-256 retained."
+}

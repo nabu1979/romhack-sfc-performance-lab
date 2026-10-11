@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "test_date_utc": "2026-10-11",
+  "outcome": "blocked_before_REA_bridge_ready",
+  "tested_versions": {
+    "rea-agents": "6.3.0",
+    "ghidra": "12.1.4",
+    "jdk": "Temurin 21.0.12.1+1",
+    "node": "24.19.0",
+    "host": "Debian GNU/Linux 13 x86_64"
+  },
+  "input": {
+    "kind": "self_authored_native_ELF",
+    "sha256": "8e72e408a879d6950ef9f0f5f295e8337ddf59369b283adb5936bc1d85b4e0f1",
+    "bytes": 11264,
+    "source_sha256": "febb13dda15875581b10970371ca14bff9cc5dbc3c898459a13b9beb88142041",
+    "game_rom_used": false,
+    "debug_symbols_present": true,
+    "expected_result": "0xa5581c3d",
+    "baseline_execution_exitcode": 0
+  },
+  "observed": {
+    "rea_help_succeeded": true,
+    "ghidra_import_analysis_succeeded": true,
+    "rea_bridge_compilation_succeeded_with_arena_limit": true,
+    "rea_bridge_ready": false,
+    "rea_inspect_returned_evidence": false,
+    "snapshot_created": false,
+    "successful_java_launches_required_resource_adapter": true,
+    "temporary_unix_socket_creation": "EPERM even after permitted escalation",
+    "permanent_mcp_registration_created": false,
+    "rea_or_jdk_files_modified": false
+  },
+  "not_demonstrated": [
+    "REA function dossier",
+    "REA decompile output",
+    "REA raw bytes / address-to-file-offset mapping",
+    "snapshot save/import/replay",
+    "modified-input rejection in a live workflow",
+    "annotation refresh and invalidation in a live workflow"
+  ],
+  "independent_binary_layout": {
+    "outcome": "provider_unavailable",
+    "requires": "REA_PWNTOOLS_PYTHON pointing to caller-supplied Python",
+    "exact_package_versions": {
+      "pwntools": "4.15.0",
+      "pyelftools": "0.33",
+      "unicorn": "2.1.2"
+    },
+    "existing_python_packages_found": false,
+    "additional_packages_installed": false
+  },
+  "source_inspection_only": {
+    "rea_ghidra_architectures": [
+      "x86",
+      "x86_64",
+      "arm",
+      "arm64"
+    ],
+    "mips_supported_by_this_release": false,
+    "snapshot_identity_fields": [
+      "sha256",
+      "kind",
+      "format",
+      "architecture",
+      "provider identity/version",
+      "analysis profile"
+    ],
+    "annotation_mutation_invalidates_snapshot": true,
+    "cli_invocations_are_isolated": true
+  },
+  "warnings": [
+    "Ghidra inherited third-party ghidra-snes extension reports invalid Module.manifest lines 3 and 4",
+    "Ghidra DWARF importer reports unrecoverable DW_OP_reg5 expressions (3); Ghidra still reports analysis succeeded",
+    "Initial JVM crash created a diagnostic file in inherited cwd; it was moved to the private test evidence directory and subsequent cwd/ErrorFile were fixed to /tmp",
+    "No claim about stripped binaries, complex software, SNES/65C816/SA-1 support, or reconstruction correctness follows from this ELF import"
+  ],
+  "runs": [
+    {
+      "id": "rea-help",
+      "status": "未対応Nodeオプション --no-expose-wasm",
+      "returncode": 9,
+      "wall_seconds": 0.018929,
+      "max_rss_kib": 7596,
+      "timed_out": false,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "record_sha256": "7c8dff3bc170669068ab5044be63c16af20bf9181e966bacc239b91d70c3157c",
+      "log_sha256": "a8565c002a50c1fe0108cfeba75caf17cbe15bc1660205bd4dab0e4e338bcafa"
+    },
+    {
+      "id": "rea-help-jitless",
+      "status": "CLI help成功",
+      "returncode": 0,
+      "wall_seconds": 2.372625,
+      "max_rss_kib": 259916,
+      "timed_out": false,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "record_sha256": "d8b5a9631d4b7431833db6a19a1f66f75fa1c7346560a7d702a704ee51fefdfb",
+      "log_sha256": "9314629753e4b16c154ad63da263ab041991cd7031346a38b65c1f51fff5685d"
+    },
+    {
+      "id": "rea-doctor",
+      "status": "標準JDK probe失敗、Debian13 unsupported_host",
+      "returncode": 1,
+      "wall_seconds": 2.732887,
+      "max_rss_kib": 296812,
+      "timed_out": false,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "record_sha256": "a01437988e72d0af6c6adbf3f5d419953424c89a752b1dbaa041d96418d2baa3",
+      "log_sha256": "92943c3565e464773a9291a5a0231b542b03c0da201132cb968d76ed2d5ae888"
+    },
+    {
+      "id": "java-default",
+      "status": "標準JVM compressed class space 1GiB予約失敗",
+      "returncode": 1,
+      "wall_seconds": 0.019469,
+      "max_rss_kib": 13280,
+      "timed_out": false,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "record_sha256": "0523d4e976ee85301ccadb94c5acd6af147a1258bd282c0c38b653ca19ba4ff3",
+      "log_sha256": "eff075dff9824a33fb37519621fcff164f73facd2ba0a12b956c0de6c0b81c42"
+    },
+    {
+      "id": "rea-inspect-adapted",
+      "status": "小メモリJava flags追加。解析後bridgeコンパイル時にmetaspace mmap失敗",
+      "returncode": 1,
+      "wall_seconds": 25.495066,
+      "max_rss_kib": 426356,
+      "timed_out": false,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "record_sha256": "2fceb6f212b8eccfedce999ae7750d9a1714e7f790b92db7a0984685e1dc9ee3",
+      "log_sha256": "899208b2b49b9c98977b37df827ef365d6441b882288a28bdfa05be030de3253"
+    },
+    {
+      "id": "rea-inspect-arena2",
+      "status": "MALLOC_ARENA_MAX=2追加でメモリ問題解消。Unix-domain socket作成拒否",
+      "returncode": 1,
+      "wall_seconds": 20.227165,
+      "max_rss_kib": 453280,
+      "timed_out": false,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "record_sha256": "85ff5eda6b4f2080e75b166517610f9c0767704882fdbf958e78a0fdeebcc681",
+      "log_sha256": "7c9625b79a97230769a6713ced5e6ac77b8922d344bb002c4e15d8c4c5d352ac"
+    },
+    {
+      "id": "rea-inspect-escalated",
+      "status": "同一コマンドの許可済みescalationでもUnix-domain socket作成拒否",
+      "returncode": 1,
+      "wall_seconds": 20.12471,
+      "max_rss_kib": 442052,
+      "timed_out": false,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "record_sha256": "5ae93083bb073d51e83469d9bc966dfe7237731d08720aba1ddb1df4bd0d0134",
+      "log_sha256": "57f485edbd6710a265867752ec6148aa822bdf8b26b6a9f50c79083a87edab35"
+    },
+    {
+      "id": "rea-binary-layout",
+      "status": "bridge不要CLIだが外部Python依存未設定のためprovider_unavailable",
+      "returncode": 1,
+      "wall_seconds": 2.225051,
+      "max_rss_kib": 264476,
+      "timed_out": false,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "record_sha256": "f2273b9d53cdea5c73f566b1e15ec811b4a91b94eaf76e3e348905da11b35401",
+      "log_sha256": "e63782a43a950b9c395d5bfeffbe23a3a91812918d4416cdc826101717f81a45"
+    },
+    {
+      "id": "python-packages",
+      "status": "既存Pythonのpwntools/pyelftools/Unicorn未導入を確認",
+      "returncode": 0,
+      "wall_seconds": 0.251624,
+      "max_rss_kib": 16224,
+      "timed_out": false,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      },
+      "record_sha256": "19e240feff4d475a7b967cbdac1149c4ee4633adf02d8d949e250fffcb190ddf",
+      "log_sha256": "b6c4f23a6a5dd3379075392efedeb0235a932d10cf5a65d40418349ca760a518"
+    }
+  ],
+  "upstream_file_hashes": {
+    "package.json": "94639a2f04a378c5e3a2c4340916e47501cda8abe91682de75ec4b2719bc6a83",
+    "bridge/ghidra/ReaGhidraBridge.java": "f846f430fb225f2dd839699a25b6b59cc5338733cf212e1ca5fb8e396eeba590",
+    "dist/ghidra/GhidraJavaLaunch.js": "b13d76e00a79cc7a17d0620c4650b82b6bff17016f092ba58d33fbfe29a8c7d8",
+    "dist/ghidra/GhidraProvider.js": "912d1f3ae13a750d600e85a4dca6689f071b791f853a28b21da7e1649944b0f2",
+    "dist/domain/analysisSnapshot.js": "44c332f7e4f0f97c73ee9a644ed7e3d2e4924a37f8b13d2b82df02250378d23f",
+    "dist/application/binary/BinarySessionRecords.js": "37061f43261ad3ff9b2b20a11d19a8a1c400786a2c36b52497303aec9d3fef6f"
+  },
+  "publish_exclusions": [
+    "ELF executable",
+    "game ROM",
+    "memory dump",
+    "Ghidra project",
+    "raw provider logs",
+    "JVM crash dump",
+    "socket session tokens",
+    "third-party tool binaries"
+  ]
+}

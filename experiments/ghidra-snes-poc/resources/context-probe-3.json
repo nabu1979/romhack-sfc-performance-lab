@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "${POC_DIR}/tools/ghidra_12.1.4_PUBLIC/support/analyzeHeadless",
+    "${POC_DIR}/projects",
+    "cpy",
+    "-import",
+    "${EARLIER_POC_DIR}/context-fixture.sfc",
+    "-loader",
+    "BinaryLoader",
+    "-loader-baseAddr",
+    "0x8000",
+    "-processor",
+    "65816:LE:24:snes",
+    "-noanalysis",
+    "-scriptPath",
+    "${POC_DIR}/scripts",
+    "-postScript",
+    "ContextProbe.java",
+    "${POC_DIR}/context-results-valid.json",
+    "-deleteProject"
+  ],
+  "executable_sha256": "302880328a0024ee24cfe0326d4d9a61c2237116d95f2e0e0df090f747f95e30",
+  "wall_seconds": 10.499053823994473,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 294784,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "3fc1d469b7179840e3ee45a4e3d561f4139efd722ab42ad2f20417e4b0ae6a32",
+  "normalization": "Path placeholders only; numeric execution evidence unchanged."
+}

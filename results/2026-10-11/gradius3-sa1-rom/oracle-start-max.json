@@ -1,0 +1,16 @@
+{
+  "source_live_case": "stage2-start-sa1.max-case",
+  "live_case_index": 165,
+  "input_sha256": "2b47e5d6bd89e4b845533bdfab80ab13c488e39232eea64651a23ccdf9985483",
+  "original_output_sha256": "56f5fff4deef5467977dd15c06d5c5b12d625aba69e2a1aa309bdc123506c0ba",
+  "converted_output_sha256": "56f5fff4deef5467977dd15c06d5c5b12d625aba69e2a1aa309bdc123506c0ba",
+  "output_bytes": 578,
+  "all_output_bytes_equal": true,
+  "A_X_Y_P_D_DBR_E_equal": true,
+  "stack_scope": "isolated original uses independent test stack; caller return and live stack checked separately",
+  "original_scpu_oam_mc": 288702,
+  "live_sa1_interface_mc": 148790,
+  "same_input_compute_check": true,
+  "not_whole_game_or_same_clock_deadline_claim": true,
+  "pass": true
+}

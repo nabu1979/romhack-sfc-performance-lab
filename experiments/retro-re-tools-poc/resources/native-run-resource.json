@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "${POC_DIR}/native-fixture.elf"
+  ],
+  "executable_sha256": "8e72e408a879d6950ef9f0f5f295e8337ddf59369b283adb5936bc1d85b4e0f1",
+  "wall_seconds": 0.0014068169984966516,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 7588,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "88da09b1aa9787dacf41e014101e64f5d092748d3f6a8e0170e942704ca970a2",
+  "publication_transform": "Only command paths normalized; original record SHA-256 retained."
+}

@@ -1,0 +1,16 @@
+{
+  "source_live_case": "bubble-compare-sa1-600.first-case",
+  "live_case_index": 1,
+  "input_sha256": "669d1fde2bdfe45d4eb6d926397b3701150c6c8182b31185eac381d981bf7b0a",
+  "original_output_sha256": "5fe5a253268dd6465b034861042cae9ef0cb00c0f8355406bdcab595caf957c6",
+  "converted_output_sha256": "5fe5a253268dd6465b034861042cae9ef0cb00c0f8355406bdcab595caf957c6",
+  "output_bytes": 578,
+  "all_output_bytes_equal": true,
+  "A_X_Y_P_D_DBR_E_equal": true,
+  "stack_scope": "isolated original uses independent test stack; caller return and live stack checked separately",
+  "original_scpu_oam_mc": 209288,
+  "live_sa1_interface_mc": 123674,
+  "same_input_compute_check": true,
+  "not_whole_game_or_same_clock_deadline_claim": true,
+  "pass": true
+}

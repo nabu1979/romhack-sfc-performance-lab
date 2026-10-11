@@ -1,0 +1,18 @@
+{
+  "baseline_sha256": "fb24fa6dc38650e01ea14facde39cb1fd9496264277531864e57183bc2e58f62",
+  "converted_sha256": "d3be649c1e26c62cab0f3091dfa80cb7107169646526df3c3bbfd55183b9e124",
+  "changed_rom_offsets": [
+    675,
+    676,
+    677,
+    32732,
+    32733,
+    32734,
+    32735
+  ],
+  "same_sa1_cartridge_otherwise": true,
+  "private_anchor_sha256": "e8735908728b60849e8c78c727022bdd63a9c5a336e86f81a22afc882e0e3127",
+  "original_lorom_state_used": false,
+  "baseline_first_partial_job_note": "anchor serializes an in-progress candidate interface; both variants finish that inherited job before the first wholly observed call",
+  "sa1_baseline_instruction_count_note": "1148 inherited SA1 instructions occur before the first full baseline OAM call; later calls stay on SCPU"
+}

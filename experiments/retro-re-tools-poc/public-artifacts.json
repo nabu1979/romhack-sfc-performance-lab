@@ -1,0 +1,100 @@
+{
+  "policy": "Whitelisted authored sources, aggregate results and normalized resource records only. No ROM/fixture binaries, raw RAM, state snapshots, ELF/class files or executable tools.",
+  "files": [
+    {
+      "path": "CompilerProbe.java",
+      "bytes": 513,
+      "sha256": "50c6c387403fbe8a64e60be4fc332dbeabb4b87132d4ceb0dcee03cfd744186d"
+    },
+    {
+      "path": "POC_2026-10-10.md",
+      "bytes": 6708,
+      "sha256": "dfc90a628ff3dc06f7ea53b8728060bda0ab0a8f15e248fe7008212c5073ed6b"
+    },
+    {
+      "path": "fixture.json",
+      "bytes": 909,
+      "sha256": "dea0b2dd598e976a8b5a5bfff0e27106b399f45334d803e517a41b0b5ac550ac"
+    },
+    {
+      "path": "generate.py",
+      "bytes": 3696,
+      "sha256": "7035a9933b4bceac1bd5543331320c475950d796b28d07dd4bfb2091a8ee241c"
+    },
+    {
+      "path": "native-baseline.json",
+      "bytes": 609,
+      "sha256": "7880defc5d55345544932c232ac6561db18bfd6fbe358716ae4fcddd58056cb9"
+    },
+    {
+      "path": "native-fixture.c",
+      "bytes": 847,
+      "sha256": "febb13dda15875581b10970371ca14bff9cc5dbc3c898459a13b9beb88142041"
+    },
+    {
+      "path": "resources/generate-resource.json",
+      "bytes": 607,
+      "sha256": "657fdafd83efc25cbec4d9c94491500eed9148ddcdfe4ee6c95fbe6aa8a8bd9f"
+    },
+    {
+      "path": "resources/java-compile-resource.json",
+      "bytes": 786,
+      "sha256": "8e76bf74e21efd7bf739d926902e381af0afa92bbafd6affc2fbb57b175d0004"
+    },
+    {
+      "path": "resources/java-run-resource.json",
+      "bytes": 716,
+      "sha256": "95751646850cd98fcaf6df4d5fd11df1e14a330358f97d2939779ac96791b114"
+    },
+    {
+      "path": "resources/native-build-resource.json",
+      "bytes": 830,
+      "sha256": "631576f8ebf4f9a8910b3f05b4cd531b605a81daca0e00356e7f43fa30b2b1de"
+    },
+    {
+      "path": "resources/native-run-resource.json",
+      "bytes": 600,
+      "sha256": "8e3827c10a0d621e513e0b7d7e3965ccebd20158215113e08d148b098cd4266f"
+    },
+    {
+      "path": "resources/negative-resource.json",
+      "bytes": 732,
+      "sha256": "75138ec5f4591e8b8def43adab4cfc5b13f7a084ee551dc4a8bb7f7bab2f690f"
+    },
+    {
+      "path": "resources/negative-resource.log",
+      "bytes": 113,
+      "sha256": "d4bc2da710fda7ff880d4b63836345eca75e14f3f17e672f813a070211b82ef2"
+    },
+    {
+      "path": "resources/positive-resource.json",
+      "bytes": 731,
+      "sha256": "f4ac1b4a8498a1302e9b08b225301b9d107eb0268801f1b116d3c2f67352bd7f"
+    },
+    {
+      "path": "resources/positive-resource.log",
+      "bytes": 113,
+      "sha256": "d4bc2da710fda7ff880d4b63836345eca75e14f3f17e672f813a070211b82ef2"
+    },
+    {
+      "path": "resources/verify-resource.json",
+      "bytes": 604,
+      "sha256": "5057ffd2c7e152cd0aca81a8030caf781b50e4a789dbc8fbf319339707bedb6a"
+    },
+    {
+      "path": "results.json",
+      "bytes": 1770,
+      "sha256": "ddf3bb243e87ff3b3296f7600b952ad1c9319b9c20d1992a0649377b79e17119"
+    },
+    {
+      "path": "source-provenance.json",
+      "bytes": 905,
+      "sha256": "64b603141d50d8a462dbce9c0a4c5ebbb21683d19e4e65742230c579edbe3cd4"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 1177,
+      "sha256": "ff9d9dbfa653d5d7ad043308e2a25ca54cb4f683e76761c65a715f1a8ad132a2"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "format": "SNES ROM Loader",
+  "language": "65816:LE:24:snes",
+  "blocks": [
+    {
+      "name": "snes_low_ram",
+      "start": "000000",
+      "end": "001fff",
+      "size": 8192,
+      "initialized": false,
+      "mapped": false
+    },
+    {
+      "name": "snes_io",
+      "start": "002000",
+      "end": "005fff",
+      "size": 16384,
+      "initialized": false,
+      "mapped": false
+    },
+    {
+      "name": "bank_00_rom_mirror",
+      "start": "008000",
+      "end": "00ffff",
+      "size": 32768,
+      "initialized": false,
+      "mapped": true
+    },
+    {
+      "name": "snes_wram",
+      "start": "7e0000",
+      "end": "7fffff",
+      "size": 131072,
+      "initialized": false,
+      "mapped": false
+    },
+    {
+      "name": "bank_c0_sa_1",
+      "start": "c00000",
+      "end": "c07fff",
+      "size": 32768,
+      "initialized": true,
+      "mapped": false
+    }
+  ],
+  "sites": [
+    {
+      "address": "008000",
+      "block": "bank_00_rom_mirror",
+      "labels": [],
+      "byte": 120
+    },
+    {
+      "address": "808000",
+      "labels": []
+    },
+    {
+      "address": "c00000",
+      "block": "bank_c0_sa_1",
+      "labels": [],
+      "byte": 120
+    },
+    {
+      "address": "003000",
+      "block": "snes_io",
+      "labels": [],
+      "read_error": "MemoryAccessException"
+    },
+    {
+      "address": "400000",
+      "labels": []
+    },
+    {
+      "address": "7e0000",
+      "block": "snes_wram",
+      "labels": [],
+      "read_error": "MemoryAccessException"
+    },
+    {
+      "address": "002200",
+      "block": "snes_io",
+      "labels": [],
+      "read_error": "MemoryAccessException"
+    },
+    {
+      "address": "002203",
+      "block": "snes_io",
+      "labels": [],
+      "read_error": "MemoryAccessException"
+    },
+    {
+      "address": "002300",
+      "block": "snes_io",
+      "labels": [],
+      "read_error": "MemoryAccessException"
+    }
+  ]
+}

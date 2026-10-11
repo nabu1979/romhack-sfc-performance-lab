@@ -1,6 +1,6 @@
 # SFC Performance Lab
 
-SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な待機に切り分け、SA-1化の見込みを根拠付きで評価する研究です。目標は、再利用できる解析・判定基盤です。2026-10-09の利用者指示により、現在の研究対象はGradius IIIまでです。他タイトルの既存結果は履歴として保持します。
+SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な待機に切り分け、SA-1化の見込みを根拠付きで評価する研究です。目標は、再利用できる解析・判定基盤です。2026-10-09の利用者指示により、現在の研究対象はGradius IIIまでです。他タイトルの既存結果は履歴として保持します。2026-10-11の追加依頼により、Gradius IIIの実ゲーム用SA-1 ROM作成へ進みました。
 
 ## まず読む
 
@@ -9,7 +9,18 @@ SFC/SNESの処理落ちを、CPU処理不足・DMA/PPUの制約・意図的な�
 - **過去の説明と経緯:** [保存履歴](docs/history/README.md)
 - **研究の独立性と既存資料の扱い:** [方針](docs/INDEPENDENCE_AND_SCOPE.md)
 
-## 現在確認できていること
+## 最新の成果: 実ゲーム用SA-1 OAM ROM
+
+2026-10-11。本人提供の日本版から、毎回の実ゲーム状態を受け取りOAM生成をSA-1で動かすROMを作成しました。通常起動・操作・代表的な泡場面を確認し、元処理とのlive入力照合と負荷比較を保存しています。ゲームロジック全体の移植や全場面保証とはしていません。
+
+- [実装範囲・実測値・残る制約](docs/GRADIUS3_SA1_ROM_2026-10-11.md)
+- [ROM/BPS生成器と再現手順](experiments/gradius3-sa1-rom/README.md)
+- [集計・検証証拠](results/2026-10-11/gradius3-sa1-rom/)
+- [REA/Ghidra等のツール調査](docs/research/RETRO_REVERSE_TOOLS_2026-10-10.md)・[自作fixture](experiments/retro-re-tools-poc/POC_2026-10-10.md)・[Ghidra実測](experiments/ghidra-snes-poc/GHIDRA_POC_2026-10-11.md)・[REA実測と制約](experiments/rea-native-poc/README.md)
+
+ROM本体は私的なDrive受け渡しです。repoに商用ROMやstateは含みません。
+
+## 先行研究の結論（2026-10-09）
 
 2026-10-09時点。Gradius III日本版の泡場面について、**更新拒否の主因はCPU側の処理時間で、今回実装・測定した広い処理群＋OAMのSA-1案は、観測した更新に対して改善見込みが高い**という結論です。[結論・費用・適用範囲](docs/SA1_PARTITION_2026-10-09.md)
 

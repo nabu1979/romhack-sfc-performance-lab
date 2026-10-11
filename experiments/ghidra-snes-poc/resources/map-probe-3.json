@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "${POC_DIR}/tools/ghidra_12.1.4_PUBLIC/support/analyzeHeadless",
+    "${POC_DIR}/projects",
+    "mapper",
+    "-import",
+    "${POC_DIR}/header-fixture.sfc",
+    "-loader",
+    "SnesRomLoader",
+    "-noanalysis",
+    "-scriptPath",
+    "${POC_DIR}/scripts",
+    "-postScript",
+    "MapProbe.java",
+    "${POC_DIR}/map-results-valid.json",
+    "-deleteProject"
+  ],
+  "executable_sha256": "302880328a0024ee24cfe0326d4d9a61c2237116d95f2e0e0df090f747f95e30",
+  "wall_seconds": 9.79509105400939,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 302376,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "16a7fbb659e15fa8d33e62fb71129c9234992eb5b060167f4a31c5e2a833c673",
+  "normalization": "Path placeholders only; numeric execution evidence unchanged."
+}

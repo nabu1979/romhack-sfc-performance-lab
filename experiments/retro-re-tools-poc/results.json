@@ -1,0 +1,73 @@
+{
+  "scope": "Runtime fixture on previously approved pinned official bsnes with existing passive hooks; not a Ghidra runtime test.",
+  "tests": [
+    {
+      "test": "positive",
+      "scpu": {
+        "cpy16_immediate": 1,
+        "cpy8_absolute": 3,
+        "plp_restore8": 3,
+        "plp_restore16": 3,
+        "rti_restore8": 3,
+        "direct_page8": 3,
+        "data_bank8": 3
+      },
+      "sa1": {
+        "cpy16_immediate": 1,
+        "cpy8_absolute": 3,
+        "plp_restore8": 3,
+        "plp_restore16": 3,
+        "rti_restore8": 3,
+        "direct_page8": 3,
+        "data_bank8": 3
+      },
+      "expected_positive": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "passed": true,
+      "rejects_unchanged_positive_expectation": null,
+      "dump_sha256": "3a59529ca6397693c60828bf27359525b7c6c48b0100d8a732aac88cd5dd0599"
+    },
+    {
+      "test": "negative",
+      "scpu": {
+        "cpy16_immediate": 3,
+        "cpy8_absolute": 3,
+        "plp_restore8": 3,
+        "plp_restore16": 3,
+        "rti_restore8": 3,
+        "direct_page8": 3,
+        "data_bank8": 3
+      },
+      "sa1": {
+        "cpy16_immediate": 1,
+        "cpy8_absolute": 3,
+        "plp_restore8": 3,
+        "plp_restore16": 3,
+        "rti_restore8": 3,
+        "direct_page8": 3,
+        "data_bank8": 3
+      },
+      "expected_positive": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "passed": true,
+      "rejects_unchanged_positive_expectation": true,
+      "dump_sha256": "28570045f72d286ebda0a528c9e83da9cf44a1ff50c86d8179ae91ad6d6731a9"
+    }
+  ],
+  "all_passed": true,
+  "ghidra_status": "not installed; CPY SLEIGH concern remains source-level, not runtime-reproduced"
+}

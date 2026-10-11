@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "boot": "inputs-boot600.txt",
+  "stage2_select": "inputs-stage2-select780.txt",
+  "powerup": "inputs-power600.txt",
+  "traverse": {
+    "input": "inputs-fire600.txt",
+    "segments": 6,
+    "frames_each": 600,
+    "setup_pokes": "346=2,350=2"
+  },
+  "measurement": {
+    "frames": 600,
+    "input": "inputs-fire600.txt",
+    "runtime_pokes": "346=2,350=2",
+    "starting_state": "end of traverse segment 6, synchronized bsnes serialization",
+    "setup_caveat": "stage-select and invincibility preparation; fields are not forcibly normalized in the measurement anchor",
+    "additional_no_poke_window": true
+  },
+  "inputs": [
+    {
+      "name": "inputs-boot600.txt",
+      "frames": 600,
+      "nonzero_holds_end_exclusive": [
+        [
+          240,
+          243,
+          4096
+        ],
+        [
+          500,
+          503,
+          4096
+        ]
+      ],
+      "file_sha256": "63a7db2c438dafac71bd630a72150575010f8ae0414ed43cb80a57e12719949d",
+      "setup_pokes_after_each_frame": "",
+      "canonical_full_frame_file_sha256": "4fa6378767224367215b8140bf90eba9529d4e7c3c88b0742c23afe845950b39"
+    },
+    {
+      "name": "inputs-stage2-select780.txt",
+      "frames": 780,
+      "nonzero_holds_end_exclusive": [
+        [
+          10,
+          13,
+          4096
+        ],
+        [
+          370,
+          373,
+          128
+        ],
+        [
+          490,
+          493,
+          128
+        ]
+      ],
+      "file_sha256": "375f65254cfb0432fe39863054f2743a49a74d465d83d3ddfc50eb1a5963f7ab",
+      "setup_pokes_after_each_frame": "86=1",
+      "canonical_full_frame_file_sha256": "375f65254cfb0432fe39863054f2743a49a74d465d83d3ddfc50eb1a5963f7ab"
+    },
+    {
+      "name": "inputs-power600.txt",
+      "frames": 600,
+      "nonzero_holds_end_exclusive": [
+        [
+          0,
+          3,
+          4096
+        ],
+        [
+          12,
+          15,
+          2048
+        ],
+        [
+          20,
+          23,
+          2048
+        ],
+        [
+          28,
+          31,
+          1024
+        ],
+        [
+          36,
+          39,
+          1024
+        ],
+        [
+          44,
+          47,
+          32
+        ],
+        [
+          52,
+          55,
+          16
+        ],
+        [
+          60,
+          63,
+          32
+        ],
+        [
+          68,
+          71,
+          16
+        ],
+        [
+          76,
+          79,
+          32768
+        ],
+        [
+          84,
+          87,
+          128
+        ],
+        [
+          100,
+          103,
+          4096
+        ],
+        [
+          120,
+          170,
+          33280
+        ],
+        [
+          170,
+          600,
+          32768
+        ]
+      ],
+      "file_sha256": "cca0b8ef47b2e02ee9f52d98a5149441c40eadf0103c80d4d58129a728dfc014",
+      "setup_pokes_after_each_frame": "346=2,350=2",
+      "canonical_full_frame_file_sha256": "cca0b8ef47b2e02ee9f52d98a5149441c40eadf0103c80d4d58129a728dfc014"
+    },
+    {
+      "name": "inputs-fire600.txt",
+      "frames": 600,
+      "nonzero_holds_end_exclusive": [
+        [
+          0,
+          600,
+          32768
+        ]
+      ],
+      "file_sha256": "16531957b9d429bc54fb72042ad4a1f4ca4baee267e90b8c22e9697a299bf048",
+      "setup_pokes_after_each_frame": "346=2,350=2",
+      "canonical_full_frame_file_sha256": "16531957b9d429bc54fb72042ad4a1f4ca4baee267e90b8c22e9697a299bf048"
+    },
+    {
+      "name": "inputs-next600.txt",
+      "frames": 600,
+      "nonzero_holds_end_exclusive": [
+        [
+          10,
+          13,
+          4096
+        ],
+        [
+          300,
+          600,
+          32768
+        ]
+      ],
+      "setup_pokes_after_each_frame": "",
+      "file_sha256": "171b190c2c398a5d154a5e8bfd2bb6f616caeb2ec1df47bfdf13c18b31b3cdc9",
+      "canonical_full_frame_file_sha256": "171b190c2c398a5d154a5e8bfd2bb6f616caeb2ec1df47bfdf13c18b31b3cdc9"
+    }
+  ],
+  "menu_comparison": {
+    "input": "inputs-next600.txt",
+    "frames": 600,
+    "starting_state": "each cartridge own verified title state after 600 frames"
+  }
+}

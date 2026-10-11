@@ -1,0 +1,29 @@
+{
+  "ghidra": {
+    "release": "Ghidra_12.1.4_build",
+    "source": "https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.1.4_build",
+    "archive_sha256": "ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db",
+    "analyzeHeadless_sha256": "302880328a0024ee24cfe0326d4d9a61c2237116d95f2e0e0df090f747f95e30"
+  },
+  "snes_extension": {
+    "release": "v1.3.0",
+    "source": "https://github.com/joshleaves/ghidra-snes/releases/tag/v1.3.0",
+    "archive_sha256": "40265aeca0785f56437e40983e22ff209cb10ab31f75323fe696d54e21322cd3",
+    "extension_declares_ghidra": "12.0.4",
+    "source_file_hashes": {
+      "658xx.sinc": "9f6730d9a503e1dd1b5ea0238b6a4b34ab484a689b6936c3783f060d2bc7f35e",
+      "ghidra-snes.jar": "c0a0369f7a9cb7f24354217958a8056df084b2bef34bc94640658c490754b2a0",
+      "ghidra-snes-src.zip": "bc2123a02a7231ef9a94742542733e4d9e2a8217041de1a97efeea8552a268e6",
+      "extension.properties": "d7bb6f6e03b2074149ddb76fffd84c92d5c23212d74233d74b2544d11d73f927"
+    }
+  },
+  "jdk": {
+    "vendor": "Eclipse Adoptium Temurin",
+    "version": "21.0.12.1+1",
+    "source": "https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.12.1%2B1",
+    "archive_sha256": "ce79869e1307ed8ee1e2baa86a412b1eb5b75d10a01006d788a6f968bcfaee94"
+  },
+  "earlier_bsnes_fixture_sha256": "bb6daa8d5d1749bd93162429e3e68d958b16b776ad389cc6308302774c1bfc31",
+  "bsnes_upstream_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "scope": "Self-authored fixture only; no commercial binary, raw state or third-party tool binary in package."
+}

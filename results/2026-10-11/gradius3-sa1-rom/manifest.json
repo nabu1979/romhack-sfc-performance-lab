@@ -1,0 +1,22 @@
+{
+  "scope": "live complete OAM routine offload; broad game logic remains SCPU",
+  "source_rom_immutable_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "output_rom_sha256": "d3be649c1e26c62cab0f3091dfa80cb7107169646526df3c3bbfd55183b9e124",
+  "bubble_video_frames": 600,
+  "bubble_setup_pokes": "346=2,350=2 after each frame, benchmark only",
+  "busy_rejection_reduction_percent": 16.943521594684384,
+  "accepted_update_increase_percent": 17.05685618729097,
+  "static_cfg_sites": 314,
+  "live_same_input_oracles_passed": 5,
+  "unit_tests_passed": 11,
+  "altered_output_negative_control_rejected": true,
+  "observer_on_off_on_equal": true,
+  "original_lorom_boot_and_menu_checked": true,
+  "same_state_bubble_uses_sa1_layout_scpu_baseline": true,
+  "hardware_tested": false,
+  "second_emulator_tested": false,
+  "all_scenes_tested": false,
+  "header_autodetection_frontend_tested": false,
+  "input_scene_recipe": "../../../experiments/gradius3-sa1-rom/scene-recipe.json",
+  "docs": "../../../docs/GRADIUS3_SA1_ROM_2026-10-11.md"
+}

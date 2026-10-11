@@ -1,0 +1,7 @@
+{
+  "input_frames": 600,
+  "original_ppm_sha256": "ea6d4afebd27545a2d4feabfcad1135ba2181fe5042188cd7ecedc8b26f0da9f",
+  "converted_ppm_sha256": "ea6d4afebd27545a2d4feabfcad1135ba2181fe5042188cd7ecedc8b26f0da9f",
+  "all_pixels_equal": true,
+  "full_audio_equivalence_claimed": false
+}

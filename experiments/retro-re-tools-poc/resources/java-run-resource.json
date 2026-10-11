@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "java",
+    "-Xmx128m",
+    "-XX:ReservedCodeCacheSize=32m",
+    "-XX:CompressedClassSpaceSize=64m",
+    "-cp",
+    "${POC_DIR}",
+    "CompilerProbe"
+  ],
+  "executable_sha256": "6698f6f10143ed8463b06062281c727152d2e0ae2a3569b1716fbb2c6cedf0ba",
+  "wall_seconds": 0.1203318140032934,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 30008,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "3f102133c6dc0d116a18ed11f114f2ea7730db0698060ae4eb357d5455360d0e",
+  "publication_transform": "Only command paths normalized; original record SHA-256 retained."
+}

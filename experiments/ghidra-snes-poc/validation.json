@@ -1,0 +1,12 @@
+{
+  "evidence_valid": true,
+  "semantic_conformance": false,
+  "cpy_width_mismatch_reproduced": true,
+  "cpx_controls_match": true,
+  "correct_context_fields_verified": true,
+  "snes_header_loader_recognized": true,
+  "rom_primary_byte_matches": true,
+  "rom_bank00_alias_byte": 120,
+  "full_snes_emulation_claimed": false,
+  "commercial_rom_analyzed": false
+}

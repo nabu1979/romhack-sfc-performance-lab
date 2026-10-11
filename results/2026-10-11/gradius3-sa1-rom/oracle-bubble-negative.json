@@ -1,0 +1,16 @@
+{
+  "source_live_case": "bubble-corrupted-output",
+  "live_case_index": 1,
+  "input_sha256": "669d1fde2bdfe45d4eb6d926397b3701150c6c8182b31185eac381d981bf7b0a",
+  "original_output_sha256": "5fe5a253268dd6465b034861042cae9ef0cb00c0f8355406bdcab595caf957c6",
+  "converted_output_sha256": "ce45d1a87777b41fe466477b018caa5bc53c7169f2db59d13da62f52a2196eef",
+  "output_bytes": 578,
+  "all_output_bytes_equal": false,
+  "A_X_Y_P_D_DBR_E_equal": true,
+  "stack_scope": "isolated original uses independent test stack; caller return and live stack checked separately",
+  "original_scpu_oam_mc": 209288,
+  "live_sa1_interface_mc": 123674,
+  "same_input_compute_check": true,
+  "not_whole_game_or_same_clock_deadline_claim": true,
+  "pass": false
+}

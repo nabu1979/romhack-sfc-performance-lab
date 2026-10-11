@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "${BSNES_ROOT}/build/sa1-probe",
+    "${POC_DIR}/negative-control.sfc",
+    "${BSNES_ROOT}/research/manifest.bml",
+    "${POC_DIR}/negative.dump",
+    "cpy-context"
+  ],
+  "executable_sha256": "72d8942501ef9a36bf392e9b11181924a87db7209748f013b74b1ec5d0ea8713",
+  "wall_seconds": 0.7718899169994984,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 147216,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  },
+  "original_record_sha256": "3557eac5a23b8374c444f3d38f7d48fa1c6677fc6381028cf0710bd3a3eb4a9b",
+  "publication_transform": "Only command paths normalized; original record SHA-256 retained."
+}

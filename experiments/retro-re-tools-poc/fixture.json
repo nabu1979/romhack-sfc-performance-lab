@@ -1,0 +1,40 @@
+{
+  "generated_only": true,
+  "commercial_bytes": false,
+  "expected_czn": [
+    1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "cases": [
+    "cpy16_immediate",
+    "cpy8_absolute",
+    "plp_restore8",
+    "plp_restore16",
+    "rti_restore8",
+    "direct_page8",
+    "data_bank8"
+  ],
+  "scpu_result_iram_offset": 0,
+  "sa1_result_iram_offset": 32,
+  "cpu_program_bytes": 238,
+  "sa1_program_bytes": 172,
+  "cpu_labels": {
+    "cpy16_operand_site": 32835,
+    "after_rti": 32907,
+    "poll": 32990
+  },
+  "sa1_labels": {
+    "cpy16_operand_site": 36895,
+    "after_rti": 36967
+  },
+  "negative_control": "S-CPU first CPY operand changed from 0000 to 1000; expected first CZN changes 01 to 03",
+  "sha256": {
+    "context-fixture.sfc": "bb6daa8d5d1749bd93162429e3e68d958b16b776ad389cc6308302774c1bfc31",
+    "negative-control.sfc": "167938096662bad2f6696e0196156884a65fa6eb69743aa396cd8ac8a1d0f94a"
+  }
+}

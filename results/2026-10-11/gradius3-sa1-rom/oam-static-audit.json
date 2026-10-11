@@ -1,0 +1,26 @@
+{
+  "instruction_sites": 314,
+  "width_states": 314,
+  "covered_bytes": 678,
+  "all_bytes_have_one_instruction_owner": true,
+  "calls": {
+    "0x22": "0x537",
+    "0x28": "0x52f",
+    "0x30": "0x52f",
+    "0x36": "0x537",
+    "0x157": "0x58f",
+    "0x163": "0x58f",
+    "0x16f": "0x58f",
+    "0x183": "0x58f"
+  },
+  "jumps": {
+    "0x210": "0x697",
+    "0x218": "0x697",
+    "0x29f": "0x5c7",
+    "0x2a3": "0x5ae"
+  },
+  "calls_and_returns_are_M16_X16": true,
+  "scope": "complete structural CFG, not universal semantic branch/path feasibility",
+  "transformed_block_exact": true,
+  "modified_block_bytes": 28
+}

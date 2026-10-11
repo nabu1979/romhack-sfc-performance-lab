@@ -1,0 +1,13 @@
+private/
+resources/
+__pycache__/
+*.sfc
+*.smc
+*.state
+*.wram
+*.iram
+*.input
+*.output
+*.ppm
+*.png
+*.o
