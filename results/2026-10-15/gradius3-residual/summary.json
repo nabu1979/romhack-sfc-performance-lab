@@ -1,0 +1,535 @@
+{
+  "schema_version": 1,
+  "frame_budget_mc": 357368,
+  "frame_budget_note": "NTSC nominal 262 lines x1364 clocks minus short-line adjustment; measured elapsed per video frame ~357366. Actual accepted-NMI interval can vary slightly.",
+  "counterfactuals_are_not_emulated_results": true,
+  "windows": {
+    "opening-current-v2": {
+      "whole_600_frames": {
+        "frames": 600,
+        "hdma_active_instructions_during_oam": 0,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "nmis": 600,
+        "busy_checks": 600,
+        "busy_rejects": 229,
+        "busy_flag1_rejections": 229,
+        "intentional_sync_rejections": 0,
+        "other_flag_rejections": 0,
+        "updates": 371,
+        "oam_calls": 371,
+        "oam_completed": 370,
+        "oam_total_mc": 41846216,
+        "oam_max_mc": 133404,
+        "sa1_oam_instructions": 2259869,
+        "audio_samples": 958410,
+        "audio_rms": 0.122609,
+        "cpu_pc": 1082030,
+        "sa1_pc": 1109
+      },
+      "phase_accounting": {
+        "elapsed_mc": 214419590,
+        "phase_instruction_mc": [
+          66938938,
+          103068106,
+          41933620,
+          767412,
+          325876,
+          1022102,
+          144068,
+          182348,
+          0
+        ],
+        "phase_elapsed_mc": [
+          66961940,
+          103074308,
+          41939924,
+          767970,
+          326000,
+          1022660,
+          144130,
+          182658,
+          0
+        ],
+        "update_gap_frames": {
+          "1": 144,
+          "2": 223,
+          "3": 3
+        }
+      },
+      "complete_updates": 370,
+      "prefix_updates": 280,
+      "prefix_mean_mc": {
+        "elapsed_mc": 424929.2,
+        "outside_mc": 0,
+        "dispatch_mc": 303898.7357142857,
+        "oam_mc": 114377.38571428572,
+        "9d7e_mc": 2081.4714285714285,
+        "9768_mc": 881.0571428571428,
+        "9f19_mc": 2770.3285714285716,
+        "9265_mc": 389.6714285714286,
+        "86e1_mc": 485.89285714285717,
+        "unused_mc": 0,
+        "prologue_mc": 23160.72857142857,
+        "enemy_mc": 52559,
+        "collision_mc": 130477.9,
+        "oam_wait_mc": 58078.62857142857,
+        "oam_dma_instruction_mc": 51309.4
+      },
+      "prefix_total_mean_mc": 448089.9285714286,
+      "prefix_total_max_mc": 754304,
+      "prefix_nested_nmis": 204,
+      "budget_prediction_mismatch_count": 0,
+      "analytical_budget_only": {
+        "measured_cost_unchanged": {
+          "within_one_frame": 79,
+          "outside_one_frame": 201,
+          "mean_mc": 448089.9285714286,
+          "max_mc": 754304
+        },
+        "ideal_zero_oam_total": {
+          "within_one_frame": 174,
+          "outside_one_frame": 106,
+          "mean_mc": 333712.54285714286,
+          "max_mc": 636002
+        },
+        "ideal_zero_collision": {
+          "within_one_frame": 211,
+          "outside_one_frame": 69,
+          "mean_mc": 317612.02857142856,
+          "max_mc": 445212
+        },
+        "hypothetical_collision_3x_no_new_overhead": {
+          "within_one_frame": 132,
+          "outside_one_frame": 148,
+          "mean_mc": 361104.6619047619,
+          "max_mc": 484906.6666666667
+        },
+        "hypothetical_dispatch_3x_no_new_overhead": {
+          "within_one_frame": 280,
+          "outside_one_frame": 0,
+          "mean_mc": 245490.77142857143,
+          "max_mc": 351732.0
+        },
+        "hypothetical_dispatch_3x_and_remove_oam_dma_instructions": {
+          "within_one_frame": 280,
+          "outside_one_frame": 0,
+          "mean_mc": 194181.37142857144,
+          "max_mc": 300454.0
+        }
+      },
+      "private_asset_sha256": {
+        ".wram": "db7a7c6a1e9cada491868fa7dcda740b86acb7b6d60978c9050626d0607c1e79",
+        ".iram": "1eaa3028c8bd39741b0c2f4dd36a2886426b3ad389feb90ecb92c9356bc41c6e",
+        ".ppm": "9a06e9d69be9caa0ab601d96b57516ba80236c7f691f0c13c5992747e2f57384",
+        ".state": "de7eeb2fa0179e876653e48a1de2e99b3f301e30363be964ec9f8aedc168f30f"
+      },
+      "guards": {
+        "speed_entry_bad": 0,
+        "speed_exit_bad": 0,
+        "collision_abi_bad": 0
+      }
+    },
+    "dense-current-v2": {
+      "whole_600_frames": {
+        "frames": 600,
+        "hdma_active_instructions_during_oam": 0,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "nmis": 600,
+        "busy_checks": 600,
+        "busy_rejects": 303,
+        "busy_flag1_rejections": 303,
+        "intentional_sync_rejections": 0,
+        "other_flag_rejections": 0,
+        "updates": 297,
+        "oam_calls": 297,
+        "oam_completed": 297,
+        "oam_total_mc": 36839592,
+        "oam_max_mc": 143780,
+        "sa1_oam_instructions": 2180586,
+        "audio_samples": 958422,
+        "audio_rms": 0.140425,
+        "cpu_pc": 33225,
+        "sa1_pc": 1829
+      },
+      "phase_accounting": {
+        "elapsed_mc": 214419514,
+        "phase_instruction_mc": [
+          74492206,
+          93524158,
+          36829034,
+          621740,
+          7837950,
+          819902,
+          115008,
+          142446,
+          0
+        ],
+        "phase_elapsed_mc": [
+          74510638,
+          93529448,
+          36839592,
+          622050,
+          7840244,
+          820088,
+          115008,
+          142446,
+          0
+        ],
+        "update_gap_frames": {
+          "1": 30,
+          "2": 230,
+          "3": 36
+        }
+      },
+      "complete_updates": 297,
+      "prefix_updates": 280,
+      "prefix_mean_mc": {
+        "elapsed_mc": 479874.71428571426,
+        "outside_mc": 0,
+        "dispatch_mc": 321731.17142857146,
+        "oam_mc": 124439.25714285714,
+        "9d7e_mc": 2085.342857142857,
+        "9768_mc": 27936.178571428572,
+        "9f19_mc": 2752.3,
+        "9265_mc": 385.85714285714283,
+        "86e1_mc": 479.8142857142857,
+        "unused_mc": 0,
+        "prologue_mc": 23155.371428571427,
+        "enemy_mc": 63914.85,
+        "collision_mc": 158211.44285714286,
+        "oam_wait_mc": 67860.45714285714,
+        "oam_dma_instruction_mc": 51308.6
+      },
+      "prefix_total_mean_mc": 503030.0857142857,
+      "prefix_total_max_mc": 862306,
+      "prefix_nested_nmis": 294,
+      "budget_prediction_mismatch_count": 0,
+      "analytical_budget_only": {
+        "measured_cost_unchanged": {
+          "within_one_frame": 22,
+          "outside_one_frame": 258,
+          "mean_mc": 503030.0857142857,
+          "max_mc": 862306
+        },
+        "ideal_zero_oam_total": {
+          "within_one_frame": 163,
+          "outside_one_frame": 117,
+          "mean_mc": 378590.82857142854,
+          "max_mc": 732452
+        },
+        "ideal_zero_collision": {
+          "within_one_frame": 150,
+          "outside_one_frame": 130,
+          "mean_mc": 344818.64285714284,
+          "max_mc": 635648
+        },
+        "hypothetical_collision_3x_no_new_overhead": {
+          "within_one_frame": 51,
+          "outside_one_frame": 229,
+          "mean_mc": 397555.79047619045,
+          "max_mc": 635648.0
+        },
+        "hypothetical_dispatch_3x_no_new_overhead": {
+          "within_one_frame": 249,
+          "outside_one_frame": 31,
+          "mean_mc": 288542.6380952381,
+          "max_mc": 395407.3333333333
+        },
+        "hypothetical_dispatch_3x_and_remove_oam_dma_instructions": {
+          "within_one_frame": 280,
+          "outside_one_frame": 0,
+          "mean_mc": 237234.0380952381,
+          "max_mc": 344121.3333333333
+        }
+      },
+      "private_asset_sha256": {
+        ".wram": "9410f414aeefe7893735fa33ae3a264cea6209701aa33d79146d3e3678c22c46",
+        ".iram": "7a9d5ba0c9243bb67f920c7f8f9a4af511a089cd93bc622fede64fb1d817414a",
+        ".ppm": "f720cddb591d04dd48e6202f8a62e0720c89960e0f3762afec067b7403afb9b8",
+        ".state": "b61fcca7f74b42f608b0989d9654c88bed2b878e2efc16ede5c5403f5c6ba0e0"
+      },
+      "guards": {
+        "speed_entry_bad": 0,
+        "speed_exit_bad": 0,
+        "collision_abi_bad": 0
+      }
+    },
+    "opening-v01-v2": {
+      "whole_600_frames": {
+        "frames": 600,
+        "hdma_active_instructions_during_oam": 0,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "nmis": 600,
+        "busy_checks": 600,
+        "busy_rejects": 245,
+        "busy_flag1_rejections": 245,
+        "intentional_sync_rejections": 0,
+        "other_flag_rejections": 0,
+        "updates": 355,
+        "oam_calls": 355,
+        "oam_completed": 354,
+        "oam_total_mc": 40180136,
+        "oam_max_mc": 133412,
+        "sa1_oam_instructions": 2173654,
+        "audio_samples": 958472,
+        "audio_rms": 0.121194,
+        "cpu_pc": 1081966,
+        "sa1_pc": 1828
+      },
+      "phase_accounting": {
+        "elapsed_mc": 214419590,
+        "phase_instruction_mc": [
+          64425412,
+          107407226,
+          40174862,
+          733126,
+          311756,
+          976470,
+          137812,
+          174084,
+          0
+        ],
+        "phase_elapsed_mc": [
+          64447422,
+          107414604,
+          40222952,
+          733560,
+          311880,
+          976904,
+          137874,
+          174394,
+          0
+        ],
+        "update_gap_frames": {
+          "1": 128,
+          "2": 207,
+          "3": 19
+        }
+      },
+      "complete_updates": 354,
+      "prefix_updates": 280,
+      "prefix_mean_mc": {
+        "elapsed_mc": 448250.1142857143,
+        "outside_mc": 0,
+        "dispatch_mc": 327244.95,
+        "oam_mc": 114360.18571428572,
+        "9d7e_mc": 2075.85,
+        "9768_mc": 881.2,
+        "9f19_mc": 2763.842857142857,
+        "9265_mc": 389.95714285714286,
+        "86e1_mc": 484.75,
+        "unused_mc": 0,
+        "prologue_mc": 23159.842857142856,
+        "enemy_mc": 52558.71428571428,
+        "collision_mc": 153835.29285714286,
+        "oam_wait_mc": 58029.08571428571,
+        "oam_dma_instruction_mc": 51309.885714285716
+      },
+      "prefix_total_mean_mc": 471409.95714285714,
+      "prefix_total_max_mc": 827590,
+      "prefix_nested_nmis": 223,
+      "budget_prediction_mismatch_count": 0,
+      "analytical_budget_only": {
+        "measured_cost_unchanged": {
+          "within_one_frame": 76,
+          "outside_one_frame": 204,
+          "mean_mc": 471409.95714285714,
+          "max_mc": 827590
+        },
+        "ideal_zero_oam_total": {
+          "within_one_frame": 163,
+          "outside_one_frame": 117,
+          "mean_mc": 357049.77142857143,
+          "max_mc": 708200
+        },
+        "ideal_zero_collision": {
+          "within_one_frame": 212,
+          "outside_one_frame": 68,
+          "mean_mc": 317574.6642857143,
+          "max_mc": 445160
+        },
+        "hypothetical_collision_3x_no_new_overhead": {
+          "within_one_frame": 118,
+          "outside_one_frame": 162,
+          "mean_mc": 368853.09523809527,
+          "max_mc": 510076.6666666667
+        },
+        "hypothetical_dispatch_3x_no_new_overhead": {
+          "within_one_frame": 276,
+          "outside_one_frame": 4,
+          "mean_mc": 253246.65714285715,
+          "max_mc": 376903.3333333333
+        },
+        "hypothetical_dispatch_3x_and_remove_oam_dma_instructions": {
+          "within_one_frame": 280,
+          "outside_one_frame": 0,
+          "mean_mc": 201936.77142857143,
+          "max_mc": 325577.3333333333
+        }
+      },
+      "private_asset_sha256": {
+        ".wram": "6c3226e107e13dbd4317490e17ef79bd4dea44c69b68473f6361ea5bbd5ab24e",
+        ".iram": "1eb6a7b1909229ddc51ec8c826ebcc03e65c8508b57e8934bbaca9160590b586",
+        ".ppm": "5ec06e062b9341433777053f6da7de597f2d75855db7db3e0da68e41ab20fd72",
+        ".state": "886f19a8ec93c84d84701eef96229274d145cf0594ddad6351cb7bf8c6531ff6"
+      },
+      "guards": {
+        "speed_entry_bad": 0,
+        "speed_exit_bad": 0,
+        "collision_abi_bad": 0
+      }
+    },
+    "opening-scpu-control-v2": {
+      "whole_600_frames": {
+        "frames": 600,
+        "hdma_active_instructions_during_oam": 0,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "nmis": 600,
+        "busy_checks": 600,
+        "busy_rejects": 321,
+        "busy_flag1_rejections": 321,
+        "intentional_sync_rejections": 0,
+        "other_flag_rejections": 0,
+        "updates": 279,
+        "oam_calls": 279,
+        "oam_completed": 279,
+        "oam_total_mc": 50418616,
+        "oam_max_mc": 239876,
+        "sa1_oam_instructions": 0,
+        "audio_samples": 958412,
+        "audio_rms": 0.114858,
+        "cpu_pc": 33223,
+        "sa1_pc": 1827
+      },
+      "phase_accounting": {
+        "elapsed_mc": 214419590,
+        "phase_instruction_mc": [
+          70716126,
+          91436522,
+          50406278,
+          572996,
+          245458,
+          765640,
+          107544,
+          131780,
+          0
+        ],
+        "phase_elapsed_mc": [
+          70733470,
+          91443714,
+          50418616,
+          573058,
+          245520,
+          765764,
+          107544,
+          131904,
+          0
+        ],
+        "update_gap_frames": {
+          "1": 5,
+          "2": 226,
+          "3": 47
+        }
+      },
+      "complete_updates": 279,
+      "prefix_updates": 279,
+      "prefix_mean_mc": {
+        "elapsed_mc": 515004.01433691755,
+        "outside_mc": 0,
+        "dispatch_mc": 327729.4695340502,
+        "oam_mc": 180667.66308243727,
+        "9d7e_mc": 2053.7491039426523,
+        "9768_mc": 879.7777777777778,
+        "9f19_mc": 2744.2293906810037,
+        "9265_mc": 385.4623655913978,
+        "86e1_mc": 472.3297491039427,
+        "unused_mc": 0,
+        "prologue_mc": 23158.85304659498,
+        "enemy_mc": 52379.58422939068,
+        "collision_mc": 154385.97132616487,
+        "oam_wait_mc": 0,
+        "oam_dma_instruction_mc": 0
+      },
+      "prefix_total_mean_mc": 538162.8673835126,
+      "prefix_total_max_mc": 901910,
+      "prefix_nested_nmis": 321,
+      "budget_prediction_mismatch_count": 0,
+      "analytical_budget_only": {
+        "measured_cost_unchanged": {
+          "within_one_frame": 5,
+          "outside_one_frame": 274,
+          "mean_mc": 538162.8673835126,
+          "max_mc": 901910
+        },
+        "ideal_zero_oam_total": {
+          "within_one_frame": 162,
+          "outside_one_frame": 117,
+          "mean_mc": 357495.20430107525,
+          "max_mc": 708136
+        },
+        "ideal_zero_collision": {
+          "within_one_frame": 82,
+          "outside_one_frame": 197,
+          "mean_mc": 383776.89605734765,
+          "max_mc": 520566
+        },
+        "hypothetical_collision_3x_no_new_overhead": {
+          "within_one_frame": 25,
+          "outside_one_frame": 254,
+          "mean_mc": 435238.88649940264,
+          "max_mc": 593660.0
+        },
+        "hypothetical_dispatch_3x_no_new_overhead": {
+          "within_one_frame": 200,
+          "outside_one_frame": 79,
+          "mean_mc": 319676.5543608124,
+          "max_mc": 451223.3333333333
+        },
+        "hypothetical_dispatch_3x_and_remove_oam_dma_instructions": {
+          "within_one_frame": 200,
+          "outside_one_frame": 79,
+          "mean_mc": 319676.5543608124,
+          "max_mc": 451223.3333333333
+        }
+      },
+      "private_asset_sha256": {
+        ".wram": "4933a865f672a815dc30a1668182922d15f09e4aacd6b4d096f16c779386240d",
+        ".iram": "1078476995c6ff3112008a0f4ecd8e252e6635d8c2ea97ccb831ca487497b2e5",
+        ".ppm": "af8b8395b5db27ee3399c8f05ca84a08a1b8872bc3183681d89b480b3d65794d",
+        ".state": "a52fe6f7770d41ff72e630fe73acf7c7195511b94e1bfb9a20c637fe6cd862ca"
+      },
+      "guards": {
+        "speed_entry_bad": 0,
+        "speed_exit_bad": 0,
+        "collision_abi_bad": 0
+      }
+    }
+  },
+  "same_first_279_updates": {
+    "opening-current-v2": {
+      "mean_nmi_to_release_mc": 448500.1218637993,
+      "mean_dispatch_mc": 304299.4193548387,
+      "mean_oam_mc": 114393.24014336917,
+      "mean_collision_mc": 130945.56272401434,
+      "nested_nmis": 204
+    },
+    "opening-v01-v2": {
+      "mean_nmi_to_release_mc": 471903.7347670251,
+      "mean_dispatch_mc": 327729.311827957,
+      "mean_oam_mc": 114375.97849462366,
+      "mean_collision_mc": 154386.67383512546,
+      "nested_nmis": 223
+    },
+    "opening-scpu-control-v2": {
+      "mean_nmi_to_release_mc": 538162.8673835126,
+      "mean_dispatch_mc": 327729.4695340502,
+      "mean_oam_mc": 180667.66308243727,
+      "mean_collision_mc": 154385.97132616487,
+      "nested_nmis": 321
+    }
+  }
+}

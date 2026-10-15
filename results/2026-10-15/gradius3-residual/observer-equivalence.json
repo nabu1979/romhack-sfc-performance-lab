@@ -1,0 +1,48 @@
+{
+  "opening-current-v2": {
+    "prior_run": "clone-ab-candidate",
+    "exact_matches": {
+      ".wram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".state": true
+    }
+  },
+  "dense-current-v2": {
+    "prior_run": "clone-w3-new",
+    "exact_matches": {
+      ".wram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".state": true
+    }
+  },
+  "opening-v01-v2": {
+    "prior_run": "clone-aba-base",
+    "exact_matches": {
+      ".wram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".state": true
+    }
+  },
+  "v1_vs_v2": {
+    "cases": 3,
+    "matched_assets_each": [
+      "WRAM",
+      "IRAM",
+      "pixels",
+      "serialized state"
+    ]
+  },
+  "first_oam_case_input_output_matches": {
+    "opening-v01-v2": {
+      "input": true,
+      "output": true
+    },
+    "opening-scpu-control-v2": {
+      "input": true,
+      "output": true
+    }
+  }
+}
