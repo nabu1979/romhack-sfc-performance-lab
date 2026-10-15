@@ -1,0 +1,553 @@
+{
+  "baseline": "OAM v0.1",
+  "candidate_sha256": "913b25be957538689b15475168f68f7547d3a80fce5d02aaec2aa9c504afeaf5",
+  "capture_pc": "00:829E before game update",
+  "comparisons": [
+    {
+      "scene": "opening",
+      "anchor_sha256": "cbfd9ae0c7ceaecb968150a7c9255984c2adf5c72bf562268201e5a33028b22c",
+      "frames": 600,
+      "fixed_input": "B held",
+      "invincibility_pokes": true,
+      "baseline": {
+        "updates": 355,
+        "busy_rejects": 245,
+        "nmis": 600,
+        "oam_calls": 355,
+        "oam_completed": 354,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "audio_samples": 958472,
+        "audio_rms": 0.121194,
+        "pass_costs": [
+          {
+            "call_pc": "bc83",
+            "calls": "177",
+            "total_mc": "18448792",
+            "max_mc": "147764"
+          },
+          {
+            "call_pc": "bc89",
+            "calls": "178",
+            "total_mc": "47968268",
+            "max_mc": "476270"
+          },
+          {
+            "call_pc": "bc8d",
+            "calls": "355",
+            "total_mc": "145950",
+            "max_mc": "1366"
+          },
+          {
+            "call_pc": "2b3d5",
+            "calls": "1182",
+            "total_mc": "2429624",
+            "max_mc": "2542"
+          },
+          {
+            "call_pc": "2b417",
+            "calls": "1182",
+            "total_mc": "927090",
+            "max_mc": "888"
+          },
+          {
+            "call_pc": "2b42f",
+            "calls": "1182",
+            "total_mc": "855152",
+            "max_mc": "850"
+          }
+        ]
+      },
+      "candidate": {
+        "updates": 371,
+        "busy_rejects": 229,
+        "nmis": 600,
+        "oam_calls": 371,
+        "oam_completed": 370,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "audio_samples": 958410,
+        "audio_rms": 0.122609,
+        "pass_costs": [
+          {
+            "call_pc": "bc83",
+            "calls": "185",
+            "total_mc": "19215478",
+            "max_mc": "147764"
+          },
+          {
+            "call_pc": "bc89",
+            "calls": "186",
+            "total_mc": "41503378",
+            "max_mc": "404096"
+          },
+          {
+            "call_pc": "bc8d",
+            "calls": "371",
+            "total_mc": "151476",
+            "max_mc": "436"
+          },
+          {
+            "call_pc": "2b3d5",
+            "calls": "1246",
+            "total_mc": "2576552",
+            "max_mc": "2542"
+          },
+          {
+            "call_pc": "2b417",
+            "calls": "1246",
+            "total_mc": "975428",
+            "max_mc": "888"
+          },
+          {
+            "call_pc": "2b42f",
+            "calls": "1246",
+            "total_mc": "901338",
+            "max_mc": "850"
+          }
+        ]
+      },
+      "matched_update_entry_snapshots": 355,
+      "all_nonstack_wram_equal": true,
+      "audio_state_difference_bytes": 0,
+      "wram_equal_excluding_stack_and_audio_transfer": true,
+      "update_increase_percent": 4.507042
+    },
+    {
+      "scene": "following",
+      "anchor_sha256": "886f19a8ec93c84d84701eef96229274d145cf0594ddad6351cb7bf8c6531ff6",
+      "frames": 600,
+      "fixed_input": "B held",
+      "invincibility_pokes": true,
+      "baseline": {
+        "updates": 358,
+        "busy_rejects": 242,
+        "nmis": 600,
+        "oam_calls": 358,
+        "oam_completed": 357,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "audio_samples": 958362,
+        "audio_rms": 0.136888,
+        "pass_costs": [
+          {
+            "call_pc": "bc83",
+            "calls": "179",
+            "total_mc": "23131384",
+            "max_mc": "206934"
+          },
+          {
+            "call_pc": "bc89",
+            "calls": "179",
+            "total_mc": "48246696",
+            "max_mc": "616148"
+          },
+          {
+            "call_pc": "bc8d",
+            "calls": "358",
+            "total_mc": "147058",
+            "max_mc": "1366"
+          },
+          {
+            "call_pc": "2b3d5",
+            "calls": "2346",
+            "total_mc": "5041488",
+            "max_mc": "2542"
+          },
+          {
+            "call_pc": "2b417",
+            "calls": "2346",
+            "total_mc": "1898228",
+            "max_mc": "888"
+          },
+          {
+            "call_pc": "2b42f",
+            "calls": "2346",
+            "total_mc": "1746678",
+            "max_mc": "818"
+          }
+        ]
+      },
+      "candidate": {
+        "updates": 368,
+        "busy_rejects": 232,
+        "nmis": 600,
+        "oam_calls": 368,
+        "oam_completed": 367,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "audio_samples": 958362,
+        "audio_rms": 0.136902,
+        "pass_costs": [
+          {
+            "call_pc": "bc83",
+            "calls": "184",
+            "total_mc": "23868762",
+            "max_mc": "206894"
+          },
+          {
+            "call_pc": "bc89",
+            "calls": "184",
+            "total_mc": "43044532",
+            "max_mc": "520516"
+          },
+          {
+            "call_pc": "bc8d",
+            "calls": "368",
+            "total_mc": "151418",
+            "max_mc": "1366"
+          },
+          {
+            "call_pc": "2b3d5",
+            "calls": "2424",
+            "total_mc": "5197972",
+            "max_mc": "2542"
+          },
+          {
+            "call_pc": "2b417",
+            "calls": "2424",
+            "total_mc": "1962250",
+            "max_mc": "888"
+          },
+          {
+            "call_pc": "2b42f",
+            "calls": "2424",
+            "total_mc": "1805156",
+            "max_mc": "850"
+          }
+        ]
+      },
+      "matched_update_entry_snapshots": 358,
+      "all_nonstack_wram_equal": true,
+      "audio_state_difference_bytes": 0,
+      "wram_equal_excluding_stack_and_audio_transfer": true,
+      "update_increase_percent": 2.793296
+    },
+    {
+      "scene": "dense",
+      "anchor_sha256": "7a1eada4bedab683ba6b685dbacf0de70308564c5ee8ee39f27e0860869995ad",
+      "frames": 600,
+      "fixed_input": "B held",
+      "invincibility_pokes": true,
+      "baseline": {
+        "updates": 280,
+        "busy_rejects": 320,
+        "nmis": 600,
+        "oam_calls": 280,
+        "oam_completed": 280,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "audio_samples": 958436,
+        "audio_rms": 0.139523,
+        "pass_costs": [
+          {
+            "call_pc": "bc83",
+            "calls": "140",
+            "total_mc": "17896158",
+            "max_mc": "202858"
+          },
+          {
+            "call_pc": "bc89",
+            "calls": "140",
+            "total_mc": "52354304",
+            "max_mc": "612446"
+          },
+          {
+            "call_pc": "bc8d",
+            "calls": "280",
+            "total_mc": "114000",
+            "max_mc": "436"
+          },
+          {
+            "call_pc": "2b3d5",
+            "calls": "1604",
+            "total_mc": "3087754",
+            "max_mc": "2324"
+          },
+          {
+            "call_pc": "2b417",
+            "calls": "1604",
+            "total_mc": "1330120",
+            "max_mc": "888"
+          },
+          {
+            "call_pc": "2b42f",
+            "calls": "1604",
+            "total_mc": "1214694",
+            "max_mc": "850"
+          }
+        ]
+      },
+      "candidate": {
+        "updates": 297,
+        "busy_rejects": 303,
+        "nmis": 600,
+        "oam_calls": 297,
+        "oam_completed": 297,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "audio_samples": 958422,
+        "audio_rms": 0.140425,
+        "pass_costs": [
+          {
+            "call_pc": "bc83",
+            "calls": "149",
+            "total_mc": "18799052",
+            "max_mc": "202858"
+          },
+          {
+            "call_pc": "bc89",
+            "calls": "148",
+            "total_mc": "45684722",
+            "max_mc": "517882"
+          },
+          {
+            "call_pc": "bc8d",
+            "calls": "297",
+            "total_mc": "121052",
+            "max_mc": "436"
+          },
+          {
+            "call_pc": "2b3d5",
+            "calls": "1676",
+            "total_mc": "3232570",
+            "max_mc": "2324"
+          },
+          {
+            "call_pc": "2b417",
+            "calls": "1676",
+            "total_mc": "1384980",
+            "max_mc": "888"
+          },
+          {
+            "call_pc": "2b42f",
+            "calls": "1676",
+            "total_mc": "1267996",
+            "max_mc": "850"
+          }
+        ]
+      },
+      "matched_update_entry_snapshots": 280,
+      "all_nonstack_wram_equal": false,
+      "audio_state_difference_bytes": 2503,
+      "wram_equal_excluding_stack_and_audio_transfer": true,
+      "update_increase_percent": 6.071429,
+      "baseline_guards": {
+        "speed_entry_bad": 0,
+        "speed_exit_bad": 0,
+        "collision_abi_bad": 0
+      },
+      "candidate_guards": {
+        "speed_entry_bad": 0,
+        "speed_exit_bad": 0,
+        "collision_abi_bad": 0
+      },
+      "matched_collision_calls": 140,
+      "register_differences_field_indexes": [
+        3,
+        11
+      ],
+      "register_order": "entry A,X,Y,S,D,P,DBR,E then exit same order"
+    },
+    {
+      "scene": "fire_control",
+      "anchor_sha256": "33753b891af17017caa5bde06cf080d9dda0ae500f860db63ce0c9239224f494",
+      "frames": 600,
+      "fixed_input": "B held",
+      "invincibility_pokes": true,
+      "baseline": {
+        "updates": 467,
+        "busy_rejects": 133,
+        "nmis": 600,
+        "oam_calls": 467,
+        "oam_completed": 467,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "audio_samples": 958710,
+        "audio_rms": 0.110499,
+        "pass_costs": [
+          {
+            "call_pc": "bc83",
+            "calls": "234",
+            "total_mc": "10989726",
+            "max_mc": "132744"
+          },
+          {
+            "call_pc": "bc89",
+            "calls": "233",
+            "total_mc": "19750714",
+            "max_mc": "214338"
+          },
+          {
+            "call_pc": "bc8d",
+            "calls": "467",
+            "total_mc": "191012",
+            "max_mc": "436"
+          }
+        ]
+      },
+      "candidate": {
+        "updates": 467,
+        "busy_rejects": 133,
+        "nmis": 600,
+        "oam_calls": 467,
+        "oam_completed": 467,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "audio_samples": 958710,
+        "audio_rms": 0.110499,
+        "pass_costs": [
+          {
+            "call_pc": "bc83",
+            "calls": "234",
+            "total_mc": "10989606",
+            "max_mc": "132744"
+          },
+          {
+            "call_pc": "bc89",
+            "calls": "233",
+            "total_mc": "19810300",
+            "max_mc": "214586"
+          },
+          {
+            "call_pc": "bc8d",
+            "calls": "467",
+            "total_mc": "190372",
+            "max_mc": "436"
+          }
+        ]
+      },
+      "matched_update_entry_snapshots": 467,
+      "all_nonstack_wram_equal": true,
+      "audio_state_difference_bytes": 0,
+      "wram_equal_excluding_stack_and_audio_transfer": true,
+      "update_increase_percent": 0.0
+    },
+    {
+      "scene": "death",
+      "anchor_sha256": "cbfd9ae0c7ceaecb968150a7c9255984c2adf5c72bf562268201e5a33028b22c",
+      "frames": 600,
+      "fixed_input": "B held",
+      "invincibility_pokes": false,
+      "baseline": {
+        "updates": 553,
+        "busy_rejects": 27,
+        "nmis": 580,
+        "oam_calls": 553,
+        "oam_completed": 553,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "audio_samples": 958410,
+        "audio_rms": 0.0719613,
+        "pass_costs": [
+          {
+            "call_pc": "bc83",
+            "calls": "98",
+            "total_mc": "4232338",
+            "max_mc": "143322"
+          },
+          {
+            "call_pc": "bc89",
+            "calls": "98",
+            "total_mc": "7681648",
+            "max_mc": "388430"
+          },
+          {
+            "call_pc": "bc8d",
+            "calls": "196",
+            "total_mc": "79936",
+            "max_mc": "436"
+          },
+          {
+            "call_pc": "2b3d5",
+            "calls": "140",
+            "total_mc": "267568",
+            "max_mc": "2200"
+          },
+          {
+            "call_pc": "2b417",
+            "calls": "140",
+            "total_mc": "119960",
+            "max_mc": "888"
+          },
+          {
+            "call_pc": "2b42f",
+            "calls": "140",
+            "total_mc": "107660",
+            "max_mc": "818"
+          }
+        ]
+      },
+      "candidate": {
+        "updates": 555,
+        "busy_rejects": 25,
+        "nmis": 580,
+        "oam_calls": 555,
+        "oam_completed": 555,
+        "dma0_restore_byte_failures": 0,
+        "S_D_DBR_E_restore_field_failures": 0,
+        "audio_samples": 958412,
+        "audio_rms": 0.0723568,
+        "pass_costs": [
+          {
+            "call_pc": "bc83",
+            "calls": "99",
+            "total_mc": "4276500",
+            "max_mc": "143322"
+          },
+          {
+            "call_pc": "bc89",
+            "calls": "99",
+            "total_mc": "6564394",
+            "max_mc": "328624"
+          },
+          {
+            "call_pc": "bc8d",
+            "calls": "198",
+            "total_mc": "80808",
+            "max_mc": "436"
+          },
+          {
+            "call_pc": "2b3d5",
+            "calls": "140",
+            "total_mc": "267568",
+            "max_mc": "2200"
+          },
+          {
+            "call_pc": "2b417",
+            "calls": "140",
+            "total_mc": "120000",
+            "max_mc": "888"
+          },
+          {
+            "call_pc": "2b42f",
+            "calls": "140",
+            "total_mc": "107660",
+            "max_mc": "818"
+          }
+        ]
+      },
+      "matched_update_entry_snapshots": 553,
+      "all_nonstack_wram_equal": false,
+      "audio_state_difference_bytes": 286,
+      "wram_equal_excluding_stack_and_audio_transfer": true,
+      "update_increase_percent": 0.361664,
+      "baseline_guards": {
+        "speed_entry_bad": 0,
+        "speed_exit_bad": 0,
+        "collision_abi_bad": 0
+      },
+      "candidate_guards": {
+        "speed_entry_bad": 0,
+        "speed_exit_bad": 0,
+        "collision_abi_bad": 0
+      },
+      "matched_collision_calls": 98,
+      "register_differences_field_indexes": [
+        3,
+        11
+      ],
+      "register_order": "entry A,X,Y,S,D,P,DBR,E then exit same order"
+    }
+  ]
+}

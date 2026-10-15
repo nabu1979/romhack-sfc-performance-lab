@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-15",
+  "baseline_rom_sha256": "d3be649c1e26c62cab0f3091dfa80cb7107169646526df3c3bbfd55183b9e124",
+  "input_generator": "tools/make_inputs.py scene-recipe.json private",
+  "steps": [
+    {"name":"boot","frames":600,"input":"inputs-boot600.txt","cold_boot":true},
+    {"name":"plant-select","frames":780,"input":"inputs-stage2-select780.txt","starting_state":"boot.state","SFC_POKES":"86=6"},
+    {"name":"plant-power","frames":600,"input":"inputs-power600.txt","starting_state":"plant-select.state","SFC_POKES":"346=2,350=2"},
+    {"name":"plant-traverse1..9","frames_each":600,"input":"inputs-fire600.txt","starting_state":"previous output state","first_start":"plant-power.state","SFC_POKES":"346=2,350=2"},
+    {"name":"tentacle-window1","frames":600,"input":"inputs-fire600.txt","starting_state":"plant-traverse9.state","SFC_POKES":"346=2,350=2"},
+    {"name":"tentacle-window2","frames":600,"input":"inputs-fire600.txt","starting_state":"tentacle-window1.state","SFC_POKES":"346=2,350=2"},
+    {"name":"clone-w2-base","frames":600,"input":"inputs-fire600.txt","starting_state":"tentacle-window2.state","SFC_POKES":"346=2,350=2"}
+  ],
+  "measurement_anchors": ["tentacle-window1.state","tentacle-window2.state","clone-w2-base.state"],
+  "measurement": {"frames":600,"input":"inputs-fire600.txt","SFC_POKES":"346=2,350=2","SFC_UPDATE_STATES":"1"},
+  "death_control": {"anchor":"tentacle-window1.state","frames":600,"SFC_POKES":"346=0,350=0"},
+  "fire_control": {"preparation_stage_value":5,"anchor":"stage6-power.state","note":"Historical local filename retained; RAM index5 is fire, not plant."},
+  "caveat": "Prepared stage selection, power-up and invincibility conditions. Not a full unassisted playthrough. States contain original game data and remain private. Harness serialization occurs after measured frames and can synchronize the core slightly."
+}

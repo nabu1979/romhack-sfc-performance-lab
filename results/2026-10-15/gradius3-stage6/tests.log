@@ -1,0 +1,22 @@
+test_corrupted_patch_rejected (test_rom_tools.BpsTests.test_corrupted_patch_rejected) ... ok
+test_empty_roundtrip (test_rom_tools.BpsTests.test_empty_roundtrip) ... ok
+test_synthetic_roundtrip (test_rom_tools.BpsTests.test_synthetic_roundtrip) ... ok
+test_wrong_input_rejected (test_rom_tools.BpsTests.test_wrong_input_rejected) ... ok
+test_complete_graph_and_transform (test_rom_tools.RomTests.test_complete_graph_and_transform) ... ok
+test_determinism_header_and_unchanged_source (test_rom_tools.RomTests.test_determinism_header_and_unchanged_source) ... ok
+test_graph_rejects_corrupt_internal_call (test_rom_tools.RomTests.test_graph_rejects_corrupt_internal_call) ... ok
+test_graph_rejects_wrong_width (test_rom_tools.RomTests.test_graph_rejects_wrong_width) ... ok
+test_patch_roundtrip (test_rom_tools.RomTests.test_patch_roundtrip) ... ok
+test_unknown_source_rejected (test_rom_tools.RomTests.test_unknown_source_rejected) ... ok
+test_unreviewed_transform_rejected (test_rom_tools.RomTests.test_unreviewed_transform_rejected) ... ok
+test_bounds_and_checksum (test_stage6_collision.Stage6Collision.test_bounds_and_checksum) ... ok
+test_clone_identical_except_internal_call_banks (test_stage6_collision.Stage6Collision.test_clone_identical_except_internal_call_banks) ... ok
+test_only_expected_regions_changed (test_stage6_collision.Stage6Collision.test_only_expected_regions_changed) ... ok
+test_refuses_wrong_baseline (test_stage6_collision.Stage6Collision.test_refuses_wrong_baseline) ... ok
+test_reproducible (test_stage6_collision.Stage6Collision.test_reproducible) ... ok
+test_stage_guard_and_fallback (test_stage6_collision.Stage6Collision.test_stage_guard_and_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.407s
+
+OK

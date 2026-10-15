@@ -49,3 +49,7 @@ SPC IPL 64 bytes は正規の SNES firmware を私的に用意します。この
 自作 source は GPL-3.0-only。ゲームの著作権は権利者にあります。元 ROM、改造 ROM、raw memory、state、音声・映像、IPL、実行 binary は repo に含めません。元 ROM を自分で提供しなければ改造 ROM を再生成できません。
 
 場面入力は `scene-recipe.json` と `python3 tools/make_inputs.py scene-recipe.json private` で再作成できます。記録時の sparse file と全frame出力版のhashは別記し、mask列の一致を確認しています。`tools/summarize_evidence.py` はこの実行系列のprivateログが揃った作業directoryで、公開可能な集計とresource recordだけを再出力する補助です。
+
+## 2026-10-15: stage-six tentacle follow-up
+
+The bounded [stage-six collision experiment](../../docs/GRADIUS3_STAGE6_COLLISION_2026-10-15.md) adds a stage-scoped FastROM clone on top of v0.1. It does not replace the original v0.1 builder. See the report for measured2.8–6.1% update-count gains in three prepared600-frame tentacle windows, state/audio validation and remaining hardware/full-playthrough limits. Reproduction is in `tools/build_stage6_collision.py` and `stage6-scene-recipe.json`.

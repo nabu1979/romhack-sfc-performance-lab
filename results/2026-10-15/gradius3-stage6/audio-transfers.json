@@ -1,0 +1,183 @@
+{
+  "event_fields": [
+    "pc",
+    "game_update_entry_count",
+    "nmi_count",
+    "header_id",
+    "last_transfer_word",
+    "transfer_state",
+    "X"
+  ],
+  "ack_capture": "data at9A9F after successful CMP; controls at9A7A with1F26 still nonzero, excluding abort path",
+  "jobs": [
+    {
+      "test": "clone-audio",
+      "job": 0,
+      "request_pointer_equal": true,
+      "request_pointer": 35392,
+      "ack_word_count": 646,
+      "ack_stream_equal": true,
+      "payload_bytes": 641,
+      "payload_sha256": "f55b07ea103f7c7c3f1c4bd459efc7bf95d13784a56778487940e8bd782d6f3e",
+      "header_destination": 15360,
+      "baseline_start_update": 177,
+      "candidate_start_update": 177,
+      "baseline_start_nmi": 408,
+      "candidate_start_nmi": 384,
+      "baseline_completions": [
+        [
+          "9a41",
+          "238",
+          "529",
+          "129",
+          "48042",
+          "2",
+          "2"
+        ]
+      ],
+      "candidate_completions": [
+        [
+          "9a41",
+          "227",
+          "483",
+          "129",
+          "48042",
+          "2",
+          "2"
+        ]
+      ],
+      "apuram_payload_equal_to_ack_bytes": {
+        "base": true,
+        "new": true
+      }
+    },
+    {
+      "test": "clone-audio-death-full",
+      "job": 0,
+      "request_pointer_equal": true,
+      "request_pointer": 35427,
+      "ack_word_count": 502,
+      "ack_stream_equal": true,
+      "payload_bytes": 497,
+      "payload_sha256": "79670926982cbcf44e9d306203eeea51835c1ccb241225c79c76597a903dc817",
+      "header_destination": 12288,
+      "baseline_start_update": 164,
+      "candidate_start_update": 164,
+      "baseline_start_nmi": 183,
+      "candidate_start_nmi": 181,
+      "baseline_completions": [
+        [
+          "9a41",
+          "172",
+          "191",
+          "160",
+          "48042",
+          "2",
+          "0"
+        ]
+      ],
+      "candidate_completions": [
+        [
+          "9a41",
+          "171",
+          "188",
+          "160",
+          "48042",
+          "2",
+          "0"
+        ]
+      ],
+      "apuram_payload_equal_to_ack_bytes": {
+        "base": true,
+        "new": true
+      }
+    },
+    {
+      "test": "clone-audio-death-full",
+      "job": 1,
+      "request_pointer_equal": true,
+      "request_pointer": 35287,
+      "ack_word_count": 2214,
+      "ack_stream_equal": true,
+      "payload_bytes": 2209,
+      "payload_sha256": "a5cd85c0f3e325ec719dd0fa890b3feb023820e2777266371b412722dbebab37",
+      "header_destination": 12288,
+      "baseline_start_update": 201,
+      "candidate_start_update": 201,
+      "baseline_start_nmi": 228,
+      "candidate_start_nmi": 226,
+      "baseline_completions": [
+        [
+          "9a41",
+          "260",
+          "287",
+          "128",
+          "48042",
+          "2",
+          "0"
+        ]
+      ],
+      "candidate_completions": [
+        [
+          "9a41",
+          "260",
+          "285",
+          "128",
+          "48042",
+          "2",
+          "0"
+        ]
+      ],
+      "apuram_payload_equal_to_ack_bytes": {
+        "base": true,
+        "new": true
+      }
+    }
+  ],
+  "audio_observer_equivalence": [
+    {
+      "baseline": "clone-w3-base",
+      "audio_observer": "clone-audio-base",
+      "identical": {
+        "wram": true,
+        "iram": true,
+        "state": true,
+        "ppm": true,
+        "update-states": true
+      }
+    },
+    {
+      "baseline": "clone-w3-new",
+      "audio_observer": "clone-audio-new",
+      "identical": {
+        "wram": true,
+        "iram": true,
+        "state": true,
+        "ppm": true,
+        "update-states": true
+      }
+    },
+    {
+      "baseline": "clone-death-base",
+      "audio_observer": "clone-audio-death-full-base",
+      "identical": {
+        "wram": true,
+        "iram": true,
+        "state": true,
+        "ppm": true,
+        "update-states": true
+      }
+    },
+    {
+      "baseline": "clone-death-new",
+      "audio_observer": "clone-audio-death-full-new",
+      "identical": {
+        "wram": true,
+        "iram": true,
+        "state": true,
+        "ppm": true,
+        "update-states": true
+      }
+    }
+  ]
+}

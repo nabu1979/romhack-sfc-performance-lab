@@ -1,0 +1,212 @@
+[
+  {
+    "run": "clone-aba-base",
+    "wall_seconds": 38.498530871000185,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150196,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-ab-candidate",
+    "wall_seconds": 38.34534669899949,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150192,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-w2-base",
+    "wall_seconds": 41.10291635400063,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150152,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-w2-new",
+    "wall_seconds": 39.798899194000114,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150136,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-w3-base",
+    "wall_seconds": 41.667646887000956,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150148,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-w3-new",
+    "wall_seconds": 41.48694843500016,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150212,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-normal-base",
+    "wall_seconds": 37.70786062499974,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150196,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-normal-new",
+    "wall_seconds": 37.99856622899824,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150112,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-death-base",
+    "wall_seconds": 36.189712510999016,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150132,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-death-new",
+    "wall_seconds": 35.277670378998664,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150240,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-coldboot",
+    "wall_seconds": 35.74848992900297,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149852,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-audio-base",
+    "wall_seconds": 40.00122932999875,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150212,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-audio-new",
+    "wall_seconds": 39.55225717099893,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150212,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-audio-death-full-base",
+    "wall_seconds": 37.156398567,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150208,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  },
+  {
+    "run": "clone-audio-death-full-new",
+    "wall_seconds": 36.34008284799711,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 150148,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  }
+]

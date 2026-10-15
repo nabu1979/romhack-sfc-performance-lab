@@ -1,0 +1,22 @@
+{
+  "frames": 600,
+  "hdma_active_instructions_during_oam": 0,
+  "dma0_restore_byte_failures": 0,
+  "S_D_DBR_E_restore_field_failures": 0,
+  "nmis": 268,
+  "busy_checks": 268,
+  "busy_rejects": 8,
+  "busy_flag1_rejections": 6,
+  "intentional_sync_rejections": 2,
+  "other_flag_rejections": 0,
+  "updates": 260,
+  "oam_calls": 260,
+  "oam_completed": 260,
+  "oam_total_mc": 20564908,
+  "oam_max_mc": 88418,
+  "sa1_oam_instructions": 611888,
+  "audio_samples": 958222,
+  "audio_rms": 0.0198603,
+  "cpu_pc": 33222,
+  "sa1_pc": 1827
+}
