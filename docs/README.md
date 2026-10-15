@@ -49,6 +49,9 @@
 - [作業に必要だった本人の関与](USER_INVOLVEMENT_2026-10-08.md)
 - [広いゲーム処理範囲と、更新全体の条件付き予算](WIDE_GROUP_EVIDENCE_2026-10-09.md)
 
+## 追加の個別改修
+- [Gradius III 第6面の当たり判定FastROM試用版（2026-10-15）](GRADIUS3_STAGE6_COLLISION_2026-10-15.md) — 限定した触手場面の測定、再現手順、音声転送照合と未検証範囲。6タイトル基礎研究の完了とは別の追加依頼。
+
 ## ツール研究と履歴
 - [REA/Ghidra等の静的調査](research/RETRO_REVERSE_TOOLS_2026-10-10.md)。後続実測は[実験索引](../experiments/README.md)
 - [旧入口の原文・hash](history/README.md)
