@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Owner-source-only cold-boot SA-1 trial builder. See the dated report for scope."""
+"""Owner-source-only normal-order SA-1 builder. See the dated report for validation scope."""
 import argparse,json,hashlib,struct
 from pathlib import Path
 from build_rom import build as oam,Code
@@ -38,9 +38,9 @@ def build(source,inventory,expanded,low_long_sites,plant_start=False):
  s=Code().emit(0x08,0x48,0xe2,0x20)
  for a,v in [(0x2220,0x81),(0x2221,0x82),(0x2203,0),(0x2204,4),(0x2200,0),(0x4200,0x81)]:s.imm(0xa9,v).addr(0x8f,a,3)
  s.emit(0xc2,0x20,0x68,0x28).addr(0x5c,0x0081c2,3);put(0x118600,s.finish())
- # Preserve SCPU execution for non-game menus and unvalidated stage dispatch.
- # Mailbox command0 runs OAM only; command1 runs stage6 dispatch then OAM.
- w=Code().emit(0x08,0xc2,0x30,0x48).addr(0xaf,0x400032,3).imm(0xc9,4,2).branch(0xd0,'cpu').addr(0xaf,0x400070,3).imm(0xc9,6,2).branch(0xd0,'cpu').addr(0xaf,0x400086,3).imm(0xc9,6,2).branch(0xd0,'cpu')
+ # Keep menus, loading and lifecycle transitions on SCPU; run live gameplay on SA-1 in every original stage.
+ # Mailbox command0 runs OAM only; command1 runs gameplay dispatch then OAM, including attract gameplay.
+ w=Code().emit(0x08,0xc2,0x30,0x48).addr(0xaf,0x400032,3).imm(0xc9,4,2).branch(0xf0,'game').imm(0xc9,2,2).branch(0xd0,'cpu').addr(0xaf,0x400034,3).imm(0xc9,1,2).branch(0xd0,'cpu').label('game').addr(0xaf,0x400070,3).imm(0xc9,6,2).branch(0xd0,'cpu')
  w.emit(0x68,0x28,0x08,0xe2,0x20,0x48).imm(0xa9,1).addr(0x8f,0x00320b,3).emit(0x68,0x28).addr(0x5c,0x003300,3)
  w.label('cpu').emit(0x68,0x28).addr(0x22,0x00878e,3).emit(0x08,0xe2,0x20,0x48).imm(0xa9,0).addr(0x8f,0x00320b,3).emit(0x68,0x28).addr(0x5c,0x003300,3)
  put(0x118800,w.finish(),0x100000);put(0x829e,[0x22,0,0x88,0x11],0x100000)
@@ -99,7 +99,7 @@ def build(source,inventory,expanded,low_long_sites,plant_start=False):
  install_mixed(source,rom,put,off)
  for base in [0,0x100000]:rom[base+0x7fd7]=12
  rom[0x7fdc:0x7fe0]=bytes([255,255,0,0]);check=sum(rom)&65535;rom[0x7fdc:0x7fe0]=struct.pack('<HH',check^65535,check)
- return bytes(rom),{'sha256':hashlib.sha256(rom).hexdigest(),'startup_bytes':len(c.b),'worker_bytes':len(s.b),'plant_start':plant_start,'scope':'cold-boot trial; full dispatch only stage 6 substate 6; not whole-game certification'}
+ return bytes(rom),{'sha256':hashlib.sha256(rom).hexdigest(),'startup_bytes':len(c.b),'worker_bytes':len(s.b),'plant_start':plant_start,'scope':'normal stage order; full dispatch every stage in main state 4/substate 6 and attract state 2/phase 1/substate 6; finite validation, not whole-game certification'}
 
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--plant-start',action='store_true');a=p.parse_args()

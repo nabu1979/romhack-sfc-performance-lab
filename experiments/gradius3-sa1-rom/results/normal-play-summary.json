@@ -1,0 +1,1065 @@
+{
+  "schema": 1,
+  "rom_sha256": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+  "scope": "Normal stage order, all-stage gameplay admission, first idle attract demo; finite tests, not whole-game or hardware certification",
+  "normal_play": [
+    {
+      "name": "v12-normal-boot600",
+      "frames": 600,
+      "metrics": {
+        "ops": 6922036,
+        "saops": 28049693,
+        "accepted": 240,
+        "completed": 240,
+        "dispatch": 0,
+        "oam": 240,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 1,
+        "migration_bad": 0,
+        "publications": 240,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958222,
+        "audio_hash_fnv64": 11950599251503293447,
+        "audio_energy": 48.6234
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "1",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "1",
+        "accepted": "240",
+        "completed": "240",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 35.57498487799967,
+      "max_rss_kib": 174900,
+      "framebuffer_sha256": "ea6d4afebd27545a2d4feabfcad1135ba2181fe5042188cd7ecedc8b26f0da9f",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "coldboot-inputs-boot600.txt": "3b7616f312b3708290a823d5844264f6bf3b0c5ed781bad25f22355fe702849d"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-normal-play780",
+      "frames": 780,
+      "metrics": {
+        "ops": 9236149,
+        "saops": 36768937,
+        "accepted": 679,
+        "completed": 679,
+        "dispatch": 16,
+        "oam": 680,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 679,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 1245924,
+        "audio_hash_fnv64": 11482791882152499722,
+        "audio_energy": 10477.3
+      },
+      "last_scene": {
+        "frame": "779",
+        "state": "4",
+        "substate": "6",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "16",
+        "main_substate": "0",
+        "accepted": "679",
+        "completed": "679",
+        "sa1_dispatch": "16"
+      },
+      "wall_seconds": 48.272558785998626,
+      "max_rss_kib": 164772,
+      "framebuffer_sha256": "9f4d4a6eeca1f9b51d84427d858478042b8dcd845d6b37216d9bef03890ab05e",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "coldboot-inputs-stage2-select780.txt": "ec5f85eb5b1359cf7594c039913d2e2260faaaa5a677dc641b8dc6e884d079c2",
+          "v12-normal-boot600.state": "9774b1254ddbc2060a28366ce8027574173d2dd934e5660808a03dff2936fe9d"
+        },
+        "frames": 780,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-normal-pause240",
+      "frames": 240,
+      "metrics": {
+        "ops": 2736069,
+        "saops": 11316763,
+        "accepted": 240,
+        "completed": 240,
+        "dispatch": 240,
+        "oam": 240,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 240,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 383530,
+        "audio_hash_fnv64": 11556513540828562320,
+        "audio_energy": 2423.38
+      },
+      "last_scene": {
+        "frame": "239",
+        "state": "4",
+        "substate": "6",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "136",
+        "main_substate": "0",
+        "accepted": "240",
+        "completed": "240",
+        "sa1_dispatch": "240"
+      },
+      "wall_seconds": 14.514089978998527,
+      "max_rss_kib": 157784,
+      "framebuffer_sha256": "c0aa0f2c2512f23b6049569b8467a2564e71fabf3d3d1d8055c056597290bce7",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "normal-pause240.txt": "32d47be328412727cbe471b8a26e94b8acf6ddb0aeb62f18270c432e09839413",
+          "v12-normal-play780.state": "ec56b67dcbb6de0e9aa2494f986ff958fce919c2afb7c88224e866b5930e3018"
+        },
+        "frames": 240,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-normal-rush600",
+      "frames": 600,
+      "metrics": {
+        "ops": 6931574,
+        "saops": 28104347,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 563,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958854,
+        "audio_hash_fnv64": 15040637963585257798,
+        "audio_energy": 10819.6
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "4",
+        "substate": "7",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "37",
+        "main_substate": "0",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "563"
+      },
+      "wall_seconds": 37.34511163500065,
+      "max_rss_kib": 157780,
+      "framebuffer_sha256": "209b24c103fa8b8a808a5f2c94971a6537cd11418ac9a85be6c9ed5be7a73a67",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "coldboot-inputs-rush600.txt": "96ad6cf523f952ce38482f8a953a13fcd12a439af38821e3d1cd276a79239db4",
+          "v12-normal-pause240.state": "cb40dd6aab153c9ba2ae3ede98edebeb89d707d2c6fe5b0738f34ba15eb3674c"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-normal-respawn600",
+      "frames": 600,
+      "metrics": {
+        "ops": 6877080,
+        "saops": 28503449,
+        "accepted": 573,
+        "completed": 573,
+        "dispatch": 253,
+        "oam": 573,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 573,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 957946,
+        "audio_hash_fnv64": 10126209543418418207,
+        "audio_energy": 3607.28
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "4",
+        "substate": "6",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "253",
+        "main_substate": "0",
+        "accepted": "573",
+        "completed": "573",
+        "sa1_dispatch": "253"
+      },
+      "wall_seconds": 36.03734086000077,
+      "max_rss_kib": 162884,
+      "framebuffer_sha256": "84a22a1a215e025a1789f92e8329f389d626ec26c25dc0d534979a73c8492353",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-normal-rush600.state": "65a89b93919902ff1131d970ac2a57be1cccb66b0cccc5f8aa6ff443045e64b5"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    }
+  ],
+  "final_rom_idle_coldboot": [
+    {
+      "name": "v12-idle-600",
+      "frames": 600,
+      "metrics": {
+        "ops": 6852558,
+        "saops": 28026875,
+        "accepted": 281,
+        "completed": 281,
+        "dispatch": 0,
+        "oam": 281,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 1,
+        "migration_bad": 0,
+        "publications": 281,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958616,
+        "audio_hash_fnv64": 8659528855794609846,
+        "audio_energy": 1117.97
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "0",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "1",
+        "accepted": "281",
+        "completed": "281",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 35.239289206998365,
+      "max_rss_kib": 173860,
+      "framebuffer_sha256": "8624fb124fa01ddab14825c8473e0480d3e00f232209526e86c83dce14fb92c6",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-idle-1200",
+      "frames": 600,
+      "metrics": {
+        "ops": 6875036,
+        "saops": 28444048,
+        "accepted": 534,
+        "completed": 534,
+        "dispatch": 0,
+        "oam": 534,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 534,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958116,
+        "audio_hash_fnv64": 3465642176352029860,
+        "audio_energy": 555.84
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "1",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "0",
+        "accepted": "534",
+        "completed": "534",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 39.429534042999876,
+      "max_rss_kib": 159696,
+      "framebuffer_sha256": "fa60ae90cd98f7dd8575aec8c2d864a2c40b1bfea3655800398a961b57ea5c79",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-idle-600.state": "1a84d814687773f030d114499fea18aebd5c37338b53049c736b2816946dbe33"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-idle-1800",
+      "frames": 600,
+      "metrics": {
+        "ops": 6852127,
+        "saops": 28056139,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 0,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958482,
+        "audio_hash_fnv64": 13350503759125691503,
+        "audio_energy": 5573.23
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "1",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "0",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 43.073653793999256,
+      "max_rss_kib": 157832,
+      "framebuffer_sha256": "4e458e636893371e6290008b4a06b08b9ee65f856da17ae38e3e1b1502729ef7",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-idle-1200.state": "056793016c9efb3a61441f77ea3bcfd2cd3fc272a42632efe21ad97106824810"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-idle-2400",
+      "frames": 600,
+      "metrics": {
+        "ops": 6801992,
+        "saops": 28250847,
+        "accepted": 594,
+        "completed": 594,
+        "dispatch": 0,
+        "oam": 594,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 594,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958572,
+        "audio_hash_fnv64": 16947044844584382443,
+        "audio_energy": 10568.8
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "1",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "0",
+        "accepted": "594",
+        "completed": "594",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 40.61059152400048,
+      "max_rss_kib": 157648,
+      "framebuffer_sha256": "985de680edccc9b2af9b4b28c1614a42227eb35075cfd61243c77feff4a7f7a6",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-idle-1800.state": "fa6066c7f9ca3e283329019901037539c484236ce64edb56bc9c374d3e2846dc"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-idle-3000",
+      "frames": 600,
+      "metrics": {
+        "ops": 6780207,
+        "saops": 28381590,
+        "accepted": 594,
+        "completed": 594,
+        "dispatch": 0,
+        "oam": 594,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 594,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958234,
+        "audio_hash_fnv64": 4109250610902207792,
+        "audio_energy": 31518.6
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "0",
+        "accepted": "594",
+        "completed": "594",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 39.503989111999545,
+      "max_rss_kib": 157852,
+      "framebuffer_sha256": "058956145bd9fc314f13b55c446bc5fe1e2a5968bc4446eb89019f1bcd069e4f",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-idle-2400.state": "98024aee9fd8a1e304ba7298a0c22df2d29b41ff0f4f17b633d8ca0271cff174"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-idle-3600",
+      "frames": 600,
+      "metrics": {
+        "ops": 6800898,
+        "saops": 28674967,
+        "accepted": 556,
+        "completed": 556,
+        "dispatch": 0,
+        "oam": 556,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 556,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958294,
+        "audio_hash_fnv64": 2842364998322708094,
+        "audio_energy": 5665.24
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "5",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "57",
+        "main_substate": "1",
+        "accepted": "556",
+        "completed": "556",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 36.14625837099993,
+      "max_rss_kib": 161744,
+      "framebuffer_sha256": "ad7ce280645a904ef8d019087a0e82e0b1200e22f731afb72ed8a3e8c3f9aad2",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-idle-3000.state": "1032d0cf914b9b7faaa8756d6ecd409ef6622ecf7a306377f0da78e57984c09f"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-idle-4200",
+      "frames": 600,
+      "metrics": {
+        "ops": 6920163,
+        "saops": 28173370,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 465,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958710,
+        "audio_hash_fnv64": 4180920340594236687,
+        "audio_energy": 7241.53
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "465",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "465"
+      },
+      "wall_seconds": 38.90915925799891,
+      "max_rss_kib": 158996,
+      "framebuffer_sha256": "af32011b4d9b97406ce3462edce81232e02932779e34115ede5093c9d76a1a60",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-idle-3600.state": "5d35ec99eca0460083ec0cff0ed120136d2becf9c13a477e4d6266834312c8f8"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-idle-4800",
+      "frames": 600,
+      "metrics": {
+        "ops": 7038002,
+        "saops": 27791999,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958290,
+        "audio_hash_fnv64": 16700524298924740087,
+        "audio_energy": 12134.1
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "1065",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "600"
+      },
+      "wall_seconds": 38.85381969300033,
+      "max_rss_kib": 158096,
+      "framebuffer_sha256": "926301be6d97a18f254af77efac397d19ed6de8431d7e60bf96264e1d2bd2c0f",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-idle-4200.state": "e0349fffb3e47e8d29963e43675189dcb542fbb124705a5f37c03c229c0c1305"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-idle-5400",
+      "frames": 600,
+      "metrics": {
+        "ops": 7483929,
+        "saops": 27577651,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958272,
+        "audio_hash_fnv64": 2625343270572447808,
+        "audio_energy": 11973.8
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "1665",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "600"
+      },
+      "wall_seconds": 40.51655278100043,
+      "max_rss_kib": 160016,
+      "framebuffer_sha256": "fad1b84ceba2659e5a4137b95530ea41cf4382916b87c027f31b8cded7a74ff9",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12.sfc": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-idle-4800.state": "72a6ff328bc6ab486378f2c45647e23ce1ee264aece19803abb6676e568c12e6"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    }
+  ],
+  "matched_demo_comparisons": [
+    {
+      "accelerated": "v12-idle-4800",
+      "same_layout_scpu_control": "v12-control-4800",
+      "accelerated_completed": 600,
+      "control_completed": 600,
+      "gain_percent": 0.0,
+      "common_updates_compared": 600,
+      "mismatches": [],
+      "compared_fields": [
+        "main",
+        "phase",
+        "substate",
+        "stage",
+        "world_timer",
+        "object_hash"
+      ],
+      "object_hash_scope": "FNV64 RAM offsets 0200..17ff at CPU update completion; not whole-state equivalence"
+    },
+    {
+      "accelerated": "v12-idle-5400",
+      "same_layout_scpu_control": "v12-control-5400",
+      "accelerated_completed": 600,
+      "control_completed": 598,
+      "gain_percent": 0.33444816053511683,
+      "common_updates_compared": 598,
+      "mismatches": [],
+      "compared_fields": [
+        "main",
+        "phase",
+        "substate",
+        "stage",
+        "world_timer",
+        "object_hash"
+      ],
+      "object_hash_scope": "FNV64 RAM offsets 0200..17ff at CPU update completion; not whole-state equivalence"
+    }
+  ],
+  "same_layout_controls": [
+    {
+      "name": "v12-control-4800",
+      "frames": 600,
+      "metrics": {
+        "ops": 6993735,
+        "saops": 28499390,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 0,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958290,
+        "audio_hash_fnv64": 2229257984555114319,
+        "audio_energy": 12205.2
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "1065",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 37.84169743699931,
+      "max_rss_kib": 158484,
+      "framebuffer_sha256": "926301be6d97a18f254af77efac397d19ed6de8431d7e60bf96264e1d2bd2c0f",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12-scpu-control.sfc": "b3646bdca604ea0ec09f574d85fd0b2c2b2d79c35ce23920fac532d2409092d8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-idle-4200.state": "e0349fffb3e47e8d29963e43675189dcb542fbb124705a5f37c03c229c0c1305"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "v12-control-5400",
+      "frames": 600,
+      "metrics": {
+        "ops": 7296337,
+        "saops": 28458208,
+        "accepted": 598,
+        "completed": 598,
+        "dispatch": 0,
+        "oam": 598,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 598,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958634,
+        "audio_hash_fnv64": 6220661395003888438,
+        "audio_energy": 11909.1
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "1663",
+        "main_substate": "1",
+        "accepted": "598",
+        "completed": "598",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 40.14485063899883,
+      "max_rss_kib": 160364,
+      "framebuffer_sha256": "ae6d45df4335ed26ad664a287e3d74e98dbfcb3a721848e93c30202faed170e0",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "candidate12-scpu-control.sfc": "b3646bdca604ea0ec09f574d85fd0b2c2b2d79c35ce23920fac532d2409092d8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "v12-idle-4800.state": "72a6ff328bc6ab486378f2c45647e23ce1ee264aece19803abb6676e568c12e6"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    }
+  ],
+  "original_idle_baseline": [
+    {
+      "name": "original-demo-4200",
+      "frames": 600,
+      "metrics": {
+        "ops": 6794034,
+        "saops": 0,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 0,
+        "oam": 0,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 0,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958664,
+        "audio_hash_fnv64": 14588404062557486198,
+        "audio_energy": 6924.35
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "453"
+      },
+      "wall_seconds": 22.136774716000218,
+      "max_rss_kib": 151680,
+      "framebuffer_sha256": "05c35e559cfea94b8c57e5d636ac884bd5ca40d4236709eec3daf67a2d021eed",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "b0de204402ab04117bd8695fd42d5bb715e6128826a629608cd18e474faaff02",
+          "gradius3-jp.sfc": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+          "original.bml": "8f26bfc894e872f8c2cc1e9e05ffc2aa9bd8400c4e41164fed57484f4ca90004",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original-demo-3600.state": "f41179a5642c7228d48de3a751b798c0d297a50a5c13d46c29bd014386110d59"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "original-demo-4800",
+      "frames": 600,
+      "metrics": {
+        "ops": 6870281,
+        "saops": 0,
+        "accepted": 590,
+        "completed": 590,
+        "dispatch": 0,
+        "oam": 0,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 0,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958180,
+        "audio_hash_fnv64": 13642031474780474146,
+        "audio_energy": 12171.6
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "1043",
+        "main_substate": "1",
+        "accepted": "590",
+        "completed": "590",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 23.799600244999965,
+      "max_rss_kib": 151060,
+      "framebuffer_sha256": "81222f184028136860a083a46e4f1d2ce4ca570cff4124617f28a2bee9868114",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "gradius3-jp.sfc": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+          "original.bml": "8f26bfc894e872f8c2cc1e9e05ffc2aa9bd8400c4e41164fed57484f4ca90004",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original-demo-4200.state": "3037ff8a851d9a491d018c946cf7130bbbe863c6559ee157968cde7e50bbb837"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "original-demo-5400",
+      "frames": 600,
+      "metrics": {
+        "ops": 7068680,
+        "saops": 0,
+        "accepted": 560,
+        "completed": 560,
+        "dispatch": 0,
+        "oam": 0,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 0,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958772,
+        "audio_hash_fnv64": 12997516598957693178,
+        "audio_energy": 11565.5
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "1603",
+        "main_substate": "1",
+        "accepted": "560",
+        "completed": "560",
+        "sa1_dispatch": "0"
+      },
+      "wall_seconds": 25.85801774399988,
+      "max_rss_kib": 152976,
+      "framebuffer_sha256": "7eefa0d05326ab5ef4c9c58a95aef70a5a62789c20d4a7abe7f83e6c60cabb2b",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "8f48eae285ad12d07fa2a606a7bd6d91237196dedb2194b6120330ad6879db06",
+          "gradius3-jp.sfc": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+          "original.bml": "8f26bfc894e872f8c2cc1e9e05ffc2aa9bd8400c4e41164fed57484f4ca90004",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original-demo-4800.state": "4146eaab43c7fe6d4e90b9a21a6f92e2f071a359a37f54015052c8cb9082801b"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    }
+  ],
+  "original_comparison_limit": "Independent cold boots; original and candidate differ in world position at equal video-frame windows. Use same-layout matched-state controls for causal dispatch comparison.",
+  "previous_build": {
+    "sha256": "6970833fe2409e442d6431155ef0bca165a6dcea2e04c721c25d2215467eeda7",
+    "idle_frames_observed": 1200,
+    "result": "Remained in logo state0; observed unrelocated logo RAM accesses. No first-demo throughput figure is claimed. Previous dispatch gate excludes main2 attract playback."
+  },
+  "observer_on_off": {
+    ".state": {
+      "equal": true,
+      "sha256": "9774b1254ddbc2060a28366ce8027574173d2dd934e5660808a03dff2936fe9d"
+    },
+    ".bwram": {
+      "equal": true,
+      "sha256": "e149f64b892fc55ef3e8c26409d1681f868bc0df156db6f899b5de5e3b9680d3"
+    },
+    ".iram": {
+      "equal": true,
+      "sha256": "d0a605f76c26f82d5e7e30127bc326f32d9bc9a91f6417144ec8788599f03441"
+    },
+    ".ppm": {
+      "equal": true,
+      "sha256": "ea6d4afebd27545a2d4feabfcad1135ba2181fe5042188cd7ecedc8b26f0da9f"
+    },
+    "v12-normal-boot600": {
+      "audio_samples": "958222",
+      "audio_hash_fnv64": "11950599251503293447",
+      "audio_energy": "48.6234"
+    },
+    "v12-normal-boot600-off": {
+      "audio_samples": "958222",
+      "audio_hash_fnv64": "11950599251503293447",
+      "audio_energy": "48.6234"
+    }
+  },
+  "tests": {
+    "passed": 52,
+    "skipped": 0
+  },
+  "patch_roundtrip": {
+    "source_read_bytes": 524257,
+    "target_literal_bytes": 6087,
+    "source_copy_bytes": 1046380,
+    "target_copy_bytes": 2617580,
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "target_sha256": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+    "patch_sha256": "e61c4d5f41b5496f20c74646f4c843aa72becc4ee87337bef47fbca584993938",
+    "patch_bytes": 13035,
+    "roundtrip_equal": true
+  },
+  "deterministic_rebuild_equal": true,
+  "audio_limit": "Output energy and samples recorded. Accelerated/control waveforms and event timing can differ; no general audio timing equivalence claim."
+}
