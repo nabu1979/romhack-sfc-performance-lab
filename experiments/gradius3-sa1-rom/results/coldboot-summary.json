@@ -1,0 +1,1084 @@
+{
+  "schema": 1,
+  "scope": "Finite cold-boot playable trial; not whole-game compatibility or hardware certification",
+  "builds": {
+    "normal": {
+      "sha256": "6970833fe2409e442d6431155ef0bca165a6dcea2e04c721c25d2215467eeda7",
+      "startup_bytes": 399,
+      "worker_bytes": 110,
+      "plant_start": false,
+      "scope": "cold-boot trial; full dispatch only stage 6 substate 6; not whole-game certification"
+    },
+    "plant": {
+      "sha256": "03978517b3be7c54865a733a65237be67fdb9fd3c2854726f050304f3f9b9c80",
+      "startup_bytes": 399,
+      "worker_bytes": 110,
+      "plant_start": true,
+      "scope": "cold-boot trial; full dispatch only stage 6 substate 6; not whole-game certification"
+    }
+  },
+  "runs": {
+    "verified-boot-on": {
+      "metrics": {
+        "ops": 6921871,
+        "saops": 28049693,
+        "accepted": 240,
+        "completed": 240,
+        "dispatch": 0,
+        "oam": 240,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 1,
+        "migration_bad": 0,
+        "publications": 240,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958222,
+        "audio_hash_fnv64": 11950599251503293447,
+        "audio_energy": 48.6234
+      },
+      "input_sha256": {
+        "python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "run_bounded.py": "d047aa3ea93bd3f36cf80980392c3e04e4495d1a8c2eb04ef0b74c3453ffd0e0",
+        "probe": "68e50d247f773add7a13b50ae724cc89271da552045aac5cb6f7c200cd24e5d0",
+        "coldboot.sfc": "03978517b3be7c54865a733a65237be67fdb9fd3c2854726f050304f3f9b9c80",
+        "sa1.bml": "927fc1f4d73d3e3727735fcc923d21018566273a28bd234e2179befddb8dbae9",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-boot600.txt": "4fa6378767224367215b8140bf90eba9529d4e7c3c88b0742c23afe845950b39"
+      },
+      "resources": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 34.47831711098843,
+        "max_rss_kib": 174812,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "access_review": {
+        "audit": "verified-boot-on.audit.tsv",
+        "contexts": 4611,
+        "original_startup_contexts_exempted": 2201,
+        "unexpected_wram_accesses": [],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack/moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      "transitions": [
+        {
+          "frame": "0",
+          "state": "255",
+          "substate": "255",
+          "stage": "255",
+          "busy": "255",
+          "hdma": "0",
+          "pause": "255",
+          "world_timer": "65535"
+        },
+        {
+          "frame": "281",
+          "state": "0",
+          "substate": "0",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "500",
+          "state": "1",
+          "substate": "0",
+          "stage": "0",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        }
+      ],
+      "evidence_sha256": {
+        "verified-boot-on.state": "f30f7a5d04e917a7e13fab6b497ba1e5453b6aec7b1e4d70f6bd66cf5ec8f39e",
+        "verified-boot-on.bwram": "e149f64b892fc55ef3e8c26409d1681f868bc0df156db6f899b5de5e3b9680d3",
+        "verified-boot-on.iram": "d0a605f76c26f82d5e7e30127bc326f32d9bc9a91f6417144ec8788599f03441",
+        "verified-boot-on.ppm": "ea6d4afebd27545a2d4feabfcad1135ba2181fe5042188cd7ecedc8b26f0da9f",
+        "verified-boot-on.audit.tsv": "f43299e21646159d0ca48090ca6549de663a6004ccafc7580b944e49e5ae68dd",
+        "verified-boot-on.publication.csv": "cf9cb0a0c6f16fc34cfe23338a4d926a540dcee2660486670c8db683d31c0d46",
+        "verified-boot-on.scenes.csv": "ab5b3e9d127913d01ca7321654d88534a8fa8d1eed9a03f044bb2a850cc2bd8f"
+      }
+    },
+    "verified-boot-off": {
+      "metrics": {
+        "ops": 0,
+        "saops": 0,
+        "accepted": 0,
+        "completed": 0,
+        "dispatch": 0,
+        "oam": 0,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 0,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958222,
+        "audio_hash_fnv64": 11950599251503293447,
+        "audio_energy": 48.6234
+      },
+      "input_sha256": {
+        "python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "run_bounded.py": "d047aa3ea93bd3f36cf80980392c3e04e4495d1a8c2eb04ef0b74c3453ffd0e0",
+        "probe": "68e50d247f773add7a13b50ae724cc89271da552045aac5cb6f7c200cd24e5d0",
+        "coldboot.sfc": "03978517b3be7c54865a733a65237be67fdb9fd3c2854726f050304f3f9b9c80",
+        "sa1.bml": "927fc1f4d73d3e3727735fcc923d21018566273a28bd234e2179befddb8dbae9",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-boot600.txt": "4fa6378767224367215b8140bf90eba9529d4e7c3c88b0742c23afe845950b39"
+      },
+      "resources": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 32.923229977008305,
+        "max_rss_kib": 157820,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "access_review": {
+        "contexts": 0,
+        "unexpected_wram_accesses": [],
+        "scope": "Observers intentionally disabled"
+      },
+      "transitions": [
+        {
+          "frame": "0",
+          "state": "255",
+          "substate": "255",
+          "stage": "255",
+          "busy": "255",
+          "hdma": "0",
+          "pause": "255",
+          "world_timer": "65535"
+        },
+        {
+          "frame": "281",
+          "state": "0",
+          "substate": "0",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "500",
+          "state": "1",
+          "substate": "0",
+          "stage": "0",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        }
+      ],
+      "evidence_sha256": {
+        "verified-boot-off.state": "f30f7a5d04e917a7e13fab6b497ba1e5453b6aec7b1e4d70f6bd66cf5ec8f39e",
+        "verified-boot-off.bwram": "e149f64b892fc55ef3e8c26409d1681f868bc0df156db6f899b5de5e3b9680d3",
+        "verified-boot-off.iram": "d0a605f76c26f82d5e7e30127bc326f32d9bc9a91f6417144ec8788599f03441",
+        "verified-boot-off.ppm": "ea6d4afebd27545a2d4feabfcad1135ba2181fe5042188cd7ecedc8b26f0da9f",
+        "verified-boot-off.audit.tsv": "d5883b4fe8cea9f3e55a18a380b0ab5ba7efee27a45f07343f8107012fd8a36c",
+        "verified-boot-off.publication.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified-boot-off.scenes.csv": "ab5b3e9d127913d01ca7321654d88534a8fa8d1eed9a03f044bb2a850cc2bd8f"
+      }
+    },
+    "verified-select": {
+      "metrics": {
+        "ops": 9220686,
+        "saops": 36771448,
+        "accepted": 679,
+        "completed": 679,
+        "dispatch": 16,
+        "oam": 679,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 679,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 1245924,
+        "audio_hash_fnv64": 1399029833704956352,
+        "audio_energy": 10469.6
+      },
+      "input_sha256": {
+        "python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "run_bounded.py": "d047aa3ea93bd3f36cf80980392c3e04e4495d1a8c2eb04ef0b74c3453ffd0e0",
+        "probe": "68e50d247f773add7a13b50ae724cc89271da552045aac5cb6f7c200cd24e5d0",
+        "coldboot.sfc": "03978517b3be7c54865a733a65237be67fdb9fd3c2854726f050304f3f9b9c80",
+        "sa1.bml": "927fc1f4d73d3e3727735fcc923d21018566273a28bd234e2179befddb8dbae9",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-stage2-select780.txt": "375f65254cfb0432fe39863054f2743a49a74d465d83d3ddfc50eb1a5963f7ab",
+        "verified-boot-on.state": "f30f7a5d04e917a7e13fab6b497ba1e5453b6aec7b1e4d70f6bd66cf5ec8f39e"
+      },
+      "resources": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 48.82371671400324,
+        "max_rss_kib": 164556,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "access_review": {
+        "audit": "verified-select.audit.tsv",
+        "contexts": 7610,
+        "original_startup_contexts_exempted": 0,
+        "unexpected_wram_accesses": [],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack/moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      "transitions": [
+        {
+          "frame": "0",
+          "state": "1",
+          "substate": "0",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "10",
+          "state": "3",
+          "substate": "0",
+          "stage": "0",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "93",
+          "state": "4",
+          "substate": "0",
+          "stage": "0",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "99",
+          "state": "4",
+          "substate": "0",
+          "stage": "6",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "1"
+        },
+        {
+          "frame": "111",
+          "state": "4",
+          "substate": "1",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "113",
+          "state": "4",
+          "substate": "2",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "543",
+          "state": "4",
+          "substate": "3",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "544",
+          "state": "4",
+          "substate": "3",
+          "stage": "0",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "1"
+        },
+        {
+          "frame": "548",
+          "state": "4",
+          "substate": "3",
+          "stage": "6",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "1"
+        },
+        {
+          "frame": "570",
+          "state": "4",
+          "substate": "4",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "571",
+          "state": "4",
+          "substate": "5",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "763",
+          "state": "4",
+          "substate": "6",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        }
+      ],
+      "evidence_sha256": {
+        "verified-select.state": "2b90428aab9d824e336d8b791bb017c8937ba04eded7ae84c37ecccc7cd8c7ba",
+        "verified-select.bwram": "3fbeea093248cca782e041d4a32ff529031e71d1f94ed81fe49197efd317e18f",
+        "verified-select.iram": "16c8c69dc6af24b8a01c2c5290c647d2c34c9139415df4b05bc757dd9b122436",
+        "verified-select.ppm": "9f4d4a6eeca1f9b51d84427d858478042b8dcd845d6b37216d9bef03890ab05e",
+        "verified-select.audit.tsv": "7a558c45d31ccb65decf5a18995f4a16f3daa09443dc8b190bbc5a5084df6eee",
+        "verified-select.publication.csv": "05831dce987b9ba8821f24e47af836ab061bd0a6bf0a4b27b028e3de9964826c",
+        "verified-select.scenes.csv": "fa94e311dffe1b9b38e3cde04fa267cf3538138399668ed7363388146312538c"
+      }
+    },
+    "verified-rush": {
+      "metrics": {
+        "ops": 6906094,
+        "saops": 28156247,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 581,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958866,
+        "audio_hash_fnv64": 2714139838279957365,
+        "audio_energy": 10308.9
+      },
+      "input_sha256": {
+        "python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "run_bounded.py": "d047aa3ea93bd3f36cf80980392c3e04e4495d1a8c2eb04ef0b74c3453ffd0e0",
+        "probe": "68e50d247f773add7a13b50ae724cc89271da552045aac5cb6f7c200cd24e5d0",
+        "coldboot.sfc": "03978517b3be7c54865a733a65237be67fdb9fd3c2854726f050304f3f9b9c80",
+        "sa1.bml": "927fc1f4d73d3e3727735fcc923d21018566273a28bd234e2179befddb8dbae9",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-rush600.txt": "7a280c2ff1d79e5d9426f7091bd95b2369ece62e91f597dc69ff1dd5c7a52e58",
+        "verified-select.state": "2b90428aab9d824e336d8b791bb017c8937ba04eded7ae84c37ecccc7cd8c7ba"
+      },
+      "resources": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 36.43221813499986,
+        "max_rss_kib": 157848,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "access_review": {
+        "audit": "verified-rush.audit.tsv",
+        "contexts": 4196,
+        "original_startup_contexts_exempted": 0,
+        "unexpected_wram_accesses": [],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack/moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      "transitions": [
+        {
+          "frame": "0",
+          "state": "4",
+          "substate": "6",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "17"
+        },
+        {
+          "frame": "580",
+          "state": "4",
+          "substate": "7",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        }
+      ],
+      "evidence_sha256": {
+        "verified-rush.state": "d10ec4319cb77685165edb1e2bb26141333db938f277da140415b0ef47860c1e",
+        "verified-rush.bwram": "fdbeea9ee82450f43ddb0355df8f04d8e8e5338efa2116108df4ded94ec84945",
+        "verified-rush.iram": "a54cd09037380898e49af63084399d0a9e064ce401f03a999d16d559453a0d0b",
+        "verified-rush.ppm": "06e44b88a35913b78d1ebba6e56c6f6212279ff64140a2855b6e29cbe3485693",
+        "verified-rush.audit.tsv": "31f52597fda6ad111c2680778299bbc13021f026a17db237f65e67f3eea19af8",
+        "verified-rush.publication.csv": "a3e5abeadef009c1bb51df64f7e602a98b4a251b1dfc6b9513d0020d1a26d7f8",
+        "verified-rush.scenes.csv": "d07cfe271415f7ff0421435bb0ce35fe303b9ec38fdbcb24a6fbf8f7d0be1120"
+      }
+    },
+    "verified-death": {
+      "metrics": {
+        "ops": 6862825,
+        "saops": 28509625,
+        "accepted": 573,
+        "completed": 573,
+        "dispatch": 235,
+        "oam": 573,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 573,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958036,
+        "audio_hash_fnv64": 12161258663375628120,
+        "audio_energy": 3485.2
+      },
+      "input_sha256": {
+        "python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "run_bounded.py": "d047aa3ea93bd3f36cf80980392c3e04e4495d1a8c2eb04ef0b74c3453ffd0e0",
+        "probe": "68e50d247f773add7a13b50ae724cc89271da552045aac5cb6f7c200cd24e5d0",
+        "coldboot.sfc": "03978517b3be7c54865a733a65237be67fdb9fd3c2854726f050304f3f9b9c80",
+        "sa1.bml": "927fc1f4d73d3e3727735fcc923d21018566273a28bd234e2179befddb8dbae9",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-rush600.txt": "7a280c2ff1d79e5d9426f7091bd95b2369ece62e91f597dc69ff1dd5c7a52e58",
+        "verified-rush.state": "d10ec4319cb77685165edb1e2bb26141333db938f277da140415b0ef47860c1e"
+      },
+      "resources": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 36.242280146005214,
+        "max_rss_kib": 162908,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "access_review": {
+        "audit": "verified-death.audit.tsv",
+        "contexts": 6288,
+        "original_startup_contexts_exempted": 0,
+        "unexpected_wram_accesses": [],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack/moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      "transitions": [
+        {
+          "frame": "0",
+          "state": "4",
+          "substate": "7",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "20"
+        },
+        {
+          "frame": "140",
+          "state": "4",
+          "substate": "8",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "141",
+          "state": "4",
+          "substate": "12",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "142",
+          "state": "4",
+          "substate": "1",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "144",
+          "state": "4",
+          "substate": "3",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "145",
+          "state": "4",
+          "substate": "3",
+          "stage": "0",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "1"
+        },
+        {
+          "frame": "149",
+          "state": "4",
+          "substate": "3",
+          "stage": "6",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "1"
+        },
+        {
+          "frame": "171",
+          "state": "4",
+          "substate": "4",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "172",
+          "state": "4",
+          "substate": "5",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "364",
+          "state": "4",
+          "substate": "6",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        }
+      ],
+      "evidence_sha256": {
+        "verified-death.state": "fa2da76746954a85b939b3b2b3a3136d6f9dfd2bca5f842d13067551f1b30d21",
+        "verified-death.bwram": "35b5e152548d4c75fc60aa2d9b8d429e7d3580cf13a4e3700be9ef7ed8ce25e6",
+        "verified-death.iram": "4572ee3f79ad4d560dff64041eed1585d673b062aad4d78c519085d1af368d42",
+        "verified-death.ppm": "0e804ba3951efad347cc0b816d327f572cf759b9336fdbce213876f528832213",
+        "verified-death.audit.tsv": "ad62540802419514c931f70fa363effc3c642fe187dffbfa0b0dcf465719c2d7",
+        "verified-death.publication.csv": "75aef7a6b009f2d4d9240271141b919ef3d9f431c6f884cb6c3e36bebebb5d8e",
+        "verified-death.scenes.csv": "38d03f151f8d791ad75fac4e8162beb60d006b8a1b21c4a5e0d77cd112529334"
+      }
+    },
+    "verified-pause": {
+      "metrics": {
+        "ops": 2736069,
+        "saops": 11316853,
+        "accepted": 240,
+        "completed": 240,
+        "dispatch": 240,
+        "oam": 240,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 240,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 383530,
+        "audio_hash_fnv64": 9352152196837670948,
+        "audio_energy": 2422.23
+      },
+      "input_sha256": {
+        "python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "run_bounded.py": "d047aa3ea93bd3f36cf80980392c3e04e4495d1a8c2eb04ef0b74c3453ffd0e0",
+        "probe": "68e50d247f773add7a13b50ae724cc89271da552045aac5cb6f7c200cd24e5d0",
+        "coldboot.sfc": "03978517b3be7c54865a733a65237be67fdb9fd3c2854726f050304f3f9b9c80",
+        "sa1.bml": "927fc1f4d73d3e3727735fcc923d21018566273a28bd234e2179befddb8dbae9",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-pausewrong240.txt": "6fe0802171523d87c4a1ec8f913bae0152220ae9ccbcfad1b869e68dd1c95101",
+        "verified-select.state": "2b90428aab9d824e336d8b791bb017c8937ba04eded7ae84c37ecccc7cd8c7ba"
+      },
+      "resources": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 14.666547554996214,
+        "max_rss_kib": 157780,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "access_review": {
+        "audit": "verified-pause.audit.tsv",
+        "contexts": 2162,
+        "original_startup_contexts_exempted": 0,
+        "unexpected_wram_accesses": [],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack/moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      "transitions": [
+        {
+          "frame": "0",
+          "state": "4",
+          "substate": "6",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "17"
+        },
+        {
+          "frame": "10",
+          "state": "4",
+          "substate": "6",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "1",
+          "world_timer": "26"
+        },
+        {
+          "frame": "130",
+          "state": "4",
+          "substate": "6",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "27"
+        }
+      ],
+      "evidence_sha256": {
+        "verified-pause.state": "55a9f91ae2afeac30073309605067b7930b477193bef25bd29255a3aba70b6aa",
+        "verified-pause.bwram": "eb8ee6c9f1e68c4e09aae507e5df18c84ae29bf9e8ac9793099f1b83318afbdc",
+        "verified-pause.iram": "302f78adf106bd21564fc6e58c5a04e16020094b54e7745e82bc0034167d021a",
+        "verified-pause.ppm": "c0aa0f2c2512f23b6049569b8467a2564e71fabf3d3d1d8055c056597290bce7",
+        "verified-pause.audit.tsv": "eb838c49c60d3168525922eda8a0dd2a609754f1dd8fa7f0ddb5567d84bac400",
+        "verified-pause.publication.csv": "c5dfc6c1cded4d31c3c59874fa3e938f33ffce4d6abafca13707b3416b3fc42d",
+        "verified-pause.scenes.csv": "f2af0811028df63a115692d31943a89181f0eac000ca3354c5159ef705628147"
+      }
+    },
+    "verified-power": {
+      "metrics": {
+        "ops": 7195743,
+        "saops": 27245549,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958434,
+        "audio_hash_fnv64": 14533043244709532864,
+        "audio_energy": 8913.99
+      },
+      "input_sha256": {
+        "python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "run_bounded.py": "d047aa3ea93bd3f36cf80980392c3e04e4495d1a8c2eb04ef0b74c3453ffd0e0",
+        "probe": "68e50d247f773add7a13b50ae724cc89271da552045aac5cb6f7c200cd24e5d0",
+        "coldboot.sfc": "03978517b3be7c54865a733a65237be67fdb9fd3c2854726f050304f3f9b9c80",
+        "sa1.bml": "927fc1f4d73d3e3727735fcc923d21018566273a28bd234e2179befddb8dbae9",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-power600.txt": "cca0b8ef47b2e02ee9f52d98a5149441c40eadf0103c80d4d58129a728dfc014",
+        "verified-select.state": "2b90428aab9d824e336d8b791bb017c8937ba04eded7ae84c37ecccc7cd8c7ba"
+      },
+      "resources": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 37.79389750499104,
+        "max_rss_kib": 157804,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "access_review": {
+        "audit": "verified-power.audit.tsv",
+        "contexts": 4614,
+        "original_startup_contexts_exempted": 0,
+        "unexpected_wram_accesses": [],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack/moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      "transitions": [
+        {
+          "frame": "0",
+          "state": "4",
+          "substate": "6",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "1",
+          "world_timer": "16"
+        },
+        {
+          "frame": "100",
+          "state": "4",
+          "substate": "6",
+          "stage": "6",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "17"
+        }
+      ],
+      "evidence_sha256": {
+        "verified-power.state": "f011094812c360395dd15072bd1f26b6de18d47e3087bcaa5bf409d4790f58a7",
+        "verified-power.bwram": "f03decb8ca483f8e7ed3d44c9614b183d24ee68a08eed25e89dedc40fd1d26b1",
+        "verified-power.iram": "d1d31523d72fb2d23fe5e349c093d7868a3274ac55791e5ac05a29f8760d02b0",
+        "verified-power.ppm": "9512ffdd2095e5ca3b992d7b86946167b0fa34de83fd0343f76525bcf7417a36",
+        "verified-power.audit.tsv": "510cc049d986cb9494f39195338a42642e5cfbce1dfde0c19fe5199e27643937",
+        "verified-power.publication.csv": "a3e5abeadef009c1bb51df64f7e602a98b4a251b1dfc6b9513d0020d1a26d7f8",
+        "verified-power.scenes.csv": "6ac055895e99c8d0864fe684897c7aecbd116912a381d8f3c5945b4132e98ea2"
+      }
+    },
+    "verified-normal-boot": {
+      "metrics": {
+        "ops": 6921871,
+        "saops": 28049693,
+        "accepted": 240,
+        "completed": 240,
+        "dispatch": 0,
+        "oam": 240,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 1,
+        "migration_bad": 0,
+        "publications": 240,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958222,
+        "audio_hash_fnv64": 11950599251503293447,
+        "audio_energy": 48.6234
+      },
+      "input_sha256": {
+        "python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "run_bounded.py": "d047aa3ea93bd3f36cf80980392c3e04e4495d1a8c2eb04ef0b74c3453ffd0e0",
+        "probe": "68e50d247f773add7a13b50ae724cc89271da552045aac5cb6f7c200cd24e5d0",
+        "coldboot.sfc": "6970833fe2409e442d6431155ef0bca165a6dcea2e04c721c25d2215467eeda7",
+        "sa1.bml": "927fc1f4d73d3e3727735fcc923d21018566273a28bd234e2179befddb8dbae9",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-boot600.txt": "4fa6378767224367215b8140bf90eba9529d4e7c3c88b0742c23afe845950b39"
+      },
+      "resources": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 34.53692647899152,
+        "max_rss_kib": 174876,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "access_review": {
+        "audit": "verified-normal-boot.audit.tsv",
+        "contexts": 4611,
+        "original_startup_contexts_exempted": 2201,
+        "unexpected_wram_accesses": [],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack/moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      "transitions": [
+        {
+          "frame": "0",
+          "state": "255",
+          "substate": "255",
+          "stage": "255",
+          "busy": "255",
+          "hdma": "0",
+          "pause": "255",
+          "world_timer": "65535"
+        },
+        {
+          "frame": "281",
+          "state": "0",
+          "substate": "0",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "500",
+          "state": "1",
+          "substate": "0",
+          "stage": "0",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        }
+      ],
+      "evidence_sha256": {
+        "verified-normal-boot.state": "f30f7a5d04e917a7e13fab6b497ba1e5453b6aec7b1e4d70f6bd66cf5ec8f39e",
+        "verified-normal-boot.bwram": "e149f64b892fc55ef3e8c26409d1681f868bc0df156db6f899b5de5e3b9680d3",
+        "verified-normal-boot.iram": "d0a605f76c26f82d5e7e30127bc326f32d9bc9a91f6417144ec8788599f03441",
+        "verified-normal-boot.ppm": "ea6d4afebd27545a2d4feabfcad1135ba2181fe5042188cd7ecedc8b26f0da9f",
+        "verified-normal-boot.audit.tsv": "f43299e21646159d0ca48090ca6549de663a6004ccafc7580b944e49e5ae68dd",
+        "verified-normal-boot.publication.csv": "cf9cb0a0c6f16fc34cfe23338a4d926a540dcee2660486670c8db683d31c0d46",
+        "verified-normal-boot.scenes.csv": "ab5b3e9d127913d01ca7321654d88534a8fa8d1eed9a03f044bb2a850cc2bd8f"
+      }
+    },
+    "verified-normal-select": {
+      "metrics": {
+        "ops": 9235947,
+        "saops": 36781223,
+        "accepted": 679,
+        "completed": 679,
+        "dispatch": 0,
+        "oam": 679,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 679,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 1245924,
+        "audio_hash_fnv64": 11701744618031037625,
+        "audio_energy": 10471.6
+      },
+      "input_sha256": {
+        "python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "run_bounded.py": "d047aa3ea93bd3f36cf80980392c3e04e4495d1a8c2eb04ef0b74c3453ffd0e0",
+        "probe": "68e50d247f773add7a13b50ae724cc89271da552045aac5cb6f7c200cd24e5d0",
+        "coldboot.sfc": "6970833fe2409e442d6431155ef0bca165a6dcea2e04c721c25d2215467eeda7",
+        "sa1.bml": "927fc1f4d73d3e3727735fcc923d21018566273a28bd234e2179befddb8dbae9",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-stage2-select780.txt": "375f65254cfb0432fe39863054f2743a49a74d465d83d3ddfc50eb1a5963f7ab",
+        "verified-normal-boot.state": "f30f7a5d04e917a7e13fab6b497ba1e5453b6aec7b1e4d70f6bd66cf5ec8f39e"
+      },
+      "resources": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 48.57498824800132,
+        "max_rss_kib": 164556,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 90,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "access_review": {
+        "audit": "verified-normal-select.audit.tsv",
+        "contexts": 7159,
+        "original_startup_contexts_exempted": 0,
+        "unexpected_wram_accesses": [],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack/moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      "transitions": [
+        {
+          "frame": "0",
+          "state": "1",
+          "substate": "0",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "10",
+          "state": "3",
+          "substate": "0",
+          "stage": "0",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "93",
+          "state": "4",
+          "substate": "0",
+          "stage": "0",
+          "busy": "1",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "111",
+          "state": "4",
+          "substate": "1",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "113",
+          "state": "4",
+          "substate": "2",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "543",
+          "state": "4",
+          "substate": "3",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "570",
+          "state": "4",
+          "substate": "4",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "571",
+          "state": "4",
+          "substate": "5",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        },
+        {
+          "frame": "763",
+          "state": "4",
+          "substate": "6",
+          "stage": "0",
+          "busy": "0",
+          "hdma": "0",
+          "pause": "0",
+          "world_timer": "0"
+        }
+      ],
+      "evidence_sha256": {
+        "verified-normal-select.state": "7c91302ae0c201a22328759daf6681f9409b9af0c04c63e481425335fb0ca2a3",
+        "verified-normal-select.bwram": "46449d01e6bd06f6724d1fd74bf98c0825b4a87a0acfc3439bce755ae765be33",
+        "verified-normal-select.iram": "dad7a9f584a4a6888ae264804611538b288071348655a76997317d76bd70e15c",
+        "verified-normal-select.ppm": "9f4d4a6eeca1f9b51d84427d858478042b8dcd845d6b37216d9bef03890ab05e",
+        "verified-normal-select.audit.tsv": "f3b200d03f79adbb9c6d4e9155f2975d15a7696e1f6af9720ffc8f8007d2c279",
+        "verified-normal-select.publication.csv": "05831dce987b9ba8821f24e47af836ab061bd0a6bf0a4b27b028e3de9964826c",
+        "verified-normal-select.scenes.csv": "2c6186ed136643bd3fa18f47417ac28fc2f3833a4ca0ca982811a81844ad7b7f"
+      }
+    }
+  },
+  "unit_tests": {
+    "passed": 49,
+    "skipped": 0
+  },
+  "pause": {
+    "frames": 120,
+    "frozen_timer": 26,
+    "resume_timer": 27
+  },
+  "harness_source_sha256": {
+    "coldboot-resident-harness.cpp": "ed7718817a5738255fcb504a38a1f3704f86e19a50724ea513aee186028e67a0",
+    "coldboot-fixture-harness.cpp": "4cecd75aa28e49076ba37bad3fb84034a2482777a7429f472e7e735c1ed2d165"
+  },
+  "observer_noninterference": {
+    "files": {
+      "state": {
+        "equal": true,
+        "sha256": "f30f7a5d04e917a7e13fab6b497ba1e5453b6aec7b1e4d70f6bd66cf5ec8f39e"
+      },
+      "bwram": {
+        "equal": true,
+        "sha256": "e149f64b892fc55ef3e8c26409d1681f868bc0df156db6f899b5de5e3b9680d3"
+      },
+      "iram": {
+        "equal": true,
+        "sha256": "d0a605f76c26f82d5e7e30127bc326f32d9bc9a91f6417144ec8788599f03441"
+      },
+      "ppm": {
+        "equal": true,
+        "sha256": "ea6d4afebd27545a2d4feabfcad1135ba2181fe5042188cd7ecedc8b26f0da9f"
+      }
+    },
+    "audio_equal": true
+  },
+  "fixture_comparison": {
+    "state_and_work_pass": true,
+    "all_guards_pass": true,
+    "completed_counts": {
+      "opening": [
+        370,
+        599
+      ],
+      "dense": [
+        297,
+        591
+      ]
+    }
+  }
+}
