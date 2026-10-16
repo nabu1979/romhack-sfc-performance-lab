@@ -56,3 +56,5 @@
 ## ツール研究と履歴
 - [REA/Ghidra等の静的調査](research/RETRO_REVERSE_TOOLS_2026-10-10.md)。後続実測は[実験索引](../experiments/README.md)
 - [旧入口の原文・hash](history/README.md)
+
+- [Gradius III 第6面: resident SA-1 dispatchの限定試作](GRADIUS3_STAGE6_RESIDENT_DISPATCH_2026-10-16.md)

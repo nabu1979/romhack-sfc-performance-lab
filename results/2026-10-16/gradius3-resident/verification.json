@@ -1,0 +1,242 @@
+{
+  "source_revision": "d299431c6182faa6e7aa3177d992d09210a5f020",
+  "inputs": {
+    "opening": {
+      "update_boundary_poke": true,
+      "observer_off": false,
+      "hashes": {
+        "fast-clone-candidate.sfc": "913b25be957538689b15475168f68f7547d3a80fce5d02aaec2aa9c504afeaf5",
+        "sa1.bml": "51206986fc0b749295cf50af03fe65d6d9e30127a960c34a2f1b79ff742cb91d",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-fire600.txt": "16531957b9d429bc54fb72042ad4a1f4ca4baee267e90b8c22e9697a299bf048",
+        "tentacle-window1.state": "cbfd9ae0c7ceaecb968150a7c9255984c2adf5c72bf562268201e5a33028b22c",
+        "resident.sfc": "d444cec6b87b2d5020d89ca66fa7394598616cff4fc1dc516908d910e56d1b2e"
+      }
+    },
+    "dense": {
+      "update_boundary_poke": true,
+      "observer_off": false,
+      "hashes": {
+        "fast-clone-candidate.sfc": "913b25be957538689b15475168f68f7547d3a80fce5d02aaec2aa9c504afeaf5",
+        "sa1.bml": "51206986fc0b749295cf50af03fe65d6d9e30127a960c34a2f1b79ff742cb91d",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "inputs-fire600.txt": "16531957b9d429bc54fb72042ad4a1f4ca4baee267e90b8c22e9697a299bf048",
+        "clone-w2-base.state": "7a1eada4bedab683ba6b685dbacf0de70308564c5ee8ee39f27e0860869995ad",
+        "resident.sfc": "d444cec6b87b2d5020d89ca66fa7394598616cff4fc1dc516908d910e56d1b2e"
+      }
+    }
+  },
+  "source_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "candidate_rom_sha256": "d444cec6b87b2d5020d89ca66fa7394598616cff4fc1dc516908d910e56d1b2e",
+  "public_builder_reproduces_candidate": true,
+  "public_harness_compile": true,
+  "tests": {
+    "runtime": {
+      "run": 194,
+      "passed": 194
+    },
+    "general_tools": {
+      "run": 118,
+      "passed": 118
+    },
+    "rom_tools_with_owner_inputs": {
+      "run": 37,
+      "passed": 37,
+      "skipped": 0
+    },
+    "comparison_negative_positive_tests": {
+      "run": 17,
+      "passed": 17
+    }
+  },
+  "failed_attempts": [
+    {
+      "version": "v2 parallel same-core runs",
+      "result": "90 second bounded timeout; excluded from performance evidence"
+    },
+    {
+      "version": "dense resident v8",
+      "result": "process exit11, one unregistered inbound NMI context; state comparison passes but guards fail",
+      "resolution": "exact inbound context reviewed and allowlisted; same candidate ROM v9 rerun clean"
+    }
+  ],
+  "published_content": "independent sources, finite address/type inventory, aggregate hashes and results; no game ROM, IPL, save state, RAM/audio dump or screenshot",
+  "repository_check": {
+    "passed": true,
+    "markdown_files": 93,
+    "local_links_checked": 480,
+    "anchors_checked": 3,
+    "errors": [],
+    "scope": "inline Markdown local/main links, ATX headings, required entries, artifact suffixes; no external network, emulator or historical-manifest verification",
+    "excluded_local_directory_names": [
+      ".git",
+      ".venv",
+      "__pycache__",
+      "build",
+      "private"
+    ]
+  },
+  "public_harness_reexecution": {
+    "pass": true,
+    "frames_per_scene": 600,
+    "comparisons": [
+      {
+        "scene": "opening",
+        "kind": "entries",
+        "equal": true,
+        "sha256": "72ef2280fc7158475f33ade80239a45e36d0a9df708ebb89204bd38dd7d858cf"
+      },
+      {
+        "scene": "opening",
+        "kind": "exits",
+        "equal": true,
+        "sha256": "2a6e728d4a597e341cb56f490487d9a572d5a1bdc9187f11ce6891b5fc9b75d2"
+      },
+      {
+        "scene": "opening",
+        "kind": "events.csv",
+        "equal": true,
+        "sha256": "88fdcd147c67bec828f7996b9bd2c850841907fe85f2ddbe8dccb065aa1db22e"
+      },
+      {
+        "scene": "opening",
+        "kind": "bridge.csv",
+        "equal": true,
+        "sha256": "83e3b369134b0c83b06e40f387d4de90b5940be9046f99e0e9f382762e8a7a66"
+      },
+      {
+        "scene": "opening",
+        "kind": "audio-transfer.csv",
+        "equal": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "scene": "opening",
+        "kind": "audio-completions.bin",
+        "equal": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "scene": "opening",
+        "kind": "costs.csv",
+        "equal": true,
+        "sha256": "2404bab9968d75c9cd4839bfb7712a144ec763db0c4fe9761ae31cae24a650de"
+      },
+      {
+        "scene": "opening",
+        "kind": "guards.json",
+        "equal": true,
+        "sha256": "df193a0d53b976dd485fa17c3709b4164eaef39abdbf6f70a23be85adc9a09ba"
+      },
+      {
+        "scene": "opening",
+        "kind": "bad-contexts.csv",
+        "equal": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "scene": "opening",
+        "kind": "ram",
+        "equal": true,
+        "sha256": "b17538185e4579b54e5d02b082005287ca3ef9f5acd574f414fb5534954f9ccb"
+      },
+      {
+        "scene": "opening",
+        "kind": "iram",
+        "equal": true,
+        "sha256": "bc04fafaa6a65c58fe368cc86558d6d3d6c8364fc5f4c5c33e8fb2e5592145e9"
+      },
+      {
+        "scene": "opening",
+        "kind": "ppm",
+        "equal": true,
+        "sha256": "571a800fa71668272b978dfa4cb9951dca03e29f82de892ea4821d14101ded0f"
+      },
+      {
+        "scene": "opening",
+        "kind": "state",
+        "equal": true,
+        "sha256": "106e0dee01eb8eb7b1f606de4078b30d4a5efc7be19e836cd4b8c7b660c79218"
+      },
+      {
+        "scene": "dense",
+        "kind": "entries",
+        "equal": true,
+        "sha256": "b06a41307f2e033963cd842e2e5c6bb3a99ddaa3050da18f0e10706f3bad7ee6"
+      },
+      {
+        "scene": "dense",
+        "kind": "exits",
+        "equal": true,
+        "sha256": "d0db56d2ca20cf6ecaac819af17be169ae22cf11da574aedd5711eb07468dbc2"
+      },
+      {
+        "scene": "dense",
+        "kind": "events.csv",
+        "equal": true,
+        "sha256": "8ef4d6e5e4ceeefe222d67f39b42c1255c22fd0318c8e4237abe53bfd3684125"
+      },
+      {
+        "scene": "dense",
+        "kind": "bridge.csv",
+        "equal": true,
+        "sha256": "fccf9319e0a52544edd21a978d85e8102eec240329529d40d9a6c92d9602f441"
+      },
+      {
+        "scene": "dense",
+        "kind": "audio-transfer.csv",
+        "equal": true,
+        "sha256": "45be03a3cb4779c8c1339c013b5503eed63aacd3a947ecbfc13084986d7411bd"
+      },
+      {
+        "scene": "dense",
+        "kind": "audio-completions.bin",
+        "equal": true,
+        "sha256": "60d5b4374a074b7fcacab84630edc919c638bfdee30f0eb794de5d631db78fa6"
+      },
+      {
+        "scene": "dense",
+        "kind": "costs.csv",
+        "equal": true,
+        "sha256": "045f45650326c098103e1212bc61a21faa65e74d54b014f997369fe9c7961f45"
+      },
+      {
+        "scene": "dense",
+        "kind": "guards.json",
+        "equal": true,
+        "sha256": "f4fa6546abe1802f752f4d6062b32eeb5e90c3ef69f669891338d7e10ea4753a"
+      },
+      {
+        "scene": "dense",
+        "kind": "bad-contexts.csv",
+        "equal": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "scene": "dense",
+        "kind": "ram",
+        "equal": true,
+        "sha256": "ae59f1672449b8af8138011cc85d354a1a2a34e0915e539c65b0c733450030a2"
+      },
+      {
+        "scene": "dense",
+        "kind": "iram",
+        "equal": true,
+        "sha256": "3d3f8dae440d02e32f874835d83998628e9b07a54355864ae3be7576c7fee560"
+      },
+      {
+        "scene": "dense",
+        "kind": "ppm",
+        "equal": true,
+        "sha256": "4cd32d2466b6d6f8f295582ed9cb1d7a8aa4ea08bfa92d3ae1c03ff0b9ca2229"
+      },
+      {
+        "scene": "dense",
+        "kind": "state",
+        "equal": true,
+        "sha256": "08a8e50fd6a921c49997a3d9b28f287f116655a1d617b0adbe6fd0b11ebb417e"
+      }
+    ],
+    "published_binary_sha256": "508a8edb2143b647d0856a0bd946b88e5e1e737821d7968b40895007bbf9f24f"
+  }
+}

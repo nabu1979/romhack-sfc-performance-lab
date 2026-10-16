@@ -1,0 +1,220 @@
+{
+  "scope": "Explicitly migrated two fixtures; 600 core.run calls, first partial video frame; update-boundary invincibility intervention",
+  "timing_boundary": "accepted NMI entry to PC 0082BA before busy clear; includes dispatch, OAM and SCPU tail, excludes initial fixture migration and busy-clear instruction",
+  "nominal_frame_master_cycles": 357368,
+  "scenes": {
+    "opening": {
+      "control": {
+        "counts": {
+          "frames": 600,
+          "accepted": 370,
+          "completed": 370,
+          "sa1_dispatch": 0,
+          "sa1_oam": 0,
+          "sa1_instructions": 0,
+          "nmis": 599,
+          "busy_rejects": 229,
+          "cpu_pc": 39324,
+          "sa1_pc": 1827,
+          "gap_histogram": {
+            "1": 144,
+            "2": 222,
+            "3": 3
+          }
+        },
+        "first_280": {
+          "mean_mc": 447330.77142857143,
+          "p95_mc": 669758,
+          "max_mc": 754304,
+          "over_nominal_budget": 200
+        },
+        "resources": {
+          "argv": [
+            "dispatch-probe",
+            "fast-clone-candidate.sfc",
+            "sa1.bml",
+            "ipl.rom",
+            "600",
+            "opening-base-v7",
+            "inputs-fire600.txt",
+            "tentacle-window1.state"
+          ],
+          "environment": {},
+          "executable_sha256": "8dea43fe4d3b1b685ccde5ee1af5e9212012a52590fabc663b907c8a98c9b79e",
+          "wall_seconds": 38.488420885005326,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 152328,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      "resident": {
+        "counts": {
+          "frames": 600,
+          "accepted": 599,
+          "completed": 599,
+          "sa1_dispatch": 599,
+          "sa1_oam": 599,
+          "sa1_instructions": 26040987,
+          "nmis": 599,
+          "busy_rejects": 0,
+          "cpu_pc": 33222,
+          "sa1_pc": 1067,
+          "gap_histogram": {
+            "1": 598
+          }
+        },
+        "first_280": {
+          "mean_mc": 203300.2,
+          "p95_mc": 294818,
+          "max_mc": 327970,
+          "over_nominal_budget": 0
+        },
+        "resources": {
+          "argv": [
+            "dispatch-probe",
+            "fast-clone-candidate.sfc",
+            "sa1.bml",
+            "ipl.rom",
+            "600",
+            "opening-resident-v9",
+            "inputs-fire600.txt",
+            "tentacle-window1.state",
+            "resident.sfc"
+          ],
+          "environment": {},
+          "executable_sha256": "fd29f9c66e39ef6717620fbb703dfb0aa4a4f835db3e489fc3d589bfe24a282e",
+          "wall_seconds": 43.41428789999918,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 156040,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      "bridge_output_register_comparison": {
+        "updates": 370,
+        "AXYPDBRE_equal_after_DP_mapping": true,
+        "stack": "S preserved within each call; cross-ROM stack values differ with interrupted foreground and are not required equal"
+      }
+    },
+    "dense": {
+      "control": {
+        "counts": {
+          "frames": 600,
+          "accepted": 297,
+          "completed": 297,
+          "sa1_dispatch": 0,
+          "sa1_oam": 0,
+          "sa1_instructions": 0,
+          "nmis": 599,
+          "busy_rejects": 302,
+          "cpu_pc": 33225,
+          "sa1_pc": 1829,
+          "gap_histogram": {
+            "1": 30,
+            "2": 230,
+            "3": 36
+          }
+        },
+        "first_280": {
+          "mean_mc": 503030.0857142857,
+          "p95_mc": 778818,
+          "max_mc": 862306,
+          "over_nominal_budget": 258
+        },
+        "resources": {
+          "argv": [
+            "dispatch-probe",
+            "fast-clone-candidate.sfc",
+            "sa1.bml",
+            "ipl.rom",
+            "600",
+            "dense-base-v7",
+            "inputs-fire600.txt",
+            "clone-w2-base.state"
+          ],
+          "environment": {},
+          "executable_sha256": "8dea43fe4d3b1b685ccde5ee1af5e9212012a52590fabc663b907c8a98c9b79e",
+          "wall_seconds": 40.908055177998904,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 152260,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      "resident": {
+        "counts": {
+          "frames": 600,
+          "accepted": 591,
+          "completed": 591,
+          "sa1_dispatch": 591,
+          "sa1_oam": 591,
+          "sa1_instructions": 26493562,
+          "nmis": 599,
+          "busy_rejects": 8,
+          "cpu_pc": 33225,
+          "sa1_pc": 1062,
+          "gap_histogram": {
+            "1": 582,
+            "2": 8
+          }
+        },
+        "first_280": {
+          "mean_mc": 248169.7857142857,
+          "p95_mc": 344582,
+          "max_mc": 379308,
+          "over_nominal_budget": 8
+        },
+        "resources": {
+          "argv": [
+            "dispatch-probe",
+            "fast-clone-candidate.sfc",
+            "sa1.bml",
+            "ipl.rom",
+            "600",
+            "dense-resident-v9",
+            "inputs-fire600.txt",
+            "clone-w2-base.state",
+            "resident.sfc"
+          ],
+          "environment": {},
+          "executable_sha256": "fd29f9c66e39ef6717620fbb703dfb0aa4a4f835db3e489fc3d589bfe24a282e",
+          "wall_seconds": 42.3211360960122,
+          "returncode": 0,
+          "timed_out": false,
+          "max_rss_kib": 155528,
+          "limits": {
+            "affinity_cores": 1,
+            "nice": 10,
+            "wall_seconds": 90,
+            "address_space_bytes": 2147483648,
+            "runtime_network": "not used"
+          }
+        }
+      },
+      "bridge_output_register_comparison": {
+        "updates": 297,
+        "AXYPDBRE_equal_after_DP_mapping": true,
+        "stack": "S preserved within each call; cross-ROM stack values differ with interrupted foreground and are not required equal"
+      }
+    }
+  }
+}
