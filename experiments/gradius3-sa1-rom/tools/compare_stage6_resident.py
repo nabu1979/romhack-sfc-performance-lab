@@ -128,3 +128,4 @@ def main():
  result['state_and_work_pass']=all(s['state_and_work_pass'] for s in result['scenes']);result['all_guards_pass']=all(s['all_guards_pass'] for s in result['scenes']);args.out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:result[k] for k in ('state_and_work_pass','all_guards_pass')}))
  if not (result['state_and_work_pass'] and result['all_guards_pass']):raise SystemExit(1)
 if __name__=='__main__':main()
+

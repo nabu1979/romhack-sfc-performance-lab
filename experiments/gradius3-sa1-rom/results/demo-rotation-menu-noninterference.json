@@ -1,0 +1,19 @@
+{
+  "scope": "Negative-impact regression of menu/start-DMA fixes on unattended demos; neither candidate is an untouched original-ROM control. Both runs start fresh.",
+  "before_rom_sha256": "7d6ccbe09ae508935f71357b9e807a1ccfbb4ec870ff1837318d1799df75cfb2",
+  "after_rom_sha256": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+  "frames": 45600,
+  "windows": 76,
+  "compared_artifact_types": [
+    ".bwram",
+    ".iram",
+    ".ppm",
+    ".updates.csv",
+    ".scenes.csv",
+    ".demo-starts.csv",
+    ".demo-exits.csv",
+    ".demo-consumes.csv"
+  ],
+  "byte_comparisons": 608,
+  "differences": []
+}

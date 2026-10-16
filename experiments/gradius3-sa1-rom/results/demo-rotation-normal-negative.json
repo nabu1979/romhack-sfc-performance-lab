@@ -1,0 +1,21 @@
+{
+  "menu_reference": {
+    "candidate_sha256": "7d6ccbe09ae508935f71357b9e807a1ccfbb4ec870ff1837318d1799df75cfb2",
+    "chain": "fresh idle600 then existing stage2-select780 controller trace",
+    "site": "00A158 INC RAM1C00",
+    "related_scalar_sites_repaired": 17,
+    "effect": "menu timeout state was written to unmigrated RAM",
+    "reference_guard": "unexpected effective address011C00"
+  },
+  "normal_start_vram": {
+    "candidate_sha256": "4236ccf8b5c744677e982d941cc19074e36a72a0ef60f6322030a47b403cb42b",
+    "chain": "fresh boot600 controller trace then stage2-select780",
+    "original_wram_vram_bytes": 2680,
+    "site": "00C8FD LDA bank-word007E; queuefield8",
+    "first_bad_source": "0x7e2c00",
+    "last_bad_source": "0x7e2c43",
+    "cause": "fill data written to402C00..402C43 but DMA queue still names bank7E",
+    "repair": "typed immediate bank word007E to0040; preserve fixed-source DMA mode and offsets"
+  },
+  "scope": "These are pre-release negative candidates; not included in final passing chains."
+}

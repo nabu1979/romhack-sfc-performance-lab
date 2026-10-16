@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "rom_sha256": "a64826dc6b2af81b050ed3e4dfd3ddd338544e745b69945108b94adc674bed1b",
+  "failure": "Fast synchronized save stored SA1 PC0425, operand byte02 inside LDA0200 at0423. Resume executes COP through original vector8553 (RTI), not SA1 IRQ.",
+  "failed_state_sha256": "03b9cdf26a6e89eb2ef267299e769199900899a2f36f3f61741c4fbecd5ce667",
+  "fix": "Supported System/Serialization/Method=Strict; no core or ROM IRQ patch. Final harness keeps observers active during serialization and records final scene/dumps afterward; rejects a crossed video boundary.",
+  "comparison": {
+    "source_state_sha256": "224247d5ecc5679fbec2e42cc005d3717ddd5107550ca24647c6b1cfd36b30e0",
+    "split_frames": [
+      600,
+      600
+    ],
+    "uninterrupted_frames": 1200,
+    "common_completed_updates": 1147,
+    "compared_fields": [
+      "main",
+      "phase",
+      "substate",
+      "stage",
+      "world_timer",
+      "object_hash"
+    ],
+    "mismatches": 0,
+    "equal_final_hashes": {
+      "state": "5befd6c87fc87886dba553cb94f40f92b1aeaf0204324b8c93444b3c07076881",
+      "bwram": "95ae920c0df740b0aad4234e60b0f27e4c5cbae57b60b7912b4c3d147ed23902",
+      "iram": "e32fa199b56ada9a6d255cbd28829a1a638abef2961774d4b9727e7dc407449e",
+      "ppm": "e03dd7fecbf3b85390f6929f208347020cf475989100dcabe6e38d472614990f"
+    }
+  },
+  "scope": "Engineering continuation causal check. Does not replace final fresh-ROM full-rotation validation."
+}

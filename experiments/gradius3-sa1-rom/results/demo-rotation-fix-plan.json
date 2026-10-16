@@ -1,0 +1,63 @@
+{
+  "controls": [
+    {
+      "selector": 1,
+      "accelerated": "fix2c-idle-6600",
+      "control": "fix2c-control-6600"
+    },
+    {
+      "selector": 1,
+      "accelerated": [
+        "fix2c-idle-9000",
+        "fix2c-idle-9600",
+        "fix2c-idle-10200"
+      ],
+      "control": [
+        "fix2c-exit1-9000",
+        "fix2c-exit1-9600",
+        "fix2c-exit1-10200"
+      ],
+      "verify_exit": true
+    },
+    {
+      "selector": 2,
+      "accelerated": "fix2c-idle-19800",
+      "control": "fix2c-control-19800"
+    },
+    {
+      "selector": 3,
+      "accelerated": "fix2c-idle-27000",
+      "control": "fix2c-control-27000"
+    },
+    {
+      "selector": 3,
+      "accelerated": "fix2c-idle-28200",
+      "control": "fix2c-control-28200"
+    },
+    {
+      "selector": 0,
+      "accelerated": "fix2c-idle-37200",
+      "control": "fix2c-control-37200"
+    },
+    {
+      "selector": 0,
+      "accelerated": [
+        "fix2c-idle-40200",
+        "fix2c-idle-40800",
+        "fix2c-idle-41400"
+      ],
+      "control": [
+        "fix2c-exit0-40200",
+        "fix2c-exit0-40800",
+        "fix2c-exit0-41400"
+      ],
+      "verify_exit": true
+    }
+  ],
+  "observer_on": [
+    "fix2c-normal-boot600",
+    "fix2c-idle-19800",
+    "fix2c-idle-40800"
+  ],
+  "probe_sha256": "fc6db62f7b9883c9c697b53d3f9e9ee1512a8bb6e74ea9c1cf57a79b669cad3e"
+}

@@ -75,3 +75,4 @@ class NegativeTests(unittest.TestCase):
    p=self.guard_fixture(t);Path(str(p)+'.guards.json').write_text(json.dumps(dict(abi_checks=280,dma_checks=280,abi_bad=0,dma_bad=0,sa1_entry_bad=0,scope_bad=0,hdma_bad=0,evaluated=False)))
    Path(str(p)+'.bad-contexts.csv').write_text('');self.assertFalse(guard_review(p,True)['review_pass'])
 if __name__=='__main__':unittest.main(verbosity=2)
+

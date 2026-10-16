@@ -34,3 +34,4 @@ class Stage6Collision(unittest.TestCase):
   with self.assertRaises(AssertionError):patch(bad)
   with self.assertRaises(AssertionError):patch(self.base+b'\xff')
 if __name__=='__main__':unittest.main()
+

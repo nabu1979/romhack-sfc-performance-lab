@@ -13,6 +13,8 @@ def read_case(root,name,guarded=True):
     assert resource['returncode']==0 and not resource['timed_out'],name
     for key in ['sa1_escape_sites','mixed_context_bad','migration_bad','publication_bad','publication_byte_bad']:
         assert stats[key]==0,(name,key,stats[key])
+    for key in ['vram_bw_byte_bad','vram_original_wram_bytes','save_video_frames']:
+        if key in stats:assert stats[key]==0,(name,key,stats[key])
     if guarded:
         access=json.loads((root/(name+'.access.json')).read_text())
         assert not access['unexpected_wram_accesses'],name

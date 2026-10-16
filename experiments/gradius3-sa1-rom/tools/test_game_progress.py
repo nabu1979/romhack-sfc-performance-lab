@@ -27,3 +27,12 @@ class GameProgressTests(unittest.TestCase):
         rows=self.rows(300,False,False)
         for x in rows:x.update(state='255',main_substate='255',busy='255')
         self.assertFalse(check(rows)['stalls'])
+
+    def test_completed_updates_with_stuck_world_rejected(self):
+        rows=self.rows(300)
+        for x in rows:x['world_timer']='17'
+        self.assertTrue(check(rows)['stalls'])
+    def test_world_timer_wrap_allowed(self):
+        rows=self.rows(300)
+        for i,x in enumerate(rows):x['world_timer']=str((65500+i)&65535)
+        self.assertFalse(check(rows)['stalls'])

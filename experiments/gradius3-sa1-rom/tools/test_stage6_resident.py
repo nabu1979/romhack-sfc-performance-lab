@@ -14,3 +14,4 @@ class ResidentTests(unittest.TestCase):
    sites=obj[kind];self.assertEqual(len(sites),count);self.assertEqual(len(set(sites)),count)
    self.assertTrue(all(isinstance(x,int) and 0<=x<0x100000 and x&0xffff>=0x8000 for x in sites))
 if __name__=='__main__':unittest.main()
+

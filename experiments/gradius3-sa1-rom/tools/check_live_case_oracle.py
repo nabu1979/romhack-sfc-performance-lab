@@ -29,3 +29,4 @@ a,x,y,s,d,p,db,e=meta['exit'];oracle=result['exit'];want=[a,x,y,p,d,db,None,e]
 reg_matches=all(w is None or w==got for w,got in zip(want,oracle))
 summary={'source_live_case':stem.name,'live_case_index':meta['index'],'input_sha256':hashlib.sha256(data).hexdigest(),'original_output_sha256':hashlib.sha256(actual).hexdigest(),'converted_output_sha256':hashlib.sha256(expected).hexdigest(),'output_bytes':len(expected),'all_output_bytes_equal':actual==expected,'A_X_Y_P_D_DBR_E_equal':reg_matches,'stack_scope':'isolated original uses independent test stack; caller return and live stack checked separately','original_scpu_oam_mc':result['partition_mc'],'live_sa1_interface_mc':meta['cycles'],'same_input_compute_check':True,'not_whole_game_or_same_clock_deadline_claim':True,'pass':actual==expected and reg_matches and result['complete']}
 (R/'evidence'/f'oracle-{tag}.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary));assert summary['pass']
+

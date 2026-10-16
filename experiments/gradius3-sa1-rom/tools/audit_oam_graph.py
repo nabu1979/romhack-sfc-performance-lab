@@ -50,3 +50,4 @@ def audit_transform(source,output):
  return audit
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('--output-rom');p.add_argument('--report',required=True);a=p.parse_args();source=Path(a.source).read_bytes();r=audit_transform(source,Path(a.output_rom).read_bytes()) if a.output_rom else audit_rom(source);Path(a.report).write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))
+

@@ -20,3 +20,4 @@ board: SA1-RAM
     memory type=RAM content=Internal
       map address=00-3f,80-bf:3000-37ff size=0x800
 
+

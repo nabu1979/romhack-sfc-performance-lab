@@ -15,3 +15,4 @@ cmd=[str(a.probe.resolve()),str(a.rom.resolve()),str(a.manifest.resolve()),str(a
 env=os.environ.copy()
 if a.observer_off:env['SFC_OBSERVER_OFF']='1'
 subprocess.run([sys.executable,str(Path(__file__).with_name('run_bounded.py')),'--record',str(a.output)+'.resources.json','--',*cmd],env=env,check=True)
+

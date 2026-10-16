@@ -40,3 +40,4 @@ def build_stage6(source):
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('output');a=p.parse_args()
  rom,meta=build_stage6(Path(a.source).read_bytes());Path(a.output).write_bytes(rom);Path(a.output+'.json').write_text(json.dumps(meta,indent=2)+'\n');print(json.dumps(meta))
+

@@ -41,6 +41,15 @@ class NormalGameplayTests(unittest.TestCase):
             self.fail(f'Unexpected gate opcode {op:02x}')
         self.fail('Gate did not terminate')
 
+    def test_delayed_start_menu_fields(self):
+        self.require_source()
+        for pc in [41304, 41328, 41345, 41353, 41358, 41361, 41369, 41426, 41440, 41443, 41446, 41462, 41465, 41473, 41476, 41479, 41490]:
+            at=pc&0x7fff
+            original=int.from_bytes(self.source[at+1:at+3],'little')
+            self.assertIn(original,[0x1c00,0x1c02,0x1e02,0x1e04,0x1e06,0x1e08])
+            for base in [0x100000,0x200000]:
+                self.assertEqual(int.from_bytes(self.rom[base+at+1:base+at+3],'little'),original+0x6000)
+
     def test_normal_and_attract_all_stages(self):
         self.require_source()
         for stage in range(16):
@@ -89,7 +98,7 @@ class NormalGameplayTests(unittest.TestCase):
                 op=self.source[at]
                 arg=int.from_bytes(self.source[at+1:at+3],'little')
                 if key=='low_absolute':
-                    self.assertIn(op,[0x6d,0x79,0x8d,0x99,0x9c,0xac,0xad,0xb9,0xcc,0xcd,0xed,0xee,0xbd,0xae,0xce])
+                    self.assertIn(op,[0x0c,0x0d,0x0e,0x1c,0x2c,0x2d,0x2e,0x4d,0x4e,0x6d,0x6e,0x8c,0x8d,0x8e,0x9c,0xac,0xad,0xae,0xcc,0xcd,0xce,0xec,0xed,0xee,0x1d,0x1e,0x3c,0x3d,0x3e,0x5d,0x5e,0x7d,0x7e,0x9d,0x9e,0xbc,0xbd,0xde,0xfd,0xfe,0x19,0x39,0x59,0x79,0x99,0xb9,0xbe,0xd9,0xf9])
                     self.assertLess(arg,0x2000)
                 elif key=='indirect_jump':
                     self.assertEqual(op,0x6c);self.assertLess(arg,0x2000)
@@ -108,6 +117,86 @@ class NormalGameplayTests(unittest.TestCase):
             at=(pc>>16)*0x8000+(pc&0x7fff)
             old=int.from_bytes(self.source[at+1:at+4],'little')
             self.assertEqual(int.from_bytes(self.rom[0x200000+at+1:0x200000+at+4],'little'),old+0x200000,hex(pc))
+
+    def test_demo_rotation_typed_inventory(self):
+        self.require_source()
+        inventory=json.loads((R/'source/demo-rotation-reviewed-sites.json').read_text())
+        for key in ['low_absolute','indirect_jump','long_control']:
+            for pc in inventory[key]:
+                at=(pc>>16)*0x8000+(pc&0x7fff)
+                op=self.source[at]
+                arg=int.from_bytes(self.source[at+1:at+3],'little')
+                if key=='low_absolute':
+                    self.assertIn(op,[0x0c,0x0d,0x0e,0x1c,0x2c,0x2d,0x2e,0x4d,0x4e,0x6d,0x6e,0x8c,0x8d,0x8e,0x9c,0xac,0xad,0xae,0xcc,0xcd,0xce,0xec,0xed,0xee,0x1d,0x1e,0x3c,0x3d,0x3e,0x5d,0x5e,0x7d,0x7e,0x9d,0x9e,0xbc,0xbd,0xde,0xfd,0xfe,0x19,0x39,0x59,0x79,0x99,0xb9,0xbe,0xd9,0xf9])
+                    self.assertLess(arg,0x2000)
+                elif key=='indirect_jump':
+                    self.assertEqual(op,0x6c);self.assertLess(arg,0x2000)
+                else:self.assertIn(op,[0x22,0x5c])
+
+    def test_rotation_inventory_applied_to_rom_copies(self):
+        self.require_source()
+        inventory=json.loads((R/'source/demo-rotation-reviewed-sites.json').read_text())
+        for kind in ['low_absolute','indirect_jump']:
+            for pc in inventory[kind]:
+                at=(pc>>16)*0x8000+(pc&0x7fff)
+                old=int.from_bytes(self.source[at+1:at+3],'little')
+                for base in [0x100000,0x200000]:
+                    self.assertEqual(int.from_bytes(self.rom[base+at+1:base+at+3],'little'),old+0x6000,hex(pc))
+        for pc in inventory['long_control']:
+            at=(pc>>16)*0x8000+(pc&0x7fff)
+            old=int.from_bytes(self.source[at+1:at+4],'little')
+            self.assertEqual(int.from_bytes(self.rom[0x200000+at+1:0x200000+at+4],'little'),old+0x200000,hex(pc))
+
+    def test_rotation_long_wram_operands(self):
+        self.require_source()
+        inventory=json.loads((R/'source/demo-rotation-reviewed-sites.json').read_text())
+        for pc in inventory['long_wram']:
+            at=(pc>>16)*0x8000+(pc&0x7fff)
+            old=int.from_bytes(self.source[at+1:at+4],'little')
+            if pc in [0x02f107,0x02f10f]:
+                self.assertEqual(self.source[at],0xbf)
+                self.assertEqual(old,{0x02f107:0x7dfffd,0x02f10f:0x7dfffb}[pc])
+            else:
+                self.assertIn(self.source[at],[0x9f,0x8f,0xbf])
+                self.assertTrue(0x7e0000<=old<0x7f0000)
+            for base in [0x100000,0x200000]:
+                self.assertEqual(int.from_bytes(self.rom[base+at+1:base+at+4],'little'),old-0x3e0000)
+
+    def test_type1d_block_move_destination(self):
+        self.require_source()
+        at=0x10000+(0x9222&0x7fff)
+        self.assertEqual(self.source[at:at+5],bytes([0x8b,0x54,0x7e,1,0xab]))
+        for base in [0x100000,0x200000]:
+            self.assertEqual(self.rom[base+at:base+at+5],bytes([0x8b,0x54,0x40,1,0xab]))
+
+    def test_rotation_bank_constructors(self):
+        self.require_source()
+        inventory=json.loads((R/'source/demo-rotation-reviewed-sites.json').read_text())
+        for e in inventory['constructors']:
+            at=(e['pc']>>16)*0x8000+(e['pc']&0x7fff);width=e['width']
+            self.assertEqual(self.source[at],e['opcode'])
+            self.assertEqual(int.from_bytes(self.source[at+1:at+1+width],'little'),e['old'])
+            for base in [0x100000,0x200000]:
+                self.assertEqual(int.from_bytes(self.rom[base+at+1:base+at+1+width],'little'),e['new'])
+        for pc,code in [(0x02b6c2,bytes([0xe2,0x20])),(0x02b6c6,bytes([0x48,0xab])),(0x02b6c8,bytes([0xc2,0x20])),(0x02b6e4,bytes([0x99,8,0]))]:
+            at=(pc>>16)*0x8000+(pc&0x7fff)
+            self.assertEqual(self.source[at:at+len(code)],code)
+        for pc in [0x02b6cd,0x02b6d3,0x02b6d9,0x02b6de,0x02b6e4,0x02b6ea]:
+            at=(pc>>16)*0x8000+(pc&0x7fff)
+            for base in [0x100000,0x200000]:self.assertEqual(self.rom[base+at:base+at+3],self.source[at:at+3])
+
+    def test_all_unattended_scripts_preserved(self):
+        self.require_source()
+        layout=json.loads((R/'source/demo-rotation-layout.json').read_text())
+        for e in layout['entries']:
+            start=layout['script_bank']*0x8000+(e['start']&0x7fff)
+            end=layout['script_bank']*0x8000+(e['terminator']&0x7fff)+2
+            stream=self.source[start:end]
+            self.assertEqual(stream[-2:],b'\0\0')
+            self.assertEqual((len(stream)-2)//2,e['records'])
+            self.assertEqual(sum(stream[0:-2:2]),e['duration_updates'])
+            for base in [0,0x100000,0x200000]:
+                self.assertEqual(self.rom[base+start:base+end],stream)
 
     def test_reviewed_source_bytes(self):
         self.require_source()

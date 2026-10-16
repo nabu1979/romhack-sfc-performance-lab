@@ -43,7 +43,7 @@ for f in args.audits.glob('*.audit.tsv'):
    a=int.from_bytes(source[p+1:p+4],'little')
    if 0x7d0000<=a<0x800000:inv['long_wram'].add(pc)
    elif a<0x2000:lowlong.add(pc)
-for name in ['coldboot-static-reviewed-sites.json','normal-static-reviewed-sites.json','demo-freeze-reviewed-sites.json']:
+for name in ['coldboot-static-reviewed-sites.json','normal-static-reviewed-sites.json','demo-freeze-reviewed-sites.json','demo-rotation-reviewed-sites.json']:
  reviewed=json.loads((R/'source'/name).read_text())
  for k in inv:inv[k].update(reviewed.get(k,[]))
 (args.output/'coldboot-expanded-sites.json').write_text(json.dumps({k:sorted(v) for k,v in inv.items()},indent=2)+'\n')

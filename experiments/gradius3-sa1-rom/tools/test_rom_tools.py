@@ -39,3 +39,4 @@ class RomTests(unittest.TestCase):
   b=bytearray(self.source);b[9000]^=1
   with self.assertRaises(AssertionError):build(b)
 if __name__=='__main__':unittest.main()
+

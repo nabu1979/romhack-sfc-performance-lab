@@ -1,0 +1,54 @@
+{
+  "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "selector_address": 76,
+  "cursor_address": 7168,
+  "remaining_address": 7174,
+  "exit_address": 56,
+  "unattended_order": [
+    1,
+    2,
+    3,
+    0
+  ],
+  "entries": [
+    {
+      "selector": 1,
+      "stage": 2,
+      "start": 59260,
+      "terminator": 59688,
+      "records": 214,
+      "duration_updates": 5342,
+      "script_sha256": "7f819eeb1ce1df808220ad92b42d4fd80616fae5f89aed78675bdef7924972be"
+    },
+    {
+      "selector": 2,
+      "stage": 6,
+      "start": 58172,
+      "terminator": 58842,
+      "records": 335,
+      "duration_updates": 7087,
+      "script_sha256": "c525b2f4bd4227b46a7b3eccc64960ae436f5bd3c58563338318f4bf507aa225"
+    },
+    {
+      "selector": 3,
+      "stage": 4,
+      "start": 58844,
+      "terminator": 59256,
+      "records": 206,
+      "duration_updates": 4320,
+      "script_sha256": "a17ba4ccdd719f2e7d1d0b1bffa7f5b65b7310f26588914cec6c91f8efb4218d"
+    },
+    {
+      "selector": 0,
+      "stage": 0,
+      "start": 59692,
+      "terminator": 60324,
+      "records": 316,
+      "duration_updates": 7620,
+      "script_sha256": "6c84186b1f6d14279f2f5c8cf07c9e4cf35a44f4c002ef03c671e47627602b21"
+    }
+  ],
+  "script_bank": 13,
+  "excluded_input_override_selector": 4,
+  "review": "C19B..C1A1 increments selector modulo4; B9CF..B9D7 reads stage ROM table; C1A5 reads pointer table. Low4C persists while89C2/8B87 clears1C00..1CFF and70..FF; full memory/audio/RNG state is not expected to repeat."
+}

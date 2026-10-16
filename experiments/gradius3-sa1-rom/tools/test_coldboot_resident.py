@@ -38,3 +38,4 @@ class ColdBootTests(unittest.TestCase):
  def test_no_source_mutation(self):
   self.require_source();self.assertEqual(hashlib.sha256(self.src).hexdigest(),'47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043')
 if __name__=='__main__':unittest.main()
+

@@ -18,3 +18,4 @@ with log.open('wb') as f:
 executable=shutil.which(cmd[0]);executable_sha=hashlib.sha256(Path(executable).read_bytes()).hexdigest() if executable else None
 r={'argv':cmd,'environment':{k:os.environ[k] for k in ['SFC_POKES','SFC_OBSERVER_OFF'] if k in os.environ},'executable_sha256':executable_sha,'wall_seconds':time.monotonic()-start,'returncode':rc,'timed_out':timed,'max_rss_kib':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'limits':{'affinity_cores':1,'nice':10,'wall_seconds':90,'address_space_bytes':2*1024**3,'runtime_network':'not used'}}
 Path(a.record).write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r));raise SystemExit(rc if rc>=0 else 128-rc)
+

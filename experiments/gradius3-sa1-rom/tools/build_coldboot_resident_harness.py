@@ -14,3 +14,4 @@ run('compile',['g++','-c',str(R/'source/coldboot-resident-harness.cpp'),'-o',str
 objs=[str(P/'source/cpu.o') if i==22 else str(K/'source/coprocessor.o') if i==28 else str(B/'build'/f'{i}.o') for i in range(33)]
 run('link',['g++','-o',str(R/'private/coldboot-resident-probe'),*objs,str(R/'private/coldboot-resident-harness.o'),'-ldl','-lm','-pthread'])
 
+

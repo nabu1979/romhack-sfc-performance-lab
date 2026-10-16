@@ -1,0 +1,32 @@
+{
+  "rom_sha256": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+  "prefix": "fix1-rotation-negative",
+  "coldboot_chain": "fix1-idle-600..10800 then fix1-repeat-11400..13200 then negative13800..15000",
+  "first_busy_frame_zero_based": 14329,
+  "first_busy_video_frame_one_based": 14330,
+  "selection": 2,
+  "expected_stage": 6,
+  "root_escape": "20E169 JMP ($0000) -> 200000",
+  "consequence": "unrelocated scratch indirect pointer; subsequent stage corruption and code escape, audio continues",
+  "excluded_post_escape_site": "20D506",
+  "earlier_access_omissions": [
+    "00944F/20944F RAM0350",
+    "20945B RAM0346"
+  ],
+  "negative_stall_check": {
+    "stalls": [
+      {
+        "frame": 120,
+        "unchanged_game_video_frames": 120,
+        "busy_wait_frames": 120,
+        "audio_advancing": true,
+        "cpu_pc": 13085,
+        "sa1_pc": 34132
+      }
+    ],
+    "max_unchanged_game_video_frames": 599,
+    "max_busy_wait_frames": 599,
+    "limit_frames": 120
+  },
+  "scene_observer_noninterference_13200_to_13800": "state, bwram, iram, ppm, updates.csv byte-identical between prior probe and added selector/cursor scene fields; instruction event observers added afterward"
+}
