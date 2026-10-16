@@ -1,0 +1,1800 @@
+{
+  "schema": 1,
+  "rom_sha256": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+  "scope": "Normal stage order; first unattended demo through exit, cleanup, ranking and attract restart; finite normal gameplay regression, not whole-game or hardware certification.",
+  "delivered_failure": {
+    "delivered_rom_sha256": "21d03ec606b069527859eaf48d613102a64f67bf2e99f889e91910f85575d26e",
+    "coldboot_prefix_frames": 6000,
+    "first_stuck_scene": {
+      "frame": "343",
+      "state": "2",
+      "substate": "6",
+      "stage": "2",
+      "busy": "1",
+      "hdma": "0",
+      "pause": "0",
+      "world_timer": "2609",
+      "main_substate": "1",
+      "accepted": "344",
+      "completed": "343",
+      "sa1_dispatch": "344",
+      "framebuffer_hash": "429243733087349713",
+      "audio_samples": "548974",
+      "cpu_pc": "13081",
+      "sa1_pc": "2229014"
+    },
+    "progress_detector": {
+      "stalls": [
+        {
+          "frame": 462,
+          "unchanged_game_video_frames": 119,
+          "busy_wait_frames": 120,
+          "audio_advancing": true,
+          "cpu_pc": 13079,
+          "sa1_pc": 2229014
+        },
+        {
+          "frame": 463,
+          "unchanged_game_video_frames": 120,
+          "busy_wait_frames": 121,
+          "audio_advancing": true,
+          "cpu_pc": 13085,
+          "sa1_pc": 2229016
+        }
+      ],
+      "max_unchanged_game_video_frames": 256,
+      "max_busy_wait_frames": 257,
+      "limit_frames": 120
+    },
+    "exact_audio_equal_to_prior_probe": true,
+    "cause": "Unrelocated JMP($0000) at028B49 reads old scratch; SA1 falls into bank22 low half and SCPU waits indefinitely. Later028AD5 also unrelocated, discovered afterfirstrepair.",
+    "new_guard": "SA1 clone code admitted only in high half of20..2F; per-video-frame framebuffer/game progress and audio sample counters.",
+    "negative_guard_exit_code": 1
+  },
+  "final_rom_coldboot_and_normal_cases": [
+    {
+      "name": "fix1-idle-600",
+      "frames": 600,
+      "metrics": {
+        "ops": 6852558,
+        "saops": 28026875,
+        "accepted": 281,
+        "completed": 281,
+        "dispatch": 0,
+        "oam": 281,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 1,
+        "migration_bad": 0,
+        "publications": 281,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958616,
+        "audio_hash_fnv64": 8659528855794609846,
+        "audio_energy": 1117.97
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "0",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "1",
+        "accepted": "281",
+        "completed": "281",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "1863199063369122717",
+        "audio_samples": "958616",
+        "cpu_pc": "39318",
+        "sa1_pc": "1065"
+      },
+      "wall_seconds": 35.696715466998285,
+      "max_rss_kib": 173768,
+      "framebuffer_sha256": "8624fb124fa01ddab14825c8473e0480d3e00f232209526e86c83dce14fb92c6",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 16,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-1200",
+      "frames": 600,
+      "metrics": {
+        "ops": 6875036,
+        "saops": 28444048,
+        "accepted": 534,
+        "completed": 534,
+        "dispatch": 0,
+        "oam": 534,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 534,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958116,
+        "audio_hash_fnv64": 3465642176352029860,
+        "audio_energy": 555.84
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "1",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "0",
+        "accepted": "534",
+        "completed": "534",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "6476199803006177205",
+        "audio_samples": "958116",
+        "cpu_pc": "33222",
+        "sa1_pc": "1067"
+      },
+      "wall_seconds": 39.60293829299917,
+      "max_rss_kib": 159712,
+      "framebuffer_sha256": "fa60ae90cd98f7dd8575aec8c2d864a2c40b1bfea3655800398a961b57ea5c79",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-600.state": "1a84d814687773f030d114499fea18aebd5c37338b53049c736b2816946dbe33"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 56,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-1800",
+      "frames": 600,
+      "metrics": {
+        "ops": 6852127,
+        "saops": 28056139,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 0,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958482,
+        "audio_hash_fnv64": 13350503759125691503,
+        "audio_energy": 5573.23
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "1",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "0",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "5209168958570985677",
+        "audio_samples": "958482",
+        "cpu_pc": "33225",
+        "sa1_pc": "1061"
+      },
+      "wall_seconds": 41.32302957999855,
+      "max_rss_kib": 157792,
+      "framebuffer_sha256": "4e458e636893371e6290008b4a06b08b9ee65f856da17ae38e3e1b1502729ef7",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-1200.state": "056793016c9efb3a61441f77ea3bcfd2cd3fc272a42632efe21ad97106824810"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-2400",
+      "frames": 600,
+      "metrics": {
+        "ops": 6801992,
+        "saops": 28250847,
+        "accepted": 594,
+        "completed": 594,
+        "dispatch": 0,
+        "oam": 594,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 594,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958572,
+        "audio_hash_fnv64": 16947044844584382443,
+        "audio_energy": 10568.8
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "1",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "0",
+        "accepted": "594",
+        "completed": "594",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "8888072535649962877",
+        "audio_samples": "958572",
+        "cpu_pc": "39340",
+        "sa1_pc": "1062"
+      },
+      "wall_seconds": 39.739689582998835,
+      "max_rss_kib": 157620,
+      "framebuffer_sha256": "985de680edccc9b2af9b4b28c1614a42227eb35075cfd61243c77feff4a7f7a6",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-1800.state": "fa6066c7f9ca3e283329019901037539c484236ce64edb56bc9c374d3e2846dc"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 6,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-3000",
+      "frames": 600,
+      "metrics": {
+        "ops": 6780207,
+        "saops": 28381590,
+        "accepted": 594,
+        "completed": 594,
+        "dispatch": 0,
+        "oam": 594,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 594,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958234,
+        "audio_hash_fnv64": 4109250610902207792,
+        "audio_energy": 31518.6
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "0",
+        "accepted": "594",
+        "completed": "594",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "12256195675542158169",
+        "audio_samples": "958234",
+        "cpu_pc": "39326",
+        "sa1_pc": "1067"
+      },
+      "wall_seconds": 37.29564262799977,
+      "max_rss_kib": 157716,
+      "framebuffer_sha256": "058956145bd9fc314f13b55c446bc5fe1e2a5968bc4446eb89019f1bcd069e4f",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-2400.state": "98024aee9fd8a1e304ba7298a0c22df2d29b41ff0f4f17b633d8ca0271cff174"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 6,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-3600",
+      "frames": 600,
+      "metrics": {
+        "ops": 6800898,
+        "saops": 28674967,
+        "accepted": 556,
+        "completed": 556,
+        "dispatch": 0,
+        "oam": 556,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 556,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958294,
+        "audio_hash_fnv64": 2842364998322708094,
+        "audio_energy": 5665.24
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "5",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "57",
+        "main_substate": "1",
+        "accepted": "556",
+        "completed": "556",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "14789119305648513829",
+        "audio_samples": "958294",
+        "cpu_pc": "39337",
+        "sa1_pc": "1064"
+      },
+      "wall_seconds": 34.272895693000464,
+      "max_rss_kib": 161828,
+      "framebuffer_sha256": "ad7ce280645a904ef8d019087a0e82e0b1200e22f731afb72ed8a3e8c3f9aad2",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-3000.state": "1032d0cf914b9b7faaa8756d6ecd409ef6622ecf7a306377f0da78e57984c09f"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 26,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-4200",
+      "frames": 600,
+      "metrics": {
+        "ops": 6920163,
+        "saops": 28173370,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 465,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958710,
+        "audio_hash_fnv64": 4180920340594236687,
+        "audio_energy": 7241.53
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "465",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "465",
+        "framebuffer_hash": "14287761552001915133",
+        "audio_samples": "958710",
+        "cpu_pc": "39498",
+        "sa1_pc": "1066"
+      },
+      "wall_seconds": 35.17691882299914,
+      "max_rss_kib": 158924,
+      "framebuffer_sha256": "af32011b4d9b97406ce3462edce81232e02932779e34115ede5093c9d76a1a60",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-3600.state": "5d35ec99eca0460083ec0cff0ed120136d2becf9c13a477e4d6266834312c8f8"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-4800",
+      "frames": 600,
+      "metrics": {
+        "ops": 7038002,
+        "saops": 27791999,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958290,
+        "audio_hash_fnv64": 16700524298924740087,
+        "audio_energy": 12134.1
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "1065",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "600",
+        "framebuffer_hash": "4899842327354022057",
+        "audio_samples": "958290",
+        "cpu_pc": "33220",
+        "sa1_pc": "1061"
+      },
+      "wall_seconds": 36.43930172999899,
+      "max_rss_kib": 158112,
+      "framebuffer_sha256": "926301be6d97a18f254af77efac397d19ed6de8431d7e60bf96264e1d2bd2c0f",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-4200.state": "e0349fffb3e47e8d29963e43675189dcb542fbb124705a5f37c03c229c0c1305"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-5400",
+      "frames": 600,
+      "metrics": {
+        "ops": 7483929,
+        "saops": 27577651,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958272,
+        "audio_hash_fnv64": 2625343270572447808,
+        "audio_energy": 11973.8
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "1665",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "600",
+        "framebuffer_hash": "14580862049252391225",
+        "audio_samples": "958272",
+        "cpu_pc": "39577",
+        "sa1_pc": "1067"
+      },
+      "wall_seconds": 38.49508399900151,
+      "max_rss_kib": 160032,
+      "framebuffer_sha256": "fad1b84ceba2659e5a4137b95530ea41cf4382916b87c027f31b8cded7a74ff9",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-4800.state": "72a6ff328bc6ab486378f2c45647e23ce1ee264aece19803abb6676e568c12e6"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-6000",
+      "frames": 600,
+      "metrics": {
+        "ops": 7239740,
+        "saops": 27433081,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958850,
+        "audio_hash_fnv64": 15157727363467526114,
+        "audio_energy": 9553.74
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "2265",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "600",
+        "framebuffer_hash": "9731600434347324257",
+        "audio_samples": "958850",
+        "cpu_pc": "39336",
+        "sa1_pc": "1064"
+      },
+      "wall_seconds": 38.34714125499886,
+      "max_rss_kib": 158624,
+      "framebuffer_sha256": "ec2309d4bef3be9b73fff69c974b04092485bfd4f3908e66bcc1debf683e24ea",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-5400.state": "6a34984b3cacd66d18a195f6d79b81cc34b51dc1a7a3c132608ee55261c26e8a"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-6600",
+      "frames": 600,
+      "metrics": {
+        "ops": 7267941,
+        "saops": 27149931,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958152,
+        "audio_hash_fnv64": 14157999984029566968,
+        "audio_energy": 18268.4
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "2865",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "600",
+        "framebuffer_hash": "10991996536376013045",
+        "audio_samples": "958152",
+        "cpu_pc": "33223",
+        "sa1_pc": "1061"
+      },
+      "wall_seconds": 40.106964109996625,
+      "max_rss_kib": 158496,
+      "framebuffer_sha256": "025d8bd13d8518d555b1673f22862a5ffb721aa382efaa6d80d6ea2024f5c074",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-6000.state": "e8d2cb17b8c74c4df3a2a51875ed25f7c639a0fb971b415084e9d847512142b0"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-7200",
+      "frames": 600,
+      "metrics": {
+        "ops": 7268177,
+        "saops": 27145363,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958390,
+        "audio_hash_fnv64": 7634595655216779446,
+        "audio_energy": 20029
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "3465",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "600",
+        "framebuffer_hash": "3540489704556391597",
+        "audio_samples": "958390",
+        "cpu_pc": "33223",
+        "sa1_pc": "1064"
+      },
+      "wall_seconds": 39.351274091997766,
+      "max_rss_kib": 158624,
+      "framebuffer_sha256": "1bb29a7b200ee2d55dd9379a282b20f6265cbcf139b6fa88f704d710b16ebed9",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-6600.state": "270eeea1a0648c46d89d55adab06d824ce72157bbe0958ae144fd648f47e6c83"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-7800",
+      "frames": 600,
+      "metrics": {
+        "ops": 7256054,
+        "saops": 27142572,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958478,
+        "audio_hash_fnv64": 8856563481210506757,
+        "audio_energy": 19312.1
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "4065",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "600",
+        "framebuffer_hash": "7404645017028102505",
+        "audio_samples": "958478",
+        "cpu_pc": "33224",
+        "sa1_pc": "1065"
+      },
+      "wall_seconds": 39.653865072999906,
+      "max_rss_kib": 158176,
+      "framebuffer_sha256": "1fc20a27771b3eaacd3d6d72f9b8e4aa19beb0ff51b98ac76dae80dfa9c5cee6",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-7200.state": "97a3dc2bedac2b102ff9ffaa79028e3b5585974c57816a968ea99d81790f4271"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-8400",
+      "frames": 600,
+      "metrics": {
+        "ops": 7283472,
+        "saops": 27099415,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958562,
+        "audio_hash_fnv64": 1033958457226894405,
+        "audio_energy": 17676.8
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "4665",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "600",
+        "framebuffer_hash": "1508529312436274913",
+        "audio_samples": "958562",
+        "cpu_pc": "39498",
+        "sa1_pc": "1063"
+      },
+      "wall_seconds": 39.25345475799986,
+      "max_rss_kib": 158644,
+      "framebuffer_sha256": "63f48a6674a2e9a863bb12e7f2c7158e8aa611d62d98a20e9457efc96216d675",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-7800.state": "e8fc1ed66a3decdc96ae9ddca6bb2862321c3c000df6694935bf3ca8be165373"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-9000",
+      "frames": 600,
+      "metrics": {
+        "ops": 7412670,
+        "saops": 26862041,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 600,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958548,
+        "audio_hash_fnv64": 9261097627206112393,
+        "audio_energy": 22108.6
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "5265",
+        "main_substate": "1",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "600",
+        "framebuffer_hash": "14303971376983948997",
+        "audio_samples": "958548",
+        "cpu_pc": "39321",
+        "sa1_pc": "1064"
+      },
+      "wall_seconds": 41.40421575899745,
+      "max_rss_kib": 158880,
+      "framebuffer_sha256": "4ca9650de03bae327c31cec8a1675ac96fbd9ca2e0d8e8cf483a55c38f0b77bb",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-8400.state": "d0315887ad9436d0a926399ac770aed2fa2b26266c301056f332dbd537df75f4"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-9600",
+      "frames": 600,
+      "metrics": {
+        "ops": 7042264,
+        "saops": 28111712,
+        "accepted": 574,
+        "completed": 574,
+        "dispatch": 76,
+        "oam": 574,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 574,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 957966,
+        "audio_hash_fnv64": 14763289493838581285,
+        "audio_energy": 4263.09
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "12",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "4",
+        "accepted": "574",
+        "completed": "574",
+        "sa1_dispatch": "76",
+        "framebuffer_hash": "3126157129561094785",
+        "audio_samples": "957966",
+        "cpu_pc": "39498",
+        "sa1_pc": "1065"
+      },
+      "wall_seconds": 39.072242921,
+      "max_rss_kib": 159968,
+      "framebuffer_sha256": "48de6728395a87fa88954c500fcc9a77a83fe02cb5985661fcbd1192248296f9",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-9000.state": "baee5a948c05ed237a2bd4750fe50f896de631526070c95b6d91199283966700"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 18,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-10200",
+      "frames": 600,
+      "metrics": {
+        "ops": 6857897,
+        "saops": 28435895,
+        "accepted": 582,
+        "completed": 582,
+        "dispatch": 0,
+        "oam": 582,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 582,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958868,
+        "audio_hash_fnv64": 5194961768014632398,
+        "audio_energy": 1158.98
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "0",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "1",
+        "accepted": "582",
+        "completed": "582",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "1863199063369122717",
+        "audio_samples": "958868",
+        "cpu_pc": "39498",
+        "sa1_pc": "1067"
+      },
+      "wall_seconds": 34.734912808002264,
+      "max_rss_kib": 157860,
+      "framebuffer_sha256": "8624fb124fa01ddab14825c8473e0480d3e00f232209526e86c83dce14fb92c6",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-9600.state": "d5c01c2b30aac03b02ad511ae1df6d4417fbafcaef4ae9256e71e8f30c24c004"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 16,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-idle-10800",
+      "frames": 600,
+      "metrics": {
+        "ops": 6881494,
+        "saops": 28418400,
+        "accepted": 534,
+        "completed": 534,
+        "dispatch": 0,
+        "oam": 534,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 534,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958032,
+        "audio_hash_fnv64": 1885820352035762148,
+        "audio_energy": 602.06
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "1",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "0",
+        "accepted": "534",
+        "completed": "534",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "13692744972736251949",
+        "audio_samples": "958032",
+        "cpu_pc": "33220",
+        "sa1_pc": "1060"
+      },
+      "wall_seconds": 39.10552962099973,
+      "max_rss_kib": 159700,
+      "framebuffer_sha256": "1fa258561ba4cdc1fd6997d91993f635e9f8800c7f82f353981011bda053de41",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-10200.state": "98efd19e6b217f3a97a9fff4a12aa79a55096e4683eab5753f95a826125370b6"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 56,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-normal-boot600",
+      "frames": 600,
+      "metrics": {
+        "ops": 6922036,
+        "saops": 28049693,
+        "accepted": 240,
+        "completed": 240,
+        "dispatch": 0,
+        "oam": 240,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 1,
+        "migration_bad": 0,
+        "publications": 240,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958222,
+        "audio_hash_fnv64": 11950599251503293447,
+        "audio_energy": 48.6234
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "1",
+        "substate": "0",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "0",
+        "main_substate": "1",
+        "accepted": "240",
+        "completed": "240",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "11780631006453371473",
+        "audio_samples": "958222",
+        "cpu_pc": "33222",
+        "sa1_pc": "1066"
+      },
+      "wall_seconds": 34.37817046700002,
+      "max_rss_kib": 174916,
+      "framebuffer_sha256": "ea6d4afebd27545a2d4feabfcad1135ba2181fe5042188cd7ecedc8b26f0da9f",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "coldboot-inputs-boot600.txt": "3b7616f312b3708290a823d5844264f6bf3b0c5ed781bad25f22355fe702849d"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 39,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-normal-play780",
+      "frames": 780,
+      "metrics": {
+        "ops": 9236149,
+        "saops": 36768937,
+        "accepted": 679,
+        "completed": 679,
+        "dispatch": 16,
+        "oam": 680,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 679,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 1245924,
+        "audio_hash_fnv64": 11482791882152499722,
+        "audio_energy": 10477.3
+      },
+      "last_scene": {
+        "frame": "779",
+        "state": "4",
+        "substate": "6",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "16",
+        "main_substate": "0",
+        "accepted": "679",
+        "completed": "679",
+        "sa1_dispatch": "16",
+        "framebuffer_hash": "7932966734756425449",
+        "audio_samples": "1245924",
+        "cpu_pc": "39321",
+        "sa1_pc": "1065"
+      },
+      "wall_seconds": 50.63613352399989,
+      "max_rss_kib": 164672,
+      "framebuffer_sha256": "9f4d4a6eeca1f9b51d84427d858478042b8dcd845d6b37216d9bef03890ab05e",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "coldboot-inputs-stage2-select780.txt": "ec5f85eb5b1359cf7594c039913d2e2260faaaa5a677dc641b8dc6e884d079c2",
+          "fix1-normal-boot600.state": "9774b1254ddbc2060a28366ce8027574173d2dd934e5660808a03dff2936fe9d"
+        },
+        "frames": 780,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 27,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-normal-pause240",
+      "frames": 240,
+      "metrics": {
+        "ops": 2736069,
+        "saops": 11316763,
+        "accepted": 240,
+        "completed": 240,
+        "dispatch": 240,
+        "oam": 240,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 240,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 383530,
+        "audio_hash_fnv64": 11556513540828562320,
+        "audio_energy": 2423.38
+      },
+      "last_scene": {
+        "frame": "239",
+        "state": "4",
+        "substate": "6",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "136",
+        "main_substate": "0",
+        "accepted": "240",
+        "completed": "240",
+        "sa1_dispatch": "240",
+        "framebuffer_hash": "12372941263748877529",
+        "audio_samples": "383530",
+        "cpu_pc": "39339",
+        "sa1_pc": "1065"
+      },
+      "wall_seconds": 13.614789125000243,
+      "max_rss_kib": 157772,
+      "framebuffer_sha256": "c0aa0f2c2512f23b6049569b8467a2564e71fabf3d3d1d8055c056597290bce7",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "normal-pause240.txt": "32d47be328412727cbe471b8a26e94b8acf6ddb0aeb62f18270c432e09839413",
+          "fix1-normal-play780.state": "ec56b67dcbb6de0e9aa2494f986ff958fce919c2afb7c88224e866b5930e3018"
+        },
+        "frames": 240,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-normal-rush600",
+      "frames": 600,
+      "metrics": {
+        "ops": 6931574,
+        "saops": 28104347,
+        "accepted": 600,
+        "completed": 600,
+        "dispatch": 563,
+        "oam": 600,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 600,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958854,
+        "audio_hash_fnv64": 15040637963585257798,
+        "audio_energy": 10819.6
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "4",
+        "substate": "7",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "37",
+        "main_substate": "0",
+        "accepted": "600",
+        "completed": "600",
+        "sa1_dispatch": "563",
+        "framebuffer_hash": "7944964553564264605",
+        "audio_samples": "958854",
+        "cpu_pc": "33221",
+        "sa1_pc": "1067"
+      },
+      "wall_seconds": 37.09163702799924,
+      "max_rss_kib": 157780,
+      "framebuffer_sha256": "209b24c103fa8b8a808a5f2c94971a6537cd11418ac9a85be6c9ed5be7a73a67",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "coldboot-inputs-rush600.txt": "96ad6cf523f952ce38482f8a953a13fcd12a439af38821e3d1cd276a79239db4",
+          "fix1-normal-pause240.state": "cb40dd6aab153c9ba2ae3ede98edebeb89d707d2c6fe5b0738f34ba15eb3674c"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 0,
+        "limit_frames": 120
+      }
+    },
+    {
+      "name": "fix1-normal-respawn600",
+      "frames": 600,
+      "metrics": {
+        "ops": 6877080,
+        "saops": 28503449,
+        "accepted": 573,
+        "completed": 573,
+        "dispatch": 253,
+        "oam": 573,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 573,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 957946,
+        "audio_hash_fnv64": 10126209543418418207,
+        "audio_energy": 3607.28
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "4",
+        "substate": "6",
+        "stage": "0",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "253",
+        "main_substate": "0",
+        "accepted": "573",
+        "completed": "573",
+        "sa1_dispatch": "253",
+        "framebuffer_hash": "6220602813204226181",
+        "audio_samples": "957946",
+        "cpu_pc": "39340",
+        "sa1_pc": "1065"
+      },
+      "wall_seconds": 36.13303190000079,
+      "max_rss_kib": 162920,
+      "framebuffer_sha256": "84a22a1a215e025a1789f92e8329f389d626ec26c25dc0d534979a73c8492353",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "candidate30.sfc": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "normal-idle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-normal-rush600.state": "65a89b93919902ff1131d970ac2a57be1cccb66b0cccc5f8aa6ff443045e64b5"
+        },
+        "frames": 600,
+        "observer_off": false
+      },
+      "progress": {
+        "stalls": [],
+        "max_unchanged_game_video_frames": 0,
+        "max_busy_wait_frames": 26,
+        "limit_frames": 120
+      }
+    }
+  ],
+  "first_attract_cycle": {
+    "frame_index_base": 0,
+    "frames": 10800,
+    "events": [
+      {
+        "event": "first_demo_play",
+        "frame": 3734,
+        "stage": 2
+      },
+      {
+        "event": "first_demo_end",
+        "frame": 9236,
+        "stage": 2
+      },
+      {
+        "event": "cleanup",
+        "frame": 9284,
+        "stage": 2
+      },
+      {
+        "event": "ranking",
+        "frame": 9286,
+        "stage": 2
+      },
+      {
+        "event": "ranking_end",
+        "frame": 9877,
+        "stage": 2
+      },
+      {
+        "event": "restart_initialize",
+        "frame": 9879,
+        "stage": 0
+      },
+      {
+        "event": "attract_restart",
+        "frame": 9880,
+        "stage": 0
+      }
+    ],
+    "first_demo_exit_to_attract_restart": true,
+    "full_cycle_and_next_entry": false,
+    "progress": {
+      "stalls": [],
+      "max_unchanged_game_video_frames": 0,
+      "max_busy_wait_frames": 56,
+      "limit_frames": 120
+    }
+  },
+  "normal_play_milestones": {
+    "normal_stage": 0,
+    "first_gameplay_frame_in_play_case": 763,
+    "paused_frames": 120,
+    "pause_resumed": true,
+    "death_and_respawn_events": [
+      {
+        "substate": 7,
+        "frame_from_rush_start": 562
+      },
+      {
+        "substate": 8,
+        "frame_from_rush_start": 722
+      },
+      {
+        "substate": 6,
+        "frame_from_rush_start": 946
+      }
+    ],
+    "respawn_gameplay_timer": 253
+  },
+  "same_layout_control_cases": [
+    {
+      "name": "fix1-control-6600",
+      "frames": 600,
+      "metrics": {
+        "ops": 7132820,
+        "saops": 28380443,
+        "accepted": 588,
+        "completed": 588,
+        "dispatch": 0,
+        "oam": 588,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 588,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958604,
+        "audio_hash_fnv64": 6096778032916635679,
+        "audio_energy": 18812.5
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "2853",
+        "main_substate": "1",
+        "accepted": "588",
+        "completed": "588",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "5355023301419115785",
+        "audio_samples": "958604",
+        "cpu_pc": "39498",
+        "sa1_pc": "1062"
+      },
+      "wall_seconds": 38.99757239899918,
+      "max_rss_kib": 158972,
+      "framebuffer_sha256": "7a9310612c12c037fe9d6c3501a9752ddf68de8700a356914958a7ae4264db3c",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "fix1-control.sfc": "bd345dba78ddf570f31d6efe577be5ca7ae357e9ff8c7cabb7da6e28ef487410",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-6000.state": "e8d2cb17b8c74c4df3a2a51875ed25f7c639a0fb971b415084e9d847512142b0"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    },
+    {
+      "name": "fix1-control-7200",
+      "frames": 600,
+      "metrics": {
+        "ops": 7115326,
+        "saops": 28387683,
+        "accepted": 575,
+        "completed": 575,
+        "dispatch": 0,
+        "oam": 575,
+        "sa1_escape_sites": 0,
+        "mixed_context_bad": 0,
+        "migration_checks": 0,
+        "migration_bad": 0,
+        "publications": 575,
+        "publication_bad": 0,
+        "publication_byte_bad": 0,
+        "audio_samples": 958604,
+        "audio_hash_fnv64": 8201618452455737629,
+        "audio_energy": 18336
+      },
+      "last_scene": {
+        "frame": "599",
+        "state": "2",
+        "substate": "6",
+        "stage": "2",
+        "busy": "0",
+        "hdma": "0",
+        "pause": "0",
+        "world_timer": "3440",
+        "main_substate": "1",
+        "accepted": "575",
+        "completed": "575",
+        "sa1_dispatch": "0",
+        "framebuffer_hash": "12993068980829249177",
+        "audio_samples": "958604",
+        "cpu_pc": "39318",
+        "sa1_pc": "1062"
+      },
+      "wall_seconds": 36.93326646299829,
+      "max_rss_kib": 158956,
+      "framebuffer_sha256": "cfd6f187b1eb93232145fc13d89476e123f1bec1c8185dd35539ca78c4044672",
+      "input_provenance": {
+        "files": {
+          "coldboot-resident-probe": "2eb8236ea8decc62d526ccf96b9e2843b764bd16db1612c7f58b09a286382904",
+          "fix1-control.sfc": "bd345dba78ddf570f31d6efe577be5ca7ae357e9ff8c7cabb7da6e28ef487410",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "idle.input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix1-idle-6600.state": "270eeea1a0648c46d89d55adab06d824ce72157bbe0958ae144fd648f47e6c83"
+        },
+        "frames": 600,
+        "observer_off": false
+      }
+    }
+  ],
+  "equal_completed_update_comparisons": [
+    {
+      "accelerated": "fix1-idle-6600",
+      "same_layout_scpu_control": "fix1-control-6600",
+      "accelerated_completed": 600,
+      "control_completed": 588,
+      "gain_percent": 2.0408163265306145,
+      "common_updates_compared": 588,
+      "mismatches": [],
+      "compared_fields": [
+        "main",
+        "phase",
+        "substate",
+        "stage",
+        "world_timer",
+        "object_hash"
+      ],
+      "object_hash_scope": "FNV64 RAM offsets 0200..17ff at CPU update completion; not whole-state equivalence"
+    },
+    {
+      "accelerated": "fix1-idle-7200",
+      "same_layout_scpu_control": "fix1-control-7200",
+      "accelerated_completed": 600,
+      "control_completed": 575,
+      "gain_percent": 4.347826086956519,
+      "common_updates_compared": 575,
+      "mismatches": [],
+      "compared_fields": [
+        "main",
+        "phase",
+        "substate",
+        "stage",
+        "world_timer",
+        "object_hash"
+      ],
+      "object_hash_scope": "FNV64 RAM offsets 0200..17ff at CPU update completion; not whole-state equivalence"
+    }
+  ],
+  "observer_on_off": {
+    "cases": [
+      {
+        "on": "fix1-normal-boot600",
+        "off": "fix1-normal-boot600-off",
+        "file_hashes": {
+          ".state": "9774b1254ddbc2060a28366ce8027574173d2dd934e5660808a03dff2936fe9d",
+          ".bwram": "e149f64b892fc55ef3e8c26409d1681f868bc0df156db6f899b5de5e3b9680d3",
+          ".iram": "d0a605f76c26f82d5e7e30127bc326f32d9bc9a91f6417144ec8788599f03441",
+          ".ppm": "ea6d4afebd27545a2d4feabfcad1135ba2181fe5042188cd7ecedc8b26f0da9f"
+        },
+        "audio": {
+          "audio_samples": 958222,
+          "audio_hash_fnv64": 11950599251503293447,
+          "audio_energy": 48.6234
+        }
+      },
+      {
+        "on": "fix1-idle-6600",
+        "off": "fix1-idle-6600-off",
+        "file_hashes": {
+          ".state": "270eeea1a0648c46d89d55adab06d824ce72157bbe0958ae144fd648f47e6c83",
+          ".bwram": "35a7d916a6570bbbce11070ed87d93e2a5e088e6773291f2a1e270708c3b0755",
+          ".iram": "1c4f078966ef7b542c1018641ced4d5478d99e7d5fcfa6b86743f5f852735f1f",
+          ".ppm": "025d8bd13d8518d555b1673f22862a5ffb721aa382efaa6d80d6ea2024f5c074"
+        },
+        "audio": {
+          "audio_samples": 958152,
+          "audio_hash_fnv64": 14157999984029566968,
+          "audio_energy": 18268.4
+        }
+      }
+    ],
+    "all_equal": true
+  },
+  "patch_roundtrip": {
+    "source_read_bytes": 524257,
+    "target_literal_bytes": 6530,
+    "source_copy_bytes": 1045937,
+    "target_copy_bytes": 2617580,
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "target_sha256": "ed61abffd7ea313c1a03567178f1c52acbdd3e58c3b9a0b099764552f4769bbd",
+    "patch_sha256": "3edcf9a32fa832025e3f540c40444334d8ee287715847742b9bdfcae1c8fbd2e",
+    "patch_bytes": 14892,
+    "roundtrip_equal": true
+  },
+  "unchanged_early_prefix": {
+    "600": {
+      ".state": true,
+      ".bwram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".updates.csv": true
+    },
+    "1200": {
+      ".state": true,
+      ".bwram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".updates.csv": true
+    },
+    "1800": {
+      ".state": true,
+      ".bwram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".updates.csv": true
+    },
+    "2400": {
+      ".state": true,
+      ".bwram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".updates.csv": true
+    },
+    "3000": {
+      ".state": true,
+      ".bwram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".updates.csv": true
+    },
+    "3600": {
+      ".state": true,
+      ".bwram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".updates.csv": true
+    },
+    "4200": {
+      ".state": true,
+      ".bwram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".updates.csv": true
+    },
+    "4800": {
+      ".state": true,
+      ".bwram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".updates.csv": true
+    },
+    "5400": {
+      ".state": true,
+      ".bwram": true,
+      ".iram": true,
+      ".ppm": true,
+      ".updates.csv": true
+    }
+  },
+  "tests": {
+    "passed": 74,
+    "skipped": 0,
+    "log_sha256": "ece63f2f83af2ec49808012553cb5a135ca82b172f6ba32537e1e0e0dab53603"
+  },
+  "deterministic_rebuild_equal": true,
+  "limits": [
+    "No all-stage, all-weapon, two-player or hardware certification.",
+    "Object-state equal-prefix checks are not whole-state equivalence.",
+    "Audio outputs are monitored, not asserted waveform/time identical after acceleration.",
+    "Raw ROM, BPS, saves, traces and images excluded from repository."
+  ]
+}

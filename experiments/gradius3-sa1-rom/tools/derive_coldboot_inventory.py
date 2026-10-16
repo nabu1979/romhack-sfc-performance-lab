@@ -11,7 +11,7 @@ for f in args.audits.glob('*.audit.tsv'):
  if '-v' in f.name or f.name.startswith('v'):continue
  for r in csv.DictReader(f.open(),delimiter='\t'):
   pc=int(r['pc'],16);op=int(r['op'],16);a=int(r['arg'],16);b=int(r['dbr'],16);mode=r['mode']
-  if pc>=0x100000:continue
+  if pc>=0x100000 or not pc&0x8000:continue
   if mode in ['absolute','absoluteX','absoluteY'] and a<0x2000 and b<0x40 and op not in [0x20,0x4c]:
    effective=[int(a,16) for a in r['effective'].split(',') if a]
    if effective and all((a&0xffff)<0x2000 for a in effective):inv['low_absolute'].add(pc)
@@ -26,8 +26,8 @@ for f in args.audits.glob('*.audit.tsv'):
  if '-v' not in f.name and not f.name.startswith('v'):continue
  for r in csv.DictReader(f.open(),delimiter='\t'):
   pc=int(r['pc'],16);observed_op=int(r['op'],16)
-  if r['region']=='4' and 0x208000<=pc<0x300000:pc-=0x200000
-  elif pc>=0x100000:continue
+  if r['region']=='4' and 0x208000<=pc<0x300000 and pc&0x8000:pc-=0x200000
+  elif pc>=0x100000 or not pc&0x8000:continue
   p=off(pc)
   if p>=len(source) or source[p]!=observed_op:continue
   op=observed_op;mode=r['mode'];b=int(r['dbr'],16)
@@ -43,7 +43,10 @@ for f in args.audits.glob('*.audit.tsv'):
    a=int.from_bytes(source[p+1:p+4],'little')
    if 0x7d0000<=a<0x800000:inv['long_wram'].add(pc)
    elif a<0x2000:lowlong.add(pc)
-for k,v in json.loads((R/'source/coldboot-static-reviewed-sites.json').read_text()).items():inv[k].update(v)
+for name in ['coldboot-static-reviewed-sites.json','normal-static-reviewed-sites.json','demo-freeze-reviewed-sites.json']:
+ reviewed=json.loads((R/'source'/name).read_text())
+ for k in inv:inv[k].update(reviewed.get(k,[]))
 (args.output/'coldboot-expanded-sites.json').write_text(json.dumps({k:sorted(v) for k,v in inv.items()},indent=2)+'\n')
 (args.output/'coldboot-low-long-sites.json').write_text(json.dumps(sorted(lowlong))+'\n')
 print({k:len(v) for k,v in inv.items()},'lowlong',len(lowlong))
+

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Aggregate private normal-play trials without publishing ROMs, saves or raw traces."""
+"""Historical candidate12 aggregator and shared case readers; use summarize_demo_fix.py for the repaired release."""
 import argparse,csv,hashlib,json,re
 from pathlib import Path
 
@@ -16,15 +16,16 @@ def read_case(root,name,guarded=True):
     if guarded:
         access=json.loads((root/(name+'.access.json')).read_text())
         assert not access['unexpected_wram_accesses'],name
-    scenes=list(csv.DictReader((root/(name+'.scenes.csv')).open()))
+    with (root/(name+'.scenes.csv')).open() as stream:scenes=list(csv.DictReader(stream))
     return {'name':name,'frames':len(scenes),'metrics':stats,'last_scene':scenes[-1],
             'wall_seconds':resource['wall_seconds'],'max_rss_kib':resource['max_rss_kib'],
             'framebuffer_sha256':hashlib.sha256((root/(name+'.ppm')).read_bytes()).hexdigest(),
             'input_provenance':json.loads((root/(name+'.inputs.json')).read_text())}
 
 def compare(root,left,right):
-    a=list(csv.DictReader((root/(left+'.updates.csv')).open()))
-    b=list(csv.DictReader((root/(right+'.updates.csv')).open()))
+    with (root/(left+'.updates.csv')).open() as stream:a=list(csv.DictReader(stream))
+    with (root/(right+'.updates.csv')).open() as stream:b=list(csv.DictReader(stream))
+    assert a and b,(left,right,'Empty comparison is not evidence')
     fields=['main','phase','substate','stage','world_timer','object_hash']
     mismatches=[i+1 for i,(x,y) in enumerate(zip(a,b)) if any(x[k]!=y[k] for k in fields)]
     assert not mismatches,(left,right,mismatches[:10])

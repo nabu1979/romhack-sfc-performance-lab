@@ -56,6 +56,59 @@ class NormalGameplayTests(unittest.TestCase):
         for phase in [0, 2, 3, 4, 5]: self.assertFalse(self.admits(2, phase, 6, 2))
         for main in [0, 1, 3, 5]: self.assertFalse(self.admits(main, 1, 6, 2))
 
+    def test_late_demo_indirect_scratch_relocated(self):
+        self.require_source()
+        address=0x028b49
+        offset=lambda pc:(pc>>16)*0x8000+(pc&0x7fff)
+        self.assertEqual(self.source[offset(address):offset(address)+3],bytes([0x6c,0,0]))
+        for bank in [0x100000,0x200000]:
+            at=bank+offset(address)
+            self.assertEqual(self.rom[at:at+3],bytes([0x6c,0,0x60]))
+
+    def test_ranking_scratch_descriptors_are_relocated(self):
+        self.require_source()
+        for pc in [0xd031,0xd048]:
+            at=pc&0x7fff
+            self.assertEqual(self.source[at:at+3],bytes([0xa2,0x10,0]))
+            for base in [0x100000,0x200000]:
+                self.assertEqual(self.rom[base+at:base+at+3],bytes([0xa2,0x10,0x60]))
+
+    def test_demo_script_is_not_shortened(self):
+        self.require_source()
+        start=(0x0d*0x8000)+(0xe600&0x7fff)
+        end=(0x0d*0x8000)+(0xe92a&0x7fff)
+        for base in [0,0x100000,0x200000]:
+            self.assertEqual(self.rom[base+start:base+end],self.source[start:end])
+
+    def test_demo_freeze_typed_inventory(self):
+        self.require_source()
+        inventory=json.loads((R/'source/demo-freeze-reviewed-sites.json').read_text())
+        for key in ['low_absolute','indirect_jump','long_control']:
+            for pc in inventory[key]:
+                at=(pc>>16)*0x8000+(pc&0x7fff)
+                op=self.source[at]
+                arg=int.from_bytes(self.source[at+1:at+3],'little')
+                if key=='low_absolute':
+                    self.assertIn(op,[0x6d,0x79,0x8d,0x99,0x9c,0xac,0xad,0xb9,0xcc,0xcd,0xed,0xee,0xbd,0xae,0xce])
+                    self.assertLess(arg,0x2000)
+                elif key=='indirect_jump':
+                    self.assertEqual(op,0x6c);self.assertLess(arg,0x2000)
+                else:self.assertIn(op,[0x22,0x5c])
+
+    def test_freeze_inventory_applied_to_rom_copies(self):
+        self.require_source()
+        inventory=json.loads((R/'source/demo-freeze-reviewed-sites.json').read_text())
+        for kind in ['low_absolute','indirect_jump']:
+            for pc in inventory[kind]:
+                at=(pc>>16)*0x8000+(pc&0x7fff)
+                old=int.from_bytes(self.source[at+1:at+3],'little')
+                for base in [0x100000,0x200000]:
+                    self.assertEqual(int.from_bytes(self.rom[base+at+1:base+at+3],'little'),old+0x6000,hex(pc))
+        for pc in inventory['long_control']:
+            at=(pc>>16)*0x8000+(pc&0x7fff)
+            old=int.from_bytes(self.source[at+1:at+4],'little')
+            self.assertEqual(int.from_bytes(self.rom[0x200000+at+1:0x200000+at+4],'little'),old+0x200000,hex(pc))
+
     def test_reviewed_source_bytes(self):
         self.require_source()
         inventory = json.loads((R / 'source/normal-static-reviewed-sites.json').read_text())

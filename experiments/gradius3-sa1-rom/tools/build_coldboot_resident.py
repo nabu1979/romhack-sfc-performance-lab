@@ -90,6 +90,11 @@ def build(source,inventory,expanded,low_long_sites,plant_start=False):
  for pc,old in [(0xeed5,0x7f),(0xef59,0x7f)]+[(a,0x7e) for a in [0x0296f0,0x0297ff,0x029888,0x02a079,0x02b6c4,0x02c5a0,0x02c5f3,0x02cc42,0x02dfdc,0x02f061,0x02f088,0x02fc24,0x02fc89]]:
   assert source[off(pc):off(pc)+4]==bytes([0xa9,old,0x48,0xab]),hex(pc)
   both(pc+1,[old-0x3e])
+ # Ranking text descriptors are constructed at relocated DP10, then passed as X.
+ # Other callers pass ROM descriptors, so mixed text-reader operands stay zero.
+ for pc in [0xd031,0xd048]:
+  assert source[off(pc):off(pc)+3]==bytes([0xa2,0x10,0]),hex(pc)
+  both(pc+1,[0x10,0x60])
  # Optional owner trial starts a new normal game at the plant stage. This is
  # a ROM-side practice selector, not a saved-state dependency or invincibility.
  if plant_start:
