@@ -32,7 +32,7 @@ Cumulative DMA hashes remain different after this event until a logging process 
 
 ## Normal controls and observer checks
 
-A 5,400-frame cold-start/controller route covers starting from the title, ordinary stage-one play, death, map/blank transition, and visible restored Arthur at the stage-one start with the remaining count decreasing from 1 to 0. A further 600 idle frames after revival complete normally. Separate 600-frame input branches cover movement/attack/jump and pause/unpause; pause produces zero updates for the first 300 frames and 300 updates for the next 300.
+A 5,400-frame cold-start/controller route covers starting from the title, ordinary stage-one play, death, map/blank transition, and visible restored Arthur at the stage-one start with the remaining count decreasing from 1 to 0. The last 600 frames of this route are an idle continuation after revival and complete normally. Separate 600-frame input branches cover movement/attack/jump and pause/unpause; pause produces zero updates for the first 300 frames and 300 updates for the next 300.
 
 Final-ROM observer-disabled cold boot and the observed run have identical full WRAM, screenshot and serialized state at frame 600. Minimum observed arithmetic result-read delays are 82 master clocks for multiplication and 138 for division; the original explicit wait instructions are unchanged.
 
