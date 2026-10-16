@@ -1,0 +1,867 @@
+{
+  "source_sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+  "reference_natural_cases": 30,
+  "reference_synthetic_cases": 21,
+  "fixed_bytes": 1204,
+  "coverage": [
+    {
+      "case": 0,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 14,
+      "dynamic_bytes": 837,
+      "with_recommended_fixed_bytes": 2041
+    },
+    {
+      "case": 1,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 12,
+      "dynamic_bytes": 746,
+      "with_recommended_fixed_bytes": 1950
+    },
+    {
+      "case": 2,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 12,
+      "dynamic_bytes": 730,
+      "with_recommended_fixed_bytes": 1934
+    },
+    {
+      "case": 3,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 12,
+      "dynamic_bytes": 738,
+      "with_recommended_fixed_bytes": 1942
+    },
+    {
+      "case": 4,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 10,
+      "dynamic_bytes": 623,
+      "with_recommended_fixed_bytes": 1827
+    },
+    {
+      "case": 5,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 10,
+      "dynamic_bytes": 631,
+      "with_recommended_fixed_bytes": 1835
+    },
+    {
+      "case": 6,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 10,
+      "dynamic_bytes": 655,
+      "with_recommended_fixed_bytes": 1859
+    },
+    {
+      "case": 7,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 10,
+      "dynamic_bytes": 735,
+      "with_recommended_fixed_bytes": 1939
+    },
+    {
+      "case": 8,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 10,
+      "dynamic_bytes": 607,
+      "with_recommended_fixed_bytes": 1811
+    },
+    {
+      "case": 9,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 476,
+      "with_recommended_fixed_bytes": 1680
+    },
+    {
+      "case": 10,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 6,
+      "dynamic_bytes": 377,
+      "with_recommended_fixed_bytes": 1581
+    },
+    {
+      "case": 11,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 6,
+      "dynamic_bytes": 377,
+      "with_recommended_fixed_bytes": 1581
+    },
+    {
+      "case": 12,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 6,
+      "dynamic_bytes": 377,
+      "with_recommended_fixed_bytes": 1581
+    },
+    {
+      "case": 13,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 6,
+      "dynamic_bytes": 377,
+      "with_recommended_fixed_bytes": 1581
+    },
+    {
+      "case": 14,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 6,
+      "dynamic_bytes": 377,
+      "with_recommended_fixed_bytes": 1581
+    },
+    {
+      "case": 15,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 476,
+      "with_recommended_fixed_bytes": 1680
+    },
+    {
+      "case": 16,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 420,
+      "with_recommended_fixed_bytes": 1624
+    },
+    {
+      "case": 17,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 6,
+      "dynamic_bytes": 345,
+      "with_recommended_fixed_bytes": 1549
+    },
+    {
+      "case": 18,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 484,
+      "with_recommended_fixed_bytes": 1688
+    },
+    {
+      "case": 19,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 484,
+      "with_recommended_fixed_bytes": 1688
+    },
+    {
+      "case": 20,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 476,
+      "with_recommended_fixed_bytes": 1680
+    },
+    {
+      "case": 21,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 484,
+      "with_recommended_fixed_bytes": 1688
+    },
+    {
+      "case": 22,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 484,
+      "with_recommended_fixed_bytes": 1688
+    },
+    {
+      "case": 23,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 492,
+      "with_recommended_fixed_bytes": 1696
+    },
+    {
+      "case": 24,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 10,
+      "dynamic_bytes": 575,
+      "with_recommended_fixed_bytes": 1779
+    },
+    {
+      "case": 25,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 468,
+      "with_recommended_fixed_bytes": 1672
+    },
+    {
+      "case": 26,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 6,
+      "dynamic_bytes": 409,
+      "with_recommended_fixed_bytes": 1613
+    },
+    {
+      "case": 27,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 10,
+      "dynamic_bytes": 559,
+      "with_recommended_fixed_bytes": 1763
+    },
+    {
+      "case": 28,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 428,
+      "with_recommended_fixed_bytes": 1632
+    },
+    {
+      "case": 29,
+      "all_observed_nonstack_oam_wram_reads_covered": true,
+      "descriptors": 8,
+      "dynamic_bytes": 420,
+      "with_recommended_fixed_bytes": 1624
+    }
+  ],
+  "synthetic": [
+    {
+      "name": "empty",
+      "success": true,
+      "error": 0,
+      "options": {}
+    },
+    {
+      "name": "arthur_only",
+      "success": true,
+      "error": 0,
+      "options": {}
+    },
+    {
+      "name": "single_list",
+      "success": true,
+      "error": 0,
+      "options": {}
+    },
+    {
+      "name": "bad_record_low",
+      "success": false,
+      "error": 2,
+      "options": {}
+    },
+    {
+      "name": "bad_record_high",
+      "success": false,
+      "error": 2,
+      "options": {}
+    },
+    {
+      "name": "bad_record_stride",
+      "success": false,
+      "error": 2,
+      "options": {}
+    },
+    {
+      "name": "bad_list_count",
+      "success": false,
+      "error": 1,
+      "options": {}
+    },
+    {
+      "name": "bad_header",
+      "success": false,
+      "error": 3,
+      "options": {}
+    },
+    {
+      "name": "zero_count",
+      "success": false,
+      "error": 4,
+      "options": {}
+    },
+    {
+      "name": "large_count",
+      "success": false,
+      "error": 5,
+      "options": {}
+    },
+    {
+      "name": "frame_wrap",
+      "success": false,
+      "error": 6,
+      "options": {}
+    },
+    {
+      "name": "exact_bank_end",
+      "success": true,
+      "error": 0,
+      "options": {}
+    },
+    {
+      "name": "descriptor_budget",
+      "success": false,
+      "error": 7,
+      "options": {
+        "max_descriptors": 2
+      }
+    },
+    {
+      "name": "exact_byte_budget",
+      "success": true,
+      "error": 0,
+      "options": {
+        "byte_budget": 150
+      }
+    },
+    {
+      "name": "byte_budget",
+      "success": false,
+      "error": 8,
+      "options": {
+        "byte_budget": 149
+      }
+    },
+    {
+      "name": "reserved_budget",
+      "success": false,
+      "error": 8,
+      "options": {
+        "byte_budget": 4000,
+        "reserved_bytes": 3851
+      }
+    },
+    {
+      "name": "word_count",
+      "success": true,
+      "error": 0,
+      "options": {}
+    },
+    {
+      "name": "frame_pointer_sum_wrap",
+      "success": true,
+      "error": 0,
+      "options": {}
+    },
+    {
+      "name": "exact_descriptor_capacity",
+      "success": true,
+      "error": 0,
+      "options": {}
+    },
+    {
+      "name": "over_descriptor_capacity",
+      "success": false,
+      "error": 7,
+      "options": {}
+    },
+    {
+      "name": "last_record",
+      "success": true,
+      "error": 0,
+      "options": {}
+    }
+  ],
+  "bsnes": [
+    {
+      "name": "natural_00",
+      "success": true,
+      "status": 0,
+      "descriptors": 14,
+      "dynamic_bytes": 837,
+      "master_clocks": 17682,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_01",
+      "success": true,
+      "status": 0,
+      "descriptors": 12,
+      "dynamic_bytes": 746,
+      "master_clocks": 15404,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_02",
+      "success": true,
+      "status": 0,
+      "descriptors": 12,
+      "dynamic_bytes": 730,
+      "master_clocks": 15404,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_03",
+      "success": true,
+      "status": 0,
+      "descriptors": 12,
+      "dynamic_bytes": 738,
+      "master_clocks": 15404,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_04",
+      "success": true,
+      "status": 0,
+      "descriptors": 10,
+      "dynamic_bytes": 623,
+      "master_clocks": 13126,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_05",
+      "success": true,
+      "status": 0,
+      "descriptors": 10,
+      "dynamic_bytes": 631,
+      "master_clocks": 13126,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_06",
+      "success": true,
+      "status": 0,
+      "descriptors": 10,
+      "dynamic_bytes": 655,
+      "master_clocks": 13078,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_07",
+      "success": true,
+      "status": 0,
+      "descriptors": 10,
+      "dynamic_bytes": 735,
+      "master_clocks": 13078,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_08",
+      "success": true,
+      "status": 0,
+      "descriptors": 10,
+      "dynamic_bytes": 607,
+      "master_clocks": 13078,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_09",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 476,
+      "master_clocks": 10840,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_10",
+      "success": true,
+      "status": 0,
+      "descriptors": 6,
+      "dynamic_bytes": 377,
+      "master_clocks": 8562,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_11",
+      "success": true,
+      "status": 0,
+      "descriptors": 6,
+      "dynamic_bytes": 377,
+      "master_clocks": 8562,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_12",
+      "success": true,
+      "status": 0,
+      "descriptors": 6,
+      "dynamic_bytes": 377,
+      "master_clocks": 8562,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_13",
+      "success": true,
+      "status": 0,
+      "descriptors": 6,
+      "dynamic_bytes": 377,
+      "master_clocks": 8562,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_14",
+      "success": true,
+      "status": 0,
+      "descriptors": 6,
+      "dynamic_bytes": 377,
+      "master_clocks": 8562,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_15",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 476,
+      "master_clocks": 10840,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_16",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 420,
+      "master_clocks": 10840,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_17",
+      "success": true,
+      "status": 0,
+      "descriptors": 6,
+      "dynamic_bytes": 345,
+      "master_clocks": 8562,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_18",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 484,
+      "master_clocks": 10840,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_19",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 484,
+      "master_clocks": 10840,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_20",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 476,
+      "master_clocks": 10840,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_21",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 484,
+      "master_clocks": 10840,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_22",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 484,
+      "master_clocks": 10840,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_23",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 492,
+      "master_clocks": 10840,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_24",
+      "success": true,
+      "status": 0,
+      "descriptors": 10,
+      "dynamic_bytes": 575,
+      "master_clocks": 13078,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_25",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 468,
+      "master_clocks": 10840,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_26",
+      "success": true,
+      "status": 0,
+      "descriptors": 6,
+      "dynamic_bytes": 409,
+      "master_clocks": 8562,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_27",
+      "success": true,
+      "status": 0,
+      "descriptors": 10,
+      "dynamic_bytes": 559,
+      "master_clocks": 13126,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_28",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 428,
+      "master_clocks": 10888,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "natural_29",
+      "success": true,
+      "status": 0,
+      "descriptors": 8,
+      "dynamic_bytes": 420,
+      "master_clocks": 10888,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "empty",
+      "success": true,
+      "status": 0,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 1970,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "arthur_only",
+      "success": true,
+      "status": 0,
+      "descriptors": 2,
+      "dynamic_bytes": 75,
+      "master_clocks": 3998,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "single_list",
+      "success": true,
+      "status": 0,
+      "descriptors": 2,
+      "dynamic_bytes": 75,
+      "master_clocks": 4296,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "bad_record_low",
+      "success": false,
+      "status": 2,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 1078,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "bad_record_high",
+      "success": false,
+      "status": 2,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 1164,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "bad_record_stride",
+      "success": false,
+      "status": 2,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 1476,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "bad_list_count",
+      "success": false,
+      "status": 1,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 634,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "bad_header",
+      "success": false,
+      "status": 3,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 1704,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "zero_count",
+      "success": false,
+      "status": 4,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 1788,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "large_count",
+      "success": false,
+      "status": 5,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 1834,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "frame_wrap",
+      "success": false,
+      "status": 6,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 2036,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "exact_bank_end",
+      "success": true,
+      "status": 0,
+      "descriptors": 2,
+      "dynamic_bytes": 75,
+      "master_clocks": 4296,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "descriptor_budget",
+      "success": false,
+      "status": 7,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 4396,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "exact_byte_budget",
+      "success": true,
+      "status": 0,
+      "descriptors": 4,
+      "dynamic_bytes": 150,
+      "master_clocks": 6534,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "byte_budget",
+      "success": false,
+      "status": 8,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 4552,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "reserved_budget",
+      "success": false,
+      "status": 8,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 4552,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "word_count",
+      "success": true,
+      "status": 0,
+      "descriptors": 2,
+      "dynamic_bytes": 2115,
+      "master_clocks": 4296,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "frame_pointer_sum_wrap",
+      "success": true,
+      "status": 0,
+      "descriptors": 2,
+      "dynamic_bytes": 75,
+      "master_clocks": 4296,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "exact_descriptor_capacity",
+      "success": true,
+      "status": 0,
+      "descriptors": 64,
+      "dynamic_bytes": 2400,
+      "master_clocks": 74474,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "over_descriptor_capacity",
+      "success": false,
+      "status": 7,
+      "descriptors": 0,
+      "dynamic_bytes": 0,
+      "master_clocks": 74574,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    },
+    {
+      "name": "last_record",
+      "success": true,
+      "status": 0,
+      "descriptors": 2,
+      "dynamic_bytes": 75,
+      "master_clocks": 4296,
+      "generated_bytes": 753,
+      "iram_and_game_memory_write_bounds_verified": true
+    }
+  ]
+}

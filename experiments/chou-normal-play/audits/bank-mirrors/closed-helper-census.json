@@ -1,0 +1,1741 @@
+{
+  "animation": {
+    "start": "018451",
+    "end_exclusive": "0184c3",
+    "entries": [
+      "018451",
+      "018459",
+      "01847e",
+      "018480",
+      "018482",
+      "0184a7",
+      "0184af"
+    ],
+    "instruction_sites": 68,
+    "width_context_states": 91,
+    "exit_widths": [
+      {
+        "pc": "018458",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "01847d",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "0184a6",
+        "m": 1,
+        "x": 1
+      }
+    ],
+    "hazards": [],
+    "callsites": [
+      {
+        "pc": "01ccf0",
+        "target": "01847e",
+        "bank_byte_file_offset": "00ccf3",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01d04a",
+        "target": "018459",
+        "bank_byte_file_offset": "00d04d",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01d0c3",
+        "target": "0184a7",
+        "bank_byte_file_offset": "00d0c6",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 558,
+          "candidate4_seedplay600": 252,
+          "original_v4play600": 252
+        }
+      },
+      {
+        "pc": "01d13b",
+        "target": "018459",
+        "bank_byte_file_offset": "00d13e",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 562,
+          "candidate4_seedplay600": 547,
+          "original_v4play600": 546
+        }
+      },
+      {
+        "pc": "01d435",
+        "target": "0184af",
+        "bank_byte_file_offset": "00d438",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 3,
+          "candidate4_seedplay600": 32,
+          "original_v4play600": 32
+        }
+      },
+      {
+        "pc": "01d825",
+        "target": "018459",
+        "bank_byte_file_offset": "00d828",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01d848",
+        "target": "018459",
+        "bank_byte_file_offset": "00d84b",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01d86c",
+        "target": "018459",
+        "bank_byte_file_offset": "00d86f",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01da63",
+        "target": "018459",
+        "bank_byte_file_offset": "00da66",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 36,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01e24a",
+        "target": "01847e",
+        "bank_byte_file_offset": "00e24d",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 2,
+          "candidate4_seedplay600": 13,
+          "original_v4play600": 12
+        }
+      },
+      {
+        "pc": "01e25a",
+        "target": "018459",
+        "bank_byte_file_offset": "00e25d",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 18,
+          "candidate4_seedplay600": 115,
+          "original_v4play600": 108
+        }
+      },
+      {
+        "pc": "01e2b5",
+        "target": "01847e",
+        "bank_byte_file_offset": "00e2b8",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 3,
+          "candidate4_seedplay600": 17,
+          "original_v4play600": 17
+        }
+      },
+      {
+        "pc": "01e2d9",
+        "target": "01847e",
+        "bank_byte_file_offset": "00e2dc",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01e30a",
+        "target": "018459",
+        "bank_byte_file_offset": "00e30d",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01e909",
+        "target": "01847e",
+        "bank_byte_file_offset": "00e90c",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01e915",
+        "target": "01847e",
+        "bank_byte_file_offset": "00e918",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01e921",
+        "target": "01847e",
+        "bank_byte_file_offset": "00e924",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01e92d",
+        "target": "01847e",
+        "bank_byte_file_offset": "00e930",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01e939",
+        "target": "018459",
+        "bank_byte_file_offset": "00e93c",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01e997",
+        "target": "01847e",
+        "bank_byte_file_offset": "00e99a",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 1,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01e9b1",
+        "target": "018459",
+        "bank_byte_file_offset": "00e9b4",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 22,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "028c0f",
+        "target": "01847e",
+        "bank_byte_file_offset": "010c12",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 2,
+          "original_v4play600": 2
+        }
+      },
+      {
+        "pc": "028c15",
+        "target": "018459",
+        "bank_byte_file_offset": "010c18",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 56,
+          "original_v4play600": 56
+        }
+      },
+      {
+        "pc": "028db1",
+        "target": "01847e",
+        "bank_byte_file_offset": "010db4",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "028dfa",
+        "target": "01847e",
+        "bank_byte_file_offset": "010dfd",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 2,
+          "original_v4play600": 2
+        }
+      },
+      {
+        "pc": "028eaf",
+        "target": "01847e",
+        "bank_byte_file_offset": "010eb2",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 3,
+          "original_v4play600": 4
+        }
+      },
+      {
+        "pc": "028ede",
+        "target": "01847e",
+        "bank_byte_file_offset": "010ee1",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 4,
+          "original_v4play600": 4
+        }
+      },
+      {
+        "pc": "028ef2",
+        "target": "01847e",
+        "bank_byte_file_offset": "010ef5",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 4,
+          "original_v4play600": 4
+        }
+      },
+      {
+        "pc": "028f3b",
+        "target": "01847e",
+        "bank_byte_file_offset": "010f3e",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 2,
+          "original_v4play600": 2
+        }
+      },
+      {
+        "pc": "028fbf",
+        "target": "018459",
+        "bank_byte_file_offset": "010fc2",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 1524,
+          "original_v4play600": 1523
+        }
+      },
+      {
+        "pc": "029000",
+        "target": "018482",
+        "bank_byte_file_offset": "011003",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 6,
+          "original_v4play600": 6
+        }
+      },
+      {
+        "pc": "029288",
+        "target": "01847e",
+        "bank_byte_file_offset": "01128b",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02b716",
+        "target": "01847e",
+        "bank_byte_file_offset": "013719",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 1,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02b72c",
+        "target": "018459",
+        "bank_byte_file_offset": "01372f",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 698,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02b75f",
+        "target": "01847e",
+        "bank_byte_file_offset": "013762",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 1,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02b76f",
+        "target": "01847e",
+        "bank_byte_file_offset": "013772",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 1,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02b775",
+        "target": "018459",
+        "bank_byte_file_offset": "013778",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 17,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02ba98",
+        "target": "01847e",
+        "bank_byte_file_offset": "013a9b",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 1,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02bb93",
+        "target": "018459",
+        "bank_byte_file_offset": "013b96",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 25,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02cb75",
+        "target": "01847e",
+        "bank_byte_file_offset": "014b78",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 1,
+          "candidate4_seedplay600": 1,
+          "original_v4play600": 1
+        }
+      },
+      {
+        "pc": "02cbdd",
+        "target": "01847e",
+        "bank_byte_file_offset": "014be0",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 1,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02cdad",
+        "target": "01847e",
+        "bank_byte_file_offset": "014db0",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02cdb3",
+        "target": "018459",
+        "bank_byte_file_offset": "014db6",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02cdde",
+        "target": "01847e",
+        "bank_byte_file_offset": "014de1",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02ceef",
+        "target": "01847e",
+        "bank_byte_file_offset": "014ef2",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02cef9",
+        "target": "01847e",
+        "bank_byte_file_offset": "014efc",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02cf05",
+        "target": "018459",
+        "bank_byte_file_offset": "014f08",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02cf1e",
+        "target": "01847e",
+        "bank_byte_file_offset": "014f21",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02cfba",
+        "target": "018459",
+        "bank_byte_file_offset": "014fbd",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02d1eb",
+        "target": "01847e",
+        "bank_byte_file_offset": "0151ee",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02d1f8",
+        "target": "018459",
+        "bank_byte_file_offset": "0151fb",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02d43e",
+        "target": "01847e",
+        "bank_byte_file_offset": "015441",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 1,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02d477",
+        "target": "018459",
+        "bank_byte_file_offset": "01547a",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 14,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02d4b7",
+        "target": "01847e",
+        "bank_byte_file_offset": "0154ba",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 1,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02d52b",
+        "target": "0184a7",
+        "bank_byte_file_offset": "01552e",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 139,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e716",
+        "target": "01847e",
+        "bank_byte_file_offset": "016719",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 5,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e72a",
+        "target": "018459",
+        "bank_byte_file_offset": "01672d",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 489,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e738",
+        "target": "01847e",
+        "bank_byte_file_offset": "01673b",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 5,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e74a",
+        "target": "018459",
+        "bank_byte_file_offset": "01674d",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 120,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e779",
+        "target": "01847e",
+        "bank_byte_file_offset": "01677c",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e7a3",
+        "target": "01847e",
+        "bank_byte_file_offset": "0167a6",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 1,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e8ca",
+        "target": "01847e",
+        "bank_byte_file_offset": "0168cd",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e8d6",
+        "target": "018459",
+        "bank_byte_file_offset": "0168d9",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e8fa",
+        "target": "018459",
+        "bank_byte_file_offset": "0168fd",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 215,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e96e",
+        "target": "01847e",
+        "bank_byte_file_offset": "016971",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 9,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e989",
+        "target": "018459",
+        "bank_byte_file_offset": "01698c",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 901,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02f2b5",
+        "target": "01847e",
+        "bank_byte_file_offset": "0172b8",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 4,
+          "original_v4play600": 4
+        }
+      },
+      {
+        "pc": "02f2d3",
+        "target": "018459",
+        "bank_byte_file_offset": "0172d6",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 372,
+          "original_v4play600": 370
+        }
+      },
+      {
+        "pc": "02f2e5",
+        "target": "01847e",
+        "bank_byte_file_offset": "0172e8",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 3,
+          "original_v4play600": 3
+        }
+      },
+      {
+        "pc": "02f300",
+        "target": "01847e",
+        "bank_byte_file_offset": "017303",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 1,
+          "original_v4play600": 1
+        }
+      },
+      {
+        "pc": "02f341",
+        "target": "01847e",
+        "bank_byte_file_offset": "017344",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 1,
+          "original_v4play600": 1
+        }
+      },
+      {
+        "pc": "02f347",
+        "target": "018459",
+        "bank_byte_file_offset": "01734a",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 15,
+          "original_v4play600": 15
+        }
+      },
+      {
+        "pc": "02f37d",
+        "target": "018480",
+        "bank_byte_file_offset": "017380",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 1,
+          "original_v4play600": 1
+        }
+      },
+      {
+        "pc": "03cd77",
+        "target": "01847e",
+        "bank_byte_file_offset": "01cd7a",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cd81",
+        "target": "018459",
+        "bank_byte_file_offset": "01cd84",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cd8f",
+        "target": "01847e",
+        "bank_byte_file_offset": "01cd92",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cdb8",
+        "target": "018459",
+        "bank_byte_file_offset": "01cdbb",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cdc8",
+        "target": "01847e",
+        "bank_byte_file_offset": "01cdcb",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cddc",
+        "target": "01847e",
+        "bank_byte_file_offset": "01cddf",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cdf8",
+        "target": "01847e",
+        "bank_byte_file_offset": "01cdfb",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03ce06",
+        "target": "018459",
+        "bank_byte_file_offset": "01ce09",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03ce12",
+        "target": "01847e",
+        "bank_byte_file_offset": "01ce15",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03ce7a",
+        "target": "01847e",
+        "bank_byte_file_offset": "01ce7d",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03ce80",
+        "target": "018459",
+        "bank_byte_file_offset": "01ce83",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cea6",
+        "target": "01847e",
+        "bank_byte_file_offset": "01cea9",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03ceae",
+        "target": "018459",
+        "bank_byte_file_offset": "01ceb1",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03ced4",
+        "target": "01847e",
+        "bank_byte_file_offset": "01ced7",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cedc",
+        "target": "018459",
+        "bank_byte_file_offset": "01cedf",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cf15",
+        "target": "01847e",
+        "bank_byte_file_offset": "01cf18",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cf28",
+        "target": "01847e",
+        "bank_byte_file_offset": "01cf2b",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cf34",
+        "target": "018459",
+        "bank_byte_file_offset": "01cf37",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cf5d",
+        "target": "01847e",
+        "bank_byte_file_offset": "01cf60",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cf7b",
+        "target": "018459",
+        "bank_byte_file_offset": "01cf7e",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      }
+    ],
+    "profile_metrics": {
+      "original_v4play600": {
+        "low_instructions": 23422,
+        "low_attributed_master_clocks": 740568,
+        "eligible_opcode_operand_fetch_master_clocks": 73740
+      },
+      "candidate4_seedplay600": {
+        "low_instructions": 23495,
+        "low_attributed_master_clocks": 741236,
+        "eligible_opcode_operand_fetch_master_clocks": 73968
+      },
+      "candidate4_attract7800": {
+        "low_instructions": 25775,
+        "low_attributed_master_clocks": 821880,
+        "eligible_opcode_operand_fetch_master_clocks": 81764
+      }
+    }
+  },
+  "movement": {
+    "start": "0187e5",
+    "end_exclusive": "018923",
+    "entries": [
+      "0187e5",
+      "0187f2",
+      "018816",
+      "018826",
+      "018836",
+      "01884b",
+      "018860",
+      "018873",
+      "0188a2",
+      "0188b7",
+      "0188ca",
+      "0188e1",
+      "018911"
+    ],
+    "instruction_sites": 161,
+    "width_context_states": 197,
+    "exit_widths": [
+      {
+        "pc": "0187f1",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "018815",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "018825",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "018835",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "01888d",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "0188a1",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "0188e0",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "0188e4",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "018922",
+        "m": 1,
+        "x": 1
+      }
+    ],
+    "hazards": [],
+    "callsites": [
+      {
+        "pc": "01ce25",
+        "target": "018816",
+        "bank_byte_file_offset": "00ce28",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 5,
+          "candidate4_seedplay600": 3,
+          "original_v4play600": 3
+        }
+      },
+      {
+        "pc": "01ce94",
+        "target": "0188e1",
+        "bank_byte_file_offset": "00ce97",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 297,
+          "candidate4_seedplay600": 16,
+          "original_v4play600": 16
+        }
+      },
+      {
+        "pc": "01cf22",
+        "target": "0187f2",
+        "bank_byte_file_offset": "00cf25",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 4,
+          "candidate4_seedplay600": 6,
+          "original_v4play600": 6
+        }
+      },
+      {
+        "pc": "01cfca",
+        "target": "0187f2",
+        "bank_byte_file_offset": "00cfcd",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01d766",
+        "target": "0187f2",
+        "bank_byte_file_offset": "00d769",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 1,
+          "original_v4play600": 1
+        }
+      },
+      {
+        "pc": "01dd45",
+        "target": "0188b7",
+        "bank_byte_file_offset": "00dd48",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 139,
+          "candidate4_seedplay600": 290,
+          "original_v4play600": 290
+        }
+      },
+      {
+        "pc": "01e2c0",
+        "target": "018816",
+        "bank_byte_file_offset": "00e2c3",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 3,
+          "candidate4_seedplay600": 17,
+          "original_v4play600": 17
+        }
+      },
+      {
+        "pc": "01e2c6",
+        "target": "0188e1",
+        "bank_byte_file_offset": "00e2c9",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 18,
+          "candidate4_seedplay600": 524,
+          "original_v4play600": 532
+        }
+      },
+      {
+        "pc": "01e2df",
+        "target": "018816",
+        "bank_byte_file_offset": "00e2e2",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "01e2f6",
+        "target": "0188e1",
+        "bank_byte_file_offset": "00e2f9",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "028efb",
+        "target": "018816",
+        "bank_byte_file_offset": "010efe",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 64,
+          "original_v4play600": 64
+        }
+      },
+      {
+        "pc": "028f01",
+        "target": "0188e1",
+        "bank_byte_file_offset": "010f04",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 771,
+          "original_v4play600": 771
+        }
+      },
+      {
+        "pc": "028f7e",
+        "target": "0187f2",
+        "bank_byte_file_offset": "010f81",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 61,
+          "original_v4play600": 61
+        }
+      },
+      {
+        "pc": "028f86",
+        "target": "0188b7",
+        "bank_byte_file_offset": "010f89",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 60,
+          "original_v4play600": 60
+        }
+      },
+      {
+        "pc": "02900f",
+        "target": "0187f2",
+        "bank_byte_file_offset": "011012",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 6,
+          "original_v4play600": 6
+        }
+      },
+      {
+        "pc": "029017",
+        "target": "0188b7",
+        "bank_byte_file_offset": "01101a",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 378,
+          "original_v4play600": 378
+        }
+      },
+      {
+        "pc": "02ceff",
+        "target": "0187f2",
+        "bank_byte_file_offset": "014f02",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02cf09",
+        "target": "0188b7",
+        "bank_byte_file_offset": "014f0c",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e84e",
+        "target": "018826",
+        "bank_byte_file_offset": "016851",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 5,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e95c",
+        "target": "018816",
+        "bank_byte_file_offset": "01695f",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 9,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e98d",
+        "target": "0188ca",
+        "bank_byte_file_offset": "016990",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 901,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02e9b0",
+        "target": "018826",
+        "bank_byte_file_offset": "0169b3",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 91,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02f326",
+        "target": "0187f2",
+        "bank_byte_file_offset": "017329",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 1,
+          "original_v4play600": 1
+        }
+      },
+      {
+        "pc": "02f32f",
+        "target": "0188b7",
+        "bank_byte_file_offset": "017332",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 49,
+          "original_v4play600": 49
+        }
+      },
+      {
+        "pc": "03cd85",
+        "target": "0188e1",
+        "bank_byte_file_offset": "01cd88",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cdb4",
+        "target": "0188e1",
+        "bank_byte_file_offset": "01cdb7",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03ce02",
+        "target": "0188e1",
+        "bank_byte_file_offset": "01ce05",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "03cf77",
+        "target": "0188e1",
+        "bank_byte_file_offset": "01cf7a",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      }
+    ],
+    "profile_metrics": {
+      "original_v4play600": {
+        "low_instructions": 48693,
+        "low_attributed_master_clocks": 1496388,
+        "eligible_opcode_operand_fetch_master_clocks": 184516
+      },
+      "candidate4_seedplay600": {
+        "low_instructions": 48573,
+        "low_attributed_master_clocks": 1493432,
+        "eligible_opcode_operand_fetch_master_clocks": 184068
+      },
+      "candidate4_attract7800": {
+        "low_instructions": 34726,
+        "low_attributed_master_clocks": 1073614,
+        "eligible_opcode_operand_fetch_master_clocks": 130986
+      }
+    }
+  },
+  "dma_descriptor": {
+    "start": "018e70",
+    "end_exclusive": "018ee1",
+    "entries": [
+      "018e73"
+    ],
+    "instruction_sites": 60,
+    "width_context_states": 60,
+    "exit_widths": [
+      {
+        "pc": "018e72",
+        "m": 1,
+        "x": 1
+      }
+    ],
+    "hazards": [],
+    "callsites": [
+      {
+        "pc": "01d0dc",
+        "target": "018e73",
+        "bank_byte_file_offset": "00d0df",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 600,
+          "candidate4_seedplay600": 600,
+          "original_v4play600": 599
+        }
+      },
+      {
+        "pc": "01e9b5",
+        "target": "018e73",
+        "bank_byte_file_offset": "00e9b8",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 22,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "028fc3",
+        "target": "018e73",
+        "bank_byte_file_offset": "010fc6",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 1524,
+          "original_v4play600": 1523
+        }
+      },
+      {
+        "pc": "02bb97",
+        "target": "018e73",
+        "bank_byte_file_offset": "013b9a",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 25,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02cfbe",
+        "target": "018e73",
+        "bank_byte_file_offset": "014fc1",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02d52f",
+        "target": "018e73",
+        "bank_byte_file_offset": "015532",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 139,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      }
+    ],
+    "profile_metrics": {
+      "original_v4play600": {
+        "low_instructions": 30563,
+        "low_attributed_master_clocks": 842692,
+        "eligible_opcode_operand_fetch_master_clocks": 117392
+      },
+      "candidate4_seedplay600": {
+        "low_instructions": 30361,
+        "low_attributed_master_clocks": 835796,
+        "eligible_opcode_operand_fetch_master_clocks": 116580
+      },
+      "candidate4_attract7800": {
+        "low_instructions": 9751,
+        "low_attributed_master_clocks": 264938,
+        "eligible_opcode_operand_fetch_master_clocks": 36610
+      }
+    }
+  },
+  "distance_test": {
+    "start": "0192e6",
+    "end_exclusive": "01931e",
+    "entries": [
+      "0192e6",
+      "019302"
+    ],
+    "instruction_sites": 26,
+    "width_context_states": 26,
+    "exit_widths": [
+      {
+        "pc": "019301",
+        "m": 1,
+        "x": 1
+      },
+      {
+        "pc": "01931d",
+        "m": 1,
+        "x": 1
+      }
+    ],
+    "hazards": [],
+    "callsites": [
+      {
+        "pc": "028dd6",
+        "target": "0192e6",
+        "bank_byte_file_offset": "010dd9",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 156,
+          "original_v4play600": 156
+        }
+      },
+      {
+        "pc": "029124",
+        "target": "0192e6",
+        "bank_byte_file_offset": "011127",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 882,
+          "original_v4play600": 880
+        }
+      }
+    ],
+    "profile_metrics": {
+      "original_v4play600": {
+        "low_instructions": 13468,
+        "low_attributed_master_clocks": 435556,
+        "eligible_opcode_operand_fetch_master_clocks": 58016
+      },
+      "candidate4_seedplay600": {
+        "low_instructions": 13494,
+        "low_attributed_master_clocks": 437848,
+        "eligible_opcode_operand_fetch_master_clocks": 58128
+      },
+      "candidate4_attract7800": {
+        "low_instructions": 0,
+        "low_attributed_master_clocks": 0,
+        "eligible_opcode_operand_fetch_master_clocks": 0
+      }
+    }
+  },
+  "rng": {
+    "start": "018422",
+    "end_exclusive": "018451",
+    "entries": [
+      "018422"
+    ],
+    "instruction_sites": 19,
+    "width_context_states": 19,
+    "exit_widths": [
+      {
+        "pc": "018450",
+        "m": 1,
+        "x": 1
+      }
+    ],
+    "hazards": [],
+    "callsites": [
+      {
+        "pc": "019657",
+        "target": "018422",
+        "bank_byte_file_offset": "00965a",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 10,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "019670",
+        "target": "018422",
+        "bank_byte_file_offset": "009673",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 9,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "0196f6",
+        "target": "018422",
+        "bank_byte_file_offset": "0096f9",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 9,
+          "candidate4_seedplay600": 9,
+          "original_v4play600": 10
+        }
+      },
+      {
+        "pc": "02cb18",
+        "target": "018422",
+        "bank_byte_file_offset": "014b1b",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 71,
+          "original_v4play600": 72
+        }
+      },
+      {
+        "pc": "02e687",
+        "target": "018422",
+        "bank_byte_file_offset": "01668a",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 9,
+          "candidate4_seedplay600": 0,
+          "original_v4play600": 0
+        }
+      },
+      {
+        "pc": "02f91b",
+        "target": "018422",
+        "bank_byte_file_offset": "01791e",
+        "current_bank": 1,
+        "counts": {
+          "candidate4_attract7800": 0,
+          "candidate4_seedplay600": 1,
+          "original_v4play600": 1
+        }
+      }
+    ],
+    "profile_metrics": {
+      "original_v4play600": {
+        "low_instructions": 1577,
+        "low_attributed_master_clocks": 52490,
+        "eligible_opcode_operand_fetch_master_clocks": 7802
+      },
+      "candidate4_seedplay600": {
+        "low_instructions": 1539,
+        "low_attributed_master_clocks": 50030,
+        "eligible_opcode_operand_fetch_master_clocks": 7614
+      },
+      "candidate4_attract7800": {
+        "low_instructions": 703,
+        "low_attributed_master_clocks": 22926,
+        "eligible_opcode_operand_fetch_master_clocks": 3478
+      }
+    }
+  }
+}

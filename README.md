@@ -1,3 +1,7 @@
+## 2026-10-16 Chou Makai-Mura live-bridge checkpoint (not released)
+
+The v4 slow-access control matches 9,600-frame video/audio and 3,344 logical game updates; a blank-transition DMA bank-byte difference remains under targeted review. Live OAM-only SA-1 transfer/worker tests are running: initial mean transfer-inclusive cost is higher than S-CPU, so isolated speedups are not treated as a playable performance result. Bounded FastROM v5 and normal-controller tests continue. See [working status](results/2026-10-16/chou-normal-play/WORKING_STATUS.md). No final ROM is released by this checkpoint.
+
 # SFC Performance Lab
 
 将来のSFC改造で選べる「計算をSA-1へ逃がす手段」と、その適用条件を調べる研究です。提供された6タイトルで、共通runtime、タイトル別profile、元CPUとの比較器、転送費用と割込み・保存RAMの検査を実装しました。

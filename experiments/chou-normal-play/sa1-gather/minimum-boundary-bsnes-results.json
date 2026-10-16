@@ -1,0 +1,108 @@
+[
+  {
+    "name": "minimum_just_below",
+    "success": false,
+    "status": 9,
+    "descriptors": 0,
+    "dynamic_bytes": 0,
+    "master_clocks": 1704,
+    "generated_bytes": 764,
+    "options": {
+      "minimum_frame_address": 8192
+    },
+    "evidence_stem": "/workspace/scratch/879b949cdddc/chou-normal-20261016/sa1-gather/runs_1792187723299856438_5/minimum_just_below",
+    "iram_and_game_memory_write_bounds_verified": true,
+    "rejected_frame_header_not_read": true,
+    "rejected_record_pair_not_written": true
+  },
+  {
+    "name": "minimum_exact",
+    "success": true,
+    "status": 0,
+    "descriptors": 2,
+    "dynamic_bytes": 75,
+    "master_clocks": 4342,
+    "generated_bytes": 764,
+    "options": {
+      "minimum_frame_address": 8192
+    },
+    "evidence_stem": "/workspace/scratch/879b949cdddc/chou-normal-20261016/sa1-gather/runs_1792187723299856438_5/minimum_exact",
+    "iram_and_game_memory_write_bounds_verified": true
+  },
+  {
+    "name": "minimum_just_above",
+    "success": true,
+    "status": 0,
+    "descriptors": 2,
+    "dynamic_bytes": 75,
+    "master_clocks": 4342,
+    "generated_bytes": 764,
+    "options": {
+      "minimum_frame_address": 8192
+    },
+    "evidence_stem": "/workspace/scratch/879b949cdddc/chou-normal-20261016/sa1-gather/runs_1792187723299856438_5/minimum_just_above",
+    "iram_and_game_memory_write_bounds_verified": true
+  },
+  {
+    "name": "minimum_list_alias",
+    "success": false,
+    "status": 9,
+    "descriptors": 0,
+    "dynamic_bytes": 0,
+    "master_clocks": 1704,
+    "generated_bytes": 764,
+    "options": {
+      "minimum_frame_address": 8192
+    },
+    "evidence_stem": "/workspace/scratch/879b949cdddc/chou-normal-20261016/sa1-gather/runs_1792187723299856438_5/minimum_list_alias",
+    "iram_and_game_memory_write_bounds_verified": true,
+    "rejected_frame_header_not_read": true,
+    "rejected_record_pair_not_written": true
+  },
+  {
+    "name": "minimum_default_low_allowed",
+    "success": true,
+    "status": 0,
+    "descriptors": 2,
+    "dynamic_bytes": 75,
+    "master_clocks": 4296,
+    "generated_bytes": 753,
+    "options": {
+      "minimum_frame_address": 0
+    },
+    "evidence_stem": "/workspace/scratch/879b949cdddc/chou-normal-20261016/sa1-gather/runs_1792187723299856438_5/minimum_default_low_allowed",
+    "iram_and_game_memory_write_bounds_verified": true
+  },
+  {
+    "name": "minimum_custom_boundary",
+    "success": false,
+    "status": 9,
+    "descriptors": 0,
+    "dynamic_bytes": 0,
+    "master_clocks": 1704,
+    "generated_bytes": 764,
+    "options": {
+      "minimum_frame_address": 8193
+    },
+    "evidence_stem": "/workspace/scratch/879b949cdddc/chou-normal-20261016/sa1-gather/runs_1792187723299856438_5/minimum_custom_boundary",
+    "iram_and_game_memory_write_bounds_verified": true,
+    "rejected_frame_header_not_read": true,
+    "rejected_record_pair_not_written": true
+  },
+  {
+    "name": "minimum_after_valid_record",
+    "success": false,
+    "status": 9,
+    "descriptors": 0,
+    "dynamic_bytes": 0,
+    "master_clocks": 3738,
+    "generated_bytes": 764,
+    "options": {
+      "minimum_frame_address": 8192
+    },
+    "evidence_stem": "/workspace/scratch/879b949cdddc/chou-normal-20261016/sa1-gather/runs_1792187723299856438_5/minimum_after_valid_record",
+    "iram_and_game_memory_write_bounds_verified": true,
+    "rejected_frame_header_not_read": true,
+    "rejected_record_pair_not_written": true
+  }
+]

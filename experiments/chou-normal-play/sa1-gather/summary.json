@@ -1,0 +1,15 @@
+{
+  "natural_passed": 30,
+  "synthetic_passed": 21,
+  "gather_bytes": 753,
+  "gather_sha256": "3a6851b6b121c23300d96e453223b45b5872429ba3e0f31bb6831c0e0b35fa56",
+  "natural_dynamic_bytes_min": 345,
+  "natural_dynamic_bytes_max": 837,
+  "natural_descriptors_min": 6,
+  "natural_descriptors_max": 14,
+  "natural_gather_master_clocks_min": 8562,
+  "natural_gather_master_clocks_mean": 11523.133333333333,
+  "natural_gather_master_clocks_max": 17682,
+  "fixed_input_bytes": 1204,
+  "scope": "S-CPU manifest validation only; no DMA, worker, publication, or copyback cost included"
+}

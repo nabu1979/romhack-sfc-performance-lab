@@ -1,0 +1,13 @@
+{
+  "status": "deferred_at_parent_request",
+  "reason": "Avoid contention with parent broader emulator validation",
+  "completed_regression_cases": 40,
+  "separate_new_guard_boundary_bsnes_cases": 7,
+  "guarded_natural_reference_cases": 30,
+  "full_guarded_natural_bsnes_sweep_complete": false,
+  "minimum_frame_address": 8192,
+  "default_gather_bytes": 753,
+  "guarded_gather_bytes": 764,
+  "existing_full_baseline_emulator_evidence": "bsnes-results.json",
+  "new_guard_boundary_evidence": "minimum-boundary-bsnes-results.json"
+}
