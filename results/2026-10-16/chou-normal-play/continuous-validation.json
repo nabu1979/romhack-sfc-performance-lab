@@ -1,0 +1,74 @@
+{
+  "candidate_frames": 14400,
+  "candidate_vs_chunked_video_differences": 0,
+  "candidate_vs_chunked_update_differences": {
+    "frame": 0,
+    "objects": 0,
+    "objects_bank_normalized": 0,
+    "oam": 0,
+    "slot": 0,
+    "mode": 0,
+    "camx": 0,
+    "camy": 0
+  },
+  "candidate_vs_chunked_final_byte_equality": {
+    "state": true,
+    "wram": true,
+    "ppm": true
+  },
+  "original_vs_chunked_updates_equal": true,
+  "continuous_original_control_frames": 9600,
+  "continuous_original_control_av_differences": {
+    "video_hash": 0,
+    "audio_samples": 0,
+    "audio_hash": 0,
+    "dma_events": 0,
+    "dma_hash": 6651
+  },
+  "continuous_original_control_update_differences": {
+    "frame": 0,
+    "objects_bank_normalized": 0,
+    "oam": 0,
+    "slot": 0,
+    "mode": 0,
+    "camx": 0,
+    "camy": 0
+  },
+  "dma_note": "Cumulative hash remains different after the known masked six-value transition; this is not a count of erroneous transfers. Video/audio and transfer event counts match.",
+  "runs": {
+    "candidate5_continuous14400": {
+      "wall_seconds": 337.4430865940012,
+      "probe_sha256": "b843e7c1b1650d71d524c852471c43665595962116304f68d63ea03102d38afe",
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 600,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "original_continuous9600": {
+      "wall_seconds": 237.65126593800233,
+      "probe_sha256": "b843e7c1b1650d71d524c852471c43665595962116304f68d63ea03102d38afe",
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 600,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "control5_continuous9600": {
+      "wall_seconds": 231.07092633299908,
+      "probe_sha256": "b843e7c1b1650d71d524c852471c43665595962116304f68d63ea03102d38afe",
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 600,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  "runner_sha256": "26a4720794c7bc5389c0f8646ac726bae1eeaf8a38efdbbc0c19add975af31f6"
+}

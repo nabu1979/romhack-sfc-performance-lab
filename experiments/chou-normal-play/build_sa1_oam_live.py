@@ -68,6 +68,9 @@ def bridge(control=False):
  for name,addr in [('gate',0x7e0379),('motion',0x7e1f2f),('nmi_mode',0x7e1fae)]:
   c.addr(0xaf,addr,3).branch(0xf0,name+'_ok').jump('fallback').label(name+'_ok')
  c.addr(0xad,0x321b).addr(0x0f,0x7e02f0,3).imm(0x29,0x40).branch(0xf0,'hdma_ok').jump('fallback').label('hdma_ok')
+ c.addr(0xaf,0x7e043c,3)
+ for off in range(0x13d1,0x13e1,2):c.addr(0x0f,0x7e0000+off,3)
+ c.branch(0xd0,'nonempty').jump('fallback').label('nonempty')
  c.emit(0xc2,0x30);call(c,'gather_entry');c.branch(0x90,'gather_ok').jump('fallback').label('gather_ok')
  # NMI epoch is captured before register snapshot (see independent audit).
  c.emit(0xe2,0x20).addr(0xaf,0x7e02c4,3).addr(0x8d,0x324b)
@@ -75,8 +78,13 @@ def bridge(control=False):
  # Small immutable input snapshots use direct reads; original IRQ/NMI keeps running.
  for off,n in [(0x2c3,1),(0x344,2),(0x374,2),(0x376,2),(0x378,1),(0x43c,1),(0x14c4,1),(0x15dd,2),(0x15e1,2)]:
   c.emit(0xe2 if n==1 else 0xc2,0x20).addr(0xaf,0x7e0000+off,3).addr(0x8f,0x400000+off,3)
+ # Only count bytes and active list words are read by the worker/kernel.
+ for group,off in enumerate([0,0x60,0xc0,0x120,0x180,0x1a8,0x1d0,0x1f8]):
+  c.emit(0xe2,0x20).addr(0xaf,0x7e13d1+2*group,3).addr(0x8f,0x4013d1+2*group,3).branch(0xf0,f'list_done_{group}')
+  c.emit(0xc2,0x30).imm(0x29,255,2).addr(0x8d,0x325e).imm(0xa2,off,2)
+  c.label(f'list_copy_{group}').addr(0xbf,0x7e11b1,3).addr(0x9f,0x4011b1,3).emit(0xe8,0xe8).addr(0xce,0x325e).branch(0xd0,f'list_copy_{group}').label(f'list_done_{group}')
  c.emit(0xe2,0x20).imm(0xa9,0x80).addr(0x8d,0x3254)
- for off,n in [(0,0x46),(0x11b1,0x240),(0xf100,0x220)]:
+ for off,n in [(0,0x46),(0xf100,0x220)]:
   c.emit(0xc2,0x30).imm(0xa9,off,2).addr(0x8d,0x3250).imm(0xa9,n,2).addr(0x8d,0x3252);call(c,'dma')
  # Gather descriptor-storage byte count is immutable throughout consumption.
  c.emit(0xc2,0x30).addr(0x9c,0x325c)
@@ -117,7 +125,7 @@ def build(control=False):
  assert rom[0x10e:0x117]==bytes.fromhex('78 18 fb c2 10 a2 75 02 9a');rom[0x10e:0x117]=bytes.fromhex('5c0080a0')+bytes([0xea])*5
  for off in [0x8039,0xb213]:assert rom[off:off+4]==bytes.fromhex('22bb8581');rom[off:off+4]=bytes.fromhex('220090a0')
  finalize_header(rom,'CHOU OAM SA1 TEST'.ljust(21))
- tag='sa1-oam-control-v3' if control else 'sa1-oam-live-v3';(R/'private'/f'{tag}.sfc').write_bytes(rom)
+ tag='sa1-oam-control-v4' if control else 'sa1-oam-live-v4';(R/'private'/f'{tag}.sfc').write_bytes(rom)
  info.update(scope='experimental guarded OAM bridge, not a release',control=control,sha256=hashlib.sha256(rom).hexdigest(),boot_bytes=len(bootcode),worker_bytes=len(w));(R/'private'/f'{tag}.json').write_text(json.dumps(info,indent=2)+'\n');print(tag,info)
 
 if __name__=='__main__':

@@ -1,3 +1,7 @@
+## 2026-10-17 JST: Chou Makai-Mura normal-play FastROM selected
+
+FastROM v5 is the selected personal build (not SA-1). The second automatic demo retains 2,332 game updates while observed non-update frames fall from 25 to 3; the first demo already updates every frame. Normal start, movement/attack/jump, pause/unpause and death/revival were checked. Uninterrupted 14,400-frame final-ROM and 9,600-frame original/slow-control checks pass the documented comparisons. The investigated blank-transition transfer difference is masked before display enable. See the [final report](../results/2026-10-16/chou-normal-play/FINAL_FASTROM_REPORT.md) for exact evidence and finite testing limits. ROM delivery is private; GitHub contains source and reports only. Earlier checkpoint text below is historical and superseded for this title.
+
 ## 2026-10-16 Chou Makai-Mura live-bridge checkpoint (not released)
 
 The v4 slow-access control matches 9,600-frame video/audio and 3,344 logical game updates; a blank-transition DMA bank-byte difference remains under targeted review. Live OAM-only SA-1 transfer/worker tests are running: initial mean transfer-inclusive cost is higher than S-CPU, so isolated speedups are not treated as a playable performance result. Bounded FastROM v5 and normal-controller tests continue. See [working status](../results/2026-10-16/chou-normal-play/WORKING_STATUS.md). No final ROM is released by this checkpoint.

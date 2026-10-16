@@ -1,0 +1,16 @@
+{
+  "frames": 9600,
+  "logical_updates": 3344,
+  "differences": {
+    "video_hash": 0,
+    "audio_samples": 0,
+    "audio_hash": 0,
+    "dma_events": 0,
+    "dma_hash": 51,
+    "objects_bank_normalized": 0,
+    "oam": 0,
+    "slot": 0,
+    "camx": 0,
+    "camy": 0
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "source_sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+  "candidate_sha256": "be1abb3b6e80610bc871757d24853fcc42df9f94f569a41ff1a1a09cb016eff6",
+  "cold_attract_frames": 14400,
+  "groups": [
+    {
+      "original": {
+        "first_frame": 2980,
+        "last_frame": 3991,
+        "updates": 1012,
+        "span_frames": 1012,
+        "non_update_frames": 0,
+        "max_inter_update_gap": 1
+      },
+      "candidate": {
+        "first_frame": 2977,
+        "last_frame": 3988,
+        "updates": 1012,
+        "span_frames": 1012,
+        "non_update_frames": 0,
+        "max_inter_update_gap": 1
+      },
+      "logical_update_differences": {
+        "objects_bank_normalized": 0,
+        "oam": 0,
+        "slot": 0,
+        "camx": 0,
+        "camy": 0
+      }
+    },
+    {
+      "original": {
+        "first_frame": 6676,
+        "last_frame": 9032,
+        "updates": 2332,
+        "span_frames": 2357,
+        "non_update_frames": 25,
+        "max_inter_update_gap": 2
+      },
+      "candidate": {
+        "first_frame": 6670,
+        "last_frame": 9004,
+        "updates": 2332,
+        "span_frames": 2335,
+        "non_update_frames": 3,
+        "max_inter_update_gap": 2
+      },
+      "logical_update_differences": {
+        "objects_bank_normalized": 0,
+        "oam": 34,
+        "slot": 0,
+        "camx": 0,
+        "camy": 30
+      }
+    },
+    {
+      "original": {
+        "first_frame": 11708,
+        "last_frame": 12719,
+        "updates": 1012,
+        "span_frames": 1012,
+        "non_update_frames": 0,
+        "max_inter_update_gap": 1
+      },
+      "candidate": {
+        "first_frame": 11677,
+        "last_frame": 12688,
+        "updates": 1012,
+        "span_frames": 1012,
+        "non_update_frames": 0,
+        "max_inter_update_gap": 1
+      },
+      "logical_update_differences": {
+        "objects_bank_normalized": 0,
+        "oam": 0,
+        "slot": 0,
+        "camx": 0,
+        "camy": 0
+      }
+    }
+  ],
+  "scope": "Finite original/modified normal-controller and attract runs; not all stages or physical hardware",
+  "slow_control": {
+    "frames": 9600,
+    "logical_updates": 3344,
+    "differences": {
+      "video_hash": 0,
+      "audio_samples": 0,
+      "audio_hash": 0,
+      "dma_events": 0,
+      "dma_hash": 51,
+      "objects_bank_normalized": 0,
+      "oam": 0,
+      "slot": 0,
+      "camx": 0,
+      "camy": 0
+    },
+    "dma_note": "One cumulative 51-frame hash window: six altered stack-bank-derived transfer values, masked under forced blank; the actual fast candidate was independently verified too"
+  },
+  "observer_invariance": {
+    "state": true,
+    "wram": true,
+    "ppm": true
+  },
+  "pause_updates_per_150_frames": [
+    0,
+    0,
+    150,
+    150
+  ],
+  "normal_controller": {
+    "start": "cold boot plus original Start input script",
+    "moves_attacks_jumps": "600-frame controller fork completed",
+    "death_recovery": "Rush caused death, followed by map/blank transition and visible armored Arthur at stage-one start; remaining count changed from 1 to 0; 600 additional idle frames completed",
+    "pause": "300 frames paused, then 300 frames with normal updates"
+  },
+  "successful_bounded_runs": 153,
+  "strict_serialization_advances": [
+    {
+      "run": "candidate5_900",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "candidate5_1050",
+      "extra_scalar_audio_samples": 2
+    },
+    {
+      "run": "candidate5_1500",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "candidate5_1950",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "candidate5_2250",
+      "extra_scalar_audio_samples": 20
+    },
+    {
+      "run": "candidate5_5400",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "candidate5_6000",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "candidate5_7500",
+      "extra_scalar_audio_samples": 2
+    },
+    {
+      "run": "candidate5_8100",
+      "extra_scalar_audio_samples": 2
+    },
+    {
+      "run": "candidate5_8700",
+      "extra_scalar_audio_samples": 2
+    },
+    {
+      "run": "candidate5_10050",
+      "extra_scalar_audio_samples": 2
+    },
+    {
+      "run": "candidate5_10950",
+      "extra_scalar_audio_samples": 42
+    },
+    {
+      "run": "candidate5_12300",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "candidate5_12600",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "candidate5play_startA_300",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "candidate5play_recoverA_300",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "control5_attract3600",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "control5_attract4800",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "control5_attract7200",
+      "extra_scalar_audio_samples": 4
+    },
+    {
+      "run": "control5_attract9000",
+      "extra_scalar_audio_samples": 2
+    }
+  ],
+  "continuous_confirmation": {
+    "candidate_frames": 14400,
+    "candidate_vs_chunked_video_differences": 0,
+    "candidate_vs_chunked_update_differences": {
+      "frame": 0,
+      "objects": 0,
+      "objects_bank_normalized": 0,
+      "oam": 0,
+      "slot": 0,
+      "mode": 0,
+      "camx": 0,
+      "camy": 0
+    },
+    "candidate_vs_chunked_final_byte_equality": {
+      "state": true,
+      "wram": true,
+      "ppm": true
+    },
+    "original_vs_chunked_updates_equal": true,
+    "continuous_original_control_frames": 9600,
+    "continuous_original_control_av_differences": {
+      "video_hash": 0,
+      "audio_samples": 0,
+      "audio_hash": 0,
+      "dma_events": 0,
+      "dma_hash": 6651
+    },
+    "continuous_original_control_update_differences": {
+      "frame": 0,
+      "objects_bank_normalized": 0,
+      "oam": 0,
+      "slot": 0,
+      "mode": 0,
+      "camx": 0,
+      "camy": 0
+    },
+    "dma_note": "Cumulative hash remains different after the known masked six-value transition; this is not a count of erroneous transfers. Video/audio and transfer event counts match.",
+    "runs": {
+      "candidate5_continuous14400": {
+        "wall_seconds": 337.4430865940012,
+        "probe_sha256": "b843e7c1b1650d71d524c852471c43665595962116304f68d63ea03102d38afe",
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 600,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "original_continuous9600": {
+        "wall_seconds": 237.65126593800233,
+        "probe_sha256": "b843e7c1b1650d71d524c852471c43665595962116304f68d63ea03102d38afe",
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 600,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "control5_continuous9600": {
+        "wall_seconds": 231.07092633299908,
+        "probe_sha256": "b843e7c1b1650d71d524c852471c43665595962116304f68d63ea03102d38afe",
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 600,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      }
+    },
+    "runner_sha256": "26a4720794c7bc5389c0f8646ac726bae1eeaf8a38efdbbc0c19add975af31f6"
+  },
+  "arithmetic_read_delay_min_master_clocks": {
+    "divide": 138,
+    "multiply": 82
+  },
+  "arithmetic_observations": {
+    "divide": 74,
+    "multiply": 4104
+  }
+}

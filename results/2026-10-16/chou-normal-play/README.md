@@ -1,12 +1,11 @@
-# Chou normal-play performance checkpoint
+# Chou Makai-Mura normal-play FastROM
 
-This is an in-progress source/measurement checkpoint, not a release.
+Selected build: FastROM v5, not SA-1. Personal ROM delivery is separate; no ROM is stored here.
 
-- `WORKING_STATUS.md`: outcomes, limitations and next engineering constraints.
-- `attract-timing-summary.json`: original versus FastROM-v4 three-sequence timing.
-- `sa1-isolated-summary.json`: 30 original/isolated-SA-1 combined-job comparisons, excluding transfers.
-- `CHOU_FASTROM_SCOPE_AUDIT_2026-10-16.md`: independent finite static audit.
+- [Final report](FINAL_FASTROM_REPORT.md): scope, performance, ordinary controls, timing differences and limits.
+- [Validation summary](final-fastrom-validation.json) and [uninterrupted verification](continuous-validation.json).
+- [SA-1 selection rationale](SA1_SELECTION.md): transfer-inclusive prototype results and why it was not selected.
+- [Builder review](CHOU_FASTROM_V5_BUILDER_REVIEW_2026-10-16.md) and [actual v5 transfer transition proof](CHOU_FASTROM_V5_TRANSITION_2026-10-16.md).
+- [Historical working status](WORKING_STATUS.md): earlier incomplete checkpoints, now superseded.
 
-Source lives under `experiments/chou-normal-play`. It expects the exact owner-provided Japanese image in a private workspace, not in this repository. Builders fail on a source hash mismatch. `build_candidate4.py` creates the bounded experimental FastROM image. `build_sa1_fixture.py` creates a host-seeded isolated fixture only; it must never be supplied as the user's playable ROM.
-
-The checkpoint scripts retain the investigation workspace layout: their directory contains `private/`, `source/`, `resources/`, and a `repo/` snapshot of `experiments/sa1-profile-runtime`. The disassembler references the pinned bsnes disassembler in sibling `sfc-bsnes-20261009/upstream`. A portable clean-room reproduction entrypoint and final package are still pending. The active probe uses the existing pinned passive observer core plus the supplied title-specific frontend; it does not install CI or download a ROM.
+The portable source-hash-guarded builder is `experiments/chou-normal-play/tools/build_chou_fastrom.py`. Older candidate and SA-1 files are research artifacts, not alternative released ROMs. Tests are finite emulator evidence, not a complete-stage playthrough or hardware certification.

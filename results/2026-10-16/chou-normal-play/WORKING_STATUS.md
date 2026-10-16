@@ -1,3 +1,9 @@
+# Final selection: normal-play FastROM v5
+
+Completed 2026-10-16 UTC (2026-10-17 JST). See [final report](FINAL_FASTROM_REPORT.md), [validation](final-fastrom-validation.json), and [continuous confirmation](continuous-validation.json). Final ROM SHA-256: `be1abb3b6e80610bc871757d24853fcc42df9f94f569a41ff1a1a09cb016eff6`. The selected personal build is FastROM, not SA-1. The previously open blank-transition transfer difference is masked before display enable in both control and final ROM; ordinary death/revival and uninterrupted verification are complete within the documented finite scope.
+
+## Historical investigation checkpoints (superseded by the final report)
+
 # Chou Makai-Mura normal-play performance work (in progress)
 
 Owner-supplied Japanese source ROM: SHA-256 514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378 (1 MiB, no copier header). No external ROM was used.

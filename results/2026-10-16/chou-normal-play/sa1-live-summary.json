@@ -1,0 +1,56 @@
+{
+  "scope": "Experimental live SA-1 v3, strict-serialized 150-frame chunks, not distributed",
+  "rom_sha256": "ded1653687848eb468dc9970116ed85b211b02ee5fb59c68d97001b2145136d7",
+  "frames": 9600,
+  "groups": [
+    {
+      "first": 2977,
+      "last": 3988,
+      "updates": 1012,
+      "non_update_frames": 0,
+      "normalized_object_differences": 0,
+      "oam_differences": 0
+    },
+    {
+      "first": 6670,
+      "last": 9006,
+      "updates": 2332,
+      "non_update_frames": 5,
+      "normalized_object_differences": 0,
+      "oam_differences": 61
+    }
+  ],
+  "accepted_jobs": 4378,
+  "fallback_jobs": 2665,
+  "ever_enabled_hdma_mask": 250,
+  "irq_during_bridge": 107,
+  "nmi_during_bridge": 0,
+  "kernel_clock_summary": {
+    "1": {
+      "count": 7043,
+      "mean": 1652.2447820531024,
+      "max": 1680
+    },
+    "0": {
+      "count": 7043,
+      "mean": 14913.126508590089,
+      "max": 29376
+    },
+    "3": {
+      "count": 4378,
+      "mean": 51912.49109182275,
+      "max": 111298
+    },
+    "4": {
+      "count": 2665,
+      "mean": 1485.6930581613508,
+      "max": 2466
+    },
+    "2": {
+      "count": 2665,
+      "mean": 71829.0626641651,
+      "max": 147380
+    }
+  },
+  "decision": "Do not distribute: no offload in measured heavy demo, plus transfer overhead in light scenes; use bounded FastROM v5"
+}

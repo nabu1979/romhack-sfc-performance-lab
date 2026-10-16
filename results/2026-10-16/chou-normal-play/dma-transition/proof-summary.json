@@ -1,0 +1,102 @@
+{
+  "global_frame_0_based": 2949,
+  "chunk": 3000,
+  "local_frame_0_based": 549,
+  "differences": [
+    {
+      "index": 1872,
+      "address": "000120",
+      "original_value": 1,
+      "control_value": 129,
+      "write": false,
+      "clock": 1054024956
+    },
+    {
+      "index": 1873,
+      "address": "000120",
+      "original_value": 1,
+      "control_value": 129,
+      "write": false,
+      "clock": 1054024964
+    },
+    {
+      "index": 1876,
+      "address": "000120",
+      "original_value": 1,
+      "control_value": 129,
+      "write": false,
+      "clock": 1054026236
+    },
+    {
+      "index": 1877,
+      "address": "002111",
+      "original_value": 1,
+      "control_value": 129,
+      "write": true,
+      "clock": 1054026240
+    },
+    {
+      "index": 1884,
+      "address": "000120",
+      "original_value": 1,
+      "control_value": 129,
+      "write": false,
+      "clock": 1054026268
+    },
+    {
+      "index": 1885,
+      "address": "002109",
+      "original_value": 1,
+      "control_value": 129,
+      "write": true,
+      "clock": 1054026272
+    }
+  ],
+  "all_transfer_addresses_directions_and_clocks_equal": true,
+  "dma_read_differences": 4,
+  "ppu_write_differences": 2,
+  "proof": {
+    "original": {
+      "complete_source_av_prefix_matches_549_frames": true,
+      "target_frame_all_3306_events_account_for_original_cumulative_dma_hash": true,
+      "40_video_frames_match_original_run": true,
+      "replayed_dma_hash": 18031068640090308951
+    },
+    "control4": {
+      "complete_source_av_prefix_matches_549_frames": true,
+      "target_frame_all_3306_events_account_for_original_cumulative_dma_hash": true,
+      "40_video_frames_match_original_run": true,
+      "replayed_dma_hash": 13048574285323812951
+    }
+  },
+  "register_events": 1084,
+  "ppu_state_difference_logged_events": 6,
+  "all_ppu_difference_states_forced_blank_and_bg3_disabled": true,
+  "first_display_enable": {
+    "frame": "32",
+    "origin": "cpu",
+    "pc": "33634",
+    "address": "8448",
+    "value": "15",
+    "write": "1",
+    "clock": "1065291334",
+    "scanline": "249",
+    "dot": "1018",
+    "blank": "0",
+    "brightness": "15",
+    "bg3_hofs": "0",
+    "bg3_screen": "23552",
+    "bg3_main": "0",
+    "bg3_sub": "0",
+    "sp": "616"
+  },
+  "first_nonblack_relative_frame": 34,
+  "video_audio_equal_through_first_visible_output": true,
+  "hashes": {
+    "register-probe": "5bfb670ef7dc2b06321a34f1f862ead6cd8d46e051a98e533dd75a37742bf71c",
+    "register-probe.cpp": "0a474dad70fc310aefc2f2e5147700ff34cc3c201d414688aea72b4c0b758a2e",
+    "probe-snapshot": "a1b1d454b90a6faae8d805e990dd2ec2e4a12ee3cb882319ebffb414f9e0da1f",
+    "source.sfc": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+    "fastrom-v4-slow-control.sfc": "d4ed03ad5acff0e363ec8e0e1ef0cae67a4fe4b395c6bf4a5dde13949d954b7a"
+  }
+}
