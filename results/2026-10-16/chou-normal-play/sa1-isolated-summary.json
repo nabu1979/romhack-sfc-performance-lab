@@ -1,0 +1,247 @@
+{
+  "scope": "isolated combined culling+OAM; full128KiB input host-seeded before execution; no live transfer cost included",
+  "cases": [
+    {
+      "case": 0,
+      "original_master_clocks": 109314,
+      "sa1_master_clocks": 35446,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 1,
+      "original_master_clocks": 103050,
+      "sa1_master_clocks": 33344,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 2,
+      "original_master_clocks": 100986,
+      "sa1_master_clocks": 32594,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 3,
+      "original_master_clocks": 102026,
+      "sa1_master_clocks": 32966,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 4,
+      "original_master_clocks": 91358,
+      "sa1_master_clocks": 29344,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 5,
+      "original_master_clocks": 92422,
+      "sa1_master_clocks": 29722,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 6,
+      "original_master_clocks": 95044,
+      "sa1_master_clocks": 30710,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 7,
+      "original_master_clocks": 106866,
+      "sa1_master_clocks": 34884,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 8,
+      "original_master_clocks": 88072,
+      "sa1_master_clocks": 28212,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 9,
+      "original_master_clocks": 75412,
+      "sa1_master_clocks": 23858,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 10,
+      "original_master_clocks": 67888,
+      "sa1_master_clocks": 20992,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 11,
+      "original_master_clocks": 67614,
+      "sa1_master_clocks": 20896,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 12,
+      "original_master_clocks": 66540,
+      "sa1_master_clocks": 20896,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 13,
+      "original_master_clocks": 67556,
+      "sa1_master_clocks": 20896,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 14,
+      "original_master_clocks": 67992,
+      "sa1_master_clocks": 21026,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 15,
+      "original_master_clocks": 75268,
+      "sa1_master_clocks": 23804,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 16,
+      "original_master_clocks": 67430,
+      "sa1_master_clocks": 20932,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 17,
+      "original_master_clocks": 63492,
+      "sa1_master_clocks": 19764,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 18,
+      "original_master_clocks": 76802,
+      "sa1_master_clocks": 24360,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 19,
+      "original_master_clocks": 76842,
+      "sa1_master_clocks": 24360,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 20,
+      "original_master_clocks": 75614,
+      "sa1_master_clocks": 23946,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 21,
+      "original_master_clocks": 76694,
+      "sa1_master_clocks": 24318,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 22,
+      "original_master_clocks": 76694,
+      "sa1_master_clocks": 24318,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 23,
+      "original_master_clocks": 78376,
+      "sa1_master_clocks": 24916,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 24,
+      "original_master_clocks": 83576,
+      "sa1_master_clocks": 26640,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 25,
+      "original_master_clocks": 75538,
+      "sa1_master_clocks": 23888,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 26,
+      "original_master_clocks": 73458,
+      "sa1_master_clocks": 23280,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 27,
+      "original_master_clocks": 76854,
+      "sa1_master_clocks": 24280,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 28,
+      "original_master_clocks": 64584,
+      "sa1_master_clocks": 20056,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    },
+    {
+      "case": 29,
+      "original_master_clocks": 62764,
+      "sa1_master_clocks": 19456,
+      "oam_544_equal": true,
+      "normalized_nonstack_wram_equal": true,
+      "result_registers_equal": true
+    }
+  ],
+  "mean_original_master_clocks": 80204.2,
+  "mean_sa1_master_clocks": 25470.133333333335
+}

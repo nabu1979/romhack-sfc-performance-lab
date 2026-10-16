@@ -1,0 +1,54 @@
+{
+  "original": [
+    {
+      "first": 2980,
+      "last": 3991,
+      "updates": 1012,
+      "span_frames": 1012,
+      "non_update_frames": 0,
+      "largest_gap": 1
+    },
+    {
+      "first": 6676,
+      "last": 9032,
+      "updates": 2332,
+      "span_frames": 2357,
+      "non_update_frames": 25,
+      "largest_gap": 2
+    },
+    {
+      "first": 11708,
+      "last": 12719,
+      "updates": 1012,
+      "span_frames": 1012,
+      "non_update_frames": 0,
+      "largest_gap": 1
+    }
+  ],
+  "candidate4": [
+    {
+      "first": 2977,
+      "last": 3988,
+      "updates": 1012,
+      "span_frames": 1012,
+      "non_update_frames": 0,
+      "largest_gap": 1
+    },
+    {
+      "first": 6670,
+      "last": 9005,
+      "updates": 2332,
+      "span_frames": 2336,
+      "non_update_frames": 4,
+      "largest_gap": 2
+    },
+    {
+      "first": 11678,
+      "last": 12689,
+      "updates": 1012,
+      "span_frames": 1012,
+      "non_update_frames": 0,
+      "largest_gap": 1
+    }
+  ]
+}
