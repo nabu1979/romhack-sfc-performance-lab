@@ -1,0 +1,18 @@
+{
+  "enhanced-normal": {
+    "bytes": 8192,
+    "final_equals_file": true,
+    "final_equals_reload": true,
+    "final_sha256": "d065415adf27cc904082760f241be3515bdeb9299cdce1542a5429fed3cc5cdd",
+    "overflow": 0,
+    "unexpected_open_requests": 0
+  },
+  "enhanced-fast": {
+    "bytes": 8192,
+    "final_equals_file": true,
+    "final_equals_reload": true,
+    "final_sha256": "d065415adf27cc904082760f241be3515bdeb9299cdce1542a5429fed3cc5cdd",
+    "overflow": 0,
+    "unexpected_open_requests": 0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/probe",
+    "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/fastrom-v5.sfc",
+    "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/lorom.bml",
+    "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/ipl.rom",
+    "9600",
+    "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/runs/fastrom-v5-attract-retry-9600",
+    "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/idle.txt",
+    "capture",
+    "ffffff",
+    "ffffff",
+    "0",
+    "-"
+  ],
+  "environment": {},
+  "executable_sha256": "f1ef53ad3b4609fa6fd9f157ff427bb4796bd9fd0f42b9904506a45b57ee475f",
+  "wall_seconds": 112.24689042499995,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149128,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 600,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}

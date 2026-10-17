@@ -1,0 +1,8 @@
+{
+  "rom_sha256": "be1abb3b6e80610bc871757d24853fcc42df9f94f569a41ff1a1a09cb016eff6",
+  "manifest": "game\n  label: Owner supplied original\n  region: NTSC\n  board: LOROM\n    memory type=ROM content=Program size=0x100000\nboard: LOROM\n  memory type=ROM content=Program\n    map address=00-7d,80-ff:8000-ffff mask=0x8000\n\n",
+  "frames": 9600,
+  "name": "fastrom-v5",
+  "fresh_sram": false,
+  "observer_source_sha256": "7bb3c70be3e2f6e72b5c01d9f9d1228fe3a8e271248d56ea76a40b986df73cf0"
+}

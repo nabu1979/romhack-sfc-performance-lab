@@ -1,0 +1,50 @@
+{
+  "original": {
+    "sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+    "bytes": 1048576,
+    "changed_bytes_vs_original": 0,
+    "header_map": "0x20",
+    "header_carttype": "0x0",
+    "sram_size_code": 0,
+    "nmi": "0x81f7",
+    "irq": "0x83a4",
+    "memsel_store_pattern_offsets": []
+  },
+  "fastrom-v5": {
+    "sha256": "be1abb3b6e80610bc871757d24853fcc42df9f94f569a41ff1a1a09cb016eff6",
+    "bytes": 1048576,
+    "changed_bytes_vs_original": 178,
+    "header_map": "0x30",
+    "header_carttype": "0x0",
+    "sram_size_code": 0,
+    "nmi": "0x81f7",
+    "irq": "0x83a4",
+    "memsel_store_pattern_offsets": [
+      "0xc93"
+    ]
+  },
+  "enhanced-normal": {
+    "sha256": "94230d2b6684fb2cee1d772b689a85b4e84ad6a8d57c7ba0a71918d4cd8f61d9",
+    "bytes": 1048576,
+    "changed_bytes_vs_original": 166698,
+    "header_map": "0x20",
+    "header_carttype": "0x2",
+    "sram_size_code": 3,
+    "nmi": "0x81f7",
+    "irq": "0x83a4",
+    "memsel_store_pattern_offsets": []
+  },
+  "enhanced-fast": {
+    "sha256": "1ace8b5c37f32509b1f2d482eaebe7de4899b67fe3d5c3750f5f9a257b317737",
+    "bytes": 1048576,
+    "changed_bytes_vs_original": 168970,
+    "header_map": "0x30",
+    "header_carttype": "0x2",
+    "sram_size_code": 3,
+    "nmi": "0x81fc",
+    "irq": "0x83ab",
+    "memsel_store_pattern_offsets": [
+      "0x16f"
+    ]
+  }
+}

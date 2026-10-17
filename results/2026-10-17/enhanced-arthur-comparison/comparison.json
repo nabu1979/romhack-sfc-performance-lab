@@ -1,0 +1,968 @@
+{
+  "conditions": {
+    "original": {
+      "summary": {
+        "name": "original",
+        "frames": 9600,
+        "groups": [
+          {
+            "first": 2980,
+            "last": 3991,
+            "updates": 1012,
+            "span": 1012,
+            "non_update_frames": 0,
+            "max_gap": 1,
+            "mode": [
+              "2"
+            ],
+            "first_camx": "0",
+            "last_camx": "83"
+          },
+          {
+            "first": 6676,
+            "last": 9032,
+            "updates": 2332,
+            "span": 2357,
+            "non_update_frames": 25,
+            "max_gap": 2,
+            "mode": [
+              "2"
+            ],
+            "first_camx": "0",
+            "last_camx": "866"
+          }
+        ]
+      },
+      "resource_record": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/probe",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/original.sfc",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/lorom.bml",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/ipl.rom",
+          "9600",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/runs/original-attract-9600",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/idle.txt",
+          "capture",
+          "ffffff",
+          "ffffff",
+          "0",
+          "-"
+        ],
+        "environment": {},
+        "executable_sha256": "f1ef53ad3b4609fa6fd9f157ff427bb4796bd9fd0f42b9904506a45b57ee475f",
+        "wall_seconds": 101.00189826599944,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149072,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 600,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "inputs": {
+        "rom_sha256": "514cfb608ef9107739795623973f18ff3aea48eb6c7509e63f957edd10e52378",
+        "manifest": "game\n  label: Owner supplied original\n  region: NTSC\n  board: LOROM\n    memory type=ROM content=Program size=0x100000\nboard: LOROM\n  memory type=ROM content=Program\n    map address=00-7d,80-ff:8000-ffff mask=0x8000\n\n",
+        "frames": 9600,
+        "name": "original",
+        "fresh_sram": false,
+        "observer_source_sha256": "7bb3c70be3e2f6e72b5c01d9f9d1228fe3a8e271248d56ea76a40b986df73cf0"
+      },
+      "updates_sha256": "278273c2d1765ed6741428310121c8597e1b830db1c85e5bcf38a18dc33a28ed"
+    },
+    "fastrom-v5": {
+      "summary": {
+        "name": "fastrom-v5",
+        "frames": 9600,
+        "groups": [
+          {
+            "first": 2977,
+            "last": 3988,
+            "updates": 1012,
+            "span": 1012,
+            "non_update_frames": 0,
+            "max_gap": 1,
+            "mode": [
+              "2"
+            ],
+            "first_camx": "0",
+            "last_camx": "83"
+          },
+          {
+            "first": 6670,
+            "last": 9004,
+            "updates": 2332,
+            "span": 2335,
+            "non_update_frames": 3,
+            "max_gap": 2,
+            "mode": [
+              "2"
+            ],
+            "first_camx": "0",
+            "last_camx": "866"
+          }
+        ]
+      },
+      "resource_record": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/probe",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/fastrom-v5.sfc",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/lorom.bml",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/ipl.rom",
+          "9600",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/runs/fastrom-v5-attract-retry-9600",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/idle.txt",
+          "capture",
+          "ffffff",
+          "ffffff",
+          "0",
+          "-"
+        ],
+        "environment": {},
+        "executable_sha256": "f1ef53ad3b4609fa6fd9f157ff427bb4796bd9fd0f42b9904506a45b57ee475f",
+        "wall_seconds": 112.24689042499995,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149128,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 600,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "inputs": {
+        "rom_sha256": "be1abb3b6e80610bc871757d24853fcc42df9f94f569a41ff1a1a09cb016eff6",
+        "manifest": "game\n  label: Owner supplied original\n  region: NTSC\n  board: LOROM\n    memory type=ROM content=Program size=0x100000\nboard: LOROM\n  memory type=ROM content=Program\n    map address=00-7d,80-ff:8000-ffff mask=0x8000\n\n",
+        "frames": 9600,
+        "name": "fastrom-v5",
+        "fresh_sram": false,
+        "observer_source_sha256": "7bb3c70be3e2f6e72b5c01d9f9d1228fe3a8e271248d56ea76a40b986df73cf0"
+      },
+      "updates_sha256": "137dbc72901be76de3820a66ed606f2f316e204be4e30fc0de1184935dd24032"
+    },
+    "enhanced-normal": {
+      "summary": {
+        "name": "enhanced-normal",
+        "frames": 9600,
+        "groups": [
+          {
+            "first": 2997,
+            "last": 4008,
+            "updates": 1012,
+            "span": 1012,
+            "non_update_frames": 0,
+            "max_gap": 1,
+            "mode": [
+              "2"
+            ],
+            "first_camx": "0",
+            "last_camx": "83"
+          },
+          {
+            "first": 6705,
+            "last": 9061,
+            "updates": 2332,
+            "span": 2357,
+            "non_update_frames": 25,
+            "max_gap": 2,
+            "mode": [
+              "2"
+            ],
+            "first_camx": "0",
+            "last_camx": "866"
+          }
+        ]
+      },
+      "resource_record": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/probe",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/enhanced-normal.sfc",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/lorom-sram.bml",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/ipl.rom",
+          "9600",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/runs/enhanced-normal-attract-9600",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/idle.txt",
+          "capture",
+          "ffffff",
+          "ffffff",
+          "0",
+          "-"
+        ],
+        "environment": {
+          "SFC_SYNTHETIC_SAVE": "0",
+          "SFC_SAVE_MAPPER": "lorom"
+        },
+        "executable_sha256": "f1ef53ad3b4609fa6fd9f157ff427bb4796bd9fd0f42b9904506a45b57ee475f",
+        "wall_seconds": 102.16658226000072,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149908,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 600,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "inputs": {
+        "rom_sha256": "94230d2b6684fb2cee1d772b689a85b4e84ad6a8d57c7ba0a71918d4cd8f61d9",
+        "manifest": "game\n  label: Owner supplied original\n  region: NTSC\n  board: LOROM\n    memory type=ROM content=Program size=0x100000\n    memory type=RAM content=Save size=0x2000\nboard: LOROM\n  memory type=ROM content=Program\n    map address=00-7d,80-ff:8000-ffff mask=0x8000\n\n  memory type=RAM content=Save\n    map address=70-7d,f0-ff:0000-7fff\n",
+        "frames": 9600,
+        "name": "enhanced-normal",
+        "fresh_sram": true,
+        "observer_source_sha256": "7bb3c70be3e2f6e72b5c01d9f9d1228fe3a8e271248d56ea76a40b986df73cf0"
+      },
+      "updates_sha256": "e1bfd9652f59f939df626a0a5d67a49265e55e5ffe2b155ef7b724ee2749a0b7"
+    },
+    "enhanced-fast": {
+      "summary": {
+        "name": "enhanced-fast",
+        "frames": 9600,
+        "groups": [
+          {
+            "first": 2928,
+            "last": 3939,
+            "updates": 1012,
+            "span": 1012,
+            "non_update_frames": 0,
+            "max_gap": 1,
+            "mode": [
+              "2"
+            ],
+            "first_camx": "0",
+            "last_camx": "83"
+          },
+          {
+            "first": 6566,
+            "last": 8900,
+            "updates": 2332,
+            "span": 2335,
+            "non_update_frames": 3,
+            "max_gap": 2,
+            "mode": [
+              "2"
+            ],
+            "first_camx": "0",
+            "last_camx": "866"
+          }
+        ]
+      },
+      "resource_record": {
+        "argv": [
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/probe",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/enhanced-fast.sfc",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/lorom-sram.bml",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/ipl.rom",
+          "9600",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/runs/enhanced-fast-attract-9600",
+          "/workspace/scratch/879b949cdddc/enhanced-arthur-recovery-20261017/roms/idle.txt",
+          "capture",
+          "ffffff",
+          "ffffff",
+          "0",
+          "-"
+        ],
+        "environment": {
+          "SFC_SYNTHETIC_SAVE": "0",
+          "SFC_SAVE_MAPPER": "lorom"
+        },
+        "executable_sha256": "f1ef53ad3b4609fa6fd9f157ff427bb4796bd9fd0f42b9904506a45b57ee475f",
+        "wall_seconds": 104.86214344600012,
+        "returncode": 0,
+        "timed_out": false,
+        "max_rss_kib": 149908,
+        "limits": {
+          "affinity_cores": 1,
+          "nice": 10,
+          "wall_seconds": 600,
+          "address_space_bytes": 2147483648,
+          "runtime_network": "not used"
+        }
+      },
+      "inputs": {
+        "rom_sha256": "1ace8b5c37f32509b1f2d482eaebe7de4899b67fe3d5c3750f5f9a257b317737",
+        "manifest": "game\n  label: Owner supplied original\n  region: NTSC\n  board: LOROM\n    memory type=ROM content=Program size=0x100000\n    memory type=RAM content=Save size=0x2000\nboard: LOROM\n  memory type=ROM content=Program\n    map address=00-7d,80-ff:8000-ffff mask=0x8000\n\n  memory type=RAM content=Save\n    map address=70-7d,f0-ff:0000-7fff\n",
+        "frames": 9600,
+        "name": "enhanced-fast",
+        "fresh_sram": true,
+        "observer_source_sha256": "7bb3c70be3e2f6e72b5c01d9f9d1228fe3a8e271248d56ea76a40b986df73cf0"
+      },
+      "updates_sha256": "13ae427719b5a1c592d34865a787b88d07aebe7a5049ba8796d4bdafd8101472"
+    }
+  },
+  "alignments": {
+    "original__fastrom-v5": {
+      "fields": {
+        "camx": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "camy": {
+          "different_count": 30,
+          "ordinals": [
+            2973,
+            2985,
+            2986,
+            2998,
+            2999,
+            3012,
+            3025,
+            3038,
+            3050,
+            3063,
+            3076,
+            3089,
+            3114,
+            3127,
+            3140,
+            3153,
+            3165,
+            3178,
+            3191,
+            3204,
+            3217,
+            3229,
+            3242,
+            3255,
+            3268,
+            3281,
+            3294,
+            3306,
+            3319,
+            3332
+          ]
+        },
+        "slot": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "mode": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "oam": {
+          "different_count": 34,
+          "ordinals": [
+            2973,
+            2985,
+            2986,
+            2998,
+            2999,
+            3012,
+            3013,
+            3014,
+            3015,
+            3025,
+            3038,
+            3050,
+            3063,
+            3076,
+            3089,
+            3114,
+            3115,
+            3127,
+            3140,
+            3153,
+            3165,
+            3178,
+            3191,
+            3204,
+            3217,
+            3229,
+            3242,
+            3255,
+            3268,
+            3281,
+            3294,
+            3306,
+            3319,
+            3332
+          ]
+        }
+      },
+      "within_demo_gap_different_ordinals": [
+        1279,
+        2440,
+        2455,
+        2665,
+        2678,
+        2688,
+        2695,
+        2696,
+        2702,
+        2724,
+        2955,
+        2962,
+        2969,
+        2977,
+        2984,
+        2991,
+        2998,
+        3180,
+        3195,
+        3202,
+        3209,
+        3214
+      ]
+    },
+    "original__enhanced-normal": {
+      "fields": {
+        "camx": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "camy": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "slot": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "mode": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "oam": {
+          "different_count": 0,
+          "ordinals": []
+        }
+      },
+      "within_demo_gap_different_ordinals": []
+    },
+    "original__enhanced-fast": {
+      "fields": {
+        "camx": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "camy": {
+          "different_count": 56,
+          "ordinals": [
+            2973,
+            2985,
+            2986,
+            2998,
+            2999,
+            3011,
+            3012,
+            3024,
+            3025,
+            3037,
+            3038,
+            3049,
+            3050,
+            3062,
+            3063,
+            3075,
+            3076,
+            3088,
+            3089,
+            3113,
+            3114,
+            3126,
+            3127,
+            3139,
+            3140,
+            3152,
+            3153,
+            3164,
+            3165,
+            3177,
+            3178,
+            3190,
+            3191,
+            3203,
+            3204,
+            3216,
+            3217,
+            3228,
+            3229,
+            3241,
+            3242,
+            3254,
+            3255,
+            3267,
+            3268,
+            3280,
+            3281,
+            3293,
+            3294,
+            3305,
+            3306,
+            3318,
+            3319,
+            3331,
+            3332,
+            3344
+          ]
+        },
+        "slot": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "mode": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "oam": {
+          "different_count": 61,
+          "ordinals": [
+            2973,
+            2985,
+            2986,
+            2998,
+            2999,
+            3011,
+            3012,
+            3013,
+            3014,
+            3015,
+            3024,
+            3025,
+            3037,
+            3038,
+            3049,
+            3050,
+            3062,
+            3063,
+            3075,
+            3076,
+            3088,
+            3089,
+            3113,
+            3114,
+            3115,
+            3126,
+            3127,
+            3139,
+            3140,
+            3152,
+            3153,
+            3164,
+            3165,
+            3177,
+            3178,
+            3190,
+            3191,
+            3192,
+            3203,
+            3204,
+            3216,
+            3217,
+            3228,
+            3229,
+            3241,
+            3242,
+            3254,
+            3255,
+            3267,
+            3268,
+            3280,
+            3281,
+            3293,
+            3294,
+            3305,
+            3306,
+            3318,
+            3319,
+            3331,
+            3332,
+            3344
+          ]
+        }
+      },
+      "within_demo_gap_different_ordinals": [
+        1279,
+        2440,
+        2455,
+        2665,
+        2678,
+        2688,
+        2695,
+        2696,
+        2702,
+        2724,
+        2955,
+        2962,
+        2969,
+        2977,
+        2984,
+        2991,
+        2998,
+        3180,
+        3195,
+        3202,
+        3209,
+        3214
+      ]
+    },
+    "fastrom-v5__enhanced-normal": {
+      "fields": {
+        "camx": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "camy": {
+          "different_count": 30,
+          "ordinals": [
+            2973,
+            2985,
+            2986,
+            2998,
+            2999,
+            3012,
+            3025,
+            3038,
+            3050,
+            3063,
+            3076,
+            3089,
+            3114,
+            3127,
+            3140,
+            3153,
+            3165,
+            3178,
+            3191,
+            3204,
+            3217,
+            3229,
+            3242,
+            3255,
+            3268,
+            3281,
+            3294,
+            3306,
+            3319,
+            3332
+          ]
+        },
+        "slot": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "mode": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "oam": {
+          "different_count": 34,
+          "ordinals": [
+            2973,
+            2985,
+            2986,
+            2998,
+            2999,
+            3012,
+            3013,
+            3014,
+            3015,
+            3025,
+            3038,
+            3050,
+            3063,
+            3076,
+            3089,
+            3114,
+            3115,
+            3127,
+            3140,
+            3153,
+            3165,
+            3178,
+            3191,
+            3204,
+            3217,
+            3229,
+            3242,
+            3255,
+            3268,
+            3281,
+            3294,
+            3306,
+            3319,
+            3332
+          ]
+        }
+      },
+      "within_demo_gap_different_ordinals": [
+        1279,
+        2440,
+        2455,
+        2665,
+        2678,
+        2688,
+        2695,
+        2696,
+        2702,
+        2724,
+        2955,
+        2962,
+        2969,
+        2977,
+        2984,
+        2991,
+        2998,
+        3180,
+        3195,
+        3202,
+        3209,
+        3214
+      ]
+    },
+    "fastrom-v5__enhanced-fast": {
+      "fields": {
+        "camx": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "camy": {
+          "different_count": 26,
+          "ordinals": [
+            3011,
+            3024,
+            3037,
+            3049,
+            3062,
+            3075,
+            3088,
+            3113,
+            3126,
+            3139,
+            3152,
+            3164,
+            3177,
+            3190,
+            3203,
+            3216,
+            3228,
+            3241,
+            3254,
+            3267,
+            3280,
+            3293,
+            3305,
+            3318,
+            3331,
+            3344
+          ]
+        },
+        "slot": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "mode": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "oam": {
+          "different_count": 28,
+          "ordinals": [
+            3011,
+            3024,
+            3037,
+            3049,
+            3062,
+            3075,
+            3088,
+            3113,
+            3126,
+            3139,
+            3152,
+            3164,
+            3177,
+            3190,
+            3191,
+            3192,
+            3203,
+            3216,
+            3228,
+            3241,
+            3254,
+            3267,
+            3280,
+            3293,
+            3305,
+            3318,
+            3331,
+            3344
+          ]
+        }
+      },
+      "within_demo_gap_different_ordinals": []
+    },
+    "enhanced-normal__enhanced-fast": {
+      "fields": {
+        "camx": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "camy": {
+          "different_count": 56,
+          "ordinals": [
+            2973,
+            2985,
+            2986,
+            2998,
+            2999,
+            3011,
+            3012,
+            3024,
+            3025,
+            3037,
+            3038,
+            3049,
+            3050,
+            3062,
+            3063,
+            3075,
+            3076,
+            3088,
+            3089,
+            3113,
+            3114,
+            3126,
+            3127,
+            3139,
+            3140,
+            3152,
+            3153,
+            3164,
+            3165,
+            3177,
+            3178,
+            3190,
+            3191,
+            3203,
+            3204,
+            3216,
+            3217,
+            3228,
+            3229,
+            3241,
+            3242,
+            3254,
+            3255,
+            3267,
+            3268,
+            3280,
+            3281,
+            3293,
+            3294,
+            3305,
+            3306,
+            3318,
+            3319,
+            3331,
+            3332,
+            3344
+          ]
+        },
+        "slot": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "mode": {
+          "different_count": 0,
+          "ordinals": []
+        },
+        "oam": {
+          "different_count": 61,
+          "ordinals": [
+            2973,
+            2985,
+            2986,
+            2998,
+            2999,
+            3011,
+            3012,
+            3013,
+            3014,
+            3015,
+            3024,
+            3025,
+            3037,
+            3038,
+            3049,
+            3050,
+            3062,
+            3063,
+            3075,
+            3076,
+            3088,
+            3089,
+            3113,
+            3114,
+            3115,
+            3126,
+            3127,
+            3139,
+            3140,
+            3152,
+            3153,
+            3164,
+            3165,
+            3177,
+            3178,
+            3190,
+            3191,
+            3192,
+            3203,
+            3204,
+            3216,
+            3217,
+            3228,
+            3229,
+            3241,
+            3242,
+            3254,
+            3255,
+            3267,
+            3268,
+            3280,
+            3281,
+            3293,
+            3294,
+            3305,
+            3306,
+            3318,
+            3319,
+            3331,
+            3332,
+            3344
+          ]
+        }
+      },
+      "within_demo_gap_different_ordinals": [
+        1279,
+        2440,
+        2455,
+        2665,
+        2678,
+        2688,
+        2695,
+        2696,
+        2702,
+        2724,
+        2955,
+        2962,
+        2969,
+        2977,
+        2984,
+        2991,
+        2998,
+        3180,
+        3195,
+        3202,
+        3209,
+        3214
+      ]
+    }
+  }
+}

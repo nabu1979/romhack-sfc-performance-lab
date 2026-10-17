@@ -1,6 +1,6 @@
 # Enhanced Arthur v1.1: dedicated comparison observer
 
-Status: rebuilt after environment rollback on 2026-10-17; four-way measurement in progress. No speed ranking is established until completed measurements are saved. The earlier enhanced-normal run completed but its raw files were lost; it is being repeated rather than counted as retained evidence.
+Status: all four conditions completed and were compared on 2026-10-17 after recovery. Original and enhanced-normal:25 missing-update frames in demo2; v5 and enhanced-fast:3. See results/2026-10-17/enhanced-arthur-comparison/COMPARISON.ja.md. An interrupted v5 run is excluded; the successful attract-retry run was used.
 
 ## Inputs and authorization
 
