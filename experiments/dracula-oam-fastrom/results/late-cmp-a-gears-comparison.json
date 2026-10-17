@@ -1,0 +1,45 @@
+{
+  "state": "late-a-gear2edge",
+  "state_sha256": "9c2bd972f421b0f2a42d8ef0e289a0263f08b07f5f4b5db97bed5509841681f1",
+  "input": "tools/late-a-biggear.inputs.txt",
+  "input_sha256": "e5764cc40a0e00c337eb91bbdf4908354ae4f778bacc740f05bf1076b87ebe07",
+  "frames": 85,
+  "builds": {
+    "original": {
+      "normal": 85,
+      "busy": 0,
+      "oam_calls": 85,
+      "oam_clocks": 5443300,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "normal": 85,
+      "busy": 0,
+      "oam_calls": 85,
+      "oam_clocks": 5443300,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 373723,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "normal": 85,
+      "busy": 0,
+      "oam_calls": 85,
+      "oam_clocks": 4673464,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 373723,
+      "high_rom_other": 0
+    }
+  }
+}

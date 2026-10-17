@@ -1,0 +1,45 @@
+{
+  "state": "late-a-ledge",
+  "state_sha256": "4fd5e2b50f158cebcd9a47bec05a821b979e69d5f862c953641d4cf64b7bd51f",
+  "input": "tools/late-a-stair.inputs.txt",
+  "input_sha256": "7b83fb1cafd81c6135ba72e82eeb026714ac756549f5cb5993cb6a699ab03853",
+  "frames": 260,
+  "builds": {
+    "original": {
+      "normal": 226,
+      "busy": 12,
+      "oam_calls": 226,
+      "oam_clocks": 13668282,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "normal": 226,
+      "busy": 12,
+      "oam_calls": 226,
+      "oam_clocks": 13668282,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 943295,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "normal": 226,
+      "busy": 12,
+      "oam_calls": 226,
+      "oam_clocks": 11725024,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 943295,
+      "high_rom_other": 0
+    }
+  }
+}

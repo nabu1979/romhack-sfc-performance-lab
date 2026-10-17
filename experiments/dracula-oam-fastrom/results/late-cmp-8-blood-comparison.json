@@ -1,0 +1,45 @@
+{
+  "state": "late-8-gap2",
+  "state_sha256": "5ca6e18cd63f8509de7cf36a9ed0d06f2decd8a4e1055157c9fe5c2f43d2e6af",
+  "input": "tools/late-8-blood.inputs.txt",
+  "input_sha256": "084fc20737a219d113d38dceef6e5de66aeee3632fba53a820c04f5ca8effbf0",
+  "frames": 100,
+  "builds": {
+    "original": {
+      "normal": 100,
+      "busy": 0,
+      "oam_calls": 100,
+      "oam_clocks": 6255084,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 2,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "normal": 100,
+      "busy": 0,
+      "oam_calls": 100,
+      "oam_clocks": 6255434,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 2,
+      "high_rom_oam": 423917,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "normal": 100,
+      "busy": 0,
+      "oam_calls": 100,
+      "oam_clocks": 5362096,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 2,
+      "high_rom_oam": 423917,
+      "high_rom_other": 0
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "state": "simon-entry-6-1",
+  "state_sha256": "1f7db65a05e1ea8d3b3b3c23afd6c1a97caaae307263d4c7b04d52bac52156f7",
+  "input": "private/no-input.txt",
+  "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "frames": 600,
+  "builds": {
+    "original": {
+      "normal": 600,
+      "busy": 0,
+      "oam_calls": 600,
+      "oam_clocks": 29038890,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 2,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "normal": 600,
+      "busy": 0,
+      "oam_calls": 600,
+      "oam_clocks": 29038880,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 2,
+      "high_rom_oam": 2013916,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "normal": 600,
+      "busy": 0,
+      "oam_calls": 600,
+      "oam_clocks": 24890244,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 2,
+      "high_rom_oam": 2013916,
+      "high_rom_other": 0
+    }
+  }
+}

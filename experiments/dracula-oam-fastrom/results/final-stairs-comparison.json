@@ -1,0 +1,45 @@
+{
+  "state": "final-stair",
+  "state_sha256": "ceda869668351a0362fbfac566e07902323b565e29686d92f958fcfd07cfbd23",
+  "input": "tools/final-stair2.inputs.txt",
+  "input_sha256": "44b8a873c5350673d77f813da6198cac3539cfafaf24e7a216ee1b3a814eba8c",
+  "frames": 240,
+  "builds": {
+    "original": {
+      "normal": 192,
+      "busy": 11,
+      "oam_calls": 192,
+      "oam_clocks": 7126598,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "normal": 192,
+      "busy": 11,
+      "oam_calls": 192,
+      "oam_clocks": 7126392,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 489021,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "normal": 192,
+      "busy": 11,
+      "oam_calls": 192,
+      "oam_clocks": 6096610,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 489022,
+      "high_rom_other": 0
+    }
+  }
+}
