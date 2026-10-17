@@ -1,0 +1,15 @@
+{
+  "a": "stage9-lanterncheck-source",
+  "b": "stage9-lanterncheck-fast",
+  "raw_writes": [
+    103418,
+    104912
+  ],
+  "raw_equal": false,
+  "normalized_operations": [
+    933,
+    932
+  ],
+  "normalized_equal": false,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}

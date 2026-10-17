@@ -1,6 +1,6 @@
 {
-  "target": "ordinary upper cloud platform; not final-castle/boss completion",
-  "checkpoint": "stage9-upcloud",
+  "target": "lantern boss red-lantern wave via ordinary controller navigation; not boss defeat",
+  "checkpoint": "stage9-lanternlowerwave",
   "ancestry_oldest_first": [
     {
       "name": "boot",
@@ -649,6 +649,286 @@
       "input": "jumpstraight.txt",
       "state": "stage9-cloudmoving.state",
       "manifest": "stage9-upcloud.inputs.json"
+    },
+    {
+      "name": "stage9-cloudnextmoving",
+      "rom": "fast.sfc",
+      "frames": 48,
+      "input": "jumpwest16.txt",
+      "state": "stage9-upcloud.state",
+      "manifest": "stage9-cloudnextmoving.inputs.json"
+    },
+    {
+      "name": "stage9-cloudalignupper",
+      "rom": "fast.sfc",
+      "frames": 6,
+      "input": "none.txt",
+      "state": "stage9-cloudnextmoving.state",
+      "manifest": "stage9-cloudalignupper.inputs.json"
+    },
+    {
+      "name": "stage9-cloudupper",
+      "rom": "fast.sfc",
+      "frames": 54,
+      "input": "jumpstraight.txt",
+      "state": "stage9-cloudalignupper.state",
+      "manifest": "stage9-cloudupper.inputs.json"
+    },
+    {
+      "name": "stage9-clouduppersecond",
+      "rom": "fast.sfc",
+      "frames": 54,
+      "input": "jumpstraight.txt",
+      "state": "stage9-cloudupper.state",
+      "manifest": "stage9-clouduppersecond.inputs.json"
+    },
+    {
+      "name": "stage9-upperphase",
+      "rom": "fast.sfc",
+      "frames": 6,
+      "input": "none.txt",
+      "state": "stage9-clouduppersecond.state",
+      "manifest": "stage9-upperphase.inputs.json"
+    },
+    {
+      "name": "stage9-uppermovingmid",
+      "rom": "fast.sfc",
+      "frames": 26,
+      "input": "jumpstraight.txt",
+      "state": "stage9-upperphase.state",
+      "manifest": "stage9-uppermovingmid.inputs.json"
+    },
+    {
+      "name": "stage9-uppermovingland",
+      "rom": "fast.sfc",
+      "frames": 28,
+      "input": "none.txt",
+      "state": "stage9-uppermovingmid.state",
+      "manifest": "stage9-uppermovingland.inputs.json"
+    },
+    {
+      "name": "stage9-movingride30",
+      "rom": "fast.sfc",
+      "frames": 30,
+      "input": "none.txt",
+      "state": "stage9-uppermovingland.state",
+      "manifest": "stage9-movingride30.inputs.json"
+    },
+    {
+      "name": "stage9-rightcloud40",
+      "rom": "fast.sfc",
+      "frames": 40,
+      "input": "holdeastjump.txt",
+      "state": "stage9-movingride30.state",
+      "manifest": "stage9-rightcloud40.inputs.json"
+    },
+    {
+      "name": "stage9-rightcloudbrake",
+      "rom": "fast.sfc",
+      "frames": 10,
+      "input": "leftplain.txt",
+      "state": "stage9-rightcloud40.state",
+      "manifest": "stage9-rightcloudbrake.inputs.json"
+    },
+    {
+      "name": "stage9-rightcloudlanded",
+      "rom": "fast.sfc",
+      "frames": 6,
+      "input": "none.txt",
+      "state": "stage9-rightcloudbrake.state",
+      "manifest": "stage9-rightcloudlanded.inputs.json"
+    },
+    {
+      "name": "stage9-highmovingtimed",
+      "rom": "fast.sfc",
+      "frames": 50,
+      "input": "jumpdelayeast.txt",
+      "state": "stage9-rightcloudlanded.state",
+      "manifest": "stage9-highmovingtimed.inputs.json"
+    },
+    {
+      "name": "stage9-highrideleft",
+      "rom": "fast.sfc",
+      "frames": 40,
+      "input": "none.txt",
+      "state": "stage9-highmovingtimed.state",
+      "manifest": "stage9-highrideleft.inputs.json"
+    },
+    {
+      "name": "stage9-nexttier",
+      "rom": "fast.sfc",
+      "frames": 50,
+      "input": "jumpdelaywest.txt",
+      "state": "stage9-highrideleft.state",
+      "manifest": "stage9-nexttier.inputs.json"
+    },
+    {
+      "name": "stage9-tierfixed",
+      "rom": "fast.sfc",
+      "frames": 44,
+      "input": "jumpwest16.txt",
+      "state": "stage9-nexttier.state",
+      "manifest": "stage9-tierfixed.inputs.json"
+    },
+    {
+      "name": "stage9-nearladdercloud",
+      "rom": "fast.sfc",
+      "frames": 44,
+      "input": "jumpwest38.txt",
+      "state": "stage9-tierfixed.state",
+      "manifest": "stage9-nearladdercloud.inputs.json"
+    },
+    {
+      "name": "stage9-lastcloudright",
+      "rom": "fast.sfc",
+      "frames": 48,
+      "input": "holdeastjump.txt",
+      "state": "stage9-nearladdercloud.state",
+      "manifest": "stage9-lastcloudright.inputs.json"
+    },
+    {
+      "name": "stage9-castlegate",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "laddervertical.txt",
+      "state": "stage9-lastcloudright.state",
+      "manifest": "stage9-castlegate.inputs.json"
+    },
+    {
+      "name": "stage9-gateguards",
+      "rom": "fast.sfc",
+      "frames": 100,
+      "input": "westattack.txt",
+      "state": "stage9-castlegate.state",
+      "manifest": "stage9-gateguards.inputs.json"
+    },
+    {
+      "name": "stage9-gatecenter",
+      "rom": "fast.sfc",
+      "frames": 34,
+      "input": "rightplain.txt",
+      "state": "stage9-gateguards.state",
+      "manifest": "stage9-gatecenter.inputs.json"
+    },
+    {
+      "name": "stage9-castleinside",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "holdup.txt",
+      "state": "stage9-gatecenter.state",
+      "manifest": "stage9-castleinside.inputs.json"
+    },
+    {
+      "name": "stage9-finaldooralign",
+      "rom": "fast.sfc",
+      "frames": 18,
+      "input": "rightplain.txt",
+      "state": "stage9-castleinside.state",
+      "manifest": "stage9-finaldooralign.inputs.json"
+    },
+    {
+      "name": "stage9-finalentryhall",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "holdup.txt",
+      "state": "stage9-finaldooralign.state",
+      "manifest": "stage9-finalentryhall.inputs.json"
+    },
+    {
+      "name": "stage9-finalhallpot",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "attackright.txt",
+      "state": "stage9-finalentryhall.state",
+      "manifest": "stage9-finalhallpot.inputs.json"
+    },
+    {
+      "name": "stage9-bossantechamber",
+      "rom": "fast.sfc",
+      "frames": 70,
+      "input": "rightplain.txt",
+      "state": "stage9-finalhallpot.state",
+      "manifest": "stage9-bossantechamber.inputs.json"
+    },
+    {
+      "name": "stage9-lanternentry",
+      "rom": "fast.sfc",
+      "frames": 180,
+      "input": "attackright.txt",
+      "state": "stage9-bossantechamber.state",
+      "manifest": "stage9-lanternentry.inputs.json"
+    },
+    {
+      "name": "stage9-lanternplatform",
+      "rom": "fast.sfc",
+      "frames": 44,
+      "input": "jumpwest38.txt",
+      "state": "stage9-lanternentry.state",
+      "manifest": "stage9-lanternplatform.inputs.json"
+    },
+    {
+      "name": "stage9-lanternmiddle",
+      "rom": "fast.sfc",
+      "frames": 54,
+      "input": "jumpstraight.txt",
+      "state": "stage9-lanternplatform.state",
+      "manifest": "stage9-lanternmiddle.inputs.json"
+    },
+    {
+      "name": "stage9-lanterncoins",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "coinright.txt",
+      "state": "stage9-lanternmiddle.state",
+      "manifest": "stage9-lanterncoins.inputs.json"
+    },
+    {
+      "name": "stage9-lanterncoineast",
+      "rom": "fast.sfc",
+      "frames": 600,
+      "input": "coinfaceeast.txt",
+      "state": "stage9-lanterncoins.state",
+      "manifest": "stage9-lanterncoineast.inputs.json"
+    },
+    {
+      "name": "stage9-lanterndescend",
+      "rom": "fast.sfc",
+      "frames": 300,
+      "input": "lanterndescend.txt",
+      "state": "stage9-lanterncoineast.state",
+      "manifest": "stage9-lanterndescend.inputs.json"
+    },
+    {
+      "name": "stage9-lanternleftbase",
+      "rom": "fast.sfc",
+      "frames": 72,
+      "input": "leftplain.txt",
+      "state": "stage9-lanterndescend.state",
+      "manifest": "stage9-lanternleftbase.inputs.json"
+    },
+    {
+      "name": "stage9-lanternlower",
+      "rom": "fast.sfc",
+      "frames": 54,
+      "input": "jumpstraight.txt",
+      "state": "stage9-lanternleftbase.state",
+      "manifest": "stage9-lanternlower.inputs.json"
+    },
+    {
+      "name": "stage9-lanternlowershots",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "coinfaceeast.txt",
+      "state": "stage9-lanternlower.state",
+      "manifest": "stage9-lanternlowershots.inputs.json"
+    },
+    {
+      "name": "stage9-lanternlowerwave",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "attackstill.txt",
+      "state": "stage9-lanternlowershots.state",
+      "manifest": "stage9-lanternlowerwave.inputs.json"
     }
   ],
   "earlier_manifest_missing": null

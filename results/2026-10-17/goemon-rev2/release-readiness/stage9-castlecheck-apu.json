@@ -1,0 +1,15 @@
+{
+  "a": "stage9-castlecheck-source",
+  "b": "stage9-castlecheck-fast",
+  "raw_writes": [
+    12,
+    12
+  ],
+  "raw_equal": true,
+  "normalized_operations": [
+    9,
+    9
+  ],
+  "normalized_equal": true,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}

@@ -76,9 +76,17 @@ This establishes the first enemy-placement difference as an existing speed-sensi
 
 ## Further normal navigation and private listening material
 
-Normal controller navigation subsequently climbed both ladders above the final-stage town, broke the upper pot, defeated its guard, collected the recovery item, and reached the moving cloud platforms. Failed jumps and deaths remain in the execution records. These are navigation coverage, not a boss-entry or paired-regression pass; the final castle and bosses remain unverified at this checkpoint.
+Normal controller navigation subsequently climbed both ladders above the final-stage town, broke the upper pot, defeated its guard, collected the recovery item, and reached the moving cloud platforms. Failed jumps and deaths remain in the execution records. These are navigation coverage, not a boss-entry or paired-regression pass; the final castle and bosses were still unverified at that checkpoint. Subsequent coverage is documented below.
 
 Four private comparison WAVs were prepared: source/candidate for a lake pause/BGM window and the prison escape transition, each 300 frames (about five seconds). They use matched state/input and MEMSEL 0/1; raw output is float64 stereo resampled by the existing frontend to 48 kHz, converted to PCM16 without level normalization or time alignment. WAV readback and AV sample counts were checked. Only reproduction scripts, hashes and metadata are saved under audio-review/. WAV/PCM stays private. No listening was performed; waveform metadata is not perceptual validation.
+
+## Final castle and lantern boss: extended coverage
+
+Ordinary controller navigation reached the final castle, defeated both door guards, entered the hall, collected its checkpoint, and entered the lantern boss. Shared-state original/control/candidate comparisons cover the guard fight (100 frames), castle entry (240), and boss entry (180): video, DMA and selected game-state fields match throughout. Original/control match every recorded AV field. Guard/castle-entry APU value sequences also match; PCM timing differs.
+
+The boss-entry transfer normalizes to 933/932 operations, a net count difference of one rather than a single differing operation. There are 11 edit regions at frames 60–77, all $2142/$2143 pairs. $2140/$2141 value sequences and the final 832 normalized operations match. Final APURAM is byte-identical over the entire 64 KiB and all 128 DSP registers match. This is strong final-checkpoint evidence; accepted-transfer history and perceptual audio equality are not established. See lantern-apu-audit/.
+
+A 600-frame upper-platform boss-combat comparison has original/control equality. Candidate video first differs at frame 137, simultaneously with the original's one busy NMI: original 599 updates/1 busy, candidate 600/0. Raw APU values/order (39 writes) and normalized operations (25) match. This is a scoped busy-NMI reduction, not a full same-frame regression pass; later frames do not all match under a simple one-frame shift. The candidate subsequently cleared the white-lantern wave and reached the red-lantern wave through ordinary controller inputs. Boss defeat and subsequent transitions remain open unless a later section records them.
 
 ## Release status and outstanding checks
 

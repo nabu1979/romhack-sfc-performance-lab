@@ -1,0 +1,274 @@
+{
+  "raw_write_counts": [
+    103418,
+    104912
+  ],
+  "normalized_operation_counts": [
+    933,
+    932
+  ],
+  "normalization": "Adjacent2142/2143 pairs; collapse consecutive identical operations; excludes timing.",
+  "alignment_edit_regions": [
+    {
+      "type": "insert",
+      "source_indices": [
+        26,
+        26
+      ],
+      "fast_indices": [
+        26,
+        27
+      ],
+      "source_frames": [],
+      "fast_frames": [
+        60
+      ],
+      "ports": [
+        "0x2142"
+      ]
+    },
+    {
+      "type": "replace",
+      "source_indices": [
+        32,
+        33
+      ],
+      "fast_indices": [
+        33,
+        34
+      ],
+      "source_frames": [
+        63
+      ],
+      "fast_frames": [
+        63
+      ],
+      "ports": [
+        "0x2142"
+      ]
+    },
+    {
+      "type": "delete",
+      "source_indices": [
+        36,
+        38
+      ],
+      "fast_indices": [
+        37,
+        37
+      ],
+      "source_frames": [
+        66,
+        66
+      ],
+      "fast_frames": [],
+      "ports": [
+        "0x2142"
+      ]
+    },
+    {
+      "type": "insert",
+      "source_indices": [
+        57,
+        57
+      ],
+      "fast_indices": [
+        56,
+        57
+      ],
+      "source_frames": [],
+      "fast_frames": [
+        66
+      ],
+      "ports": [
+        "0x2142"
+      ]
+    },
+    {
+      "type": "delete",
+      "source_indices": [
+        66,
+        67
+      ],
+      "fast_indices": [
+        66,
+        66
+      ],
+      "source_frames": [
+        68
+      ],
+      "fast_frames": [],
+      "ports": [
+        "0x2142"
+      ]
+    },
+    {
+      "type": "insert",
+      "source_indices": [
+        77,
+        77
+      ],
+      "fast_indices": [
+        76,
+        77
+      ],
+      "source_frames": [],
+      "fast_frames": [
+        68
+      ],
+      "ports": [
+        "0x2142"
+      ]
+    },
+    {
+      "type": "delete",
+      "source_indices": [
+        83,
+        84
+      ],
+      "fast_indices": [
+        83,
+        83
+      ],
+      "source_frames": [
+        71
+      ],
+      "fast_frames": [],
+      "ports": [
+        "0x2142"
+      ]
+    },
+    {
+      "type": "insert",
+      "source_indices": [
+        85,
+        85
+      ],
+      "fast_indices": [
+        84,
+        85
+      ],
+      "source_frames": [],
+      "fast_frames": [
+        71
+      ],
+      "ports": [
+        "0x2142"
+      ]
+    },
+    {
+      "type": "delete",
+      "source_indices": [
+        91,
+        92
+      ],
+      "fast_indices": [
+        91,
+        91
+      ],
+      "source_frames": [
+        74
+      ],
+      "fast_frames": [],
+      "ports": [
+        "0x2142"
+      ]
+    },
+    {
+      "type": "insert",
+      "source_indices": [
+        93,
+        93
+      ],
+      "fast_indices": [
+        92,
+        94
+      ],
+      "source_frames": [],
+      "fast_frames": [
+        74,
+        74
+      ],
+      "ports": [
+        "0x2142"
+      ]
+    },
+    {
+      "type": "delete",
+      "source_indices": [
+        99,
+        101
+      ],
+      "fast_indices": [
+        100,
+        100
+      ],
+      "source_frames": [
+        77,
+        77
+      ],
+      "fast_frames": [],
+      "ports": [
+        "0x2142"
+      ]
+    }
+  ],
+  "edit_region_count": 11,
+  "ports2140_2141_values_equal": true,
+  "matching_tail": {
+    "source_start_index": 101,
+    "fast_start_index": 100,
+    "count": 832,
+    "equal": true
+  },
+  "final_apuram": {
+    "offset": 205044,
+    "length": 65536,
+    "differing_bytes": 0,
+    "source_sha256": "cfbd138d0f488a46dc11ce1cf8f1d3e47b5b65c1b3e92493d7e06aa3fa0fc71e",
+    "fast_sha256": "cfbd138d0f488a46dc11ce1cf8f1d3e47b5b65c1b3e92493d7e06aa3fa0fc71e"
+  },
+  "final_dsp_registers": {
+    "offset": 286972,
+    "length": 128,
+    "differing_bytes": 0
+  },
+  "final_dsp_internal_state_640_equal": false,
+  "selected_av_different_frames": {
+    "video": 0,
+    "dma_events": 0,
+    "dma_hash": 0,
+    "frame_counter": 0,
+    "mode": 0,
+    "state": 0,
+    "normal_nmi": 0,
+    "busy_nmi": 0,
+    "state_dispatch": 0,
+    "play_dispatch": 0,
+    "scene_kind": 0,
+    "pause": 0
+  },
+  "input_sha256": {
+    "source.ppu.tsv": "f3a50f656be639a0e5b1fe1d8e1fb79dd050b69ecb9d50ede5764c287ebe1217",
+    "source.state": "5d057aefa0ca5582ba97c277de9ea2636178cdc7f2b9b022265f2f9252bd71bc",
+    "source.av.csv": "db9e92e1dd593b4bd250b7672e16b81a3ae380283bf4c83cd5577502dd51477b",
+    "fast.ppu.tsv": "221360ab6d53b2e3c3e558d3b7fc1132c641f33bdb8a4683049c51f96ad17f41",
+    "fast.state": "53008e9b72ee59b8dc6a38102281fa233f2557e7d21725f838f55819e7bc16b9",
+    "fast.av.csv": "b99a0942bb54cddf66ebeec02e9b60aad36dd91766b9dd1735ef5e56cf58b412"
+  },
+  "serializer_source_sha256": {
+    "sfc/system/serialization.cpp": "54127190a3169646c3a67d9017dc4aefcd4a5fcbc7d8583f3a4df6aad7ed6a22",
+    "sfc/dsp/serialization.cpp": "542de2325d0f87afd6ea9aed76e4d6798f87d28207efef3c71d32781496e32f9",
+    "sfc/dsp/dsp.hpp": "c0edd3d3197a2be1a2177c68ab4d98509bd5d77fd7c11d258b7c917705faafd1",
+    "sfc/dsp/SPC_DSP.h": "42d05d46a404350e9e2261c08287682dc419296b7323e8a681d67cd94c152ac0",
+    "sfc/dsp/SPC_DSP.cpp": "f3844b68e173b18f06a33d75aa5b9eb47e3b648e57cf51a18d4e1d2852739c05",
+    "sfc/controller/controller.cpp": "0028c5986430b4002f6df6a829cc241d8c5f12f1226a4decc3fcbec1eb87d71b",
+    "sfc/expansion/expansion.cpp": "0d716de9d7bee3bb8810d8c038f4bc360b0157baf994aaccfe9ee59857c8cf35"
+  },
+  "offset_basis": "Synchronized serializer115.1, plain LOROM, normalPPU, no coprocessors; empty controller/expansion serialization. Final DSP payload=65536 APURAM+16384 samplebuffer+8 clock+640 internal.",
+  "limitations": [
+    "Net length difference1 is not a single sequence edit.",
+    "Identical final APURAM does not reconstruct accepted-write or ACK history.",
+    "No audio listening and no perceptual or full regression pass."
+  ]
+}
