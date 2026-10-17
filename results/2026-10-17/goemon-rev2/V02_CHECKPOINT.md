@@ -1,5 +1,7 @@
 # Goemon Rev 2 v0.2: bounded terrain-lookup extension
 
+> Current status (2026-10-17, later validation): the historical interruption below has been recovered. The v0.2 archives were independently rebuilt/IPS-checked and ZIP-CRC verified; candidate SHA256 remains `5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069`. Ordinary controller navigation has now cleared the final castle bosses and reached the ending's 「おわり」 picture. See [release readiness](release-readiness/RELEASE_READINESS.md), [acceptance gate](release-readiness/RELEASE_GATE.md), and [reproduction route](release-readiness/final-stage-navigation-route.json) for current results and qualifications. Actual listening and normal-speed raster judgment remain open; no v1.0 declaration is made. The original checkpoint below is retained as history.
+
 2026-10-17. This checkpoint records results actually returned by the tools before an execution transport failure at approximately 04:30 UTC. The v0.2 distribution ZIP is not yet verified or delivered. A 2,100-frame cold-boot run was started, but its completion was not retrieved. Existing v0.1 files and results remain at commit 34ef24cf452ffc43a43481d328a082c132a31490.
 
 ## Additional change and measured benefit

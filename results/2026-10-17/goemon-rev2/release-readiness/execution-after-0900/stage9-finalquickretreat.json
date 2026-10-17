@@ -1,0 +1,48 @@
+{
+  "name": "stage9-finalquickretreat",
+  "input_manifest": {
+    "argv": [
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+      "400",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-finalquickretreat",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/baitquickhitretreat.txt",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-finalbaitwait20.state"
+    ],
+    "environment": {},
+    "sha256": {
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/baitquickhitretreat.txt": "f7cc5fe8f8b851d54cad1e48b51142abba7668175637eacd30c85c6231c95aea",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-finalbaitwait20.state": "d50c17df1e47fd85539b529d8fc3e1cb801919f9e0a46953a02568e201eaeb44"
+    }
+  },
+  "execution": {
+    "argv": [
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+      "400",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-finalquickretreat",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/baitquickhitretreat.txt",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-finalbaitwait20.state"
+    ],
+    "executable_sha256": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+    "wall_seconds": 4.999130664000404,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149312,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  }
+}

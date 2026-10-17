@@ -2,6 +2,8 @@
 
 Goal: preserve the original game and provide ordinary playable quality with a bounded slowdown improvement. Removing every slow frame is not required. A version number is not itself evidence of completion.
 
+Current measured status: [GATE_STATUS.md](GATE_STATUS.md).
+
 ## Required checks
 
 1. Artifact integrity: exact supplied Rev 2 source; reproducible final ROM and independent IPS reconstruction; valid checksum; no unexpected changed bytes; archive CRC and hash checks.

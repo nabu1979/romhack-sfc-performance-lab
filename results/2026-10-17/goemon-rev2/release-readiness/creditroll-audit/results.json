@@ -1,0 +1,414 @@
+{
+  "frames": 2400,
+  "av_comparison_to_source": {
+    "control": {
+      "frame": {
+        "different_frames": 0,
+        "first": null
+      },
+      "video": {
+        "different_frames": 0,
+        "first": null
+      },
+      "audio_samples": {
+        "different_frames": 0,
+        "first": null
+      },
+      "audio_hash": {
+        "different_frames": 0,
+        "first": null
+      },
+      "dma_events": {
+        "different_frames": 0,
+        "first": null
+      },
+      "dma_hash": {
+        "different_frames": 0,
+        "first": null
+      },
+      "nmi": {
+        "different_frames": 0,
+        "first": null
+      },
+      "pc": {
+        "different_frames": 0,
+        "first": null
+      },
+      "fastrom": {
+        "different_frames": 0,
+        "first": null
+      },
+      "frame_counter": {
+        "different_frames": 0,
+        "first": null
+      },
+      "mode": {
+        "different_frames": 0,
+        "first": null
+      },
+      "state": {
+        "different_frames": 0,
+        "first": null
+      },
+      "normal_nmi": {
+        "different_frames": 0,
+        "first": null
+      },
+      "busy_nmi": {
+        "different_frames": 0,
+        "first": null
+      },
+      "aux_dispatch": {
+        "different_frames": 0,
+        "first": null
+      },
+      "pause": {
+        "different_frames": 0,
+        "first": null
+      },
+      "pause_phase": {
+        "different_frames": 0,
+        "first": null
+      },
+      "state_dispatch": {
+        "different_frames": 0,
+        "first": null
+      },
+      "play_dispatch": {
+        "different_frames": 0,
+        "first": null
+      },
+      "scene_kind": {
+        "different_frames": 0,
+        "first": null
+      }
+    },
+    "fast": {
+      "frame": {
+        "different_frames": 0,
+        "first": null
+      },
+      "video": {
+        "different_frames": 0,
+        "first": null
+      },
+      "audio_samples": {
+        "different_frames": 1,
+        "first": 2086
+      },
+      "audio_hash": {
+        "different_frames": 1,
+        "first": 2086
+      },
+      "dma_events": {
+        "different_frames": 0,
+        "first": null
+      },
+      "dma_hash": {
+        "different_frames": 0,
+        "first": null
+      },
+      "nmi": {
+        "different_frames": 0,
+        "first": null
+      },
+      "pc": {
+        "different_frames": 2287,
+        "first": 0
+      },
+      "fastrom": {
+        "different_frames": 2400,
+        "first": 0
+      },
+      "frame_counter": {
+        "different_frames": 0,
+        "first": null
+      },
+      "mode": {
+        "different_frames": 0,
+        "first": null
+      },
+      "state": {
+        "different_frames": 0,
+        "first": null
+      },
+      "normal_nmi": {
+        "different_frames": 0,
+        "first": null
+      },
+      "busy_nmi": {
+        "different_frames": 0,
+        "first": null
+      },
+      "aux_dispatch": {
+        "different_frames": 0,
+        "first": null
+      },
+      "pause": {
+        "different_frames": 0,
+        "first": null
+      },
+      "pause_phase": {
+        "different_frames": 0,
+        "first": null
+      },
+      "state_dispatch": {
+        "different_frames": 0,
+        "first": null
+      },
+      "play_dispatch": {
+        "different_frames": 0,
+        "first": null
+      },
+      "scene_kind": {
+        "different_frames": 0,
+        "first": null
+      }
+    }
+  },
+  "source_control_lowram_equal": true,
+  "lowram_masked_comparison": {
+    "range": "0000\u20131DFF",
+    "exclude": [
+      "0094",
+      "0095"
+    ],
+    "different_frames": []
+  },
+  "nmi": {
+    "source": {
+      "count": 2400,
+      "crossframe_count": 0,
+      "maximum_clocks": 262414
+    },
+    "control": {
+      "count": 2400,
+      "crossframe_count": 0,
+      "maximum_clocks": 262414
+    },
+    "fast": {
+      "count": 2400,
+      "crossframe_count": 0,
+      "maximum_clocks": 260566
+    }
+  },
+  "apu": {
+    "raw_counts": {
+      "source": 0,
+      "control": 0,
+      "fast": 0
+    },
+    "normalized_counts": {
+      "source": 0,
+      "control": 0,
+      "fast": 0
+    },
+    "all_raw_value_sequences_equal": true,
+    "all_normalized_values_equal": true,
+    "all_normalized_operations_and_frame_labels_equal": true,
+    "alignment_edit_regions": [],
+    "ports2140_2141_value_sequences_equal": true,
+    "first_normalized_frame_difference": null
+  },
+  "final_counters": {
+    "source": {
+      "mode": 6,
+      "state": 27,
+      "normal_nmi": 2400,
+      "busy_nmi": 0,
+      "play_dispatch": 0,
+      "scene_kind": 1
+    },
+    "control": {
+      "mode": 6,
+      "state": 27,
+      "normal_nmi": 2400,
+      "busy_nmi": 0,
+      "play_dispatch": 0,
+      "scene_kind": 1
+    },
+    "fast": {
+      "mode": 6,
+      "state": 27,
+      "normal_nmi": 2400,
+      "busy_nmi": 0,
+      "play_dispatch": 0,
+      "scene_kind": 1
+    }
+  },
+  "input_manifest": {
+    "source": {
+      "state_path": "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-endingstart.state",
+      "input_path": "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+      "environment": {
+        "SFC_TEST_MEMSEL": "0",
+        "SFC_BLOCK_HASHES": "1",
+        "SFC_PPU_TRACE": "1",
+        "SFC_APU_ONLY": "1"
+      },
+      "sha256": {
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/source.sfc": "9fc2d2da1d1153a7d54db066f81ee43347228458792bd1f042cab065a35c02d8",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-endingstart.state": "ab67db2eddad9a49543df884c86c08614a3b718983fe92b48c28501f8249fbd7"
+      }
+    },
+    "control": {
+      "state_path": "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-endingstart.state",
+      "input_path": "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+      "environment": {
+        "SFC_TEST_MEMSEL": "0",
+        "SFC_BLOCK_HASHES": "1",
+        "SFC_PPU_TRACE": "1",
+        "SFC_APU_ONLY": "1"
+      },
+      "sha256": {
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/control.sfc": "2be578e825811e301a07c7e6f4819484d741fb01a05553e5df5978308a280c9d",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-endingstart.state": "ab67db2eddad9a49543df884c86c08614a3b718983fe92b48c28501f8249fbd7"
+      }
+    },
+    "fast": {
+      "state_path": "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-endingstart.state",
+      "input_path": "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+      "environment": {
+        "SFC_TEST_MEMSEL": "1",
+        "SFC_BLOCK_HASHES": "1",
+        "SFC_PPU_TRACE": "1",
+        "SFC_APU_ONLY": "1"
+      },
+      "sha256": {
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-endingstart.state": "ab67db2eddad9a49543df884c86c08614a3b718983fe92b48c28501f8249fbd7"
+      }
+    }
+  },
+  "file_sha256": {
+    "source.av.csv": "7e0176978a9cc75a21e8371550016b7010ff0feeaa54c1cff50f14aa4f90eed4",
+    "source.lowram": "216a29a2df2a422a9ce9d44a37b62ac07f9b14ba872db681ba94b4911b08739f",
+    "source.ppu.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source.nmi.tsv": "4e0465b0b4e9472b6e7fc45c023d3654d1f08d1b4794d21c1aee35abb45cfb0c",
+    "control.av.csv": "7e0176978a9cc75a21e8371550016b7010ff0feeaa54c1cff50f14aa4f90eed4",
+    "control.lowram": "216a29a2df2a422a9ce9d44a37b62ac07f9b14ba872db681ba94b4911b08739f",
+    "control.ppu.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "control.nmi.tsv": "4e0465b0b4e9472b6e7fc45c023d3654d1f08d1b4794d21c1aee35abb45cfb0c",
+    "fast.av.csv": "fdffec10c3999e08e8bef31cf47355bc5056b412f2255e22b9a039c231780f72",
+    "fast.lowram": "47f2ff06937ec302f46b33c389d8bdae519ba7447dac25954aba7cce8450db8d",
+    "fast.ppu.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fast.nmi.tsv": "27e02b9558018b03f62e84f98f10fb46e8c9084fa17ae00f4413ab338a97caa0"
+  },
+  "limitations": [
+    "Read-only existing2400-frame shared-state window; no new execution.",
+    "Raw APU equality here compares address/value sequences, not master-cycle timing.",
+    "Any cumulative audio sample/hash difference is not by itself a perceptual test.",
+    "Masked RAM excludes known RNG and upper stack vicinity and is not whole machine equality.",
+    "No claim of audible equivalence, accepted-write-history equality, independent cold-boot validation, or full regression pass."
+  ],
+  "final_apuram": {
+    "offset": 205044,
+    "bytes": 65536,
+    "differing_bytes": 0,
+    "source_sha256": "d47af3522651d896afd80e9bb05f14369738e34f5ca43510fddb7ba4dbae0eb2",
+    "fast_sha256": "d47af3522651d896afd80e9bb05f14369738e34f5ca43510fddb7ba4dbae0eb2",
+    "layout_basis": "Pinned synchronized115.1 plain LOROM; final DSP payload=65536+16384+8+640, empty controller/expansion serializers, no coprocessors."
+  },
+  "final_dsp_register_difference_addresses": [],
+  "state_transitions": {
+    "source": [
+      {
+        "frame": 0,
+        "state": 27
+      }
+    ],
+    "control": [
+      {
+        "frame": 0,
+        "state": 27
+      }
+    ],
+    "fast": [
+      {
+        "frame": 0,
+        "state": 27
+      }
+    ]
+  },
+  "main_object_0320_1bff_different_frames": [],
+  "first_masked_lowram_difference_addresses": [],
+  "busy_by_state_flag": {
+    "source": [],
+    "control": [],
+    "fast": []
+  },
+  "serializer_source_sha256": {
+    "sfc/system/serialization.cpp": "54127190a3169646c3a67d9017dc4aefcd4a5fcbc7d8583f3a4df6aad7ed6a22",
+    "sfc/dsp/serialization.cpp": "542de2325d0f87afd6ea9aed76e4d6798f87d28207efef3c71d32781496e32f9",
+    "sfc/dsp/dsp.hpp": "c0edd3d3197a2be1a2177c68ab4d98509bd5d77fd7c11d258b7c917705faafd1",
+    "sfc/dsp/SPC_DSP.h": "42d05d46a404350e9e2261c08287682dc419296b7323e8a681d67cd94c152ac0",
+    "sfc/dsp/SPC_DSP.cpp": "f3844b68e173b18f06a33d75aa5b9eb47e3b648e57cf51a18d4e1d2852739c05",
+    "sfc/controller/controller.cpp": "0028c5986430b4002f6df6a829cc241d8c5f12f1226a4decc3fcbec1eb87d71b",
+    "sfc/expansion/expansion.cpp": "0d716de9d7bee3bb8810d8c038f4bc360b0157baf994aaccfe9ee59857c8cf35"
+  },
+  "audio_boundary_observation": {
+    "source": [
+      {
+        "frame": 2085,
+        "cumulative_samples": 3332094,
+        "cumulative_hash": "17535230348556771961"
+      },
+      {
+        "frame": 2086,
+        "cumulative_samples": 3333690,
+        "cumulative_hash": "17966775299347722315"
+      },
+      {
+        "frame": 2087,
+        "cumulative_samples": 3335546,
+        "cumulative_hash": "1766142892218916231"
+      }
+    ],
+    "control": [
+      {
+        "frame": 2085,
+        "cumulative_samples": 3332094,
+        "cumulative_hash": "17535230348556771961"
+      },
+      {
+        "frame": 2086,
+        "cumulative_samples": 3333690,
+        "cumulative_hash": "17966775299347722315"
+      },
+      {
+        "frame": 2087,
+        "cumulative_samples": 3335546,
+        "cumulative_hash": "1766142892218916231"
+      }
+    ],
+    "fast": [
+      {
+        "frame": 2085,
+        "cumulative_samples": 3332094,
+        "cumulative_hash": "17535230348556771961"
+      },
+      {
+        "frame": 2086,
+        "cumulative_samples": 3333694,
+        "cumulative_hash": "12131598751073930151"
+      },
+      {
+        "frame": 2087,
+        "cumulative_samples": 3335546,
+        "cumulative_hash": "1766142892218916231"
+      }
+    ]
+  }
+}

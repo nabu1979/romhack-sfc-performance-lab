@@ -11,3 +11,7 @@ The standalone artifact verifier describes the observed delivery-folder layout a
 ## Additional checkpoint
 
 additional-controller-inputs.json supplements controller-inputs.json; later values take precedence if a key repeats. additional-execution-manifest.json records completed navigation and escape comparisons collected after the first checkpoint. Navigation run names are labels, not proof of reaching a castle or boss; failed attempts/deaths remain present for honest provenance. The night-recheck subdirectory has its own independent route and reproduction instructions. Private binary states, images, PCM and ROMs are intentionally excluded.
+
+## Later incremental records
+
+execution-after-0900/*.json contains one completed run per file added after the earlier cumulative manifests. controller-inputs-after-0900.json supplements both older input maps and takes precedence for duplicate names. final-stage-navigation-route.json records the successful ordinary-input ancestry separately from unsuccessful exploration. Do not assume that all recorded attempts are part of that successful route. Each incremental record retains the exact command, environment, hashes and bounded-execution result.

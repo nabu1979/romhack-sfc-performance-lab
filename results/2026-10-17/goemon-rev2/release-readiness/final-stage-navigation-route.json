@@ -1,6 +1,6 @@
 {
-  "target": "lantern and Otafuku bosses defeated; final boss entry via ordinary controller navigation",
-  "checkpoint": "stage9-finalbossarrival",
+  "target": "late bosses and final sequence via ordinary controller navigation",
+  "checkpoint": "stage9-endingcredits2",
   "ancestry_oldest_first": [
     {
       "name": "boot",
@@ -1113,6 +1113,422 @@
       "input": "none.txt",
       "state": "stage9-otafukufourthsafe.state",
       "manifest": "stage9-finalbossarrival.inputs.json"
+    },
+    {
+      "name": "stage9-finalleftedge",
+      "rom": "fast.sfc",
+      "frames": 26,
+      "input": "leftplain.txt",
+      "state": "stage9-finalbossarrival.state",
+      "manifest": "stage9-finalleftedge.inputs.json"
+    },
+    {
+      "name": "stage9-finalreflecteast",
+      "rom": "fast.sfc",
+      "frames": 600,
+      "input": "pipereflecteast.txt",
+      "state": "stage9-finalleftedge.state",
+      "manifest": "stage9-finalreflecteast.inputs.json"
+    },
+    {
+      "name": "stage9-finalarrowposition",
+      "rom": "fast.sfc",
+      "frames": 18,
+      "input": "rightplain.txt",
+      "state": "stage9-finalreflecteast.state",
+      "manifest": "stage9-finalarrowposition.inputs.json"
+    },
+    {
+      "name": "stage9-finalarrowswing",
+      "rom": "fast.sfc",
+      "frames": 600,
+      "input": "attackstill.txt",
+      "state": "stage9-finalarrowposition.state",
+      "manifest": "stage9-finalarrowswing.inputs.json"
+    },
+    {
+      "name": "stage9-finalupreflect",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "upreflect.txt",
+      "state": "stage9-finalarrowswing.state",
+      "manifest": "stage9-finalupreflect.inputs.json"
+    },
+    {
+      "name": "stage9-finalfaceeast",
+      "rom": "fast.sfc",
+      "frames": 12,
+      "input": "rightplain.txt",
+      "state": "stage9-finalupreflect.state",
+      "manifest": "stage9-finalfaceeast.inputs.json"
+    },
+    {
+      "name": "stage9-finalfaceattack",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "attackstill.txt",
+      "state": "stage9-finalfaceeast.state",
+      "manifest": "stage9-finalfaceattack.inputs.json"
+    },
+    {
+      "name": "stage9-finalcoinreflect",
+      "rom": "fast.sfc",
+      "frames": 1800,
+      "input": "coinsafeeast.txt",
+      "state": "stage9-finalfaceattack.state",
+      "manifest": "stage9-finalcoinreflect.inputs.json"
+    },
+    {
+      "name": "stage9-finalcoinreflect2",
+      "rom": "fast.sfc",
+      "frames": 2400,
+      "input": "attackstill.txt",
+      "state": "stage9-finalcoinreflect.state",
+      "manifest": "stage9-finalcoinreflect2.inputs.json"
+    },
+    {
+      "name": "stage9-finalphase2floor",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "attackstill.txt",
+      "state": "stage9-finalcoinreflect2.state",
+      "manifest": "stage9-finalphase2floor.inputs.json"
+    },
+    {
+      "name": "stage9-finalphase2bait",
+      "rom": "fast.sfc",
+      "frames": 600,
+      "input": "baitreturn.txt",
+      "state": "stage9-finalphase2floor.state",
+      "manifest": "stage9-finalphase2bait.inputs.json"
+    },
+    {
+      "name": "stage9-finalphase2baitin",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "rightplain.txt",
+      "state": "stage9-finalphase2bait.state",
+      "manifest": "stage9-finalphase2baitin.inputs.json"
+    },
+    {
+      "name": "stage9-finalbaitwait20",
+      "rom": "fast.sfc",
+      "frames": 20,
+      "input": "none.txt",
+      "state": "stage9-finalphase2baitin.state",
+      "manifest": "stage9-finalbaitwait20.inputs.json"
+    },
+    {
+      "name": "stage9-finalquickretreat",
+      "rom": "fast.sfc",
+      "frames": 400,
+      "input": "baitquickhitretreat.txt",
+      "state": "stage9-finalbaitwait20.state",
+      "manifest": "stage9-finalquickretreat.inputs.json"
+    },
+    {
+      "name": "stage9-finalcyclewait",
+      "rom": "fast.sfc",
+      "frames": 500,
+      "input": "none.txt",
+      "state": "stage9-finalquickretreat.state",
+      "manifest": "stage9-finalcyclewait.inputs.json"
+    },
+    {
+      "name": "stage9-finalcyclebait",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "leftplain.txt",
+      "state": "stage9-finalcyclewait.state",
+      "manifest": "stage9-finalcyclebait.inputs.json"
+    },
+    {
+      "name": "stage9-finalcyclealign",
+      "rom": "fast.sfc",
+      "frames": 30,
+      "input": "none.txt",
+      "state": "stage9-finalcyclebait.state",
+      "manifest": "stage9-finalcyclealign.inputs.json"
+    },
+    {
+      "name": "stage9-finalmirrorhit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "baitmirrorhit.txt",
+      "state": "stage9-finalcyclealign.state",
+      "manifest": "stage9-finalmirrorhit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle3in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "rightplain.txt",
+      "state": "stage9-finalmirrorhit.state",
+      "manifest": "stage9-finalcycle3in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle3hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "nearfallhit.txt",
+      "state": "stage9-finalcycle3in.state",
+      "manifest": "stage9-finalcycle3hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle4in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "leftplain.txt",
+      "state": "stage9-finalcycle3hit.state",
+      "manifest": "stage9-finalcycle4in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle4align",
+      "rom": "fast.sfc",
+      "frames": 22,
+      "input": "none.txt",
+      "state": "stage9-finalcycle4in.state",
+      "manifest": "stage9-finalcycle4align.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle4hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "baitmirrorhit.txt",
+      "state": "stage9-finalcycle4align.state",
+      "manifest": "stage9-finalcycle4hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle5in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "rightplain.txt",
+      "state": "stage9-finalcycle4hit.state",
+      "manifest": "stage9-finalcycle5in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle5hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "nearfallhit.txt",
+      "state": "stage9-finalcycle5in.state",
+      "manifest": "stage9-finalcycle5hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle6in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "leftplain.txt",
+      "state": "stage9-finalcycle5hit.state",
+      "manifest": "stage9-finalcycle6in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle6align",
+      "rom": "fast.sfc",
+      "frames": 18,
+      "input": "none.txt",
+      "state": "stage9-finalcycle6in.state",
+      "manifest": "stage9-finalcycle6align.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle6hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "baitmirrorhit.txt",
+      "state": "stage9-finalcycle6align.state",
+      "manifest": "stage9-finalcycle6hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle7in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "rightplain.txt",
+      "state": "stage9-finalcycle6hit.state",
+      "manifest": "stage9-finalcycle7in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle7hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "nearfallhit.txt",
+      "state": "stage9-finalcycle7in.state",
+      "manifest": "stage9-finalcycle7hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle8in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "leftplain.txt",
+      "state": "stage9-finalcycle7hit.state",
+      "manifest": "stage9-finalcycle8in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle8align",
+      "rom": "fast.sfc",
+      "frames": 18,
+      "input": "none.txt",
+      "state": "stage9-finalcycle8in.state",
+      "manifest": "stage9-finalcycle8align.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle8hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "baitmirrorhit.txt",
+      "state": "stage9-finalcycle8align.state",
+      "manifest": "stage9-finalcycle8hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle9in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "rightplain.txt",
+      "state": "stage9-finalcycle8hit.state",
+      "manifest": "stage9-finalcycle9in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle9hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "nearfallhit.txt",
+      "state": "stage9-finalcycle9in.state",
+      "manifest": "stage9-finalcycle9hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle10in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "leftplain.txt",
+      "state": "stage9-finalcycle9hit.state",
+      "manifest": "stage9-finalcycle10in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle10align",
+      "rom": "fast.sfc",
+      "frames": 18,
+      "input": "none.txt",
+      "state": "stage9-finalcycle10in.state",
+      "manifest": "stage9-finalcycle10align.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle10hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "baitmirrorhit.txt",
+      "state": "stage9-finalcycle10align.state",
+      "manifest": "stage9-finalcycle10hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle11in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "rightplain.txt",
+      "state": "stage9-finalcycle10hit.state",
+      "manifest": "stage9-finalcycle11in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle11hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "nearfallhit.txt",
+      "state": "stage9-finalcycle11in.state",
+      "manifest": "stage9-finalcycle11hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle12in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "leftplain.txt",
+      "state": "stage9-finalcycle11hit.state",
+      "manifest": "stage9-finalcycle12in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle12align",
+      "rom": "fast.sfc",
+      "frames": 18,
+      "input": "none.txt",
+      "state": "stage9-finalcycle12in.state",
+      "manifest": "stage9-finalcycle12align.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle12hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "baitmirrorhit.txt",
+      "state": "stage9-finalcycle12align.state",
+      "manifest": "stage9-finalcycle12hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle13in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "rightplain.txt",
+      "state": "stage9-finalcycle12hit.state",
+      "manifest": "stage9-finalcycle13in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle13hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "nearfallhit.txt",
+      "state": "stage9-finalcycle13in.state",
+      "manifest": "stage9-finalcycle13hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle14in",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "leftplain.txt",
+      "state": "stage9-finalcycle13hit.state",
+      "manifest": "stage9-finalcycle14in.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle14align",
+      "rom": "fast.sfc",
+      "frames": 18,
+      "input": "none.txt",
+      "state": "stage9-finalcycle14in.state",
+      "manifest": "stage9-finalcycle14align.inputs.json"
+    },
+    {
+      "name": "stage9-finalcycle14hit",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "baitmirrorhit.txt",
+      "state": "stage9-finalcycle14align.state",
+      "manifest": "stage9-finalcycle14hit.inputs.json"
+    },
+    {
+      "name": "stage9-finalroofwait",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "none.txt",
+      "state": "stage9-finalcycle14hit.state",
+      "manifest": "stage9-finalroofwait.inputs.json"
+    },
+    {
+      "name": "stage9-endingstart",
+      "rom": "fast.sfc",
+      "frames": 2400,
+      "input": "none.txt",
+      "state": "stage9-finalroofwait.state",
+      "manifest": "stage9-endingstart.inputs.json"
+    },
+    {
+      "name": "stage9-endingcredits1",
+      "rom": "fast.sfc",
+      "frames": 2400,
+      "input": "none.txt",
+      "state": "stage9-endingstart.state",
+      "manifest": "stage9-endingcredits1.inputs.json"
+    },
+    {
+      "name": "stage9-endingcredits2",
+      "rom": "fast.sfc",
+      "frames": 2400,
+      "input": "none.txt",
+      "state": "stage9-endingcredits1.state",
+      "manifest": "stage9-endingcredits2.inputs.json"
     }
   ],
   "earlier_manifest_missing": null
