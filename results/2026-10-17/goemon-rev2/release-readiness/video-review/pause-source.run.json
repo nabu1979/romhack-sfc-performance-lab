@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/tmp/goemon-video-review/private/goemon-video-probe",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/source.sfc",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+    "300",
+    "/tmp/goemon-video-review/private/pause-source/pause-source",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state"
+  ],
+  "executable_sha256": "99d25c483f46d1d2012fa6e1e143055cac6b5778e09941a2ae00c07ede96d6e6",
+  "wall_seconds": 9.556396119001874,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149220,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}

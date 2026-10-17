@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/tmp/goemon-video-review/private/goemon-video-probe",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+    "300",
+    "/tmp/goemon-video-review/private/pause-fast/pause-fast",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state"
+  ],
+  "environment": {
+    "SFC_TEST_MEMSEL": "1",
+    "SFC_BLOCK_HASHES": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_VIDEO_CAPTURE": "1"
+  },
+  "sha256": {
+    "/tmp/goemon-video-review/private/goemon-video-probe": "99d25c483f46d1d2012fa6e1e143055cac6b5778e09941a2ae00c07ede96d6e6",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state": "afccc556b61bc43aaeaa0b084abcdd9101731a955daf8f4580a2f1290e560aee"
+  },
+  "reference_manifest": "/tmp/goemon-raster-20261017/pausehold-fast.inputs.json"
+}

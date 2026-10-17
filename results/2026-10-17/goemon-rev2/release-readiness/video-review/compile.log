@@ -1,0 +1,9 @@
+In file included from /workspace/scratch/879b949cdddc/goemon-release-validation/upstream/nall/string.hpp:362,
+                 from /workspace/scratch/879b949cdddc/goemon-release-validation/upstream/nall/chrono.hpp:4,
+                 from /workspace/scratch/879b949cdddc/goemon-release-validation/upstream/bsnes/emulator/emulator.hpp:8,
+                 from /workspace/scratch/879b949cdddc/goemon-release-validation/upstream/bsnes/sfc/sfc.hpp:13,
+                 from /tmp/goemon-video-review/evidence/goemon-video-probe.cpp:3:
+/workspace/scratch/879b949cdddc/goemon-release-validation/upstream/nall/string/markup/bml.hpp: In function ‘nall::Markup::Node nall::BML::unserialize(const nall::string&, nall::string_view)’:
+/workspace/scratch/879b949cdddc/goemon-release-validation/upstream/nall/string/markup/bml.hpp:153:31: warning: casting ‘nall::BML::SharedNode’ {aka ‘nall::shared_pointer<nall::BML::ManagedNode>’} to ‘nall::Markup::SharedNode&’ {aka ‘nall::shared_pointer<nall::Markup::ManagedNode>&’} does not use ‘nall::shared_pointer<T>::shared_pointer(const nall::shared_pointer<U>&) [with U = nall::BML::ManagedNode; <template-parameter-2-2> = void; T = nall::Markup::ManagedNode]’ [-Wcast-user-defined]
+  153 |   return (Markup::SharedNode&)node;
+      |                               ^~~~

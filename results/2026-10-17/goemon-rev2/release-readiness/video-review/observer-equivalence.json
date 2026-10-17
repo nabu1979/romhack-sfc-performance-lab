@@ -1,0 +1,22 @@
+[
+  {
+    "name": "night-source",
+    "all_av_bytes_equal_reference": true,
+    "frames": 600
+  },
+  {
+    "name": "night-fast",
+    "all_av_bytes_equal_reference": true,
+    "frames": 600
+  },
+  {
+    "name": "pause-source",
+    "all_av_bytes_equal_reference": true,
+    "frames": 300
+  },
+  {
+    "name": "pause-fast",
+    "all_av_bytes_equal_reference": true,
+    "frames": 300
+  }
+]

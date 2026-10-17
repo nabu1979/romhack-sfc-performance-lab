@@ -18,3 +18,7 @@ DSP::load creates a two-channel stream with input frequency system.apuFrequency(
 WAV conversion preserves48000Hz and stereo, rounds clamped float x32767 to signed16-bit PCM, and applies no level normalization or time alignment. This introduces normal PCM16 quantization; raw float64 files remain private. Duration is raw_value_count /2 /48000. WAV hashes, sample-frame counts and durations are in audio-manifest.json. Format-related source hashes are in format-source-hashes.json.
 
 Comparing waveforms or hashes is not listening. Timing, song upload, restart and subsequent event phase can differ; these clips are review material rather than proof of audible equality or defect.
+
+## Subsequent owner review
+
+The owner listened to the four delivered clips and reported no issue on 2026-10-17. See ../OWNER_AUDIO_REVIEW.md for the source and bounded interpretation. The assistant still does not claim to have listened, and the objective transfer/timing qualifications above remain.

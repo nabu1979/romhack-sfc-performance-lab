@@ -1,0 +1,36 @@
+[
+  {
+    "scene": "night",
+    "frame": 196,
+    "raw_diff_pixels": 32,
+    "raw_bounds": [
+      0,
+      78,
+      15,
+      79
+    ],
+    "raw_mean_absolute_channel_difference": 32.166666666666664,
+    "encoded_mean_absolute_channel_difference_on_raw_changed_pixels": 30.1875,
+    "decoded_dimensions": [
+      516,
+      1024
+    ]
+  },
+  {
+    "scene": "pause",
+    "frame": 1,
+    "raw_diff_pixels": 16,
+    "raw_bounds": [
+      4,
+      394,
+      11,
+      395
+    ],
+    "raw_mean_absolute_channel_difference": 140.0,
+    "encoded_mean_absolute_channel_difference_on_raw_changed_pixels": 137.47916666666666,
+    "decoded_dimensions": [
+      516,
+      1024
+    ]
+  }
+]
