@@ -1,0 +1,45 @@
+{
+  "stereo_samples": [
+    479186,
+    479186
+  ],
+  "finite": [
+    true,
+    true
+  ],
+  "peak": [
+    0.606254524109122,
+    0.606254524109122
+  ],
+  "rms": [
+    0.0783761322265026,
+    0.07836872271912466
+  ],
+  "different_stereo_samples": 67308,
+  "first": 157968,
+  "last": 369540,
+  "difference_rms": 0.008370321357963345,
+  "difference_max": 0.2582040285643582,
+  "observer_on_off_differences": {
+    "source": {
+      "video": 0,
+      "audio_samples": 0,
+      "audio_hash": 0,
+      "frame_counter": 0,
+      "mode": 0,
+      "state": 0,
+      "pause": 0,
+      "pause_phase": 0
+    },
+    "fast": {
+      "video": 0,
+      "audio_samples": 0,
+      "audio_hash": 0,
+      "frame_counter": 0,
+      "mode": 0,
+      "state": 0,
+      "pause": 0,
+      "pause_phase": 0
+    }
+  }
+}

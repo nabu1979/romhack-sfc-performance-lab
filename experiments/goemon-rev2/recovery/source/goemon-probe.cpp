@@ -50,7 +50,8 @@ static void observer(SuperFamicom::CPU& c,bool before){
   if(events.is_open()&&p==0x80d4)events<<frame<<" "<<pc<<" "<<c.r.s.w<<" "<<unsigned(c.r.p)<<" "<<unsigned(c.r.b)<<" "<<c.researchMasterCycles()<<"\n";
  }else if(profile){auto& h=hot[pc];++h.count;h.clocks+=(uint32_t)(c.researchMasterCycles()-start);}
 }
-static void ppuMemory(SuperFamicom::CPU& c,unsigned a,uint8_t v,bool write){if(ppuTrace.is_open()&&write&&((a&0xffff)>=0x2100&&(a&0xffff)<0x2144||(a&0xffff)==0x420c))ppuTrace<<frame<<" "<<c.researchMasterCycles()<<" "<<c.vcounter()<<" "<<c.hcounter()<<" "<<a<<" "<<unsigned(v)<<"\n";}
+static bool apuOnly=getenv("SFC_APU_ONLY");
+static void ppuMemory(SuperFamicom::CPU& c,unsigned a,uint8_t v,bool write){if(ppuTrace.is_open()&&write&&(!apuOnly||((a&0xffff)>=0x2140&&(a&0xffff)<0x2144))&&((a&0xffff)>=0x2100&&(a&0xffff)<0x2144||(a&0xffff)==0x420c))ppuTrace<<frame<<" "<<c.researchMasterCycles()<<" "<<c.vcounter()<<" "<<c.hcounter()<<" "<<a<<" "<<unsigned(v)<<"\n";}
 static void transfer(SuperFamicom::CPU& c,unsigned a,uint8_t v,bool write){ppuMemory(c,a,v,write);++dmaBytes;dmaHash=digest(dmaHash,a);dmaHash=digest(dmaHash,v|(write?256:0));}
 static void bin(std::string p,const uint8_t* d,size_t n){std::ofstream f(p,std::ios::binary);f.write((const char*)d,n);}
 int main(int argc,char** argv){
