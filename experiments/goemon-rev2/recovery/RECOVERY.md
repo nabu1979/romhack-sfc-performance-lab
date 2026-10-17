@@ -22,3 +22,8 @@ Static disassembly establishes that $003A increments at $008454 before mode/paus
 - Unpaused gameplay dispatch $0085B4
 
 These new counters still require runtime cross-checking. Engine transitions and deliberate pauses must be excluded from slowdown claims. Historical source/checkpoint findings remain in ../../../results/2026-10-17/goemon-rev2/CHECKPOINT.md.
+
+## Counter refinement and subsequent execution
+Further static audit established that busy NMI includes explicit waits with $003C=$0080. $1E2A!=0 bypasses both normal and busy observation points. The frontend now records pre-change branch context and $ADD8 state-dispatch / $B0D1 ordinary-state entries separately; auxiliary dispatch $85B4 is not simulation FPS. The NMI timing log follows nested IRQ stack entries and records completion rather than assuming every started NMI completed within its video frame.
+
+The reconstructed frontend compiled, linked, and ran the cold-boot/start, movement and pause comparisons described in the [second checkpoint](../../../results/2026-10-17/goemon-rev2/RECOVERY_RESULTS.md). At a later connection failure the recovery directory was no longer visible from the reconnected workspace. Its raw evidence is presently unavailable; this report preserves collected aggregates, not recovered raw files.
