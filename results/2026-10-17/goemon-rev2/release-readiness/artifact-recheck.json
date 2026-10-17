@@ -1,0 +1,32 @@
+{
+  "source_sha256": "9fc2d2da1d1153a7d54db066f81ee43347228458792bd1f042cab065a35c02d8",
+  "candidate_sha256": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+  "builder_reproduced": true,
+  "independent_ips_reconstruction": true,
+  "changed_offsets": [
+    354,
+    2016,
+    32725,
+    32732,
+    32733,
+    32734,
+    32735,
+    193790
+  ],
+  "archives": [
+    {
+      "filename": "Goemon-Rev2-FastROM-v0.2-private-playable.zip",
+      "bytes": 880302,
+      "sha256": "4996e6422ea6b56fe1eb6dbc4f5d1f648bec65c2b71d607301bb51cbb54bd9a8",
+      "files": 12,
+      "crc_pass": true
+    },
+    {
+      "filename": "Goemon-Rev2-FastROM-v0.2-patch-only.zip",
+      "bytes": 22794,
+      "sha256": "0d5eec78b5e3e0002b8420ad7abdccc89fbec85f9cce8965773a44d3f24064b5",
+      "files": 11,
+      "crc_pass": true
+    }
+  ]
+}

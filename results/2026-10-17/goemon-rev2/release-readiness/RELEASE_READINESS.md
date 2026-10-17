@@ -1,0 +1,61 @@
+# Goemon Rev 2 FastROM v0.2: additional release-readiness checks
+
+2026-10-17. The final candidate is unchanged: SHA-256 `5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069`. This is a continuing validation checkpoint, not v1.0 or a complete-game pass.
+
+## Reconstructed toolchain and artifacts
+
+The official bsnes `78474e5d39f58872dc21aca18cf9eb583b147fe7` source and the existing ten-file observer patch were reconstructed. All 551 unchanged source files match the earlier pinned manifest; the build verifies every modified file against observer-provenance.json. A fresh build of all 34 translation units plus linking completed, unlike the earlier mixed-object build. Executable SHA-256: `e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae`. CPU overclock remains 100%; accurate PPU/DSP, no hotfixes, deterministic seed. Each process is restricted to one core, 2 GiB address space, 90 seconds and nice +10.
+
+The 64-byte private IPL was reconstructed from the official snes9xgit/snes9x `apu/bapu/smp/iplrom.cpp`, Git blob `a2ade89d948e91ac13ad2bce9e9c1e57ea7b0fe5`; SHA-256 `c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f`. No IPL or commercial ROM is added here.
+
+All three builder unit tests passed again. Rebuilding from the exact supplied original and independently applying the IPS both reproduced the final ROM. Exactly eight bytes differ from the source, including four checksum bytes. Both delivered ZIPs passed CRC checks and retained their previously reported sizes/hashes. See artifact-recheck.json.
+
+## Late-stage entry and sampled regression
+
+The normal 31-kana diary UI accepted the published passwords for stage 7 (Izumo), 8 (Ryukyu), and 9 (dungeon). Actual output images were inspected. This uses a common original diary-menu continuation with candidate MEMSEL restored to 1. It is not a test of clearing the preceding boss or of a continuous entire-game playthrough. Password source: https://120en.net/yukihimememo.html . These passwords include their author's recorded money/items.
+
+From each candidate-generated ordinary-play continuation, comparisons load the same state in original, same-layout SlowROM control and final candidate, restoring MEMSEL to 0/0/1 respectively. This is a controlled shared-state test, not independent cold-boot route equivalence.
+
+- Stage 8 stationary town, 600 frames: original/control match all recorded comparison fields. Final candidate matches every video hash, DMA hash/count, selected game-state field, and 600 gameplay dispatches with zero busy NMIs. CPU-to-APU write values/order match (15 writes, 12 normalized operations). PCM hash/sample-count timing differs; the final PCM hash differs. This does not close listening validation.
+- Stage 9 stationary dungeon, 600 frames: the same video/DMA/state/gameplay comparisons pass. The three intermediate cumulative PCM mismatches coincide with sample-count boundaries; final cumulative PCM hash and sample count match (958,422 interleaved samples). No new APU writes occurred in this window, so zero-versus-zero command counts are not a command-coverage claim.
+- Stage 7: ordinary controller movement reached the torii and transitioned from town into Ryujin Pond's action scene. Further normal movement, jump, attack, flight and boat attempts ran, including death/revival. Boss arrival/defeat remains unverified.
+
+## Additional operation checks after reconnection
+
+Three additional common-state comparisons each ran 1,200 frames with movement and repeated attack: stage 8 town (down then right), stage 9 dungeon rightward, and stage 9 dungeon leftward with repeated jumps and attacks near regular enemies. Original/control match all comparison fields in all three. Candidate video, DMA, selected state, and gameplay-update fields match on every frame; each has 1,200 gameplay dispatches and zero busy NMIs. These routes end against boundaries within their current scene, so they do not validate a boss or clear transition. Stage 8 screenshots and money counter show an ordinary enemy encounter; stage 9 combat includes armed regular enemies.
+
+CPU-to-APU write value/order sequences match: stage 8 has 60 writes (21 normalized operations), stage 9 rightward has 50 writes (one repeated normalized operation), and stage 9 combat has 81 writes (65 normalized operations). Cumulative PCM differences remain; actual listening is still unperformed. Detailed JSON files use the `stage8-action`, `stage9-action`, and `stage9-combat` prefixes.
+
+The normal stage-nine lower-to-middle corridor transition was separately compared for 300 frames. Every comparison field, including video/DMA/state/PCM, matches between original and candidate; original/control also match. Both end at 154 gameplay dispatches and 42 busy NMIs. These counts include a scene transition and are not a performance-improvement claim. See `stage9-floorchange-*.json`.
+
+A further normal route reached the lord in the upper prison corridor. A shared-state 900-frame conversation replay has matching candidate video/DMA/selected-state fields and matching 94 APU write values/order; original/control match all comparison fields. PCM timing differs. This verifies sampled NPC text progression, not a boss event. Navigation used the publicly available dungeon guide at https://i-njoy.net/gg1_m09.html; its image is not included here.
+
+Normal shop entry and menu selection also executed, but these navigation attempts are not a three-ROM paired pass. The stage 7 pond flight attempt expired and the player died; no boss was reached.
+
+## Stage 7's 2,400-frame paired route: important qualification
+
+Original and same-layout control match every compared AV/DMA/state field. Low RAM, APU-write trace, branch trace and NMI timing trace are also byte-identical for this run. This is strong control evidence for these conditions.
+
+The final candidate's first video difference is frame 597 during scene-load state 9. Both runs still have gameplay dispatch count 439. Original's frame-596 NMI crosses into frame 597 (363,834 master clocks); candidate finishes within frame 596 (356,744). Original then takes the busy branch with $003C=1, while candidate takes normal/state dispatch. This is real transition workload crossing a frame boundary, not the explicit $003C=$80 wait, and not an active-gameplay slowdown measurement.
+
+Candidate reaches state 10 at frame 609 rather than 610. Once event timing differs, repeated jump/attack edges tied to output-frame numbers no longer describe identical logical gameplay conditions. Simple one-frame video alignment already fails at frame 612. State-22 entry later occurs at candidate 1300 versus original 1376. Therefore the ending busy counts (198 versus 202) must not be reported as four equivalent gameplay stalls eliminated. All recorded busy branches are in states 7/8/9/17/22; none are in ordinary gameplay state 10.
+
+Normalized APU operation contents agree through indices 0–102. The first operation frame change is index 88 ($2140=$20 at original 791 versus candidate 790). The first differing operation value is index 103, candidate $2140=$3E at 949 versus original's next $2140=$0C at 952. This follows the gameplay divergence, but the traces do not identify every sound event or prove all differences harmless. Cumulative PCM differences first appear at frame 274; this is not evidence of an APU command-content mismatch there. This paired route is not a full regression pass or an audio-equivalence result.
+
+## Cold-start wording correction
+
+A new 2,100-frame *no-input* final-ROM cold boot completed. Comparing its first 1,200 frames with a new 1,200-frame no-input original boot gives matching mode/state/frame counters and one video mismatch at frame 1009, plus audio/DMA timing differences. The earlier reports also recorded one no-input boot video mismatch. The historical claim of 1,200-frame exact video equality concerned the later Start-input sequence, not no-input cold boot. Do not conflate those conditions. This new no-input run does not retrospectively validate the previous interrupted `coldplay2100` run.
+
+## Fresh held-pause raster assessment
+
+The original, SlowROM control and candidate were re-run for 300 no-input frames from the same controller-generated paused Ryujin Pond state. Original/control match all AV, raw low-RAM and branch records. Candidate differs in video on 110 frames; all changed blocks are inside output x0–15,y394–395, the far-left decorative trim of the bottom HUD. A replayed actual-pixel sample at frame 1 differs in only 16 output pixels (native 4 pixels × one scanline), gray versus white. No text, number, actor or terrain is covered. The full observed bound contains decoration only, so this sampled pause difference is cosmetic rather than missing required game information. Normal-speed flicker visibility is not established by stills.
+
+Recorded PPU write frame/address/value/order match across all 222,300 entries, with changed write timing consistent with the color-math boundary. Selected game-state, DMA and PCM fields match, but raw RAM differs at $0094–95 and some CPU-stack bytes; their full equivalence is not claimed. This new lower-HUD pause check is separate from the historical upper-edge night difference at output x0–31,y78–79, whose raw evidence is not available locally. See PAUSE_RASTER_RECHECK.md and pause-raster-results.json.
+
+## Release status and outstanding checks
+
+The user's goal is preserved original content and ordinary playable quality; removing every slowdown is not required. Existing stage-six measured improvement remains valid within its stated scope. The newly tested stage-eight/nine windows reveal no video/DMA/game-state regression. No ROM code changes were justified by this checkpoint.
+
+v1.0 is not declared: later-stage boss combat/defeat and clear transitions, final sequence, and actual audio listening are still open. The previously bounded one-scanline left-edge raster difference remains documented; these new video-identical windows neither extend it nor prove whole-game absence. Actual audio listening is unsupported in this execution path and was not performed. Hardware and other-emulator tests remain unperformed. See RELEASE_GATE.md for explicit acceptance criteria.
+
+Raw game states, RAM, audio and screenshots stay private. The source/input/resource manifests and aggregate results here are ROM-free. A transient execution-server disconnect occurred after these results were collected; reconnection confirmed the files remained present. Preservation of this checkpoint is not completion of the outstanding validation.

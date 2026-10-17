@@ -1,0 +1,501 @@
+{
+  "test": "Lake ordinary-controller paused-state shared continuation; 300 no-input frames",
+  "date_utc": "2026-10-17",
+  "output_dimensions": [
+    512,
+    480
+  ],
+  "block_dimensions": [
+    8,
+    2
+  ],
+  "normal_gameplay": false,
+  "comparisons": {
+    "source_control": {
+      "frames": 300,
+      "csv_fields_different_frames": {
+        "frame": 0,
+        "video": 0,
+        "audio_samples": 0,
+        "audio_hash": 0,
+        "dma_events": 0,
+        "dma_hash": 0,
+        "nmi": 0,
+        "pc": 0,
+        "fastrom": 0,
+        "frame_counter": 0,
+        "mode": 0,
+        "state": 0,
+        "normal_nmi": 0,
+        "busy_nmi": 0,
+        "aux_dispatch": 0,
+        "pause": 0,
+        "pause_phase": 0,
+        "state_dispatch": 0,
+        "play_dispatch": 0,
+        "scene_kind": 0
+      },
+      "changed_blocks": 0,
+      "changed_video_frames": 0,
+      "block_bound_output_inclusive": null,
+      "different_video_frame_indices": [],
+      "ppu_trace_records": [
+        222300,
+        222300
+      ],
+      "ppu_frame_address_value_order_equal": true,
+      "ppu_record_timing_differences": 0,
+      "raw_lowram_identical": true,
+      "raw_lowram_different_bytes": 0,
+      "raw_lowram_different_frames": 0,
+      "raw_lowram_different_addresses": [],
+      "branch_trace_identical": true,
+      "final_wram_identical": true
+    },
+    "source_fast": {
+      "frames": 300,
+      "csv_fields_different_frames": {
+        "frame": 0,
+        "video": 110,
+        "audio_samples": 0,
+        "audio_hash": 0,
+        "dma_events": 0,
+        "dma_hash": 0,
+        "nmi": 0,
+        "pc": 300,
+        "fastrom": 300,
+        "frame_counter": 0,
+        "mode": 0,
+        "state": 0,
+        "normal_nmi": 0,
+        "busy_nmi": 0,
+        "aux_dispatch": 0,
+        "pause": 0,
+        "pause_phase": 0,
+        "state_dispatch": 0,
+        "play_dispatch": 0,
+        "scene_kind": 0
+      },
+      "changed_blocks": 154,
+      "changed_video_frames": 110,
+      "block_bound_output_inclusive": [
+        0,
+        394,
+        15,
+        395
+      ],
+      "different_video_frame_indices": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        13,
+        16,
+        17,
+        18,
+        28,
+        29,
+        30,
+        32,
+        34,
+        40,
+        41,
+        42,
+        45,
+        49,
+        52,
+        53,
+        54,
+        64,
+        65,
+        66,
+        68,
+        70,
+        76,
+        77,
+        78,
+        81,
+        85,
+        88,
+        89,
+        90,
+        100,
+        101,
+        102,
+        104,
+        106,
+        112,
+        113,
+        114,
+        117,
+        121,
+        124,
+        125,
+        126,
+        136,
+        137,
+        138,
+        140,
+        142,
+        148,
+        149,
+        150,
+        153,
+        157,
+        160,
+        161,
+        162,
+        172,
+        173,
+        174,
+        176,
+        178,
+        184,
+        185,
+        186,
+        189,
+        193,
+        196,
+        197,
+        198,
+        208,
+        209,
+        210,
+        212,
+        214,
+        220,
+        221,
+        222,
+        225,
+        229,
+        232,
+        233,
+        234,
+        244,
+        245,
+        246,
+        248,
+        250,
+        256,
+        257,
+        258,
+        261,
+        265,
+        268,
+        269,
+        270,
+        280,
+        281,
+        282,
+        284,
+        286,
+        292,
+        293,
+        294,
+        297
+      ],
+      "ppu_trace_records": [
+        222300,
+        222300
+      ],
+      "ppu_frame_address_value_order_equal": true,
+      "ppu_record_timing_differences": 214770,
+      "raw_lowram_identical": false,
+      "raw_lowram_different_bytes": 8419,
+      "raw_lowram_different_frames": 300,
+      "raw_lowram_different_addresses": [
+        "0x0094",
+        "0x0095",
+        "0x1ed5",
+        "0x1ed6",
+        "0x1ed7",
+        "0x1ed8",
+        "0x1ed9",
+        "0x1eda",
+        "0x1edb",
+        "0x1edc",
+        "0x1edd",
+        "0x1ede",
+        "0x1edf",
+        "0x1ee0",
+        "0x1ee1",
+        "0x1ee2",
+        "0x1ee3",
+        "0x1ee4",
+        "0x1ee5",
+        "0x1ee6",
+        "0x1ee7",
+        "0x1ee8",
+        "0x1ee9",
+        "0x1eea",
+        "0x1eeb",
+        "0x1eec",
+        "0x1eed",
+        "0x1eee",
+        "0x1ef0",
+        "0x1ef1",
+        "0x1ef2",
+        "0x1ef3",
+        "0x1ef4",
+        "0x1ef5",
+        "0x1ef6",
+        "0x1ef7",
+        "0x1ef8",
+        "0x1ef9",
+        "0x1efa"
+      ],
+      "branch_trace_identical": true,
+      "final_wram_identical": false
+    }
+  },
+  "execution_records": {
+    "source": {
+      "argv": [
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/source.sfc",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+        "300",
+        "/tmp/goemon-raster-20261017/pausehold-source",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state"
+      ],
+      "executable_sha256": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+      "wall_seconds": 11.064095615998667,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 149248,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "control": {
+      "argv": [
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/control.sfc",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+        "300",
+        "/tmp/goemon-raster-20261017/pausehold-control",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state"
+      ],
+      "executable_sha256": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+      "wall_seconds": 11.76119017199926,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 149300,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    },
+    "fast": {
+      "argv": [
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+        "300",
+        "/tmp/goemon-raster-20261017/pausehold-fast",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state"
+      ],
+      "executable_sha256": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+      "wall_seconds": 11.051354545999857,
+      "returncode": 0,
+      "timed_out": false,
+      "max_rss_kib": 149332,
+      "limits": {
+        "affinity_cores": 1,
+        "nice": 10,
+        "wall_seconds": 90,
+        "address_space_bytes": 2147483648,
+        "runtime_network": "not used"
+      }
+    }
+  },
+  "inputs": {
+    "source": {
+      "argv": [
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/source.sfc",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+        "300",
+        "/tmp/goemon-raster-20261017/pausehold-source",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state"
+      ],
+      "environment": {
+        "SFC_TEST_MEMSEL": "0",
+        "SFC_BLOCK_HASHES": "1",
+        "SFC_PPU_TRACE": "1"
+      },
+      "sha256": {
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/source.sfc": "9fc2d2da1d1153a7d54db066f81ee43347228458792bd1f042cab065a35c02d8",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state": "afccc556b61bc43aaeaa0b084abcdd9101731a955daf8f4580a2f1290e560aee"
+      }
+    },
+    "control": {
+      "argv": [
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/control.sfc",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+        "300",
+        "/tmp/goemon-raster-20261017/pausehold-control",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state"
+      ],
+      "environment": {
+        "SFC_TEST_MEMSEL": "0",
+        "SFC_BLOCK_HASHES": "1",
+        "SFC_PPU_TRACE": "1"
+      },
+      "sha256": {
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/control.sfc": "2be578e825811e301a07c7e6f4819484d741fb01a05553e5df5978308a280c9d",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state": "afccc556b61bc43aaeaa0b084abcdd9101731a955daf8f4580a2f1290e560aee"
+      }
+    },
+    "fast": {
+      "argv": [
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+        "300",
+        "/tmp/goemon-raster-20261017/pausehold-fast",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state"
+      ],
+      "environment": {
+        "SFC_TEST_MEMSEL": "1",
+        "SFC_BLOCK_HASHES": "1",
+        "SFC_PPU_TRACE": "1"
+      },
+      "sha256": {
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/none.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/lake-pausemenu.state": "afccc556b61bc43aaeaa0b084abcdd9101731a955daf8f4580a2f1290e560aee"
+      }
+    }
+  },
+  "private_screenshots": {
+    "/tmp/goemon-raster-20261017/pause-frame1-source.ppm": {
+      "sha256": "e8cda4e5d414fc2599b5e8c5cc33c6943d11ad920201a0d89706e4ff4bf1d7e8",
+      "source_run_frame": 1
+    },
+    "/tmp/goemon-raster-20261017/pause-frame1-fast.ppm": {
+      "sha256": "cb4cb7f9c335dca08e3e81c3bb0f12bf33db585b4f609c06ab0afeb109577d4f",
+      "source_run_frame": 1
+    }
+  },
+  "limitations": [
+    "Shared candidate-generated state, not independently reached source state",
+    "This is paused Ryujin Pond, not historical unpaused night condition",
+    "Block bounds cover all 300 frames; exact-pixel count covers replay frame 1 only",
+    "No normal-speed human visual judgment, hardware validation or audio listening is claimed"
+  ],
+  "representative_frame1": {
+    "different_output_pixels": 16,
+    "exact_output_bbox_inclusive": [
+      4,
+      394,
+      11,
+      395
+    ],
+    "native_equivalent": [
+      4,
+      1
+    ],
+    "colors_source_unique": [
+      [
+        115,
+        115,
+        115
+      ]
+    ],
+    "colors_fast_unique": [
+      [
+        255,
+        255,
+        255
+      ]
+    ],
+    "image_content": "Top bevel of the far-left decorative metal border of bottom pause HUD; no text, number, face, character or terrain falls within the all-frame x0-15,y394-395 bound",
+    "trace_replay_same_av_fields": {
+      "source": true,
+      "fast": true
+    },
+    "color_math_write_example": {
+      "frame": 1,
+      "register": "0x2131",
+      "value": 0,
+      "source_v_h": [
+        189,
+        1340
+      ],
+      "fast_v_h": [
+        189,
+        1304
+      ]
+    }
+  },
+  "same_pause_conditions_all_frames": true,
+  "historical_report_only": {
+    "source": "Goemon v0.2 package VALIDATION.md and v02-observed-results.json",
+    "night_unpaused": {
+      "frames": 600,
+      "different_video_frames": 146,
+      "block_bound_output_inclusive": [
+        0,
+        78,
+        31,
+        79
+      ],
+      "native_max_equivalent": [
+        16,
+        1
+      ]
+    },
+    "pause_resume": {
+      "frames": 300,
+      "paused_frames": 135,
+      "different_video_frames": 40,
+      "block_bound_output_inclusive": [
+        0,
+        394,
+        15,
+        395
+      ],
+      "representative_frame7_exact_output_bbox": [
+        4,
+        394,
+        5,
+        395
+      ]
+    },
+    "warning": "Historical raw runs/images not present; not independently reproduced here. New held-pause condition differs from old pause/resume route."
+  }
+}

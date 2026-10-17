@@ -1,0 +1,15 @@
+{
+  "a": "stage9-floorchange-source",
+  "b": "stage9-floorchange-fast",
+  "raw_writes": [
+    138,
+    138
+  ],
+  "raw_equal": true,
+  "normalized_operations": [
+    103,
+    103
+  ],
+  "normalized_equal": true,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}

@@ -1,0 +1,15 @@
+{
+  "a": "stage8-stationary-source",
+  "b": "stage8-stationary-fast",
+  "raw_writes": [
+    15,
+    15
+  ],
+  "raw_equal": true,
+  "normalized_operations": [
+    12,
+    12
+  ],
+  "normalized_equal": true,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}

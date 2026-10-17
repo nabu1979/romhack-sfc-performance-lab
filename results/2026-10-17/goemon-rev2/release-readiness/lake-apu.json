@@ -1,0 +1,15 @@
+{
+  "a": "lake-play-source",
+  "b": "lake-play-fast",
+  "raw_writes": [
+    139503,
+    147821
+  ],
+  "raw_equal": false,
+  "normalized_operations": [
+    3080,
+    3080
+  ],
+  "normalized_equal": false,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}

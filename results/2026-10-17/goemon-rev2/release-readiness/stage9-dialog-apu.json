@@ -1,0 +1,15 @@
+{
+  "a": "stage9-dialog-source",
+  "b": "stage9-dialog-fast",
+  "raw_writes": [
+    94,
+    94
+  ],
+  "raw_equal": true,
+  "normalized_operations": [
+    1,
+    1
+  ],
+  "normalized_equal": true,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}
