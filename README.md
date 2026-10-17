@@ -1,3 +1,7 @@
+## 2026-10-17: Japanese Akumajou Dracula early playable v0.1
+
+A 25-byte OAM FastROM change preserves the Japanese game's content and ordinary start. Boot/name entry/stage 1-1 movement, jump, whip and pause/resume were checked. Limited 2,400-frame boot/title and 300-frame shared-state comparisons match the original video and OAM outputs. The targeted OAM routine uses about 14% fewer clocks in these samples; game update counts are unchanged, and heavy-scene slowdown reduction is not yet measured. This is an early playable release for iterative owner feedback, without a whole-game gate. [Changes and finite test scope](experiments/dracula-oam-fastrom/TECHNICAL.md). ROM delivery remains private; the repository contains builder, inputs and aggregate evidence only.
+
 ## 2026-10-17: Goemon Rev 2 FastROM v1.0
 
 The unchanged v0.2 ROM is now designated v1.0 after completing the planned sampled checks and owner acceptance of the four audio clips and two normal-speed visual comparisons. See [release documentation](experiments/goemon-rev2/release-v1.0/README-ja.txt) and [current scope and gate status](results/2026-10-17/goemon-rev2/release-readiness/GATE_STATUS.md). Full continuous play, stage 7/8 boss clears, hardware and other emulators remain untested. Earlier progress notes below are historical; v1.0 changes packaging and documentation only, not ROM bytes.

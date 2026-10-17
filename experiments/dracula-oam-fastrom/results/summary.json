@@ -1,0 +1,61 @@
+{
+  "source_sha256": "3cb1bb56e18ccea0edf6fbe3b52868272ab47bae3665506a5c055808d282225b",
+  "fast_sha256": "dca37ba8e803c6e0ece19712417fc9e24c09e8246f8a9fdc2995ca699a16c130",
+  "cold_title_source_fast": {
+    "frames": 2400,
+    "video_hash_mismatches": 0,
+    "oam_calls": 1986,
+    "oam_output_hash_mismatches": 0,
+    "oam_master_clocks_source": 153675202,
+    "oam_master_clocks_candidate": 131781712,
+    "normal_nmi_source": 1986,
+    "normal_nmi_candidate": 1986,
+    "busy_nmi_source": 6,
+    "busy_nmi_candidate": 6,
+    "audio_hash_mismatches": 2017
+  },
+  "cold_title_source_control": {
+    "frames": 2400,
+    "video_hash_mismatches": 0,
+    "oam_calls": 1986,
+    "oam_output_hash_mismatches": 0,
+    "oam_master_clocks_source": 153675202,
+    "oam_master_clocks_candidate": 153675242,
+    "normal_nmi_source": 1986,
+    "normal_nmi_candidate": 1986,
+    "busy_nmi_source": 6,
+    "busy_nmi_candidate": 6,
+    "audio_hash_mismatches": 2017
+  },
+  "matched_basic_source_fast": {
+    "frames": 300,
+    "video_hash_mismatches": 0,
+    "oam_calls": 300,
+    "oam_output_hash_mismatches": 0,
+    "oam_master_clocks_source": 13789372,
+    "oam_master_clocks_candidate": 11804584,
+    "normal_nmi_source": 300,
+    "normal_nmi_candidate": 300,
+    "busy_nmi_source": 0,
+    "busy_nmi_candidate": 0,
+    "audio_hash_mismatches": 219
+  },
+  "matched_basic_source_control": {
+    "frames": 300,
+    "video_hash_mismatches": 0,
+    "oam_calls": 300,
+    "oam_output_hash_mismatches": 0,
+    "oam_master_clocks_source": 13789372,
+    "oam_master_clocks_candidate": 13789622,
+    "normal_nmi_source": 300,
+    "normal_nmi_candidate": 300,
+    "busy_nmi_source": 0,
+    "busy_nmi_candidate": 0,
+    "audio_hash_mismatches": 2
+  },
+  "scope": "2400-frame cold boot/title; normal name entry and stage 1-1; movement, jump, whip, pause/unpause; 300-frame shared-state comparison. No whole-game test.",
+  "pause_check": {
+    "paused_frames_155_204_unique_video_hashes": 1,
+    "resumed_frames_220_259_unique_video_hashes": 4
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/workspace/scratch/879b949cdddc/dracula-fastrom/private/dracula-probe",
+    "/workspace/scratch/879b949cdddc/dracula-fastrom/private/fast.sfc",
+    "/workspace/scratch/879b949cdddc/dracula-fastrom/tools/manifest.bml",
+    "/workspace/scratch/879b949cdddc/dracula-fastrom/private/ipl.rom",
+    "600",
+    "/workspace/scratch/879b949cdddc/dracula-fastrom/private/fast-name",
+    "dracula-fastrom/tools/name.txt",
+    "dracula-fastrom/private/fast-start.state"
+  ],
+  "executable_sha256": "c108423b8f1afa80d2fbf57b75f1e85632c354538a6c040ac6f30ab7ce2b6de5",
+  "wall_seconds": 6.935736716000974,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149352,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}

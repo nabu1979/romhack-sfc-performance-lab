@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "goemon-release-validation/build/goemon-probe",
+    "dracula-fastrom/private/original.sfc",
+    "dracula-fastrom/tools/manifest.bml",
+    "dracula-fastrom/private/ipl.rom",
+    "1200",
+    "dracula-fastrom/private/original-demo",
+    "dracula-fastrom/private/no-input.txt",
+    "-"
+  ],
+  "executable_sha256": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+  "wall_seconds": 16.2258259299997,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149252,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}
