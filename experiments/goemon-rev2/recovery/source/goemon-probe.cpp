@@ -14,10 +14,10 @@
 static uint64_t digest(uint64_t h,uint64_t v){for(unsigned i=0;i<8;i++){h^=(v>>(i*8))&255;h*=1099511628211ULL;}return h;}
 static uint64_t dmaBytes=0,dmaHash=1469598103934665603ULL;
 struct Host : Emulator::Platform {
- std::vector<uint8_t> rom,manifest,ipl; unsigned mask=0,w=0,h=0;
- std::vector<uint16_t> pixels; uint64_t samples=0; double energy=0;
+ std::vector<uint8_t> rom,manifest,ipl; unsigned mask=0,mask2=0,w=0,h=0;
+ std::ofstream rawAudio; std::vector<uint16_t> pixels; uint64_t samples=0; double energy=0;
  uint64_t audioHash=1469598103934665603ULL,videoHash=1469598103934665603ULL;
- Host(const char* r,const char* m,const char* i){for(auto pair:{std::make_pair(r,&rom),std::make_pair(m,&manifest),std::make_pair(i,&ipl)}){std::ifstream f(pair.first,std::ios::binary);pair.second->assign(std::istreambuf_iterator<char>(f),{});}}
+ Host(const char* r,const char* m,const char* i){if(const char* path=getenv("SFC_AUDIO_RAW"))rawAudio.open(path,std::ios::binary);for(auto pair:{std::make_pair(r,&rom),std::make_pair(m,&manifest),std::make_pair(i,&ipl)}){std::ifstream f(pair.first,std::ios::binary);pair.second->assign(std::istreambuf_iterator<char>(f),{});}}
  auto load(uint id,string,string,vector<string>) -> Load override{return {id,"NTSC"};}
  auto open(uint id,string name,vfs::file::mode mode,bool required) -> shared_pointer<vfs::file> override {
   if(name=="ipl.rom")return vfs::memory::file::open(ipl.data(),ipl.size());
@@ -29,8 +29,8 @@ struct Host : Emulator::Platform {
   w=width;h=height;pixels.resize(w*h);for(unsigned y=0;y<h;y++)memcpy(pixels.data()+y*w,(const char*)data+y*pitch,w*2);
   videoHash=1469598103934665603ULL;for(auto c:pixels)videoHash=digest(videoHash,c);
  }
- auto audioFrame(const double* s,uint n)->void override{for(unsigned i=0;i<n;i++){energy+=s[i]*s[i];samples++;uint64_t bits;memcpy(&bits,s+i,8);audioHash=digest(audioHash,bits);}}
- auto inputPoll(uint port,uint device,uint input)->int16 override{static const unsigned bits[]={0x800,0x400,0x200,0x100,0x8000,0x80,0x4000,0x40,0x20,0x10,0x2000,0x1000};return port==0&&input<12&&(mask&bits[input]);}
+ auto audioFrame(const double* s,uint n)->void override{if(rawAudio.is_open())rawAudio.write((const char*)s,n*sizeof(double));for(unsigned i=0;i<n;i++){energy+=s[i]*s[i];samples++;uint64_t bits;memcpy(&bits,s+i,8);audioHash=digest(audioHash,bits);}}
+ auto inputPoll(uint port,uint device,uint input)->int16 override{static const unsigned bits[]={0x800,0x400,0x200,0x100,0x8000,0x80,0x4000,0x40,0x20,0x10,0x2000,0x1000};return port<2&&input<12&&((port==0?mask:mask2)&bits[input]);}
  void screenshot(const std::string& p){std::ofstream out(p,std::ios::binary);out<<"P6\n"<<w<<" "<<h<<"\n255\n";for(auto c:pixels){unsigned char rgb[]={(unsigned char)(((c>>10)&31)*255/31),(unsigned char)(((c>>5)&31)*255/31),(unsigned char)((c&31)*255/31)};out.write((char*)rgb,3);}}
  // Block hashes localize all-frame differences without storing whole image streams.
  void blockHashes(std::ofstream& out){for(unsigned y=0;y<h;y+=2)for(unsigned x=0;x<w;x+=8){uint64_t hash=1469598103934665603ULL;for(unsigned dy=0;dy<2&&y+dy<h;dy++)for(unsigned dx=0;dx<8&&x+dx<w;dx++)hash=digest(hash,pixels[(y+dy)*w+x+dx]);out.write((char*)&hash,8);}}
@@ -56,16 +56,18 @@ static void bin(std::string p,const uint8_t* d,size_t n){std::ofstream f(p,std::
 int main(int argc,char** argv){
  if(argc!=8)return 2;Host host(argv[1],argv[2],argv[3]);unsigned frames=std::stoul(argv[4]);std::string out=argv[5];if(host.ipl.size()!=64||host.rom.size()!=0x100000)return 3;
  std::vector<unsigned> masks(frames);std::ifstream in(argv[6]);unsigned f,v;while(in>>f>>v)if(f<frames)masks[f]=v;
+ std::vector<unsigned> masks2(frames);const char* p2=getenv("SFC_P2_INPUT");if(p2){std::ifstream i2(p2);if(!i2)return 13;while(i2>>f>>v)if(f<frames)masks2[f]=v;}
  Emulator::platform=&host;SuperFamicom::Interface core;for(auto key:{"Hacks/Coprocessor/DelayedSync","Hacks/CPU/FastMath","Hacks/PPU/Fast","Hacks/DSP/Fast","Hacks/Hotfixes","Video/BlurEmulation"})if(!core.configure(key,"false"))return 4;
  core.configure("System/Serialization/Method","Strict");core.configure("Hacks/CPU/Overclock","100");core.configure("Hacks/SA1/Overclock","100");core.configure("Hacks/Entropy","None");
- if(!core.load())return 5;core.connect(SuperFamicom::ID::Port::Controller1,SuperFamicom::ID::Device::Gamepad);core.power();SuperFamicom::random.seed(0,0);
+ if(!core.load())return 5;core.connect(SuperFamicom::ID::Port::Controller1,SuperFamicom::ID::Device::Gamepad);if(p2)core.connect(SuperFamicom::ID::Port::Controller2,SuperFamicom::ID::Device::Gamepad);core.power();SuperFamicom::random.seed(0,0);
  if(std::string(argv[7])!="-"){std::ifstream s(argv[7],std::ios::binary);std::vector<uint8_t>b((std::istreambuf_iterator<char>(s)),{});serializer ser(b.data(),b.size());if(!core.unserialize(ser))return 6;}
  outputStem=out;capture=getenv("SFC_CAPTURE_OAM");if(const char* v=getenv("SFC_TEST_MEMSEL")){unsigned m=std::stoul(v);if(m>1||std::string(argv[7])=="-")return 12;SuperFamicom::cpu.writeCPU(0x420d,m);}
  if(getenv("SFC_PPU_TRACE")){ppuTrace.open(out+".ppu.tsv");SuperFamicom::cpu.researchMemory=ppuMemory;}profile=getenv("SFC_PROFILE");if(getenv("SFC_UNIQUE"))unique.open(out+".unique.txt");events.open(out+".events.tsv");nmiCosts.open(out+".nmi.tsv");branches.open(out+".branches.tsv");jobs.open(out+".oam.tsv");
  bool on=!getenv("SFC_OBSERVER_OFF");SuperFamicom::cpu.researchInstruction=on?observer:nullptr;SuperFamicom::cpu.researchTransfer=on?transfer:nullptr;
  std::ofstream av(out+".av.csv"),ram(out+".lowram",std::ios::binary),blocks;if(getenv("SFC_BLOCK_HASHES"))blocks.open(out+".blocks",std::ios::binary);
  av<<"frame,video,audio_samples,audio_hash,dma_events,dma_hash,nmi,pc,fastrom,frame_counter,mode,state,normal_nmi,busy_nmi,aux_dispatch,pause,pause_phase,state_dispatch,play_dispatch,scene_kind\n";
- for(frame=0;frame<frames;frame++){host.mask=masks[frame];core.run();auto& c=SuperFamicom::cpu;av<<frame<<","<<host.videoHash<<","<<host.samples<<","<<host.audioHash<<","<<dmaBytes<<","<<dmaHash<<","<<nmis<<","<<c.r.pc.d<<","<<unsigned(c.researchFastROM())<<","<<(c.wram[0x3a]|c.wram[0x3b]<<8)<<","<<(c.wram[0x32]|c.wram[0x33]<<8)<<","<<(c.wram[0x70]|c.wram[0x71]<<8)<<","<<normalNmis<<","<<busyNmis<<","<<simDispatch<<","<<(c.wram[0x6a]|c.wram[0x6b]<<8)<<","<<(c.wram[0x6c]|c.wram[0x6d]<<8)<<","<<stateDispatch<<","<<playDispatch<<","<<(c.wram[0x8c]|c.wram[0x8d]<<8)<<"\n";ram.write((char*)c.wram,0x2000);if(blocks.is_open())host.blockHashes(blocks);if(frame%300==299)host.screenshot(out+"."+std::to_string(frame)+".ppm");if(capture&&completed)break;}
+ for(frame=0;frame<frames;frame++){host.mask=masks[frame];host.mask2=masks2[frame];core.run();auto& c=SuperFamicom::cpu;av<<frame<<","<<host.videoHash<<","<<host.samples<<","<<host.audioHash<<","<<dmaBytes<<","<<dmaHash<<","<<nmis<<","<<c.r.pc.d<<","<<unsigned(c.researchFastROM())<<","<<(c.wram[0x3a]|c.wram[0x3b]<<8)<<","<<(c.wram[0x32]|c.wram[0x33]<<8)<<","<<(c.wram[0x70]|c.wram[0x71]<<8)<<","<<normalNmis<<","<<busyNmis<<","<<simDispatch<<","<<(c.wram[0x6a]|c.wram[0x6b]<<8)<<","<<(c.wram[0x6c]|c.wram[0x6d]<<8)<<","<<stateDispatch<<","<<playDispatch<<","<<(c.wram[0x8c]|c.wram[0x8d]<<8)<<"\n";ram.write((char*)c.wram,0x2000);if(blocks.is_open())host.blockHashes(blocks);if(frame%300==299)host.screenshot(out+"."+std::to_string(frame)+".ppm");if(capture&&completed)break;}
  if(profile){std::ofstream p(out+".profile.tsv");for(auto v:hot)p<<v.first<<" "<<v.second.count<<" "<<v.second.clocks<<"\n";}
  bin(out+".wram",SuperFamicom::cpu.wram,0x20000);host.screenshot(out+".ppm");SuperFamicom::cpu.researchInstruction=nullptr;SuperFamicom::cpu.researchTransfer=nullptr;SuperFamicom::cpu.researchMemory=nullptr;auto state=core.serialize();bin(out+".state",state.data(),state.size());std::ofstream sound(out+".sound.txt");sound<<host.samples<<" "<<host.energy<<"\n";core.unload();return 0;
 }
+

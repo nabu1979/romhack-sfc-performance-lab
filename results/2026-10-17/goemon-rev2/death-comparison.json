@@ -1,0 +1,23 @@
+{
+  "frames": 600,
+  "differing_frames": {
+    "video": 137,
+    "audio_samples": 102,
+    "audio_hash": 403,
+    "dma_events": 0,
+    "dma_hash": 0,
+    "nmi": 0,
+    "frame_counter": 0,
+    "mode": 0,
+    "state": 0,
+    "normal_nmi": 0,
+    "busy_nmi": 0,
+    "aux_dispatch": 0,
+    "pause": 0,
+    "pause_phase": 0,
+    "state_dispatch": 0,
+    "play_dispatch": 0,
+    "scene_kind": 0
+  },
+  "final_state": "13"
+}

@@ -1,0 +1,22 @@
+{
+  "frames": 600,
+  "different_frames": {
+    "video": 0,
+    "audio_samples": 47,
+    "audio_hash": 94,
+    "dma_events": 1,
+    "dma_hash": 1,
+    "nmi": 0,
+    "frame_counter": 0,
+    "mode": 0,
+    "state": 0,
+    "normal_nmi": 0,
+    "busy_nmi": 0,
+    "aux_dispatch": 0,
+    "pause": 0,
+    "pause_phase": 0,
+    "state_dispatch": 0,
+    "play_dispatch": 0,
+    "scene_kind": 0
+  }
+}

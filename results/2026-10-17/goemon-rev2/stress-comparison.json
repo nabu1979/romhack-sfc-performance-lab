@@ -1,0 +1,38 @@
+{
+  "frames": 2400,
+  "different_frames": {
+    "video": 0,
+    "audio_samples": 633,
+    "audio_hash": 2249,
+    "dma_events": 0,
+    "dma_hash": 0,
+    "nmi": 0,
+    "frame_counter": 0,
+    "mode": 0,
+    "state": 0,
+    "normal_nmi": 0,
+    "busy_nmi": 0,
+    "aux_dispatch": 0,
+    "pause": 0,
+    "pause_phase": 0,
+    "state_dispatch": 0,
+    "play_dispatch": 0,
+    "scene_kind": 0
+  },
+  "nmi": {
+    "source": {
+      "count": 2400,
+      "mean": 224142.64083333334,
+      "median": 223317.0,
+      "min": 144758,
+      "max": 325100
+    },
+    "fast": {
+      "count": 2400,
+      "mean": 216673.94333333333,
+      "median": 215918.0,
+      "min": 140426,
+      "max": 316198
+    }
+  }
+}
