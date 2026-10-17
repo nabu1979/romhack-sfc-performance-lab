@@ -1,0 +1,357 @@
+{
+  "gaibon_transition": {
+    "original": {
+      "frames": 300,
+      "changes": [
+        {
+          "frame": 0,
+          "room_state_hp_bosshp": [
+            63,
+            5,
+            7,
+            0
+          ],
+          "x": 591,
+          "y": 37
+        },
+        {
+          "frame": 52,
+          "room_state_hp_bosshp": [
+            64,
+            6,
+            7,
+            0
+          ],
+          "x": 637,
+          "y": 7
+        },
+        {
+          "frame": 67,
+          "room_state_hp_bosshp": [
+            64,
+            3,
+            7,
+            0
+          ],
+          "x": 637,
+          "y": 7
+        },
+        {
+          "frame": 110,
+          "room_state_hp_bosshp": [
+            64,
+            4,
+            7,
+            16
+          ],
+          "x": 682,
+          "y": 186
+        },
+        {
+          "frame": 140,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            7,
+            16
+          ],
+          "x": 703,
+          "y": 165
+        }
+      ],
+      "final_xy": [
+        744,
+        165
+      ]
+    },
+    "control": {
+      "frames": 300,
+      "changes": [
+        {
+          "frame": 0,
+          "room_state_hp_bosshp": [
+            63,
+            5,
+            7,
+            0
+          ],
+          "x": 591,
+          "y": 37
+        },
+        {
+          "frame": 52,
+          "room_state_hp_bosshp": [
+            64,
+            6,
+            7,
+            0
+          ],
+          "x": 637,
+          "y": 7
+        },
+        {
+          "frame": 67,
+          "room_state_hp_bosshp": [
+            64,
+            3,
+            7,
+            0
+          ],
+          "x": 637,
+          "y": 7
+        },
+        {
+          "frame": 110,
+          "room_state_hp_bosshp": [
+            64,
+            4,
+            7,
+            16
+          ],
+          "x": 682,
+          "y": 186
+        },
+        {
+          "frame": 140,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            7,
+            16
+          ],
+          "x": 703,
+          "y": 165
+        }
+      ],
+      "final_xy": [
+        744,
+        165
+      ]
+    },
+    "fast": {
+      "frames": 300,
+      "changes": [
+        {
+          "frame": 0,
+          "room_state_hp_bosshp": [
+            63,
+            5,
+            7,
+            0
+          ],
+          "x": 591,
+          "y": 37
+        },
+        {
+          "frame": 52,
+          "room_state_hp_bosshp": [
+            64,
+            6,
+            7,
+            0
+          ],
+          "x": 637,
+          "y": 7
+        },
+        {
+          "frame": 67,
+          "room_state_hp_bosshp": [
+            64,
+            3,
+            7,
+            0
+          ],
+          "x": 637,
+          "y": 7
+        },
+        {
+          "frame": 110,
+          "room_state_hp_bosshp": [
+            64,
+            4,
+            7,
+            16
+          ],
+          "x": 682,
+          "y": 186
+        },
+        {
+          "frame": 140,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            7,
+            16
+          ],
+          "x": 703,
+          "y": 165
+        }
+      ],
+      "final_xy": [
+        744,
+        165
+      ]
+    }
+  },
+  "gaibon_combat": {
+    "original": {
+      "frames": 360,
+      "changes": [
+        {
+          "frame": 0,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            7,
+            16
+          ],
+          "x": 377,
+          "y": 165
+        },
+        {
+          "frame": 100,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            3,
+            16
+          ],
+          "x": 377,
+          "y": 147
+        },
+        {
+          "frame": 172,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            3,
+            15
+          ],
+          "x": 427,
+          "y": 165
+        },
+        {
+          "frame": 340,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            3,
+            14
+          ],
+          "x": 427,
+          "y": 122
+        }
+      ],
+      "final_xy": [
+        427,
+        161
+      ]
+    },
+    "control": {
+      "frames": 360,
+      "changes": [
+        {
+          "frame": 0,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            7,
+            16
+          ],
+          "x": 377,
+          "y": 165
+        },
+        {
+          "frame": 100,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            3,
+            16
+          ],
+          "x": 377,
+          "y": 147
+        },
+        {
+          "frame": 172,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            3,
+            15
+          ],
+          "x": 427,
+          "y": 165
+        },
+        {
+          "frame": 340,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            3,
+            14
+          ],
+          "x": 427,
+          "y": 122
+        }
+      ],
+      "final_xy": [
+        427,
+        161
+      ]
+    },
+    "fast": {
+      "frames": 360,
+      "changes": [
+        {
+          "frame": 0,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            7,
+            16
+          ],
+          "x": 377,
+          "y": 165
+        },
+        {
+          "frame": 95,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            5,
+            16
+          ],
+          "x": 377,
+          "y": 130
+        },
+        {
+          "frame": 172,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            5,
+            15
+          ],
+          "x": 433,
+          "y": 165
+        },
+        {
+          "frame": 344,
+          "room_state_hp_bosshp": [
+            64,
+            5,
+            5,
+            14
+          ],
+          "x": 433,
+          "y": 122
+        }
+      ],
+      "final_xy": [
+        433,
+        161
+      ]
+    }
+  }
+}

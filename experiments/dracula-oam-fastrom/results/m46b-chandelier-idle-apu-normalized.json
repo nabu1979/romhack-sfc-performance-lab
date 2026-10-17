@@ -1,0 +1,95 @@
+{
+  "original": {
+    "writes": 13893,
+    "raw_pairs": 6945,
+    "normalized_pair_count": 320,
+    "normalized_stream_equal": true,
+    "separately_normalized_pair_count": 320,
+    "transfer_payload_sequence_equal": true,
+    "command_value_sequence_equal": true,
+    "normalized_stream_sha256": "d4cc8e62d54ad4c1274ef0a9c597170421cda968d2d5dc3f458889cf5d82446d",
+    "unpaired_count": 0,
+    "commands_with_frame_and_clock": [
+      [
+        13,
+        3613145270,
+        8512,
+        160
+      ],
+      [
+        149,
+        3661745068,
+        8512,
+        52
+      ],
+      [
+        323,
+        3723927826,
+        8512,
+        53
+      ]
+    ]
+  },
+  "control": {
+    "writes": 13895,
+    "raw_pairs": 6946,
+    "normalized_pair_count": 320,
+    "normalized_stream_equal": true,
+    "separately_normalized_pair_count": 320,
+    "transfer_payload_sequence_equal": true,
+    "command_value_sequence_equal": true,
+    "normalized_stream_sha256": "d4cc8e62d54ad4c1274ef0a9c597170421cda968d2d5dc3f458889cf5d82446d",
+    "unpaired_count": 0,
+    "commands_with_frame_and_clock": [
+      [
+        13,
+        3613145308,
+        8512,
+        160
+      ],
+      [
+        149,
+        3661745068,
+        8512,
+        52
+      ],
+      [
+        323,
+        3723927838,
+        8512,
+        53
+      ]
+    ]
+  },
+  "fast": {
+    "writes": 13629,
+    "raw_pairs": 6813,
+    "normalized_pair_count": 320,
+    "normalized_stream_equal": true,
+    "separately_normalized_pair_count": 320,
+    "transfer_payload_sequence_equal": true,
+    "command_value_sequence_equal": true,
+    "normalized_stream_sha256": "d4cc8e62d54ad4c1274ef0a9c597170421cda968d2d5dc3f458889cf5d82446d",
+    "unpaired_count": 0,
+    "commands_with_frame_and_clock": [
+      [
+        12,
+        3612777624,
+        8512,
+        160
+      ],
+      [
+        149,
+        3661736790,
+        8512,
+        52
+      ],
+      [
+        323,
+        3723919544,
+        8512,
+        53
+      ]
+    ]
+  }
+}

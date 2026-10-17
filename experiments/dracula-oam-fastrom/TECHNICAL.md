@@ -1,6 +1,6 @@
 # Japanese Dracula OAM FastROM v0.1
 
-This is a deliberately narrow first playable release following the owner's request for basic checks and iterative play feedback. No full-game release gate was added. Source identity matches the prior lab profile (Japan, headerless, revision 0, 1 MiB).
+The ROM is the deliberately narrow v0.1 first playable release. After delivery, the owner requested broader Goemon-equivalent representative verification; see EXPANDED-VALIDATION.md for later evidence and remaining checks. Source identity matches the prior lab profile (Japan, headerless, revision 0, 1 MiB).
 
 ## Changes
 
@@ -10,7 +10,7 @@ This is a deliberately narrow first playable release following the owner's reque
 - Header map mode and checksum are updated. Total differing bytes: 25. Output size remains 1 MiB.
 - A slow-access control has the same layout but MEMSEL=0. The boot jump and branch have small timing overhead; the control is not claimed to be cycle-exact to the original.
 
-## Limited evidence
+## Original early-release evidence
 
 Pinned accurate bsnes core 78474e5d39f58872dc21aca18cf9eb583b147fe7 with the lab's existing recovery observation hooks, no overclock or fast PPU/DSP. See results/summary.json and run records.
 
@@ -18,7 +18,7 @@ Cold boot/title: 2,400 frames per build. Original, slow control, and fast all pr
 
 Normal controller sequence reaches stage 1-1. Movement, jump and whip screenshots were inspected privately. A 300-frame shared-state run covers movement/jump/whip/pause/unpause. All 300 video/OAM output hashes match the original. OAM clocks: 13,789,372 original versus 11,804,584 fast (14.39% less). Both have 300 normal NMIs and zero busy NMIs. The paused interval has one video hash, followed by changing frames after resuming. Heavy-scene slowdown improvement is not measured.
 
-Audio cumulative hashes differ (also in the slow control), so sample-identical audio is NOT claimed. Music/SPC assets and sound commands are not patched; no listening audit or full soundtrack validation was required. This is a finite minimum smoke test, not proof over all input states. Whole game, bosses, ending, hardware and other emulators are untested. Private states/screenshots/raw traces/ROMs are excluded from the repository.
+Audio cumulative hashes differ (also in the slow control), so sample-identical audio is NOT claimed. Music/SPC assets and sound commands are not patched; no listening audit or full soundtrack validation was required. This is a finite minimum smoke test, not proof over all input states. At that initial release, later stages, bosses and ending were untested. The expanded report supersedes that scope statement; real hardware and other emulators remain untested. Private states/screenshots/raw traces/ROMs are excluded from the repository.
 
 ## Reproduction
 

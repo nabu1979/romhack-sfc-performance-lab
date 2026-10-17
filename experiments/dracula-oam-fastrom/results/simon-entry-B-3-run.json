@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/private/dracula-probe",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/private/original.sfc",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/tools/manifest.bml",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/private/ipl.rom",
+    "900",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/private/simon-entry-B-3",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/tools/password-B-3.txt",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/private/password-simon-empty.state"
+  ],
+  "executable_sha256": "551175d5f0610b780b0e32e6659a512c12769c964ad1c5505c38b75d47dea021",
+  "wall_seconds": 8.748581062000085,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149296,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}

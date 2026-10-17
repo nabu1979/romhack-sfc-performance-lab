@@ -1,0 +1,56 @@
+{
+  "original": {
+    "boss_actual_hp_changes": [
+      [
+        0,
+        64
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        115,
+        0
+      ]
+    ],
+    "final_player_hp": 7,
+    "final_boss_bar": 0
+  },
+  "control": {
+    "boss_actual_hp_changes": [
+      [
+        0,
+        64
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        115,
+        0
+      ]
+    ],
+    "final_player_hp": 7,
+    "final_boss_bar": 0
+  },
+  "fast": {
+    "boss_actual_hp_changes": [
+      [
+        0,
+        64
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        115,
+        0
+      ]
+    ],
+    "final_player_hp": 7,
+    "final_boss_bar": 0
+  }
+}

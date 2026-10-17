@@ -1,0 +1,15 @@
+{
+  "completion_conditions": [
+    "verified source/build and relocation invariants",
+    "representative late-stage scrolling/gears/blood/platform comparisons",
+    "representative special effects: Mode7 and chandelier",
+    "representative boss defeat and next-area transition",
+    "final boss phases, defeat, orb and ending",
+    "death/revival/gameover/continue",
+    "cycle and busy-NMI measurements with observer-off repeat",
+    "audio command/payload and PCM evidence with limitations",
+    "reproducible code/input/results saved and read back"
+  ],
+  "not_required": ["all bosses", "all stages", "single uninterrupted full playthrough", "all emulators", "real hardware"],
+  "status": "in_progress"
+}

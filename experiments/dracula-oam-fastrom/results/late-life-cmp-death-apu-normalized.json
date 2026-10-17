@@ -1,0 +1,221 @@
+{
+  "original": {
+    "writes": 68094,
+    "raw_pairs": 34042,
+    "normalized_pair_count": 2612,
+    "normalized_stream_equal": true,
+    "separately_normalized_pair_count": 2612,
+    "transfer_payload_sequence_equal": true,
+    "command_value_sequence_equal": true,
+    "normalized_stream_sha256": "300355bed900ff947994a3f329e3a2da6aab56e4e5f019ad664095eab660ec99",
+    "unpaired_count": 0,
+    "commands_with_frame_and_clock": [
+      [
+        65,
+        1463591504,
+        8512,
+        149
+      ],
+      [
+        87,
+        1471454362,
+        8512,
+        166
+      ],
+      [
+        95,
+        1474270068,
+        8512,
+        41
+      ],
+      [
+        209,
+        1515084196,
+        8512,
+        41
+      ],
+      [
+        215,
+        1517127234,
+        8512,
+        252
+      ],
+      [
+        300,
+        1547467846,
+        8512,
+        254
+      ],
+      [
+        329,
+        1557927800,
+        8512,
+        24
+      ],
+      [
+        359,
+        1568665000,
+        8512,
+        160
+      ],
+      [
+        468,
+        1607633572,
+        8512,
+        149
+      ],
+      [
+        471,
+        1608697080,
+        8512,
+        41
+      ]
+    ]
+  },
+  "control": {
+    "writes": 68144,
+    "raw_pairs": 34067,
+    "normalized_pair_count": 2612,
+    "normalized_stream_equal": true,
+    "separately_normalized_pair_count": 2612,
+    "transfer_payload_sequence_equal": true,
+    "command_value_sequence_equal": true,
+    "normalized_stream_sha256": "300355bed900ff947994a3f329e3a2da6aab56e4e5f019ad664095eab660ec99",
+    "unpaired_count": 0,
+    "commands_with_frame_and_clock": [
+      [
+        65,
+        1463591504,
+        8512,
+        149
+      ],
+      [
+        87,
+        1471454348,
+        8512,
+        166
+      ],
+      [
+        95,
+        1474270088,
+        8512,
+        41
+      ],
+      [
+        209,
+        1515084196,
+        8512,
+        41
+      ],
+      [
+        215,
+        1517127218,
+        8512,
+        252
+      ],
+      [
+        300,
+        1547467846,
+        8512,
+        254
+      ],
+      [
+        329,
+        1557927800,
+        8512,
+        24
+      ],
+      [
+        359,
+        1568665058,
+        8512,
+        160
+      ],
+      [
+        468,
+        1607633572,
+        8512,
+        149
+      ],
+      [
+        471,
+        1608697066,
+        8512,
+        41
+      ]
+    ]
+  },
+  "fast": {
+    "writes": 68206,
+    "raw_pairs": 34098,
+    "normalized_pair_count": 2613,
+    "normalized_stream_equal": false,
+    "separately_normalized_pair_count": 2612,
+    "transfer_payload_sequence_equal": true,
+    "command_value_sequence_equal": true,
+    "normalized_stream_sha256": "680acbd7698ee828a184f69daaa5c3128d90da45e701c508dd864ee7a9be8361",
+    "unpaired_count": 0,
+    "commands_with_frame_and_clock": [
+      [
+        65,
+        1463580624,
+        8512,
+        149
+      ],
+      [
+        87,
+        1471443472,
+        8512,
+        166
+      ],
+      [
+        95,
+        1474259192,
+        8512,
+        41
+      ],
+      [
+        209,
+        1515068340,
+        8512,
+        41
+      ],
+      [
+        215,
+        1517111740,
+        8512,
+        252
+      ],
+      [
+        300,
+        1547464376,
+        8512,
+        254
+      ],
+      [
+        329,
+        1557917868,
+        8512,
+        24
+      ],
+      [
+        356,
+        1567576372,
+        8512,
+        160
+      ],
+      [
+        468,
+        1607622156,
+        8512,
+        149
+      ],
+      [
+        471,
+        1608685144,
+        8512,
+        41
+      ]
+    ]
+  }
+}

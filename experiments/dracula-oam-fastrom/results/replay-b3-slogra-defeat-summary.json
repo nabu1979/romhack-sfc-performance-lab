@@ -1,0 +1,150 @@
+{
+  "cold_start": true,
+  "all_states_equal": true,
+  "steps": [
+    {
+      "step": "restored-title",
+      "state_sha256": "5ba7be589282d4ff0a3e46afd7f1d905fac424520fc8bd8c8a1cd258c842551b",
+      "reference_state_sha256": "5ba7be589282d4ff0a3e46afd7f1d905fac424520fc8bd8c8a1cd258c842551b",
+      "state_equal": true
+    },
+    {
+      "step": "continue-name",
+      "state_sha256": "cb0136a4341c19b9d5370f7ffc657ca4554ede48bc5cd648b67fe87ab86ae423",
+      "reference_state_sha256": "cb0136a4341c19b9d5370f7ffc657ca4554ede48bc5cd648b67fe87ab86ae423",
+      "state_equal": true
+    },
+    {
+      "step": "name-simon-inspect",
+      "state_sha256": "fe6d03fb90c2658cab3aecb97f708fd391efceec6625962f103e0c350111900f",
+      "reference_state_sha256": "fe6d03fb90c2658cab3aecb97f708fd391efceec6625962f103e0c350111900f",
+      "state_equal": true
+    },
+    {
+      "step": "password-simon-empty",
+      "state_sha256": "d5df8550ee365094535b81bce58d2851f2b7719e9d9acc1b2964c16d01523e2a",
+      "reference_state_sha256": "d5df8550ee365094535b81bce58d2851f2b7719e9d9acc1b2964c16d01523e2a",
+      "state_equal": true
+    },
+    {
+      "step": "simon-entry-B-3",
+      "state_sha256": "9d5b787963d986d724c584f78d9ff228c454b0daa83fb1e233d624a42a22c713",
+      "reference_state_sha256": "9d5b787963d986d724c584f78d9ff228c454b0daa83fb1e233d624a42a22c713",
+      "state_equal": true
+    },
+    {
+      "step": "b3-entry",
+      "state_sha256": "8f737fb37aa5dc2316349688fea06a6c689d4e955a91c020f99029f39cff56a9",
+      "reference_state_sha256": "8f737fb37aa5dc2316349688fea06a6c689d4e955a91c020f99029f39cff56a9",
+      "state_equal": true
+    },
+    {
+      "step": "b3-advance",
+      "state_sha256": "370676ffa34d9763b534f8a97af8fe63a79b860424ddcf4162685d4395756f4d",
+      "reference_state_sha256": "370676ffa34d9763b534f8a97af8fe63a79b860424ddcf4162685d4395756f4d",
+      "state_equal": true
+    },
+    {
+      "step": "b3-turnhit",
+      "state_sha256": "51ed3d0bf84117d8b5515e36cd613a2e1d2f5db483a67cc3fb07470a72e939f6",
+      "reference_state_sha256": "51ed3d0bf84117d8b5515e36cd613a2e1d2f5db483a67cc3fb07470a72e939f6",
+      "state_equal": true
+    },
+    {
+      "step": "b3-duckcycle",
+      "state_sha256": "961f921bc259b0268afca3697ff93d9691c7cbecb77ae1bcb3f30af224ea1e36",
+      "reference_state_sha256": "961f921bc259b0268afca3697ff93d9691c7cbecb77ae1bcb3f30af224ea1e36",
+      "state_equal": true
+    },
+    {
+      "step": "b3-duckcycle2",
+      "state_sha256": "993f3dd00bb6d8eb7795525471dc23914a9ecc9cf22482c66ec4554347c33d34",
+      "reference_state_sha256": "993f3dd00bb6d8eb7795525471dc23914a9ecc9cf22482c66ec4554347c33d34",
+      "state_equal": true
+    },
+    {
+      "step": "b3-phase2-good1",
+      "state_sha256": "e4dc71a7d319d637f809d0304ef3ac4bc8e2ee435152c7207e2408b7c8f29a50",
+      "reference_state_sha256": "e4dc71a7d319d637f809d0304ef3ac4bc8e2ee435152c7207e2408b7c8f29a50",
+      "state_equal": true
+    },
+    {
+      "step": "b3-search2-clean",
+      "state_sha256": "88e0f502da1c3ca967f4631c84845374268b6be1431c04b5ca4a0a157884fbad",
+      "reference_state_sha256": "88e0f502da1c3ca967f4631c84845374268b6be1431c04b5ca4a0a157884fbad",
+      "state_equal": true
+    },
+    {
+      "step": "b3-post3-clean",
+      "state_sha256": "f4a738dffd81ce0b33195f1a39616c056d6b5474ff5eea7770cc01285673c2ce",
+      "reference_state_sha256": "f4a738dffd81ce0b33195f1a39616c056d6b5474ff5eea7770cc01285673c2ce",
+      "state_equal": true
+    },
+    {
+      "step": "b3-hit4-air",
+      "state_sha256": "dea69b68f0ff26c9be9c4acb493ba4b88ef2dd0bcfe1e1812ad9e4e55f917af0",
+      "reference_state_sha256": "dea69b68f0ff26c9be9c4acb493ba4b88ef2dd0bcfe1e1812ad9e4e55f917af0",
+      "state_equal": true
+    },
+    {
+      "step": "b3-post4-dodge",
+      "state_sha256": "51d6eda7abbbfc1f48ea5a1d48936598e8733bb21f589a9828e27679d67ea898",
+      "reference_state_sha256": "51d6eda7abbbfc1f48ea5a1d48936598e8733bb21f589a9828e27679d67ea898",
+      "state_equal": true
+    },
+    {
+      "step": "b3-hit5-air",
+      "state_sha256": "950917e527f72bdf521c1152178e13fec8fb718ce8b2a8c1620d8c3cd2ba9962",
+      "reference_state_sha256": "950917e527f72bdf521c1152178e13fec8fb718ce8b2a8c1620d8c3cd2ba9962",
+      "state_equal": true
+    },
+    {
+      "step": "b3-hit6-retreat130",
+      "state_sha256": "81bdfc4ef368f5ffb30dfeb6a9bfeb5f51867b04ac7deb69232047e212fb69f6",
+      "reference_state_sha256": "81bdfc4ef368f5ffb30dfeb6a9bfeb5f51867b04ac7deb69232047e212fb69f6",
+      "state_equal": true
+    },
+    {
+      "step": "b3-post6-dodge",
+      "state_sha256": "53ceae123eb591f798ff8b0163336bac3a9d3d41dd129c649ce097fc1d9eccfc",
+      "reference_state_sha256": "53ceae123eb591f798ff8b0163336bac3a9d3d41dd129c649ce097fc1d9eccfc",
+      "state_equal": true
+    },
+    {
+      "step": "b3-hit7-safe",
+      "state_sha256": "3d793e26fd6293d75b2bd3550f4b683fd8017a769f3b861abe3f6a19f1c646c3",
+      "reference_state_sha256": "3d793e26fd6293d75b2bd3550f4b683fd8017a769f3b861abe3f6a19f1c646c3",
+      "state_equal": true
+    },
+    {
+      "step": "b3-hit8-fixed",
+      "state_sha256": "e6164e5bfaec70a71e4dbabd9d7d1db90b280502d2e9b518b9017c80a4c7dcd9",
+      "reference_state_sha256": "e6164e5bfaec70a71e4dbabd9d7d1db90b280502d2e9b518b9017c80a4c7dcd9",
+      "state_equal": true
+    },
+    {
+      "step": "b3-hit9-safe",
+      "state_sha256": "c7e74a7ac0a96f5334cf6e945a57d20fb928c34f8543dc05b762d39dbb3deb78",
+      "reference_state_sha256": "c7e74a7ac0a96f5334cf6e945a57d20fb928c34f8543dc05b762d39dbb3deb78",
+      "state_equal": true
+    },
+    {
+      "step": "b3-hit9-close",
+      "state_sha256": "a7c85f20b8b43e86570690d47f14fcf7798d60ff4597ac7b5b7012546b40607a",
+      "reference_state_sha256": "a7c85f20b8b43e86570690d47f14fcf7798d60ff4597ac7b5b7012546b40607a",
+      "state_equal": true
+    },
+    {
+      "step": "b3-hit10-safe",
+      "state_sha256": "88651301dc699bf7602a6f3cac3978cc6ab5e808441ee8c462fbbc25ffd1d9d7",
+      "reference_state_sha256": "88651301dc699bf7602a6f3cac3978cc6ab5e808441ee8c462fbbc25ffd1d9d7",
+      "state_equal": true
+    },
+    {
+      "step": "b3-slogra-defeat",
+      "state_sha256": "710905508ab1bd3b9182b945eb51e389fee3d372317d487320904ba20cfeb5bc",
+      "reference_state_sha256": "710905508ab1bd3b9182b945eb51e389fee3d372317d487320904ba20cfeb5bc",
+      "state_equal": true
+    }
+  ]
+}

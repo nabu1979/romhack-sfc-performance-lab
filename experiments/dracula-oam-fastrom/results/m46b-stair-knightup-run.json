@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/private-next/dracula-probe",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/private/original.sfc",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/tools/manifest.bml",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/private/ipl.rom",
+    "240",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/private/m46b-stair-knightup",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/tools/m46b-stair-knightup.inputs.txt",
+    "/workspace/scratch/879b949cdddc/dracula-expanded/experiments/dracula-oam-fastrom/private/m46b-sixone-exitapproach.state"
+  ],
+  "executable_sha256": "f259b43f7d87c4d0ca8faaf26d5ad972bc75ae669849da2c5bcf15872b17fc2a",
+  "wall_seconds": 2.4761449649995484,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149324,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}

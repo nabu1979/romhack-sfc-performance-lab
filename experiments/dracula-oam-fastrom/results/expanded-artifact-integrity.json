@@ -1,0 +1,10 @@
+{
+  "original_sha256": "3cb1bb56e18ccea0edf6fbe3b52868272ab47bae3665506a5c055808d282225b",
+  "fast_sha256": "dca37ba8e803c6e0ece19712417fc9e24c09e8246f8a9fdc2995ca699a16c130",
+  "size": 1048576,
+  "different_bytes": 25,
+  "snes_checksum": 35926,
+  "stored_checksum": 35926,
+  "stored_complement": 29609,
+  "checksum_valid": true
+}

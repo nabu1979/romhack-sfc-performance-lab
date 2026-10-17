@@ -1,0 +1,156 @@
+{
+  "control": {
+    "first_player_xy_or_hp": null,
+    "first_oam_ordinal": 42,
+    "first_video_frame": 43,
+    "apu_counts": [
+      36,
+      35
+    ],
+    "apu_first_timing_or_command": {
+      "ordinal": 2,
+      "original": [
+        41,
+        4031991122,
+        137,
+        1042,
+        74048,
+        131
+      ],
+      "compared": [
+        41,
+        4031991270,
+        137,
+        1190,
+        74048,
+        131
+      ]
+    },
+    "apu_first_command": {
+      "ordinal": 5,
+      "original": [
+        78,
+        4045287180,
+        191,
+        900,
+        74048,
+        21
+      ],
+      "compared": [
+        97,
+        4052080994,
+        194,
+        670,
+        74048,
+        8
+      ]
+    },
+    "first_lowram_below_1C00": {
+      "frame": 10,
+      "offsets": [
+        "00E6",
+        "00E7",
+        "00E8",
+        "00E9"
+      ],
+      "original": [
+        112,
+        50,
+        171,
+        236
+      ],
+      "compared": [
+        56,
+        153,
+        142,
+        205
+      ]
+    }
+  },
+  "fast": {
+    "first_player_xy_or_hp": {
+      "frame": 95,
+      "offsets": [
+        "13F4"
+      ],
+      "original": [
+        7
+      ],
+      "compared": [
+        5
+      ]
+    },
+    "first_oam_ordinal": 42,
+    "first_video_frame": 43,
+    "apu_counts": [
+      36,
+      35
+    ],
+    "apu_first_timing_or_command": {
+      "ordinal": 0,
+      "original": [
+        1,
+        4017690088,
+        133,
+        104,
+        74048,
+        8
+      ],
+      "compared": [
+        1,
+        4017678230,
+        124,
+        522,
+        74048,
+        8
+      ]
+    },
+    "apu_first_command": {
+      "ordinal": 6,
+      "original": [
+        97,
+        4052072460,
+        188,
+        320,
+        74048,
+        8
+      ],
+      "compared": [
+        95,
+        4051300966,
+        146,
+        846,
+        74048,
+        149
+      ]
+    },
+    "first_lowram_below_1C00": {
+      "frame": 0,
+      "offsets": [
+        "00E6",
+        "00E7",
+        "00E8",
+        "00E9",
+        "00EA",
+        "00EB"
+      ],
+      "original": [
+        132,
+        101,
+        122,
+        154,
+        44,
+        145
+      ],
+      "compared": [
+        1,
+        178,
+        254,
+        77,
+        57,
+        252
+      ]
+    }
+  },
+  "interpretation": "As in the independently replay-verified Slogra sample, the first game-global differences are the free-running PRNG bytes E6\u2013EB, preceding first OAM output divergence at ordinal42 and video divergence at frame43. Control retains the same player XY/HP and boss HP throughout360frames; FastROM takes a different hit at frame95 and ends with5HP rather than3. All builds remain in Gaibon combat and reduce its bar16\u219214. This is a non-bit-exact gameplay branch; no crash or transition corruption was observed. APU command divergence is distinguished from earlier timing-only differences."
+}

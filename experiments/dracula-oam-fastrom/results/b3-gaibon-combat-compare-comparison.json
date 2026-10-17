@@ -1,0 +1,54 @@
+{
+  "state": "b3-gaibon-start",
+  "state_sha256": "488e009fd98308387342ffba118bafefb060c436b36bc8498a20f97d1c2a90a7",
+  "input": "tools/b3-gaibon-combat.inputs.txt",
+  "input_sha256": "f8d02f32362951e0121727d9307044132d656c04092b83dd3625d1f1e8f76f45",
+  "frames": 360,
+  "builds": {
+    "original": {
+      "video_rows": 360,
+      "reference_video_rows": 360,
+      "oam_call_count_equal": true,
+      "normal": 360,
+      "busy": 0,
+      "oam_calls": 360,
+      "oam_clocks": 30289300,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 36,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "video_rows": 360,
+      "reference_video_rows": 360,
+      "oam_call_count_equal": true,
+      "normal": 360,
+      "busy": 0,
+      "oam_calls": 360,
+      "oam_clocks": 30606912,
+      "video_diff_frames": 80,
+      "oam_output_diffs": 318,
+      "apu_commands_equal": false,
+      "apu_writes": 35,
+      "high_rom_oam": 2079859,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "video_rows": 360,
+      "reference_video_rows": 360,
+      "oam_call_count_equal": true,
+      "normal": 360,
+      "busy": 0,
+      "oam_calls": 360,
+      "oam_clocks": 26123192,
+      "video_diff_frames": 317,
+      "oam_output_diffs": 318,
+      "apu_commands_equal": false,
+      "apu_writes": 35,
+      "high_rom_oam": 2071016,
+      "high_rom_other": 0
+    }
+  }
+}
