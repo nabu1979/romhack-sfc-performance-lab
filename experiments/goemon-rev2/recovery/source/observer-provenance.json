@@ -1,0 +1,56 @@
+{
+  "official_bsnes_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "verified_original_file_count": 561,
+  "changed_files": [
+    {
+      "path": "bsnes/sfc/coprocessor/sa1/io.cpp",
+      "base_git_blob": "ae03007a24e6820065aca29c15053751c3e84410",
+      "observer_sha256": "def9113a7bfa733f256f2acbc8777c73b68aca6013c0c77d8462343dd2ecbc53"
+    },
+    {
+      "path": "bsnes/sfc/coprocessor/sa1/memory.cpp",
+      "base_git_blob": "f37d3b4ab8c4c627851c94b94a42e48a31ad4175",
+      "observer_sha256": "c2909790ac11404e178f08e913d156c0b9352d603f4d86a40df95302c6bad196"
+    },
+    {
+      "path": "bsnes/sfc/coprocessor/sa1/sa1.cpp",
+      "base_git_blob": "de9593e724b0df54140b3239e45624157ef9e5ab",
+      "observer_sha256": "4842671b9111e1d92e652a53006d5e97c975519b27da78a655b1d8e05ffac736"
+    },
+    {
+      "path": "bsnes/sfc/coprocessor/sa1/sa1.hpp",
+      "base_git_blob": "66dc6c4c3efde5d695acb7f35ee0d2eb11465040",
+      "observer_sha256": "7db8928c81bcf20a7260719f0d37b4a761b2f02fe9dd04996eaf6f95e5a95c06"
+    },
+    {
+      "path": "bsnes/sfc/cpu/cpu.cpp",
+      "base_git_blob": "b6fec167ae25b01236e158bdbceae5c9b24ce4f4",
+      "observer_sha256": "642696b514f83926c819a7678691f57bd3bb46917952964fdd846dba0f86733c"
+    },
+    {
+      "path": "bsnes/sfc/cpu/cpu.hpp",
+      "base_git_blob": "2d79adbcfb4d379c828b7cdf1e76eaca370054fb",
+      "observer_sha256": "196a2596b6e7230e8438ea1ec37e9995c3062d8f62af19a7fdfa10946f75c9ef"
+    },
+    {
+      "path": "bsnes/sfc/cpu/dma.cpp",
+      "base_git_blob": "9f4a10f84c69ff3c39973494370c33a8ca216c68",
+      "observer_sha256": "56f0d29be4de2ed73bc676e6b3b239a2d90a898d6be5fff39151a70514aa3020"
+    },
+    {
+      "path": "bsnes/sfc/cpu/io.cpp",
+      "base_git_blob": "a4d9a5ec6efe25782fa1cd9185d0c74ee4e78504",
+      "observer_sha256": "b506d06ec89f6f42ba1d797e2993b7217c7bdcafccf05bd307a1d19744e87ca2"
+    },
+    {
+      "path": "bsnes/sfc/cpu/memory.cpp",
+      "base_git_blob": "c63de17a449e6c0893a799447e3010cf96fe6226",
+      "observer_sha256": "8cd58a895b6235ba418939760865bf0efb192d7e442ad76a99f6b0c3b69eb1f7"
+    },
+    {
+      "path": "bsnes/sfc/cpu/timing.cpp",
+      "base_git_blob": "dfc8b7a5c91d47c450c077b57862706b41c320dc",
+      "observer_sha256": "5c559365e4788db993ff0d0d032deb4a6ab702fec70af1d988a10891abe5c13e"
+    }
+  ]
+}
