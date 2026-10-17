@@ -1,0 +1,47 @@
+{
+  "upstream_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "base": "existing approved passive instruction CPU/SA1 source tree used by f9744300",
+  "files": [
+    {
+      "path": "bsnes/sfc/cpu/cpu.hpp",
+      "base_sha256": "9b63bf07693af595cc65df7147a31bdc9f9a103827ac47dc89f1296eefa69719",
+      "observer_sha256": "8b1f6d9cbdfed9452da22b12a6eed7c72a792e449e3e8bb4be09d5a89eb296e3"
+    },
+    {
+      "path": "bsnes/sfc/cpu/cpu.cpp",
+      "base_sha256": "50dec6d9d92998fd875c0572d38247eee410789b1c536fb921b39dc910b21744",
+      "observer_sha256": "642696b514f83926c819a7678691f57bd3bb46917952964fdd846dba0f86733c"
+    },
+    {
+      "path": "bsnes/sfc/cpu/memory.cpp",
+      "base_sha256": "4eb58b51ecf6937107323d3719cc8b82245502b7d1a4a5d746156e7afb5bffa4",
+      "observer_sha256": "8cd58a895b6235ba418939760865bf0efb192d7e442ad76a99f6b0c3b69eb1f7"
+    },
+    {
+      "path": "bsnes/sfc/cpu/dma.cpp",
+      "base_sha256": "b4fa572a4b8f07821c9d247d1708041cd3aac18f1536830b1ffa27a7600e2cfb",
+      "observer_sha256": "56f0d29be4de2ed73bc676e6b3b239a2d90a898d6be5fff39151a70514aa3020"
+    },
+    {
+      "path": "bsnes/sfc/cpu/io.cpp",
+      "base_sha256": "87721c86679a86658eda25e60d3f2545f9294f8674f7d7a7a8b73306168622ef",
+      "observer_sha256": "b506d06ec89f6f42ba1d797e2993b7217c7bdcafccf05bd307a1d19744e87ca2"
+    },
+    {
+      "path": "bsnes/sfc/coprocessor/sa1/sa1.hpp",
+      "base_sha256": "9c39d2566f3c0e85d0098e08cf096930a0159c122e7659055edb7290239ea62e",
+      "observer_sha256": "7db8928c81bcf20a7260719f0d37b4a761b2f02fe9dd04996eaf6f95e5a95c06"
+    },
+    {
+      "path": "bsnes/sfc/coprocessor/sa1/sa1.cpp",
+      "base_sha256": "8f7f7822c097dace726dc299d61ef7b7f67e429a4697c7b355135c749bdc1ebc",
+      "observer_sha256": "4842671b9111e1d92e652a53006d5e97c975519b27da78a655b1d8e05ffac736"
+    },
+    {
+      "path": "bsnes/sfc/coprocessor/sa1/memory.cpp",
+      "base_sha256": "47bbfc0f304bbca2fd565dc55d507308634e2cb3ddbae8abb4d7588b6bbe837c",
+      "observer_sha256": "c2909790ac11404e178f08e913d156c0b9352d603f4d86a40df95302c6bad196"
+    }
+  ]
+}
+
