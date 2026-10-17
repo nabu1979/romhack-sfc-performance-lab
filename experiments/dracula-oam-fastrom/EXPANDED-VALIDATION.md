@@ -40,3 +40,6 @@ Still working: representative 4/6-stage special effects, B3 boss defeat/transiti
 - Independent cold replay of the original Slogra route: all 24 selected state checkpoints are byte-identical to their original captures. This establishes ordinary-input provenance of that route, not whole-game equivalence across builds.
 - Actual 6-stage chandelier scene: a 360-frame sample matches video and OAM across builds; normalized transfer payload/commands match. Ride/interaction and 4-stage Mode 7 access remain in progress.
 - Dracula's ordinary-input route has reached the six-bar meat-recovery phase; collecting meat raises player HP by five. Defeat and ending remain pending.
+
+## Chandelier ride and audio
+The 740-frame ordinary boarding/traversal/leaving input sequence matches every video/OAM output across builds, with normal 740/busy 0 and identical final room/position/HP. OAM clocks are 39,159,298 original versus 33,562,114 fast (14.2934% lower). APU transfer payloads and command values match after repeated-pair normalization. The observer-off PCM is not identical: music begins about 32 ms earlier while later effects retain their video-frame timing, so mixed audio cannot be aligned by one offset. No silence/nonfinite failure is observed, but perceptual equivalence is unverified. See results/chandelier-audio-analysis.md.

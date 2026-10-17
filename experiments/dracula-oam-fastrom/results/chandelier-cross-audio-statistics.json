@@ -1,0 +1,26 @@
+{
+  "original": {
+    "sha256_f64": "3171ac3692768c0d0bd39f88fc1faf05974f3a8747a5652aae4ac2e27aa61222",
+    "stereo_samples": 591028,
+    "sample_rate_hz": 48000,
+    "peak": 0.6209220292339274,
+    "rms": 0.08755320569360046,
+    "byte_equal_original": true
+  },
+  "control": {
+    "sha256_f64": "626790621251871ee1491ea8132c703be27cf100a84cfbaa7e0ece8bfdfede83",
+    "stereo_samples": 591027,
+    "sample_rate_hz": 48000,
+    "peak": 0.6225170935058701,
+    "rms": 0.08752882221833146,
+    "byte_equal_original": false
+  },
+  "fast": {
+    "sha256_f64": "5acee7e251ad673e6c21e1a1500bbadf9495db7aab8fe2525d120f51d58119c6",
+    "stereo_samples": 591027,
+    "sample_rate_hz": 48000,
+    "peak": 0.6269967148743407,
+    "rms": 0.08676170828885564,
+    "byte_equal_original": false
+  }
+}

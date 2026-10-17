@@ -1,0 +1,54 @@
+{
+  "state": "m46b-sixone-top",
+  "state_sha256": "d5ec216f55aad956bd70f7615f0a29787d3c0390c0ab59ab6c73b15a8292eb58",
+  "input": "tools/m46b-chandelier-first0.inputs.txt",
+  "input_sha256": "87beffc7c4e84fcfdc6d48a51e24eae459e1089857e3e8711202d81de188eb7f",
+  "frames": 240,
+  "builds": {
+    "original": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 14123880,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 14260,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 14124080,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": false,
+      "apu_writes": 14262,
+      "high_rom_oam": 975990,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 12113060,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": false,
+      "apu_writes": 13294,
+      "high_rom_oam": 975990,
+      "high_rom_other": 0
+    }
+  }
+}

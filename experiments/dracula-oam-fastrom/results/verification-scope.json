@@ -10,6 +10,27 @@
     "audio command/payload and PCM evidence with limitations",
     "reproducible code/input/results saved and read back"
   ],
-  "not_required": ["all bosses", "all stages", "single uninterrupted full playthrough", "all emulators", "real hardware"],
-  "status": "in_progress"
+  "not_required": [
+    "all bosses",
+    "all stages",
+    "single uninterrupted full playthrough",
+    "all emulators",
+    "real hardware"
+  ],
+  "status": "in_progress",
+  "completed_evidence": {
+    "source_and_relocation": "expanded-artifact-integrity.json; static-oam-audit.json",
+    "late_stages": "late-cmp-8-chain-comparison.json (895f); late-cmp-a-chain-comparison.json (1270f)",
+    "chandelier": "m46b-chandelier-cross-comparison.json; 740 frames boarding/traversing/leaving",
+    "representative_boss": "b3-slogra-killshort-comparison.json; b3-gaibon-transition-comparison.json; b3-gaibon-combat-compare-comparison.json",
+    "lifecycle": "late-life-cmp-death-comparison.json; late-life-cmp-gameover-continue-comparison.json",
+    "replay": "replay-b3-slogra-defeat-summary.json; 24 ordinary-input checkpoints exactly reproduced",
+    "audio": "gears-audio-statistics.json; lifecycle normalized APU and aligned PCM reports",
+    "observer_off": "late-off-observer-comparison.json (1270f)"
+  },
+  "pending": [
+    "4-stage Mode7 room",
+    "Dracula lightning/defeat/orb/ending comparison",
+    "final report and package integrity/readback"
+  ]
 }

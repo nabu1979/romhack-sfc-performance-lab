@@ -1,0 +1,993 @@
+{
+  "format": "48000Hz stereo float64, interleaved",
+  "lag_convention": "positive lag means target is delayed relative to reference",
+  "builds": {
+    "original": {
+      "samples_per_channel": 591028,
+      "all": {
+        "samples_per_channel": 591028,
+        "unaligned": {
+          "rms_reference": 0.08755320569360046,
+          "rms_target": 0.08755320569360046,
+          "energy_ratio": 1.0,
+          "correlation": 1.0,
+          "rmse": 0.0,
+          "max_abs_error": 0.0,
+          "identical_fraction": 1.0
+        },
+        "best_lag_samples": 0,
+        "aligned": {
+          "rms_reference": 0.08755320569360046,
+          "rms_target": 0.08755320569360046,
+          "energy_ratio": 1.0,
+          "correlation": 1.0,
+          "rmse": 0.0,
+          "max_abs_error": 0.0,
+          "identical_fraction": 1.0
+        }
+      },
+      "one_second_windows": [
+        {
+          "start_sample": 0,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.08632997302491976,
+            "rms_target": 0.08632997302491976,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.08632997302491976,
+            "rms_target": 0.08632997302491976,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 48000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.08599789537227119,
+            "rms_target": 0.08599789537227119,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.08599789537227119,
+            "rms_target": 0.08599789537227119,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 96000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.07939840881708453,
+            "rms_target": 0.07939840881708453,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.07939840881708453,
+            "rms_target": 0.07939840881708453,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 144000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.09991003378901754,
+            "rms_target": 0.09991003378901754,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.09991003378901754,
+            "rms_target": 0.09991003378901754,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 192000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.0767373938072866,
+            "rms_target": 0.0767373938072866,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.0767373938072866,
+            "rms_target": 0.0767373938072866,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 240000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.10674213382009452,
+            "rms_target": 0.10674213382009452,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.10674213382009452,
+            "rms_target": 0.10674213382009452,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 288000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.09397926926060553,
+            "rms_target": 0.09397926926060553,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.09397926926060553,
+            "rms_target": 0.09397926926060553,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 336000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.04923710574984621,
+            "rms_target": 0.04923710574984621,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.04923710574984621,
+            "rms_target": 0.04923710574984621,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 384000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.1025239711801125,
+            "rms_target": 0.1025239711801125,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.1025239711801125,
+            "rms_target": 0.1025239711801125,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 432000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.07759432133718992,
+            "rms_target": 0.07759432133718992,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.07759432133718992,
+            "rms_target": 0.07759432133718992,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 480000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.05483644616520416,
+            "rms_target": 0.05483644616520416,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.05483644616520416,
+            "rms_target": 0.05483644616520416,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 528000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.11285814269413183,
+            "rms_target": 0.11285814269413183,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.11285814269413183,
+            "rms_target": 0.11285814269413183,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        },
+        {
+          "start_sample": 576000,
+          "samples_per_channel": 15028,
+          "unaligned": {
+            "rms_reference": 0.08822906460124894,
+            "rms_target": 0.08822906460124894,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.08822906460124894,
+            "rms_target": 0.08822906460124894,
+            "energy_ratio": 1.0,
+            "correlation": 1.0,
+            "rmse": 0.0,
+            "max_abs_error": 0.0,
+            "identical_fraction": 1.0
+          }
+        }
+      ],
+      "nonfinite": 0,
+      "peak": 0.6209220292339274,
+      "zero_runs_at_least_10ms": []
+    },
+    "control": {
+      "samples_per_channel": 591027,
+      "all": {
+        "samples_per_channel": 591027,
+        "unaligned": {
+          "rms_reference": 0.08755326282478788,
+          "rms_target": 0.08752882221833146,
+          "energy_ratio": 0.9994417753409852,
+          "correlation": 0.9884433902785188,
+          "rmse": 0.013308915377558975,
+          "max_abs_error": 0.2278869001770748,
+          "identical_fraction": 0.4209748454808325
+        },
+        "best_lag_samples": 0,
+        "aligned": {
+          "rms_reference": 0.08755326282478788,
+          "rms_target": 0.08752882221833146,
+          "energy_ratio": 0.9994417753409852,
+          "correlation": 0.9884433902785188,
+          "rmse": 0.013308915377558975,
+          "max_abs_error": 0.2278869001770748,
+          "identical_fraction": 0.4209748454808325
+        }
+      },
+      "one_second_windows": [
+        {
+          "start_sample": 0,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.08632997302491976,
+            "rms_target": 0.08572807072956336,
+            "energy_ratio": 0.9861043850926434,
+            "correlation": 0.9725425555572589,
+            "rmse": 0.020168837328872796,
+            "max_abs_error": 0.19109723291014188,
+            "identical_fraction": 0.175125
+          },
+          "best_lag_samples": 1,
+          "aligned": {
+            "rms_reference": 0.08633040734355071,
+            "rms_target": 0.0857289637442535,
+            "energy_ratio": 0.9861150072183457,
+            "correlation": 0.9730359906571544,
+            "rmse": 0.01998709291072758,
+            "max_abs_error": 0.2417256924032643,
+            "identical_fraction": 0.03275068230588137
+          }
+        },
+        {
+          "start_sample": 48000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.08599789537227119,
+            "rms_target": 0.08642457049065388,
+            "energy_ratio": 1.0099475360948904,
+            "correlation": 0.9455969149330455,
+            "rmse": 0.028440561553911094,
+            "max_abs_error": 0.1969585291557377,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": 2,
+          "aligned": {
+            "rms_reference": 0.08599405327410752,
+            "rms_target": 0.08642442807658826,
+            "energy_ratio": 1.0100344555315581,
+            "correlation": 0.9540442495978853,
+            "rmse": 0.026139439356116026,
+            "max_abs_error": 0.2512199876213489,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 96000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.07939840881708453,
+            "rms_target": 0.07959836144747097,
+            "energy_ratio": 1.0050430331861495,
+            "correlation": 0.9726196235921085,
+            "rmse": 0.018604489276645587,
+            "max_abs_error": 0.17478182165528058,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": 1,
+          "aligned": {
+            "rms_reference": 0.07939872425171755,
+            "rms_target": 0.07959655471862591,
+            "energy_ratio": 1.0049894233622818,
+            "correlation": 0.9739201042355082,
+            "rmse": 0.01815714659693042,
+            "max_abs_error": 0.16327914452982625,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 144000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.09991003378901754,
+            "rms_target": 0.0996801313393427,
+            "energy_ratio": 0.9954031056279086,
+            "correlation": 0.9946003816684916,
+            "rmse": 0.010373183800695874,
+            "max_abs_error": 0.1666264382863132,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.09991003378901754,
+            "rms_target": 0.0996801313393427,
+            "energy_ratio": 0.9954031056279086,
+            "correlation": 0.9946003816684916,
+            "rmse": 0.010373183800695874,
+            "max_abs_error": 0.1666264382863132,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 192000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.0767373938072866,
+            "rms_target": 0.07657572987541017,
+            "energy_ratio": 0.9957910053018599,
+            "correlation": 0.9947246710667444,
+            "rmse": 0.007875540772450803,
+            "max_abs_error": 0.20014742431644067,
+            "identical_fraction": 0.07429166666666667
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.0767373938072866,
+            "rms_target": 0.07657572987541017,
+            "energy_ratio": 0.9957910053018599,
+            "correlation": 0.9947246710667444,
+            "rmse": 0.007875540772450803,
+            "max_abs_error": 0.20014742431644067,
+            "identical_fraction": 0.07429166666666667
+          }
+        },
+        {
+          "start_sample": 240000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.10674213382009452,
+            "rms_target": 0.10663942777326675,
+            "energy_ratio": 0.9980765489339851,
+            "correlation": 0.992817419054911,
+            "rmse": 0.012787808182746933,
+            "max_abs_error": 0.2056503472922619,
+            "identical_fraction": 0.06390625
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.10674213382009452,
+            "rms_target": 0.10663942777326675,
+            "energy_ratio": 0.9980765489339851,
+            "correlation": 0.992817419054911,
+            "rmse": 0.012787808182746933,
+            "max_abs_error": 0.2056503472922619,
+            "identical_fraction": 0.06390625
+          }
+        },
+        {
+          "start_sample": 288000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.09397926926060553,
+            "rms_target": 0.0941610595529779,
+            "energy_ratio": 1.0038724735417486,
+            "correlation": 0.9924184023249908,
+            "rmse": 0.011585120090749959,
+            "max_abs_error": 0.17554833794680538,
+            "identical_fraction": 0.5568958333333334
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.09397926926060553,
+            "rms_target": 0.0941610595529779,
+            "energy_ratio": 1.0038724735417486,
+            "correlation": 0.9924184023249908,
+            "rmse": 0.011585120090749959,
+            "max_abs_error": 0.17554833794680538,
+            "identical_fraction": 0.5568958333333334
+          }
+        },
+        {
+          "start_sample": 336000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.04923710574984621,
+            "rms_target": 0.04923551424558051,
+            "energy_ratio": 0.9999353545046911,
+            "correlation": 0.9999162584773007,
+            "rmse": 0.0006371948786765152,
+            "max_abs_error": 0.008608363628387468,
+            "identical_fraction": 0.7843645833333334
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.04923710574984621,
+            "rms_target": 0.04923551424558051,
+            "energy_ratio": 0.9999353545046911,
+            "correlation": 0.9999162584773007,
+            "rmse": 0.0006371948786765152,
+            "max_abs_error": 0.008608363628387468,
+            "identical_fraction": 0.7843645833333334
+          }
+        },
+        {
+          "start_sample": 384000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.1025239711801125,
+            "rms_target": 0.10266376523139754,
+            "energy_ratio": 1.0027289102451489,
+            "correlation": 0.9994319315475091,
+            "rmse": 0.003460917198811106,
+            "max_abs_error": 0.11750592446894591,
+            "identical_fraction": 0.8112708333333334
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.1025239711801125,
+            "rms_target": 0.10266376523139754,
+            "energy_ratio": 1.0027289102451489,
+            "correlation": 0.9994319315475091,
+            "rmse": 0.003460917198811106,
+            "max_abs_error": 0.11750592446894591,
+            "identical_fraction": 0.8112708333333334
+          }
+        },
+        {
+          "start_sample": 432000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.07759432133718992,
+            "rms_target": 0.07762415136109066,
+            "energy_ratio": 1.0007690191047227,
+            "correlation": 0.9976280746532721,
+            "rmse": 0.005345467215615204,
+            "max_abs_error": 0.18759415576349622,
+            "identical_fraction": 0.82984375
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.07759432133718992,
+            "rms_target": 0.07762415136109066,
+            "energy_ratio": 1.0007690191047227,
+            "correlation": 0.9976280746532721,
+            "rmse": 0.005345467215615204,
+            "max_abs_error": 0.18759415576349622,
+            "identical_fraction": 0.82984375
+          }
+        },
+        {
+          "start_sample": 480000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.05483644616520416,
+            "rms_target": 0.05482466962621772,
+            "energy_ratio": 0.9995705310879983,
+            "correlation": 0.9949977337962622,
+            "rmse": 0.0054843108333149145,
+            "max_abs_error": 0.22616824792503723,
+            "identical_fraction": 0.9745
+          },
+          "best_lag_samples": -1,
+          "aligned": {
+            "rms_reference": 0.05483695366334222,
+            "rms_target": 0.05482383294227472,
+            "energy_ratio": 0.9995215215103103,
+            "correlation": 0.996350635278175,
+            "rmse": 0.004684321497424057,
+            "max_abs_error": 0.15688780824704956,
+            "identical_fraction": 1.0416883685076772e-05
+          }
+        },
+        {
+          "start_sample": 528000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.11285814269413183,
+            "rms_target": 0.11277007972031648,
+            "energy_ratio": 0.9984400130281011,
+            "correlation": 0.997032416421383,
+            "rmse": 0.008691648668674595,
+            "max_abs_error": 0.2278869001770748,
+            "identical_fraction": 0.6588020833333333
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.11285814269413183,
+            "rms_target": 0.11277007972031648,
+            "energy_ratio": 0.9984400130281011,
+            "correlation": 0.997032416421383,
+            "rmse": 0.008691648668674595,
+            "max_abs_error": 0.2278869001770748,
+            "identical_fraction": 0.6588020833333333
+          }
+        },
+        {
+          "start_sample": 576000,
+          "samples_per_channel": 15027,
+          "unaligned": {
+            "rms_reference": 0.08823133919082174,
+            "rms_target": 0.0880846191814022,
+            "energy_ratio": 0.996676962623119,
+            "correlation": 0.9989217728338795,
+            "rmse": 0.004096475327236988,
+            "max_abs_error": 0.06571372619860352,
+            "identical_fraction": 0.8129034404738138
+          },
+          "best_lag_samples": 0,
+          "aligned": {
+            "rms_reference": 0.08823133919082174,
+            "rms_target": 0.0880846191814022,
+            "energy_ratio": 0.996676962623119,
+            "correlation": 0.9989217728338795,
+            "rmse": 0.004096475327236988,
+            "max_abs_error": 0.06571372619860352,
+            "identical_fraction": 0.8129034404738138
+          }
+        }
+      ],
+      "nonfinite": 0,
+      "peak": 0.6225170935058701,
+      "zero_runs_at_least_10ms": []
+    },
+    "fast": {
+      "samples_per_channel": 591027,
+      "all": {
+        "samples_per_channel": 591027,
+        "unaligned": {
+          "rms_reference": 0.08755326282478788,
+          "rms_target": 0.08676170828885564,
+          "energy_ratio": 0.9820000682136659,
+          "correlation": 0.15692842329830825,
+          "rmse": 0.11317696896761095,
+          "max_abs_error": 0.7891584214829516,
+          "identical_fraction": 0.009076573489874406
+        },
+        "best_lag_samples": -1533,
+        "aligned": {
+          "rms_reference": 0.08758062590338743,
+          "rms_target": 0.0867720680616504,
+          "energy_ratio": 0.9816209243059153,
+          "correlation": 0.3600043792304039,
+          "rmse": 0.09863069403624448,
+          "max_abs_error": 0.8901717660494137,
+          "identical_fraction": 0.0004079770107923066
+        }
+      },
+      "one_second_windows": [
+        {
+          "start_sample": 0,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.08632997302491976,
+            "rms_target": 0.08552577502302354,
+            "energy_ratio": 0.981455981928837,
+            "correlation": 0.32090625771142856,
+            "rmse": 0.1001435949842198,
+            "max_abs_error": 0.7658953542289604,
+            "identical_fraction": 0.11176041666666667
+          },
+          "best_lag_samples": 1,
+          "aligned": {
+            "rms_reference": 0.08633040734355071,
+            "rms_target": 0.08552666593043382,
+            "energy_ratio": 0.9814665539828394,
+            "correlation": 0.321361481335549,
+            "rmse": 0.10011079591935104,
+            "max_abs_error": 0.7609618409414153,
+            "identical_fraction": 0.028344340507093897
+          }
+        },
+        {
+          "start_sample": 48000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.08599789537227119,
+            "rms_target": 0.08819409585093485,
+            "energy_ratio": 1.0517278609453513,
+            "correlation": 0.015040151240992873,
+            "rmse": 0.12225257583337025,
+            "max_abs_error": 0.7755581835431862,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": -1529,
+          "aligned": {
+            "rms_reference": 0.08591772535196054,
+            "rms_target": 0.08702709243955215,
+            "energy_ratio": 1.0259906588603205,
+            "correlation": 0.6227233195817484,
+            "rmse": 0.07512093128676782,
+            "max_abs_error": 0.5872093150081563,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 96000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.07939840881708453,
+            "rms_target": 0.07691004010546101,
+            "energy_ratio": 0.938301644665591,
+            "correlation": -0.11209608006660812,
+            "rmse": 0.1165688587097391,
+            "max_abs_error": 0.7198943112793208,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": -1533,
+          "aligned": {
+            "rms_reference": 0.07804186604614312,
+            "rms_target": 0.07660613547922197,
+            "energy_ratio": 0.9635445915564171,
+            "correlation": 0.5763594592416085,
+            "rmse": 0.07118650999797571,
+            "max_abs_error": 0.4833705661420834,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 144000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.09991003378901754,
+            "rms_target": 0.09677670822218241,
+            "energy_ratio": 0.9382606010353868,
+            "correlation": -0.042275342030054036,
+            "rmse": 0.1420044493751225,
+            "max_abs_error": 0.6626331210136408,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": -577,
+          "aligned": {
+            "rms_reference": 0.10019123336040892,
+            "rms_target": 0.09714930292972455,
+            "energy_ratio": 0.9401993181443453,
+            "correlation": 0.2275005800369394,
+            "rmse": 0.12266830337024438,
+            "max_abs_error": 0.8194521405425301,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 192000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.0767373938072866,
+            "rms_target": 0.07229319361586951,
+            "energy_ratio": 0.887525275971678,
+            "correlation": 0.05738744147184615,
+            "rmse": 0.1023631247720682,
+            "max_abs_error": 0.5472592195396283,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": -1537,
+          "aligned": {
+            "rms_reference": 0.07570999817739658,
+            "rms_target": 0.07228246092573706,
+            "energy_ratio": 0.9115056999063867,
+            "correlation": 0.41618516265841843,
+            "rmse": 0.08001004453745277,
+            "max_abs_error": 0.41914594657569104,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 240000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.10674213382009452,
+            "rms_target": 0.10900843547474538,
+            "energy_ratio": 1.0429138921735537,
+            "correlation": 0.07325613998690525,
+            "rmse": 0.14687387641907262,
+            "max_abs_error": 0.7718643693924168,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": -1535,
+          "aligned": {
+            "rms_reference": 0.10779506262866817,
+            "rms_target": 0.10981671978164535,
+            "energy_ratio": 1.037861008197206,
+            "correlation": 0.3305198307728374,
+            "rmse": 0.12591385208121894,
+            "max_abs_error": 0.899241752598328,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 288000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.09397926926060553,
+            "rms_target": 0.0936157276028627,
+            "energy_ratio": 0.9922783287568006,
+            "correlation": -0.027591413420512304,
+            "rmse": 0.13446747776488824,
+            "max_abs_error": 0.7891584214829516,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": -1534,
+          "aligned": {
+            "rms_reference": 0.0938390623488636,
+            "rms_target": 0.09406799088406706,
+            "energy_ratio": 1.004885125127624,
+            "correlation": 0.25321726105229125,
+            "rmse": 0.1148221727375187,
+            "max_abs_error": 0.6394169540519975,
+            "identical_fraction": 0.005186588042870055
+          }
+        },
+        {
+          "start_sample": 336000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.04923710574984621,
+            "rms_target": 0.04996769677646133,
+            "energy_ratio": 1.0298966135698318,
+            "correlation": 0.016521393906779022,
+            "rmse": 0.06956845044269051,
+            "max_abs_error": 0.49332460728067945,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": -1534,
+          "aligned": {
+            "rms_reference": 0.049315199677223316,
+            "rms_target": 0.049793566493910556,
+            "energy_ratio": 1.0194944740926675,
+            "correlation": 0.7919669982656481,
+            "rmse": 0.031967359229242244,
+            "max_abs_error": 0.43179081477356934,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 384000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.1025239711801125,
+            "rms_target": 0.10079032771588115,
+            "energy_ratio": 0.9664666555374374,
+            "correlation": 0.5458462049795821,
+            "rmse": 0.09689650955521338,
+            "max_abs_error": 0.6122750960635831,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": -2,
+          "aligned": {
+            "rms_reference": 0.10252498355192355,
+            "rms_target": 0.1007898942042184,
+            "energy_ratio": 0.966439255488576,
+            "correlation": 0.5465769697784847,
+            "rmse": 0.09681884217456309,
+            "max_abs_error": 0.6155422756615035,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 432000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.07759432133718992,
+            "rms_target": 0.07963925894077095,
+            "energy_ratio": 1.0534029793116846,
+            "correlation": -0.00024999376944206383,
+            "rmse": 0.11120422639690798,
+            "max_abs_error": 0.6681392889160733,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": 193,
+          "aligned": {
+            "rms_reference": 0.07766622153305038,
+            "rms_target": 0.07959278477870858,
+            "energy_ratio": 1.0502266766801946,
+            "correlation": 0.23562219810455437,
+            "rmse": 0.0972315566387609,
+            "max_abs_error": 0.6633141417397705,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 480000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.05483644616520416,
+            "rms_target": 0.05535637689139303,
+            "energy_ratio": 1.019052860620608,
+            "correlation": -0.084194338471973,
+            "rmse": 0.08113270629379085,
+            "max_abs_error": 0.42261990690218487,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": -1539,
+          "aligned": {
+            "rms_reference": 0.055251537117143985,
+            "rms_target": 0.05579468974629881,
+            "energy_ratio": 1.0197577262229955,
+            "correlation": 0.8533617823227464,
+            "rmse": 0.030073089442154307,
+            "max_abs_error": 0.38500544471738496,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 528000,
+          "samples_per_channel": 48000,
+          "unaligned": {
+            "rms_reference": 0.11285814269413183,
+            "rms_target": 0.10955759643004748,
+            "energy_ratio": 0.9423651000412641,
+            "correlation": 0.5551196271100858,
+            "rmse": 0.1049395580906997,
+            "max_abs_error": 0.5996454297898708,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": 1,
+          "aligned": {
+            "rms_reference": 0.1128569772452099,
+            "rms_target": 0.1095587364290179,
+            "energy_ratio": 0.9424041753541288,
+            "correlation": 0.5559597888270637,
+            "rmse": 0.1048404511620612,
+            "max_abs_error": 0.5870824661997862,
+            "identical_fraction": 0.0
+          }
+        },
+        {
+          "start_sample": 576000,
+          "samples_per_channel": 15027,
+          "unaligned": {
+            "rms_reference": 0.08823133919082174,
+            "rms_target": 0.08711569147506487,
+            "energy_ratio": 0.974870736843424,
+            "correlation": 0.029964163643386218,
+            "rmse": 0.12211995647560295,
+            "max_abs_error": 0.7845424441717241,
+            "identical_fraction": 0.0
+          },
+          "best_lag_samples": -1540,
+          "aligned": {
+            "rms_reference": 0.08941513642198931,
+            "rms_target": 0.0876207965686411,
+            "energy_ratio": 0.9602676694161657,
+            "correlation": 0.4334242899084889,
+            "rmse": 0.09423925213611295,
+            "max_abs_error": 0.5754518070596443,
+            "identical_fraction": 0.0
+          }
+        }
+      ],
+      "nonfinite": 0,
+      "peak": 0.6269967148743407,
+      "zero_runs_at_least_10ms": []
+    }
+  }
+}

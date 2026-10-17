@@ -1,0 +1,77 @@
+{
+  "original": {
+    "writes": 14260,
+    "raw_pairs": 7129,
+    "normalized_pair_count": 320,
+    "normalized_stream_equal": true,
+    "separately_normalized_pair_count": 320,
+    "transfer_payload_sequence_equal": true,
+    "command_value_sequence_equal": true,
+    "normalized_stream_sha256": "32d514170d2f2333c331f891b54a18aba928bb8926c1a660337161254246a640",
+    "unpaired_count": 0,
+    "commands_with_frame_and_clock": [
+      [
+        14,
+        3613507956,
+        8512,
+        160
+      ],
+      [
+        149,
+        3661758898,
+        8512,
+        52
+      ]
+    ]
+  },
+  "control": {
+    "writes": 14262,
+    "raw_pairs": 7130,
+    "normalized_pair_count": 320,
+    "normalized_stream_equal": true,
+    "separately_normalized_pair_count": 320,
+    "transfer_payload_sequence_equal": true,
+    "command_value_sequence_equal": true,
+    "normalized_stream_sha256": "32d514170d2f2333c331f891b54a18aba928bb8926c1a660337161254246a640",
+    "unpaired_count": 0,
+    "commands_with_frame_and_clock": [
+      [
+        14,
+        3613507990,
+        8512,
+        160
+      ],
+      [
+        149,
+        3661758862,
+        8512,
+        52
+      ]
+    ]
+  },
+  "fast": {
+    "writes": 13294,
+    "raw_pairs": 6646,
+    "normalized_pair_count": 320,
+    "normalized_stream_equal": true,
+    "separately_normalized_pair_count": 320,
+    "transfer_payload_sequence_equal": true,
+    "command_value_sequence_equal": true,
+    "normalized_stream_sha256": "32d514170d2f2333c331f891b54a18aba928bb8926c1a660337161254246a640",
+    "unpaired_count": 0,
+    "commands_with_frame_and_clock": [
+      [
+        12,
+        3612785472,
+        8512,
+        160
+      ],
+      [
+        149,
+        3661750528,
+        8512,
+        52
+      ]
+    ]
+  }
+}
