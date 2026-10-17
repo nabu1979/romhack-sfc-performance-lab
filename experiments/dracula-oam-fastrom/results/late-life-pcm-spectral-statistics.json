@@ -1,0 +1,166 @@
+{
+  "control": {
+    "3": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 91,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 1.0,
+      "active_stft_cosine_p05": 0.9999999999999998,
+      "rms_envelope_10ms_correlation": 1.0,
+      "rms_envelope_10ms_relative_rmse": 0.0,
+      "energy_ratio": 1.0
+    },
+    "4": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 91,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 1.0,
+      "active_stft_cosine_p05": 0.9999999999999998,
+      "rms_envelope_10ms_correlation": 1.0,
+      "rms_envelope_10ms_relative_rmse": 0.0,
+      "energy_ratio": 1.0
+    },
+    "5": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 19,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 0.999992640102009,
+      "active_stft_cosine_p05": 0.9999804440784292,
+      "rms_envelope_10ms_correlation": 0.9999884658981957,
+      "rms_envelope_10ms_relative_rmse": 0.004511995911250593,
+      "energy_ratio": 0.9997721415188923
+    },
+    "6": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 91,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 0.9999736503836602,
+      "active_stft_cosine_p05": 0.999837819076943,
+      "rms_envelope_10ms_correlation": 0.9999748444284937,
+      "rms_envelope_10ms_relative_rmse": 0.0021716992679774896,
+      "energy_ratio": 0.9997809341258795
+    },
+    "7": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 91,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 0.9999018653790164,
+      "active_stft_cosine_p05": 0.9996476303468567,
+      "rms_envelope_10ms_correlation": 0.9998960288922579,
+      "rms_envelope_10ms_relative_rmse": 0.005382856291149471,
+      "energy_ratio": 1.000891445147632
+    },
+    "8": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 91,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 0.9999338246535312,
+      "active_stft_cosine_p05": 0.9996051648276368,
+      "rms_envelope_10ms_correlation": 0.9999405750474931,
+      "rms_envelope_10ms_relative_rmse": 0.004009160937232075,
+      "energy_ratio": 0.9994710883127541
+    },
+    "9": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 90,
+      "total_stft_windows": 90,
+      "active_stft_cosine_mean": 0.9999542738440504,
+      "active_stft_cosine_p05": 0.9998053981165775,
+      "rms_envelope_10ms_correlation": 0.9999326536260494,
+      "rms_envelope_10ms_relative_rmse": 0.004006881258882742,
+      "energy_ratio": 0.9990496596331587
+    },
+    "post_restart_aligned": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 371,
+      "total_stft_windows": 371,
+      "active_stft_cosine_mean": 0.999940037593281,
+      "active_stft_cosine_p05": 0.9997373887739438,
+      "rms_envelope_10ms_correlation": 0.9999312225454473,
+      "rms_envelope_10ms_relative_rmse": 0.004109130833665421,
+      "energy_ratio": 0.9998631662399415
+    }
+  },
+  "fast": {
+    "3": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 91,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 0.9682829377235701,
+      "active_stft_cosine_p05": 0.8772507023590703,
+      "rms_envelope_10ms_correlation": 0.9479234928067,
+      "rms_envelope_10ms_relative_rmse": 0.08807826835694797,
+      "energy_ratio": 1.0153803616343555
+    },
+    "4": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 91,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 0.8956659835637117,
+      "active_stft_cosine_p05": 0.7843989462717249,
+      "rms_envelope_10ms_correlation": 0.9723301433181935,
+      "rms_envelope_10ms_relative_rmse": 0.09987682477965208,
+      "energy_ratio": 1.0165427984244466
+    },
+    "5": {
+      "reference_offset_samples": 0,
+      "active_stft_windows": 19,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 0.9999846845492224,
+      "active_stft_cosine_p05": 0.9999477745718338,
+      "rms_envelope_10ms_correlation": 0.8047342179071563,
+      "rms_envelope_10ms_relative_rmse": 0.6720593719425917,
+      "energy_ratio": 1.4528283400339137
+    },
+    "6": {
+      "reference_offset_samples": 2493,
+      "active_stft_windows": 91,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 0.9999903697163379,
+      "active_stft_cosine_p05": 0.9999972326159587,
+      "rms_envelope_10ms_correlation": 0.9999981814332071,
+      "rms_envelope_10ms_relative_rmse": 0.0006578537653798759,
+      "energy_ratio": 1.0006631538226283
+    },
+    "7": {
+      "reference_offset_samples": 2493,
+      "active_stft_windows": 91,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 0.9821579781370289,
+      "active_stft_cosine_p05": 0.8750825906863318,
+      "rms_envelope_10ms_correlation": 0.9758422658136291,
+      "rms_envelope_10ms_relative_rmse": 0.0821332653038402,
+      "energy_ratio": 1.0033004708452624
+    },
+    "8": {
+      "reference_offset_samples": 2493,
+      "active_stft_windows": 91,
+      "total_stft_windows": 91,
+      "active_stft_cosine_mean": 0.9991240175772486,
+      "active_stft_cosine_p05": 0.9951525628678094,
+      "rms_envelope_10ms_correlation": 0.9995847351962794,
+      "rms_envelope_10ms_relative_rmse": 0.010367197560425041,
+      "energy_ratio": 0.9969798406600489
+    },
+    "9": {
+      "reference_offset_samples": 2493,
+      "active_stft_windows": 85,
+      "total_stft_windows": 85,
+      "active_stft_cosine_mean": 0.9998539144842012,
+      "active_stft_cosine_p05": 0.9992858152283528,
+      "rms_envelope_10ms_correlation": 0.9998497704769446,
+      "rms_envelope_10ms_relative_rmse": 0.006215031287753345,
+      "energy_ratio": 0.9970428425550127
+    },
+    "post_restart_aligned": {
+      "reference_offset_samples": 2493,
+      "active_stft_windows": 366,
+      "total_stft_windows": 366,
+      "active_stft_cosine_mean": 0.9952125657335523,
+      "active_stft_cosine_p05": 0.9908087099275821,
+      "rms_envelope_10ms_correlation": 0.9919625143834437,
+      "rms_envelope_10ms_relative_rmse": 0.04390618194111808,
+      "energy_ratio": 0.9996977323337204
+    }
+  }
+}

@@ -1,0 +1,17 @@
+sample,frames,original_normal,fast_normal,original_busy,fast_busy,fast_video_diff_frames,control_video_diff_frames,equal_video_and_oam,fast_oam_clock_saving_percent_only_equal_work,raw_apu_equal_fast,high_rom_other_fast
+b3-slogra-combat,654,654,654,0,0,266,410,False,,False,0
+chandelier-entry,600,600,600,0,0,0,0,True,14.2865,True,0
+final-cmp-combat,240,240,240,0,0,81,0,False,,False,0
+final-stairs,240,192,192,11,11,0,0,True,14.4503,True,0
+late-cmp-8-blood,100,100,100,0,0,0,0,True,14.281,True,0
+late-cmp-8-chain,895,894,894,1,1,0,0,True,14.2137,True,0
+late-cmp-8-combat,200,200,200,0,0,0,0,True,14.2316,True,0
+late-cmp-a-chain,1270,1236,1236,12,12,0,0,True,14.226,True,0
+late-cmp-a-gears,85,85,85,0,0,0,0,True,14.1428,True,0
+late-cmp-a-scroll,260,226,226,12,12,0,0,True,14.2173,True,0
+late-life-cmp-death,600,530,530,27,27,0,0,True,14.1855,False,0
+late-life-cmp-gameover-continue,1800,1644,1644,54,54,0,0,True,14.238,False,0
+late-off-a-chain,1270,0,0,0,0,0,0,True,,True,4466759
+late8-idle,600,600,600,0,0,0,0,True,14.1933,True,0
+m46-moving-platforms,240,240,240,0,0,0,0,True,13.6535,True,0
+m46-statue-hall,600,600,600,0,0,474,474,False,,True,0

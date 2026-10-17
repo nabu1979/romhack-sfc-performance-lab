@@ -1,0 +1,54 @@
+{
+  "state": "m46-stage4-greenland",
+  "state_sha256": "967af9bca41b59e9ef15ec307d6d0d93925512c66dc3f8125afc4a394a1aac18",
+  "input": "tools/m46-stage4-greenride.inputs.txt",
+  "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "frames": 240,
+  "builds": {
+    "original": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 14478118,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 14478118,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 997551,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 12501346,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 1003821,
+      "high_rom_other": 0
+    }
+  }
+}

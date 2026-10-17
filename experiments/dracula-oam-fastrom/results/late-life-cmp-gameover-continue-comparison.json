@@ -1,0 +1,54 @@
+{
+  "state": "late-life-repeat",
+  "state_sha256": "8f4ac364978c449ce48282b14b110da7ec626875aec9fc7b76d76113ad5b9365",
+  "input": "tools/late-life-gameover-continue.inputs.txt",
+  "input_sha256": "a5ef03b4d384c5d0768d39a056839710c97cdb1d16f678ae4f705589261faadd",
+  "frames": 1800,
+  "builds": {
+    "original": {
+      "video_rows": 1800,
+      "reference_video_rows": 1800,
+      "oam_call_count_equal": true,
+      "normal": 1644,
+      "busy": 54,
+      "oam_calls": 1644,
+      "oam_clocks": 99844656,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 151378,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "video_rows": 1800,
+      "reference_video_rows": 1800,
+      "oam_call_count_equal": true,
+      "normal": 1644,
+      "busy": 54,
+      "oam_calls": 1644,
+      "oam_clocks": 99846198,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": false,
+      "apu_writes": 151382,
+      "high_rom_oam": 6762697,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "video_rows": 1800,
+      "reference_video_rows": 1800,
+      "oam_call_count_equal": true,
+      "normal": 1644,
+      "busy": 54,
+      "oam_calls": 1644,
+      "oam_clocks": 85630102,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": false,
+      "apu_writes": 151372,
+      "high_rom_oam": 6762697,
+      "high_rom_other": 0
+    }
+  }
+}

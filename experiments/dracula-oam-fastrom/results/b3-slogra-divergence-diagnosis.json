@@ -1,0 +1,196 @@
+{
+  "scope": "Ordinary-controller B-3 approach, Slogra appearance and combat. No ROM or state manipulation.",
+  "source_state": "private/b3-advance.state",
+  "source_state_sha256": "370676ffa34d9763b534f8a97af8fe63a79b860424ddcf4162685d4395756f4d",
+  "input": "tools/b3-nearspam.inputs.txt",
+  "frames": 654,
+  "comparison": "results/b3-slogra-combat-comparison.json",
+  "original_replay": {
+    "prefix": "private/b3-slogra-replay",
+    "equal_byte_for_byte": [
+      "lowram",
+      "av.csv",
+      "oam.tsv",
+      "ppu.tsv",
+      "wram",
+      "state",
+      "ppm"
+    ]
+  },
+  "memsel_zero_control": {
+    "baseline": "private/b3-nearspam",
+    "explicit_zero": "private/b3-slogra-combat-original",
+    "lowram_equal_all_654_frames": true
+  },
+  "first_differences": {
+    "control": {
+      "stack": {
+        "frame": 1,
+        "offsets": [
+          "1DFC"
+        ]
+      },
+      "nonstack": {
+        "frame": 4,
+        "offsets": [
+          "EA",
+          "EB"
+        ]
+      },
+      "entities": {
+        "frame": 15,
+        "offsets": [
+          "0789",
+          "078A",
+          "0799",
+          "079A",
+          "079B"
+        ]
+      },
+      "oam": {
+        "ordinal": 15,
+        "frame": 15,
+        "offsets": [
+          "0F44"
+        ]
+      },
+      "video_frame": 16,
+      "player_boss_object_0592_frame": 195,
+      "hp": {
+        "frame": 240,
+        "original": 10,
+        "control": 13
+      },
+      "player_xy": {
+        "frame": 242,
+        "original": [
+          329,
+          163
+        ],
+        "control": [
+          327,
+          165
+        ]
+      },
+      "enemy_hp_equal_all_frames": true
+    },
+    "fast": {
+      "nonstack": {
+        "frame": 0,
+        "offsets": [
+          "E6",
+          "E7",
+          "E8",
+          "E9",
+          "EA",
+          "EB"
+        ]
+      },
+      "entities": {
+        "frame": 3,
+        "offsets": [
+          "0709",
+          "070A",
+          "0719",
+          "071A",
+          "071B"
+        ]
+      },
+      "oam": {
+        "ordinal": 3,
+        "frame": 3,
+        "offsets": [
+          "0F3C"
+        ]
+      },
+      "video_frame": 4,
+      "object_0592_frame": 349,
+      "player_xy_and_both_hp_equal_all_frames": true
+    }
+  },
+  "apu": {
+    "timing_changes": true,
+    "command_changes": true,
+    "control_first_indexed_command_difference": {
+      "ordinal": 9,
+      "original_frame": 219,
+      "original_command": 109,
+      "control_frame": 223,
+      "control_command": 8
+    },
+    "fast_first_indexed_command_difference": {
+      "ordinal": 13,
+      "original_frame": 255,
+      "original_command": 110,
+      "fast_frame": 271,
+      "fast_command": 8
+    }
+  },
+  "prng_evidence": {
+    "trace": "private/b3-slogra-trace.unique.txt",
+    "idle_loop": [
+      "00817F JSL 028405",
+      "008183 JSL 008189",
+      "008187 BRA 817F"
+    ],
+    "prng": "008189-0081B7 shifts E8/EA and conditionally XORs 2125/1010; E6 is scratch",
+    "consumer": "03B731 reads E8, AND001F, SBC000F, ADC01B0, stores 000A,Y with Y0700; 03B747/03B750 consume E8 for orientation/velocity",
+    "interpretation": "Free-running idle loop advances PRNG according to CPU time remaining. OAM timing changes alter future random state and resulting particles/behavior. This is a gameplay timing divergence, not a nondeterministic replay or MEMSEL=0 write artifact."
+  },
+  "profile_30_frames": {
+    "original": {
+      "0x817f": {
+        "count": 2943,
+        "clocks": 188214
+      },
+      "0x8183": {
+        "count": 2942,
+        "clocks": 188828
+      },
+      "0x8187": {
+        "count": 2943,
+        "clocks": 66482
+      },
+      "0x8189": {
+        "count": 2972,
+        "clocks": 67582
+      }
+    },
+    "control": {
+      "0x817f": {
+        "count": 2949,
+        "clocks": 188986
+      },
+      "0x8183": {
+        "count": 2948,
+        "clocks": 189184
+      },
+      "0x8187": {
+        "count": 2949,
+        "clocks": 67308
+      },
+      "0x8189": {
+        "count": 2978,
+        "clocks": 67578
+      }
+    },
+    "fast": {
+      "0x817f": {
+        "count": 3322,
+        "clocks": 214236
+      },
+      "0x8183": {
+        "count": 3322,
+        "clocks": 213668
+      },
+      "0x8187": {
+        "count": 3322,
+        "clocks": 75444
+      },
+      "0x8189": {
+        "count": 3352,
+        "clocks": 76334
+      }
+    }
+  }
+}

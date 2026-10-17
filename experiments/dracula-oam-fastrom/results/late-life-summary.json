@@ -1,0 +1,25 @@
+{
+  "scope": "Normal death/respawn and gameover/continue, plus observer-off replay of the A gear/vertical-scroll route. No RAM writes, cheats, warp, or ROM edits.",
+  "life_provenance": [
+    "simon-entry-8-1 -> late-life-repeat (1200f right, P=01)",
+    "late-life-repeat -> late-life-repeat2 (1200f right, GAME OVER/CONTINUE screen)",
+    "late-life-repeat2 -> late-life-continue (600f, Start first10f, P=04 alive)"
+  ],
+  "death_comparison": "late-life-cmp-death-comparison.json",
+  "gameover_comparison": "late-life-cmp-gameover-continue-comparison.json",
+  "observer_off": "late-off-observer-comparison.json",
+  "audio_analysis": [
+    "late-life-death-audio-analysis.json",
+    "late-life-gameover-audio-analysis.json",
+    "late-life-pcm-statistics.json",
+    "late-life-pcm-wide-statistics.json",
+    "late-life-pcm-spectral-statistics.json",
+    "late-life-audio-reproduction.json"
+  ],
+  "pcm_conclusion": "Control is near-identical. Fast raw PCM differs from ~3.48s onward; resumed music is ~2493 samples (51.94ms) earlier. After this alignment, post-restart active STFT cosine 0.99521, 10ms RMS envelope correlation 0.99196, energy ratio 0.99970. Stable 2492-2493 sample lag across later 1s windows supports start-phase shift rather than sustained tempo drift in this brief sample. Death sound at 3-5s retains moderate spectral differences. No claim of bit-exact or perceptually identical sound; no manual listening performed.",
+  "local_audio_files": [
+    "private/late-life-audio-original.wav",
+    "private/late-life-audio-control.wav",
+    "private/late-life-audio-fast.wav"
+  ]
+}

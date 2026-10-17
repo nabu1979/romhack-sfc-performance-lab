@@ -1,0 +1,18 @@
+{
+  "range": [
+    "008D9F",
+    "008F62"
+  ],
+  "instruction_count": 227,
+  "decoded_end": "0x8f63",
+  "control_sites": 41,
+  "all_targets_at_internal_instruction_boundaries": true,
+  "region_bytes_unchanged": true,
+  "region_sha256": "18ec18e9d02ade3018ac90ce401a9b19efa82bebc370f8b8e75be2d55b325bae",
+  "pbr_sensitive_or_indirect_control_ops": [],
+  "limitations": [
+    "linear M/X propagation, reviewed against traces; not formal verification",
+    "does not prove every game path, DMA/APU timing or physical cartridge speed",
+    "global MEMSEL safety also checked with dynamic high-ROM read counters"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "original": {
+    "frames": 1270,
+    "reference_busy": 12,
+    "memsel_values": [
+      "0"
+    ],
+    "framehash_differences": 0,
+    "audiohash_differences": 0,
+    "audio_sample_count_differences": 0,
+    "state_equal": true,
+    "lowram_equal": true
+  },
+  "control": {
+    "frames": 1270,
+    "reference_busy": 12,
+    "memsel_values": [
+      "0"
+    ],
+    "framehash_differences": 0,
+    "audiohash_differences": 0,
+    "audio_sample_count_differences": 0,
+    "state_equal": true,
+    "lowram_equal": true
+  },
+  "fast": {
+    "frames": 1270,
+    "reference_busy": 12,
+    "memsel_values": [
+      "1"
+    ],
+    "framehash_differences": 0,
+    "audiohash_differences": 0,
+    "audio_sample_count_differences": 0,
+    "state_equal": true,
+    "lowram_equal": true
+  }
+}

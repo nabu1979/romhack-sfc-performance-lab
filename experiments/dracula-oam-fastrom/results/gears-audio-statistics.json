@@ -1,0 +1,38 @@
+{
+  "original": {
+    "stereo_samples": 479260,
+    "seconds_at_48000": 9.984583333333333,
+    "peak": 0.3897555466117897,
+    "rms": 0.0818541370299572,
+    "finite": true,
+    "nonzero_samples": 958518,
+    "rmse_unaligned": 0.0,
+    "correlation_unaligned": 1.0
+  },
+  "control": {
+    "stereo_samples": 479260,
+    "seconds_at_48000": 9.984583333333333,
+    "peak": 0.3897555466117897,
+    "rms": 0.0818541370299572,
+    "finite": true,
+    "nonzero_samples": 958518,
+    "rmse_unaligned": 0.0,
+    "correlation_unaligned": 1.0
+  },
+  "fast": {
+    "stereo_samples": 479260,
+    "seconds_at_48000": 9.984583333333333,
+    "peak": 0.3897555466117897,
+    "rms": 0.0818541370299572,
+    "finite": true,
+    "nonzero_samples": 958518,
+    "rmse_unaligned": 0.0,
+    "correlation_unaligned": 1.0
+  },
+  "raw_float64_sha256": {
+    "original": "1267537d7b137e5070f3176b248304b35bfecd1971d2a3eaa3843de4674e1acc",
+    "control": "1267537d7b137e5070f3176b248304b35bfecd1971d2a3eaa3843de4674e1acc",
+    "fast": "1267537d7b137e5070f3176b248304b35bfecd1971d2a3eaa3843de4674e1acc"
+  },
+  "sample_rate_source": "pinned bsnes/emulator/audio/audio.hpp _frequency=48000.0"
+}

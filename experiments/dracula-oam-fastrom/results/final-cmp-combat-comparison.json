@@ -1,0 +1,54 @@
+{
+  "state": "final-geared-ready",
+  "state_sha256": "8504134049bcc50a75cb5766fc12524f0fd53f00c791cb9beed36f10c3f8a16f",
+  "input": "tools/final-geared-fight1.inputs.txt",
+  "input_sha256": "25edb380efe59170c1ccb9624906b5ac53c4928e326b6a6322c69a5f941feabb",
+  "frames": 240,
+  "builds": {
+    "original": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 20919830,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 17,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 20919830,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 17,
+      "high_rom_oam": 1447980,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 17873192,
+      "video_diff_frames": 81,
+      "oam_output_diffs": 82,
+      "apu_commands_equal": false,
+      "apu_writes": 17,
+      "high_rom_oam": 1442939,
+      "high_rom_other": 0
+    }
+  }
+}

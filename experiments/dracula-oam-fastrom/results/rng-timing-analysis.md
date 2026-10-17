@@ -1,0 +1,9 @@
+# Timing-dependent random sequence, 2026-10-17
+
+The original main idle loop at $00:817F calls $02:8405, calls the PRNG at $00:8189, then branches back. $02:8405 sets D=$1F00; when $1F2C is zero it returns at $02:84B9. Both original and FastROM state dumps have $1F16=$1F2C=0 at the first sampled frame. The PRNG at $00:8189–81B7 shifts/XORs E8/EA; E6 is a working value, and E8=0 is initialized using frame counter $3A. Thus random state advances during spare CPU time, not solely once per game update.
+
+In final-cmp-combat (240 frames), original/control video/OAM/APU commands match. Fast first differs in E6–EB at frame 0 with the same frame counter; later 81 video frames and 82 OAM call outputs differ. This alone does not individually prove every later difference benign.
+
+B3 Slogra: independently repeated original 654-frame run is byte-identical in lowRAM, video/audio CSV, OAM, APU, WRAM, state and final image. The same original run without an explicit MEMSEL write has identical lowRAM. The control first changes PRNG bytes EA/EB at frame 4; FastROM differs in E6–EB from frame 0. At frame 3 the code $03:B731 reads E8, masks $001F, subtracts $000F, adds $01B0 and stores to an object position. This causally traces an early FastROM object/OAM/next-frame video difference to random state, rather than a corrupted OAM calculation. Command streams can subsequently differ because game events differ.
+
+Implication: faster execution can change the phase of the original timing-dependent random generator and hence enemy patterns or generated objects for the same input recording. The patch does not change the PRNG or boss logic; it cannot promise identical deterministic outcomes. Random-state freezing or artificially limiting its calls would be a separate gameplay-logic modification and is not added. Continue checks for actual malformed graphics, hangs and blocked transitions separately from random pattern divergence.

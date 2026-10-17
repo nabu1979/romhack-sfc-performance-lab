@@ -1,0 +1,186 @@
+{
+  "control": {
+    "all": {
+      "lag": 0,
+      "correlation": 0.998763383984853,
+      "overlap_samples": 479211,
+      "rms_error": 0.006071255840033774
+    },
+    "windows": [
+      {
+        "seconds": 0.0,
+        "lag": 0,
+        "correlation": 1.000000000000001,
+        "overlap_samples": 48000,
+        "rms_error": 0.0
+      },
+      {
+        "seconds": 1.0,
+        "lag": 0,
+        "correlation": 0.9999999999999908,
+        "overlap_samples": 48000,
+        "rms_error": 0.0
+      },
+      {
+        "seconds": 2.0,
+        "lag": 0,
+        "correlation": 1.0000000000000062,
+        "overlap_samples": 48000,
+        "rms_error": 0.0
+      },
+      {
+        "seconds": 3.0,
+        "lag": 0,
+        "correlation": 0.9999999999999889,
+        "overlap_samples": 48000,
+        "rms_error": 0.0
+      },
+      {
+        "seconds": 4.0,
+        "lag": 0,
+        "correlation": 0.9999999999999999,
+        "overlap_samples": 48000,
+        "rms_error": 0.0
+      },
+      {
+        "seconds": 5.0,
+        "lag": -2,
+        "correlation": 0.9989063702945519,
+        "overlap_samples": 47998,
+        "rms_error": 0.0034919800946363547
+      },
+      {
+        "seconds": 6.0,
+        "lag": 0,
+        "correlation": 0.9996474924323147,
+        "overlap_samples": 48000,
+        "rms_error": 0.004120377497798772
+      },
+      {
+        "seconds": 7.0,
+        "lag": 2,
+        "correlation": 0.9976439881749236,
+        "overlap_samples": 47998,
+        "rms_error": 0.011330801708089857
+      },
+      {
+        "seconds": 8.0,
+        "lag": 0,
+        "correlation": 0.9990964374487948,
+        "overlap_samples": 48000,
+        "rms_error": 0.006517097736366517
+      },
+      {
+        "seconds": 9.0,
+        "lag": 0,
+        "correlation": 0.9995698080574666,
+        "overlap_samples": 47211,
+        "rms_error": 0.004250682408204982
+      }
+    ],
+    "same_time_stft_magnitude_cosine_by_second": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.24467873856738448,
+      0.9999654436921843,
+      0.9999037838919402,
+      0.9999351324200637,
+      0.9999536776673996
+    ]
+  },
+  "fast": {
+    "all": {
+      "lag": -2492,
+      "correlation": 0.6065696809125938,
+      "overlap_samples": 476719,
+      "rms_error": 0.10848886513392134
+    },
+    "windows": [
+      {
+        "seconds": 0.0,
+        "lag": 0,
+        "correlation": 1.000000000000001,
+        "overlap_samples": 48000,
+        "rms_error": 0.0
+      },
+      {
+        "seconds": 1.0,
+        "lag": 0,
+        "correlation": 0.9999999999999908,
+        "overlap_samples": 48000,
+        "rms_error": 0.0
+      },
+      {
+        "seconds": 2.0,
+        "lag": 0,
+        "correlation": 1.0000000000000062,
+        "overlap_samples": 48000,
+        "rms_error": 0.0
+      },
+      {
+        "seconds": 3.0,
+        "lag": -1,
+        "correlation": 0.6075296119975869,
+        "overlap_samples": 47999,
+        "rms_error": 0.053254933032012515
+      },
+      {
+        "seconds": 4.0,
+        "lag": 161,
+        "correlation": 0.15592627124604322,
+        "overlap_samples": 47839,
+        "rms_error": 0.06678059271785969
+      },
+      {
+        "seconds": 5.0,
+        "lag": -3,
+        "correlation": 0.8273340820830126,
+        "overlap_samples": 47997,
+        "rms_error": 0.05052710011428125
+      },
+      {
+        "seconds": 6.0,
+        "lag": -2493,
+        "correlation": 0.9999806907813343,
+        "overlap_samples": 45507,
+        "rms_error": 0.0009390375338793986
+      },
+      {
+        "seconds": 7.0,
+        "lag": -2493,
+        "correlation": 0.9570769392431164,
+        "overlap_samples": 45507,
+        "rms_error": 0.04788386719440975
+      },
+      {
+        "seconds": 8.0,
+        "lag": -2492,
+        "correlation": 0.9966364968103816,
+        "overlap_samples": 45508,
+        "rms_error": 0.012686772617985573
+      },
+      {
+        "seconds": 9.0,
+        "lag": -2493,
+        "correlation": 0.9993709788650492,
+        "overlap_samples": 44718,
+        "rms_error": 0.005108075018839633
+      }
+    ],
+    "same_time_stft_magnitude_cosine_by_second": [
+      1.0,
+      1.0,
+      1.0,
+      0.9675909791012514,
+      0.8981844150636051,
+      0.22911476764707353,
+      0.867289958634749,
+      0.8957438393514755,
+      0.8570475123716214,
+      0.8565902076556641
+    ]
+  }
+}

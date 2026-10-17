@@ -1,0 +1,103 @@
+{
+  "scope": "Normal controller routes from original-ROM SIMON Continue password entry states. Shared low-bank state comparisons, not cold boot or full-game proofs.",
+  "covered": [
+    "8-1 hanging spike hazards, pit jumps, blood-floor moving platform approach and landing, enemy combat/damage",
+    "A-1 horizontal gears, large gear traversal, stair and vertical screen transition"
+  ],
+  "not_reached": [
+    "8 later disappearing platforms",
+    "Frankenstein",
+    "Mummy",
+    "9 Golden Bat"
+  ],
+  "natural_states": [
+    "late-8-gap2",
+    "late-8-blood",
+    "late-8-blood2",
+    "late-a-jump",
+    "late-a-gap2b",
+    "late-a-biggear",
+    "late-a-ledge",
+    "late-a-stair"
+  ],
+  "chain_file": "results/late-route-chains.json",
+  "input_replays": {
+    "A": "tools/late-a-replay.inputs.txt",
+    "8": "tools/late-8-replay.inputs.txt"
+  },
+  "restrictions": "No RAM/HP writes, cheats, warp, ROM edits, external ROM/image upload. Only late-prefixed new files were created. Failed exploratory routes are normal deaths/knockback and are not patch failures.",
+  "chain_replay_matches_segmented_routes": {
+    "a": {
+      "final_video_equal": true,
+      "final_lowram_all_8192_bytes_equal": true
+    },
+    "8": {
+      "final_video_equal": true,
+      "final_lowram_all_8192_bytes_equal": true
+    }
+  },
+  "completed_comparisons": [
+    "late-cmp-8-blood-comparison.json",
+    "late-cmp-8-chain-comparison.json",
+    "late-cmp-8-combat-comparison.json",
+    "late-cmp-a-chain-comparison.json",
+    "late-cmp-a-gears-comparison.json",
+    "late-cmp-a-scroll-comparison.json"
+  ],
+  "metrics": {
+    "late-cmp-a-scroll-comparison": {
+      "frames": 260,
+      "fast_oam_clock_reduction_percent": 14.2173,
+      "fast_video_diffs": 0,
+      "fast_oam_diffs": 0,
+      "fast_apu_equal": true,
+      "normal": 226,
+      "busy": 12
+    },
+    "late-cmp-a-gears-comparison": {
+      "frames": 85,
+      "fast_oam_clock_reduction_percent": 14.1428,
+      "fast_video_diffs": 0,
+      "fast_oam_diffs": 0,
+      "fast_apu_equal": true,
+      "normal": 85,
+      "busy": 0
+    },
+    "late-cmp-8-chain-comparison": {
+      "frames": 895,
+      "fast_oam_clock_reduction_percent": 14.2145,
+      "fast_video_diffs": 0,
+      "fast_oam_diffs": 0,
+      "fast_apu_equal": true,
+      "normal": 894,
+      "busy": 1
+    },
+    "late-cmp-8-blood-comparison": {
+      "frames": 100,
+      "fast_oam_clock_reduction_percent": 14.2762,
+      "fast_video_diffs": 0,
+      "fast_oam_diffs": 0,
+      "fast_apu_equal": true,
+      "normal": 100,
+      "busy": 0
+    },
+    "late-cmp-a-chain-comparison": {
+      "frames": 1270,
+      "fast_oam_clock_reduction_percent": 14.226,
+      "fast_video_diffs": 0,
+      "fast_oam_diffs": 0,
+      "fast_apu_equal": true,
+      "normal": 1236,
+      "busy": 12
+    },
+    "late-cmp-8-combat-comparison": {
+      "frames": 200,
+      "fast_oam_clock_reduction_percent": 14.2308,
+      "fast_video_diffs": 0,
+      "fast_oam_diffs": 0,
+      "fast_apu_equal": true,
+      "normal": 200,
+      "busy": 0
+    }
+  }
+}

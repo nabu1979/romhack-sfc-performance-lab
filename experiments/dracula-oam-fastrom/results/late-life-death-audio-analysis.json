@@ -1,0 +1,66 @@
+{
+  "original": {
+    "writes": 68094,
+    "transfer_pairs": 34042,
+    "compressed_pairs": 2612,
+    "compressed_pairs_equal": true,
+    "unpaired": [],
+    "command_2140_values": [
+      149,
+      166,
+      41,
+      41,
+      252,
+      254,
+      24,
+      160,
+      149,
+      41
+    ],
+    "command_2140_equal": true,
+    "first_audiohash_diff_frame": null
+  },
+  "control": {
+    "writes": 68144,
+    "transfer_pairs": 34067,
+    "compressed_pairs": 2612,
+    "compressed_pairs_equal": true,
+    "unpaired": [],
+    "command_2140_values": [
+      149,
+      166,
+      41,
+      41,
+      252,
+      254,
+      24,
+      160,
+      149,
+      41
+    ],
+    "command_2140_equal": true,
+    "first_audiohash_diff_frame": 304
+  },
+  "fast": {
+    "writes": 68206,
+    "transfer_pairs": 34098,
+    "compressed_pairs": 2612,
+    "compressed_pairs_equal": true,
+    "unpaired": [],
+    "command_2140_values": [
+      149,
+      166,
+      41,
+      41,
+      252,
+      254,
+      24,
+      160,
+      149,
+      41
+    ],
+    "command_2140_equal": true,
+    "first_audiohash_diff_frame": 209
+  },
+  "interpretation": "All $2140 command values and consecutive-repeat-compressed $2142/$2143 paired transfer values match. Raw repeats/timing and sampled PCM hashes differ. Supports transfer-handshake timing/repetition explanation, not proof of audibly identical output."
+}

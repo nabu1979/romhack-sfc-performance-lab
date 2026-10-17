@@ -1,0 +1,54 @@
+{
+  "state": "simon-entry-A-1",
+  "state_sha256": "8f177e57cf839d34401aa385f3a06086bc50a048d21931b9c3b7b00cdd7b58e5",
+  "input": "tools/late-a-replay.inputs.txt",
+  "input_sha256": "5b94425c9e9523c0d40dd5367c49ce733e1df8b47f53f7d1837969ab2d3a820e",
+  "frames": 1270,
+  "builds": {
+    "original": {
+      "video_rows": 1270,
+      "reference_video_rows": 1270,
+      "oam_call_count_equal": true,
+      "normal": 1236,
+      "busy": 12,
+      "oam_calls": 1236,
+      "oam_clocks": 64685978,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "video_rows": 1270,
+      "reference_video_rows": 1270,
+      "oam_call_count_equal": true,
+      "normal": 1236,
+      "busy": 12,
+      "oam_calls": 1236,
+      "oam_clocks": 64685978,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 4466759,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "video_rows": 1270,
+      "reference_video_rows": 1270,
+      "oam_call_count_equal": true,
+      "normal": 1236,
+      "busy": 12,
+      "oam_calls": 1236,
+      "oam_clocks": 55483732,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 0,
+      "high_rom_oam": 4466759,
+      "high_rom_other": 0
+    }
+  }
+}
