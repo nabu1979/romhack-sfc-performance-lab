@@ -1,6 +1,6 @@
 {
-  "target": "lantern boss defeated; Otafuku Mask entry via ordinary controller navigation",
-  "checkpoint": "stage9-otafukuhealthyentry",
+  "target": "lantern and Otafuku bosses defeated; final boss entry via ordinary controller navigation",
+  "checkpoint": "stage9-finalbossarrival",
   "ancestry_oldest_first": [
     {
       "name": "boot",
@@ -1057,6 +1057,62 @@
       "input": "attackstill.txt",
       "state": "stage9-lanternhealthyredhop.state",
       "manifest": "stage9-otafukuhealthyentry.inputs.json"
+    },
+    {
+      "name": "stage9-otafukuattack1",
+      "rom": "fast.sfc",
+      "frames": 600,
+      "input": "longhopshoot.txt",
+      "state": "stage9-otafukuhealthyentry.state",
+      "manifest": "stage9-otafukuattack1.inputs.json"
+    },
+    {
+      "name": "stage9-otafukuattack2",
+      "rom": "fast.sfc",
+      "frames": 600,
+      "input": "longhopshoot.txt",
+      "state": "stage9-otafukuattack1.state",
+      "manifest": "stage9-otafukuattack2.inputs.json"
+    },
+    {
+      "name": "stage9-otafukuthirdedge",
+      "rom": "fast.sfc",
+      "frames": 26,
+      "input": "leftplain.txt",
+      "state": "stage9-otafukuattack2.state",
+      "manifest": "stage9-otafukuthirdedge.inputs.json"
+    },
+    {
+      "name": "stage9-otafukuthirdface",
+      "rom": "fast.sfc",
+      "frames": 2,
+      "input": "rightplain.txt",
+      "state": "stage9-otafukuthirdedge.state",
+      "manifest": "stage9-otafukuthirdface.inputs.json"
+    },
+    {
+      "name": "stage9-otafukuthirdsafe",
+      "rom": "fast.sfc",
+      "frames": 600,
+      "input": "longhopshoot.txt",
+      "state": "stage9-otafukuthirdface.state",
+      "manifest": "stage9-otafukuthirdsafe.inputs.json"
+    },
+    {
+      "name": "stage9-otafukufourthsafe",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "longhopshoot.txt",
+      "state": "stage9-otafukuthirdsafe.state",
+      "manifest": "stage9-otafukufourthsafe.inputs.json"
+    },
+    {
+      "name": "stage9-finalbossarrival",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "none.txt",
+      "state": "stage9-otafukufourthsafe.state",
+      "manifest": "stage9-finalbossarrival.inputs.json"
     }
   ],
   "earlier_manifest_missing": null

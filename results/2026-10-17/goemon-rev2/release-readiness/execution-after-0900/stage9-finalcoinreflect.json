@@ -1,0 +1,48 @@
+{
+  "name": "stage9-finalcoinreflect",
+  "input_manifest": {
+    "argv": [
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+      "1800",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-finalcoinreflect",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/coinsafeeast.txt",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-finalfaceattack.state"
+    ],
+    "environment": {},
+    "sha256": {
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/coinsafeeast.txt": "d347b76186319954b99d691358f6cd0931fc690c465dd4bf7347565700c8f795",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-finalfaceattack.state": "81cfe22745cf8935ea7bf66408cd98a9fbb217afa5ae0f6f9a068485c49208aa"
+    }
+  },
+  "execution": {
+    "argv": [
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+      "1800",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-finalcoinreflect",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/coinsafeeast.txt",
+      "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-finalfaceattack.state"
+    ],
+    "executable_sha256": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+    "wall_seconds": 28.624257487997966,
+    "returncode": 0,
+    "timed_out": false,
+    "max_rss_kib": 149316,
+    "limits": {
+      "affinity_cores": 1,
+      "nice": 10,
+      "wall_seconds": 90,
+      "address_space_bytes": 2147483648,
+      "runtime_network": "not used"
+    }
+  }
+}

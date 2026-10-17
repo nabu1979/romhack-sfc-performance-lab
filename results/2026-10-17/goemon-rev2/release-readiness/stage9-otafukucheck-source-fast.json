@@ -1,0 +1,115 @@
+{
+  "a": "stage9-otafukucheck-source",
+  "b": "stage9-otafukucheck-fast",
+  "frames": 1200,
+  "differences": {
+    "video": {
+      "frames": 896,
+      "first": 304
+    },
+    "audio_samples": {
+      "frames": 758,
+      "first": 4
+    },
+    "audio_hash": {
+      "frames": 1196,
+      "first": 4
+    },
+    "dma_events": {
+      "frames": 896,
+      "first": 304
+    },
+    "dma_hash": {
+      "frames": 896,
+      "first": 304
+    },
+    "frame_counter": {
+      "frames": 896,
+      "first": 304
+    },
+    "mode": {
+      "frames": 0,
+      "first": null
+    },
+    "state": {
+      "frames": 11,
+      "first": 1189
+    },
+    "normal_nmi": {
+      "frames": 896,
+      "first": 304
+    },
+    "busy_nmi": {
+      "frames": 896,
+      "first": 304
+    },
+    "aux_dispatch": {
+      "frames": 896,
+      "first": 304
+    },
+    "pause": {
+      "frames": 0,
+      "first": null
+    },
+    "pause_phase": {
+      "frames": 0,
+      "first": null
+    },
+    "state_dispatch": {
+      "frames": 896,
+      "first": 304
+    },
+    "play_dispatch": {
+      "frames": 896,
+      "first": 304
+    },
+    "scene_kind": {
+      "frames": 0,
+      "first": null
+    }
+  },
+  "last_a": {
+    "frame": "1199",
+    "video": "3421053737366989099",
+    "audio_samples": "1917128",
+    "audio_hash": "12809880759403093717",
+    "dma_events": "2484840",
+    "dma_hash": "16467791299670131279",
+    "nmi": "1200",
+    "pc": "40252",
+    "fastrom": "0",
+    "frame_counter": "40399",
+    "mode": "6",
+    "state": "24",
+    "normal_nmi": "1151",
+    "busy_nmi": "49",
+    "aux_dispatch": "1151",
+    "pause": "0",
+    "pause_phase": "0",
+    "state_dispatch": "1151",
+    "play_dispatch": "1141",
+    "scene_kind": "1"
+  },
+  "last_b": {
+    "frame": "1199",
+    "video": "12399859811055594379",
+    "audio_samples": "1917044",
+    "audio_hash": "6774259864031678964",
+    "dma_events": "2635348",
+    "dma_hash": "3887333926667708431",
+    "nmi": "1200",
+    "pc": "40236",
+    "fastrom": "1",
+    "frame_counter": "40407",
+    "mode": "6",
+    "state": "10",
+    "normal_nmi": "1159",
+    "busy_nmi": "41",
+    "aux_dispatch": "1159",
+    "pause": "0",
+    "pause_phase": "0",
+    "state_dispatch": "1159",
+    "play_dispatch": "1159",
+    "scene_kind": "1"
+  }
+}

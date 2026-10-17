@@ -1,0 +1,15 @@
+{
+  "a": "stage9-finalarrowcheck-source",
+  "b": "stage9-finalarrowcheck-fast",
+  "raw_writes": [
+    53,
+    52
+  ],
+  "raw_equal": false,
+  "normalized_operations": [
+    42,
+    45
+  ],
+  "normalized_equal": false,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}

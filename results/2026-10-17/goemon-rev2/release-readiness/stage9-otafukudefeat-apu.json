@@ -1,0 +1,15 @@
+{
+  "a": "stage9-otafukudefeat-source",
+  "b": "stage9-otafukudefeat-fast",
+  "raw_writes": [
+    74,
+    75
+  ],
+  "raw_equal": false,
+  "normalized_operations": [
+    55,
+    56
+  ],
+  "normalized_equal": false,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}

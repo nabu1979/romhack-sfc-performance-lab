@@ -1,0 +1,331 @@
+{
+  "frames": 1200,
+  "source_control_byte_equal": {
+    "lowram": false,
+    "ppu.tsv": true,
+    "nmi.tsv": true,
+    "branches.tsv": true,
+    "state": true
+  },
+  "regions": {
+    "0x0:0x1e00": {
+      "excluded_addresses": [
+        "0x94",
+        "0x95"
+      ],
+      "first": 135,
+      "different_frames_before304": [
+        135,
+        137,
+        139,
+        141,
+        143,
+        145,
+        148,
+        150,
+        303
+      ],
+      "first_difference_addresses": [
+        "0x0",
+        "0x2",
+        "0x8",
+        "0x12",
+        "0x16",
+        "0x19",
+        "0xfc",
+        "0xfd"
+      ]
+    },
+    "0x100:0x320": {
+      "excluded_addresses": [],
+      "first": 303,
+      "different_frames_before304": [
+        303
+      ],
+      "first_difference_addresses": [
+        "0x1f1",
+        "0x1f5"
+      ]
+    },
+    "0x320:0x1c00": {
+      "excluded_addresses": [],
+      "first": 304,
+      "different_frames_before304": [],
+      "first_difference_addresses": [
+        "0x57c",
+        "0x59c",
+        "0x5a4",
+        "0x5a8",
+        "0x5a9",
+        "0x628",
+        "0x62c",
+        "0x630",
+        "0x632",
+        "0x633",
+        "0x636",
+        "0x638",
+        "0x659",
+        "0x666",
+        "0x668",
+        "0x669",
+        "0x66a",
+        "0x688",
+        "0x6a6",
+        "0x6e8",
+        "0x706",
+        "0xa1c",
+        "0xabc",
+        "0x125c",
+        "0x12bc",
+        "0x131c",
+        "0x13dc",
+        "0x143c",
+        "0x14fc",
+        "0x188d",
+        "0x188e",
+        "0x1a40",
+        "0x1a46",
+        "0x1a47",
+        "0x1a48",
+        "0x1a49",
+        "0x1a4a",
+        "0x1a4b",
+        "0x1a4c",
+        "0x1a4d",
+        "0x1a4e",
+        "0x1a4f",
+        "0x1a50",
+        "0x1a51",
+        "0x1a52",
+        "0x1a53",
+        "0x1a54",
+        "0x1a55",
+        "0x1a56",
+        "0x1a57",
+        "0x1a58",
+        "0x1a59",
+        "0x1a5a",
+        "0x1a5b",
+        "0x1a5c",
+        "0x1a5d",
+        "0x1a5e",
+        "0x1a5f",
+        "0x1a60",
+        "0x1a61",
+        "0x1a62",
+        "0x1a63",
+        "0x1a64",
+        "0x1a65"
+      ]
+    },
+    "0x560:0x1520": {
+      "excluded_addresses": [],
+      "first": 304,
+      "different_frames_before304": [],
+      "first_difference_addresses": [
+        "0x57c",
+        "0x59c",
+        "0x5a4",
+        "0x5a8",
+        "0x5a9",
+        "0x628",
+        "0x62c",
+        "0x630",
+        "0x632",
+        "0x633",
+        "0x636",
+        "0x638",
+        "0x659",
+        "0x666",
+        "0x668",
+        "0x669",
+        "0x66a",
+        "0x688",
+        "0x6a6",
+        "0x6e8",
+        "0x706",
+        "0xa1c",
+        "0xabc",
+        "0x125c",
+        "0x12bc",
+        "0x131c",
+        "0x13dc",
+        "0x143c",
+        "0x14fc"
+      ]
+    },
+    "0x1c00:0x1e00": {
+      "excluded_addresses": [],
+      "first": 137,
+      "different_frames_before304": [
+        137,
+        139,
+        141,
+        143,
+        145,
+        148,
+        150
+      ],
+      "first_difference_addresses": [
+        "0x1c06",
+        "0x1c07",
+        "0x1c0a",
+        "0x1c0e",
+        "0x1c0f",
+        "0x1c14"
+      ]
+    }
+  },
+  "first_av_differences": {
+    "video": 304,
+    "dma_hash": 304,
+    "dma_events": 304,
+    "audio_hash": 4,
+    "audio_samples": 4,
+    "normal_nmi": 304,
+    "busy_nmi": 304,
+    "frame_counter": 304,
+    "play_dispatch": 304,
+    "state": 1189,
+    "mode": null,
+    "scene_kind": null
+  },
+  "nmi303_304": {
+    "source": [
+      {
+        "start_frame": 304,
+        "end_frame": 304,
+        "clocks": 3896,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      },
+      {
+        "start_frame": 303,
+        "end_frame": 304,
+        "clocks": 374726,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      }
+    ],
+    "fast": [
+      {
+        "start_frame": 303,
+        "end_frame": 303,
+        "clocks": 356832,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      },
+      {
+        "start_frame": 304,
+        "end_frame": 304,
+        "clocks": 202482,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      }
+    ]
+  },
+  "apu": {
+    "raw_counts": {
+      "source": 137,
+      "fast": 159
+    },
+    "normalized_counts": {
+      "source": 107,
+      "fast": 126
+    },
+    "first_value_difference_index": 62,
+    "first_frame_difference_index": 32,
+    "first_value_difference_examples": {
+      "source": {
+        "frame": 477,
+        "operation": [
+          "0x2140",
+          "0xe"
+        ]
+      },
+      "fast": {
+        "frame": 475,
+        "operation": [
+          "0x2140",
+          "0x6"
+        ]
+      }
+    },
+    "first_frame_difference_examples": {
+      "source": {
+        "frame": 149,
+        "operation": [
+          "0x2140",
+          "0x81"
+        ]
+      },
+      "fast": {
+        "frame": 148,
+        "operation": [
+          "0x2140",
+          "0x81"
+        ]
+      }
+    }
+  },
+  "state_transitions": {
+    "source": [
+      {
+        "frame": 0,
+        "state": 10
+      },
+      {
+        "frame": 1189,
+        "state": 24
+      }
+    ],
+    "fast": [
+      {
+        "frame": 0,
+        "state": 10
+      }
+    ]
+  },
+  "final_selected_counters": {
+    "source": {
+      "state": 24,
+      "mode": 6,
+      "normal_nmi": 1151,
+      "busy_nmi": 49,
+      "play_dispatch": 1141
+    },
+    "fast": {
+      "state": 10,
+      "mode": 6,
+      "normal_nmi": 1159,
+      "busy_nmi": 41,
+      "play_dispatch": 1159
+    }
+  },
+  "input_sha256": {
+    "source.av.csv": "0b7913dc2f9ad46b2d14cc81288c9f405de643358a4c9439235a3ca4c392bc0e",
+    "source.lowram": "6c205f016d9a0193d518c47f8a62efe3299e4fec690c56906c61734e0e4600b8",
+    "source.ppu.tsv": "2603debe089176dbaed0936e966a9df02e98f80b6ed091029feb310500f8cb92",
+    "source.nmi.tsv": "ae04c5c1846a7d44753ad5f67302ef9b754774042d37e3b2dba8a5e8e4396ffe",
+    "control.av.csv": "706f6c8bb397c798c327ad2b28ad18a733d3ffaa5f42db2ccf91afcf299acc13",
+    "control.lowram": "730e0eccb55880a346be7fcb794dccc2b1e196365da8e82ad0bf281beafae1d0",
+    "control.ppu.tsv": "2603debe089176dbaed0936e966a9df02e98f80b6ed091029feb310500f8cb92",
+    "control.nmi.tsv": "ae04c5c1846a7d44753ad5f67302ef9b754774042d37e3b2dba8a5e8e4396ffe",
+    "fast.av.csv": "2da306ba8e2ffdb3cfbf61bd62a677aeac35a8ecdc2435c78c0ce6131dfaa5a5",
+    "fast.lowram": "99f9d547607b397b062b69cba5d5079ffc45534f65516b1816926bdc4d7ecd06",
+    "fast.ppu.tsv": "6f114bb68792072f8e39d3dffbeda4437d0ec43873d9179adbd5d2727878a0d8",
+    "fast.nmi.tsv": "a98ac499d430dfe2d5f7f8a1289423de60e2dec5f543a5e1f591b6769b814c52"
+  },
+  "limitations": [
+    "Read-only existing data; no new execution.",
+    "Transient low scratch and1Cxx differences predate frame304; their complete meanings are not established.",
+    "No prior divergence in0320\u20131BFF is not a proof that all unrecorded memory matches.",
+    "Later APU ordering differences follow divergent simulation timing; exact sound-event meanings/accepted timings not proven.",
+    "State24 transition interpretation as death/damage outcome is not established solely by the numeric state.",
+    "No audible equality or full regression pass."
+  ]
+}

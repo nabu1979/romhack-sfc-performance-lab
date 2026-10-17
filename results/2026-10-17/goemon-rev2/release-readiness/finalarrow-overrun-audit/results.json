@@ -1,0 +1,195 @@
+{
+  "frames": 600,
+  "source_control_equal": {
+    "lowram": false,
+    "nmi.tsv": true,
+    "branches.tsv": true,
+    "ppu.tsv": true,
+    "state": true
+  },
+  "regions": {
+    "0x0:0x1e00": {
+      "excluded": [
+        "0x94",
+        "0x95"
+      ],
+      "first": 10,
+      "different_frames_before131": [
+        10,
+        24,
+        33,
+        40,
+        47,
+        54,
+        61,
+        68,
+        105,
+        108,
+        130
+      ]
+    },
+    "0x100:0x320": {
+      "excluded": [],
+      "first": 10,
+      "different_frames_before131": [
+        10,
+        24,
+        33,
+        40,
+        47,
+        54,
+        68,
+        105,
+        108
+      ]
+    },
+    "0x320:0x1c00": {
+      "excluded": [],
+      "first": 131,
+      "different_frames_before131": []
+    }
+  },
+  "first_av_differences": {
+    "video": 131,
+    "dma_events": 131,
+    "dma_hash": 131,
+    "normal_nmi": 131,
+    "busy_nmi": 131,
+    "play_dispatch": 131,
+    "state": null,
+    "mode": null
+  },
+  "nmi130_131": {
+    "source": [
+      {
+        "start_frame": 131,
+        "end_frame": 131,
+        "clocks": 3896,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      },
+      {
+        "start_frame": 130,
+        "end_frame": 131,
+        "clocks": 366580,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      }
+    ],
+    "fast": [
+      {
+        "start_frame": 130,
+        "end_frame": 130,
+        "clocks": 351752,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      },
+      {
+        "start_frame": 131,
+        "end_frame": 131,
+        "clocks": 183854,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      }
+    ]
+  },
+  "apu": {
+    "raw_counts": {
+      "source": 53,
+      "fast": 52
+    },
+    "normalized_counts": {
+      "source": 42,
+      "fast": 45
+    },
+    "first_value_difference_index": 21,
+    "first_frame_difference_index": 10,
+    "first_value_examples": {
+      "source": {
+        "frame": 271,
+        "operation_hex": [
+          "0x2140",
+          "0x16"
+        ]
+      },
+      "fast": {
+        "frame": 300,
+        "operation_hex": [
+          "0x2140",
+          "0x39"
+        ]
+      }
+    },
+    "first_time_examples": {
+      "source": {
+        "frame": 151,
+        "operation_hex": [
+          "0x2140",
+          "0x14"
+        ]
+      },
+      "fast": {
+        "frame": 150,
+        "operation_hex": [
+          "0x2140",
+          "0x14"
+        ]
+      }
+    }
+  },
+  "state_transitions": {
+    "source": [
+      {
+        "frame": 0,
+        "state": 10
+      }
+    ],
+    "fast": [
+      {
+        "frame": 0,
+        "state": 10
+      }
+    ]
+  },
+  "final_counters": {
+    "source": {
+      "mode": 6,
+      "state": 10,
+      "play_dispatch": 548,
+      "normal_nmi": 548,
+      "busy_nmi": 52
+    },
+    "fast": {
+      "mode": 6,
+      "state": 10,
+      "play_dispatch": 549,
+      "normal_nmi": 549,
+      "busy_nmi": 51
+    }
+  },
+  "input_sha256": {
+    "source.av.csv": "81999bd657fc2aec39bc5b5ebfd05bf059e3cd26d1cec776b72e0ac472240003",
+    "source.lowram": "001498a66c5015f68f8b2bc183a36cc61d48e4f43a0931f4e0449bbcdbe17e65",
+    "source.nmi.tsv": "44a963d9798dcb555a1698f689435c5c45bb84783142bc84df0eefaada90467e",
+    "source.ppu.tsv": "9c882a394ede7001dec1ec03ed6c67158a7c14085f3ad6a7a6b6275b0366722e",
+    "control.av.csv": "961cde4db5c373840f19c69046b30c13fdf0d5257dba5effff09fdfb32acb685",
+    "control.lowram": "a1c89cd393d9bedaf8ecbb3eb545b54734e455d1adc8b717cd2851eac705968d",
+    "control.nmi.tsv": "44a963d9798dcb555a1698f689435c5c45bb84783142bc84df0eefaada90467e",
+    "control.ppu.tsv": "9c882a394ede7001dec1ec03ed6c67158a7c14085f3ad6a7a6b6275b0366722e",
+    "fast.av.csv": "0ab246871df89128f3b453ff6050a8dd52ea9d9e2a47573655b7fe5b2f483b79",
+    "fast.lowram": "13c34af0f034f57b9949e914feae6c26a280aaeb42c4251f8ea27e00ccb85d8a",
+    "fast.nmi.tsv": "a67a52d1692b1ca90c728203246f8455f81b36f584bafd78708747481fa00d50",
+    "fast.ppu.tsv": "317c6e08305670b30ee345044418c71b7e29525a67d3d023d3d561fd44dbf9f2"
+  },
+  "limitations": [
+    "Read-only; no replay or ROM edits.",
+    "Earlier OAM/scratch differences are partial execution snapshots; full semantic irrelevance not proven.",
+    "Later fixed-frame gameplay is not event-aligned after first overrun saving.",
+    "No accepted APU timing or audio listening equivalence.",
+    "This finite600-frame window does not establish completion of the final boss."
+  ]
+}

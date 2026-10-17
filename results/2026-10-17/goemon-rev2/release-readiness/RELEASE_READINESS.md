@@ -96,6 +96,20 @@ A separate 1,200-frame lantern-final-phase / defeat / next-boss-entry comparison
 
 Later, the next-scene load yields a separate one-update phase difference at frame 937; the candidate resumes state 10 at frame 957 versus original frame 958. The whole 1,200-frame run is not classified as frame-identical or fully equivalent. The subsequent Otafuku Mask and final boss fights remain open at this checkpoint. The candidate ROM remains unchanged.
 
+## Otafuku Mask defeated; final-boss entry reached
+
+The candidate has now defeated all four Otafuku Mask forms by ordinary controller input and automatically entered the final Hannya fight (stage9-finalbossarrival). This advances the previous checkpoint; the final boss and ending are still unverified. Failed attempts and game-over states remain in the execution records. The successful route is saved in final-stage-navigation-route.json.
+
+A 1,200-frame matched-start first/second-form combat window has original/control equality. Original/candidate video, DMA and selected update fields first differ at frame 304. The original frame-303 NMI crosses into frame 304 with 374,726 clocks; the candidate completes within frame 303 in 356,832 clocks. Main object RAM $0320–1BFF matches through frame 303, supporting a normal-play overrun reduction rather than preceding enemy-randomness divergence. Lower scratch/temporary sound data has earlier timing differences, so full RAM equality is not claimed.
+
+The first 32 normalized APU operations match including frame timing. The next identical $81 command is issued at original frame 149 versus candidate 148. The first value-order divergence is later, at operation 62: candidate frame-475 $06 versus original frame-477 $0E, after update/gameplay separation. Original later reaches state 24 at frame 1189 while the candidate remains in gameplay. This is not a same-event comparison after separation and does not establish harmlessness of every later sound difference. See otafuku-overrun-audit/. Additional late-form/defeat checks are in progress.
+
+## Additional late-boss windows and final-boss progress
+
+A shared-state 900-frame Otafuku fourth-form window has original/control AV equality. Main object RAM matches through frame 104; the original frame-104 NMI crosses into frame 105 (370,344 clocks), whereas the candidate completes in frame 104 (355,386 clocks). The first video/DMA/update difference is frame 105. APU time and later value-order differences occur after this separation. Candidate enters defeat transition at frame 878; original is still in gameplay at frame 899, not in a recorded death state. Continuing the original for 300 controller frames and 120 no-input frames also reaches the final boss. This supports ordinary completion in both versions, not same-event/frame identity. See otafuku-late-overrun-audit/.
+
+The candidate has defeated the final boss's lion phase by reflecting arrows using ordinary coin attacks and reached the Hannya-only second phase. A 600-frame matched-state arrow fight has original/control AV equality; main object RAM matches through frame 130. The original NMI130 crosses into frame 131 (366,580 clocks), while candidate completes within frame 130 (351,752 clocks). First video/DMA/update difference is frame 131; APU value/timing differences are later. Early OAM/scratch intermediate differences are recorded, so full RAM equivalence is not asserted. See finalarrow-overrun-audit/. Final second-phase defeat and ending remain open.
+
 ## Release status and outstanding checks
 
 The user's goal is preserved original content and ordinary playable quality; removing every slowdown is not required. Existing stage-six measured improvement remains valid within its stated scope. The stationary and short action stage-eight/nine windows match video/DMA/selected state; the longer escape route has the documented timing and APU qualifications above. No ROM code changes were justified by this checkpoint.
