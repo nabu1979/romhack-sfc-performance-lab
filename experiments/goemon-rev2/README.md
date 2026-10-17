@@ -1,3 +1,7 @@
+## 2026-10-17: Goemon Rev 2 FastROM v1.0
+
+The unchanged v0.2 ROM is now designated v1.0 after completing the planned sampled checks and owner acceptance of the four audio clips and two normal-speed visual comparisons. See the root README's release documentation link and the release-readiness/GATE_STATUS.md record. Full continuous play, stage 7/8 boss clears, hardware and other emulators remain untested. Earlier progress notes below are historical; v1.0 changes packaging and documentation only, not ROM bytes.
+
 # Goemon Japanese Rev 2 FastROM
 
 ## Current candidate: v0.2

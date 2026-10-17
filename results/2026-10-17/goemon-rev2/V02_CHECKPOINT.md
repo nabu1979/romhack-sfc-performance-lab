@@ -1,3 +1,7 @@
+## 2026-10-17: Goemon Rev 2 FastROM v1.0
+
+The unchanged v0.2 ROM is now designated v1.0 after completing the planned sampled checks and owner acceptance of the four audio clips and two normal-speed visual comparisons. See the root README's release documentation link and the release-readiness/GATE_STATUS.md record. Full continuous play, stage 7/8 boss clears, hardware and other emulators remain untested. Earlier progress notes below are historical; v1.0 changes packaging and documentation only, not ROM bytes.
+
 # Goemon Rev 2 v0.2: bounded terrain-lookup extension
 
 > Current status (2026-10-17, later validation): the historical interruption below has been recovered. The v0.2 archives were independently rebuilt/IPS-checked and ZIP-CRC verified; candidate SHA256 remains `5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069`. Ordinary controller navigation has now cleared the final castle bosses and reached the ending's 「おわり」 picture. See [release readiness](release-readiness/RELEASE_READINESS.md), [acceptance gate](release-readiness/RELEASE_GATE.md), and [reproduction route](release-readiness/final-stage-navigation-route.json) for current results and qualifications. The owner reported no issue in the four presented audio clips; normal-speed raster judgment remains open; no v1.0 declaration is made. The original checkpoint below is retained as history.

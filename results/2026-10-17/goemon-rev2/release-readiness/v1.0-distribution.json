@@ -1,0 +1,41 @@
+{
+  "provenance": {
+    "release": "v1.0",
+    "date": "2026-10-17",
+    "rom_identical_to": "v0.2",
+    "source_sha256": "9fc2d2da1d1153a7d54db066f81ee43347228458792bd1f042cab065a35c02d8",
+    "rom_sha256": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+    "ips_sha256": "6ac7d7f5b15a8f40bd0c8d5d000644733a1ef9ae6be9943ae552bcf3806ae7e9",
+    "implementation_commit": "80ab9ac8d210b6cfd50cc7a580a4ea280eb27792",
+    "evidence_base_commit": "be224a2d5e69155082e20b35ad217d6b8c2d1c7c",
+    "audio_owner_message": "1792234079.719889",
+    "visual_owner_message": "1792236009.847199",
+    "builder_reproduced": true,
+    "independent_ips_reconstructed": true,
+    "unit_tests": "test_checksum (test_candidate.PatchTest.test_checksum) ... ok\ntest_checksum_idempotent (test_candidate.PatchTest.test_checksum_idempotent) ... ok\ntest_wrong_revision_rejected (test_candidate.PatchTest.test_wrong_revision_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.020s\n\nOK\n",
+    "changed_byte_offsets": [
+      354,
+      2016,
+      32725,
+      32732,
+      32733,
+      32734,
+      32735,
+      193790
+    ]
+  },
+  "archives": [
+    {
+      "filename": "Goemon-Rev2-FastROM-v1.0-patch-only.zip",
+      "bytes": 20798,
+      "sha256": "147f4eed62ee7c9d31109c1a65fd3d935b56308ec7084b9bb83f2df09c262446",
+      "crc_pass": true
+    },
+    {
+      "filename": "Goemon-Rev2-FastROM-v1.0-private-playable.zip",
+      "bytes": 877883,
+      "sha256": "fe987aa7456b37103772af55151fa0268732ef4f7056c8b6d7f34ef42d2d833c",
+      "crc_pass": true
+    }
+  ]
+}

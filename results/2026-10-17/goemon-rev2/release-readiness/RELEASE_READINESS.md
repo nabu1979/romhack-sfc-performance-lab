@@ -1,3 +1,7 @@
+# Final release status: v1.0 / 2026-10-17
+
+The owner accepted the presented normal-speed visual comparisons after accepting the audio clips. The unchanged v0.2 ROM is designated v1.0; see [current gate status](GATE_STATUS.md) and [visual review](OWNER_VISUAL_REVIEW.md). Dated earlier entries below remain historical evidence.
+
 # Goemon Rev 2 FastROM v0.2: additional release-readiness checks
 
 2026-10-17. The final candidate is unchanged: SHA-256 `5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069`. This is a continuing validation checkpoint, not v1.0 or a complete-game pass.
