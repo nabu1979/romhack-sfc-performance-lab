@@ -1,0 +1,25 @@
+{
+  "ips_bytes": 35,
+  "records": [
+    {
+      "offset": 354,
+      "length": 1
+    },
+    {
+      "offset": 2016,
+      "length": 1
+    },
+    {
+      "offset": 32725,
+      "length": 1
+    },
+    {
+      "offset": 32732,
+      "length": 4
+    }
+  ],
+  "changed_bytes": 7,
+  "ips_sha256": "0ffcd7f585f0311e6190151b09cca3821a40725c0b5ee2c1da4938fbc7d2c121",
+  "reconstructed_sha256": "372b55a4f84881d085a519a885b0d4c3f7f35ee5273cc6965b9a2534fd111928",
+  "unit_tests_passed": 3
+}

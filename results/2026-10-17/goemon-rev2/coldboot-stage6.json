@@ -1,0 +1,773 @@
+[
+  {
+    "segment": 0,
+    "name": "boot",
+    "frames": 1200,
+    "different_video": 1,
+    "fastrom_values": [
+      "0",
+      "1"
+    ],
+    "final_mode": "2",
+    "final_state": "0",
+    "final_scene": "0",
+    "original_busy": "8",
+    "candidate_busy": "8"
+  },
+  {
+    "segment": 1,
+    "name": "continuemenu",
+    "frames": 180,
+    "different_video": 0,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "0",
+    "final_scene": "0",
+    "original_busy": "5",
+    "candidate_busy": "5"
+  },
+  {
+    "segment": 2,
+    "name": "passwordmenu",
+    "frames": 300,
+    "different_video": 0,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "26",
+    "final_scene": "0",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 3,
+    "name": "diarymenu",
+    "frames": 300,
+    "different_video": 0,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "26",
+    "final_scene": "0",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 4,
+    "name": "password6-safe",
+    "frames": 2638,
+    "different_video": 0,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "26",
+    "final_scene": "0",
+    "original_busy": "3",
+    "candidate_busy": "3"
+  },
+  {
+    "segment": 5,
+    "name": "stage6",
+    "frames": 600,
+    "different_video": 267,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "0",
+    "original_busy": "119",
+    "candidate_busy": "119"
+  },
+  {
+    "segment": 6,
+    "name": "stage6west",
+    "frames": 600,
+    "different_video": 600,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "0",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 7,
+    "name": "stage6north",
+    "frames": 450,
+    "different_video": 450,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "0",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 8,
+    "name": "stage6pass",
+    "frames": 350,
+    "different_video": 350,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "0",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 9,
+    "name": "stage6cross",
+    "frames": 300,
+    "different_video": 300,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "0",
+    "original_busy": "82",
+    "candidate_busy": "83"
+  },
+  {
+    "segment": 10,
+    "name": "stage6up",
+    "frames": 900,
+    "different_video": 900,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "0",
+    "original_busy": "244",
+    "candidate_busy": "243"
+  },
+  {
+    "segment": 11,
+    "name": "stage6exitwest",
+    "frames": 450,
+    "different_video": 450,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "0",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 12,
+    "name": "stage6edge",
+    "frames": 200,
+    "different_video": 200,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "0",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 13,
+    "name": "mountain-enter",
+    "frames": 400,
+    "different_video": 400,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "3",
+    "original_busy": "57",
+    "candidate_busy": "57"
+  },
+  {
+    "segment": 14,
+    "name": "mountainwalk",
+    "frames": 900,
+    "different_video": 900,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "58",
+    "candidate_busy": "58"
+  },
+  {
+    "segment": 15,
+    "name": "climbfirst",
+    "frames": 300,
+    "different_video": 300,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 16,
+    "name": "mountain-exit",
+    "frames": 600,
+    "different_video": 600,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 17,
+    "name": "mountain-right",
+    "frames": 300,
+    "different_video": 300,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 18,
+    "name": "jump-test",
+    "frames": 15,
+    "different_video": 15,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 19,
+    "name": "jump-land",
+    "frames": 60,
+    "different_video": 60,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 20,
+    "name": "mountain-top",
+    "frames": 300,
+    "different_video": 300,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 21,
+    "name": "mountain-step",
+    "frames": 80,
+    "different_video": 80,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 22,
+    "name": "ridge-success",
+    "frames": 95,
+    "different_video": 95,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 23,
+    "name": "valley-start",
+    "frames": 240,
+    "different_video": 240,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 24,
+    "name": "mountain-rise",
+    "frames": 180,
+    "different_video": 180,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 25,
+    "name": "mountain-rise2",
+    "frames": 180,
+    "different_video": 180,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 26,
+    "name": "mountain-rightedge",
+    "frames": 90,
+    "different_video": 90,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 27,
+    "name": "mountain-stair",
+    "frames": 95,
+    "different_video": 95,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 28,
+    "name": "mountain-stepup",
+    "frames": 80,
+    "different_video": 80,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 29,
+    "name": "mountain-clear",
+    "frames": 240,
+    "different_video": 240,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 30,
+    "name": "mountain-clearup",
+    "frames": 80,
+    "different_video": 80,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 31,
+    "name": "mountain-upperleft",
+    "frames": 80,
+    "different_video": 80,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 32,
+    "name": "mountain-upperright",
+    "frames": 70,
+    "different_video": 70,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 33,
+    "name": "mountain-righttop",
+    "frames": 90,
+    "different_video": 90,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 34,
+    "name": "mountain-righttop2",
+    "frames": 100,
+    "different_video": 100,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 35,
+    "name": "mountain-topstep",
+    "frames": 80,
+    "different_video": 80,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 36,
+    "name": "mountain-topstep2",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 37,
+    "name": "mountain-lastleft",
+    "frames": 90,
+    "different_video": 90,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 38,
+    "name": "mountain-gap",
+    "frames": 220,
+    "different_video": 220,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 39,
+    "name": "valley-entered",
+    "frames": 240,
+    "different_video": 240,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 40,
+    "name": "valley-base",
+    "frames": 110,
+    "different_video": 110,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 41,
+    "name": "valley-firstfoot",
+    "frames": 85,
+    "different_video": 85,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 42,
+    "name": "valley-step1",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 43,
+    "name": "valley-step1up",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 44,
+    "name": "valley-step2",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "1",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 45,
+    "name": "valley-step3",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 46,
+    "name": "valley-step4",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "1"
+  },
+  {
+    "segment": 47,
+    "name": "valley-step5",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 48,
+    "name": "valley-step6",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 49,
+    "name": "valley-step7attack",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 50,
+    "name": "valley-step9",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 51,
+    "name": "valley-bridge",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 52,
+    "name": "valley-crossbridge",
+    "frames": 100,
+    "different_video": 100,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 53,
+    "name": "valley-leftside",
+    "frames": 140,
+    "different_video": 140,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "10",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  },
+  {
+    "segment": 54,
+    "name": "valley-gap2",
+    "frames": 55,
+    "different_video": 55,
+    "fastrom_values": [
+      "1"
+    ],
+    "final_mode": "6",
+    "final_state": "22",
+    "final_scene": "1",
+    "original_busy": "0",
+    "candidate_busy": "0"
+  }
+]

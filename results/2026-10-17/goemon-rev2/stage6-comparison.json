@@ -1,0 +1,561 @@
+{
+  "schema": 1,
+  "units": "SNES master clocks, nominal 100% CPU, 1 output frame per core.run",
+  "runs": {
+    "valley-step2": {
+      "frames": 55,
+      "normal_nmi": 54,
+      "busy_nmi": 1,
+      "play_dispatch": 54,
+      "all_gameplay": true,
+      "max_nmi_clocks": 406744,
+      "cross_frame_nmis": [
+        {
+          "start": 41,
+          "end": 42,
+          "clocks": 406744
+        }
+      ],
+      "busy_branches": [
+        {
+          "frame": 42,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        }
+      ]
+    },
+    "valley-step2-fast": {
+      "frames": 55,
+      "normal_nmi": 54,
+      "busy_nmi": 1,
+      "play_dispatch": 54,
+      "all_gameplay": true,
+      "max_nmi_clocks": 399172,
+      "cross_frame_nmis": [
+        {
+          "start": 41,
+          "end": 42,
+          "clocks": 399172
+        }
+      ],
+      "busy_branches": [
+        {
+          "frame": 42,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        }
+      ]
+    },
+    "valley-lefttower": {
+      "frames": 65,
+      "normal_nmi": 62,
+      "busy_nmi": 3,
+      "play_dispatch": 62,
+      "all_gameplay": true,
+      "max_nmi_clocks": 453040,
+      "cross_frame_nmis": [
+        {
+          "start": 35,
+          "end": 36,
+          "clocks": 453040
+        },
+        {
+          "start": 37,
+          "end": 38,
+          "clocks": 377374
+        },
+        {
+          "start": 41,
+          "end": 42,
+          "clocks": 364038
+        }
+      ],
+      "busy_branches": [
+        {
+          "frame": 36,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 38,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 42,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        }
+      ]
+    },
+    "valley-lefttower-control": {
+      "frames": 65,
+      "normal_nmi": 62,
+      "busy_nmi": 3,
+      "play_dispatch": 62,
+      "all_gameplay": true,
+      "max_nmi_clocks": 453040,
+      "cross_frame_nmis": [
+        {
+          "start": 35,
+          "end": 36,
+          "clocks": 453040
+        },
+        {
+          "start": 37,
+          "end": 38,
+          "clocks": 377374
+        },
+        {
+          "start": 41,
+          "end": 42,
+          "clocks": 364038
+        }
+      ],
+      "busy_branches": [
+        {
+          "frame": 36,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 38,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 42,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        }
+      ]
+    },
+    "valley-lefttower-fast": {
+      "frames": 65,
+      "normal_nmi": 63,
+      "busy_nmi": 2,
+      "play_dispatch": 63,
+      "all_gameplay": true,
+      "max_nmi_clocks": 436574,
+      "cross_frame_nmis": [
+        {
+          "start": 35,
+          "end": 36,
+          "clocks": 436574
+        },
+        {
+          "start": 37,
+          "end": 38,
+          "clocks": 362344
+        }
+      ],
+      "busy_branches": [
+        {
+          "frame": 36,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 38,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        }
+      ]
+    },
+    "valley-lowcatch": {
+      "frames": 100,
+      "normal_nmi": 97,
+      "busy_nmi": 3,
+      "play_dispatch": 97,
+      "all_gameplay": true,
+      "max_nmi_clocks": 396274,
+      "cross_frame_nmis": [
+        {
+          "start": 3,
+          "end": 4,
+          "clocks": 396274
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "clocks": 375778
+        },
+        {
+          "start": 11,
+          "end": 12,
+          "clocks": 388564
+        }
+      ],
+      "busy_branches": [
+        {
+          "frame": 4,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 8,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 12,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        }
+      ]
+    },
+    "valley-lowcatch-fast": {
+      "frames": 100,
+      "normal_nmi": 97,
+      "busy_nmi": 3,
+      "play_dispatch": 97,
+      "all_gameplay": true,
+      "max_nmi_clocks": 385694,
+      "cross_frame_nmis": [
+        {
+          "start": 3,
+          "end": 4,
+          "clocks": 385694
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "clocks": 366732
+        },
+        {
+          "start": 11,
+          "end": 12,
+          "clocks": 380116
+        }
+      ],
+      "busy_branches": [
+        {
+          "frame": 4,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 8,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 12,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        }
+      ]
+    },
+    "valley-heavy-300": {
+      "frames": 300,
+      "normal_nmi": 297,
+      "busy_nmi": 3,
+      "play_dispatch": 297,
+      "all_gameplay": true,
+      "max_nmi_clocks": 453040,
+      "cross_frame_nmis": [
+        {
+          "start": 35,
+          "end": 36,
+          "clocks": 453040
+        },
+        {
+          "start": 37,
+          "end": 38,
+          "clocks": 377374
+        },
+        {
+          "start": 41,
+          "end": 42,
+          "clocks": 364038
+        }
+      ],
+      "busy_branches": [
+        {
+          "frame": 36,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 38,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 42,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        }
+      ]
+    },
+    "valley-heavy-300-fast": {
+      "frames": 300,
+      "normal_nmi": 298,
+      "busy_nmi": 2,
+      "play_dispatch": 298,
+      "all_gameplay": true,
+      "max_nmi_clocks": 436574,
+      "cross_frame_nmis": [
+        {
+          "start": 35,
+          "end": 36,
+          "clocks": 436574
+        },
+        {
+          "start": 37,
+          "end": 38,
+          "clocks": 362344
+        }
+      ],
+      "busy_branches": [
+        {
+          "frame": 36,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        },
+        {
+          "frame": 38,
+          "flag_003c": 1,
+          "mode": 6,
+          "stage_state": 10,
+          "pause": 0,
+          "scene_kind": 1,
+          "flag_1e2a": 0
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "source_vs_same_layout_slow": {
+      "video": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "audio_samples": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "audio_hash": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "dma_events": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "dma_hash": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "frame_counter": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "mode": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "state": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "pause": {
+        "different_frames": 0,
+        "first_difference": null
+      }
+    },
+    "source_vs_fast_65": {
+      "video": {
+        "different_frames": 23,
+        "first_difference": 42
+      },
+      "audio_samples": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "audio_hash": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "dma_events": {
+        "different_frames": 23,
+        "first_difference": 42
+      },
+      "dma_hash": {
+        "different_frames": 23,
+        "first_difference": 42
+      },
+      "frame_counter": {
+        "different_frames": 23,
+        "first_difference": 42
+      },
+      "mode": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "state": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "pause": {
+        "different_frames": 0,
+        "first_difference": null
+      }
+    },
+    "source_observer_on_off": {
+      "video": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "audio_samples": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "audio_hash": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "frame_counter": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "mode": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "state": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "pause": {
+        "different_frames": 0,
+        "first_difference": null
+      }
+    },
+    "fast_observer_on_off": {
+      "video": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "audio_samples": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "audio_hash": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "frame_counter": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "mode": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "state": {
+        "different_frames": 0,
+        "first_difference": null
+      },
+      "pause": {
+        "different_frames": 0,
+        "first_difference": null
+      }
+    }
+  },
+  "one_update_ahead_video_check": {
+    "fast_frames": [
+      43,
+      63
+    ],
+    "original_frame_offset": 1,
+    "exact_matches": 20,
+    "frames": 21,
+    "caution": "A one-frame timing gain changes input sampling phase; this is not a proof of all gameplay state equivalence."
+  },
+  "initial_state_sha256": {
+    "valley-step1up": "b1c3c4b97441ce3112527a70a541b3a3a63fcce22ad3186ba06768be0befa0de",
+    "valley-gap2": "f8c51e53aa0ebed4d0054ae94fed4e04e22d764ddcbab51109797c76d9531065",
+    "valley-landing": "32b7467840f3c62bb63566d5ec49d2ef0a67c02da414edba4730026c9d79d426"
+  }
+}

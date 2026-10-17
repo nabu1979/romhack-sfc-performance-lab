@@ -1,0 +1,387 @@
+[
+  {
+    "run": "boot",
+    "rom": "source",
+    "frames": 1200,
+    "input": "none.txt",
+    "state": null
+  },
+  {
+    "run": "continuemenu",
+    "rom": "source",
+    "frames": 180,
+    "input": "continuemenu.txt",
+    "state": "boot"
+  },
+  {
+    "run": "passwordmenu",
+    "rom": "source",
+    "frames": 300,
+    "input": "none.txt",
+    "state": "continuemenu"
+  },
+  {
+    "run": "diarymenu",
+    "rom": "source",
+    "frames": 300,
+    "input": "diarymenu.txt",
+    "state": "passwordmenu"
+  },
+  {
+    "run": "password6-safe",
+    "rom": "source",
+    "frames": 2638,
+    "input": "password6-safe.txt",
+    "state": "diarymenu"
+  },
+  {
+    "run": "stage6",
+    "rom": "source",
+    "frames": 600,
+    "input": "none.txt",
+    "state": "password6-safe"
+  },
+  {
+    "run": "stage6west",
+    "rom": "source",
+    "frames": 600,
+    "input": "stage6west.txt",
+    "state": "stage6"
+  },
+  {
+    "run": "stage6north",
+    "rom": "source",
+    "frames": 450,
+    "input": "stage6north.txt",
+    "state": "stage6west"
+  },
+  {
+    "run": "stage6pass",
+    "rom": "source",
+    "frames": 350,
+    "input": "stage6pass.txt",
+    "state": "stage6north"
+  },
+  {
+    "run": "stage6cross",
+    "rom": "source",
+    "frames": 300,
+    "input": "stage6cross.txt",
+    "state": "stage6pass"
+  },
+  {
+    "run": "stage6up",
+    "rom": "source",
+    "frames": 900,
+    "input": "up.txt",
+    "state": "stage6cross"
+  },
+  {
+    "run": "stage6exitwest",
+    "rom": "source",
+    "frames": 450,
+    "input": "stage6exitwest.txt",
+    "state": "stage6up"
+  },
+  {
+    "run": "stage6edge",
+    "rom": "source",
+    "frames": 200,
+    "input": "left.txt",
+    "state": "stage6exitwest"
+  },
+  {
+    "run": "mountain-enter",
+    "rom": "source",
+    "frames": 400,
+    "input": "stage6cross.txt",
+    "state": "stage6edge"
+  },
+  {
+    "run": "mountainwalk",
+    "rom": "source",
+    "frames": 900,
+    "input": "mountainwalk.txt",
+    "state": "mountain-enter"
+  },
+  {
+    "run": "climbfirst",
+    "rom": "source",
+    "frames": 300,
+    "input": "climbleft.txt",
+    "state": "mountainwalk"
+  },
+  {
+    "run": "mountain-exit",
+    "rom": "source",
+    "frames": 600,
+    "input": "climbleft.txt",
+    "state": "climbfirst"
+  },
+  {
+    "run": "mountain-right",
+    "rom": "source",
+    "frames": 300,
+    "input": "climbright.txt",
+    "state": "mountain-exit"
+  },
+  {
+    "run": "jump-test",
+    "rom": "source",
+    "frames": 15,
+    "input": "jump.txt",
+    "state": "mountain-right"
+  },
+  {
+    "run": "jump-land",
+    "rom": "source",
+    "frames": 60,
+    "input": "none.txt",
+    "state": "jump-test"
+  },
+  {
+    "run": "mountain-top",
+    "rom": "source",
+    "frames": 300,
+    "input": "jumpup.txt",
+    "state": "jump-land"
+  },
+  {
+    "run": "mountain-step",
+    "rom": "source",
+    "frames": 80,
+    "input": "jumpright.txt",
+    "state": "mountain-top"
+  },
+  {
+    "run": "ridge-success",
+    "rom": "source",
+    "frames": 95,
+    "input": "ridgejump.txt",
+    "state": "mountain-step"
+  },
+  {
+    "run": "valley-start",
+    "rom": "source",
+    "frames": 240,
+    "input": "left.txt",
+    "state": "ridge-success"
+  },
+  {
+    "run": "mountain-rise",
+    "rom": "source",
+    "frames": 180,
+    "input": "climbright.txt",
+    "state": "valley-start"
+  },
+  {
+    "run": "mountain-rise2",
+    "rom": "source",
+    "frames": 180,
+    "input": "jumpup.txt",
+    "state": "mountain-rise"
+  },
+  {
+    "run": "mountain-rightedge",
+    "rom": "source",
+    "frames": 90,
+    "input": "climbright.txt",
+    "state": "mountain-rise2"
+  },
+  {
+    "run": "mountain-stair",
+    "rom": "source",
+    "frames": 95,
+    "input": "jumpright.txt",
+    "state": "mountain-rightedge"
+  },
+  {
+    "run": "mountain-stepup",
+    "rom": "source",
+    "frames": 80,
+    "input": "jumpright.txt",
+    "state": "mountain-stair"
+  },
+  {
+    "run": "mountain-clear",
+    "rom": "source",
+    "frames": 240,
+    "input": "climbattack.txt",
+    "state": "mountain-stepup"
+  },
+  {
+    "run": "mountain-clearup",
+    "rom": "source",
+    "frames": 80,
+    "input": "jumpright.txt",
+    "state": "mountain-clear"
+  },
+  {
+    "run": "mountain-upperleft",
+    "rom": "source",
+    "frames": 80,
+    "input": "jumpleft.txt",
+    "state": "mountain-clearup"
+  },
+  {
+    "run": "mountain-upperright",
+    "rom": "source",
+    "frames": 70,
+    "input": "jumpup.txt",
+    "state": "mountain-upperleft"
+  },
+  {
+    "run": "mountain-righttop",
+    "rom": "source",
+    "frames": 90,
+    "input": "jumpright.txt",
+    "state": "mountain-upperright"
+  },
+  {
+    "run": "mountain-righttop2",
+    "rom": "source",
+    "frames": 100,
+    "input": "rightapproachjump.txt",
+    "state": "mountain-righttop"
+  },
+  {
+    "run": "mountain-topstep",
+    "rom": "source",
+    "frames": 80,
+    "input": "jumpright.txt",
+    "state": "mountain-righttop2"
+  },
+  {
+    "run": "mountain-topstep2",
+    "rom": "source",
+    "frames": 55,
+    "input": "jumpup.txt",
+    "state": "mountain-topstep"
+  },
+  {
+    "run": "mountain-lastleft",
+    "rom": "source",
+    "frames": 90,
+    "input": "jumpleft.txt",
+    "state": "mountain-topstep2"
+  },
+  {
+    "run": "mountain-gap",
+    "rom": "source",
+    "frames": 220,
+    "input": "exitgap.txt",
+    "state": "mountain-lastleft"
+  },
+  {
+    "run": "valley-entered",
+    "rom": "source",
+    "frames": 240,
+    "input": "left.txt",
+    "state": "mountain-gap"
+  },
+  {
+    "run": "valley-base",
+    "rom": "source",
+    "frames": 110,
+    "input": "climbleft.txt",
+    "state": "valley-entered"
+  },
+  {
+    "run": "valley-firstfoot",
+    "rom": "source",
+    "frames": 85,
+    "input": "left.txt",
+    "state": "valley-base"
+  },
+  {
+    "run": "valley-step1",
+    "rom": "source",
+    "frames": 55,
+    "input": "jumpleft.txt",
+    "state": "valley-firstfoot"
+  },
+  {
+    "run": "valley-step1up",
+    "rom": "source",
+    "frames": 55,
+    "input": "jumpup.txt",
+    "state": "valley-step1"
+  },
+  {
+    "run": "valley-step2",
+    "rom": "source",
+    "frames": 55,
+    "input": "jumpright.txt",
+    "state": "valley-step1up"
+  },
+  {
+    "run": "valley-step3",
+    "rom": "source",
+    "frames": 55,
+    "input": "jump24right.txt",
+    "state": "valley-step2"
+  },
+  {
+    "run": "valley-step4",
+    "rom": "source",
+    "frames": 55,
+    "input": "jump16right.txt",
+    "state": "valley-step3"
+  },
+  {
+    "run": "valley-step5",
+    "rom": "source",
+    "frames": 55,
+    "input": "lateleft.txt",
+    "state": "valley-step4"
+  },
+  {
+    "run": "valley-step6",
+    "rom": "source",
+    "frames": 55,
+    "input": "jump24left.txt",
+    "state": "valley-step5"
+  },
+  {
+    "run": "valley-step7attack",
+    "rom": "source",
+    "frames": 55,
+    "input": "leftjumpattack.txt",
+    "state": "valley-step6"
+  },
+  {
+    "run": "valley-step9",
+    "rom": "source",
+    "frames": 55,
+    "input": "jump16left.txt",
+    "state": "valley-step7attack"
+  },
+  {
+    "run": "valley-bridge",
+    "rom": "source",
+    "frames": 55,
+    "input": "jump16left.txt",
+    "state": "valley-step9"
+  },
+  {
+    "run": "valley-crossbridge",
+    "rom": "source",
+    "frames": 100,
+    "input": "left.txt",
+    "state": "valley-bridge"
+  },
+  {
+    "run": "valley-leftside",
+    "rom": "source",
+    "frames": 140,
+    "input": "left.txt",
+    "state": "valley-crossbridge"
+  },
+  {
+    "run": "valley-gap2",
+    "rom": "source",
+    "frames": 55,
+    "input": "jumpleft.txt",
+    "state": "valley-leftside"
+  }
+]
