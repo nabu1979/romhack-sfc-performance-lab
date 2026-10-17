@@ -1,0 +1,54 @@
+{
+  "state": "df-light1start",
+  "state_sha256": "cb882dc15ec9e96c12d6804a28f91e462f898388aec0885e4045c7e782a27b85",
+  "input": "tools/df-lightning-cycle.inputs.txt",
+  "input_sha256": "038eebc337fb0b4c5f52fe1408964c2daff61de502f5b42034b879c9f11bcdee",
+  "frames": 240,
+  "builds": {
+    "original": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 24284114,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 12,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 24284114,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 12,
+      "high_rom_oam": 1680316,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "video_rows": 240,
+      "reference_video_rows": 240,
+      "oam_call_count_equal": true,
+      "normal": 240,
+      "busy": 0,
+      "oam_calls": 240,
+      "oam_clocks": 20822642,
+      "video_diff_frames": 112,
+      "oam_output_diffs": 112,
+      "apu_commands_equal": true,
+      "apu_writes": 12,
+      "high_rom_oam": 1680316,
+      "high_rom_other": 0
+    }
+  }
+}

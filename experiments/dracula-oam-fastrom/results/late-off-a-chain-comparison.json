@@ -50,5 +50,7 @@
       "high_rom_oam": 0,
       "high_rom_other": 4466759
     }
-  }
+  },
+  "instruction_observer_enabled": false,
+  "counter_validity_note": "Instruction/DMA hooks were disabled; passive memory hook remained enabled. NMI/OAM counters and high-ROM OAM/other classification are unavailable, not zero. Use only AV/lowRAM/state observer-on/off equivalence from the dedicated report."
 }

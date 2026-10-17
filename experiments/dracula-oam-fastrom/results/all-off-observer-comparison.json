@@ -1,0 +1,26 @@
+{
+  "new_probe_sha256": "56932d28d709907b258f6ac1438f15abf158044905ba93a1566743ad24d054de",
+  "builds": {
+    "original": {
+      "frames": 1270,
+      "video_audio_rows_equal": true,
+      "lowram_equal": true,
+      "state_equal": true,
+      "instruction_transfer_memory_hooks": "all null"
+    },
+    "control": {
+      "frames": 1270,
+      "video_audio_rows_equal": true,
+      "lowram_equal": true,
+      "state_equal": true,
+      "instruction_transfer_memory_hooks": "all null"
+    },
+    "fast": {
+      "frames": 1270,
+      "video_audio_rows_equal": true,
+      "lowram_equal": true,
+      "state_equal": true,
+      "instruction_transfer_memory_hooks": "all null"
+    }
+  }
+}

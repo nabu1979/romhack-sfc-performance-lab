@@ -17,7 +17,7 @@
     "all emulators",
     "real hardware"
   ],
-  "status": "in_progress",
+  "status": "completed",
   "completed_evidence": {
     "source_and_relocation": "expanded-artifact-integrity.json; static-oam-audit.json",
     "late_stages": "late-cmp-8-chain-comparison.json (895f); late-cmp-a-chain-comparison.json (1270f)",
@@ -26,11 +26,16 @@
     "lifecycle": "late-life-cmp-death-comparison.json; late-life-cmp-gameover-continue-comparison.json",
     "replay": "replay-b3-slogra-defeat-summary.json; 24 ordinary-input checkpoints exactly reproduced",
     "audio": "gears-audio-statistics.json; lifecycle normalized APU and aligned PCM reports",
-    "observer_off": "late-off-observer-comparison.json (1270f)"
+    "observer_off": "all-off-observer-comparison.json (1270f per build; instruction, transfer, memory hooks all null; AV/lowRAM/state match observer-on)",
+    "mode7": "m46-rotation-first-comparison.json (400f exact video/OAM/APU); followup880f normal progression",
+    "final_boss_and_ending": "df-final-validation-summary.json; df-ending-continuation.json; all three terminal screens and300f stable"
   },
-  "pending": [
-    "4-stage Mode7 room",
-    "Dracula lightning/defeat/orb/ending comparison",
-    "final report and package integrity/readback"
+  "pending": [],
+  "limits": [
+    "Representative segments from naturally generated shared states, not full independent playthroughs",
+    "Second4-2 rotation/exit not reached",
+    "Stage6 collapse/boss not reached",
+    "Gaibon defeat/Death fight not tested",
+    "Real hardware/other emulators/listening equivalence unverified"
   ]
 }

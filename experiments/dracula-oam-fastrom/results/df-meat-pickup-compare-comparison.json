@@ -1,0 +1,55 @@
+{
+  "state": "df-meat2",
+  "state_sha256": "025cc58de0320f297cc40c43fe39675eb05ae71c5d597361df8fcbc77fc44798",
+  "input": "tools/df-meat-collected.inputs.txt",
+  "input_sha256": "915eee8e53e18a890b022e304cf2dfccad12e5536ced60811d9feab5f8fb3442",
+  "frames": 65,
+  "instruction_observer_enabled": true,
+  "builds": {
+    "original": {
+      "video_rows": 65,
+      "reference_video_rows": 65,
+      "oam_call_count_equal": true,
+      "normal": 65,
+      "busy": 0,
+      "oam_calls": 65,
+      "oam_clocks": 4117634,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 2,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "video_rows": 65,
+      "reference_video_rows": 65,
+      "oam_call_count_equal": true,
+      "normal": 65,
+      "busy": 0,
+      "oam_calls": 65,
+      "oam_clocks": 4117634,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 2,
+      "high_rom_oam": 286198,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "video_rows": 65,
+      "reference_video_rows": 65,
+      "oam_call_count_equal": true,
+      "normal": 65,
+      "busy": 0,
+      "oam_calls": 65,
+      "oam_clocks": 3528048,
+      "video_diff_frames": 20,
+      "oam_output_diffs": 21,
+      "apu_commands_equal": true,
+      "apu_writes": 2,
+      "high_rom_oam": 286198,
+      "high_rom_other": 0
+    }
+  }
+}

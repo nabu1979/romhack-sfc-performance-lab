@@ -1,0 +1,55 @@
+{
+  "state": "m46-stage4-rotationfresh",
+  "state_sha256": "de09fa96f621d893ddf08ac2550719b7f5c3bec95751b2a44eb000c05b14e3ab",
+  "input": "tools/m46-stage4-rotationlandfight.inputs.txt",
+  "input_sha256": "0b246090f23aa35499655deab45bee8c232f5cc5457e4c0e53c415a068913f00",
+  "frames": 880,
+  "instruction_observer_enabled": true,
+  "builds": {
+    "original": {
+      "video_rows": 880,
+      "reference_video_rows": 880,
+      "oam_call_count_equal": true,
+      "normal": 880,
+      "busy": 0,
+      "oam_calls": 880,
+      "oam_clocks": 42158300,
+      "video_diff_frames": 0,
+      "oam_output_diffs": 0,
+      "apu_commands_equal": true,
+      "apu_writes": 19,
+      "high_rom_oam": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "video_rows": 880,
+      "reference_video_rows": 880,
+      "oam_call_count_equal": true,
+      "normal": 880,
+      "busy": 0,
+      "oam_calls": 880,
+      "oam_clocks": 42142124,
+      "video_diff_frames": 34,
+      "oam_output_diffs": 35,
+      "apu_commands_equal": true,
+      "apu_writes": 19,
+      "high_rom_oam": 2916343,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "video_rows": 880,
+      "reference_video_rows": 880,
+      "oam_call_count_equal": true,
+      "normal": 880,
+      "busy": 0,
+      "oam_calls": 880,
+      "oam_clocks": 36271274,
+      "video_diff_frames": 103,
+      "oam_output_diffs": 104,
+      "apu_commands_equal": false,
+      "apu_writes": 20,
+      "high_rom_oam": 2926926,
+      "high_rom_other": 0
+    }
+  }
+}

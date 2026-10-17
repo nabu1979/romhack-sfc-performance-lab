@@ -1,0 +1,73 @@
+{
+  "frames": 3600,
+  "source_state": "df-ending-credits-probe",
+  "source_state_sha256": "e12659834c75a8086d57f63f3cc684c36770d034bc1261f71c4604a76cf63acf",
+  "stems": {
+    "original": [
+      "df-ending-credits-compare-original"
+    ],
+    "control": [
+      "df-ending-credits-compare-control"
+    ],
+    "fast": [
+      "df-ending-credits-fastpart1",
+      "df-ending-credits-fastpart2",
+      "df-ending-credits-fastpart3"
+    ]
+  },
+  "timed_out_full_fast_run_excluded": "results/df-ending-credits-compare-fast-run.json",
+  "audio_cumulative_hashes_not_compared": true,
+  "builds": {
+    "original": {
+      "completed_run_count": 1,
+      "video_rows": 3600,
+      "video_diff_frames": 0,
+      "first_video_difference": null,
+      "oam_calls": 3303,
+      "reference_oam_calls": 3303,
+      "oam_output_diffs": 0,
+      "oam_clocks": 275505158,
+      "normal_nmi": 3303,
+      "busy_nmi": 116,
+      "apu_port_value_sequence_equal": null,
+      "apu_trace_configuration_enabled": true,
+      "apu_observation_status": "zero_writes_no_audio_conclusion",
+      "apu_writes": 0,
+      "high_rom_other": 0
+    },
+    "control": {
+      "completed_run_count": 1,
+      "video_rows": 3600,
+      "video_diff_frames": 1843,
+      "first_video_difference": 402,
+      "oam_calls": 3303,
+      "reference_oam_calls": 3303,
+      "oam_output_diffs": 1348,
+      "oam_clocks": 275656616,
+      "normal_nmi": 3303,
+      "busy_nmi": 116,
+      "apu_port_value_sequence_equal": null,
+      "apu_trace_configuration_enabled": true,
+      "apu_observation_status": "zero_writes_no_audio_conclusion",
+      "apu_writes": 0,
+      "high_rom_other": 0
+    },
+    "fast": {
+      "completed_run_count": 3,
+      "video_rows": 3600,
+      "video_diff_frames": 2722,
+      "first_video_difference": 404,
+      "oam_calls": 3314,
+      "reference_oam_calls": 3303,
+      "oam_output_diffs": 1327,
+      "oam_clocks": 235015228,
+      "normal_nmi": 3314,
+      "busy_nmi": 105,
+      "apu_port_value_sequence_equal": null,
+      "apu_trace_configuration_enabled": true,
+      "apu_observation_status": "zero_writes_no_audio_conclusion",
+      "apu_writes": 0,
+      "high_rom_other": 0
+    }
+  }
+}
