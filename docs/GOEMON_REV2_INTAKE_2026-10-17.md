@@ -28,7 +28,7 @@ The [Japanese translation project's own page](https://www.translated.games/snes/
 ## Repository and measurement basis
 Main was inspected and rechecked at bf7ce18c46cd1bafb4a437223c7d7281fd06640d. README and independence/scope guidance were read. Root AGENTS.md returns 404, and the complete recursive tree contains no AGENTS.md.
 
-The existing [bsnes foundation](../../experiments/bsnes-sa1/README.md) pins upstream 78474e5d39f58872dc21aca18cf9eb583b147fe7. The [Chou investigation](../../experiments/chou-normal-play/README.md) documents the normal-game harness and staged dependencies; these are research scripts rather than a clean-install emulator package. Reuse the pinned accurate core and bounded execution practice, but create separate Goemon observation hooks and scripts.
+The existing [bsnes foundation](../experiments/bsnes-sa1/README.md) pins upstream 78474e5d39f58872dc21aca18cf9eb583b147fe7. The [Chou investigation](../experiments/chou-normal-play/README.md) documents the normal-game harness and staged dependencies; these are research scripts rather than a clean-install emulator package. Reuse the pinned accurate core and bounded execution practice, but create separate Goemon observation hooks and scripts.
 
 ## Current blocker and unexecuted work
 Shell execution failed with: No usable execution environment is available. File materialization failed with: download_file requires a ready execution workspace. Consequently no bsnes build, baseline gameplay run, hot-path profiling, candidate ROM generation, regression run, repository Python test, or release packaging has run for Goemon. No speedup or compatibility claim is justified.
