@@ -1,0 +1,202 @@
+{
+  "first_lowram_difference_excluding_0094_0095_and_1e00_1fff": {
+    "frame": 41,
+    "addresses": [
+      "0xa48",
+      "0xa49"
+    ]
+  },
+  "state41_spawn_word": {
+    "source": "0xffe0",
+    "fast": "0x120"
+  },
+  "comparisons": {
+    "video": {
+      "different_frames": 446,
+      "first": 54
+    },
+    "dma_hash": {
+      "different_frames": 448,
+      "first": 52
+    },
+    "dma_events": {
+      "different_frames": 111,
+      "first": 388
+    },
+    "mode": {
+      "different_frames": 0,
+      "first": null
+    },
+    "state": {
+      "different_frames": 0,
+      "first": null
+    },
+    "frame_counter": {
+      "different_frames": 0,
+      "first": null
+    },
+    "normal_nmi": {
+      "different_frames": 0,
+      "first": null
+    },
+    "busy_nmi": {
+      "different_frames": 0,
+      "first": null
+    },
+    "state_dispatch": {
+      "different_frames": 0,
+      "first": null
+    },
+    "play_dispatch": {
+      "different_frames": 0,
+      "first": null
+    },
+    "scene_kind": {
+      "different_frames": 0,
+      "first": null
+    },
+    "pause": {
+      "different_frames": 0,
+      "first": null
+    }
+  },
+  "source_control_lowram_equal": true,
+  "replay43_lowram_matches_original_prefix": {
+    "source": true,
+    "fast": true
+  },
+  "cpu_path_observations": {
+    "source": {
+      "03bb4a": {
+        "seen": true,
+        "accumulator_before": "15da"
+      },
+      "03bb50": {
+        "seen": false,
+        "accumulator_before": null
+      },
+      "03bb53": {
+        "seen": true,
+        "accumulator_before": "ffe0"
+      },
+      "06c51d": {
+        "seen": true,
+        "accumulator_before": "ffe0"
+      },
+      "crossframe_nmis": 0
+    },
+    "fast": {
+      "03bb4a": {
+        "seen": true,
+        "accumulator_before": "614f"
+      },
+      "03bb50": {
+        "seen": true,
+        "accumulator_before": "ffe0"
+      },
+      "03bb53": {
+        "seen": true,
+        "accumulator_before": "0120"
+      },
+      "06c51d": {
+        "seen": true,
+        "accumulator_before": "0120"
+      },
+      "crossframe_nmis": 0
+    }
+  },
+  "unaltered_code_ranges": [
+    {
+      "cpu_range": [
+        "0x80b4",
+        "0x80c4"
+      ],
+      "rom_offset": 180,
+      "length": 16,
+      "all_equal": true,
+      "sha256": {
+        "source": "3d31d2005de3c0c044f87cc0e5c51d01ef34b2a9e5058a5fb797476914db8b6c",
+        "control": "3d31d2005de3c0c044f87cc0e5c51d01ef34b2a9e5058a5fb797476914db8b6c",
+        "fast": "3d31d2005de3c0c044f87cc0e5c51d01ef34b2a9e5058a5fb797476914db8b6c"
+      }
+    },
+    {
+      "cpu_range": [
+        "0x3bb40",
+        "0x3bb5b"
+      ],
+      "rom_offset": 113472,
+      "length": 27,
+      "all_equal": true,
+      "sha256": {
+        "source": "8ce58caf39b8b6cd6ddb6bb691659ebf61354de3d518cfa6c381dcbf08d86a07",
+        "control": "8ce58caf39b8b6cd6ddb6bb691659ebf61354de3d518cfa6c381dcbf08d86a07",
+        "fast": "8ce58caf39b8b6cd6ddb6bb691659ebf61354de3d518cfa6c381dcbf08d86a07"
+      }
+    },
+    {
+      "cpu_range": [
+        "0x6c51b",
+        "0x6c52d"
+      ],
+      "rom_offset": 214299,
+      "length": 18,
+      "all_equal": true,
+      "sha256": {
+        "source": "8cd5468c68334e7297892fab90ac50bbcf659b197f713316ae6ef567cf8a47c6",
+        "control": "8cd5468c68334e7297892fab90ac50bbcf659b197f713316ae6ef567cf8a47c6",
+        "fast": "8cd5468c68334e7297892fab90ac50bbcf659b197f713316ae6ef567cf8a47c6"
+      }
+    }
+  ],
+  "apu": {
+    "normalized_counts": {
+      "source": 24,
+      "fast": 28
+    },
+    "identical_initial_operations_including_frame": 17,
+    "first_sequence_divergence": {
+      "source": {
+        "frame": 391,
+        "port": "0x2140",
+        "value": "0x6"
+      },
+      "fast": {
+        "frame": 387,
+        "port": "0x2140",
+        "value": "0x3e"
+      }
+    },
+    "normalization": "All captured writes target2140; collapse adjacent identical commands."
+  },
+  "input_hashes": {
+    "source.lowram": "a217a59f8fe80d0c9b1a62e945738bdebe711ec443d276a50edf3c7d3c25f367",
+    "source.av.csv": "f7efed98e281979eb1006c33598ec0682aabb4dbd36ed0f8a8abd95ceb1356ba",
+    "source.branches.tsv": "8430b7e6e09586341a65221aa52809c1f09461f0265d29578a711c5a8c1aa9dd",
+    "source.nmi.tsv": "a690ac789a33e41a644c6c49f0e3068f7105defbb6554279e7f5b93cbc6fbc61",
+    "source.ppu.tsv": "6be34b125e2963b0147b41b30c43d0700846b545af0f57d42fc814d6ce4dc770",
+    "control.lowram": "a217a59f8fe80d0c9b1a62e945738bdebe711ec443d276a50edf3c7d3c25f367",
+    "control.av.csv": "f7efed98e281979eb1006c33598ec0682aabb4dbd36ed0f8a8abd95ceb1356ba",
+    "control.branches.tsv": "8430b7e6e09586341a65221aa52809c1f09461f0265d29578a711c5a8c1aa9dd",
+    "control.nmi.tsv": "a690ac789a33e41a644c6c49f0e3068f7105defbb6554279e7f5b93cbc6fbc61",
+    "control.ppu.tsv": "6be34b125e2963b0147b41b30c43d0700846b545af0f57d42fc814d6ce4dc770",
+    "fast.lowram": "5c317922943e3af78ec7ad8ca6ed75c605bcf5487c8c1fc1e00d560590c634e8",
+    "fast.av.csv": "6ad51d1136cf7008fa5bfe313c2aab1f6de05a790d99cb197d3d5268a1519042",
+    "fast.branches.tsv": "8430b7e6e09586341a65221aa52809c1f09461f0265d29578a711c5a8c1aa9dd",
+    "fast.nmi.tsv": "354b7e93f5057d3991128ae97db8f42651440ade54d0f6853bc864eb588a4934",
+    "fast.ppu.tsv": "b5962ff2a2b8088e5ac490bb9d84ac97d2978b99c94c40d7dc36c9388fa3c4dd"
+  },
+  "prefix_trace_hashes": {
+    "source": "6a334e774ce92cf4df55275c30286989dac9fcf9166fc09715fc4ba6abeb1b22",
+    "fast": "6a6afe88bd9cd7a292421ec16d07c93577990dc2666766002fd278e0d2701122"
+  },
+  "limits": [
+    "Unique instruction trace records first visit per PC/width, not every loop iteration. Exact idle-loop iteration counts were not measured.",
+    "Exclusion of upper lowRAM is a diagnostic comparison mask, not a claim that every excluded byte is semantically irrelevant.",
+    "First spawn difference is explained; later outcomes and overall safety/equivalence are not proven."
+  ],
+  "replay43_all_av_fields_match_original_prefix": {
+    "source": true,
+    "fast": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "a": "stage9-approachcombat-source",
+  "b": "stage9-approachcombat-fast",
+  "raw_writes": [
+    35,
+    36
+  ],
+  "raw_equal": false,
+  "normalized_operations": [
+    24,
+    28
+  ],
+  "normalized_equal": false,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}

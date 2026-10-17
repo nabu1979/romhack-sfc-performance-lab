@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/source.sfc",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+    "300",
+    "/tmp/goemon-audio-comparison/private/lake-pause-source",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/pauseonce.txt",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage7enterlake.state"
+  ],
+  "executable_sha256": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+  "wall_seconds": 4.187735925001107,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149384,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom",
+    "300",
+    "/tmp/goemon-audio-comparison/private/stage9-escape-fast",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/breakwall.txt",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-walltarget.state"
+  ],
+  "environment": {
+    "SFC_TEST_MEMSEL": "1",
+    "SFC_AUDIO_RAW": "/tmp/goemon-audio-comparison/private/stage9-escape-fast.f64le"
+  },
+  "input_sha256": {
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/goemon-probe": "e9b8bb2f2665f9be78209da3960faef89e20cccfd43ce9e2091dc356e05df0ae",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/fast.sfc": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/source/manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/breakwall.txt": "e2f5d913a141633b532636cb0915ded66cd677c34302217daaa2d0f2203b2f7c",
+    "/workspace/scratch/879b949cdddc/goemon-release-validation/experiments/goemon-rev2/recovery/private/runs/stage9-walltarget.state": "739ab8c72bbb0a7e453d7c96036694a7fd2ef97b12df05d12ff950cb51427360"
+  },
+  "window": "stage9-escape",
+  "variant": "fast",
+  "frames_requested": 300
+}

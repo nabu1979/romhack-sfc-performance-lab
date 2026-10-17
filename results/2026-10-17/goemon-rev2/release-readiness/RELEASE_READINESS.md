@@ -66,6 +66,20 @@ The preserved normal-controller route was replayed from a verified original cold
 
 All 467,329 non-APU PPU records match frame/address/value/order, with timing changes. Normalized APU operations match all 341 values/order, while PCM timing/hash and some raw RAM bytes differ. This is not an audio listening pass or full-state identity. The complete ROM-free route, bounded-run records, reproduction and analysis scripts are in night-recheck/NIGHT_RASTER_RECHECK.md. No ROM changes were made.
 
+## Rooftop approach: first divergence traced to original PRNG
+
+A new shared-state 500-frame gunman/movement/jump/attack window has exact original/control AV equality, but candidate DMA hash diverges at f52 and video at f54. All selected logical counters remain equal: 500 ordinary gameplay updates, zero busy NMIs, mode 6/state 10. These differences are retained, not masked or labelled a regression pass.
+
+The first object-state difference is f41 at $0A48–49, source $FFE0 and candidate $0120. A 43-frame instruction-observation replay exactly reproduces the original run's lowRAM and all AV columns. It shows the existing code loading $0094 and using its low bit to select the opposite off-screen spawn coordinates (-32 or 288), then copying that parameter via $0018 to object base $0A40 + $08. The main idle loop repeatedly adds $003A into $0094; identical logical-update counts do not synchronize this timing-dependent PRNG. Relevant code ranges are byte-identical in all three ROMs. Before f41, all lowRAM outside $0094–95 and $1E00–1FFF matches. OAM begins diverging at f51; normalized APU contents/times match the first 17 operations through f340, then later sound events differ.
+
+This establishes the first enemy-placement difference as an existing speed-sensitive random selection, rather than a corrupt initial transfer or missed update. Later enemy positions and player damage differ materially, so this is not a same-event comparison after f41 and does not prove all subsequent differences harmless. Full evidence and reproducible diagnostic scripts are in approach-rng-audit/. No ROM change was made or justified by this first-divergence diagnosis.
+
+## Further normal navigation and private listening material
+
+Normal controller navigation subsequently climbed both ladders above the final-stage town, broke the upper pot, defeated its guard, collected the recovery item, and reached the moving cloud platforms. Failed jumps and deaths remain in the execution records. These are navigation coverage, not a boss-entry or paired-regression pass; the final castle and bosses remain unverified at this checkpoint.
+
+Four private comparison WAVs were prepared: source/candidate for a lake pause/BGM window and the prison escape transition, each 300 frames (about five seconds). They use matched state/input and MEMSEL 0/1; raw output is float64 stereo resampled by the existing frontend to 48 kHz, converted to PCM16 without level normalization or time alignment. WAV readback and AV sample counts were checked. Only reproduction scripts, hashes and metadata are saved under audio-review/. WAV/PCM stays private. No listening was performed; waveform metadata is not perceptual validation.
+
 ## Release status and outstanding checks
 
 The user's goal is preserved original content and ordinary playable quality; removing every slowdown is not required. Existing stage-six measured improvement remains valid within its stated scope. The stationary and short action stage-eight/nine windows match video/DMA/selected state; the longer escape route has the documented timing and APU qualifications above. No ROM code changes were justified by this checkpoint.

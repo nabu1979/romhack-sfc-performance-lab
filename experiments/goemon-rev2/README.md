@@ -1,3 +1,15 @@
+# Goemon Japanese Rev 2 FastROM
+
+## Current candidate: v0.2
+
+The private playable v0.2 build adds the existing terrain routine's FastROM mirror to the OAM improvement. See the [v0.2 implementation checkpoint](../../results/2026-10-17/goemon-rev2/V02_CHECKPOINT.md), [current validation evidence](../../results/2026-10-17/goemon-rev2/release-readiness/RELEASE_READINESS.md), and [v1.0 gates](../../results/2026-10-17/goemon-rev2/release-readiness/RELEASE_GATE.md). Recovered sources were clean-built and artifact/IPS reconstruction rechecked. The controlled stage-six 300-frame heavy window improves from 297 to 299 updates; other scenes and full-game performance are not inferred. Boss/final-sequence and actual listening checks remain open; v1.0 is not declared.
+
+Use [release-v0.2/build_patch.py](release-v0.2/build_patch.py) with the exact owner-supplied source to reproduce the current candidate. [release-v0.2/README-ja.txt](release-v0.2/README-ja.txt) documents its delivery scope. ROMs and private states are not stored here.
+
+## Historical initial OAM-only checkpoint
+
+The following records the earlier OAM-only builder, its cost measurements and the outage at that time. Its recovery/heavy-load/pause statements are historical, superseded by the current links above.
+
 # Goemon Japanese Rev 2 OAM FastROM candidate
 This is a recoverable research checkpoint, not a completed slowdown-improvement release.
 

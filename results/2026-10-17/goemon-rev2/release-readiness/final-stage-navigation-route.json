@@ -1,0 +1,655 @@
+{
+  "target": "ordinary upper cloud platform; not final-castle/boss completion",
+  "checkpoint": "stage9-upcloud",
+  "ancestry_oldest_first": [
+    {
+      "name": "boot",
+      "rom": "source.sfc",
+      "frames": 1200,
+      "input": "none.txt",
+      "state": "-",
+      "manifest": "boot.inputs.json"
+    },
+    {
+      "name": "continuemenu",
+      "rom": "source.sfc",
+      "frames": 180,
+      "input": "continuemenu.txt",
+      "state": "boot.state",
+      "manifest": "continuemenu.inputs.json"
+    },
+    {
+      "name": "passwordmenu",
+      "rom": "source.sfc",
+      "frames": 300,
+      "input": "none.txt",
+      "state": "continuemenu.state",
+      "manifest": "passwordmenu.inputs.json"
+    },
+    {
+      "name": "diarymenu",
+      "rom": "source.sfc",
+      "frames": 300,
+      "input": "diarymenu.txt",
+      "state": "passwordmenu.state",
+      "manifest": "diarymenu.inputs.json"
+    },
+    {
+      "name": "stage9fast",
+      "rom": "fast.sfc",
+      "frames": 3128,
+      "input": "password9.txt",
+      "state": "diarymenu.state",
+      "manifest": "stage9fast.inputs.json"
+    },
+    {
+      "name": "stage9-action-source",
+      "rom": "source.sfc",
+      "frames": 1200,
+      "input": "attackright.txt",
+      "state": "stage9fast.state",
+      "manifest": "stage9-action-source.inputs.json"
+    },
+    {
+      "name": "stage9-downtest",
+      "rom": "fast.sfc",
+      "frames": 150,
+      "input": "holddown.txt",
+      "state": "stage9-action-source.state",
+      "manifest": "stage9-downtest.inputs.json"
+    },
+    {
+      "name": "stage9-west",
+      "rom": "fast.sfc",
+      "frames": 600,
+      "input": "holdleft.txt",
+      "state": "stage9-downtest.state",
+      "manifest": "stage9-west.inputs.json"
+    },
+    {
+      "name": "stage9-combat-source",
+      "rom": "source.sfc",
+      "frames": 1200,
+      "input": "westcombat.txt",
+      "state": "stage9-west.state",
+      "manifest": "stage9-combat-source.inputs.json"
+    },
+    {
+      "name": "stage9-westnorth",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "holdup.txt",
+      "state": "stage9-combat-source.state",
+      "manifest": "stage9-westnorth.inputs.json"
+    },
+    {
+      "name": "stage9-eastscan",
+      "rom": "fast.sfc",
+      "frames": 300,
+      "input": "holdright.txt",
+      "state": "stage9-westnorth.state",
+      "manifest": "stage9-eastscan.inputs.json"
+    },
+    {
+      "name": "stage9-middoor",
+      "rom": "fast.sfc",
+      "frames": 50,
+      "input": "holdright.txt",
+      "state": "stage9-eastscan.state",
+      "manifest": "stage9-middoor.inputs.json"
+    },
+    {
+      "name": "stage9-stairapproach",
+      "rom": "fast.sfc",
+      "frames": 235,
+      "input": "holdright.txt",
+      "state": "stage9-middoor.state",
+      "manifest": "stage9-stairapproach.inputs.json"
+    },
+    {
+      "name": "stage9-stairs",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "holdup.txt",
+      "state": "stage9-stairapproach.state",
+      "manifest": "stage9-stairs.inputs.json"
+    },
+    {
+      "name": "stage9-gapalign",
+      "rom": "fast.sfc",
+      "frames": 48,
+      "input": "holdleft.txt",
+      "state": "stage9-stairs.state",
+      "manifest": "stage9-gapalign.inputs.json"
+    },
+    {
+      "name": "stage9-middlefloor",
+      "rom": "fast.sfc",
+      "frames": 300,
+      "input": "holdup.txt",
+      "state": "stage9-gapalign.state",
+      "manifest": "stage9-middlefloor.inputs.json"
+    },
+    {
+      "name": "stage9-gapalign2",
+      "rom": "fast.sfc",
+      "frames": 56,
+      "input": "holdleft.txt",
+      "state": "stage9-middlefloor.state",
+      "manifest": "stage9-gapalign2.inputs.json"
+    },
+    {
+      "name": "stage9-middlefloor2",
+      "rom": "fast.sfc",
+      "frames": 180,
+      "input": "holdup.txt",
+      "state": "stage9-gapalign2.state",
+      "manifest": "stage9-middlefloor2.inputs.json"
+    },
+    {
+      "name": "stage9-middlemove",
+      "rom": "fast.sfc",
+      "frames": 210,
+      "input": "holdleft.txt",
+      "state": "stage9-middlefloor2.state",
+      "manifest": "stage9-middlemove.inputs.json"
+    },
+    {
+      "name": "stage9-upperalign",
+      "rom": "fast.sfc",
+      "frames": 32,
+      "input": "holdleft.txt",
+      "state": "stage9-middlemove.state",
+      "manifest": "stage9-upperalign.inputs.json"
+    },
+    {
+      "name": "stage9-upperfloor",
+      "rom": "fast.sfc",
+      "frames": 300,
+      "input": "holdup.txt",
+      "state": "stage9-upperalign.state",
+      "manifest": "stage9-upperfloor.inputs.json"
+    },
+    {
+      "name": "stage9-lordapproach",
+      "rom": "fast.sfc",
+      "frames": 180,
+      "input": "holdright.txt",
+      "state": "stage9-upperfloor.state",
+      "manifest": "stage9-lordapproach.inputs.json"
+    },
+    {
+      "name": "stage9-lordalign",
+      "rom": "fast.sfc",
+      "frames": 45,
+      "input": "holdleft.txt",
+      "state": "stage9-lordapproach.state",
+      "manifest": "stage9-lordalign.inputs.json"
+    },
+    {
+      "name": "stage9-lordenter",
+      "rom": "fast.sfc",
+      "frames": 300,
+      "input": "holdup.txt",
+      "state": "stage9-lordalign.state",
+      "manifest": "stage9-lordenter.inputs.json"
+    },
+    {
+      "name": "stage9-lordtalk",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "dialogb.txt",
+      "state": "stage9-lordenter.state",
+      "manifest": "stage9-lordtalk.inputs.json"
+    },
+    {
+      "name": "stage9-lorddone",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "pressb.txt",
+      "state": "stage9-lordtalk.state",
+      "manifest": "stage9-lorddone.inputs.json"
+    },
+    {
+      "name": "stage9-lordexit",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "holddown.txt",
+      "state": "stage9-lorddone.state",
+      "manifest": "stage9-lordexit.inputs.json"
+    },
+    {
+      "name": "stage9-leavelordside",
+      "rom": "fast.sfc",
+      "frames": 50,
+      "input": "holdleft.txt",
+      "state": "stage9-lordexit.state",
+      "manifest": "stage9-leavelordside.inputs.json"
+    },
+    {
+      "name": "stage9-safeheight",
+      "rom": "fast.sfc",
+      "frames": 55,
+      "input": "holdup.txt",
+      "state": "stage9-leavelordside.state",
+      "manifest": "stage9-safeheight.inputs.json"
+    },
+    {
+      "name": "stage9-upperwest",
+      "rom": "fast.sfc",
+      "frames": 1100,
+      "input": "westcombat.txt",
+      "state": "stage9-safeheight.state",
+      "manifest": "stage9-upperwest.inputs.json"
+    },
+    {
+      "name": "stage9-lordroomexit",
+      "rom": "fast.sfc",
+      "frames": 185,
+      "input": "holdright.txt",
+      "state": "stage9-upperwest.state",
+      "manifest": "stage9-lordroomexit.inputs.json"
+    },
+    {
+      "name": "stage9-midreturn",
+      "rom": "fast.sfc",
+      "frames": 220,
+      "input": "holddown.txt",
+      "state": "stage9-lordroomexit.state",
+      "manifest": "stage9-midreturn.inputs.json"
+    },
+    {
+      "name": "stage9-returnalign",
+      "rom": "fast.sfc",
+      "frames": 44,
+      "input": "holdleft.txt",
+      "state": "stage9-midreturn.state",
+      "manifest": "stage9-returnalign.inputs.json"
+    },
+    {
+      "name": "stage9-returnmiddle",
+      "rom": "fast.sfc",
+      "frames": 200,
+      "input": "holddown.txt",
+      "state": "stage9-returnalign.state",
+      "manifest": "stage9-returnmiddle.inputs.json"
+    },
+    {
+      "name": "stage9-leftgap",
+      "rom": "fast.sfc",
+      "frames": 248,
+      "input": "holdleft.txt",
+      "state": "stage9-returnmiddle.state",
+      "manifest": "stage9-leftgap.inputs.json"
+    },
+    {
+      "name": "stage9-leftupper",
+      "rom": "fast.sfc",
+      "frames": 300,
+      "input": "holdup.txt",
+      "state": "stage9-leftgap.state",
+      "manifest": "stage9-leftupper.inputs.json"
+    },
+    {
+      "name": "stage9-leftgapalign",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "holdright.txt",
+      "state": "stage9-leftupper.state",
+      "manifest": "stage9-leftgapalign.inputs.json"
+    },
+    {
+      "name": "stage9-leftupper2",
+      "rom": "fast.sfc",
+      "frames": 300,
+      "input": "holdup.txt",
+      "state": "stage9-leftgapalign.state",
+      "manifest": "stage9-leftupper2.inputs.json"
+    },
+    {
+      "name": "stage9-originalcellapproach",
+      "rom": "fast.sfc",
+      "frames": 800,
+      "input": "westattack.txt",
+      "state": "stage9-leftupper2.state",
+      "manifest": "stage9-originalcellapproach.inputs.json"
+    },
+    {
+      "name": "stage9-cellend",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "holdleft.txt",
+      "state": "stage9-originalcellapproach.state",
+      "manifest": "stage9-cellend.inputs.json"
+    },
+    {
+      "name": "stage9-cellalign",
+      "rom": "fast.sfc",
+      "frames": 50,
+      "input": "holdright.txt",
+      "state": "stage9-cellend.state",
+      "manifest": "stage9-cellalign.inputs.json"
+    },
+    {
+      "name": "stage9-initialcell",
+      "rom": "fast.sfc",
+      "frames": 300,
+      "input": "holdup.txt",
+      "state": "stage9-cellalign.state",
+      "manifest": "stage9-initialcell.inputs.json"
+    },
+    {
+      "name": "stage9-insidedoor",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "holdright.txt",
+      "state": "stage9-initialcell.state",
+      "manifest": "stage9-insidedoor.inputs.json"
+    },
+    {
+      "name": "stage9-cellwall",
+      "rom": "fast.sfc",
+      "frames": 150,
+      "input": "holdup.txt",
+      "state": "stage9-insidedoor.state",
+      "manifest": "stage9-cellwall.inputs.json"
+    },
+    {
+      "name": "stage9-walltarget",
+      "rom": "fast.sfc",
+      "frames": 24,
+      "input": "holdright.txt",
+      "state": "stage9-cellwall.state",
+      "manifest": "stage9-walltarget.inputs.json"
+    },
+    {
+      "name": "stage9-prisonescape",
+      "rom": "fast.sfc",
+      "frames": 600,
+      "input": "breakwall.txt",
+      "state": "stage9-walltarget.state",
+      "manifest": "stage9-prisonescape.inputs.json"
+    },
+    {
+      "name": "stage9-tunnel",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "attackright.txt",
+      "state": "stage9-prisonescape.state",
+      "manifest": "stage9-tunnel.inputs.json"
+    },
+    {
+      "name": "stage9-roofbase",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "eastcombat.txt",
+      "state": "stage9-tunnel.state",
+      "manifest": "stage9-roofbase.inputs.json"
+    },
+    {
+      "name": "stage9-rooflongjump",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "eastlongjump.txt",
+      "state": "stage9-roofbase.state",
+      "manifest": "stage9-rooflongjump.inputs.json"
+    },
+    {
+      "name": "stage9-roofbeyond",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "eastlongjump.txt",
+      "state": "stage9-rooflongjump.state",
+      "manifest": "stage9-roofbeyond.inputs.json"
+    },
+    {
+      "name": "stage9-yae",
+      "rom": "fast.sfc",
+      "frames": 300,
+      "input": "eastlongjump.txt",
+      "state": "stage9-roofbeyond.state",
+      "manifest": "stage9-yae.inputs.json"
+    },
+    {
+      "name": "stage9-getcheckpoint",
+      "rom": "fast.sfc",
+      "frames": 200,
+      "input": "attackright.txt",
+      "state": "stage9-yae.state",
+      "manifest": "stage9-getcheckpoint.inputs.json"
+    },
+    {
+      "name": "stage9-yaedone",
+      "rom": "fast.sfc",
+      "frames": 90,
+      "input": "pressb.txt",
+      "state": "stage9-getcheckpoint.state",
+      "manifest": "stage9-yaedone.inputs.json"
+    },
+    {
+      "name": "stage9-potapproach",
+      "rom": "fast.sfc",
+      "frames": 160,
+      "input": "attackright.txt",
+      "state": "stage9-yaedone.state",
+      "manifest": "stage9-potapproach.inputs.json"
+    },
+    {
+      "name": "stage9-potconfirm",
+      "rom": "fast.sfc",
+      "frames": 100,
+      "input": "attackright.txt",
+      "state": "stage9-potapproach.state",
+      "manifest": "stage9-potconfirm.inputs.json"
+    },
+    {
+      "name": "stage9-downhilljump",
+      "rom": "fast.sfc",
+      "frames": 360,
+      "input": "eastlongjump.txt",
+      "state": "stage9-potconfirm.state",
+      "manifest": "stage9-downhilljump.inputs.json"
+    },
+    {
+      "name": "stage9-bottomjumpattack",
+      "rom": "fast.sfc",
+      "frames": 300,
+      "input": "eastlongcombat.txt",
+      "state": "stage9-downhilljump.state",
+      "manifest": "stage9-bottomjumpattack.inputs.json"
+    },
+    {
+      "name": "stage9-checkpointrestart",
+      "rom": "fast.sfc",
+      "frames": 120,
+      "input": "none.txt",
+      "state": "stage9-bottomjumpattack.state",
+      "manifest": "stage9-checkpointrestart.inputs.json"
+    },
+    {
+      "name": "stage9-fullhealthdownhill",
+      "rom": "fast.sfc",
+      "frames": 480,
+      "input": "eastlongcombat.txt",
+      "state": "stage9-checkpointrestart.state",
+      "manifest": "stage9-fullhealthdownhill.inputs.json"
+    },
+    {
+      "name": "stage9-rooftowncross",
+      "rom": "fast.sfc",
+      "frames": 500,
+      "input": "eastlongcombat.txt",
+      "state": "stage9-fullhealthdownhill.state",
+      "manifest": "stage9-rooftowncross.inputs.json"
+    },
+    {
+      "name": "stage9-ladderjumpmid",
+      "rom": "fast.sfc",
+      "frames": 48,
+      "input": "ladderjump2.txt",
+      "state": "stage9-rooftowncross.state",
+      "manifest": "stage9-ladderjumpmid.inputs.json"
+    },
+    {
+      "name": "stage9-ladderclimb",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "holdup.txt",
+      "state": "stage9-ladderjumpmid.state",
+      "manifest": "stage9-ladderclimb.inputs.json"
+    },
+    {
+      "name": "stage9-platformedge",
+      "rom": "fast.sfc",
+      "frames": 42,
+      "input": "rightplain.txt",
+      "state": "stage9-ladderclimb.state",
+      "manifest": "stage9-platformedge.inputs.json"
+    },
+    {
+      "name": "stage9-laddertwo",
+      "rom": "fast.sfc",
+      "frames": 200,
+      "input": "ladderjump26.txt",
+      "state": "stage9-platformedge.state",
+      "manifest": "stage9-laddertwo.inputs.json"
+    },
+    {
+      "name": "stage9-highpot",
+      "rom": "fast.sfc",
+      "frames": 50,
+      "input": "attackright.txt",
+      "state": "stage9-laddertwo.state",
+      "manifest": "stage9-highpot.inputs.json"
+    },
+    {
+      "name": "stage9-highguard",
+      "rom": "fast.sfc",
+      "frames": 70,
+      "input": "westattack.txt",
+      "state": "stage9-highpot.state",
+      "manifest": "stage9-highguard.inputs.json"
+    },
+    {
+      "name": "stage9-highcheckpoint",
+      "rom": "fast.sfc",
+      "frames": 32,
+      "input": "rightplain.txt",
+      "state": "stage9-highguard.state",
+      "manifest": "stage9-highcheckpoint.inputs.json"
+    },
+    {
+      "name": "stage9-cloudone",
+      "rom": "fast.sfc",
+      "frames": 48,
+      "input": "jumpwest16.txt",
+      "state": "stage9-highcheckpoint.state",
+      "manifest": "stage9-cloudone.inputs.json"
+    },
+    {
+      "name": "stage9-cloudtwo",
+      "rom": "fast.sfc",
+      "frames": 48,
+      "input": "jumpeast22.txt",
+      "state": "stage9-cloudone.state",
+      "manifest": "stage9-cloudtwo.inputs.json"
+    },
+    {
+      "name": "stage9-cloudtwosettle",
+      "rom": "fast.sfc",
+      "frames": 6,
+      "input": "none.txt",
+      "state": "stage9-cloudtwo.state",
+      "manifest": "stage9-cloudtwosettle.inputs.json"
+    },
+    {
+      "name": "stage9-cloudthirdproper",
+      "rom": "fast.sfc",
+      "frames": 52,
+      "input": "holdwestjump.txt",
+      "state": "stage9-cloudtwosettle.state",
+      "manifest": "stage9-cloudthirdproper.inputs.json"
+    },
+    {
+      "name": "stage9-cloudthirdpause",
+      "rom": "fast.sfc",
+      "frames": 10,
+      "input": "none.txt",
+      "state": "stage9-cloudthirdproper.state",
+      "manifest": "stage9-cloudthirdpause.inputs.json"
+    },
+    {
+      "name": "stage9-cloudwait",
+      "rom": "fast.sfc",
+      "frames": 70,
+      "input": "none.txt",
+      "state": "stage9-cloudthirdpause.state",
+      "manifest": "stage9-cloudwait.inputs.json"
+    },
+    {
+      "name": "stage9-flightcheck",
+      "rom": "fast.sfc",
+      "frames": 240,
+      "input": "flyup.txt",
+      "state": "stage9-cloudwait.state",
+      "manifest": "stage9-flightcheck.inputs.json"
+    },
+    {
+      "name": "stage9-cloudphase",
+      "rom": "fast.sfc",
+      "frames": 12,
+      "input": "none.txt",
+      "state": "stage9-flightcheck.state",
+      "manifest": "stage9-cloudphase.inputs.json"
+    },
+    {
+      "name": "stage9-cloudshortcut",
+      "rom": "fast.sfc",
+      "frames": 54,
+      "input": "jumpstraight.txt",
+      "state": "stage9-cloudphase.state",
+      "manifest": "stage9-cloudshortcut.inputs.json"
+    },
+    {
+      "name": "stage9-cloudtimedwait",
+      "rom": "fast.sfc",
+      "frames": 110,
+      "input": "none.txt",
+      "state": "stage9-cloudshortcut.state",
+      "manifest": "stage9-cloudtimedwait.inputs.json"
+    },
+    {
+      "name": "stage9-cloudtimedone",
+      "rom": "fast.sfc",
+      "frames": 54,
+      "input": "jumpeast22.txt",
+      "state": "stage9-cloudtimedwait.state",
+      "manifest": "stage9-cloudtimedone.inputs.json"
+    },
+    {
+      "name": "stage9-cloudonewait",
+      "rom": "fast.sfc",
+      "frames": 20,
+      "input": "none.txt",
+      "state": "stage9-cloudtimedone.state",
+      "manifest": "stage9-cloudonewait.inputs.json"
+    },
+    {
+      "name": "stage9-cloudmoving",
+      "rom": "fast.sfc",
+      "frames": 48,
+      "input": "jumpwest38.txt",
+      "state": "stage9-cloudonewait.state",
+      "manifest": "stage9-cloudmoving.inputs.json"
+    },
+    {
+      "name": "stage9-upcloud",
+      "rom": "fast.sfc",
+      "frames": 54,
+      "input": "jumpstraight.txt",
+      "state": "stage9-cloudmoving.state",
+      "manifest": "stage9-upcloud.inputs.json"
+    }
+  ],
+  "earlier_manifest_missing": null
+}

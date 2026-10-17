@@ -1,0 +1,46 @@
+[
+  {
+    "window": "lake-pause",
+    "variant": "source",
+    "frames_logged": 300,
+    "duration": 4.991791666666667,
+    "wav_sha256": "ebb0a748618567f3a7c50d72cf3d9d9f21fd8160929fc1e625996a512c36923a",
+    "wav_reopened": true,
+    "sample_count_matches_av": true,
+    "final_state": "10",
+    "final_pause": "1"
+  },
+  {
+    "window": "lake-pause",
+    "variant": "fast",
+    "frames_logged": 300,
+    "duration": 4.991791666666667,
+    "wav_sha256": "8e83ab42cf6b69151c9eac6a56143d23ca429d9fd285892f09cfe0aaa2005f10",
+    "wav_reopened": true,
+    "sample_count_matches_av": true,
+    "final_state": "10",
+    "final_pause": "1"
+  },
+  {
+    "window": "stage9-escape",
+    "variant": "source",
+    "frames_logged": 300,
+    "duration": 4.990395833333333,
+    "wav_sha256": "1d39d47dfbedeb339ce11ff9ef02ca81e26a6799007b135989238ef1520d530f",
+    "wav_reopened": true,
+    "sample_count_matches_av": true,
+    "final_state": "10",
+    "final_pause": "0"
+  },
+  {
+    "window": "stage9-escape",
+    "variant": "fast",
+    "frames_logged": 300,
+    "duration": 4.990520833333333,
+    "wav_sha256": "b4bf8b2b0a0221387a547465d3f71bcbac434ba825fa2793ef06500280209848",
+    "wav_reopened": true,
+    "sample_count_matches_av": true,
+    "final_state": "10",
+    "final_pause": "0"
+  }
+]

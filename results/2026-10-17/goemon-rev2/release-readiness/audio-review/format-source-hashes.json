@@ -1,0 +1,8 @@
+{
+  "experiments/goemon-rev2/recovery/source/goemon-probe.cpp": "34839fe6b71e182068beaf0fe3c4989ff65ac5de6b2a46080447eb396fbac297",
+  "experiments/goemon-rev2/recovery/run_bounded.py": "36c3a5dd61f21ca14717d1504fa56f1db27c63af6052ff6febd09a8f6d30cd40",
+  "upstream/bsnes/sfc/dsp/dsp.cpp": "92cc7d367994381f3b90409df0e08d1a721975b0ee61bb8dfd6948d959e7e313",
+  "upstream/bsnes/emulator/audio/audio.hpp": "282125581f6439de879001b91be016d276a9759d68f1c6af3a093aedd2123379",
+  "upstream/bsnes/emulator/audio/audio.cpp": "04f43dbef6ad01eb532be8b9d133d745ea448ed330e823ca39658206fcf4cf4d",
+  "upstream/bsnes/emulator/audio/stream.cpp": "fc77092a2329bbb262a0ede1234f2e7ae796fd6b8d539b33d89f56c3a2e64dfc"
+}
