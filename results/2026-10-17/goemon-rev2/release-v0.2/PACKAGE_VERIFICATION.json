@@ -1,0 +1,32 @@
+{
+  "source_sha256": "9fc2d2da1d1153a7d54db066f81ee43347228458792bd1f042cab065a35c02d8",
+  "candidate_sha256": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+  "ips_sha256": "6ac7d7f5b15a8f40bd0c8d5d000644733a1ef9ae6be9943ae552bcf3806ae7e9",
+  "ips_bytes": 41,
+  "ips_records": [
+    {
+      "offset": 354,
+      "length": 1
+    },
+    {
+      "offset": 2016,
+      "length": 1
+    },
+    {
+      "offset": 32725,
+      "length": 1
+    },
+    {
+      "offset": 32732,
+      "length": 4
+    },
+    {
+      "offset": 193790,
+      "length": 1
+    }
+  ],
+  "changed_rom_bytes": 8,
+  "independent_ips_reconstruction": true,
+  "builder_tests_passed": 3,
+  "note": "Recreated from verified source after execution environment rollback. Gameplay outcomes are the previously returned measurements, not a new full-game test."
+}

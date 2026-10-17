@@ -1,0 +1,16 @@
+[
+  {
+    "path": "/workspace/scratch/879b949cdddc/goemon-delivery-v02-20261017/Goemon-Rev2-FastROM-v0.2-patch-only.zip",
+    "bytes": 22794,
+    "sha256": "0d5eec78b5e3e0002b8420ad7abdccc89fbec85f9cce8965773a44d3f24064b5",
+    "contains_rom": false,
+    "files": 11
+  },
+  {
+    "path": "/workspace/scratch/879b949cdddc/goemon-delivery-v02-20261017/Goemon-Rev2-FastROM-v0.2-private-playable.zip",
+    "bytes": 880302,
+    "sha256": "4996e6422ea6b56fe1eb6dbc4f5d1f648bec65c2b71d607301bb51cbb54bd9a8",
+    "contains_rom": true,
+    "files": 12
+  }
+]
