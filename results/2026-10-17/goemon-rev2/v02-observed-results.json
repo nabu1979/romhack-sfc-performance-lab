@@ -1,0 +1,135 @@
+{
+  "source_sha256": "9fc2d2da1d1153a7d54db066f81ee43347228458792bd1f042cab065a35c02d8",
+  "candidate_sha256": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+  "control_sha256": "2be578e825811e301a07c7e6f4819484d741fb01a05553e5df5978308a280c9d",
+  "ips_sha256": "6ac7d7f5b15a8f40bd0c8d5d000644733a1ef9ae6be9943ae552bcf3806ae7e9",
+  "runs": {
+    "lookup_heavy65": {
+      "play": 64,
+      "busy": 1,
+      "frames": 65
+    },
+    "lookup_heavy300": {
+      "play": 299,
+      "busy": 1,
+      "frames": 300
+    },
+    "lookup_control65": {
+      "play": 62,
+      "busy": 3,
+      "frames": 65
+    },
+    "lookup_lowcatch": {
+      "play": 97,
+      "busy": 3,
+      "frames": 100
+    }
+  },
+  "verified_comparisons": {
+    "control_vs_original_65": {
+      "video": 0,
+      "audio_hash": 0,
+      "dma_hash": 0,
+      "frame_counter": 0,
+      "mode": 0,
+      "state": 0
+    },
+    "stress_2400_vs_original": {
+      "video": 0,
+      "dma_hash": 0,
+      "frame_counter": 0,
+      "mode": 0,
+      "state": 0,
+      "pause": 0,
+      "audio_hash": 2249
+    },
+    "pause300_vs_original": {
+      "video": 40,
+      "audio_hash": 17,
+      "frame_counter": 0,
+      "mode": 0,
+      "state": 0,
+      "pause": 0,
+      "paused_frames": 135
+    },
+    "restart600_vs_original": {
+      "video": 0,
+      "audio_hash": 193,
+      "frame_counter": 0,
+      "mode": 0,
+      "state": 0,
+      "pause": 0,
+      "final_state": 10
+    },
+    "observer300_on_off": {
+      "video": 0,
+      "audio_hash": 0,
+      "frame_counter": 0,
+      "mode": 0,
+      "state": 0,
+      "pause": 0
+    }
+  },
+  "night": {
+    "different_frames": 146,
+    "blocks": 264,
+    "x_block": [
+      0,
+      3
+    ],
+    "y_block": [
+      39,
+      39
+    ],
+    "all_dma_and_selected_states_equal": true,
+    "audio_waveform_exactly_equal_to_v01": true,
+    "apu_normalized_counts": [
+      341,
+      341
+    ],
+    "apu_normalized_equal": true
+  },
+  "pause_raster": {
+    "different_frames": 40,
+    "blocks": 64,
+    "x_block": [
+      0,
+      1
+    ],
+    "y_block": [
+      197,
+      197
+    ],
+    "frame7_different_output_pixels": 4,
+    "frame7_bbox": [
+      4,
+      394,
+      5,
+      395
+    ]
+  },
+  "audio": {
+    "sample_rate": 48000,
+    "stereo_samples": 479186,
+    "finite": true,
+    "peak": 0.606254524109122,
+    "rms": 0.07836872271912466,
+    "max_sample_step_source": 0.23326459991265783,
+    "max_sample_step_candidate": 0.23326459991265783,
+    "spectral_cosine_min": 0.9985387523153069,
+    "spectral_cosine_median": 1,
+    "non_silent_windows": 368,
+    "window_samples": 2048,
+    "hop_samples": 1024,
+    "caution": "Objective comparison only; audio input unavailable, no listening validation claimed."
+  },
+  "nested_nmi": {
+    "inclusive_clocks": 632042,
+    "nested_clocks": 274482,
+    "outer_exclusive_difference": 357560,
+    "entry37_stack": 7928,
+    "entry38_stack": 7918,
+    "frame37_end_pc": 33153
+  },
+  "coldplay2100": "Started; completion not retrieved because exec transport disconnected."
+}
