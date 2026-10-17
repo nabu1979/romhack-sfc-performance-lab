@@ -1,0 +1,4 @@
+private/
+delivery/
+__pycache__/
+*.pyc

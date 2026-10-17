@@ -1,0 +1,16 @@
+{
+  "run_count": 17,
+  "all_exit_zero": true,
+  "all_within_budget": true,
+  "sum_run_wall_seconds": 196.99383150599897,
+  "frontend_sha256": [
+    "741736f27a4316e9975f918c9b5dbbc42e639f1bebbbdd1cbba79ac5f3b48875"
+  ],
+  "rom_sha256": {
+    "original": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+    "control": "bf3e41e69434e0dfaf8df636da6aeb3289a7241d4ec75f5dd6060e2cd3261b35",
+    "fast": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0"
+  },
+  "release_gate_pass": true,
+  "note": "Independent fresh-output replay used preceding observer frontend. Final frontend separates DMA read callbacks from CPU ROM reads; final focused replay and observer-off full-state comparison are in primary validation summary. ROM output is byte-identical."
+}

@@ -1,3 +1,7 @@
+## 2026-10-17: Contra Spirits JP v0.1 private playable
+
+The owner's exact Japanese revision-0 ROM is identified by SHA-256 and preserved. A guarded 44-byte FastROM patch retains original player/object/game logic and mirrors seven existing calls. In a natural two-player stage-1 vehicle-explosion replay (360 video frames), game updates improve from 346 to 360 and busy NMIs from 14 to 0. All 1,038 common logical jobs have matching input/output digests; their elapsed cost drops 13.03%. This is a representative sample, not a whole-game speed claim. One-player/cold-boot/opening/basic controls, a slow-speed same-layout control, observer-off full state and an independent 17-run replay pass. Later stages, every boss/handler, 2 PLAYERS B and hardware remain untested. Source, reproducible builder and numeric evidence: [experiments/contra-fastrom](experiments/contra-fastrom/TECHNICAL.md). The modified ROM is only in the owner's private Drive delivery, never this repository.
+
 ## 2026-10-17: Japanese Dracula v0.1 expanded validation complete
 
 The ROM remains byte-identical to the early playable v0.1 (25 changed bytes). Representative late stages, Mode7 rotation, chandelier boarding/traversal, Slogra and stage4-head defeats, Gaibon entry, Dracula later phases/defeat/orb, ending through PRESENTED BY KONAMI, and death/continue were compared. Equal-output OAM work uses about 14% fewer clocks. Some unequal-work boss/ending windows show fewer busy NMIs, but random/timing divergence prevents a fixed-work FPS claim. Idle-time PRNG and audio-command onset differences are documented; no full uninterrupted playthrough, every boss, hardware, other emulators or complete listening equivalence is claimed. [Expanded report and exact limits](experiments/dracula-oam-fastrom/EXPANDED-VALIDATION.md). Existing Goemon results are unchanged. The earlier Dracula entry below is historical. ROM delivery remains owner-private; repository content is text/code/input/numeric evidence only.
@@ -100,6 +104,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 商用ROM、セーブ、state、raw trace、画面、実行binaryは収録しません。原本を保持し、公開するのは識別hash・再現code・独自解析・集計です。過去のmanifestは対応する固定commitで読み、現在のファイルhashに置き換えません。
 
 Yamabuki由来の変更はGPL-3.0-only。[LICENSE](LICENSE)、[出典](metadata/README.md)、[独立性と既存資料の扱い](docs/INDEPENDENCE_AND_SCOPE.md)を参照してください。固定Yamabuki版への差分と、固定bsnesでの試験を保存する研究repoであり、エミュレータ本体の完全forkではありません。
+
 
 
 

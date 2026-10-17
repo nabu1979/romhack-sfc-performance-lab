@@ -1,0 +1,82 @@
+{
+  "source_file_count": 561,
+  "source_tree_path_sha256_manifest_digest": "20abbd808438661619e6f2fffbc7203a393383318328f901ec7753bcaea6d29a",
+  "critical_sources": {
+    "bsnes/sfc/cpu/cpu.cpp": "642696b514f83926c819a7678691f57bd3bb46917952964fdd846dba0f86733c",
+    "bsnes/sfc/cpu/cpu.hpp": "196a2596b6e7230e8438ea1ec37e9995c3062d8f62af19a7fdfa10946f75c9ef",
+    "bsnes/sfc/cpu/memory.cpp": "8cd58a895b6235ba418939760865bf0efb192d7e442ad76a99f6b0c3b69eb1f7",
+    "bsnes/sfc/cpu/dma.cpp": "56f0d29be4de2ed73bc676e6b3b239a2d90a898d6be5fff39151a70514aa3020",
+    "bsnes/sfc/cpu/timing.cpp": "5c559365e4788db993ff0d0d032deb4a6ab702fec70af1d988a10891abe5c13e",
+    "bsnes/processor/wdc65816/wdc65816.cpp": "e13db25f1fbc76d459a6f581baed0f1018fd076a62b482dae5f13502b7a238dd"
+  },
+  "reused_core_objects": {
+    "0.o": "b5e40563f1407525ad55997725fbef97e37a33eb8999d98b780175b1e5ed432a",
+    "1.o": "2b9121b67a46569cf7b6ca3ea4c854d236bde97bb756ed798c3ad80197c1b6ff",
+    "2.o": "84e3f9e63d31ec3d91fa3bea499b6354550857a792233529c9a7be576857be7f",
+    "3.o": "ca8edb4ac41e103b2b6582bb821039f718df81fd2c51482cf9f6fec2c4b60bd3",
+    "4.o": "64ef68df6c0baf56a96349a936e65f5ff6dff36240ff90883b1f032b1ac8ea4a",
+    "5.o": "bca719c9139532d1d4cda24defbddd1b9887f6c7d3c1fd71b63abed8e118c558",
+    "6.o": "8fd730f873ef388e890f16d9d46fc0b0dc04be57c2ed8acba5ace737098f123e",
+    "7.o": "11fea8686ba4af224b263a84289b0c79f98ca7edc8cda106a088d29e2ef5a4a4",
+    "8.o": "665e388a534e2570a2b24303715e81a1ef13aba801cd4aebf53181b0b7b54fca",
+    "9.o": "796198f88b7f29634344ec18ab387394de3661c8a1788910dc11d689702d2ab2",
+    "10.o": "d3ee62bd5e878de5cc6641c7c5d6b11ea913e9d76e48fe847949c3e63b64c33d",
+    "11.o": "962fdaea960cc3c343c4a414488e511d3299496c70f95fe9989e8dcaea9ffb54",
+    "12.o": "59fb7090ae3d984bbd4bbfb2e8cdae1d812acef2ed19d1d96482da9eb82539d0",
+    "13.o": "4bc05f793f28d9e55e095250c1d0cc36aa06f75885f646b6ac41c0a2047e29c5",
+    "14.o": "9c16f6049ddd9b0bf3e22f23d363133ee0b0c6a6f60ab54ef81885c64746d8f3",
+    "15.o": "76a252e8774c44284ec8922c6bf12878de4c208b791aad028a2cc3754c5bcac8",
+    "16.o": "453e89553a9d4b1a3a1c8772555adede0d12cf51a14775c32f38d2c53e82a914",
+    "17.o": "7efe388c92d6ca0a5b8264ed122156b6e72801d834357cd80166fe4c9b5dd141",
+    "18.o": "d2e1564530f2898e4a599746a94fbd28156a3f4f4f70e9370b16262a159e6414",
+    "19.o": "38ba1b8032ce8b526a8570263987d28d9903c6a52be2fc6f274fa4a3b0da2b19",
+    "20.o": "00fbe3a06f2633bf5a4e8bf6da4be628789adc4c598a05318bf1669ba57c1622",
+    "21.o": "cd759aca7eca3c749d484e4b134407e416a9da615a6552f18b1662255927f591",
+    "22.o": "5b1af1e9c0b1a977fac29c16226fe9cba8d9f4a4bbd23db9f2696a2886b21bd2",
+    "23.o": "8f4edf1b09c5f2f9cd0570e261963017d95f90f73356a9204616d1cfccae1dfd",
+    "24.o": "da79266b6333e1ee44809fd644a8593aec7525ca59d41e76680ccddda7fe01e9",
+    "25.o": "fe09b96b5d210912a3e2a7a89de36640e7a682f33c73db00c8596e1763ee8ef5",
+    "26.o": "b5379428d3c3498e7b506fe4beab8e2b314bdbfa4bbfc7e8136efc07a54bc7df",
+    "27.o": "b1b063b95ab3b38497b7d03a35be9ba3c22624b0c29d88ded1b2f0e110b95608",
+    "28.o": "5926e4b3689b447e4548fd001e6da40927359d39e5a0620a7ef2ce2417ddb972",
+    "29.o": "6dcfb4829f57300c64ee08b2f90691276ed24db3fed7de855825df08f0116f9a",
+    "30.o": "ea6caeb6325d483412817637491c246e774f4f123a6b62b82c7d43da38c92cda",
+    "31.o": "8ab9a5ebddde34285b777f082193da05e7e46ba3da013fc92873e4354325ce70",
+    "32.o": "e4f3bc0e2a936033e52708fb5bd6bc10f90361b28d13696210f79544c5cf35f0"
+  },
+  "frontend_sha256": "2e8b0953a0be5e1c476aa5c905084a99bbe48b5aa0482ffac38396f4adb7b996",
+  "frontend_binary_sha256": "54e7a3444370a7d9dd79866b6ac28302cd0fc3fe1adaf0e4bea983e315eae355",
+  "settings": {
+    "accurate_ppu": true,
+    "accurate_dsp": true,
+    "cpu_overclock": 100,
+    "sa1_overclock": 100,
+    "entropy": "None",
+    "seed": [
+      0,
+      0
+    ]
+  },
+  "notes": [
+    "Reused existing lab-owned locally built accurate bsnes objects; no new software download.",
+    "Frontend instrumented for Contra only; supplied IPL and ROM remain private.",
+    "Source file hashes include the laboratory observer patch."
+  ],
+  "official_bsnes_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+  "observer_provenance_repository_path": "experiments/goemon-rev2/recovery/source/observer-provenance.json",
+  "all_ten_observer_source_hashes_match": true,
+  "current_tool_sha256": {
+    "audit_static.py": "d53190c372a34d974ab7792fa67d533804d1b92238338f3aaeb24496675de0e1",
+    "build_patch.py": "7946dd1a15137aaaa19e5c7429bce3232e1b48422c28fa04ba2d166fafcad54f",
+    "build_probe.py": "66ffa5333b1d5558d1df9eaef8bc63c8c10dc101c6afa21104bdae3a52baedda",
+    "contra-probe.cpp": "2e8b0953a0be5e1c476aa5c905084a99bbe48b5aa0482ffac38396f4adb7b996",
+    "manifest.bml": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+    "package_private.py": "5ff736fb29860f1426c2008860bf43922c59d790205bcbe8f9d6d206d91c6677",
+    "reproduce.py": "c32ea38ca0ca91ed925aa0e7a2b4b52b96faf842ebb59a2723486d231607957d",
+    "run_bounded.py": "f95abfa21039333dfbf6343402a3ddcf26c67e54473e46f5dd50c4f2ffb52447",
+    "summarize.py": "21d7be504bedc5eb390dc16e0d2c8c7fa39c8fa105ed6af27e9c69ae023a8342",
+    "test_build_patch.py": "1cd8dfb8281e275928fe2626d886adcba72a2036e4eeaea8accd00a071f8ed17"
+  },
+  "final_observer_off_run": "cpu-only-off-fast-360",
+  "final_observer_noninterference": "video/audio/update counters plus serialized state, full WRAM, low RAM and DSP sound state identical"
+}

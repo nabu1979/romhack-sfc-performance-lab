@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "contra-playable/experiments/contra-fastrom/private/build/contra-probe",
+    "contra-playable/experiments/contra-fastrom/private/control.sfc",
+    "contra-playable/experiments/contra-fastrom/tools/manifest.bml",
+    "contra-playable/experiments/contra-fastrom/private/ipl.rom",
+    "360",
+    "contra-playable/experiments/contra-fastrom/private/cpu-only-control-360",
+    "contra-playable/experiments/contra-fastrom/private/heavy-constant-input.txt",
+    "contra-playable/experiments/contra-fastrom/private/heavy-prepare160.state"
+  ],
+  "executable_sha256": "54e7a3444370a7d9dd79866b6ac28302cd0fc3fe1adaf0e4bea983e315eae355",
+  "wall_seconds": 7.342468368002301,
+  "returncode": 0,
+  "timed_out": false,
+  "max_rss_kib": 149284,
+  "limits": {
+    "affinity_cores": 1,
+    "nice": 10,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "runtime_network": "not used"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "source_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "range": "00:E91B\u201300:EB7E",
+  "region_sha256": "539244c67da53b665b071d1b4bb0bc4866141e4de0b7fdf9c50fdcef9c60e0e1",
+  "instructions": 297,
+  "local_edges": 59,
+  "local_edges_internal": true,
+  "pbr_sensitive_stack_operations": [],
+  "code_region_unchanged": true,
+  "jsl_callsite_offsets": [
+    "003F99",
+    "003F9D",
+    "003FA3",
+    "003FA7",
+    "003FAB",
+    "00415D",
+    "004161"
+  ],
+  "external_call": "00:EA63 remains JSL $00:EABF; original full 24-bit handler target retained",
+  "fast_sha256": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0",
+  "slow_control_sha256": "bf3e41e69434e0dfaf8df636da6aeb3289a7241d4ec75f5dd6060e2cd3261b35",
+  "changed_bytes": 44,
+  "limitations": [
+    "Linear M/X decode independently agrees with observed instructions.",
+    "Does not prove all unobserved dynamic object handlers ignore their caller return-bank byte.",
+    "No whole-game or hardware guarantee."
+  ]
+}

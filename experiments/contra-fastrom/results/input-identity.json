@@ -1,0 +1,17 @@
+{
+  "archive_filename": "Contra Spirits (Japan).zip",
+  "archive_sha256": "21777db3392ee49786a40f92605a6e2ca01bce7a12f10c04dc7c0afcfd5c6269",
+  "rom_filename": "Contra Spirits (Japan).sfc",
+  "rom_size": 1048576,
+  "sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "header_title": "CONTRA SPIRITS       ",
+  "map_mode": 32,
+  "cart_type": 0,
+  "rom_size_code": 10,
+  "ram_size_code": 0,
+  "region": 0,
+  "maker": 202,
+  "revision": 0,
+  "checksum": 40617,
+  "computed_checksum": 40617
+}

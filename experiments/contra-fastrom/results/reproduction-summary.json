@@ -1,0 +1,183 @@
+{
+  "one_player_1800": {
+    "original_vs_slow_control": {
+      "video": 0,
+      "audio_samples": 0,
+      "audio_hash": 0,
+      "dma_events": 0,
+      "dma_hash": 0,
+      "frame_counter": 0
+    },
+    "original_vs_fast": {
+      "video": 0,
+      "audio_samples": 221,
+      "audio_hash": 1740,
+      "dma_events": 0,
+      "dma_hash": 0,
+      "frame_counter": 0
+    },
+    "jobs": {
+      "source_calls": 3342,
+      "candidate_calls": 3342,
+      "matched_prefix_calls": 3342,
+      "same_entry_update_input_output": 3342,
+      "source_master_clocks_matched_work": 78137730,
+      "candidate_master_clocks_matched_work": 68176290,
+      "reduction_percent": 12.748565897678365,
+      "timing_definition": "entry through pre-RTL; original and candidate include nested handler work; final RTL excluded",
+      "digest_scope": "WRAM $0200-$11DF, object/player/bullet state and OAM output; not the entire WRAM or a cryptographic proof"
+    }
+  },
+  "cold_boot_to_continue_2700": {
+    "first_900_video_differences": 0,
+    "following_1800_video_differences": 0
+  },
+  "two_player_vehicle_explosion": {
+    "video_frames": 360,
+    "source_updates": 346,
+    "candidate_updates": 360,
+    "source_busy_nmis": 14,
+    "candidate_busy_nmis": 0,
+    "original_vs_slow_control": {
+      "video": 0,
+      "audio_samples": 0,
+      "audio_hash": 0,
+      "dma_events": 0,
+      "dma_hash": 0,
+      "frame_counter": 0
+    },
+    "jobs": {
+      "source_calls": 1038,
+      "candidate_calls": 1080,
+      "matched_prefix_calls": 1038,
+      "same_entry_update_input_output": 1038,
+      "source_master_clocks_matched_work": 30522622,
+      "candidate_master_clocks_matched_work": 26546632,
+      "reduction_percent": 13.026371063403397,
+      "timing_definition": "entry through pre-RTL; original and candidate include nested handler work; final RTL excluded",
+      "digest_scope": "WRAM $0200-$11DF, object/player/bullet state and OAM output; not the entire WRAM or a cryptographic proof"
+    },
+    "apu_command_sequence_equal": true,
+    "apu_command_counts": [
+      115,
+      115
+    ],
+    "video_frames_with_equal_display_at_same_reported_update": 356,
+    "aligned_video_frame_comparisons": 360,
+    "note": "Frame-counter increment begins an update, so an original frame interrupted mid-update can still show older output; four busy-boundary comparisons differ. Output jobs match all common logical updates. Faster run advances farther, so raw same-frame video/audio/DMA streams are not expected equal.",
+    "game_update_gain_percent": 4.046242774566466,
+    "heavy-final-original-360": {
+      "jobs_with_dma_events": 902,
+      "jobs_with_interrupt_nmis": 0,
+      "return_checks": 1038,
+      "return_mismatches": 0,
+      "high_rom_reads_outside_target": 0
+    },
+    "heavy-final-fast-360": {
+      "jobs_with_dma_events": 929,
+      "jobs_with_interrupt_nmis": 0,
+      "return_checks": 1080,
+      "return_mismatches": 0,
+      "high_rom_reads_outside_target": 0
+    },
+    "heavy-final-control-360": {
+      "jobs_with_dma_events": 902,
+      "jobs_with_interrupt_nmis": 0,
+      "return_checks": 1038,
+      "return_mismatches": 0,
+      "high_rom_reads_outside_target": 0
+    }
+  },
+  "basic_controls": {
+    "original": {
+      "video_frames": 600,
+      "mode_at_end": "9",
+      "returns": 1440
+    },
+    "fast": {
+      "video_frames": 600,
+      "mode_at_end": "9",
+      "returns": 1455
+    },
+    "original_vs_fast": {
+      "video": 397,
+      "audio_samples": 311,
+      "audio_hash": 410,
+      "dma_events": 397,
+      "dma_hash": 397,
+      "frame_counter": 397
+    },
+    "apu_commands_equal": false,
+    "jobs": {
+      "source_calls": 1440,
+      "candidate_calls": 1455,
+      "matched_prefix_calls": 1440,
+      "same_entry_update_input_output": 1440,
+      "source_master_clocks_matched_work": 33714078,
+      "candidate_master_clocks_matched_work": 29387108,
+      "reduction_percent": 12.83431212326198,
+      "timing_definition": "entry through pre-RTL; original and candidate include nested handler work; final RTL excluded",
+      "digest_scope": "WRAM $0200-$11DF, object/player/bullet state and OAM output; not the entire WRAM or a cryptographic proof"
+    },
+    "apu_command_counts": [
+      170,
+      172
+    ],
+    "apu_common_prefix_equal": true
+  },
+  "no-input-fast-3600": {
+    "video": 0,
+    "audio_samples": 170,
+    "audio_hash": 2776,
+    "dma_events": 2,
+    "dma_hash": 2,
+    "frame_counter": 0
+  },
+  "bus-off-fast-360": {
+    "video": 0,
+    "audio_samples": 0,
+    "audio_hash": 0,
+    "dma_events": 360,
+    "dma_hash": 360,
+    "frame_counter": 0,
+    "full_state_noninterference": {
+      ".wram": true,
+      ".state": true,
+      ".lowram": true,
+      ".sound.txt": true
+    }
+  },
+  "cpu_bus_attribution": {
+    "matched_calls": 1038,
+    "equal_eligible_read_counts": 1038,
+    "eligible_mirrored_rom_reads": 1886970,
+    "rom_bus_cycles_saved_8_to_6": 3773940,
+    "elapsed_master_clocks_saved": 3975990,
+    "remaining_clock_difference": 202050,
+    "interpretation": "Elapsed costs include concurrent HDMA and DRAM refresh. DMA/PPU transfer bandwidth and video clocks are unchanged. Only high-ROM reads in audited code use FastROM. Do not call elapsed routine reduction a CPU-only or whole-game multiplier."
+  },
+  "release_gates": {
+    "basic_test_present": true,
+    "opening_test_present": true,
+    "observer_off_test_present": true,
+    "one_player_1800_slow_control_exact": true,
+    "one_player_1800_video_exact": true,
+    "cold_boot_video_exact": true,
+    "heavy_slow_control_exact": true,
+    "heavy_actual_update_gain": true,
+    "heavy_common_jobs_equal": true,
+    "heavy_apu_sequence_equal": true,
+    "heavy-final-original-360_returns": true,
+    "heavy-final-original-360_scope": true,
+    "heavy-final-fast-360_returns": true,
+    "heavy-final-fast-360_scope": true,
+    "heavy-final-control-360_returns": true,
+    "heavy-final-control-360_scope": true,
+    "basic_common_jobs_equal": true,
+    "basic_apu_prefix_equal": true,
+    "opening_video_updates_exact": true,
+    "bus-off-fast-360_av_updates_exact": true,
+    "bus-off-fast-360_full_state_exact": true
+  },
+  "release_gate_pass": true
+}
