@@ -7,3 +7,7 @@ The accepted final ROM and same-layout control are rebuilt using release-v0.2/bu
 Use matched_batch.py LABEL STATE INPUT FRAMES for new paired runs, compare_runs.py RUN_A RUN_B for AV/state fields, and inspect_apu.py RUN_A RUN_B for explicitly limited command normalization. The old full source/control/fast raw logs are intentionally private; aggregate JSON files are the retained measurements.
 
 The standalone artifact verifier describes the observed delivery-folder layout and independently parses its IPS; adapt its local input/output paths for a new workspace. It does not fetch a ROM.
+
+## Additional checkpoint
+
+additional-controller-inputs.json supplements controller-inputs.json; later values take precedence if a key repeats. additional-execution-manifest.json records completed navigation and escape comparisons collected after the first checkpoint. Navigation run names are labels, not proof of reaching a castle or boss; failed attempts/deaths remain present for honest provenance. The night-recheck subdirectory has its own independent route and reproduction instructions. Private binary states, images, PCM and ROMs are intentionally excluded.

@@ -1,0 +1,396 @@
+[
+  {
+    "name": "enter",
+    "frames": 1200,
+    "last": {
+      "frame": "1199",
+      "video": "13678316241979065083",
+      "audio_samples": "1916846",
+      "audio_hash": "11557923095620145199",
+      "dma_events": "2820912",
+      "dma_hash": "3639977354003709827",
+      "nmi": "1053",
+      "pc": "40241",
+      "fastrom": "0",
+      "frame_counter": "1816",
+      "mode": "6",
+      "state": "10",
+      "normal_nmi": "862",
+      "busy_nmi": "191",
+      "aux_dispatch": "748",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "748",
+      "play_dispatch": "368",
+      "scene_kind": "0"
+    },
+    "states": [
+      "0",
+      "1",
+      "10",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
+  },
+  {
+    "name": "east",
+    "frames": 1800,
+    "last": {
+      "frame": "1799",
+      "video": "9181963485598257779",
+      "audio_samples": "2875264",
+      "audio_hash": "14554063296471130917",
+      "dma_events": "2809080",
+      "dma_hash": "12261378092163888035",
+      "nmi": "1800",
+      "pc": "32961",
+      "fastrom": "0",
+      "frame_counter": "3616",
+      "mode": "6",
+      "state": "10",
+      "normal_nmi": "1800",
+      "busy_nmi": "0",
+      "aux_dispatch": "1800",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "1800",
+      "play_dispatch": "1800",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10"
+    ]
+  },
+  {
+    "name": "gate",
+    "frames": 600,
+    "last": {
+      "frame": "599",
+      "video": "1450607395598914867",
+      "audio_samples": "958422",
+      "audio_hash": "10750051205451916592",
+      "dma_events": "1022944",
+      "dma_hash": "7390900807529661071",
+      "nmi": "600",
+      "pc": "40245",
+      "fastrom": "0",
+      "frame_counter": "4216",
+      "mode": "6",
+      "state": "10",
+      "normal_nmi": "600",
+      "busy_nmi": "0",
+      "aux_dispatch": "600",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "600",
+      "play_dispatch": "600",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10"
+    ]
+  },
+  {
+    "name": "door",
+    "frames": 600,
+    "last": {
+      "frame": "599",
+      "video": "4421936486666394091",
+      "audio_samples": "958424",
+      "audio_hash": "7033349780867799978",
+      "dma_events": "1251296",
+      "dma_hash": "7847547714465463671",
+      "nmi": "600",
+      "pc": "40236",
+      "fastrom": "0",
+      "frame_counter": "4816",
+      "mode": "6",
+      "state": "10",
+      "normal_nmi": "600",
+      "busy_nmi": "0",
+      "aux_dispatch": "600",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "600",
+      "play_dispatch": "600",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10"
+    ]
+  },
+  {
+    "name": "cross",
+    "frames": 600,
+    "last": {
+      "frame": "599",
+      "video": "15987635963457889891",
+      "audio_samples": "958422",
+      "audio_hash": "13142200983003719896",
+      "dma_events": "1317760",
+      "dma_hash": "7860909343529556139",
+      "nmi": "600",
+      "pc": "32951",
+      "fastrom": "0",
+      "frame_counter": "5362",
+      "mode": "6",
+      "state": "10",
+      "normal_nmi": "546",
+      "busy_nmi": "54",
+      "aux_dispatch": "546",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "546",
+      "play_dispatch": "442",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10",
+      "18",
+      "7",
+      "8",
+      "9"
+    ]
+  },
+  {
+    "name": "west",
+    "frames": 1200,
+    "last": {
+      "frame": "1199",
+      "video": "15348609605791840315",
+      "audio_samples": "1916842",
+      "audio_hash": "15044157238810663530",
+      "dma_events": "2685208",
+      "dma_hash": "5119241893747576407",
+      "nmi": "1200",
+      "pc": "40245",
+      "fastrom": "0",
+      "frame_counter": "6555",
+      "mode": "6",
+      "state": "10",
+      "normal_nmi": "1193",
+      "busy_nmi": "7",
+      "aux_dispatch": "1193",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "1193",
+      "play_dispatch": "1193",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10"
+    ]
+  },
+  {
+    "name": "temple",
+    "frames": 1200,
+    "last": {
+      "frame": "1199",
+      "video": "782990131769084075",
+      "audio_samples": "1916846",
+      "audio_hash": "15912179164626037680",
+      "dma_events": "2167904",
+      "dma_hash": "11623930907041295111",
+      "nmi": "1200",
+      "pc": "32960",
+      "fastrom": "0",
+      "frame_counter": "7755",
+      "mode": "6",
+      "state": "10",
+      "normal_nmi": "1200",
+      "busy_nmi": "0",
+      "aux_dispatch": "1200",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "1200",
+      "play_dispatch": "1200",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10"
+    ]
+  },
+  {
+    "name": "lowwest",
+    "frames": 1200,
+    "last": {
+      "frame": "1199",
+      "video": "18225645775665814867",
+      "audio_samples": "1916842",
+      "audio_hash": "520072316047269532",
+      "dma_events": "2162004",
+      "dma_hash": "7727218907059204539",
+      "nmi": "1200",
+      "pc": "32953",
+      "fastrom": "0",
+      "frame_counter": "8955",
+      "mode": "6",
+      "state": "10",
+      "normal_nmi": "1200",
+      "busy_nmi": "0",
+      "aux_dispatch": "1200",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "1200",
+      "play_dispatch": "1200",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10"
+    ]
+  },
+  {
+    "name": "highwest",
+    "frames": 1200,
+    "last": {
+      "frame": "1199",
+      "video": "7644499059138708163",
+      "audio_samples": "1916842",
+      "audio_hash": "3524968015882672491",
+      "dma_events": "2174744",
+      "dma_hash": "3751514544449548987",
+      "nmi": "1200",
+      "pc": "32949",
+      "fastrom": "0",
+      "frame_counter": "10155",
+      "mode": "6",
+      "state": "10",
+      "normal_nmi": "1200",
+      "busy_nmi": "0",
+      "aux_dispatch": "1200",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "1200",
+      "play_dispatch": "1200",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10"
+    ]
+  },
+  {
+    "name": "approach",
+    "frames": 300,
+    "last": {
+      "frame": "299",
+      "video": "40199709259178363",
+      "audio_samples": "479264",
+      "audio_hash": "17225074722461079237",
+      "dma_events": "539004",
+      "dma_hash": "14084106471390945343",
+      "nmi": "300",
+      "pc": "32949",
+      "fastrom": "0",
+      "frame_counter": "10455",
+      "mode": "6",
+      "state": "10",
+      "normal_nmi": "300",
+      "busy_nmi": "0",
+      "aux_dispatch": "300",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "300",
+      "play_dispatch": "300",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10"
+    ]
+  },
+  {
+    "name": "night-source",
+    "frames": 600,
+    "last": {
+      "frame": "599",
+      "video": "13955200646209508531",
+      "audio_samples": "958372",
+      "audio_hash": "6607519758165576579",
+      "dma_events": "871262",
+      "dma_hash": "12268918771133437775",
+      "nmi": "579",
+      "pc": "32955",
+      "fastrom": "0",
+      "frame_counter": "11034",
+      "mode": "6",
+      "state": "13",
+      "normal_nmi": "579",
+      "busy_nmi": "0",
+      "aux_dispatch": "579",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "579",
+      "play_dispatch": "197",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10",
+      "13"
+    ]
+  },
+  {
+    "name": "night-control",
+    "frames": 600,
+    "last": {
+      "frame": "599",
+      "video": "13955200646209508531",
+      "audio_samples": "958372",
+      "audio_hash": "6607519758165576579",
+      "dma_events": "871262",
+      "dma_hash": "12268918771133437775",
+      "nmi": "579",
+      "pc": "32955",
+      "fastrom": "0",
+      "frame_counter": "11034",
+      "mode": "6",
+      "state": "13",
+      "normal_nmi": "579",
+      "busy_nmi": "0",
+      "aux_dispatch": "579",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "579",
+      "play_dispatch": "197",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10",
+      "13"
+    ]
+  },
+  {
+    "name": "night-fast",
+    "frames": 600,
+    "last": {
+      "frame": "599",
+      "video": "13955200646209508531",
+      "audio_samples": "958372",
+      "audio_hash": "15583064133142648070",
+      "dma_events": "871262",
+      "dma_hash": "12268918771133437775",
+      "nmi": "579",
+      "pc": "40236",
+      "fastrom": "1",
+      "frame_counter": "11034",
+      "mode": "6",
+      "state": "13",
+      "normal_nmi": "579",
+      "busy_nmi": "0",
+      "aux_dispatch": "579",
+      "pause": "0",
+      "pause_phase": "0",
+      "state_dispatch": "579",
+      "play_dispatch": "197",
+      "scene_kind": "0"
+    },
+    "states": [
+      "10",
+      "13"
+    ]
+  }
+]

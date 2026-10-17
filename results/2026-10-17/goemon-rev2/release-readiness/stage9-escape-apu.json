@@ -1,0 +1,15 @@
+{
+  "a": "stage9-escape-source",
+  "b": "stage9-escape-fast",
+  "raw_writes": [
+    191364,
+    192168
+  ],
+  "raw_equal": false,
+  "normalized_operations": [
+    2433,
+    2434
+  ],
+  "normalized_equal": false,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}

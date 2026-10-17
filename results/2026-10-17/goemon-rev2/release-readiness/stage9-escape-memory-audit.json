@@ -1,0 +1,96 @@
+{
+  "method": "Static extraction using pinned serializer layout; no emulation or accepted-write tracing",
+  "source_sha256": {
+    "sfc/system/serialization.cpp": "54127190a3169646c3a67d9017dc4aefcd4a5fcbc7d8583f3a4df6aad7ed6a22",
+    "sfc/dsp/serialization.cpp": "542de2325d0f87afd6ea9aed76e4d6798f87d28207efef3c71d32781496e32f9",
+    "sfc/dsp/dsp.hpp": "c0edd3d3197a2be1a2177c68ab4d98509bd5d77fd7c11d258b7c917705faafd1",
+    "sfc/dsp/SPC_DSP.h": "42d05d46a404350e9e2261c08287682dc419296b7323e8a681d67cd94c152ac0",
+    "sfc/dsp/SPC_DSP.cpp": "f3844b68e173b18f06a33d75aa5b9eb47e3b648e57cf51a18d4e1d2852739c05",
+    "sfc/controller/controller.cpp": "0028c5986430b4002f6df6a829cc241d8c5f12f1226a4decc3fcbec1eb87d71b",
+    "sfc/expansion/expansion.cpp": "0d716de9d7bee3bb8810d8c038f4bc360b0157baf994aaccfe9ee59857c8cf35"
+  },
+  "manifest_sha256": "b787c805386781b4c55368139a65c8f496f95a1a55370abbd2e19b29af24615a",
+  "serializer_version": "115.1",
+  "synchronized": true,
+  "fast_ppu": false,
+  "state_size_bytes": 287612,
+  "layout_sizes_bytes": {
+    "apuram": 65536,
+    "samplebuffer": 16384,
+    "clock": 8,
+    "dsp_internal": 640
+  },
+  "dsp_total_bytes": 82568,
+  "apuram_offset_decimal": 205044,
+  "apuram_offset_hex": "0x320f4",
+  "apuram_end_exclusive": 270580,
+  "layout_end_check": 287612,
+  "state_sha256": {
+    "source": "233b548fe9b44c49d91fb946095da090afdbb6eceee9904f66ba1056e11f0485",
+    "control": "233b548fe9b44c49d91fb946095da090afdbb6eceee9904f66ba1056e11f0485",
+    "fast": "3762cc3c8b325e5cf67dfcea39de9c2d1552c2a39aa7ccc6488f7e70c8a08397"
+  },
+  "source_control_state_equal": true,
+  "source_fast_apuram_difference_count": 25,
+  "source_fast_apuram_difference_addresses": [
+    "0x0010",
+    "0x0011",
+    "0x0012",
+    "0x0014",
+    "0x0015",
+    "0x0016",
+    "0x0017",
+    "0x003C",
+    "0x005E",
+    "0x007C",
+    "0x007D",
+    "0x009D",
+    "0x00DC",
+    "0x01CA",
+    "0x01CB",
+    "0x01CC",
+    "0x01CD",
+    "0x01CE",
+    "0x02AC",
+    "0x030D",
+    "0x032D",
+    "0x033C",
+    "0x034C",
+    "0x034D",
+    "0x035C"
+  ],
+  "equal_apuram_range": {
+    "start_inclusive": "0x035D",
+    "end_exclusive": "0x10000",
+    "length_bytes": 64675,
+    "source_sha256": "d3eb4b258e547447c64a555f1bbd812d96d1a84f150d9ce5ce95aa28bb46012d",
+    "fast_sha256": "d3eb4b258e547447c64a555f1bbd812d96d1a84f150d9ce5ce95aa28bb46012d",
+    "equal": true
+  },
+  "dsp_register_difference_addresses": [
+    "0x09",
+    "0x19",
+    "0x29",
+    "0x39",
+    "0x49",
+    "0x58",
+    "0x60",
+    "0x61",
+    "0x62",
+    "0x63",
+    "0x68",
+    "0x69",
+    "0x7C"
+  ],
+  "limitations": [
+    "Final synchronized states only; does not reconstruct accepted APU writes or prove complete upload payload equality.",
+    "Low APURAM differing-address roles are unidentified; do not assume all are harmless playback state.",
+    "DSP register/internal-state differences may reflect playback phase; audible equivalence was not tested.",
+    "Offset deduction requires this plain LOROM, synchronized serializer, normal PPU, no coprocessors, and empty controller/expansion serializers. Re-audit layout for other builds."
+  ],
+  "source_basis": {
+    "system": "System::serialize header: signature4 + size4 + version16 + description512 + synchronize1 + fastPPU1. serializeAll orders CPU,SMP,PPU,DSP; synchronized states omit stacks.",
+    "dsp": "DSP::serialize writes APURAM, samplebuffer, clock, then SPC_DSP state. dsp.hpp supplies array/types; SPC_DSP.h supplies state_size=640. SPC_DSP::copy_state starts with 128 DSP registers.",
+    "tail": "No cartridge coprocessors in plain LOROM manifest; ControllerPort::serialize and ExpansionPort::serialize are empty."
+  }
+}

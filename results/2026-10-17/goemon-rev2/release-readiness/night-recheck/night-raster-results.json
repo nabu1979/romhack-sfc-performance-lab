@@ -1,0 +1,753 @@
+{
+  "candidate_sha256": "5c43f5fd5a11d3610a6a2b251de1537f989f52e379f8a1f2e372b6c35831f069",
+  "output_size": [
+    512,
+    480
+  ],
+  "conditions": {
+    "source": {
+      "states": {
+        "10": 196,
+        "13": 404
+      },
+      "paused_frames": 0,
+      "first_gameover_frame": 196,
+      "final": {
+        "frame": "599",
+        "video": "13955200646209508531",
+        "audio_samples": "958372",
+        "audio_hash": "6607519758165576579",
+        "dma_events": "871262",
+        "dma_hash": "12268918771133437775",
+        "nmi": "579",
+        "pc": "32955",
+        "fastrom": "0",
+        "frame_counter": "11034",
+        "mode": "6",
+        "state": "13",
+        "normal_nmi": "579",
+        "busy_nmi": "0",
+        "aux_dispatch": "579",
+        "pause": "0",
+        "pause_phase": "0",
+        "state_dispatch": "579",
+        "play_dispatch": "197",
+        "scene_kind": "0"
+      },
+      "first7_color_math_v32_records": [
+        [
+          0,
+          3966806310,
+          32,
+          62,
+          8497,
+          36
+        ],
+        [
+          1,
+          3967163666,
+          32,
+          50,
+          8497,
+          36
+        ],
+        [
+          2,
+          3967521038,
+          32,
+          58,
+          8497,
+          36
+        ],
+        [
+          3,
+          3967878396,
+          32,
+          48,
+          8497,
+          36
+        ],
+        [
+          4,
+          3968235764,
+          32,
+          52,
+          8497,
+          36
+        ],
+        [
+          5,
+          3968593136,
+          32,
+          56,
+          8497,
+          36
+        ],
+        [
+          6,
+          3968950488,
+          32,
+          44,
+          8497,
+          36
+        ]
+      ]
+    },
+    "control": {
+      "states": {
+        "10": 196,
+        "13": 404
+      },
+      "paused_frames": 0,
+      "first_gameover_frame": 196,
+      "final": {
+        "frame": "599",
+        "video": "13955200646209508531",
+        "audio_samples": "958372",
+        "audio_hash": "6607519758165576579",
+        "dma_events": "871262",
+        "dma_hash": "12268918771133437775",
+        "nmi": "579",
+        "pc": "32955",
+        "fastrom": "0",
+        "frame_counter": "11034",
+        "mode": "6",
+        "state": "13",
+        "normal_nmi": "579",
+        "busy_nmi": "0",
+        "aux_dispatch": "579",
+        "pause": "0",
+        "pause_phase": "0",
+        "state_dispatch": "579",
+        "play_dispatch": "197",
+        "scene_kind": "0"
+      }
+    },
+    "fast": {
+      "states": {
+        "10": 196,
+        "13": 404
+      },
+      "paused_frames": 0,
+      "first_gameover_frame": 196,
+      "final": {
+        "frame": "599",
+        "video": "13955200646209508531",
+        "audio_samples": "958372",
+        "audio_hash": "15583064133142648070",
+        "dma_events": "871262",
+        "dma_hash": "12268918771133437775",
+        "nmi": "579",
+        "pc": "40236",
+        "fastrom": "1",
+        "frame_counter": "11034",
+        "mode": "6",
+        "state": "13",
+        "normal_nmi": "579",
+        "busy_nmi": "0",
+        "aux_dispatch": "579",
+        "pause": "0",
+        "pause_phase": "0",
+        "state_dispatch": "579",
+        "play_dispatch": "197",
+        "scene_kind": "0"
+      },
+      "first7_color_math_v32_records": [
+        [
+          0,
+          3966806310,
+          32,
+          62,
+          8497,
+          36
+        ],
+        [
+          1,
+          3967163676,
+          32,
+          60,
+          8497,
+          36
+        ],
+        [
+          2,
+          3967521062,
+          32,
+          82,
+          8497,
+          36
+        ],
+        [
+          3,
+          3967878408,
+          32,
+          60,
+          8497,
+          36
+        ],
+        [
+          4,
+          3968235772,
+          32,
+          60,
+          8497,
+          36
+        ],
+        [
+          5,
+          3968593136,
+          32,
+          56,
+          8497,
+          36
+        ],
+        [
+          6,
+          3968950534,
+          32,
+          90,
+          8497,
+          36
+        ]
+      ]
+    }
+  },
+  "comparisons": {
+    "source_control": {
+      "frames": 600,
+      "csv_field_differing_frames": {
+        "frame": 0,
+        "video": 0,
+        "audio_samples": 0,
+        "audio_hash": 0,
+        "dma_events": 0,
+        "dma_hash": 0,
+        "nmi": 0,
+        "pc": 0,
+        "fastrom": 0,
+        "frame_counter": 0,
+        "mode": 0,
+        "state": 0,
+        "normal_nmi": 0,
+        "busy_nmi": 0,
+        "aux_dispatch": 0,
+        "pause": 0,
+        "pause_phase": 0,
+        "state_dispatch": 0,
+        "play_dispatch": 0,
+        "scene_kind": 0
+      },
+      "different_video_frames": 0,
+      "different_blocks": 0,
+      "block_bbox_inclusive": null,
+      "different_video_frame_indices": [],
+      "by_condition": {
+        "state10_unpaused": {
+          "frames": 196,
+          "different_video_frames": 0,
+          "changed_blocks": 0,
+          "block_bbox_inclusive": null,
+          "first_differing_frame": null,
+          "max_block_extent_sample_frame": null
+        },
+        "gameover_state13": {
+          "frames": 404,
+          "different_video_frames": 0,
+          "changed_blocks": 0,
+          "block_bbox_inclusive": null,
+          "first_differing_frame": null,
+          "max_block_extent_sample_frame": null
+        },
+        "paused": {
+          "frames": 0,
+          "different_video_frames": 0,
+          "changed_blocks": 0,
+          "block_bbox_inclusive": null,
+          "first_differing_frame": null,
+          "max_block_extent_sample_frame": null
+        },
+        "other": {
+          "frames": 0,
+          "different_video_frames": 0,
+          "changed_blocks": 0,
+          "block_bbox_inclusive": null,
+          "first_differing_frame": null,
+          "max_block_extent_sample_frame": null
+        }
+      },
+      "ppu_record_counts": [
+        482389,
+        482389
+      ],
+      "ppu_frame_address_value_order_equal": true,
+      "ppu_timing_differences": 0,
+      "raw_lowram_equal": true,
+      "branch_trace_equal": true
+    },
+    "source_fast": {
+      "frames": 600,
+      "csv_field_differing_frames": {
+        "frame": 0,
+        "video": 146,
+        "audio_samples": 102,
+        "audio_hash": 403,
+        "dma_events": 0,
+        "dma_hash": 0,
+        "nmi": 0,
+        "pc": 549,
+        "fastrom": 600,
+        "frame_counter": 0,
+        "mode": 0,
+        "state": 0,
+        "normal_nmi": 0,
+        "busy_nmi": 0,
+        "aux_dispatch": 0,
+        "pause": 0,
+        "pause_phase": 0,
+        "state_dispatch": 0,
+        "play_dispatch": 0,
+        "scene_kind": 0
+      },
+      "different_video_frames": 146,
+      "different_blocks": 264,
+      "block_bbox_inclusive": [
+        0,
+        78,
+        31,
+        79
+      ],
+      "different_video_frame_indices": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        15,
+        18,
+        20,
+        23,
+        24,
+        26,
+        28,
+        30,
+        31,
+        37,
+        39,
+        40,
+        41,
+        42,
+        43,
+        45,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        71,
+        76,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        88,
+        89,
+        90,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        115,
+        116,
+        117,
+        118,
+        119,
+        122,
+        123,
+        124,
+        125,
+        126,
+        128,
+        130,
+        132,
+        135,
+        137,
+        138,
+        139,
+        141,
+        143,
+        144,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        163,
+        164,
+        165,
+        166,
+        168,
+        170,
+        172,
+        173,
+        174,
+        175,
+        177,
+        178,
+        181,
+        183,
+        184,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        194,
+        196,
+        197,
+        199,
+        200,
+        201,
+        202,
+        204,
+        205,
+        207,
+        209,
+        210
+      ],
+      "by_condition": {
+        "state10_unpaused": {
+          "frames": 196,
+          "different_video_frames": 135,
+          "changed_blocks": 249,
+          "block_bbox_inclusive": [
+            0,
+            78,
+            31,
+            79
+          ],
+          "first_differing_frame": 1,
+          "max_block_extent_sample_frame": 6
+        },
+        "gameover_state13": {
+          "frames": 404,
+          "different_video_frames": 11,
+          "changed_blocks": 15,
+          "block_bbox_inclusive": [
+            0,
+            78,
+            15,
+            79
+          ],
+          "first_differing_frame": 196,
+          "max_block_extent_sample_frame": 196
+        },
+        "paused": {
+          "frames": 0,
+          "different_video_frames": 0,
+          "changed_blocks": 0,
+          "block_bbox_inclusive": null,
+          "first_differing_frame": null,
+          "max_block_extent_sample_frame": null
+        },
+        "other": {
+          "frames": 0,
+          "different_video_frames": 0,
+          "changed_blocks": 0,
+          "block_bbox_inclusive": null,
+          "first_differing_frame": null,
+          "max_block_extent_sample_frame": null
+        }
+      },
+      "ppu_record_counts": [
+        482389,
+        482397
+      ],
+      "ppu_frame_address_value_order_equal": false,
+      "ppu_timing_differences": null,
+      "raw_lowram_equal": false,
+      "branch_trace_equal": true
+    }
+  },
+  "non_APU_PPU_trace": {
+    "record_counts": [
+      467329,
+      467329
+    ],
+    "frame_address_value_order_equal": true,
+    "record_timing_differences": 355709
+  },
+  "apu_diagnostics": {
+    "raw_write_counts": [
+      15060,
+      15068
+    ],
+    "normalized_operation_counts": [
+      341,
+      341
+    ],
+    "normalized_order_equal": true,
+    "normalization": "Mask address to low 16 bits. Combine adjacent 2142/2143 write pair, collapse consecutive duplicate operations. Does not establish accepted timing or listening quality."
+  },
+  "representative_pixels": {
+    "6": {
+      "different_output_pixels": 64,
+      "bbox_inclusive": [
+        0,
+        78,
+        31,
+        79
+      ],
+      "source_colors": [
+        [
+          49,
+          49,
+          49
+        ],
+        [
+          65,
+          49,
+          65
+        ],
+        [
+          98,
+          82,
+          98
+        ],
+        [
+          131,
+          115,
+          131
+        ],
+        [
+          172,
+          156,
+          164
+        ]
+      ],
+      "fast_colors": [
+        [
+          0,
+          24,
+          65
+        ],
+        [
+          49,
+          74,
+          115
+        ],
+        [
+          65,
+          74,
+          131
+        ],
+        [
+          98,
+          106,
+          164
+        ],
+        [
+          131,
+          139,
+          197
+        ]
+      ]
+    },
+    "196": {
+      "different_output_pixels": 32,
+      "bbox_inclusive": [
+        0,
+        78,
+        15,
+        79
+      ],
+      "source_colors": [
+        [
+          0,
+          24,
+          65
+        ],
+        [
+          74,
+          98,
+          115
+        ],
+        [
+          90,
+          115,
+          131
+        ],
+        [
+          131,
+          82,
+          197
+        ],
+        [
+          139,
+          156,
+          164
+        ],
+        [
+          148,
+          98,
+          213
+        ]
+      ],
+      "fast_colors": [
+        [
+          74,
+          74,
+          49
+        ],
+        [
+          90,
+          90,
+          65
+        ],
+        [
+          131,
+          57,
+          131
+        ],
+        [
+          139,
+          131,
+          98
+        ],
+        [
+          148,
+          74,
+          148
+        ]
+      ]
+    }
+  },
+  "capture_replay_av_exact": {
+    "6": {
+      "source": true,
+      "fast": true
+    },
+    "196": {
+      "source": true,
+      "fast": true
+    }
+  },
+  "private_capture_sha256": {
+    "frame6-source.ppm": "30f63f20b2c74ab91086e8719965c59dec5be45a9a3c5262a99fa3a7241c600b",
+    "frame6-fast.ppm": "8ec2d437577be0069e9e9bb8177de1ac50dae5cece780531f7aa7a20f1e75227",
+    "frame196-source.ppm": "fc7c8a9cace71c567c25978103441f05c16b6cfb9e8c0d97324b9de0a2a54933",
+    "frame196-fast.ppm": "36340df1d9b37ab0c882bbfcfe7624a1ebc4d989c1f2664c4359ee01f604354d"
+  },
+  "original_first7_color_math_exactly_matches_historical_source": true,
+  "raw_RAM_source_fast": {
+    "differing_byte_observations": 12640,
+    "differing_snapshot_frames": 600,
+    "addresses": [
+      "0x0094",
+      "0x0095",
+      "0x1e20",
+      "0x1e28",
+      "0x1e29",
+      "0x1ec8",
+      "0x1ec9",
+      "0x1eca",
+      "0x1ecb",
+      "0x1ecc",
+      "0x1ecd",
+      "0x1ece",
+      "0x1ecf",
+      "0x1ed0",
+      "0x1ed1",
+      "0x1ed2",
+      "0x1ed3",
+      "0x1ed4",
+      "0x1ed5",
+      "0x1ed6",
+      "0x1ed7",
+      "0x1ed8",
+      "0x1ed9",
+      "0x1eda",
+      "0x1edb",
+      "0x1edc",
+      "0x1edd",
+      "0x1ede",
+      "0x1edf",
+      "0x1ee0",
+      "0x1ee1",
+      "0x1ee2",
+      "0x1ee3",
+      "0x1ee4",
+      "0x1ee5",
+      "0x1ee6",
+      "0x1ee7",
+      "0x1ee9",
+      "0x1eea",
+      "0x1eeb",
+      "0x1eec",
+      "0x1eed",
+      "0x1eee",
+      "0x1eef",
+      "0x1ef0",
+      "0x1ef1",
+      "0x1ef2",
+      "0x1ef3",
+      "0x1ef4",
+      "0x1ef5",
+      "0x1ef6",
+      "0x1ef7",
+      "0x1ef8",
+      "0x1ef9",
+      "0x1efa"
+    ],
+    "interpretation": "No full-RAM equivalence is claimed. The differing contents, including stack-region bytes, were not semantically audited here."
+  }
+}

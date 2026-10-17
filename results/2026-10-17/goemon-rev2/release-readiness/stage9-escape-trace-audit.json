@@ -1,0 +1,380 @@
+{
+  "method": "Read-only existing traces; no new emulation. Frame labels are zero-based.",
+  "runs": {
+    "source": {
+      "state_scene_changes": [
+        {
+          "frame": 0,
+          "state": 10,
+          "scene_kind": 0,
+          "play_dispatch": 1
+        },
+        {
+          "frame": 41,
+          "state": 17,
+          "scene_kind": 0,
+          "play_dispatch": 42
+        },
+        {
+          "frame": 42,
+          "state": 17,
+          "scene_kind": 3,
+          "play_dispatch": 42
+        },
+        {
+          "frame": 114,
+          "state": 7,
+          "scene_kind": 3,
+          "play_dispatch": 42
+        },
+        {
+          "frame": 167,
+          "state": 8,
+          "scene_kind": 3,
+          "play_dispatch": 42
+        },
+        {
+          "frame": 231,
+          "state": 9,
+          "scene_kind": 3,
+          "play_dispatch": 42
+        },
+        {
+          "frame": 264,
+          "state": 10,
+          "scene_kind": 3,
+          "play_dispatch": 42
+        }
+      ],
+      "nmi_started_frame219": [
+        {
+          "start_frame": 219,
+          "end_frame": 222,
+          "master_clocks": 1077658,
+          "mode": 6,
+          "state": 8,
+          "pause": 0
+        }
+      ],
+      "busy_by_state_flag": [
+        {
+          "state": 7,
+          "flag_003c": 1,
+          "count": 24
+        },
+        {
+          "state": 8,
+          "flag_003c": 1,
+          "count": 10
+        },
+        {
+          "state": 17,
+          "flag_003c": 1,
+          "count": 40
+        }
+      ],
+      "explicit_wait_0080_count": 0,
+      "ordinary_state10_busy_count": 0,
+      "ordinary_state10_crossframe_nmi_count": 0,
+      "first_post_transition_play_dispatch_frame": 265,
+      "last_state": {
+        "mode": 6,
+        "state": 10,
+        "scene_kind": 3,
+        "normal_nmi": 526,
+        "busy_nmi": 74,
+        "state_dispatch": 526,
+        "play_dispatch": 377
+      }
+    },
+    "fast": {
+      "state_scene_changes": [
+        {
+          "frame": 0,
+          "state": 10,
+          "scene_kind": 0,
+          "play_dispatch": 1
+        },
+        {
+          "frame": 41,
+          "state": 17,
+          "scene_kind": 0,
+          "play_dispatch": 42
+        },
+        {
+          "frame": 42,
+          "state": 17,
+          "scene_kind": 3,
+          "play_dispatch": 42
+        },
+        {
+          "frame": 114,
+          "state": 7,
+          "scene_kind": 3,
+          "play_dispatch": 42
+        },
+        {
+          "frame": 167,
+          "state": 8,
+          "scene_kind": 3,
+          "play_dispatch": 42
+        },
+        {
+          "frame": 230,
+          "state": 9,
+          "scene_kind": 3,
+          "play_dispatch": 42
+        },
+        {
+          "frame": 263,
+          "state": 10,
+          "scene_kind": 3,
+          "play_dispatch": 42
+        }
+      ],
+      "nmi_started_frame219": [
+        {
+          "start_frame": 219,
+          "end_frame": 221,
+          "master_clocks": 1070464,
+          "mode": 6,
+          "state": 8,
+          "pause": 0
+        }
+      ],
+      "busy_by_state_flag": [
+        {
+          "state": 7,
+          "flag_003c": 1,
+          "count": 24
+        },
+        {
+          "state": 8,
+          "flag_003c": 1,
+          "count": 9
+        },
+        {
+          "state": 17,
+          "flag_003c": 1,
+          "count": 40
+        }
+      ],
+      "explicit_wait_0080_count": 0,
+      "ordinary_state10_busy_count": 0,
+      "ordinary_state10_crossframe_nmi_count": 0,
+      "first_post_transition_play_dispatch_frame": 264,
+      "last_state": {
+        "mode": 6,
+        "state": 10,
+        "scene_kind": 3,
+        "normal_nmi": 527,
+        "busy_nmi": 73,
+        "state_dispatch": 527,
+        "play_dispatch": 378
+      }
+    }
+  },
+  "source_control_byte_equal": {
+    "lowram": true,
+    "ppu.tsv": true,
+    "branches.tsv": true,
+    "nmi.tsv": true,
+    "state": true
+  },
+  "video_fast_f232_through263_vs_source_next_frame": {
+    "matches": 32,
+    "frames": 32
+  },
+  "apu": {
+    "raw_write_counts": [
+      191364,
+      192168
+    ],
+    "normalized_counts": [
+      2433,
+      2434
+    ],
+    "normalization": "Pair adjacent 2142/2143 writes, collapse consecutive identical operations; timing discarded.",
+    "edit_count": 7,
+    "edits": [
+      {
+        "edit": "delete",
+        "source_index_range": [
+          27,
+          28
+        ],
+        "fast_index_range": [
+          27,
+          27
+        ],
+        "source_frames": [
+          117
+        ],
+        "fast_frames": [],
+        "registers": [
+          "0x2142"
+        ]
+      },
+      {
+        "edit": "delete",
+        "source_index_range": [
+          67,
+          68
+        ],
+        "fast_index_range": [
+          66,
+          66
+        ],
+        "source_frames": [
+          121
+        ],
+        "fast_frames": [],
+        "registers": [
+          "0x2142"
+        ]
+      },
+      {
+        "edit": "insert",
+        "source_index_range": [
+          74,
+          74
+        ],
+        "fast_index_range": [
+          72,
+          73
+        ],
+        "source_frames": [],
+        "fast_frames": [
+          124
+        ],
+        "registers": [
+          "0x2142"
+        ]
+      },
+      {
+        "edit": "delete",
+        "source_index_range": [
+          75,
+          76
+        ],
+        "fast_index_range": [
+          74,
+          74
+        ],
+        "source_frames": [
+          124
+        ],
+        "fast_frames": [],
+        "registers": [
+          "0x2142"
+        ]
+      },
+      {
+        "edit": "insert",
+        "source_index_range": [
+          88,
+          88
+        ],
+        "fast_index_range": [
+          86,
+          87
+        ],
+        "source_frames": [],
+        "fast_frames": [
+          127
+        ],
+        "registers": [
+          "0x2142"
+        ]
+      },
+      {
+        "edit": "insert",
+        "source_index_range": [
+          95,
+          95
+        ],
+        "fast_index_range": [
+          94,
+          95
+        ],
+        "source_frames": [],
+        "fast_frames": [
+          130
+        ],
+        "registers": [
+          "0x2142"
+        ]
+      },
+      {
+        "edit": "insert",
+        "source_index_range": [
+          232,
+          232
+        ],
+        "fast_index_range": [
+          232,
+          233
+        ],
+        "source_frames": [],
+        "fast_frames": [
+          149
+        ],
+        "registers": [
+          "0x2142"
+        ]
+      }
+    ],
+    "ports2140_2141_value_sequences_equal": true,
+    "first_edit_example": {
+      "source_frame": 117,
+      "source_operation_hex": [
+        "0x2142",
+        "0x36",
+        "0x2"
+      ],
+      "description": "Source-only normalized operation"
+    },
+    "last_edit_example": {
+      "fast_frame": 149,
+      "fast_operation_hex": [
+        "0x2142",
+        "0xe1",
+        "0x7c"
+      ],
+      "description": "Fast-only normalized operation"
+    },
+    "matching_tail": {
+      "source_indices": [
+        232,
+        2433
+      ],
+      "fast_indices": [
+        233,
+        2434
+      ],
+      "count": 2201,
+      "equal": true
+    }
+  },
+  "input_sha256": {
+    "source.av.csv": "3e3fa9a0c2e76eee0680b9d6d1c1cb115902d6fd8dd31296737559f7041705fe",
+    "source.ppu.tsv": "72b2b86213c4d7bc10bd463dc51b14548643ddd84eac9b6e80957ab40196cea7",
+    "source.branches.tsv": "5f6c59c939d65c6e6300bc28ddc54544d50bded072e2ccf87a0b8bb736812f73",
+    "source.nmi.tsv": "891a2ef719c35e851aad471d574769f44c8df966b40476abad6dde6bfae8805b",
+    "control.av.csv": "3e3fa9a0c2e76eee0680b9d6d1c1cb115902d6fd8dd31296737559f7041705fe",
+    "control.ppu.tsv": "72b2b86213c4d7bc10bd463dc51b14548643ddd84eac9b6e80957ab40196cea7",
+    "control.branches.tsv": "5f6c59c939d65c6e6300bc28ddc54544d50bded072e2ccf87a0b8bb736812f73",
+    "control.nmi.tsv": "891a2ef719c35e851aad471d574769f44c8df966b40476abad6dde6bfae8805b",
+    "fast.av.csv": "a397cdde69eac163ead273961946a4d0d4bd23499dcfbd0d46e6115152798d59",
+    "fast.ppu.tsv": "4a4ee1be88b101e664e87a34d38d3c165a1a2c6a9ae3a2c15498bae402bf3a23",
+    "fast.branches.tsv": "f79b0f5b73192db9ec25a04e01d220dc70116be2eead5b0b871f3e8bf98db78d",
+    "fast.nmi.tsv": "8020b87db1c03e45da014c2dcbe34a59e28178e795259bde2ca39140ce99f110"
+  },
+  "limitations": [
+    "Busy reduction is in transition state8, not ordinary state10 slowdown proof.",
+    "Flag1 differs from documented explicit wait flag128; no explicit wait classification claimed.",
+    "APU edits precede frame222 and cannot be dismissed as later input phase divergence.",
+    "CPU write logs lack SPC accepted-write and ACK/read tracing; protocol-repetition explanation remains unproven.",
+    "Matching normalized values and final upper APURAM do not prove audible equivalence or a full regression pass."
+  ]
+}
