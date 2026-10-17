@@ -1,0 +1,189 @@
+{
+  "frame_count": 600,
+  "source_control_byte_equal": {
+    "lowram": true,
+    "ppu.tsv": true,
+    "nmi.tsv": true,
+    "branches.tsv": true,
+    "state": true
+  },
+  "source_fast_av": {
+    "video": {
+      "first": 137,
+      "count": 431
+    },
+    "dma_events": {
+      "first": 137,
+      "count": 463
+    },
+    "dma_hash": {
+      "first": 137,
+      "count": 463
+    },
+    "frame_counter": {
+      "first": 137,
+      "count": 463
+    },
+    "state": {
+      "first": null,
+      "count": 0
+    },
+    "mode": {
+      "first": null,
+      "count": 0
+    },
+    "scene_kind": {
+      "first": null,
+      "count": 0
+    },
+    "normal_nmi": {
+      "first": 137,
+      "count": 463
+    },
+    "busy_nmi": {
+      "first": 137,
+      "count": 463
+    },
+    "state_dispatch": {
+      "first": 137,
+      "count": 463
+    },
+    "play_dispatch": {
+      "first": 137,
+      "count": 463
+    },
+    "pause": {
+      "first": null,
+      "count": 0
+    }
+  },
+  "first_lowram_difference_masking_0094_0095_and_1e00_1fff": 136,
+  "first_difference_addresses": [
+    "0x0",
+    "0x1",
+    "0x2",
+    "0x3",
+    "0x4",
+    "0x5",
+    "0x6",
+    "0x7",
+    "0x8",
+    "0xa",
+    "0x3c",
+    "0x4c",
+    "0x4e",
+    "0xfc"
+  ],
+  "regions_first_difference": {
+    "0x100:0x320": 137,
+    "0x320:0x1e00": 137,
+    "0x560:0x1520": 137
+  },
+  "nmi_136_137": {
+    "source": [
+      {
+        "start_frame": 137,
+        "end_frame": 137,
+        "clocks": 3896,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      },
+      {
+        "start_frame": 136,
+        "end_frame": 137,
+        "clocks": 367218,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      }
+    ],
+    "fast": [
+      {
+        "start_frame": 136,
+        "end_frame": 136,
+        "clocks": 344314,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      },
+      {
+        "start_frame": 137,
+        "end_frame": 137,
+        "clocks": 292868,
+        "mode": 6,
+        "state": 10,
+        "pause": 0
+      }
+    ]
+  },
+  "flag003c_at136": {
+    "source": 1,
+    "fast": 0
+  },
+  "video_shift_plus1_comparison": {
+    "fast_frames_inclusive": [
+      137,
+      598
+    ],
+    "source_offset": 1,
+    "matching_frames": 39,
+    "total_frames": 462,
+    "first_mismatch": 156
+  },
+  "shifted_object_region_0320_1e00_first_mismatch": 155,
+  "apu": {
+    "runs": {
+      "source": {
+        "raw_count": 39,
+        "normalized_count": 25
+      },
+      "fast": {
+        "raw_count": 39,
+        "normalized_count": 25
+      }
+    },
+    "normalized_values_equal": true
+  },
+  "final_selected_counters": {
+    "source": {
+      "normal_nmi": 599,
+      "busy_nmi": 1,
+      "play_dispatch": 599,
+      "state": 10,
+      "mode": 6
+    },
+    "fast": {
+      "normal_nmi": 600,
+      "busy_nmi": 0,
+      "play_dispatch": 600,
+      "state": 10,
+      "mode": 6
+    }
+  },
+  "input_sha256": {
+    "source.lowram": "d1296010ef4cd82f53a48a8143b557ecc326400252f1158147f20decab030b50",
+    "source.av.csv": "bb2de94a008ee9d50a57c8254c45155f292678070de1350cedf64b946cf57747",
+    "source.ppu.tsv": "8eee2bb1731e4e23ced77d8bdc8b0fba8756fa1adaa779e312e9e9df1295e37b",
+    "source.nmi.tsv": "211ba0f12afba78923723ba84382aca331382aac984fc7a23d480f9b6f4f3181",
+    "source.branches.tsv": "2b90f8b1dde33385ec5395500a5399276e87c00c99c428d1af05830becd3ddab",
+    "control.lowram": "d1296010ef4cd82f53a48a8143b557ecc326400252f1158147f20decab030b50",
+    "control.av.csv": "bb2de94a008ee9d50a57c8254c45155f292678070de1350cedf64b946cf57747",
+    "control.ppu.tsv": "8eee2bb1731e4e23ced77d8bdc8b0fba8756fa1adaa779e312e9e9df1295e37b",
+    "control.nmi.tsv": "211ba0f12afba78923723ba84382aca331382aac984fc7a23d480f9b6f4f3181",
+    "control.branches.tsv": "2b90f8b1dde33385ec5395500a5399276e87c00c99c428d1af05830becd3ddab",
+    "fast.lowram": "fe4702ca4861aae2941aa64ec47a7f2c0c7ab51000d69f1d0eef04e08e382df5",
+    "fast.av.csv": "0fbfe165924deaae9da492259f0dbdf951dbfbebb9aeb5223651ea5806ca4f19",
+    "fast.ppu.tsv": "19ea2a36a1f428e68a045c3bef24d3665bf7ede60834c482e78c56a295b0f92a",
+    "fast.nmi.tsv": "c7b41afc5ab76594c443e9026a89476c4c2eab778c236f3336a977aa1242b038",
+    "fast.branches.tsv": "410bbd7c10d96de5cf18f729fbfb8227256b4bdecd99a50b6417dbbbdacdd9e4"
+  },
+  "limitations": [
+    "Read-only analysis, no new execution.",
+    "Shared candidate-derived checkpoint with MEMSEL0/0/1; not independent cold boot equivalence.",
+    "Masking scratch/stack and RNG for comparisons does not assert all masked differences harmless.",
+    "No earlier enemy/object divergence found in captured lowRAM, but not all WRAM is captured per frame.",
+    "Initial overrun savings do not prove all later shifted gameplay or video equivalent.",
+    "No audio listening or accepted APU write-history proof."
+  ]
+}

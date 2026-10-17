@@ -1,0 +1,15 @@
+{
+  "a": "stage9-bossredcheck-source",
+  "b": "stage9-bossredcheck-fast",
+  "raw_writes": [
+    26,
+    26
+  ],
+  "raw_equal": true,
+  "normalized_operations": [
+    8,
+    8
+  ],
+  "normalized_equal": true,
+  "normalization": "Adjacent $2142/$2143 pairs; collapse consecutive identical operations. Does not prove accepted-write timing or perceptual equality."
+}

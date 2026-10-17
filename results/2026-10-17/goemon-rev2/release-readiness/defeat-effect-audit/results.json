@@ -1,0 +1,170 @@
+{
+  "first_masked_lowram_difference": 538,
+  "mask": "Compare0000\u20131DFF except0094\u20130095",
+  "first_differences": [
+    {
+      "address": "0x138",
+      "source": 125,
+      "fast": 189
+    },
+    {
+      "address": "0xa48",
+      "source": 133,
+      "fast": 197
+    }
+  ],
+  "static_rng_prediction": [
+    {
+      "variant": "source",
+      "seed_at537": "0x6f32",
+      "index_low3bits": 2,
+      "base_object": "0x10a0",
+      "base_x": 165,
+      "table_dx": -32,
+      "predicted_spawn_x": 133,
+      "actual_object_x_at538": 133,
+      "actual_object_type_at538": "0x1ec",
+      "actual_oam_x_at538": 125
+    },
+    {
+      "variant": "fast",
+      "seed_at537": "0xbe61",
+      "index_low3bits": 1,
+      "base_object": "0x10a0",
+      "base_x": 165,
+      "table_dx": 32,
+      "predicted_spawn_x": 197,
+      "actual_object_x_at538": 197,
+      "actual_object_type_at538": "0x1ec",
+      "actual_oam_x_at538": 189
+    }
+  ],
+  "static_range_integrity": {
+    "random_effect_selector": {
+      "rom_offset": 208896,
+      "size": 64,
+      "all_three_equal": true,
+      "sha256": {
+        "source": "ee95ea4378adfcb3991e51ec4c7619fe4d1790e5d232b0402a2972f79a0ba32d",
+        "control": "ee95ea4378adfcb3991e51ec4c7619fe4d1790e5d232b0402a2972f79a0ba32d",
+        "fast": "ee95ea4378adfcb3991e51ec4c7619fe4d1790e5d232b0402a2972f79a0ba32d"
+      }
+    },
+    "coordinate_offsets": {
+      "rom_offset": 60389,
+      "size": 32,
+      "all_three_equal": true,
+      "sha256": {
+        "source": "fe0d20f79ef851c9de9b1a778180d80698b73874674199488fc15ac04cfe1eb7",
+        "control": "fe0d20f79ef851c9de9b1a778180d80698b73874674199488fc15ac04cfe1eb7",
+        "fast": "fe0d20f79ef851c9de9b1a778180d80698b73874674199488fc15ac04cfe1eb7"
+      }
+    }
+  },
+  "source_control_lowram_equal": true,
+  "first_av_differences": {
+    "video": 539,
+    "dma_hash": 539,
+    "dma_events": 937,
+    "frame_counter": 937,
+    "normal_nmi": 937,
+    "busy_nmi": 937,
+    "state": 957,
+    "play_dispatch": 958
+  },
+  "state_transitions": {
+    "source": [
+      {
+        "frame": 0,
+        "state": 10
+      },
+      {
+        "frame": 810,
+        "state": 17
+      },
+      {
+        "frame": 867,
+        "state": 7
+      },
+      {
+        "frame": 894,
+        "state": 8
+      },
+      {
+        "frame": 924,
+        "state": 9
+      },
+      {
+        "frame": 958,
+        "state": 10
+      }
+    ],
+    "fast": [
+      {
+        "frame": 0,
+        "state": 10
+      },
+      {
+        "frame": 810,
+        "state": 17
+      },
+      {
+        "frame": 867,
+        "state": 7
+      },
+      {
+        "frame": 894,
+        "state": 8
+      },
+      {
+        "frame": 924,
+        "state": 9
+      },
+      {
+        "frame": 957,
+        "state": 10
+      }
+    ]
+  },
+  "apu": {
+    "raw_counts": {
+      "source": 304,
+      "fast": 304
+    },
+    "raw_values_equal": true,
+    "normalized_counts": {
+      "source": 205,
+      "fast": 205
+    },
+    "normalized_values_equal": true
+  },
+  "input_sha256": {
+    "source.lowram": "220e1fa900261fb4718cc42e88ca2357d882b145373650ef689dc5a6c2abc6dd",
+    "source.av.csv": "db8f5ca56d4c7bd8f36f2d6dd4109df3c763c8308ef7d2112e7395fdf6acb9fa",
+    "source.ppu.tsv": "85fa6884243cee802756507570293e346a750d85d412c659b55656a2ff2bb463",
+    "control.lowram": "220e1fa900261fb4718cc42e88ca2357d882b145373650ef689dc5a6c2abc6dd",
+    "control.av.csv": "49d9914abd824c3c33172530f96eecc42f445aed4ccaaa56db86b126c70697bd",
+    "control.ppu.tsv": "85fa6884243cee802756507570293e346a750d85d412c659b55656a2ff2bb463",
+    "fast.lowram": "34d506d908f7c34b4cf1c8c07f42728c7e8fea86b2b1a712d5731147860f9386",
+    "fast.av.csv": "f9b2d2853f663e204c95eda47834358bad7cd4ff62dee2beaaaaf9738c7cdbe9",
+    "fast.ppu.tsv": "2d7e454a7a5e4fd1e1e0532473c0dbc53ef410641665fcaa2664916b3945ea96"
+  },
+  "limitations": [
+    "Read-only; no execution trace of this branch was captured. Static bank01 table interpretation matches observed coordinates exactly but is not a new dynamic trace.",
+    "Seed uses end-of-frame537 snapshot; runtime seed read was not directly captured.",
+    "Effect/explosion classification supported by object spawning pattern and existing599-frame screenshot, not a full object-ID semantic map.",
+    "No global equivalence, accepted APU history, or audible pass."
+  ],
+  "parent_540frame_replay_verification": {
+    "source": {
+      "frames": 540,
+      "all_av_fields_equal": true,
+      "lowram_equal": true
+    },
+    "fast": {
+      "frames": 540,
+      "all_av_fields_equal": true,
+      "lowram_equal": true
+    }
+  }
+}

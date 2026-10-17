@@ -1,6 +1,6 @@
 {
-  "target": "lantern boss red-lantern wave via ordinary controller navigation; not boss defeat",
-  "checkpoint": "stage9-lanternlowerwave",
+  "target": "lantern boss defeated; Otafuku Mask entry via ordinary controller navigation",
+  "checkpoint": "stage9-otafukuhealthyentry",
   "ancestry_oldest_first": [
     {
       "name": "boot",
@@ -929,6 +929,134 @@
       "input": "attackstill.txt",
       "state": "stage9-lanternlowershots.state",
       "manifest": "stage9-lanternlowerwave.inputs.json"
+    },
+    {
+      "name": "stage9-lanternredlower",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "attackstill.txt",
+      "state": "stage9-lanternlowerwave.state",
+      "manifest": "stage9-lanternredlower.inputs.json"
+    },
+    {
+      "name": "stage9-lanternhealthyreentry",
+      "rom": "fast.sfc",
+      "frames": 120,
+      "input": "rightplain.txt",
+      "state": "stage9-lanternredlower.state",
+      "manifest": "stage9-lanternhealthyreentry.inputs.json"
+    },
+    {
+      "name": "stage9-lanternhealthyroom",
+      "rom": "fast.sfc",
+      "frames": 120,
+      "input": "none.txt",
+      "state": "stage9-lanternhealthyreentry.state",
+      "manifest": "stage9-lanternhealthyroom.inputs.json"
+    },
+    {
+      "name": "stage9-lanternhealthybase",
+      "rom": "fast.sfc",
+      "frames": 6,
+      "input": "leftplain.txt",
+      "state": "stage9-lanternhealthyroom.state",
+      "manifest": "stage9-lanternhealthybase.inputs.json"
+    },
+    {
+      "name": "stage9-lanternhealthyplatform",
+      "rom": "fast.sfc",
+      "frames": 54,
+      "input": "jumpstraight.txt",
+      "state": "stage9-lanternhealthybase.state",
+      "manifest": "stage9-lanternhealthyplatform.inputs.json"
+    },
+    {
+      "name": "stage9-lanternsafewhite",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "coinsafeeast.txt",
+      "state": "stage9-lanternhealthyplatform.state",
+      "manifest": "stage9-lanternsafewhite.inputs.json"
+    },
+    {
+      "name": "stage9-lanternsafemiddle",
+      "rom": "fast.sfc",
+      "frames": 54,
+      "input": "jumpstraight.txt",
+      "state": "stage9-lanternsafewhite.state",
+      "manifest": "stage9-lanternsafemiddle.inputs.json"
+    },
+    {
+      "name": "stage9-lanternsafeupper",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "attackstill.txt",
+      "state": "stage9-lanternsafemiddle.state",
+      "manifest": "stage9-lanternsafeupper.inputs.json"
+    },
+    {
+      "name": "stage9-lanternwhitefinish",
+      "rom": "fast.sfc",
+      "frames": 900,
+      "input": "attackstill.txt",
+      "state": "stage9-lanternsafeupper.state",
+      "manifest": "stage9-lanternwhitefinish.inputs.json"
+    },
+    {
+      "name": "stage9-lanternsafelowerdrop",
+      "rom": "fast.sfc",
+      "frames": 60,
+      "input": "dropmiddlelower.txt",
+      "state": "stage9-lanternwhitefinish.state",
+      "manifest": "stage9-lanternsafelowerdrop.inputs.json"
+    },
+    {
+      "name": "stage9-lanternlowerreturn",
+      "rom": "fast.sfc",
+      "frames": 70,
+      "input": "dropmidwide.txt",
+      "state": "stage9-lanternsafelowerdrop.state",
+      "manifest": "stage9-lanternlowerreturn.inputs.json"
+    },
+    {
+      "name": "stage9-lanternhealthyredbase",
+      "rom": "fast.sfc",
+      "frames": 18,
+      "input": "leftplain.txt",
+      "state": "stage9-lanternlowerreturn.state",
+      "manifest": "stage9-lanternhealthyredbase.inputs.json"
+    },
+    {
+      "name": "stage9-lanternhealthyredplatform",
+      "rom": "fast.sfc",
+      "frames": 54,
+      "input": "jumpstraight.txt",
+      "state": "stage9-lanternhealthyredbase.state",
+      "manifest": "stage9-lanternhealthyredplatform.inputs.json"
+    },
+    {
+      "name": "stage9-lanternhealthyredshots",
+      "rom": "fast.sfc",
+      "frames": 1200,
+      "input": "coinfaceeast.txt",
+      "state": "stage9-lanternhealthyredplatform.state",
+      "manifest": "stage9-lanternhealthyredshots.inputs.json"
+    },
+    {
+      "name": "stage9-lanternhealthyredhop",
+      "rom": "fast.sfc",
+      "frames": 600,
+      "input": "shorthopshoot.txt",
+      "state": "stage9-lanternhealthyredshots.state",
+      "manifest": "stage9-lanternhealthyredhop.inputs.json"
+    },
+    {
+      "name": "stage9-otafukuhealthyentry",
+      "rom": "fast.sfc",
+      "frames": 658,
+      "input": "attackstill.txt",
+      "state": "stage9-lanternhealthyredhop.state",
+      "manifest": "stage9-otafukuhealthyentry.inputs.json"
     }
   ],
   "earlier_manifest_missing": null
