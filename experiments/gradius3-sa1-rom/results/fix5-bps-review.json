@@ -1,0 +1,11 @@
+{
+  "patch_sha256": "01d0e6ed405a54af429c753dbd0a9e5b2bc094071e6ba55808f05266e7735436",
+  "patch_bytes": 19512,
+  "target_sha256": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+  "clean_source_roundtrip_equal": true,
+  "changed_rom_bytes_from_fix4": 12,
+  "source_read_bytes": 524257,
+  "target_literal_bytes": 7721,
+  "source_copy_bytes": 1044800,
+  "target_copy_bytes": 2617526
+}

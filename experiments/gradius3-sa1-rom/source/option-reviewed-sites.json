@@ -1,0 +1,316 @@
+{
+  "low_absolute": [
+    56481,
+    56486
+  ],
+  "long_wram": [],
+  "indirect_jump": [],
+  "long_control": [],
+  "review": {
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "scope": "Missing typed RAM operands in fixed vertical option type 4 initialization. No inventory or builder is changed by this review. Static bounded review covers all four direct option handlers and common acquisition/initializer; runtime acceptance is separate.",
+    "expected_sites": [
+      {
+        "pc": 56481,
+        "pc_hex": "00DCA1",
+        "kind": "low_absolute",
+        "opcode": 185,
+        "operand": 16,
+        "expected_hex": "b9 10 00",
+        "replacement_hex": "b9 10 60",
+        "mnemonic": "lda",
+        "addressing": "absoluteY",
+        "apply_to": "both resident copies",
+        "proof": "Y is logical option slot $0240..$0300, scanning live object type (+$10) and acquisition ordinal (+$36); DP is relocated to $6000, absolute,Y is not."
+      },
+      {
+        "pc": 56486,
+        "pc_hex": "00DCA6",
+        "kind": "low_absolute",
+        "opcode": 185,
+        "operand": 54,
+        "expected_hex": "b9 36 00",
+        "replacement_hex": "b9 36 60",
+        "mnemonic": "lda",
+        "addressing": "absoluteY",
+        "apply_to": "both resident copies",
+        "proof": "Y is logical option slot $0240..$0300, scanning live object type (+$10) and acquisition ordinal (+$36); DP is relocated to $6000, absolute,Y is not."
+      }
+    ],
+    "all_option_handler_typed_coverage": [
+      {
+        "type": 1,
+        "start_pc": 56232,
+        "end_exclusive": 56324,
+        "entry_m16_x16": true,
+        "low_absolute": [
+          56247,
+          56250,
+          56262,
+          56268,
+          56271,
+          56290,
+          56296,
+          56301
+        ],
+        "long_wram": [],
+        "indirect_jump": [],
+        "long_control": [],
+        "ram_bank_or_pointer_constructors": []
+      },
+      {
+        "type": 2,
+        "start_pc": 56324,
+        "end_exclusive": 56449,
+        "entry_m16_x16": true,
+        "low_absolute": [
+          56327,
+          56334
+        ],
+        "long_wram": [],
+        "indirect_jump": [],
+        "long_control": [
+          56359,
+          56376,
+          56396,
+          56422,
+          56438,
+          56442
+        ],
+        "ram_bank_or_pointer_constructors": []
+      },
+      {
+        "type": 3,
+        "start_pc": 56621,
+        "end_exclusive": 56744,
+        "entry_m16_x16": true,
+        "low_absolute": [
+          56705,
+          56734
+        ],
+        "long_wram": [],
+        "indirect_jump": [],
+        "long_control": [
+          56694,
+          56723
+        ],
+        "ram_bank_or_pointer_constructors": []
+      },
+      {
+        "type": 4,
+        "start_pc": 56449,
+        "end_exclusive": 56621,
+        "entry_m16_x16": true,
+        "low_absolute": [
+          56481,
+          56486,
+          56506,
+          56511,
+          56550,
+          56555,
+          56560,
+          56565,
+          56577,
+          56596
+        ],
+        "long_wram": [],
+        "indirect_jump": [],
+        "long_control": [
+          56591,
+          56610,
+          56614
+        ],
+        "ram_bank_or_pointer_constructors": []
+      }
+    ],
+    "dispatch": {
+      "selector_pc": 56208,
+      "table_pc": 56224,
+      "type_to_handler": {
+        "1": 56232,
+        "2": 56324,
+        "3": 56621,
+        "4": 56449
+      }
+    },
+    "menu_categories": [
+      {
+        "index": 0,
+        "choice_address": 5386,
+        "committed_address": 186,
+        "table_pc": 107405,
+        "values": [
+          11,
+          17,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 1,
+        "choice_address": 5388,
+        "committed_address": 188,
+        "table_pc": 107413,
+        "values": [
+          5,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "index": 2,
+        "choice_address": 5390,
+        "committed_address": 190,
+        "table_pc": 107421,
+        "values": [
+          8,
+          6,
+          9,
+          10
+        ]
+      },
+      {
+        "index": 3,
+        "choice_address": 5392,
+        "committed_address": 192,
+        "table_pc": 107429,
+        "values": [
+          1,
+          2,
+          4,
+          3
+        ]
+      },
+      {
+        "index": 4,
+        "choice_address": 5394,
+        "committed_address": 194,
+        "table_pc": 107437,
+        "values": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "index": 5,
+        "choice_address": 5396,
+        "committed_address": 196,
+        "table_pc": 107445,
+        "values": [
+          3,
+          1,
+          2,
+          0
+        ]
+      }
+    ],
+    "fixed_option_selection": {
+      "category": 3,
+      "choice_address": 5392,
+      "choice": 2,
+      "committed_address": 192,
+      "type": 4
+    },
+    "normal_and_cheat_paths": {
+      "normal": "D90C tests $A2 & $AE; D91D dispatches $B0; B0=5 selects D984, which JSL D98F. D98F selects first empty slot, D9AF loads option type $C0, D9B1 writes +$10,X, D9B3 calls E5C5. Successful normal purchase subsequently resets B0 via D94F..D95D.",
+      "pause_cheat": "C11D parser completes table 01:A25B then C153 sets speed B2=1, weapon B6=1 and B4=BA; C161/C165/C169/C16D call the same D98F four times; C171 calls shield allocator D9C7, C175 clears B0. No special option coordinate setup exists in the cheat path.",
+      "initializer": "E5C5..E647 chooses acquisition ordinal +36 by scanning existing slots, records parent +26 and seeds coordinates. All eight typed low-absolute references in this shared initializer are already inventoried.",
+      "canonical_table_pc": 107099,
+      "canonical_masks": [
+        2048,
+        2048,
+        1024,
+        1024,
+        32,
+        16,
+        32,
+        16,
+        32768,
+        128,
+        65535
+      ],
+      "canonical_sequence": [
+        "Up",
+        "Up",
+        "Down",
+        "Down",
+        "L",
+        "R",
+        "L",
+        "R",
+        "B",
+        "A"
+      ],
+      "reported_sequence": [
+        "Up",
+        "Down",
+        "L",
+        "R",
+        "L",
+        "R",
+        "B",
+        "A"
+      ],
+      "reported_sequence_note": "The reported shortened sequence does not match a newly reset source parser. Preserve it as a setup diagnostic and separately use canonical sequence for a successful equipment comparison. This mismatch does not explain the placement bug: both successful acquisition routes share the faulty handler."
+    },
+    "failure_mechanism": [
+      "Inner ordinals 0 and 1 take BMI at DC95 directly to DCB8 with Y=0200; they never execute the two missing reads.",
+      "Outer ordinals 2 and 3 subtract 2 at DC90..DC97, then DCA1 checks active type and DCA6 compares ordinal in slots 0240..0300.",
+      "On migrated code those two unrelocated absolute,Y accesses read 01:0250/0276 etc rather than 01:6250/6276. If the wrong bank window reads no matching active slot, the loop terminates with Y=0340 and DCB8 stores that invalid option parent into +26. Subsequent already-relocated reads then follow shield-slot coordinates instead of inner options. This is a static prediction to verify in runtime.",
+      "For four sequential acquisitions expected ordinal/parent pairs are (0,0200),(1,0200),(2,0240),(3,0280). Positions are smoothed toward parent plus x offsets -16 for inner/-8 for outer and y offsets -16 for even/+16 for odd. Holding the power-up button when B0=5 and all four active doubles offsets; test separately."
+    ],
+    "observer": {
+      "player_base": 512,
+      "option_slot_bases": [
+        576,
+        640,
+        704,
+        768
+      ],
+      "fields": {
+        "type": 16,
+        "init_state": 18,
+        "x_integer": 10,
+        "y_integer": 14,
+        "linked_parent": 38,
+        "x_target_offset": 40,
+        "y_target_offset": 42,
+        "ordinal": 54
+      },
+      "power_meter": 176,
+      "powerup_button_mask": 174,
+      "fresh_input": 162,
+      "option_equipment": 192,
+      "option_count": "Count nonzero words at 0250,0290,02D0,0310; source helper E741 returns this count in Y.",
+      "capsule_pool": {
+        "first_slot": 2240,
+        "last_slot": 4544,
+        "stride": 64,
+        "red_type": 5,
+        "blue_type": 6,
+        "type_offset": 16,
+        "x_offset": 10,
+        "y_offset": 14,
+        "collision_flags_offset": 46,
+        "pickup_flag": 2048
+      },
+      "capsule_proof": "EA7A starts X=08C0; EC2D..EC39 increments by40 until1200. Player overlap under +2E bit0800 reaches EC14; type5 routes to ED0E, which increments B0 at ED1D and wraps8 to1. Type6 routes to ED2E (screen-clear)."
+    },
+    "exclusions": [
+      "Do not relocate logical option slot X/Y constants or +26 pointer values; DP-indexed references already inherit D=6000.",
+      "Do not change ROM descriptor/table reads at 00DB96,00DD38,01:A3A5,01:AA22 or ROM motion data.",
+      "No new long call, long-WRAM operand, RAM bank constructor, or indirect-jump change is required inside the four direct handler spans.",
+      "No capsule spawn, equipment count, coordinate or ordinal RAM edits are part of this repair."
+    ],
+    "suggested_tests": [
+      "Cold boot each ROM independently, select EDIT category3 choice2 and verify C0=4 before acquisition.",
+      "Compare original, Fix4 and repaired ROM after canonical pause cheat; verify all four ordinals and linked parents, coordinates while stationary and moving.",
+      "Acquire options normally with controller-only red capsule targeting, watch B0=5 and press the current AE mask once; repeat to four options, then compare same chain invariants.",
+      "Test 1/2 options (no search), 3/4 options (both search branches), reacquisition after lost slots, and B0=5 held power-up expansion.",
+      "Keep user-shortened code as separate parser-negative setup diagnostic; do not claim successful equipment unless four type4 option slots observed."
+    ]
+  }
+}

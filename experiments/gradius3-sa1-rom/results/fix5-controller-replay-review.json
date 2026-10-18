@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "frames": 1200,
+  "hashes": {
+    ".state": "cf59b8fb82b59af1da7a93b22af459e9c1345049d85460729a6440eda8135095",
+    ".bwram": "94c6f0a7d9c8cb90c95f171b85dfbc553056683938006a9beb53dc10d296fc65",
+    ".wram": "56a276ee738caf0b1ae2e3725cffe84f99201a43f2b721eefb9f6573d4594ac1",
+    ".ppm": "0a6b5a2fc498a62c709c7b89f0dfee4a57898cd340d59bb74df8f06be957fd18",
+    ".scenes.csv": "9d76d1f6a1501e3ec9bc03344a949bb1aeef4b4b59fbd66418d6f3d964696c44",
+    ".gameplay.csv": "c9db6db8e1f90c504c5bda1fb28bd152841329b9d1fff9a6ab4d1385a7ec98e1",
+    ".menu.csv": "841e4e68142d2f82ee560b074ab10c8042b847d038a139c7eb7a56ce54578156",
+    ".options.csv": "775454fede8b35439276f301c40ae6e17b5f238abc43455d901a28dcd4e55604"
+  },
+  "audio": {
+    "audio_samples": "1916930",
+    "audio_hash_fnv64": "15908997895473744259",
+    "audio_energy": "20061.4"
+  },
+  "segment": {
+    "prefix": "fix5-collector-replay",
+    "inputs": {
+      "files": {
+        "option-observation-probe": "606efafb48e4512e3cfac2e0e65335197775a215b8e19bc23508f283efcaea76",
+        "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+        "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fix5-collect-01200.driven-inputs.txt": "fe8460f485a24f946106eba36ae39d90d5d71e373083d4fa48929a9314031329",
+        "fix5-menu.state": "cffcf14670e81e7c5a630b10d067920ef0e1eacae55bf189f4bc13578f15f269"
+      },
+      "frames": 1200,
+      "observer_off": false,
+      "fast_guarded": false,
+      "diagnostic_transition": false,
+      "assisted_player_death_inhibition": true,
+      "automatic_option_controller": false
+    },
+    "state_sha256": "cf59b8fb82b59af1da7a93b22af459e9c1345049d85460729a6440eda8135095",
+    "audit_sha256": "d101275e8a48d008f3cecf978f65ed652b406632c1ccf9ed7f63c42ce2dafd03",
+    "access_check": {
+      "audit": "fix5-collector-replay.audit.tsv",
+      "contexts": 5796,
+      "original_startup_contexts_exempted": 0,
+      "unexpected_wram_accesses": [],
+      "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+    },
+    "metrics": {
+      "fast_guarded": "0",
+      "effective_address_audit": "1",
+      "ops": "14088609",
+      "saops": "55827418",
+      "accepted": "1200",
+      "completed": "1200",
+      "dispatch": "1196",
+      "oam": "1200",
+      "sa1_escape_sites": "0",
+      "mixed_context_bad": "0",
+      "migration_checks": "0",
+      "migration_bad": "0",
+      "publications": "1200",
+      "publication_bad": "0",
+      "publication_byte_bad": "0",
+      "vram_bw_bytes": "353994",
+      "vram_bw_byte_bad": "0",
+      "vram_original_wram_bytes": "0",
+      "save_video_frames": "0",
+      "save_updates": "0",
+      "save_accepted": "0",
+      "save_audio_samples": "4",
+      "save_sa1_cycles": "6",
+      "audio_samples": "1916930",
+      "audio_hash_fnv64": "15908997895473744259",
+      "audio_energy": "20061.4"
+    },
+    "wall_seconds": 14.662093106999237
+  },
+  "collector_source_state_sha256": "cffcf14670e81e7c5a630b10d067920ef0e1eacae55bf189f4bc13578f15f269",
+  "captured_input_sha256": "fe8460f485a24f946106eba36ae39d90d5d71e373083d4fa48929a9314031329",
+  "collector_probe_sha256": "3264f4b3f488b6eae5826a3ab63efc1ab8fdbd754a23044bd86a855ef6b00877",
+  "readonly_option_probe_sha256": "606efafb48e4512e3cfac2e0e65335197775a215b8e19bc23508f283efcaea76",
+  "claim": "Recorded real controller buttons replayed with the same D4-only assistance reproduce exact state, RAM, video, logs and audio; no capsule/meter/option host writes."
+}

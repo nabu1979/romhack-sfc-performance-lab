@@ -1,0 +1,362 @@
+{
+  "rom_sha256": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+  "readonly_observer_noninterference": {
+    "passed": true,
+    "frames": 120,
+    "own_rom_source_state_sha256": "57ce07908fb20055d3c049e634d5da72e1a301134faab7ea5bcea5323fce555a",
+    "equal_hashes": {
+      ".state": "82a0b97d9f2fe800a79a3cb261828e3eb4ae48a2ac1e21605fe1a74edf9f6e7d",
+      ".bwram": "61164b793084f037228829e0148f4b04428f2e62bef19e5ad8ec155096e62329",
+      ".wram": "120eaabf741465627a2f061c4bd441086f8a33da209345d361c03610f88ee645",
+      ".ppm": "45bd5471905a1dfe026407b018efcf4260740eadc31675fd01e306ceb02c90d6",
+      ".scenes.csv": "ceb1bd1afc31e47386d790ea688ca649bc0b3fb21b0e1513a27d9053b6d4b8a1",
+      ".gameplay.csv": "0a46bf503ec51e9061142b2603a80649eefd8a10bf2b6fee49b190f99867d28e",
+      ".menu.csv": "1654761cb33567ecb33d41645fb53a9f01a91ca4db1adcc8d8b047de7b7acce5"
+    },
+    "equal_audio": {
+      "audio_samples": "191308",
+      "audio_hash_fnv64": "10247001707075862220",
+      "audio_energy": "1699.63"
+    },
+    "segments": [
+      {
+        "prefix": "fix5-observer-standard",
+        "inputs": {
+          "files": {
+            "assisted-traversal-fix4-probe": "5b2e77f5f10b4d3ed5b9e54712f5313168cd8b4246d890959a22d37da88d6515",
+            "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+            "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+            "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+            "normal-idle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "fix5-cheat.state": "57ce07908fb20055d3c049e634d5da72e1a301134faab7ea5bcea5323fce555a"
+          },
+          "frames": 120,
+          "observer_off": false,
+          "fast_guarded": false,
+          "diagnostic_transition": false,
+          "assisted_player_death_inhibition": true,
+          "automatic_option_controller": false
+        },
+        "state_sha256": "82a0b97d9f2fe800a79a3cb261828e3eb4ae48a2ac1e21605fe1a74edf9f6e7d",
+        "audit_sha256": "6ca0e6c83d8b9b883d13b69615eaf271dca1e7e5307083956dfd5877ce99f179",
+        "access_check": {
+          "audit": "fix5-observer-standard.audit.tsv",
+          "contexts": 3363,
+          "original_startup_contexts_exempted": 0,
+          "unexpected_wram_accesses": [],
+          "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+        },
+        "metrics": {
+          "fast_guarded": "0",
+          "effective_address_audit": "1",
+          "ops": "1413840",
+          "saops": "5539693",
+          "accepted": "120",
+          "completed": "120",
+          "dispatch": "120",
+          "oam": "120",
+          "sa1_escape_sites": "0",
+          "mixed_context_bad": "0",
+          "migration_checks": "0",
+          "migration_bad": "0",
+          "publications": "120",
+          "publication_bad": "0",
+          "publication_byte_bad": "0",
+          "vram_bw_bytes": "35568",
+          "vram_bw_byte_bad": "0",
+          "vram_original_wram_bytes": "0",
+          "save_video_frames": "0",
+          "save_updates": "0",
+          "save_accepted": "0",
+          "save_audio_samples": "2",
+          "save_sa1_cycles": "2",
+          "audio_samples": "191308",
+          "audio_hash_fnv64": "10247001707075862220",
+          "audio_energy": "1699.63"
+        },
+        "wall_seconds": 1.7245316180014925
+      },
+      {
+        "prefix": "fix5-observer-options",
+        "inputs": {
+          "files": {
+            "option-observation-probe": "606efafb48e4512e3cfac2e0e65335197775a215b8e19bc23508f283efcaea76",
+            "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+            "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+            "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+            "normal-idle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "fix5-cheat.state": "57ce07908fb20055d3c049e634d5da72e1a301134faab7ea5bcea5323fce555a"
+          },
+          "frames": 120,
+          "observer_off": false,
+          "fast_guarded": false,
+          "diagnostic_transition": false,
+          "assisted_player_death_inhibition": true,
+          "automatic_option_controller": false
+        },
+        "state_sha256": "82a0b97d9f2fe800a79a3cb261828e3eb4ae48a2ac1e21605fe1a74edf9f6e7d",
+        "audit_sha256": "6ca0e6c83d8b9b883d13b69615eaf271dca1e7e5307083956dfd5877ce99f179",
+        "access_check": {
+          "audit": "fix5-observer-options.audit.tsv",
+          "contexts": 3363,
+          "original_startup_contexts_exempted": 0,
+          "unexpected_wram_accesses": [],
+          "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+        },
+        "metrics": {
+          "fast_guarded": "0",
+          "effective_address_audit": "1",
+          "ops": "1413840",
+          "saops": "5539693",
+          "accepted": "120",
+          "completed": "120",
+          "dispatch": "120",
+          "oam": "120",
+          "sa1_escape_sites": "0",
+          "mixed_context_bad": "0",
+          "migration_checks": "0",
+          "migration_bad": "0",
+          "publications": "120",
+          "publication_bad": "0",
+          "publication_byte_bad": "0",
+          "vram_bw_bytes": "35568",
+          "vram_bw_byte_bad": "0",
+          "vram_original_wram_bytes": "0",
+          "save_video_frames": "0",
+          "save_updates": "0",
+          "save_accepted": "0",
+          "save_audio_samples": "2",
+          "save_sa1_cycles": "2",
+          "audio_samples": "191308",
+          "audio_hash_fnv64": "10247001707075862220",
+          "audio_energy": "1699.63"
+        },
+        "wall_seconds": 1.6233196610010054
+      }
+    ]
+  },
+  "legacy_state_diagnostic": {
+    "cross_version_state": true,
+    "acceptance_evidence": false,
+    "source_fix4_rom_sha256": "90556d1ad55a6a74338810bdc8b3705fc897edcfec3ea80a38043016abb30dd6",
+    "state_sha256": "b7fcea4d8a480b4a7859e99d65e9030a8806df9525c2b14f015d3893554d1625",
+    "observed": "Already initialized wrong option parent fields persist under new ROM; reset/reinitialization is required.",
+    "geometry": {
+      "checked_option_frames": 480,
+      "four_option_video_frames": 120,
+      "bad_parent_count": 240,
+      "first_bad_parents": [
+        {
+          "frame": 0,
+          "slot": 704,
+          "ordinal": 2,
+          "actual_parent": 832,
+          "expected_parent": 576
+        },
+        {
+          "frame": 0,
+          "slot": 768,
+          "ordinal": 3,
+          "actual_parent": 832,
+          "expected_parent": 640
+        },
+        {
+          "frame": 1,
+          "slot": 704,
+          "ordinal": 2,
+          "actual_parent": 832,
+          "expected_parent": 576
+        },
+        {
+          "frame": 1,
+          "slot": 768,
+          "ordinal": 3,
+          "actual_parent": 832,
+          "expected_parent": 640
+        },
+        {
+          "frame": 2,
+          "slot": 704,
+          "ordinal": 2,
+          "actual_parent": 832,
+          "expected_parent": 576
+        },
+        {
+          "frame": 2,
+          "slot": 768,
+          "ordinal": 3,
+          "actual_parent": 832,
+          "expected_parent": 640
+        },
+        {
+          "frame": 3,
+          "slot": 704,
+          "ordinal": 2,
+          "actual_parent": 832,
+          "expected_parent": 576
+        },
+        {
+          "frame": 3,
+          "slot": 768,
+          "ordinal": 3,
+          "actual_parent": 832,
+          "expected_parent": 640
+        }
+      ],
+      "maximum_absolute_player_delta": 138,
+      "terminal_slots": [
+        [
+          512,
+          130,
+          97,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          576,
+          114,
+          81,
+          4,
+          1,
+          512,
+          0
+        ],
+        [
+          640,
+          114,
+          113,
+          4,
+          1,
+          512,
+          1
+        ],
+        [
+          704,
+          65528,
+          65520,
+          4,
+          1,
+          832,
+          2
+        ],
+        [
+          768,
+          65528,
+          16,
+          4,
+          1,
+          832,
+          3
+        ],
+        [
+          832,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "segment": {
+      "prefix": "fix5-legacy-state-diagnostic",
+      "inputs": {
+        "files": {
+          "option-observation-probe": "606efafb48e4512e3cfac2e0e65335197775a215b8e19bc23508f283efcaea76",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "normal-idle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fix4-collect-12000.state": "b7fcea4d8a480b4a7859e99d65e9030a8806df9525c2b14f015d3893554d1625"
+        },
+        "frames": 120,
+        "observer_off": false,
+        "fast_guarded": false,
+        "diagnostic_transition": false,
+        "assisted_player_death_inhibition": true,
+        "automatic_option_controller": false
+      },
+      "state_sha256": "5c431a1698f5581a9c494546c75dad88b908ab95f301fa8ab8dc0681fcdc905f",
+      "audit_sha256": "3ccc7c6baa6c891757ad11fbe0268013dbc15b14a64e5869b4dc0eaf6d43ce39",
+      "access_check": {
+        "audit": "fix5-legacy-state-diagnostic.audit.tsv",
+        "contexts": 4001,
+        "original_startup_contexts_exempted": 0,
+        "unexpected_wram_accesses": [],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      "metrics": {
+        "fast_guarded": "0",
+        "effective_address_audit": "1",
+        "ops": "1447260",
+        "saops": "5439126",
+        "accepted": "120",
+        "completed": "120",
+        "dispatch": "120",
+        "oam": "120",
+        "sa1_escape_sites": "0",
+        "mixed_context_bad": "0",
+        "migration_checks": "0",
+        "migration_bad": "0",
+        "publications": "120",
+        "publication_bad": "0",
+        "publication_byte_bad": "0",
+        "vram_bw_bytes": "51408",
+        "vram_bw_byte_bad": "0",
+        "vram_original_wram_bytes": "0",
+        "save_video_frames": "0",
+        "save_updates": "0",
+        "save_accepted": "0",
+        "save_audio_samples": "0",
+        "save_sa1_cycles": "2",
+        "audio_samples": "191710",
+        "audio_hash_fnv64": "10030933370317382610",
+        "audio_energy": "1851.93"
+      },
+      "wall_seconds": 1.8251054159991327
+    }
+  },
+  "frontend_source_sha256": {
+    "option-observation-harness.cpp": "31637f7861dd3bf116700643783de8ee315a0a7e07bb044eba09b8aabae15ca9",
+    "option-collection-harness.cpp": "bfec017a5add1443b1479fc4030fe2054c6ff6da91746816cbb3b270584e5b15"
+  },
+  "prepared_core_object_sha256": {
+    "0": "60831dfd1dba09ded15d118893c5902c101be3b0968cb2af31df5ec08995af47",
+    "1": "d320b8565fdd7597595c3b4e8452c39e899081111f6fd6bee81f0057023e7730",
+    "2": "98b37380ed2930b962d3935198d317aed1257085a25190e92a81b83245a38861",
+    "3": "2edf135ba3c62b7aacee8e0d75763656877c7a6572c3bd791db34b8824ab7dc3",
+    "4": "e9c7d6e8d526a6448502ff153ff4273f5822f12cff4c786fab9f91777693207e",
+    "5": "cc442f8be56e3746912ff7f59fb5c583313dbee6961a4e1bcd456400ee655337",
+    "6": "3c3f6702f71d48ae30e0921437aedf1282d8f0ee63f1cfa4d489559e4aef8db4",
+    "7": "a5c068b5e9f8f49345c9575b49242ac029ebfc1041da3b400c2863d55e644f30",
+    "8": "60e1bb29eb1ecf5e3c4c085644f94d9490ec592d278f552f45b6e363e8c4d05b",
+    "9": "eb2955ce030ae6a24b6c0d143d88f34b8d0625d3f2898224fa9d84900242e5e7",
+    "10": "54dac003c43fc7517e3cfb6d743c220bf45b20043754682312aa902f8844fdea",
+    "11": "9009d389f9f7eceef5ce035c6b9703ccf9503bda99b57af667d13ae93f30927f",
+    "12": "e0764c5ccf1b4dcdc2300c0384c0610d68bc5a3a5fccc78483ab017f753e01ec",
+    "13": "4078b735ea36515fe03c9d1032fabc78365b99169f703450f79d782ebe563620",
+    "14": "0cfce983b047e784a3d4790c4749cb03c376a78d1bf532344d90bcf81e5e2b28",
+    "15": "081f7953b7d5b196f1e8464ad8721fafc6d61e218f18bf2647e866c6d1f3df14",
+    "16": "73d82131015050089ece810eea05e94941b02a8d488e547e2b1dfa1bae57fd50",
+    "17": "6bec5ceab6fb1a9242a165f9fb6f26cf3c68d6d04e885c5ac29f41fb7231a363",
+    "18": "e0ea667e9e76b515a34dd5e26f5492a66d47dad2c90fe3c4db6a11cd28bba877",
+    "19": "303733db0659e3369bf740bfa08a74e1dac7629ffe503cb1a1c101871e5091fb",
+    "20": "999f4ad737bacbc860664c31a494da4a7d13bbcd38db42e9d4c6937dd1b462cc",
+    "21": "df7badf3181811d7a82cc6965d6969e5aa5e955ca552e92261b94f0767647877",
+    "22": "04b2d720999c305b5693f7fbcad1e2d8c61ad671bf5d90ab1a6e0a6e7a9d9bd0",
+    "23": "8f4edf1b09c5f2f9cd0570e261963017d95f90f73356a9204616d1cfccae1dfd",
+    "24": "da79266b6333e1ee44809fd644a8593aec7525ca59d41e76680ccddda7fe01e9",
+    "25": "fe09b96b5d210912a3e2a7a89de36640e7a682f33c73db00c8596e1763ee8ef5",
+    "26": "df3507b373d93cddfc19bbafed2cc7ec753f5d97a691b5c4a246a9049c3c65c9",
+    "27": "39f0a92be0c8bbe7d289a328389bfce72a6dfc070b856d4e2536018fbe4b029a",
+    "28": "9e691ea57506d2bb5de0e2cb689b7aef0d222922c230a9fc5cbca751ffe7e6aa",
+    "29": "80e072de40987c6e242f99cd7f03f6ea40fd31f64bdfcf6c6769be160f57d244",
+    "30": "af2117207ad1493eee04c51614012e3f474e8ed48b3140333cf1f27b75cad8e3",
+    "31": "8ab9a5ebddde34285b777f082193da05e7e46ba3da013fc92873e4354325ce70",
+    "32": "8d2958056e1775fce3b302c8a8a2ff739141012829e69fa98659af650aa07ad1"
+  },
+  "no_production_assistance": true
+}

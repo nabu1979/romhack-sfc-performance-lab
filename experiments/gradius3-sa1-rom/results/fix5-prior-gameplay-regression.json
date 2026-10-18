@@ -1,0 +1,911 @@
+{
+  "schema": 1,
+  "rom_sha256": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+  "passed": true,
+  "stage1_to2": {
+    "schema": 1,
+    "status": "passed",
+    "rom_sha256": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+    "segments": [
+      {
+        "prefix": "boot",
+        "frames": 960,
+        "observer": "fast_guarded",
+        "effective_address_coverage": false,
+        "assisted_player_death_inhibition": false,
+        "input_state": null,
+        "checked_input_hashes": {
+          "coldboot-resident-fix4-probe": "359c81750f594f86f2f512314c790dbb0c017833172e166c10fb3a79efed5dda",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "fix3-boot-menu960.txt": "1b05cabbb0883ceb497a30b1ac7f5e6eea63c8c706cb783fd9fcf1fec2b06264"
+        },
+        "artifact_hashes": {
+          ".inputs.json": "e9399c7dfb67731347c4b14c146055af9842d3555afd77a2b379f81a715059a9",
+          ".resources.json": "fd1f42369633b60a9af5d56ae2b0a6b7ed3e37a9b8027ecc2d46f334d0a28c09",
+          ".gameplay.csv": "674565b5dd18dbd120db837929dfa5cd8b0179f49099469990a6bfa7686b0260",
+          ".scenes.csv": "4c67ea19887703284aea49f7f016bd3fd9d61463b31561346d0261c41702a024"
+        }
+      },
+      {
+        "prefix": "ready",
+        "frames": 420,
+        "observer": "fast_guarded",
+        "effective_address_coverage": false,
+        "assisted_player_death_inhibition": false,
+        "input_state": "boot.state",
+        "checked_input_hashes": {
+          "coldboot-resident-fix4-probe": "359c81750f594f86f2f512314c790dbb0c017833172e166c10fb3a79efed5dda",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "fix3-menu-confirm420.txt": "74903f2e361daaf3575ffb6d9e331f55128f738f8726b37db4d703272eaf0514",
+          "boot.state": "bd650a97093fcffbbdcb9fe9d48ae551671dcbd2e5adb71919a5de0581ef381d"
+        },
+        "artifact_hashes": {
+          ".inputs.json": "8a5179bbd6af0e8fdbbc9741561edc5b5ad65e1b89da181bbbd155ba12b2a27b",
+          ".resources.json": "e72d27df2723484261787d07fd8261208f9abc179988f545341d1f6e0d868ea5",
+          ".gameplay.csv": "d1b1f00ff86d04d1087a15eff5235327350ee647b062196a9020611cc6f899eb",
+          ".scenes.csv": "49c66d745aece733de89f769164f3a07d90b8f35c56bc2f93311fdc102577f87"
+        }
+      },
+      {
+        "prefix": "power",
+        "frames": 600,
+        "observer": "fast_guarded",
+        "effective_address_coverage": false,
+        "assisted_player_death_inhibition": false,
+        "input_state": "ready.state",
+        "checked_input_hashes": {
+          "coldboot-resident-fix4-probe": "359c81750f594f86f2f512314c790dbb0c017833172e166c10fb3a79efed5dda",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "coldboot-inputs-power600.txt": "ce9151526edc0b527c2caba361311267a295628dead36389e7826c0d433895bf",
+          "ready.state": "a692e9febf7d9f07d3c157ce6b46582b4efa8acd7ce3c480ac40ef1a4f235cac"
+        },
+        "artifact_hashes": {
+          ".inputs.json": "2a9361c5524d9ef36f2c021fe21e65c57cf6634c637474aafb39cd20060cb5e5",
+          ".resources.json": "fe7e7602edf7389ec1bdaa77cb718c450e8042a194091f68d3287885d45c4ee4",
+          ".gameplay.csv": "51d80d0d32557d79d4f41948c2fc71a1abd223a36b20be579e58d9e8fe21d899",
+          ".scenes.csv": "9ac899db849ab2e13881a52f80045c14713fc1ec8a8223feaf4ec970cf05bfc2"
+        }
+      },
+      {
+        "prefix": "fire",
+        "frames": 1200,
+        "observer": "fast_guarded",
+        "effective_address_coverage": false,
+        "assisted_player_death_inhibition": false,
+        "input_state": "power.state",
+        "checked_input_hashes": {
+          "coldboot-resident-fix4-probe": "359c81750f594f86f2f512314c790dbb0c017833172e166c10fb3a79efed5dda",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+          "power.state": "792c77faca30f5eeb6639c4d3271879d85f3964a36b7b47b10250bb26504feaa"
+        },
+        "artifact_hashes": {
+          ".inputs.json": "761f3a71c905d1445bca9fd7890b71f333afc45019eaf76399ce8dba2a8c9ace",
+          ".resources.json": "35372270ad18a80d6cedd09e1e40e07217280b2c30660b3ccd78d976b8b97fe1",
+          ".gameplay.csv": "d632c1b7d852f89e9e1c222ee98769492a434449f76ace052241affeecbe2f66",
+          ".scenes.csv": "aa3331f2e3fc240b1cab0a0cb86a57b247dfd78eca9614c0699e6ef6ba6d8c27"
+        }
+      },
+      {
+        "prefix": "before-hit",
+        "frames": 1080,
+        "observer": "fast_guarded",
+        "effective_address_coverage": false,
+        "assisted_player_death_inhibition": false,
+        "input_state": "fire.state",
+        "checked_input_hashes": {
+          "coldboot-resident-fix4-probe": "359c81750f594f86f2f512314c790dbb0c017833172e166c10fb3a79efed5dda",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+          "fire.state": "8871753e5fa100272dc38481a9523f066fb0da00dbc407bacd567601b26779b9"
+        },
+        "artifact_hashes": {
+          ".inputs.json": "04ef753dfcf75c79df6b0435432113ad6fbacd24ec3560a0ef1f6222dff98cad",
+          ".resources.json": "464e10722536548b46376fcd7170d0462131e7c5a06b2d3ce744b834282daa4d",
+          ".gameplay.csv": "8249349981562afe83ccd5ae7aedac3c9c303d442e63266b8138b633e9a5d72a",
+          ".scenes.csv": "93e2851eb141630716eb119a3d2d29126fb51a839fe51048a526577a5cf66ad0"
+        }
+      },
+      {
+        "prefix": "assisted1",
+        "frames": 2400,
+        "observer": "fast_guarded",
+        "effective_address_coverage": false,
+        "assisted_player_death_inhibition": true,
+        "input_state": "before-hit.state",
+        "checked_input_hashes": {
+          "assisted-traversal-fix4-probe": "5b2e77f5f10b4d3ed5b9e54712f5313168cd8b4246d890959a22d37da88d6515",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "fire2400.txt": "bac5080d26501471c724ae4483361b823a02d4f2c3544acfae755a55393458b4",
+          "before-hit.state": "3077de8a8aac01698c177fd98a235464e8b0eaf3694ba9f7827da4c76c5bd8e8"
+        },
+        "artifact_hashes": {
+          ".inputs.json": "19b81ba0f469c0ab674198e5e1b976415828a5fda58403e62ff6b79a1663a328",
+          ".resources.json": "f61ac73c768ae17c5377eebe31310048915eda83409187101d9732bbdfc5bdfe",
+          ".gameplay.csv": "98ac2d0fa92ef04ae22e292a7799b32e58d995073c96ba1888798ba0ae8ca159",
+          ".scenes.csv": "0bd5f2bc2aa250ee4e11b2042150b30a05830344168b95860353b2fde612a51f"
+        }
+      },
+      {
+        "prefix": "assisted2",
+        "frames": 2400,
+        "observer": "fast_guarded",
+        "effective_address_coverage": false,
+        "assisted_player_death_inhibition": true,
+        "input_state": "assisted1.state",
+        "checked_input_hashes": {
+          "assisted-traversal-fix4-probe": "5b2e77f5f10b4d3ed5b9e54712f5313168cd8b4246d890959a22d37da88d6515",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "fire2400.txt": "bac5080d26501471c724ae4483361b823a02d4f2c3544acfae755a55393458b4",
+          "assisted1.state": "34c5c98a4a460d6c5db2ceefb9451d461f368ea4fc353c8a7efb354f7590c87e"
+        },
+        "artifact_hashes": {
+          ".inputs.json": "8450c2ccc9f2ccf8a61f14c550b2feecdc2960a9817dcf1cd5912f6a79299d82",
+          ".resources.json": "723bb66f3b04c72af6affa247ceab630d5ff24e2df04ec07e29c6a0248440866",
+          ".gameplay.csv": "ee2157e08c646a623fac6f8f2b969ffa78fbfae21e8fa689349e8f14f97c3bc0",
+          ".scenes.csv": "c72bdf9d88d8f6791e9a899b106784f4852959dcaa757ae3ecde97a6ba086f58"
+        }
+      },
+      {
+        "prefix": "boss",
+        "frames": 1200,
+        "observer": "full",
+        "effective_address_coverage": true,
+        "assisted_player_death_inhibition": true,
+        "input_state": "assisted2.state",
+        "checked_input_hashes": {
+          "assisted-traversal-fix4-probe": "5b2e77f5f10b4d3ed5b9e54712f5313168cd8b4246d890959a22d37da88d6515",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+          "assisted2.state": "b085742ffadea27c25077386a4f031a6e4fddbe5a9a63e80c20d0880b442a8c4"
+        },
+        "artifact_hashes": {
+          ".inputs.json": "efbfeda0cf843b580f5a29d23c85fdd8db3df6007c13d64888d181ffff1912c0",
+          ".resources.json": "695adb38718cd89b60bcd3f92603b7a56be77fd57503692c408374bb7cc06163",
+          ".gameplay.csv": "936969241cffb0b3a5c2a2f6f40e39cb5e309798e7f234c25eee3454f273fec0",
+          ".scenes.csv": "552f70807f8becd801b22103bbbd9ca5cc39a15957f8d18a494d904a5a97462e"
+        }
+      },
+      {
+        "prefix": "stage2",
+        "frames": 600,
+        "observer": "full",
+        "effective_address_coverage": true,
+        "assisted_player_death_inhibition": true,
+        "input_state": "boss.state",
+        "checked_input_hashes": {
+          "assisted-traversal-fix4-probe": "5b2e77f5f10b4d3ed5b9e54712f5313168cd8b4246d890959a22d37da88d6515",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "coldboot-inputs-fire600.txt": "16531957b9d429bc54fb72042ad4a1f4ca4baee267e90b8c22e9697a299bf048",
+          "boss.state": "c3a296dff099c38e402cd3d4e93321c96a3b48eee1e04f4b914b36c5d0f917be"
+        },
+        "artifact_hashes": {
+          ".inputs.json": "809f97c2c0ff223a968be5a07abcb78c75e21fb5c3076ed2abc7535797b9ad6a",
+          ".resources.json": "bdcff3e5815cdd0a1b691d67b602f7b9d1bb400839d796b7a7901d089959b752",
+          ".gameplay.csv": "335402374c00535afe014f21546dad04f19985321dd783dddf5cd6fd04a0ebd5",
+          ".scenes.csv": "f7de2ac4e748e771a412bc62b520ab1a24113a62e0cbf4c152f6f35f8b8d1f00"
+        }
+      }
+    ],
+    "assistance_scope": "Only recorded SFC_ASSIST_INVULN player death inhibition (D4/D5) is allowed; no HP or transition pokes. This is assisted gameplay, not unassisted completion.",
+    "assistance_verification_limit": "Metadata and executable hashes are verified; the checker does not independently prove arbitrary executable behavior.",
+    "ancestry_scope": "Every provided continuation links to the preceding output state; ancestry before first provided segment is hash-anchored but not behaviorally rechecked.",
+    "boss_initialized": {
+      "prefix": "assisted2",
+      "frame": 2167,
+      "global_frame": 8366
+    },
+    "boss_hp_steps": [
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "boss_defeated": {
+      "prefix": "boss",
+      "frame": 680,
+      "global_frame": 9279
+    },
+    "stage0_to1": {
+      "prefix": "boss",
+      "frame": 934,
+      "global_frame": 9532
+    },
+    "stage1_advancing_updates": 863,
+    "required_stage1_advancing_updates": 600,
+    "max_stage1_stall_frames": 2,
+    "first_freeze": null,
+    "guard_failures": [],
+    "violations": [],
+    "completion_claim": "Finite boss-hit sequence and stage2 advancement only; no whole-game claim."
+  },
+  "bubble": {
+    "rom_sha256": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+    "fresh_chain_report_sha256": "64f9ff5365f8b14b1eb6b6d05042c7f3515f07f7dd595c7a328d4e2342fef4c4",
+    "initial_state_sha256": "9c6b110f4c4d0f3bce5031344008d6ecbd403d224d63675cae4f12f928c37f92",
+    "prefixes": [
+      "bubble-01200",
+      "bubble-02400",
+      "bubble-03600",
+      "bubble-04800",
+      "bubble-06000",
+      "bubble-06400"
+    ],
+    "frames": 6400,
+    "full_effective_address_audit": true,
+    "assistance": "D4/D5=0001 only; ROM unchanged",
+    "terminal": {
+      "timer128a": 3631,
+      "script_cursor_cc": 48640,
+      "animation_slot_zero": true,
+      "bubble_slots": []
+    },
+    "passed": true,
+    "scope": "Bubble generation, splits and animation removal; excludes subsequent stage2 boss and unassisted full playthrough",
+    "segments": [
+      {
+        "prefix": "bubble-01200",
+        "inputs": {
+          "files": {
+            "bubble-observation-fix4v6-probe": "cb63079ab63d0dc36d24342cbe959e1164f1c6d3d4772ac56aa74427ad1fb4ad",
+            "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+            "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+            "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+            "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+            "stage2.state": "9c6b110f4c4d0f3bce5031344008d6ecbd403d224d63675cae4f12f928c37f92"
+          },
+          "frames": 1200,
+          "observer_off": false,
+          "fast_guarded": false,
+          "diagnostic_transition": false,
+          "assisted_player_death_inhibition": true,
+          "automatic_option_controller": false
+        },
+        "state_sha256": "f3067365d0ce360b27d46b9a2f2e0ac003adc53e3bc952e94f19c04e0c66f4cf",
+        "audit_sha256": "7c89e768f83e60fa69b38fc54fd81479753d958a55e362fe3cad5ad81ef986e6",
+        "access_check": {
+          "audit": "bubble-01200.audit.tsv",
+          "contexts": 6444,
+          "original_startup_contexts_exempted": 0,
+          "unexpected_wram_accesses": [],
+          "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+        },
+        "metrics": {
+          "fast_guarded": "0",
+          "effective_address_audit": "1",
+          "ops": "15087489",
+          "saops": "53416733",
+          "accepted": "1200",
+          "completed": "1200",
+          "dispatch": "1200",
+          "oam": "1200",
+          "sa1_escape_sites": "0",
+          "mixed_context_bad": "0",
+          "migration_checks": "0",
+          "migration_bad": "0",
+          "publications": "1200",
+          "publication_bad": "0",
+          "publication_byte_bad": "0",
+          "vram_bw_bytes": "483520",
+          "vram_bw_byte_bad": "0",
+          "vram_original_wram_bytes": "0",
+          "save_video_frames": "0",
+          "save_updates": "0",
+          "save_accepted": "0",
+          "save_audio_samples": "0",
+          "save_sa1_cycles": "0",
+          "audio_samples": "1916974",
+          "audio_hash_fnv64": "4048238727616518516",
+          "audio_energy": "20946.9"
+        },
+        "wall_seconds": 17.521742542001448
+      },
+      {
+        "prefix": "bubble-02400",
+        "inputs": {
+          "files": {
+            "bubble-observation-fix4v6-probe": "cb63079ab63d0dc36d24342cbe959e1164f1c6d3d4772ac56aa74427ad1fb4ad",
+            "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+            "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+            "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+            "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+            "bubble-01200.state": "f3067365d0ce360b27d46b9a2f2e0ac003adc53e3bc952e94f19c04e0c66f4cf"
+          },
+          "frames": 1200,
+          "observer_off": false,
+          "fast_guarded": false,
+          "diagnostic_transition": false,
+          "assisted_player_death_inhibition": true,
+          "automatic_option_controller": false
+        },
+        "state_sha256": "97b88a32c8396f62f0d0664fbc3e1c482bdf84b9db1a81336d18ea53809e5446",
+        "audit_sha256": "99060b5a298905e98a173c822764119d3cc12fd201d5df9f0ace93fe68fb7997",
+        "access_check": {
+          "audit": "bubble-02400.audit.tsv",
+          "contexts": 5625,
+          "original_startup_contexts_exempted": 0,
+          "unexpected_wram_accesses": [],
+          "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+        },
+        "metrics": {
+          "fast_guarded": "0",
+          "effective_address_audit": "1",
+          "ops": "15015174",
+          "saops": "52660422",
+          "accepted": "1200",
+          "completed": "1200",
+          "dispatch": "1200",
+          "oam": "1200",
+          "sa1_escape_sites": "0",
+          "mixed_context_bad": "0",
+          "migration_checks": "0",
+          "migration_bad": "0",
+          "publications": "1200",
+          "publication_bad": "0",
+          "publication_byte_bad": "0",
+          "vram_bw_bytes": "513568",
+          "vram_bw_byte_bad": "0",
+          "vram_original_wram_bytes": "0",
+          "save_video_frames": "0",
+          "save_updates": "0",
+          "save_accepted": "0",
+          "save_audio_samples": "0",
+          "save_sa1_cycles": "0",
+          "audio_samples": "1916890",
+          "audio_hash_fnv64": "15458903742375957815",
+          "audio_energy": "28650"
+        },
+        "wall_seconds": 16.97169378399849
+      },
+      {
+        "prefix": "bubble-03600",
+        "inputs": {
+          "files": {
+            "bubble-observation-fix4v6-probe": "cb63079ab63d0dc36d24342cbe959e1164f1c6d3d4772ac56aa74427ad1fb4ad",
+            "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+            "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+            "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+            "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+            "bubble-02400.state": "97b88a32c8396f62f0d0664fbc3e1c482bdf84b9db1a81336d18ea53809e5446"
+          },
+          "frames": 1200,
+          "observer_off": false,
+          "fast_guarded": false,
+          "diagnostic_transition": false,
+          "assisted_player_death_inhibition": true,
+          "automatic_option_controller": false
+        },
+        "state_sha256": "c042e725abb4a96c5135cd74f0ea1da0682295a73f091a70f6cbe8e90bdd4bd7",
+        "audit_sha256": "d7d63c9cebfde6ccf17802cea5718ad3a8cfe39df1f99beeea629515124d3ff3",
+        "access_check": {
+          "audit": "bubble-03600.audit.tsv",
+          "contexts": 6352,
+          "original_startup_contexts_exempted": 0,
+          "unexpected_wram_accesses": [],
+          "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+        },
+        "metrics": {
+          "fast_guarded": "0",
+          "effective_address_audit": "1",
+          "ops": "15157123",
+          "saops": "52309391",
+          "accepted": "1200",
+          "completed": "1200",
+          "dispatch": "1200",
+          "oam": "1200",
+          "sa1_escape_sites": "0",
+          "mixed_context_bad": "0",
+          "migration_checks": "0",
+          "migration_bad": "0",
+          "publications": "1200",
+          "publication_bad": "0",
+          "publication_byte_bad": "0",
+          "vram_bw_bytes": "513632",
+          "vram_bw_byte_bad": "0",
+          "vram_original_wram_bytes": "0",
+          "save_video_frames": "0",
+          "save_updates": "0",
+          "save_accepted": "0",
+          "save_audio_samples": "4",
+          "save_sa1_cycles": "6",
+          "audio_samples": "1917170",
+          "audio_hash_fnv64": "13362162646578715263",
+          "audio_energy": "38561.9"
+        },
+        "wall_seconds": 17.674979390998487
+      },
+      {
+        "prefix": "bubble-04800",
+        "inputs": {
+          "files": {
+            "bubble-observation-fix4v6-probe": "cb63079ab63d0dc36d24342cbe959e1164f1c6d3d4772ac56aa74427ad1fb4ad",
+            "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+            "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+            "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+            "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+            "bubble-03600.state": "c042e725abb4a96c5135cd74f0ea1da0682295a73f091a70f6cbe8e90bdd4bd7"
+          },
+          "frames": 1200,
+          "observer_off": false,
+          "fast_guarded": false,
+          "diagnostic_transition": false,
+          "assisted_player_death_inhibition": true,
+          "automatic_option_controller": false
+        },
+        "state_sha256": "0337b4f50aea09e6cfa59753f3c1eb64d660d877cc9d7dbf55c71fa5ccd4c4cc",
+        "audit_sha256": "d08dbf8c42e0247d31624bacec004d550332dc0436e0afa43c348a34d779cc69",
+        "access_check": {
+          "audit": "bubble-04800.audit.tsv",
+          "contexts": 5714,
+          "original_startup_contexts_exempted": 0,
+          "unexpected_wram_accesses": [],
+          "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+        },
+        "metrics": {
+          "fast_guarded": "0",
+          "effective_address_audit": "1",
+          "ops": "15888153",
+          "saops": "50027150",
+          "accepted": "1200",
+          "completed": "1200",
+          "dispatch": "1200",
+          "oam": "1200",
+          "sa1_escape_sites": "0",
+          "mixed_context_bad": "0",
+          "migration_checks": "0",
+          "migration_bad": "0",
+          "publications": "1200",
+          "publication_bad": "0",
+          "publication_byte_bad": "0",
+          "vram_bw_bytes": "568864",
+          "vram_bw_byte_bad": "0",
+          "vram_original_wram_bytes": "0",
+          "save_video_frames": "0",
+          "save_updates": "0",
+          "save_accepted": "0",
+          "save_audio_samples": "0",
+          "save_sa1_cycles": "0",
+          "audio_samples": "1916742",
+          "audio_hash_fnv64": "7605287199879060628",
+          "audio_energy": "50313.6"
+        },
+        "wall_seconds": 18.975228866002
+      },
+      {
+        "prefix": "bubble-06000",
+        "inputs": {
+          "files": {
+            "bubble-observation-fix4v6-probe": "cb63079ab63d0dc36d24342cbe959e1164f1c6d3d4772ac56aa74427ad1fb4ad",
+            "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+            "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+            "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+            "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+            "bubble-04800.state": "0337b4f50aea09e6cfa59753f3c1eb64d660d877cc9d7dbf55c71fa5ccd4c4cc"
+          },
+          "frames": 1200,
+          "observer_off": false,
+          "fast_guarded": false,
+          "diagnostic_transition": false,
+          "assisted_player_death_inhibition": true,
+          "automatic_option_controller": false
+        },
+        "state_sha256": "88afef13ef6e4f49b3c5d9220022f148b8c038b8c56076c94ef748442e5e7892",
+        "audit_sha256": "451708939e74bafceb1c4d5a2bd53b5585fa2ead514a44bec90cbb9a36e02882",
+        "access_check": {
+          "audit": "bubble-06000.audit.tsv",
+          "contexts": 6469,
+          "original_startup_contexts_exempted": 0,
+          "unexpected_wram_accesses": [],
+          "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+        },
+        "metrics": {
+          "fast_guarded": "0",
+          "effective_address_audit": "1",
+          "ops": "15558090",
+          "saops": "52186443",
+          "accepted": "1200",
+          "completed": "1200",
+          "dispatch": "1200",
+          "oam": "1200",
+          "sa1_escape_sites": "0",
+          "mixed_context_bad": "0",
+          "migration_checks": "0",
+          "migration_bad": "0",
+          "publications": "1200",
+          "publication_bad": "0",
+          "publication_byte_bad": "0",
+          "vram_bw_bytes": "513632",
+          "vram_bw_byte_bad": "0",
+          "vram_original_wram_bytes": "0",
+          "save_video_frames": "0",
+          "save_updates": "0",
+          "save_accepted": "0",
+          "save_audio_samples": "0",
+          "save_sa1_cycles": "2",
+          "audio_samples": "1916568",
+          "audio_hash_fnv64": "10373994854664248640",
+          "audio_energy": "36327.7"
+        },
+        "wall_seconds": 19.77936426299857
+      },
+      {
+        "prefix": "bubble-06400",
+        "inputs": {
+          "files": {
+            "bubble-observation-fix4v6-probe": "cb63079ab63d0dc36d24342cbe959e1164f1c6d3d4772ac56aa74427ad1fb4ad",
+            "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+            "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+            "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+            "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+            "bubble-06000.state": "88afef13ef6e4f49b3c5d9220022f148b8c038b8c56076c94ef748442e5e7892"
+          },
+          "frames": 400,
+          "observer_off": false,
+          "fast_guarded": false,
+          "diagnostic_transition": false,
+          "assisted_player_death_inhibition": true,
+          "automatic_option_controller": false
+        },
+        "state_sha256": "2d1651b88c5d83cc8aaa29c105ca04e3a17675fe06c2cfb7218f36539d04a551",
+        "audit_sha256": "f8deb353f96e90e58787e73f5d0495385a12472a6ff825e075cacab7a5761d17",
+        "access_check": {
+          "audit": "bubble-06400.audit.tsv",
+          "contexts": 4731,
+          "original_startup_contexts_exempted": 0,
+          "unexpected_wram_accesses": [],
+          "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+        },
+        "metrics": {
+          "fast_guarded": "0",
+          "effective_address_audit": "1",
+          "ops": "5036907",
+          "saops": "18014174",
+          "accepted": "400",
+          "completed": "400",
+          "dispatch": "400",
+          "oam": "400",
+          "sa1_escape_sites": "0",
+          "mixed_context_bad": "0",
+          "migration_checks": "0",
+          "migration_bad": "0",
+          "publications": "400",
+          "publication_bad": "0",
+          "publication_byte_bad": "0",
+          "vram_bw_bytes": "169056",
+          "vram_bw_byte_bad": "0",
+          "vram_original_wram_bytes": "0",
+          "save_video_frames": "0",
+          "save_updates": "0",
+          "save_accepted": "0",
+          "save_audio_samples": "0",
+          "save_sa1_cycles": "4",
+          "audio_samples": "638860",
+          "audio_hash_fnv64": "18199489736237472785",
+          "audio_energy": "3168.76"
+        },
+        "wall_seconds": 6.443278131002444
+      }
+    ]
+  },
+  "stage2_boss": {
+    "rom_sha256": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+    "parent_bubble_report_sha256": "3c848521195fd02ed47d4ae7d8d3f6978de9c86b4c62d2aee49da0c6cd20ba08",
+    "initial_state_sha256": "2d1651b88c5d83cc8aaa29c105ca04e3a17675fe06c2cfb7218f36539d04a551",
+    "prefixes": [
+      "boss-01200",
+      "boss-02400"
+    ],
+    "frames": 2400,
+    "full_effective_address_audit": true,
+    "boss_type54_seen": true,
+    "vulnerable_hp_steps": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "normal_damage_death_effect_seen": true,
+    "stage1_to2_internal_index_at_frame": 1454,
+    "stage3_observed_video_frames": 946,
+    "assistance": "Separate frontend D4/D5=0001 only; absent from ROM. Normal shot input, no HP/CE/stage/timer edits.",
+    "passed": true,
+    "scope": "Stage2 boss entry, motion, normal-shot defeat and natural stage3 entry; later stage3 gameplay and whole-game completion not certified.",
+    "segments": [
+      {
+        "prefix": "boss-01200",
+        "inputs": {
+          "files": {
+            "bubble-observation-fix4v6-probe": "cb63079ab63d0dc36d24342cbe959e1164f1c6d3d4772ac56aa74427ad1fb4ad",
+            "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+            "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+            "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+            "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+            "bubble-06400.state": "2d1651b88c5d83cc8aaa29c105ca04e3a17675fe06c2cfb7218f36539d04a551"
+          },
+          "frames": 1200,
+          "observer_off": false,
+          "fast_guarded": false,
+          "diagnostic_transition": false,
+          "assisted_player_death_inhibition": true,
+          "automatic_option_controller": false
+        },
+        "state_sha256": "7736416604eee1dd6adb98f2db29816bf5720a5ab88e8168f640bf256043f3d3",
+        "audit_sha256": "7d9ab1764c20511f9db4957285621c05699c7a2812a112a7bf49a1d18cab7a3b",
+        "access_check": {
+          "audit": "boss-01200.audit.tsv",
+          "contexts": 5814,
+          "original_startup_contexts_exempted": 0,
+          "unexpected_wram_accesses": [],
+          "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+        },
+        "metrics": {
+          "fast_guarded": "0",
+          "effective_address_audit": "1",
+          "ops": "14933124",
+          "saops": "52788404",
+          "accepted": "1200",
+          "completed": "1200",
+          "dispatch": "1200",
+          "oam": "1200",
+          "sa1_escape_sites": "0",
+          "mixed_context_bad": "0",
+          "migration_checks": "0",
+          "migration_bad": "0",
+          "publications": "1200",
+          "publication_bad": "0",
+          "publication_byte_bad": "0",
+          "vram_bw_bytes": "1006528",
+          "vram_bw_byte_bad": "0",
+          "vram_original_wram_bytes": "0",
+          "save_video_frames": "0",
+          "save_updates": "0",
+          "save_accepted": "0",
+          "save_audio_samples": "4",
+          "save_sa1_cycles": "4",
+          "audio_samples": "1916864",
+          "audio_hash_fnv64": "3068271014062600156",
+          "audio_energy": "42660.6"
+        },
+        "wall_seconds": 17.170484304999263
+      },
+      {
+        "prefix": "boss-02400",
+        "inputs": {
+          "files": {
+            "bubble-observation-fix4v6-probe": "cb63079ab63d0dc36d24342cbe959e1164f1c6d3d4772ac56aa74427ad1fb4ad",
+            "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+            "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+            "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+            "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+            "boss-01200.state": "7736416604eee1dd6adb98f2db29816bf5720a5ab88e8168f640bf256043f3d3"
+          },
+          "frames": 1200,
+          "observer_off": false,
+          "fast_guarded": false,
+          "diagnostic_transition": false,
+          "assisted_player_death_inhibition": true,
+          "automatic_option_controller": false
+        },
+        "state_sha256": "08cab9c804304e232afc372dc921b75cd42761b212b547b7af55e2871a557b98",
+        "audit_sha256": "dead101f4e5adfdd14c84466cd79a11f79966792793be8ab8a4c938b5f7e96da",
+        "access_check": {
+          "audit": "boss-02400.audit.tsv",
+          "contexts": 6914,
+          "original_startup_contexts_exempted": 0,
+          "unexpected_wram_accesses": [],
+          "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+        },
+        "metrics": {
+          "fast_guarded": "0",
+          "effective_address_audit": "1",
+          "ops": "14738016",
+          "saops": "53871124",
+          "accepted": "1198",
+          "completed": "1198",
+          "dispatch": "1198",
+          "oam": "1198",
+          "sa1_escape_sites": "0",
+          "mixed_context_bad": "0",
+          "migration_checks": "0",
+          "migration_bad": "0",
+          "publications": "1198",
+          "publication_bad": "0",
+          "publication_byte_bad": "0",
+          "vram_bw_bytes": "371672",
+          "vram_bw_byte_bad": "0",
+          "vram_original_wram_bytes": "0",
+          "save_video_frames": "0",
+          "save_updates": "0",
+          "save_accepted": "0",
+          "save_audio_samples": "0",
+          "save_sa1_cycles": "0",
+          "audio_samples": "1917068",
+          "audio_hash_fnv64": "3537229618426065402",
+          "audio_energy": "35306.9"
+        },
+        "wall_seconds": 16.46948513300231
+      }
+    ]
+  },
+  "menu": {
+    "schema_version": 1,
+    "logical_navigation_passed": true,
+    "original": {
+      "passed": true,
+      "frames": 1200,
+      "observable_checks": 38,
+      "deviation_count": 0,
+      "deviations": [],
+      "unverified_fields": [
+        "1502"
+      ],
+      "equipment_checked_separately": true
+    },
+    "candidate": {
+      "passed": true,
+      "frames": 1200,
+      "observable_checks": 38,
+      "deviation_count": 0,
+      "deviations": [],
+      "unverified_fields": [
+        "1502"
+      ],
+      "equipment_checked_separately": true
+    },
+    "logical_sequence": {
+      "passed": true,
+      "end_frame_exclusive": 930,
+      "method": "Run-length-compressed observed logical states; repeated-frame duration may differ. Compare only before final confirmation; gameplay reuse of menu RAM excluded.",
+      "fields": [
+        "main",
+        "phase",
+        "menu_state",
+        "preset",
+        "shield",
+        "edit_column",
+        "edit_phase",
+        "loadout_words"
+      ],
+      "original_states": 38,
+      "candidate_states": 38
+    },
+    "final_equipment": {
+      "passed": true,
+      "offsets_hex": [
+        "00BA",
+        "00BC",
+        "00BE",
+        "00C0",
+        "00C2",
+        "00C4"
+      ],
+      "expected": [
+        17,
+        2,
+        6,
+        2,
+        2,
+        2
+      ],
+      "original": [
+        17,
+        2,
+        6,
+        2,
+        2,
+        2
+      ],
+      "candidate": [
+        17,
+        2,
+        6,
+        2,
+        2,
+        2
+      ],
+      "original_candidate_equal": true
+    },
+    "limitations": [
+      "1502 is not recorded and is not proven by this checker.",
+      "No screenshot/pixel equality or complete gameplay-transition claim.",
+      "Settling checks use three frames immediately before the next planned input; sequence comparison ignores repeated-frame duration."
+    ],
+    "sha256": {
+      "original_csv": "d0010c7ec3bf1436f1db2ab9c17d797a8f0aa71766b2c422be47a03302e8e249",
+      "candidate_csv": "33fbe2c509fdf0fd42c88f309f3609ebdcf8c1448fa9b87ab981eb15814553e2",
+      "original_memory": "09fa3c087e3c83f2de46ba00709feb7af18de12c20caf61c6e5fee6885037752",
+      "candidate_memory": "b2ad1d237d7d39cdf551233b04a2342b62eccee26093195d3175b4fb608ad5b3",
+      "intent": "79165790d1f926276a99c62eff691eabe5a03e9d4441ab6ac3fa8a09e3a5875c"
+    },
+    "segment": {
+      "prefix": "fix5-full-menu",
+      "inputs": {
+        "files": {
+          "option-observation-probe": "606efafb48e4512e3cfac2e0e65335197775a215b8e19bc23508f283efcaea76",
+          "fix5-candidate1.sfc": "b8e44c69c233acff5d0f39795507abad3acdeb5b05786e4ee124247c0294b0c8",
+          "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+          "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+          "menu-full-navigation.txt": "3226fb1932774dd2218bd5a68e4a5b20c37e891fcaff5a84e9ea5ece7344f9b6",
+          "boot.state": "bd650a97093fcffbbdcb9fe9d48ae551671dcbd2e5adb71919a5de0581ef381d"
+        },
+        "frames": 1200,
+        "observer_off": false,
+        "fast_guarded": false,
+        "diagnostic_transition": false,
+        "assisted_player_death_inhibition": false,
+        "automatic_option_controller": false
+      },
+      "state_sha256": "61ac889ad4b8ec788249e9dc9d8a2c7b2c8e5feda7d0a0d89a3ed17cc4cc3b78",
+      "audit_sha256": "45b8aae11ac03b3db04e432ea3b038043a53ae98e1f0611fb218ef1fc956464f",
+      "access_check": {
+        "audit": "fix5-full-menu.audit.tsv",
+        "contexts": 5149,
+        "original_startup_contexts_exempted": 0,
+        "unexpected_wram_accesses": [],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      "metrics": {
+        "fast_guarded": "0",
+        "effective_address_audit": "1",
+        "ops": "14409832",
+        "saops": "55870713",
+        "accepted": "1162",
+        "completed": "1162",
+        "dispatch": "0",
+        "oam": "1162",
+        "sa1_escape_sites": "0",
+        "mixed_context_bad": "0",
+        "migration_checks": "0",
+        "migration_bad": "0",
+        "publications": "1162",
+        "publication_bad": "0",
+        "publication_byte_bad": "0",
+        "vram_bw_bytes": "47640",
+        "vram_bw_byte_bad": "0",
+        "vram_original_wram_bytes": "0",
+        "save_video_frames": "0",
+        "save_updates": "0",
+        "save_accepted": "0",
+        "save_audio_samples": "36",
+        "save_sa1_cycles": "440",
+        "audio_samples": "1916942",
+        "audio_hash_fnv64": "9606746767799690886",
+        "audio_energy": "30391.7"
+      },
+      "wall_seconds": 15.862477644997853
+    },
+    "original_control": "Historical original-ROM own-boot 38-check control retained from Fix4; current fixed-option original controls are separately freshly booted."
+  }
+}

@@ -1,10 +1,22 @@
 # Gradius III JP SA-1 experiments
 
-## 最新の通常順プレイ版: Fix4（2026-10-18）
+## 最新の通常順プレイ版: Fix5（2026-10-18）
+
+Fix5 repairs two missed fixed-option parent lookup reads while retaining SA-1 execution.
+See [the focused report](../../docs/GRADIUS3_OPTION_FIX_2026-10-18.md) for the
+normal-acquisition/full-equipment comparison, exact byte scope, regressions and
+clean-reset requirement. The exact final ROM passed 272 tests, normal and pause-code
+option checks, the 38-check menu contract, stage-2 bubble/boss traversal and the
+45,600-frame demo regression. ROM/BPS distribution remains owner-private.
+
+通常順の再生成は `python3 tools/build_coldboot_resident.py --source SOURCE --output private/fix5.sfc --report private/fix5.json`。元の本人提供ROMが必要です。ROM、BPS、firmware、保存状態はこのrepoに含めません。
+
+
+## 前版 Fix4 の修正記録（2026-10-18）
 
 [泡・2面ボス修正の記録](../../docs/GRADIUS3_BUBBLE_FIX_2026-10-18.md)を参照してください。Fix3の武器選択・1面→2面修正を引き継ぎ、2面の泡、上下のアニメーション帯、その直後のボス処理の移設漏れを修正しました。SA-1高速化を維持しています。
 
-通常順の再生成は `python3 tools/build_coldboot_resident.py --source SOURCE --output private/fix4.sfc --report private/fix4.json`。元の本人提供ROMが必要です。ROM、BPS、firmware、保存状態はこのrepoに含めません。
+Fix4 の再生成には当時の commit d6cfe92a360a7727f57932979c9f3b9a2e3725fa を使用してください。現在のビルダーは Fix5 を生成します。
 
 新規起動から2面ボス撃破・3面入口までの検証は、専用frontendによるD4だけの被弾死抑止を含みます。補助は配布ROMに含まれず、無補助完走や全面・実機保証ではありません。各範囲・回帰結果は上記記録と `results/fix4-*.json` に明示しています。
 
