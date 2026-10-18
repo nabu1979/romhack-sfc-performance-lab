@@ -1,0 +1,35 @@
+{
+  "pass": true,
+  "cases": [
+    {
+      "case": "final-air-target-fast",
+      "state_sha256": [
+        "bcf06f58fe011ce7882fd2fe34383e1bdff15e82596eea8d2946dae0ec4964ab",
+        "bcf06f58fe011ce7882fd2fe34383e1bdff15e82596eea8d2946dae0ec4964ab"
+      ],
+      "state_byte_identical": true,
+      "video_pcm_frames_equal": true,
+      "frames": 900
+    },
+    {
+      "case": "final-sarl-native-entry-fast",
+      "state_sha256": [
+        "8edbd2ae9c8c020a8c1f349aa17469a4520580e7e18f2b5a3c2a4ad78aa8cf65",
+        "8edbd2ae9c8c020a8c1f349aa17469a4520580e7e18f2b5a3c2a4ad78aa8cf65"
+      ],
+      "state_byte_identical": true,
+      "video_pcm_frames_equal": true,
+      "frames": 1200
+    },
+    {
+      "case": "final-heavy-fast",
+      "state_sha256": [
+        "4c4ef42c0b16ed43805c1995e243970b59e0e11bf64723f2c3ca029086fbce88",
+        "4c4ef42c0b16ed43805c1995e243970b59e0e11bf64723f2c3ca029086fbce88"
+      ],
+      "state_byte_identical": true,
+      "video_pcm_frames_equal": true,
+      "frames": 360
+    }
+  ]
+}

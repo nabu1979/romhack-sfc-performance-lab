@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "observed": "stage4-finisher-verified-original",
+      "observers_off": "observer-off-stage4-original",
+      "frames": [
+        1200,
+        1200
+      ],
+      "differences": {
+        "video": 0,
+        "audio_samples": 0,
+        "audio_hash": 0,
+        "frame_counter": 0,
+        "mode": 0,
+        "stage_index": 0,
+        "lives_p1": 0,
+        "lives_p2": 0
+      },
+      "state_equal": true,
+      "full_wram_equal": true,
+      "pass": true
+    },
+    {
+      "observed": "stage4-finisher-verified-fast",
+      "observers_off": "observer-off-stage4-fast",
+      "frames": [
+        1200,
+        1200
+      ],
+      "differences": {
+        "video": 0,
+        "audio_samples": 0,
+        "audio_hash": 0,
+        "frame_counter": 0,
+        "mode": 0,
+        "stage_index": 0,
+        "lives_p1": 0,
+        "lives_p2": 0
+      },
+      "state_equal": true,
+      "full_wram_equal": true,
+      "pass": true
+    },
+    {
+      "observed": "mode7-s5-2pa-fast",
+      "observers_off": "observer-off-mode7-fast",
+      "frames": [
+        1200,
+        1200
+      ],
+      "differences": {
+        "video": 0,
+        "audio_samples": 0,
+        "audio_hash": 0,
+        "frame_counter": 0,
+        "mode": 0,
+        "stage_index": 0,
+        "lives_p1": 0,
+        "lives_p2": 0
+      },
+      "state_equal": true,
+      "full_wram_equal": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

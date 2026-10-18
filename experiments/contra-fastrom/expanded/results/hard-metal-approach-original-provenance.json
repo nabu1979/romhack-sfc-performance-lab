@@ -1,0 +1,43 @@
+{
+  "name": "hard-metal-approach-original",
+  "frames": 720,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "hard-metal-approach-original.txt",
+  "input_sha256": "2aa70d17008a4717b68ebd4ec4d6ac989719b257d59f9071f586bbd3f3557b93",
+  "input_state": "fixture-kimkou-defeat-original.state",
+  "input_state_sha256": "bd3fd6a7e9c455cff8502ef19034d44996716c4f249484cab3722f374fc7297f",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "9c6d966a2b30010a5928f3c18ff56754fdf5793e85ff58ec71d0bbb1e208d583",
+  "options": {
+    "name": "hard-metal-approach-original",
+    "frames": 720,
+    "rom": "original",
+    "state": "fixture-kimkou-defeat-original.state",
+    "fixture_note": null,
+    "snap": 90,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "90",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 720,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/64ae7804791cf100d593832883112ac4eeb02aea838ac9980dad990aacec04fc.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

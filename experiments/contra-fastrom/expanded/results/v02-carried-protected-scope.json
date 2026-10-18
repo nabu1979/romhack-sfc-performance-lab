@@ -1,0 +1,118 @@
+{
+  "pass": true,
+  "method": "Final candidate rerun, unchanged complete machine state and AV/jobs. The source/control/fast comparison from the prior candidate is carried only for these proven unexecuted-change scopes.",
+  "cases": [
+    {
+      "name": "v02-sarl-finisher-fast",
+      "compared_case": "final-sarl-finisher-fast",
+      "old_rom_sha256": "282c6496b75ff9502d3271a98211e3bfb2a60df3200997839b4f73af2b6cf4a0",
+      "new_rom_sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617",
+      "exact_file_equal": {
+        ".state": true,
+        ".av.csv": true,
+        ".oam.tsv": true,
+        ".wram": true
+      },
+      "changed_instruction_entries_executed": [],
+      "state_sha256": "f657ed2d8363c75d1deeecd0e456e610ec4c95e92751917f40498b420ec5e6db"
+    },
+    {
+      "name": "v02-hard-final-heli-fast",
+      "compared_case": "final-hard-final-heli-fast",
+      "old_rom_sha256": "282c6496b75ff9502d3271a98211e3bfb2a60df3200997839b4f73af2b6cf4a0",
+      "new_rom_sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617",
+      "exact_file_equal": {
+        ".state": true,
+        ".av.csv": true,
+        ".oam.tsv": true,
+        ".wram": true
+      },
+      "changed_instruction_entries_executed": [],
+      "state_sha256": "1d3dea6a18bce46573b490d72ea220bdb91ab0ebe65860f895b19697aa886e65"
+    },
+    {
+      "name": "v02-brain-finisher-fast",
+      "compared_case": "final-brain-finisher-fast",
+      "old_rom_sha256": "282c6496b75ff9502d3271a98211e3bfb2a60df3200997839b4f73af2b6cf4a0",
+      "new_rom_sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617",
+      "exact_file_equal": {
+        ".state": true,
+        ".av.csv": true,
+        ".oam.tsv": true,
+        ".wram": true
+      },
+      "changed_instruction_entries_executed": [],
+      "state_sha256": "d31ea1765a055fff599ed8913993ade6c678b17d16d6a1d5eff40aea929b9a45"
+    },
+    {
+      "name": "v02-brain-defeat-fast",
+      "compared_case": "final-brain-defeat-fast",
+      "old_rom_sha256": "282c6496b75ff9502d3271a98211e3bfb2a60df3200997839b4f73af2b6cf4a0",
+      "new_rom_sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617",
+      "exact_file_equal": {
+        ".state": true,
+        ".av.csv": true,
+        ".oam.tsv": true,
+        ".wram": true
+      },
+      "changed_instruction_entries_executed": [],
+      "state_sha256": "7cbbe52a7f347cea6f3f4605d0ae26aeafecd4925c32264f82a4c65600cd829f"
+    },
+    {
+      "name": "v02-hard-ending-fast",
+      "compared_case": "final-hard-ending-fast",
+      "old_rom_sha256": "282c6496b75ff9502d3271a98211e3bfb2a60df3200997839b4f73af2b6cf4a0",
+      "new_rom_sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617",
+      "exact_file_equal": {
+        ".state": true,
+        ".av.csv": true,
+        ".oam.tsv": true,
+        ".wram": true
+      },
+      "changed_instruction_entries_executed": [],
+      "state_sha256": "aed10664215a5041db1568f69e1a97536c9a8b6e35c78045bbab028ecac0c237"
+    },
+    {
+      "name": "v02-ending-cards-fast",
+      "compared_case": "final-ending-cards-fast",
+      "old_rom_sha256": "282c6496b75ff9502d3271a98211e3bfb2a60df3200997839b4f73af2b6cf4a0",
+      "new_rom_sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617",
+      "exact_file_equal": {
+        ".state": true,
+        ".av.csv": true,
+        ".oam.tsv": true,
+        ".wram": true
+      },
+      "changed_instruction_entries_executed": [],
+      "state_sha256": "56a35b2a5574c0cd304b326a28a3c3203c495192c15a4a91b90d23fee4ef1e13"
+    },
+    {
+      "name": "v02-ending-credits1-fast",
+      "compared_case": "final-ending-credits1-fast",
+      "old_rom_sha256": "282c6496b75ff9502d3271a98211e3bfb2a60df3200997839b4f73af2b6cf4a0",
+      "new_rom_sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617",
+      "exact_file_equal": {
+        ".state": true,
+        ".av.csv": true,
+        ".oam.tsv": true,
+        ".wram": true
+      },
+      "changed_instruction_entries_executed": [],
+      "state_sha256": "cf6c11604388d0b6722d4a9f55358a6cc05a69d86555ef1b95c9904bd57f0be3"
+    },
+    {
+      "name": "v02-ending-credits2-fast",
+      "compared_case": "final-ending-credits2-fast",
+      "old_rom_sha256": "282c6496b75ff9502d3271a98211e3bfb2a60df3200997839b4f73af2b6cf4a0",
+      "new_rom_sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617",
+      "exact_file_equal": {
+        ".state": true,
+        ".av.csv": true,
+        ".oam.tsv": true,
+        ".wram": true
+      },
+      "changed_instruction_entries_executed": [],
+      "state_sha256": "04d097171814b88917b338c95bb758ab72cfb5f9888302312a6973748c2a4eca"
+    }
+  ]
+}

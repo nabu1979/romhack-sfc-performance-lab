@@ -1,0 +1,23 @@
+{
+  "name": "stage3-jump-right",
+  "frames": 60,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "stage3-jump-right.txt",
+  "input_sha256": "25652d1ef89f8c6024cc67d4a8766d0fb9afa2b5052ee2c63740db828f3bfae2",
+  "input_state": "stage3-climb-b.state",
+  "input_state_sha256": "76957e0ecca61d8ced9e13c5cd7e7b4c7a3d8b62cf71f82dee634b1fdd6f2955",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "5c939711033c4a85e061d6f7b2764e00e43f4966cc67cf35aba17d50a2abd882",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 60,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

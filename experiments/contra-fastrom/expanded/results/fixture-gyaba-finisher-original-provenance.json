@@ -1,0 +1,94 @@
+{
+  "name": "fixture-gyaba-finisher-original",
+  "frames": 900,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "fixture-gyaba-finisher-original.txt",
+  "input_sha256": "2615a21b5d65be9e32c59e8012ac2b1c7a18fd1b6371143b08a6bb026256329b",
+  "input_state": "hard-after-metal-original.state",
+  "input_state_sha256": "41b8d9a147a72b3ee6f98284adda8f252300e845de99e395fab3cc361eff3fd2",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "Inherits synthetic checkpoint/previous boss route. Only live Gyaba mainHP0906 reduced to0, requiring an ordinary collision hit; original handler phases untouched.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        95,
+        95
+      ],
+      [
+        0,
+        2310,
+        2,
+        384,
+        0
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "99220df7cd6e839e49642534bd531b8a90946989cd67fb357d9008c71ecf2208",
+  "options": {
+    "name": "fixture-gyaba-finisher-original",
+    "frames": 900,
+    "rom": "original",
+    "state": "hard-after-metal-original.state",
+    "fixture_note": "Inherits synthetic checkpoint/previous boss route. Only live Gyaba mainHP0906 reduced to0, requiring an ordinary collision hit; original handler phases untouched.",
+    "snap": 100,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "trace_window": null,
+    "snap_frames": "",
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "100",
+    "SFC_TEST_WRAM_PATCHES": "fixture-gyaba-finisher-original-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "60883aaa12e8638a0a3a2979b89694dee2cbe3449e1f6a455d9af829b0ea2312",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      95,
+      95
+    ],
+    [
+      0,
+      2310,
+      2,
+      384,
+      0
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      95,
+      95
+    ],
+    [
+      0,
+      2310,
+      2,
+      384,
+      0
+    ]
+  ],
+  "completed_video_frames": 900,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/12be272410f5a03cdaa891a9b9ba74244ca50dc2ef2392bbf1173df69b54995b.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

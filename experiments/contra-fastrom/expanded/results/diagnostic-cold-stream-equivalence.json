@@ -1,0 +1,950 @@
+{
+  "case": "diagnostic-cold-stream",
+  "scope": "original vs same-patch MEMSEL0 control only",
+  "frames": [
+    2700,
+    2700
+  ],
+  "raw_frame_differences": {
+    "video": [],
+    "audio_samples": [
+      65,
+      81,
+      88,
+      89,
+      146,
+      147,
+      702,
+      703,
+      704,
+      726
+    ],
+    "audio_hash": [
+      65,
+      81,
+      88,
+      89,
+      146,
+      147,
+      702,
+      703,
+      704,
+      726
+    ],
+    "dma_events": [
+      266,
+      307,
+      774
+    ],
+    "dma_hash": [
+      266,
+      307,
+      774
+    ],
+    "frame_counter": [],
+    "mode": [],
+    "stage_index": [],
+    "lives_p1": [],
+    "lives_p2": []
+  },
+  "pcm_bytes": [
+    34502864,
+    34502864
+  ],
+  "pcm_sha256": [
+    "ed9475a9cbaa46cc3a85589b2eee401a2b3c8a96619cba6ce21733a3b41af15c",
+    "ed9475a9cbaa46cc3a85589b2eee401a2b3c8a96619cba6ce21733a3b41af15c"
+  ],
+  "pcm_byte_identical": true,
+  "dma_event_counts": [
+    1444022,
+    1444022
+  ],
+  "dma_ordered_address_value_direction_identical": true,
+  "dma_changed_frame_placement": [
+    {
+      "ordinal": 188567,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188568,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188569,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188570,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188571,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188572,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188573,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188574,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188575,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188576,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188577,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188578,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188579,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188580,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188581,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188582,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188583,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188584,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188585,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188586,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188587,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188588,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188589,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188590,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188591,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188592,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188593,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188594,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188595,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188596,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188597,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188598,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188599,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188600,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188601,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188602,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188603,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188604,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188605,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188606,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188607,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188608,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188609,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188610,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188611,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188612,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188613,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188614,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188615,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188616,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188617,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188618,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188619,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188620,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188621,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188622,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188623,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188624,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188625,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188626,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188627,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188628,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188629,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188630,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188631,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188632,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188633,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188634,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188635,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 188636,
+      "original_frame": 266,
+      "control_frame": 267,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250493,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250494,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250495,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250496,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250497,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250498,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250499,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250500,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250501,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250502,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250503,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250504,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250505,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250506,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250507,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250508,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250509,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250510,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250511,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250512,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250513,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250514,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250515,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250516,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250517,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250518,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250519,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250520,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250521,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250522,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250523,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250524,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250525,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250526,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250527,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250528,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250529,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250530,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250531,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250532,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250533,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250534,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250535,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250536,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250537,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250538,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250539,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250540,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250541,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250542,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250543,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250544,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250545,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250546,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250547,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250548,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250549,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250550,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250551,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250552,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250553,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250554,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250555,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250556,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250557,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250558,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250559,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250560,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250561,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 250562,
+      "original_frame": 307,
+      "control_frame": 308,
+      "master_clock_delta": 280
+    },
+    {
+      "ordinal": 706445,
+      "original_frame": 774,
+      "control_frame": 775,
+      "master_clock_delta": 16
+    },
+    {
+      "ordinal": 706446,
+      "original_frame": 774,
+      "control_frame": 775,
+      "master_clock_delta": 16
+    },
+    {
+      "ordinal": 706447,
+      "original_frame": 774,
+      "control_frame": 775,
+      "master_clock_delta": 16
+    },
+    {
+      "ordinal": 706448,
+      "original_frame": 774,
+      "control_frame": 775,
+      "master_clock_delta": 16
+    }
+  ],
+  "prerequisite_gates": {
+    "complete_equal_frame_counts": true,
+    "equal_input_state_controller_and_fixture": true,
+    "complete_nonempty_pcm": true,
+    "matched_nonempty_recorded_dma_window": true,
+    "dma_window_event_count_matches_frame_counters": true,
+    "all_dma_cutpoints_and_following_frames_covered": true
+  },
+  "trace_windows": [
+    [
+      0,
+      1000
+    ],
+    [
+      0,
+      1000
+    ]
+  ],
+  "qualified_scope_pass": true,
+  "limitation": "DMA covers only the recorded diagnostic window; this does not waive other cases or timing differences against the accelerated ROM."
+}

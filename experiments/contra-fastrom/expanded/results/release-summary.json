@@ -1,0 +1,337 @@
+{
+  "release": "Contra Spirits (Japan) rev0 FastROM v0.2",
+  "date_utc": "2026-10-18",
+  "source_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "candidate_sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617",
+  "control_sha256": "68d93d157ad73846f67fb7a13f3b5c5aaacaa0b0d46a684c8fabda52d89a5f3a",
+  "changed_bytes": 98,
+  "release_gate_pass": true,
+  "meaning": "Finite sampled release, with two explicitly qualified native-exit audio-phase variations; not an exhaustive playthrough or PCM/listening-equivalence claim.",
+  "paired_final_rom_groups": 13,
+  "paired_final_rom_video_frames_per_variant": 17160,
+  "cases": [
+    {
+      "name": "v02-air-target",
+      "frames_per_variant": 900,
+      "class": "strict source/control frames",
+      "raw_strict_gate_pass": true,
+      "explicitly_qualified_gates": [],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-air-death",
+      "frames_per_variant": 900,
+      "class": "native-exit timing/phase qualification; PCM differs",
+      "raw_strict_gate_pass": false,
+      "explicitly_qualified_gates": [
+        "slow_control_exact",
+        "slow_control_apu_exact_or_redundant_poll_equivalent"
+      ],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-air-continue",
+      "frames_per_variant": 1200,
+      "class": "strict source/control frames",
+      "raw_strict_gate_pass": true,
+      "explicitly_qualified_gates": [],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-heavy",
+      "frames_per_variant": 360,
+      "class": "strict source/control frames",
+      "raw_strict_gate_pass": true,
+      "explicitly_qualified_gates": [],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 354,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-cold",
+      "frames_per_variant": 2700,
+      "class": "whole-PCM-identical frame-cutpoint qualification",
+      "raw_strict_gate_pass": false,
+      "explicitly_qualified_gates": [
+        "slow_control_exact"
+      ],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-sarl-roulette",
+      "frames_per_variant": 1800,
+      "class": "strict source/control frames",
+      "raw_strict_gate_pass": true,
+      "explicitly_qualified_gates": [],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-sarl-native-entry",
+      "frames_per_variant": 1200,
+      "class": "strict source/control frames",
+      "raw_strict_gate_pass": true,
+      "explicitly_qualified_gates": [],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-mode7-s5-2pa",
+      "frames_per_variant": 1200,
+      "class": "strict source/control frames",
+      "raw_strict_gate_pass": true,
+      "explicitly_qualified_gates": [],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-mode7-s2-2pb",
+      "frames_per_variant": 1200,
+      "class": "strict source/control frames",
+      "raw_strict_gate_pass": true,
+      "explicitly_qualified_gates": [],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-stage6-2pa",
+      "frames_per_variant": 1200,
+      "class": "strict source/control frames",
+      "raw_strict_gate_pass": true,
+      "explicitly_qualified_gates": [],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-ending-terminal",
+      "frames_per_variant": 1800,
+      "class": "strict source/control frames",
+      "raw_strict_gate_pass": true,
+      "explicitly_qualified_gates": [],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-ending-return-title",
+      "frames_per_variant": 900,
+      "class": "strict source/control frames",
+      "raw_strict_gate_pass": true,
+      "explicitly_qualified_gates": [],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    },
+    {
+      "name": "v02-stage4-clear",
+      "frames_per_variant": 1800,
+      "class": "native-exit timing/phase qualification; PCM differs",
+      "raw_strict_gate_pass": false,
+      "explicitly_qualified_gates": [
+        "slow_control_exact"
+      ],
+      "basic_invariants": {
+        "original": true,
+        "control": true,
+        "fast": true
+      },
+      "fast_video_difference_frames": 0,
+      "same_full_input_register_output_mismatches": {
+        "original_vs_control": 0,
+        "original_vs_fast": 0,
+        "control_vs_fast": 0
+      }
+    }
+  ],
+  "carried_protected_groups": 8,
+  "carried_protected_evidence": "v02-carried-protected-scope.json",
+  "observer_off_evidence": "v02-observer-noninterference.json",
+  "cold_cutpoint_evidence": "diagnostic-v02-cold-equivalence.json",
+  "native_exit_qualification": "v02-native-exit-qualification.json",
+  "independent_reconstruction": "independent-reconstruction.json",
+  "unit_test_evidence": "unit-test-report.json",
+  "heavy_window": {
+    "video_frames": 360,
+    "progress": {
+      "original": {
+        "updates": 346,
+        "busy_nmi": 14
+      },
+      "control": {
+        "updates": 346,
+        "busy_nmi": 14
+      },
+      "fast": {
+        "updates": 360,
+        "busy_nmi": 0
+      }
+    },
+    "strict_same_path_full_wram_register_work": {
+      "jobs": 630,
+      "elapsed_master_clocks": [
+        18032490,
+        15684030
+      ],
+      "cpu_eligible_high_rom_reads": [
+        1114800,
+        1114800
+      ]
+    },
+    "elapsed_reduction_percent": 13.023492595864461,
+    "cpu_bus_cycles_saved_for_equal_eligible_reads": 2229600,
+    "no_dma_nmi_subset": {
+      "jobs": 51,
+      "elapsed_master_clocks": [
+        33508,
+        27920
+      ],
+      "cpu_eligible_high_rom_reads": [
+        2754,
+        2754
+      ]
+    },
+    "not_whole_game_speedup": true
+  },
+  "hard_terminal_and_return": {
+    "original": {
+      "global_mode": 14,
+      "result_phase": 2,
+      "first_result_video_frame": 383,
+      "result_mode_frames": 1417,
+      "return_title_mode": 2
+    },
+    "control": {
+      "global_mode": 14,
+      "result_phase": 2,
+      "first_result_video_frame": 383,
+      "result_mode_frames": 1417,
+      "return_title_mode": 2
+    },
+    "fast": {
+      "global_mode": 14,
+      "result_phase": 2,
+      "first_result_video_frame": 383,
+      "result_mode_frames": 1417,
+      "return_title_mode": 2
+    }
+  },
+  "route_constraints": [
+    "All six1P entries and Mode7A/B/boss baselines were sampled in the earlier unchanged-routine build; changed scopes and representative entries are rechecked in final v0.2.",
+    "HARD ending ancestry uses guarded checkpoint/HP fixtures; the release ROM contains none of them.",
+    "No uninterrupted ordinary full clear, every weapon/boss/2P branch, hardware or other emulator validation.",
+    "Raw failing historical and qualified-case gates are retained; only this explicit summary is the finite release decision."
+  ],
+  "distribution": {
+    "owner_private_rom_only": true,
+    "repository_contains_rom_or_states": false
+  }
+}

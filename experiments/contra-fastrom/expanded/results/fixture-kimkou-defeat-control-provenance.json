@@ -1,0 +1,92 @@
+{
+  "name": "fixture-kimkou-defeat-control",
+  "frames": 900,
+  "rom_kind": "control",
+  "rom_sha256": "bf3e41e69434e0dfaf8df636da6aeb3289a7241d4ec75f5dd6060e2cd3261b35",
+  "input": "fixture-kimkou-defeat-control.txt",
+  "input_sha256": "d68cf20f10cb2359db4bf0c6ba4820207b6e63a32c3063b649aeca5106498ace",
+  "input_state": "fixture-kimkou-finish-v2-original.state",
+  "input_state_sha256": "ad1dcca9fb30d46f98b77dce94f7b588e546f68e570a9f35647eb35bef7abe29",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "Synthetic defeat-boundary test after actual Kimkou attack encounter, inheriting checkpoint/Gomera/HP0 fixtures. Sets only actual head HP0846 from0 to-1 to invoke original defeat code; this is not an ordinary damaging-hit or normal-clear claim.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        93,
+        93
+      ],
+      [
+        0,
+        2118,
+        2,
+        0,
+        65535
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "bd3fd6a7e9c455cff8502ef19034d44996716c4f249484cab3722f374fc7297f",
+  "options": {
+    "name": "fixture-kimkou-defeat-control",
+    "frames": 900,
+    "rom": "control",
+    "state": "fixture-kimkou-finish-v2-original.state",
+    "fixture_note": "Synthetic defeat-boundary test after actual Kimkou attack encounter, inheriting checkpoint/Gomera/HP0 fixtures. Sets only actual head HP0846 from0 to-1 to invoke original defeat code; this is not an ordinary damaging-hit or normal-clear claim.",
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_TEST_WRAM_PATCHES": "fixture-kimkou-defeat-control-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "c2074c87883e6dbf17ab680625ec810bd9cfb8d46fc43468b72c6a255a8dc3dd",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      93,
+      93
+    ],
+    [
+      0,
+      2118,
+      2,
+      0,
+      65535
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      93,
+      93
+    ],
+    [
+      0,
+      2118,
+      2,
+      0,
+      65535
+    ]
+  ],
+  "completed_video_frames": 900,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/64ae7804791cf100d593832883112ac4eeb02aea838ac9980dad990aacec04fc.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

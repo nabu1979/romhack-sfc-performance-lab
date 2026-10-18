@@ -1,0 +1,23 @@
+{
+  "name": "stage3-walk-right",
+  "frames": 70,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "stage3-walk-right.txt",
+  "input_sha256": "78f2df4438d95c275e44c5e6c721f511b164457b992e469d6e8779f93f35e09a",
+  "input_state": "stage3-jump-right.state",
+  "input_state_sha256": "5c939711033c4a85e061d6f7b2764e00e43f4966cc67cf35aba17d50a2abd882",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "c4e416cd73b161f63aa6d0be365d998ee62259030cc047eb633ce68caaa4fda3",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 70,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

@@ -1,0 +1,43 @@
+{
+  "name": "hard-gap-cross-original",
+  "frames": 180,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "hard-gap-cross-original.txt",
+  "input_sha256": "37b6cca9c91a55ed634b45c7c301be92fcaac143729b76f67d498fcab1c9a989",
+  "input_state": "hard-kimkou-exit-climb.state",
+  "input_state_sha256": "62d277782c3310e5cbfd6ee91b060ca599e080c4d79e6b2ddb2ce70e981aaf6f",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "af4940cc36eb307c2e147043b248ce99dd701dd714e1523d386e03d88f844688",
+  "options": {
+    "name": "hard-gap-cross-original",
+    "frames": 180,
+    "rom": "original",
+    "state": "hard-kimkou-exit-climb.state",
+    "fixture_note": null,
+    "snap": 30,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "30",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 180,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/dca659045c98c412c1214c7ed876e3cd3555741f00bf0f3912aae30404040b51.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

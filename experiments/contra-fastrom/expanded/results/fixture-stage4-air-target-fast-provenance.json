@@ -1,0 +1,92 @@
+{
+  "name": "fixture-stage4-air-target-fast",
+  "frames": 900,
+  "rom_kind": "fast",
+  "rom_sha256": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0",
+  "input": "fixture-stage4-air-target-fast.txt",
+  "input_sha256": "c50e8ea51b088a1ddb37c5666846cfb694581a970ba0a4c914705c001174b1cc",
+  "input_state": "stage4-heli-grab-original.state",
+  "input_state_sha256": "c4afa0fc205f40bd3adb20fee64b31160a0d55b1dd9fa2d78fce506c3ff96fbe",
+  "memsel_override": 1,
+  "state_injection": {
+    "note": "Assisted checkpoint/robot HP route. Forced negative HP only on spawned type84 main to invoke its original retreat and advance helicopter/missile transition; not an ordinary fight clear.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        132,
+        132
+      ],
+      [
+        0,
+        2310,
+        2,
+        128,
+        65535
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "6c735a3c1dae2ac6f74175005b3e376eb5021f83ab6c7be7c4f6809765531d26",
+  "options": {
+    "name": "fixture-stage4-air-target-fast",
+    "frames": 900,
+    "rom": "fast",
+    "state": "stage4-heli-grab-original.state",
+    "fixture_note": "Assisted checkpoint/robot HP route. Forced negative HP only on spawned type84 main to invoke its original retreat and advance helicopter/missile transition; not an ordinary fight clear.",
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_TEST_WRAM_PATCHES": "fixture-stage4-air-target-fast-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "1"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "8f06e883f26c5ef1cbd3c1f3ce8e1236a13f64b88a70f326edf63cb98909a05d",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      132,
+      132
+    ],
+    [
+      0,
+      2310,
+      2,
+      128,
+      65535
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      132,
+      132
+    ],
+    [
+      0,
+      2310,
+      2,
+      128,
+      65535
+    ]
+  ],
+  "completed_video_frames": 900,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/dca659045c98c412c1214c7ed876e3cd3555741f00bf0f3912aae30404040b51.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

@@ -1,0 +1,300 @@
+{
+  "pass": true,
+  "method": "Separate output roots; recursively reconstructed from power-on; no supplied state files. Original ROM ancestry with guarded fixtures, not an uninterrupted natural playthrough.",
+  "runs": [
+    {
+      "workspace": "contra-expanded-replay-v2",
+      "case_count": 7,
+      "frames": 4080,
+      "cases": [
+        {
+          "name": "fixture-stage4-air-target-original",
+          "frames": 900,
+          "actual_state_sha256": "bf84d112ac692a189edacf7aced172ed2ac9ca57849592ecd68fcc5cb64ed5d6",
+          "expected_state_sha256": "bf84d112ac692a189edacf7aced172ed2ac9ca57849592ecd68fcc5cb64ed5d6",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-stage4-checkpoint-v2",
+          "frames": 660,
+          "actual_state_sha256": "3dd71a2063c4cf9aec30ac581b93758d7a7dce854927a9693f5a1813f8543e2f",
+          "expected_state_sha256": "3dd71a2063c4cf9aec30ac581b93758d7a7dce854927a9693f5a1813f8543e2f",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-stage4-finisher-original",
+          "frames": 1200,
+          "actual_state_sha256": "b3de363501b83ce8a18e77e05c9d13842317d92c9aeaf11096fc56379286b178",
+          "expected_state_sha256": "b3de363501b83ce8a18e77e05c9d13842317d92c9aeaf11096fc56379286b178",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "menu",
+          "frames": 360,
+          "actual_state_sha256": "0e861f7b91897361cb486dd4c1cb36048b2801c10d6bba98b97d6d009338d566",
+          "expected_state_sha256": "0e861f7b91897361cb486dd4c1cb36048b2801c10d6bba98b97d6d009338d566",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "stage-select-menu",
+          "frames": 120,
+          "actual_state_sha256": "3ce65b4118c29b880b1b1113c61a83b9ef488163a385607bdfaa83e49b981592",
+          "expected_state_sha256": "3ce65b4118c29b880b1b1113c61a83b9ef488163a385607bdfaa83e49b981592",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "stage-select-menu2",
+          "frames": 240,
+          "actual_state_sha256": "abd6bbbbc23d10093b51f1cb7bc8d2d71e384b1ae7ea8a472946574f7a07d85b",
+          "expected_state_sha256": "abd6bbbbc23d10093b51f1cb7bc8d2d71e384b1ae7ea8a472946574f7a07d85b",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "stage4-heli-grab-original",
+          "frames": 600,
+          "actual_state_sha256": "c4afa0fc205f40bd3adb20fee64b31160a0d55b1dd9fa2d78fce506c3ff96fbe",
+          "expected_state_sha256": "c4afa0fc205f40bd3adb20fee64b31160a0d55b1dd9fa2d78fce506c3ff96fbe",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        }
+      ]
+    },
+    {
+      "workspace": "contra-expanded-replay-ending",
+      "case_count": 28,
+      "frames": 28350,
+      "cases": [
+        {
+          "name": "final-brain-downshot-original",
+          "frames": 900,
+          "actual_state_sha256": "7cbbe52a7f347cea6f3f4605d0ae26aeafecd4925c32264f82a4c65600cd829f",
+          "expected_state_sha256": "7cbbe52a7f347cea6f3f4605d0ae26aeafecd4925c32264f82a4c65600cd829f",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-final-brain-finisher-original",
+          "frames": 1800,
+          "actual_state_sha256": "d31ea1765a055fff599ed8913993ade6c678b17d16d6a1d5eff40aea929b9a45",
+          "expected_state_sha256": "d31ea1765a055fff599ed8913993ade6c678b17d16d6a1d5eff40aea929b9a45",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-gomera-finisher-original",
+          "frames": 600,
+          "actual_state_sha256": "26e4bf01bc0e5c0a8dd75192983c5c487950f459dfdf1974656ac2870410e666",
+          "expected_state_sha256": "26e4bf01bc0e5c0a8dd75192983c5c487950f459dfdf1974656ac2870410e666",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-gyaba-defeat-original",
+          "frames": 900,
+          "actual_state_sha256": "ecee2816eadd30c04ed0bce42709bc06eb8b35b20474e026ba7908801062383d",
+          "expected_state_sha256": "ecee2816eadd30c04ed0bce42709bc06eb8b35b20474e026ba7908801062383d",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-gyaba-finisher-original",
+          "frames": 900,
+          "actual_state_sha256": "99220df7cd6e839e49642534bd531b8a90946989cd67fb357d9008c71ecf2208",
+          "expected_state_sha256": "99220df7cd6e839e49642534bd531b8a90946989cd67fb357d9008c71ecf2208",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-hard-checkpoint",
+          "frames": 780,
+          "actual_state_sha256": "9b62d2c9f2ee6f065d7aa42689f5448ce682ebd68583786ebe00544b363683d3",
+          "expected_state_sha256": "9b62d2c9f2ee6f065d7aa42689f5448ce682ebd68583786ebe00544b363683d3",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-kimkou-defeat-original",
+          "frames": 900,
+          "actual_state_sha256": "bd3fd6a7e9c455cff8502ef19034d44996716c4f249484cab3722f374fc7297f",
+          "expected_state_sha256": "bd3fd6a7e9c455cff8502ef19034d44996716c4f249484cab3722f374fc7297f",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-kimkou-finish-v2-original",
+          "frames": 720,
+          "actual_state_sha256": "ad1dcca9fb30d46f98b77dce94f7b588e546f68e570a9f35647eb35bef7abe29",
+          "expected_state_sha256": "ad1dcca9fb30d46f98b77dce94f7b588e546f68e570a9f35647eb35bef7abe29",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-metal-finisher-original",
+          "frames": 780,
+          "actual_state_sha256": "3ba68fbcb08d2b62dc37f670b7570110bacddaf4d7cfb20970ee1d8567173405",
+          "expected_state_sha256": "3ba68fbcb08d2b62dc37f670b7570110bacddaf4d7cfb20970ee1d8567173405",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "fixture-sarl-finisher-original",
+          "frames": 1200,
+          "actual_state_sha256": "f657ed2d8363c75d1deeecd0e456e610ec4c95e92751917f40498b420ec5e6db",
+          "expected_state_sha256": "f657ed2d8363c75d1deeecd0e456e610ec4c95e92751917f40498b420ec5e6db",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-after-metal-original",
+          "frames": 300,
+          "actual_state_sha256": "41b8d9a147a72b3ee6f98284adda8f252300e845de99e395fab3cc361eff3fd2",
+          "expected_state_sha256": "41b8d9a147a72b3ee6f98284adda8f252300e845de99e395fab3cc361eff3fd2",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-ending-cards-original",
+          "frames": 2400,
+          "actual_state_sha256": "56a35b2a5574c0cd304b326a28a3c3203c495192c15a4a91b90d23fee4ef1e13",
+          "expected_state_sha256": "56a35b2a5574c0cd304b326a28a3c3203c495192c15a4a91b90d23fee4ef1e13",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-ending-credits1-original",
+          "frames": 3000,
+          "actual_state_sha256": "cf6c11604388d0b6722d4a9f55358a6cc05a69d86555ef1b95c9904bd57f0be3",
+          "expected_state_sha256": "cf6c11604388d0b6722d4a9f55358a6cc05a69d86555ef1b95c9904bd57f0be3",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-ending-credits2-original",
+          "frames": 3000,
+          "actual_state_sha256": "04d097171814b88917b338c95bb758ab72cfb5f9888302312a6973748c2a4eca",
+          "expected_state_sha256": "04d097171814b88917b338c95bb758ab72cfb5f9888302312a6973748c2a4eca",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-ending-original",
+          "frames": 1800,
+          "actual_state_sha256": "aed10664215a5041db1568f69e1a97536c9a8b6e35c78045bbab028ecac0c237",
+          "expected_state_sha256": "aed10664215a5041db1568f69e1a97536c9a8b6e35c78045bbab028ecac0c237",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-ending-return-title-original",
+          "frames": 900,
+          "actual_state_sha256": "86e7211ba4c00893ac10811353341cd225f96584769fab026d1ea7362a70ab89",
+          "expected_state_sha256": "86e7211ba4c00893ac10811353341cd225f96584769fab026d1ea7362a70ab89",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-ending-terminal-original",
+          "frames": 1800,
+          "actual_state_sha256": "2e515b574d045ef7b6f6ccc4420b6605ac1d42925ba905abda95bef4d427d154",
+          "expected_state_sha256": "2e515b574d045ef7b6f6ccc4420b6605ac1d42925ba905abda95bef4d427d154",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-final-heli-original",
+          "frames": 900,
+          "actual_state_sha256": "1d3dea6a18bce46573b490d72ea220bdb91ab0ebe65860f895b19697aa886e65",
+          "expected_state_sha256": "1d3dea6a18bce46573b490d72ea220bdb91ab0ebe65860f895b19697aa886e65",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-gap-latejump-original",
+          "frames": 180,
+          "actual_state_sha256": "e6e8159103b3f59c8d5821665218827643631c230ebb1ad46e956858bd7c0586",
+          "expected_state_sha256": "e6e8159103b3f59c8d5821665218827643631c230ebb1ad46e956858bd7c0586",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-gap-wall-original",
+          "frames": 180,
+          "actual_state_sha256": "38e8ee753877cc9232748eaeb6ab8d070b8464e7cb415390ee7b71c5eefb3229",
+          "expected_state_sha256": "38e8ee753877cc9232748eaeb6ab8d070b8464e7cb415390ee7b71c5eefb3229",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-gomera-approach",
+          "frames": 420,
+          "actual_state_sha256": "99c5f5eeaa4ed21bcac73425ba87f9c2584e42bf8d5afe4775a4b0585bb942e2",
+          "expected_state_sha256": "99c5f5eeaa4ed21bcac73425ba87f9c2584e42bf8d5afe4775a4b0585bb942e2",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-kimkou-approach",
+          "frames": 480,
+          "actual_state_sha256": "2b76d2f1f559ecb40f2c304f324d74ee6b381efdd1982d3c18db9e4e9648d9fb",
+          "expected_state_sha256": "2b76d2f1f559ecb40f2c304f324d74ee6b381efdd1982d3c18db9e4e9648d9fb",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-kimkou-exit-climb",
+          "frames": 150,
+          "actual_state_sha256": "62d277782c3310e5cbfd6ee91b060ca599e080c4d79e6b2ddb2ce70e981aaf6f",
+          "expected_state_sha256": "62d277782c3310e5cbfd6ee91b060ca599e080c4d79e6b2ddb2ce70e981aaf6f",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "hard-metal-arrival-original",
+          "frames": 240,
+          "actual_state_sha256": "e7ba6787a9d96a746c403c51292682dee5ced9b62306b991273a506ed39bce3a",
+          "expected_state_sha256": "e7ba6787a9d96a746c403c51292682dee5ced9b62306b991273a506ed39bce3a",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "sarl-roulette-original",
+          "frames": 1800,
+          "actual_state_sha256": "d044e07584844e80e0272f018ec906ca23e4df9a6d2b7bf081d4354c00524dd5",
+          "expected_state_sha256": "d044e07584844e80e0272f018ec906ca23e4df9a6d2b7bf081d4354c00524dd5",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "select-hard-1p-ready",
+          "frames": 660,
+          "actual_state_sha256": "a0c71daf453844a867caf7c1160c437a85adcc942620e21d3c033fa17f96517c",
+          "expected_state_sha256": "a0c71daf453844a867caf7c1160c437a85adcc942620e21d3c033fa17f96517c",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "select-hard-option",
+          "frames": 420,
+          "actual_state_sha256": "5456fcca70e475d5861a1900330b7225eed51b46baef3e158842cf343ee42631",
+          "expected_state_sha256": "5456fcca70e475d5861a1900330b7225eed51b46baef3e158842cf343ee42631",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        },
+        {
+          "name": "select-hard-option-ready",
+          "frames": 240,
+          "actual_state_sha256": "890e425a3c2930502a4e12d181ac1dc6cf28fa144377bb0bd0efdf948a2de8e4",
+          "expected_state_sha256": "890e425a3c2930502a4e12d181ac1dc6cf28fa144377bb0bd0efdf948a2de8e4",
+          "equal": true,
+          "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "name": "fixture-stage4-finisher-original",
+  "frames": 1200,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "fixture-stage4-finisher-original.txt",
+  "input_sha256": "a8faf22052dd5cd963d545fe31939118612d0192b1a03f3bc69022dacfedd7b2",
+  "input_state": "fixture-stage4-checkpoint-v2.state",
+  "input_state_sha256": "3dd71a2063c4cf9aec30ac581b93758d7a7dce854927a9693f5a1813f8543e2f",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "Inherits native stage4 checkpoint fixture; lowers only spawned type81 body HP0506 to zero so an ordinary hit triggers original type79 defeat sequence.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        121,
+        121
+      ],
+      [
+        0,
+        1286,
+        2,
+        320,
+        0
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "b3de363501b83ce8a18e77e05c9d13842317d92c9aeaf11096fc56379286b178",
+  "options": {
+    "name": "fixture-stage4-finisher-original",
+    "frames": 1200,
+    "rom": "original",
+    "state": "fixture-stage4-checkpoint-v2.state",
+    "fixture_note": "Inherits native stage4 checkpoint fixture; lowers only spawned type81 body HP0506 to zero so an ordinary hit triggers original type79 defeat sequence.",
+    "snap": 100,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 16384,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "100",
+    "SFC_TEST_WRAM_PATCHES": "fixture-stage4-finisher-original-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "b7c44521cf5087925be4337aaab1e927a04820b6831c0e2ce8d7d01730bd4dc1",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      121,
+      121
+    ],
+    [
+      0,
+      1286,
+      2,
+      320,
+      0
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      121,
+      121
+    ],
+    [
+      0,
+      1286,
+      2,
+      320,
+      0
+    ]
+  ],
+  "completed_video_frames": 1200,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/64ae7804791cf100d593832883112ac4eeb02aea838ac9980dad990aacec04fc.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

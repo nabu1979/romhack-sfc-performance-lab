@@ -1,0 +1,43 @@
+{
+  "name": "stage4-checkpoint-fight-original",
+  "frames": 600,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "stage4-checkpoint-fight-original.txt",
+  "input_sha256": "f11909b589b991a53bbd7edf3bd3ecc14165a601d4818c66968225c1243d66f9",
+  "input_state": "fixture-stage4-checkpoint-v2.state",
+  "input_state_sha256": "3dd71a2063c4cf9aec30ac581b93758d7a7dce854927a9693f5a1813f8543e2f",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "fa02a0e44f5af02b1e12739e829e313cbfee4a8751e1da71cb356e6ca806ef6f",
+  "options": {
+    "name": "stage4-checkpoint-fight-original",
+    "frames": 600,
+    "rom": "original",
+    "state": "fixture-stage4-checkpoint-v2.state",
+    "fixture_note": null,
+    "snap": 100,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 16384,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "100",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 600,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/64ae7804791cf100d593832883112ac4eeb02aea838ac9980dad990aacec04fc.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

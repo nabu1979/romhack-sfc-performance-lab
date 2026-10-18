@@ -1,0 +1,52 @@
+{
+  "name": "diagnostic-v02-air-death-original",
+  "frames": 900,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "diagnostic-v02-air-death-original.txt",
+  "input_sha256": "9dfff1f1977eca7ea502ba9b1573bfb8c08348702bbcc61cea8b1860a4fbdd39",
+  "input_state": "revised-air-target-original.state",
+  "input_state_sha256": "bf84d112ac692a189edacf7aced172ed2ac9ca57849592ecd68fcc5cb64ed5d6",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "6d8874980ea7c232b4b8d3d0d4ea1354509ae7985505cbf9a515b7817ba412da",
+  "options": {
+    "name": "diagnostic-v02-air-death-original",
+    "frames": 900,
+    "rom": "original",
+    "memsel": "0",
+    "state": "revised-air-target-original.state",
+    "fixture_note": null,
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "raw_audio": true,
+    "trace_window": [
+      665,
+      747
+    ],
+    "snap_frames": "",
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_AUDIO_RAW": "diagnostic-v02-air-death-original.audio.raw",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_TRACE_START": "665",
+    "SFC_TRACE_END": "747",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 900,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/7d1f71854548aa36935e726aba145d6862a2548e000de4bb436ee616e4f85029.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

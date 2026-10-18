@@ -1,0 +1,23 @@
+{
+  "name": "jaba-full-fight-control",
+  "frames": 360,
+  "rom_kind": "control",
+  "rom_sha256": "bf3e41e69434e0dfaf8df636da6aeb3289a7241d4ec75f5dd6060e2cd3261b35",
+  "input": "jaba-full-fight-control.txt",
+  "input_sha256": "f8306460e92ce558ec39a7551967e45557d19acdd899f1ab6d89c7a9b2ba80d8",
+  "input_state": "entry-s6-1p-original.state",
+  "input_state_sha256": "9085cb6de886e1e64773feafd31cec7fd75dd3b3be95be7037e2e000e4646d6f",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "53f5b27baaa594a4dfdf026dd38dc863f0ec875fb14c2c287b8b82202373600c",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 360,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

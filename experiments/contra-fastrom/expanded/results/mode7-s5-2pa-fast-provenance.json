@@ -1,0 +1,23 @@
+{
+  "name": "mode7-s5-2pa-fast",
+  "frames": 1200,
+  "rom_kind": "fast",
+  "rom_sha256": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0",
+  "input": "mode7-s5-2pa-fast.txt",
+  "input_sha256": "92aed0f602ce7b4a6ff675ea17fa9b0cf35b10c8ba80500bf863938d46d3d3af",
+  "input_state": "select-2pa.state",
+  "input_state_sha256": "1a598d9add7b7266d25d5474ee91902d896c7f1f4c250baba5bc3e48a03c058a",
+  "memsel_override": 1,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "657be6b0d1294c402b3b7d7405b7eb8a64c4cd64f0577abe978b22f7267ad503",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": "mode7-s5-2pa-fast-p2.txt",
+  "p2_input_sha256": "b2ed944fb11a1653683e26b24437d870e7d49698f523e31cb705dffca3bcad96",
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 1200,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

@@ -1,0 +1,87 @@
+{
+  "source_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "candidate_sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617",
+  "source_file_still_unchanged": true,
+  "ips_roundtrip_exact": true,
+  "changed_bytes": 98,
+  "artifacts": [
+    {
+      "filename": "Contra-Spirits-JP-FastROM-v0.2-patch-only.zip",
+      "bytes": 16305,
+      "sha256": "1a708479dd5ef9a2b128629e73dc3cad34bca843ecb3cf1fce87b6017f7db7cf",
+      "md5": "6f162b384271b91e0c616a8e65688f4a",
+      "rom_included": false,
+      "members": {
+        "Contra Spirits (Japan) - FastROM v0.2.ips": {
+          "bytes": 196,
+          "sha256": "61ec8464eafec7f38b3519929e929495716a3aeef4c4438a42355dbd8b24dcb3"
+        },
+        "README-ja.txt": {
+          "bytes": 3098,
+          "sha256": "e840a960f18d04b83abff2c7389578c76b4d5c89f26e10d2905104400bf527e0"
+        },
+        "EXPANDED-VALIDATION.md": {
+          "bytes": 15571,
+          "sha256": "7884b560ad682915df1c61cfae7b57c2688ec8fd35bd12aa4e3fd2e01892cce9"
+        },
+        "RESULTS-GUIDE.md": {
+          "bytes": 4374,
+          "sha256": "e2a7e42e1441f8feb347cc9f529a27167b28743b85ced34d6e8b267000e98227"
+        },
+        "release-summary.json": {
+          "bytes": 10058,
+          "sha256": "fe1248f32dc8421f7d135dbc7a5a3bd7a74d138feb904c5f5190fad765c6fff0"
+        },
+        "build_revision.py": {
+          "bytes": 2400,
+          "sha256": "5b482226bb397fe36eb8f79c4c1b663fa221775c698ec1afae5ababb11127a4a"
+        },
+        "build_patch.py": {
+          "bytes": 1891,
+          "sha256": "7946dd1a15137aaaa19e5c7429bce3232e1b48422c28fa04ba2d166fafcad54f"
+        }
+      }
+    },
+    {
+      "filename": "Contra-Spirits-JP-FastROM-v0.2-private-playable.zip",
+      "bytes": 775167,
+      "sha256": "579bb4ba9ad6c2e54e7d4c861b6dafca002e9cdf8dc649dc8eeaaa7b300d125d",
+      "md5": "ed615faaa0eb78c390f8bccee9c0501b",
+      "rom_included": true,
+      "members": {
+        "Contra Spirits (Japan) - FastROM v0.2.ips": {
+          "bytes": 196,
+          "sha256": "61ec8464eafec7f38b3519929e929495716a3aeef4c4438a42355dbd8b24dcb3"
+        },
+        "README-ja.txt": {
+          "bytes": 3098,
+          "sha256": "e840a960f18d04b83abff2c7389578c76b4d5c89f26e10d2905104400bf527e0"
+        },
+        "EXPANDED-VALIDATION.md": {
+          "bytes": 15571,
+          "sha256": "7884b560ad682915df1c61cfae7b57c2688ec8fd35bd12aa4e3fd2e01892cce9"
+        },
+        "RESULTS-GUIDE.md": {
+          "bytes": 4374,
+          "sha256": "e2a7e42e1441f8feb347cc9f529a27167b28743b85ced34d6e8b267000e98227"
+        },
+        "release-summary.json": {
+          "bytes": 10058,
+          "sha256": "fe1248f32dc8421f7d135dbc7a5a3bd7a74d138feb904c5f5190fad765c6fff0"
+        },
+        "build_revision.py": {
+          "bytes": 2400,
+          "sha256": "5b482226bb397fe36eb8f79c4c1b663fa221775c698ec1afae5ababb11127a4a"
+        },
+        "build_patch.py": {
+          "bytes": 1891,
+          "sha256": "7946dd1a15137aaaa19e5c7429bce3232e1b48422c28fa04ba2d166fafcad54f"
+        },
+        "Contra Spirits (Japan) - FastROM v0.2.sfc": {
+          "bytes": 1048576,
+          "sha256": "21f82f897bfbd977ee51ccc5b1d657dd892c41c181a1849b1882aa49bc469617"
+        }
+      }
+    }
+  ]
+}

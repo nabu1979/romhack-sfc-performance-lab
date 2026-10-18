@@ -1,0 +1,113 @@
+{
+  "name": "fixture-jaba-finisher-fast",
+  "frames": 600,
+  "rom_kind": "fast",
+  "rom_sha256": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0",
+  "input": "fixture-jaba-finisher-fast.txt",
+  "input_sha256": "4e6074773863f66b12415c6920f53674ef110c20a86c417ca93186502d80d615",
+  "input_state": "entry-s6-1p-original.state",
+  "input_state_sha256": "9085cb6de886e1e64773feafd31cec7fd75dd3b3be95be7037e2e000e4646d6f",
+  "memsel_override": 1,
+  "state_injection": {
+    "note": "Synthetic finisher fixture: naturally reached Stage6 Jaba; boss HP128->1, mode/stage/type guards. Original collision/bomb processing still required. Not normal full-health defeat.",
+    "patches": [
+      [
+        0,
+        50,
+        2,
+        9,
+        9
+      ],
+      [
+        0,
+        112,
+        2,
+        5,
+        5
+      ],
+      [
+        0,
+        2320,
+        2,
+        91,
+        91
+      ],
+      [
+        0,
+        2310,
+        2,
+        128,
+        1
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "a7e660bf8920c204548783ff3efc09f36cd98d520d63500a25c27314a454cea0",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "fdd5c90a76d1aab7c1b7bfb52adfc7d4f72b29c60d39dc501ef49f159088bb3c",
+  "fixture_expected_records": [
+    [
+      0,
+      50,
+      2,
+      9,
+      9
+    ],
+    [
+      0,
+      112,
+      2,
+      5,
+      5
+    ],
+    [
+      0,
+      2320,
+      2,
+      91,
+      91
+    ],
+    [
+      0,
+      2310,
+      2,
+      128,
+      1
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      50,
+      2,
+      9,
+      9
+    ],
+    [
+      0,
+      112,
+      2,
+      5,
+      5
+    ],
+    [
+      0,
+      2320,
+      2,
+      91,
+      91
+    ],
+    [
+      0,
+      2310,
+      2,
+      128,
+      1
+    ]
+  ],
+  "completed_video_frames": 600,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

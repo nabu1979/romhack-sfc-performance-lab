@@ -1,0 +1,43 @@
+{
+  "name": "hard-metal-arrival-original",
+  "frames": 240,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "hard-metal-arrival-original.txt",
+  "input_sha256": "aa94a525a511349fcce26d74fefec6f090dbf2a1e41dca40ffec01b2b686559d",
+  "input_state": "hard-gap-wall-original.state",
+  "input_state_sha256": "38e8ee753877cc9232748eaeb6ab8d070b8464e7cb415390ee7b71c5eefb3229",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "e7ba6787a9d96a746c403c51292682dee5ced9b62306b991273a506ed39bce3a",
+  "options": {
+    "name": "hard-metal-arrival-original",
+    "frames": 240,
+    "rom": "original",
+    "state": "hard-gap-wall-original.state",
+    "fixture_note": null,
+    "snap": 40,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 2048,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "40",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 240,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/dca659045c98c412c1214c7ed876e3cd3555741f00bf0f3912aae30404040b51.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

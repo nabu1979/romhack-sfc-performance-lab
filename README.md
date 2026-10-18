@@ -1,3 +1,7 @@
+## 2026-10-18: Contra Spirits JP v0.2 expanded validation complete
+
+The private playable is updated to a guarded 98-byte patch. Expanded testing found and fixed two live-HDMA picture regressions in Stage4 flight and Sarl scaling: those sequences use original ROM timing, with FastROM restored only after the native completed-scene exit. Final-hash tests include13 source/control/fast groups (17,160 video frames per variant), eight protected fight/ending scopes carried after exact final-ROM state/AV reruns, Mode7 A/B and2P representatives, Stage4→5, death/continue, HARD final battle/credits/FINAL SCORE and Start back to title. The natural2P heavy sample retains346→360 updates in360 frames;630 strict equal-work jobs take13.02% fewer elapsed clocks, not a whole-game speed claim. Two native-exit audio-phase variations are explicitly qualified with matching command order and masked-DMA proof; PCM/listening equivalence is not claimed. Later-route HP/checkpoint fixtures remain test-only, with no uninterrupted normal full-clear claim. [Exact scope, fixes and qualifications](experiments/contra-fastrom/expanded/EXPANDED-VALIDATION.md) / [release gate](experiments/contra-fastrom/expanded/results/release-summary.json). ROM delivery remains owner-private; this repository contains code, small patch data, input and numeric evidence only. The older Contra entry below is historical.
+
 ## 2026-10-17: Contra Spirits JP v0.1 private playable
 
 The owner's exact Japanese revision-0 ROM is identified by SHA-256 and preserved. A guarded 44-byte FastROM patch retains original player/object/game logic and mirrors seven existing calls. In a natural two-player stage-1 vehicle-explosion replay (360 video frames), game updates improve from 346 to 360 and busy NMIs from 14 to 0. All 1,038 common logical jobs have matching input/output digests; their elapsed cost drops 13.03%. This is a representative sample, not a whole-game speed claim. One-player/cold-boot/opening/basic controls, a slow-speed same-layout control, observer-off full state and an independent 17-run replay pass. Later stages, every boss/handler, 2 PLAYERS B and hardware remain untested. Source, reproducible builder and numeric evidence: [experiments/contra-fastrom](experiments/contra-fastrom/TECHNICAL.md). The modified ROM is only in the owner's private Drive delivery, never this repository.
@@ -104,6 +108,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 商用ROM、セーブ、state、raw trace、画面、実行binaryは収録しません。原本を保持し、公開するのは識別hash・再現code・独自解析・集計です。過去のmanifestは対応する固定commitで読み、現在のファイルhashに置き換えません。
 
 Yamabuki由来の変更はGPL-3.0-only。[LICENSE](LICENSE)、[出典](metadata/README.md)、[独立性と既存資料の扱い](docs/INDEPENDENCE_AND_SCOPE.md)を参照してください。固定Yamabuki版への差分と、固定bsnesでの試験を保存する研究repoであり、エミュレータ本体の完全forkではありません。
+
 
 
 

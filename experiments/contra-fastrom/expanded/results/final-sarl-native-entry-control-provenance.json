@@ -1,0 +1,118 @@
+{
+  "name": "final-sarl-native-entry-control",
+  "frames": 1200,
+  "rom_kind": "control",
+  "rom_sha256": "aaacdcd3ea82d2e449dcc67643ed1972156ee4a7da51ed888bd834aa90f687cf",
+  "input": "final-sarl-native-entry-control.txt",
+  "input_sha256": "c32dec80fa6f03e1878ced22bf780e90d6eb97e959e40904ac6eee75230bd557",
+  "input_state": "fixture-gyaba-finisher-original.state",
+  "input_state_sha256": "99220df7cd6e839e49642534bd531b8a90946989cd67fb357d9008c71ecf2208",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "Native Sarl initialization regression: inherited-assisted Gyaba state, HP0\u2192-1 plus lives1\u21927 as previous fixture; actual type8A initialization must disable MEMSEL before roulette. No phase/HDMA-state injection.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        95,
+        95
+      ],
+      [
+        0,
+        2310,
+        2,
+        0,
+        65535
+      ],
+      [
+        0,
+        8074,
+        2,
+        1,
+        7
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "a9188f129d78b4d53b6b4b491eebce886ef6864481e9478caa84bf8a79f5d114",
+  "options": {
+    "name": "final-sarl-native-entry-control",
+    "frames": 1200,
+    "rom": "control",
+    "memsel": "auto",
+    "state": "fixture-gyaba-finisher-original.state",
+    "fixture_note": "Native Sarl initialization regression: inherited-assisted Gyaba state, HP0\u2192-1 plus lives1\u21927 as previous fixture; actual type8A initialization must disable MEMSEL before roulette. No phase/HDMA-state injection.",
+    "snap": 100,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "raw_audio": true,
+    "trace_window": null,
+    "snap_frames": "",
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "100",
+    "SFC_TEST_WRAM_PATCHES": "final-sarl-native-entry-control-test-patches.txt",
+    "SFC_AUDIO_RAW": "final-sarl-native-entry-control.audio.raw",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "9439bc4c18eeb561f9c5d9bff9478fa459f0131e1900a1f352e9643e3a54452c",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      95,
+      95
+    ],
+    [
+      0,
+      2310,
+      2,
+      0,
+      65535
+    ],
+    [
+      0,
+      8074,
+      2,
+      1,
+      7
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      95,
+      95
+    ],
+    [
+      0,
+      2310,
+      2,
+      0,
+      65535
+    ],
+    [
+      0,
+      8074,
+      2,
+      1,
+      7
+    ]
+  ],
+  "completed_video_frames": 1200,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/12be272410f5a03cdaa891a9b9ba74244ca50dc2ef2392bbf1173df69b54995b.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

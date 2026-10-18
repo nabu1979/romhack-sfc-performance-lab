@@ -1,0 +1,21 @@
+{
+  "audio_bytes": [
+    15334688,
+    15334688
+  ],
+  "audio_sha256": [
+    "b23f1ff719dcc305ae2fb2c33d1867b77f5e6a53ac53538c1b84520ce9b2c569",
+    "b23f1ff719dcc305ae2fb2c33d1867b77f5e6a53ac53538c1b84520ce9b2c569"
+  ],
+  "audio_bytes_identical": true,
+  "dma_window": [
+    235,
+    353
+  ],
+  "dma_events": {
+    "original": 123508,
+    "control": 123508
+  },
+  "dma_concatenated_address_value_direction_equal": true,
+  "pass": true
+}

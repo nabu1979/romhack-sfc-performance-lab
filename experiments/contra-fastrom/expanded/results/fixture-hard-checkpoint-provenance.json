@@ -1,0 +1,92 @@
+{
+  "name": "fixture-hard-checkpoint",
+  "frames": 780,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "fixture-hard-checkpoint.txt",
+  "input_sha256": "486ef18c8cb72113412194ff67c525dc0da9c4dc05b370033cbdb371fb9e689b",
+  "input_state": "select-hard-1p-ready.state",
+  "input_state_sha256": "a0c71daf453844a867caf7c1160c437a85adcc942620e21d3c033fa17f96517c",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "Synthetic checkpoint-entry fixture: HARD/7-lives chosen through normal options and Stage6 through built-in select. Set only restart flag1E40=1 immediately before original stage loader; no camera/handler/phase injection. This bypasses prior-stage progress, not normal traversal.",
+    "patches": [
+      [
+        361,
+        50,
+        2,
+        9,
+        9
+      ],
+      [
+        361,
+        5632,
+        2,
+        0,
+        0
+      ],
+      [
+        361,
+        7744,
+        2,
+        0,
+        1
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "9b62d2c9f2ee6f065d7aa42689f5448ce682ebd68583786ebe00544b363683d3",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "651f97db546cc03db3cab0d97f21e465972efd07f503e95d5aab4dd9fb166997",
+  "fixture_expected_records": [
+    [
+      361,
+      50,
+      2,
+      9,
+      9
+    ],
+    [
+      361,
+      5632,
+      2,
+      0,
+      0
+    ],
+    [
+      361,
+      7744,
+      2,
+      0,
+      1
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      361,
+      50,
+      2,
+      9,
+      9
+    ],
+    [
+      361,
+      5632,
+      2,
+      0,
+      0
+    ],
+    [
+      361,
+      7744,
+      2,
+      0,
+      1
+    ]
+  ],
+  "completed_video_frames": 780,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

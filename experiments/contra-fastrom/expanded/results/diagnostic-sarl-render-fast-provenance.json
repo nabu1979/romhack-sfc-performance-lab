@@ -1,0 +1,52 @@
+{
+  "name": "diagnostic-sarl-render-fast",
+  "frames": 120,
+  "rom_kind": "fast",
+  "rom_sha256": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0",
+  "input": "diagnostic-sarl-render-fast.txt",
+  "input_sha256": "cbe697f833878e73eabba10a156c359bde37b9bd32392476fe3dfdd4056508d0",
+  "input_state": "fixture-gyaba-defeat-original.state",
+  "input_state_sha256": "ecee2816eadd30c04ed0bce42709bc06eb8b35b20474e026ba7908801062383d",
+  "memsel_override": 1,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "c1e47f375c82d048fe7c82ac1b67af706236c603b219aeeb8c8f9ff42c3db389",
+  "options": {
+    "name": "diagnostic-sarl-render-fast",
+    "frames": 120,
+    "rom": "fast",
+    "memsel": "auto",
+    "state": "fixture-gyaba-defeat-original.state",
+    "fixture_note": null,
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "raw_audio": false,
+    "trace_window": [
+      64,
+      100
+    ],
+    "snap_frames": "64 65 68 70 96 97",
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_TRACE_START": "64",
+    "SFC_TRACE_END": "100",
+    "SFC_SNAP_FRAMES": "64 65 68 70 96 97",
+    "SFC_TEST_MEMSEL": "1"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 120,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/12be272410f5a03cdaa891a9b9ba74244ca50dc2ef2392bbf1173df69b54995b.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

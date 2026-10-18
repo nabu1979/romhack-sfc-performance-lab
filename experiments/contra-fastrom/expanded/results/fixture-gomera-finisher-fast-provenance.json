@@ -1,0 +1,92 @@
+{
+  "name": "fixture-gomera-finisher-fast",
+  "frames": 600,
+  "rom_kind": "fast",
+  "rom_sha256": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0",
+  "input": "fixture-gomera-finisher-fast.txt",
+  "input_sha256": "b7a3c6f08eb6d565d296e43d393ad1e89b711d363e97c946dd3ddce14edfd516",
+  "input_state": "hard-gomera-approach.state",
+  "input_state_sha256": "99c5f5eeaa4ed21bcac73425ba87f9c2584e42bf8d5afe4775a4b0585bb942e2",
+  "memsel_override": 1,
+  "state_injection": {
+    "note": "HP-only finisher fixture after original HARD checkpoint-loader approach and active Gomera encounter. Boss HP374->1; normal firing/bomb still required; not full-health defeat.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        88,
+        88
+      ],
+      [
+        0,
+        2310,
+        2,
+        374,
+        1
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "e447aaabb101b43a7abb32707e8b6a4715f3e697b543a633d8025716ae14d5bd",
+  "options": {
+    "name": "fixture-gomera-finisher-fast",
+    "frames": 600,
+    "rom": "fast",
+    "state": "hard-gomera-approach.state",
+    "fixture_note": "HP-only finisher fixture after original HARD checkpoint-loader approach and active Gomera encounter. Boss HP374->1; normal firing/bomb still required; not full-health defeat.",
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_TEST_WRAM_PATCHES": "fixture-gomera-finisher-fast-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "1"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "f077950762e6b30bd0bcb1ff61dfae3a157d0408f58c6dd4091394e34f6d0709",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      88,
+      88
+    ],
+    [
+      0,
+      2310,
+      2,
+      374,
+      1
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      88,
+      88
+    ],
+    [
+      0,
+      2310,
+      2,
+      374,
+      1
+    ]
+  ],
+  "completed_video_frames": 600,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/64ae7804791cf100d593832883112ac4eeb02aea838ac9980dad990aacec04fc.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

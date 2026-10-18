@@ -1,0 +1,94 @@
+{
+  "case": "diagnostic-continue-stream",
+  "scope": "original vs same-patch MEMSEL0 control only",
+  "frames": [
+    1200,
+    1200
+  ],
+  "raw_frame_differences": {
+    "video": [],
+    "audio_samples": [
+      239,
+      240,
+      247,
+      248
+    ],
+    "audio_hash": [
+      239,
+      240,
+      247,
+      248
+    ],
+    "dma_events": [
+      350
+    ],
+    "dma_hash": [
+      350
+    ],
+    "frame_counter": [],
+    "mode": [],
+    "stage_index": [],
+    "lives_p1": [],
+    "lives_p2": []
+  },
+  "pcm_bytes": [
+    15334688,
+    15334688
+  ],
+  "pcm_sha256": [
+    "b23f1ff719dcc305ae2fb2c33d1867b77f5e6a53ac53538c1b84520ce9b2c569",
+    "b23f1ff719dcc305ae2fb2c33d1867b77f5e6a53ac53538c1b84520ce9b2c569"
+  ],
+  "pcm_byte_identical": true,
+  "dma_event_counts": [
+    123508,
+    123508
+  ],
+  "dma_ordered_address_value_direction_identical": true,
+  "dma_changed_frame_placement": [
+    {
+      "ordinal": 120723,
+      "original_frame": 351,
+      "control_frame": 350,
+      "master_clock_delta": -16
+    },
+    {
+      "ordinal": 120724,
+      "original_frame": 351,
+      "control_frame": 350,
+      "master_clock_delta": -16
+    },
+    {
+      "ordinal": 120725,
+      "original_frame": 351,
+      "control_frame": 350,
+      "master_clock_delta": -16
+    },
+    {
+      "ordinal": 120726,
+      "original_frame": 351,
+      "control_frame": 350,
+      "master_clock_delta": -16
+    }
+  ],
+  "prerequisite_gates": {
+    "complete_equal_frame_counts": true,
+    "equal_input_state_controller_and_fixture": true,
+    "complete_nonempty_pcm": true,
+    "matched_nonempty_recorded_dma_window": true,
+    "dma_window_event_count_matches_frame_counters": true,
+    "all_dma_cutpoints_and_following_frames_covered": true
+  },
+  "trace_windows": [
+    [
+      235,
+      353
+    ],
+    [
+      235,
+      353
+    ]
+  ],
+  "qualified_scope_pass": true,
+  "limitation": "DMA covers only the recorded diagnostic window; this does not waive other cases or timing differences against the accelerated ROM."
+}

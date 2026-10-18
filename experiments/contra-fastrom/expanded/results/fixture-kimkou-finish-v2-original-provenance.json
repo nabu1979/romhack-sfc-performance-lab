@@ -1,0 +1,92 @@
+{
+  "name": "fixture-kimkou-finish-v2-original",
+  "frames": 720,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "fixture-kimkou-finish-v2-original.txt",
+  "input_sha256": "3d54aa12f2fc4126e3937429392296c4a932591607c89264d363bdb2599c4213",
+  "input_state": "hard-kimkou-approach.state",
+  "input_state_sha256": "2b76d2f1f559ecb40f2c304f324d74ee6b381efdd1982d3c18db9e4e9648d9fb",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "HARD route inherits native-checkpoint and Gomera HP fixtures. Kimkou live body HP only reduced to zero, requiring an ordinary damaging hit to become negative; phase untouched.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        93,
+        93
+      ],
+      [
+        0,
+        2118,
+        2,
+        384,
+        0
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "ad1dcca9fb30d46f98b77dce94f7b588e546f68e570a9f35647eb35bef7abe29",
+  "options": {
+    "name": "fixture-kimkou-finish-v2-original",
+    "frames": 720,
+    "rom": "original",
+    "state": "hard-kimkou-approach.state",
+    "fixture_note": "HARD route inherits native-checkpoint and Gomera HP fixtures. Kimkou live body HP only reduced to zero, requiring an ordinary damaging hit to become negative; phase untouched.",
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 16384,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_TEST_WRAM_PATCHES": "fixture-kimkou-finish-v2-original-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "571ba45355284d3cd0306a4f5563039c397d63df467c220663485d66866e881b",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      93,
+      93
+    ],
+    [
+      0,
+      2118,
+      2,
+      384,
+      0
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      93,
+      93
+    ],
+    [
+      0,
+      2118,
+      2,
+      384,
+      0
+    ]
+  ],
+  "completed_video_frames": 720,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/64ae7804791cf100d593832883112ac4eeb02aea838ac9980dad990aacec04fc.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

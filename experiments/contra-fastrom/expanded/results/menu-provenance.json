@@ -1,0 +1,23 @@
+{
+  "name": "menu",
+  "frames": 360,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "menu.txt",
+  "input_sha256": "507bd99131ef5a8add697bb608bbf7b96401cb325cab1648d1ffd042f39673d0",
+  "input_state": null,
+  "input_state_sha256": null,
+  "memsel_override": null,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "0e861f7b91897361cb486dd4c1cb36048b2801c10d6bba98b97d6d009338d566",
+  "metadata_kind": "reconstructed_from_retained_run_and_input",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 360,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

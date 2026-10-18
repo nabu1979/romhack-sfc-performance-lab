@@ -1,0 +1,432 @@
+{
+  "name": "v02-heavy",
+  "variants": {
+    "original": {
+      "frames": 360,
+      "end": {
+        "frame": "359",
+        "video": "10791258995242076515",
+        "audio_samples": "574874",
+        "audio_hash": "14955649849528668603",
+        "dma_events": "1451008",
+        "dma_hash": "11271889447655318835",
+        "nmi": "360",
+        "pc": "39260",
+        "fastrom": "0",
+        "frame_counter": "873",
+        "mode": "9",
+        "state": "0",
+        "normal_nmi": "346",
+        "busy_nmi": "14",
+        "game_dispatch": "346",
+        "pause": "0",
+        "pause_phase": "0",
+        "state_dispatch": "0",
+        "play_dispatch": "0",
+        "field_008c": "128",
+        "high_rom_oam": "0",
+        "high_rom_other": "0",
+        "stage_index": "0",
+        "title_selection": "1",
+        "difficulty": "2",
+        "game_type": "2",
+        "lives_p1": "3",
+        "lives_p2": "3",
+        "checkpoint": "0",
+        "mode7_writes": "0"
+      },
+      "modes": [
+        9
+      ],
+      "stages": [
+        0
+      ],
+      "job_count": 1038,
+      "return_checks": 1038,
+      "return_pc_mismatches": 0,
+      "handler_calls": {
+        "01d1b1": 31,
+        "01c21e": 92,
+        "01baec": 209,
+        "01bdb4": 319,
+        "01d1e7": 48,
+        "01c9fa": 85,
+        "01cc22": 4,
+        "00d039": 1,
+        "01cff5": 843,
+        "01cb4a": 253,
+        "01c7e1": 426
+      },
+      "state_sha256": "3b6f0cd63faca58b204d84ae1acc51459acd60e9fbd811fb939a8d813baf94dd"
+    },
+    "control": {
+      "frames": 360,
+      "end": {
+        "frame": "359",
+        "video": "10791258995242076515",
+        "audio_samples": "574874",
+        "audio_hash": "14955649849528668603",
+        "dma_events": "1451008",
+        "dma_hash": "11271889447655318835",
+        "nmi": "360",
+        "pc": "39260",
+        "fastrom": "0",
+        "frame_counter": "873",
+        "mode": "9",
+        "state": "0",
+        "normal_nmi": "346",
+        "busy_nmi": "14",
+        "game_dispatch": "346",
+        "pause": "0",
+        "pause_phase": "0",
+        "state_dispatch": "0",
+        "play_dispatch": "0",
+        "field_008c": "128",
+        "high_rom_oam": "1888008",
+        "high_rom_other": "0",
+        "stage_index": "0",
+        "title_selection": "1",
+        "difficulty": "2",
+        "game_type": "2",
+        "lives_p1": "3",
+        "lives_p2": "3",
+        "checkpoint": "0",
+        "mode7_writes": "0"
+      },
+      "modes": [
+        9
+      ],
+      "stages": [
+        0
+      ],
+      "job_count": 1038,
+      "return_checks": 1038,
+      "return_pc_mismatches": 0,
+      "handler_calls": {
+        "01d1b1": 31,
+        "01c21e": 92,
+        "01baec": 209,
+        "01bdb4": 319,
+        "01d1e7": 48,
+        "01c9fa": 85,
+        "01cc22": 4,
+        "00d039": 1,
+        "01cff5": 843,
+        "01cb4a": 253,
+        "01c7e1": 426
+      },
+      "state_sha256": "3b6f0cd63faca58b204d84ae1acc51459acd60e9fbd811fb939a8d813baf94dd"
+    },
+    "fast": {
+      "frames": 360,
+      "end": {
+        "frame": "359",
+        "video": "17718423673108419299",
+        "audio_samples": "574724",
+        "audio_hash": "14894600833689657801",
+        "dma_events": "1504432",
+        "dma_hash": "13693932003057394399",
+        "nmi": "360",
+        "pc": "33132",
+        "fastrom": "1",
+        "frame_counter": "887",
+        "mode": "9",
+        "state": "0",
+        "normal_nmi": "360",
+        "busy_nmi": "0",
+        "game_dispatch": "360",
+        "pause": "0",
+        "pause_phase": "0",
+        "state_dispatch": "0",
+        "play_dispatch": "0",
+        "field_008c": "128",
+        "high_rom_oam": "1925857",
+        "high_rom_other": "0",
+        "stage_index": "0",
+        "title_selection": "1",
+        "difficulty": "2",
+        "game_type": "2",
+        "lives_p1": "3",
+        "lives_p2": "3",
+        "checkpoint": "0",
+        "mode7_writes": "0"
+      },
+      "modes": [
+        9
+      ],
+      "stages": [
+        0
+      ],
+      "job_count": 1080,
+      "return_checks": 1080,
+      "return_pc_mismatches": 0,
+      "handler_calls": {
+        "01d1b1": 45,
+        "01c21e": 106,
+        "01baec": 223,
+        "01bdb4": 333,
+        "01d1e7": 48,
+        "01c9fa": 85,
+        "01cc22": 4,
+        "00d039": 1,
+        "01cff5": 843,
+        "01cb4a": 253,
+        "01c7e1": 426
+      },
+      "state_sha256": "4c4ef42c0b16ed43805c1995e243970b59e0e11bf64723f2c3ca029086fbce88"
+    }
+  },
+  "original_vs_control": {
+    "strict_full_wram_register_and_path_work": {
+      "jobs": 1038,
+      "elapsed_master_clocks": [
+        30522622,
+        30522622
+      ],
+      "cpu_eligible_high_rom_reads": [
+        0,
+        1886970
+      ]
+    },
+    "strict_zero_dma_nmi_work": {
+      "jobs": 136,
+      "elapsed_master_clocks": [
+        89688,
+        89688
+      ],
+      "cpu_eligible_high_rom_reads": [
+        0,
+        7344
+      ]
+    },
+    "frame_field_difference_counts": {
+      "video": 0,
+      "audio_samples": 0,
+      "audio_hash": 0,
+      "dma_events": 0,
+      "dma_hash": 0,
+      "frame_counter": 0,
+      "mode": 0,
+      "stage_index": 0,
+      "pause": 0,
+      "lives_p1": 0,
+      "lives_p2": 0
+    },
+    "common_job_keys": 1038,
+    "equal_basic_input_jobs": 1038,
+    "different_basic_output_from_equal_input": [],
+    "equal_extended_input_jobs": 1038,
+    "different_extended_output_from_equal_input": [],
+    "equal_extended_work_jobs": 1038,
+    "equal_work_elapsed_master_clocks": [
+      30522622,
+      30522622
+    ],
+    "equal_work_reduction_percent": 0.0,
+    "equal_work_high_rom_reads": [
+      0,
+      1886970
+    ],
+    "apu_command_counts": [
+      115,
+      115
+    ],
+    "apu_commands_equal": true,
+    "apu_commands_equal_after_consecutive_identical_port_write_collapse": true,
+    "apu_collapsed_command_counts": [
+      10,
+      10
+    ],
+    "apu_shared_prefix_equal": true,
+    "dma_equal_extended_work_jobs": 1038,
+    "zero_dma_nmi_extended_work_jobs": 136,
+    "dma_nmi_equal_extended_work_elapsed_clocks": [
+      30522622,
+      30522622
+    ],
+    "zero_dma_nmi_extended_work_elapsed_clocks": [
+      89688,
+      89688
+    ],
+    "path_hash_available": true,
+    "equal_instruction_path_jobs": 1038,
+    "equal_full_wram_without_stack_input_jobs": 1038,
+    "different_full_wram_without_stack_output_given_equal_input": [],
+    "notes": "Full-WRAM equality also requires equal input-register digest; only stack page 1D00..1DFF is excluded. Job identity uses routine entry, logical update counter and ordinal. Basic digest is WRAM0200..11DF; extended also checks WRAM1E00..1FFF and A/X/Y/S/D/DB/P. Elapsed routine clocks include concurrent DMA/refresh; unmatched or unequal-input jobs are excluded from equal-work speed claims."
+  },
+  "original_vs_fast": {
+    "strict_full_wram_register_and_path_work": {
+      "jobs": 630,
+      "elapsed_master_clocks": [
+        18032490,
+        15684030
+      ],
+      "cpu_eligible_high_rom_reads": [
+        0,
+        1114800
+      ]
+    },
+    "strict_zero_dma_nmi_work": {
+      "jobs": 51,
+      "elapsed_master_clocks": [
+        33508,
+        27920
+      ],
+      "cpu_eligible_high_rom_reads": [
+        0,
+        2754
+      ]
+    },
+    "frame_field_difference_counts": {
+      "video": 354,
+      "audio_samples": 296,
+      "audio_hash": 351,
+      "dma_events": 354,
+      "dma_hash": 354,
+      "frame_counter": 354,
+      "mode": 0,
+      "stage_index": 0,
+      "pause": 0,
+      "lives_p1": 0,
+      "lives_p2": 0
+    },
+    "common_job_keys": 1038,
+    "equal_basic_input_jobs": 1038,
+    "different_basic_output_from_equal_input": [],
+    "equal_extended_input_jobs": 630,
+    "different_extended_output_from_equal_input": [],
+    "equal_extended_work_jobs": 630,
+    "equal_work_elapsed_master_clocks": [
+      18032490,
+      15684030
+    ],
+    "equal_work_reduction_percent": 13.023492595864461,
+    "equal_work_high_rom_reads": [
+      0,
+      1114800
+    ],
+    "apu_command_counts": [
+      115,
+      115
+    ],
+    "apu_commands_equal": true,
+    "apu_commands_equal_after_consecutive_identical_port_write_collapse": true,
+    "apu_collapsed_command_counts": [
+      10,
+      10
+    ],
+    "apu_shared_prefix_equal": true,
+    "dma_equal_extended_work_jobs": 90,
+    "zero_dma_nmi_extended_work_jobs": 51,
+    "dma_nmi_equal_extended_work_elapsed_clocks": [
+      87596,
+      74194
+    ],
+    "zero_dma_nmi_extended_work_elapsed_clocks": [
+      33508,
+      27920
+    ],
+    "path_hash_available": true,
+    "equal_instruction_path_jobs": 630,
+    "equal_full_wram_without_stack_input_jobs": 630,
+    "different_full_wram_without_stack_output_given_equal_input": [],
+    "notes": "Full-WRAM equality also requires equal input-register digest; only stack page 1D00..1DFF is excluded. Job identity uses routine entry, logical update counter and ordinal. Basic digest is WRAM0200..11DF; extended also checks WRAM1E00..1FFF and A/X/Y/S/D/DB/P. Elapsed routine clocks include concurrent DMA/refresh; unmatched or unequal-input jobs are excluded from equal-work speed claims."
+  },
+  "control_vs_fast": {
+    "strict_full_wram_register_and_path_work": {
+      "jobs": 630,
+      "elapsed_master_clocks": [
+        18032490,
+        15684030
+      ],
+      "cpu_eligible_high_rom_reads": [
+        1114800,
+        1114800
+      ]
+    },
+    "strict_zero_dma_nmi_work": {
+      "jobs": 51,
+      "elapsed_master_clocks": [
+        33508,
+        27920
+      ],
+      "cpu_eligible_high_rom_reads": [
+        2754,
+        2754
+      ]
+    },
+    "frame_field_difference_counts": {
+      "video": 354,
+      "audio_samples": 296,
+      "audio_hash": 351,
+      "dma_events": 354,
+      "dma_hash": 354,
+      "frame_counter": 354,
+      "mode": 0,
+      "stage_index": 0,
+      "pause": 0,
+      "lives_p1": 0,
+      "lives_p2": 0
+    },
+    "common_job_keys": 1038,
+    "equal_basic_input_jobs": 1038,
+    "different_basic_output_from_equal_input": [],
+    "equal_extended_input_jobs": 630,
+    "different_extended_output_from_equal_input": [],
+    "equal_extended_work_jobs": 630,
+    "equal_work_elapsed_master_clocks": [
+      18032490,
+      15684030
+    ],
+    "equal_work_reduction_percent": 13.023492595864461,
+    "equal_work_high_rom_reads": [
+      1114800,
+      1114800
+    ],
+    "apu_command_counts": [
+      115,
+      115
+    ],
+    "apu_commands_equal": true,
+    "apu_commands_equal_after_consecutive_identical_port_write_collapse": true,
+    "apu_collapsed_command_counts": [
+      10,
+      10
+    ],
+    "apu_shared_prefix_equal": true,
+    "dma_equal_extended_work_jobs": 90,
+    "zero_dma_nmi_extended_work_jobs": 51,
+    "dma_nmi_equal_extended_work_elapsed_clocks": [
+      87596,
+      74194
+    ],
+    "zero_dma_nmi_extended_work_elapsed_clocks": [
+      33508,
+      27920
+    ],
+    "path_hash_available": true,
+    "equal_instruction_path_jobs": 630,
+    "equal_full_wram_without_stack_input_jobs": 630,
+    "different_full_wram_without_stack_output_given_equal_input": [],
+    "notes": "Full-WRAM equality also requires equal input-register digest; only stack page 1D00..1DFF is excluded. Job identity uses routine entry, logical update counter and ordinal. Basic digest is WRAM0200..11DF; extended also checks WRAM1E00..1FFF and A/X/Y/S/D/DB/P. Elapsed routine clocks include concurrent DMA/refresh; unmatched or unequal-input jobs are excluded from equal-work speed claims."
+  },
+  "basic_invariants": {
+    "original": true,
+    "control": true,
+    "fast": true
+  },
+  "release_gates": {
+    "all_basic_invariants": true,
+    "slow_control_exact": true,
+    "slow_control_apu_exact_or_redundant_poll_equivalent": true,
+    "fast_extended_output_equal_given_equal_observed_input": true,
+    "control_fast_extended_output_equal_given_equal_observed_input": true,
+    "original_vs_control_full_wram_output_equal_when_observed_input_and_registers_equal": true,
+    "original_vs_fast_full_wram_output_equal_when_observed_input_and_registers_equal": true,
+    "control_vs_fast_full_wram_output_equal_when_observed_input_and_registers_equal": true,
+    "original_complete_requested_frames": true,
+    "control_complete_requested_frames": true,
+    "fast_complete_requested_frames": true
+  },
+  "release_gate_pass": true
+}

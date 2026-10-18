@@ -1,0 +1,99 @@
+{
+  "name": "diagnostic-air-render-fast",
+  "frames": 900,
+  "rom_kind": "fast",
+  "rom_sha256": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0",
+  "input": "diagnostic-air-render-fast.txt",
+  "input_sha256": "c50e8ea51b088a1ddb37c5666846cfb694581a970ba0a4c914705c001174b1cc",
+  "input_state": "stage4-heli-grab-original.state",
+  "input_state_sha256": "c4afa0fc205f40bd3adb20fee64b31160a0d55b1dd9fa2d78fce506c3ff96fbe",
+  "memsel_override": 1,
+  "state_injection": {
+    "note": "Exact replay of assisted air-target case with focused render observer; negativeHP boundary test only.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        132,
+        132
+      ],
+      [
+        0,
+        2310,
+        2,
+        128,
+        65535
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "6c735a3c1dae2ac6f74175005b3e376eb5021f83ab6c7be7c4f6809765531d26",
+  "options": {
+    "name": "diagnostic-air-render-fast",
+    "frames": 900,
+    "rom": "fast",
+    "state": "stage4-heli-grab-original.state",
+    "fixture_note": "Exact replay of assisted air-target case with focused render observer; negativeHP boundary test only.",
+    "snap": 300,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "trace_window": [
+      419,
+      528
+    ],
+    "snap_frames": "420 421 422 425 426 500 526",
+    "repeat": 16384,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "300",
+    "SFC_TEST_WRAM_PATCHES": "diagnostic-air-render-fast-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_TRACE_START": "419",
+    "SFC_TRACE_END": "528",
+    "SFC_SNAP_FRAMES": "420 421 422 425 426 500 526",
+    "SFC_TEST_MEMSEL": "1"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "8f06e883f26c5ef1cbd3c1f3ce8e1236a13f64b88a70f326edf63cb98909a05d",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      132,
+      132
+    ],
+    [
+      0,
+      2310,
+      2,
+      128,
+      65535
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      132,
+      132
+    ],
+    [
+      0,
+      2310,
+      2,
+      128,
+      65535
+    ]
+  ],
+  "completed_video_frames": 900,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/12be272410f5a03cdaa891a9b9ba74244ca50dc2ef2392bbf1173df69b54995b.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

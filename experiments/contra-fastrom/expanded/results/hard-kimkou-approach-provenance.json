@@ -1,0 +1,23 @@
+{
+  "name": "hard-kimkou-approach",
+  "frames": 480,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "hard-kimkou-approach.txt",
+  "input_sha256": "74f649281e72752c61bd9ccf99452ade6e2aaeab53eeeb843e36f130416c932a",
+  "input_state": "fixture-gomera-finisher-original.state",
+  "input_state_sha256": "26e4bf01bc0e5c0a8dd75192983c5c487950f459dfdf1974656ac2870410e666",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "2b76d2f1f559ecb40f2c304f324d74ee6b381efdd1982d3c18db9e4e9648d9fb",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 480,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

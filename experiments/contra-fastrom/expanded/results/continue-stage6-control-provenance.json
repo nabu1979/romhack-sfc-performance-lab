@@ -1,0 +1,23 @@
+{
+  "name": "continue-stage6-control",
+  "frames": 900,
+  "rom_kind": "control",
+  "rom_sha256": "bf3e41e69434e0dfaf8df636da6aeb3289a7241d4ec75f5dd6060e2cd3261b35",
+  "input": "continue-stage6-control.txt",
+  "input_sha256": "bdb3541850b5bf8864bd929405cab2b59f8126399b94a1a833c5cd0a022b34e3",
+  "input_state": "stage6-jaba-low.state",
+  "input_state_sha256": "b24924fc908122d96b7b0b793b448e98558ddf7a320222e55160498cdec09c3a",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "3a32ed96eaf570ee28232c145b6d6431f50fe7667ef92621eeaae6b609fa67d1",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 900,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

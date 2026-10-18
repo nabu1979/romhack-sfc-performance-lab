@@ -1,0 +1,92 @@
+{
+  "name": "fixture-kimkou-finisher-original",
+  "frames": 720,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "fixture-kimkou-finisher-original.txt",
+  "input_sha256": "5385c7d07a9047d382225376c6eb7ae83a3a1c7ef31731e9af5ea6cc694e687b",
+  "input_state": "hard-kimkou-approach.state",
+  "input_state_sha256": "2b76d2f1f559ecb40f2c304f324d74ee6b381efdd1982d3c18db9e4e9648d9fb",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "HP-only Kimkou finisher at actual spawned HARD encounter; true target0846 HP384->1, main dummyHP unchanged. Requires original hit/collision and defeat state machine; inherited checkpoint/Gomera assistance.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        93,
+        93
+      ],
+      [
+        0,
+        2118,
+        2,
+        384,
+        1
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "e615b568c813bc2dd7383fc1df25d8396f3010177fbfe8abed319855e14bec86",
+  "options": {
+    "name": "fixture-kimkou-finisher-original",
+    "frames": 720,
+    "rom": "original",
+    "state": "hard-kimkou-approach.state",
+    "fixture_note": "HP-only Kimkou finisher at actual spawned HARD encounter; true target0846 HP384->1, main dummyHP unchanged. Requires original hit/collision and defeat state machine; inherited checkpoint/Gomera assistance.",
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 16384,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_TEST_WRAM_PATCHES": "fixture-kimkou-finisher-original-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "41627509ba2cc65f3f24c95c48eef88d7c36b23e0907566665897df40f5e5863",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      93,
+      93
+    ],
+    [
+      0,
+      2118,
+      2,
+      384,
+      1
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      93,
+      93
+    ],
+    [
+      0,
+      2118,
+      2,
+      384,
+      1
+    ]
+  ],
+  "completed_video_frames": 720,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/64ae7804791cf100d593832883112ac4eeb02aea838ac9980dad990aacec04fc.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

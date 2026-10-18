@@ -1,0 +1,71 @@
+{
+  "name": "fixture-gomera-finisher-original",
+  "frames": 600,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "fixture-gomera-finisher-original.txt",
+  "input_sha256": "b7a3c6f08eb6d565d296e43d393ad1e89b711d363e97c946dd3ddce14edfd516",
+  "input_state": "hard-gomera-approach.state",
+  "input_state_sha256": "99c5f5eeaa4ed21bcac73425ba87f9c2584e42bf8d5afe4775a4b0585bb942e2",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "HP-only finisher fixture after original HARD checkpoint-loader approach and active Gomera encounter. Boss HP374->1; normal firing/bomb still required; not full-health defeat.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        88,
+        88
+      ],
+      [
+        0,
+        2310,
+        2,
+        374,
+        1
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "26e4bf01bc0e5c0a8dd75192983c5c487950f459dfdf1974656ac2870410e666",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "f077950762e6b30bd0bcb1ff61dfae3a157d0408f58c6dd4091394e34f6d0709",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      88,
+      88
+    ],
+    [
+      0,
+      2310,
+      2,
+      374,
+      1
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      88,
+      88
+    ],
+    [
+      0,
+      2310,
+      2,
+      374,
+      1
+    ]
+  ],
+  "completed_video_frames": 600,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

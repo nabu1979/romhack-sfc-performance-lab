@@ -1,0 +1,23 @@
+{
+  "name": "entry-s4-1p-original",
+  "frames": 1200,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "entry-s4-1p-original.txt",
+  "input_sha256": "3da0e9725cc0b9ad62ca820efd7a28327c7160263ed81907f5f32dd79ec3d76c",
+  "input_state": "stage-select-menu2.state",
+  "input_state_sha256": "abd6bbbbc23d10093b51f1cb7bc8d2d71e384b1ae7ea8a472946574f7a07d85b",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "c40fc5a2aeeded5c9b27bc4fb082ddde1b162f31292ebc6bb96e416d6382ada5",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 1200,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

@@ -1,0 +1,23 @@
+{
+  "name": "mode7-s2-2pa-original",
+  "frames": 1200,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "mode7-s2-2pa-original.txt",
+  "input_sha256": "5544290fca7e4d24ae6db556ecdfab66b18c70bc81e09ba4d3547802f7fd13c6",
+  "input_state": "select-2pa.state",
+  "input_state_sha256": "1a598d9add7b7266d25d5474ee91902d896c7f1f4c250baba5bc3e48a03c058a",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "be48cfa0e4f8c632d518514a362d24556fc93a16b991abb34d91ba9ab2c070d6",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": "mode7-s2-2pa-original-p2.txt",
+  "p2_input_sha256": "b2ed944fb11a1653683e26b24437d870e7d49698f523e31cb705dffca3bcad96",
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 1200,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

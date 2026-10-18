@@ -1,0 +1,23 @@
+{
+  "name": "select-2pb",
+  "frames": 720,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "select-2pb.txt",
+  "input_sha256": "1abdd9b0940fd522e3e2d900da89ef4ffa350058d856a7c902a7bded04cf8837",
+  "input_state": null,
+  "input_state_sha256": null,
+  "memsel_override": null,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "9cd3a811522d0daa5dd2443cfbb0239e34b604d852df8c10ab38bd95b52dc7a9",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": "select-2pb-p2.txt",
+  "p2_input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 720,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

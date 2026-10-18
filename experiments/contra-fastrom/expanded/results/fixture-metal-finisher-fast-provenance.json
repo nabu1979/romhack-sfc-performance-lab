@@ -1,0 +1,94 @@
+{
+  "name": "fixture-metal-finisher-fast",
+  "frames": 780,
+  "rom_kind": "fast",
+  "rom_sha256": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0",
+  "input": "fixture-metal-finisher-fast.txt",
+  "input_sha256": "5544c54a29d6a9cd8ee705300cfecea8362c2bd9cc1fa7599f6eab9e1dfdd613",
+  "input_state": "hard-metal-arrival-original.state",
+  "input_state_sha256": "e7ba6787a9d96a746c403c51292682dee5ced9b62306b991273a506ed39bce3a",
+  "memsel_override": 1,
+  "state_injection": {
+    "note": "Inherits checkpoint/Gomera/Kimkou synthetic-defeat route. Only actual MetalHP0906 reduced to0; ordinary projectile or bomb must deliver damaging hit; phases untouched.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        94,
+        94
+      ],
+      [
+        0,
+        2310,
+        2,
+        192,
+        0
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "b2ec5ceff84d2b259c12102d85749d3a17469561b91f2263ea92a8328228862b",
+  "options": {
+    "name": "fixture-metal-finisher-fast",
+    "frames": 780,
+    "rom": "fast",
+    "state": "hard-metal-arrival-original.state",
+    "fixture_note": "Inherits checkpoint/Gomera/Kimkou synthetic-defeat route. Only actual MetalHP0906 reduced to0; ordinary projectile or bomb must deliver damaging hit; phases untouched.",
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "trace_window": null,
+    "snap_frames": "",
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_TEST_WRAM_PATCHES": "fixture-metal-finisher-fast-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "1"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "d06cacfef7a01d6cb825f25c1f661afd3ff60f9d8b3197b2d7144783b0c6e18d",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      94,
+      94
+    ],
+    [
+      0,
+      2310,
+      2,
+      192,
+      0
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      94,
+      94
+    ],
+    [
+      0,
+      2310,
+      2,
+      192,
+      0
+    ]
+  ],
+  "completed_video_frames": 780,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/12be272410f5a03cdaa891a9b9ba74244ca50dc2ef2392bbf1173df69b54995b.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

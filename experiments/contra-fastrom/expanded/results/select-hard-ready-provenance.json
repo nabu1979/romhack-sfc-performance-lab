@@ -1,0 +1,23 @@
+{
+  "name": "select-hard-ready",
+  "frames": 660,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "select-hard-ready.txt",
+  "input_sha256": "2e225361980701e68f561118205bea0a6e742d78051f00caafa0eb04f5049434",
+  "input_state": "select-hard-option-ready.state",
+  "input_state_sha256": "890e425a3c2930502a4e12d181ac1dc6cf28fa144377bb0bd0efdf948a2de8e4",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "9c97f9e4a05441912efe3ca8bed86eb40083a8ccb185b50fe755253083bf10c9",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 660,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

@@ -1,0 +1,23 @@
+{
+  "name": "hard-gomera-approach",
+  "frames": 420,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "hard-gomera-approach.txt",
+  "input_sha256": "d0ca27dce70d65b9b8d4b56295ba856cee6fc88195685096f9e210355d7455aa",
+  "input_state": "fixture-hard-checkpoint.state",
+  "input_state_sha256": "9b62d2c9f2ee6f065d7aa42689f5448ce682ebd68583786ebe00544b363683d3",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "99c5f5eeaa4ed21bcac73425ba87f9c2584e42bf8d5afe4775a4b0585bb942e2",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 420,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

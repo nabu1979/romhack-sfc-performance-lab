@@ -1,0 +1,23 @@
+{
+  "name": "entry-s3-1p-control",
+  "frames": 1200,
+  "rom_kind": "control",
+  "rom_sha256": "bf3e41e69434e0dfaf8df636da6aeb3289a7241d4ec75f5dd6060e2cd3261b35",
+  "input": "entry-s3-1p-control.txt",
+  "input_sha256": "13f72ba15409ea191f03b234d84900899439333873903a72fbac88ab61d1e62f",
+  "input_state": "stage-select-menu2.state",
+  "input_state_sha256": "abd6bbbbc23d10093b51f1cb7bc8d2d71e384b1ae7ea8a472946574f7a07d85b",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "e29c17af02c3c11f82439b250b1d37dc45e3bbfb742e9a08ec27f5ff7c4bf5c9",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 1200,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

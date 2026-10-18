@@ -1,0 +1,8 @@
+{
+  "source_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "candidate_sha256": "282c6496b75ff9502d3271a98211e3bfb2a60df3200997839b4f73af2b6cf4a0",
+  "control_sha256": "aaacdcd3ea82d2e449dcc67643ed1972156ee4a7da51ed888bd834aa90f687cf",
+  "changed_byte_count": 102,
+  "body_unchanged": true,
+  "body_sha256": "539244c67da53b665b071d1b4bb0bc4866141e4de0b7fdf9c50fdcef9c60e0e1"
+}

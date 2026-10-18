@@ -1,0 +1,43 @@
+{
+  "name": "kimkou-ground-fire-fast",
+  "frames": 600,
+  "rom_kind": "fast",
+  "rom_sha256": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0",
+  "input": "kimkou-ground-fire-fast.txt",
+  "input_sha256": "882d15905e6d0673d8f5543fba954a6aa42b40dcb163d2d01dffb3a6c4d972a6",
+  "input_state": "fixture-kimkou-finish-v2-original.state",
+  "input_state_sha256": "ad1dcca9fb30d46f98b77dce94f7b588e546f68e570a9f35647eb35bef7abe29",
+  "memsel_override": 1,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "82b76145893c2e2a401a5f759b5ae3b971f4e2541ae4d4dfff4be90449089d0d",
+  "options": {
+    "name": "kimkou-ground-fire-fast",
+    "frames": 600,
+    "rom": "fast",
+    "state": "fixture-kimkou-finish-v2-original.state",
+    "fixture_note": null,
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "1"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 600,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/64ae7804791cf100d593832883112ac4eeb02aea838ac9980dad990aacec04fc.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

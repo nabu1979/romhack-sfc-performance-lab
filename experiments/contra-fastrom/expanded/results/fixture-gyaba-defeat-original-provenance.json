@@ -1,0 +1,115 @@
+{
+  "name": "fixture-gyaba-defeat-original",
+  "frames": 900,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "fixture-gyaba-defeat-original.txt",
+  "input_sha256": "c50e8ea51b088a1ddb37c5666846cfb694581a970ba0a4c914705c001174b1cc",
+  "input_state": "fixture-gyaba-finisher-original.state",
+  "input_state_sha256": "99220df7cd6e839e49642534bd531b8a90946989cd67fb357d9008c71ecf2208",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "Synthetic defeat boundary after sampled Gyaba attacks: HP0906 0\u2192-1 invokes original defeat; replenishes remaining lives1\u21927 only for bounded final-route traversal. Inherits checkpoint/previous HP fixtures, not normal-clear proof.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        95,
+        95
+      ],
+      [
+        0,
+        2310,
+        2,
+        0,
+        65535
+      ],
+      [
+        0,
+        8074,
+        2,
+        1,
+        7
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "ecee2816eadd30c04ed0bce42709bc06eb8b35b20474e026ba7908801062383d",
+  "options": {
+    "name": "fixture-gyaba-defeat-original",
+    "frames": 900,
+    "rom": "original",
+    "state": "fixture-gyaba-finisher-original.state",
+    "fixture_note": "Synthetic defeat boundary after sampled Gyaba attacks: HP0906 0\u2192-1 invokes original defeat; replenishes remaining lives1\u21927 only for bounded final-route traversal. Inherits checkpoint/previous HP fixtures, not normal-clear proof.",
+    "snap": 100,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "trace_window": null,
+    "snap_frames": "",
+    "repeat": 16384,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "100",
+    "SFC_TEST_WRAM_PATCHES": "fixture-gyaba-defeat-original-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "9439bc4c18eeb561f9c5d9bff9478fa459f0131e1900a1f352e9643e3a54452c",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      95,
+      95
+    ],
+    [
+      0,
+      2310,
+      2,
+      0,
+      65535
+    ],
+    [
+      0,
+      8074,
+      2,
+      1,
+      7
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      95,
+      95
+    ],
+    [
+      0,
+      2310,
+      2,
+      0,
+      65535
+    ],
+    [
+      0,
+      8074,
+      2,
+      1,
+      7
+    ]
+  ],
+  "completed_video_frames": 900,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/12be272410f5a03cdaa891a9b9ba74244ca50dc2ef2392bbf1173df69b54995b.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

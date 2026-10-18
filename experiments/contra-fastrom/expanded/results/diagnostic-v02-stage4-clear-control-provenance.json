@@ -1,0 +1,101 @@
+{
+  "name": "diagnostic-v02-stage4-clear-control",
+  "frames": 1800,
+  "rom_kind": "control",
+  "rom_sha256": "68d93d157ad73846f67fb7a13f3b5c5aaacaa0b0d46a684c8fabda52d89a5f3a",
+  "input": "diagnostic-v02-stage4-clear-control.txt",
+  "input_sha256": "f3fd6cdb53e43e8752a2bb59703eeb8554c7a75f52d2ca06a0dc1e9140de9b5b",
+  "input_state": "final-air-target-original.state",
+  "input_state_sha256": "bf84d112ac692a189edacf7aced172ed2ac9ca57849592ecd68fcc5cb64ed5d6",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "Assisted Stage4 route; set the already spawned type69 final boss HP negative to invoke its original defeat/fade/stage-clear branch. This tests native exit-only MEMSEL restore and next-stage entry, not a full-health ordinary clear.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        105,
+        105
+      ],
+      [
+        0,
+        2310,
+        2,
+        384,
+        65535
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "dd5b6a34abb304823c6db183dac8aebd0d95a33838e215c8ad9b9bb49ec9f80d",
+  "options": {
+    "name": "diagnostic-v02-stage4-clear-control",
+    "frames": 1800,
+    "rom": "control",
+    "memsel": "0",
+    "state": "final-air-target-original.state",
+    "fixture_note": "Assisted Stage4 route; set the already spawned type69 final boss HP negative to invoke its original defeat/fade/stage-clear branch. This tests native exit-only MEMSEL restore and next-stage entry, not a full-health ordinary clear.",
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "raw_audio": true,
+    "trace_window": [
+      1585,
+      1622
+    ],
+    "snap_frames": "",
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_TEST_WRAM_PATCHES": "diagnostic-v02-stage4-clear-control-test-patches.txt",
+    "SFC_AUDIO_RAW": "diagnostic-v02-stage4-clear-control.audio.raw",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_TRACE_START": "1585",
+    "SFC_TRACE_END": "1622",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "bb720eafcdee6f0996a3cc421ddf727ee9befd49ea43d0b55315a72e05d71b21",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      105,
+      105
+    ],
+    [
+      0,
+      2310,
+      2,
+      384,
+      65535
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      105,
+      105
+    ],
+    [
+      0,
+      2310,
+      2,
+      384,
+      65535
+    ]
+  ],
+  "completed_video_frames": 1800,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/7d1f71854548aa36935e726aba145d6862a2548e000de4bb436ee616e4f85029.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

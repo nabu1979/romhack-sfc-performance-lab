@@ -1,0 +1,23 @@
+{
+  "name": "stage6-jaba-low",
+  "frames": 900,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "stage6-jaba-low.txt",
+  "input_sha256": "bffc3dd42a9bfcde4f6c1341ee4fc71a9b8ce06685f5555206a50f0d8411a93d",
+  "input_state": "stage6-jaba-fire.state",
+  "input_state_sha256": "53f5b27baaa594a4dfdf026dd38dc863f0ec875fb14c2c287b8b82202373600c",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "b24924fc908122d96b7b0b793b448e98558ddf7a320222e55160498cdec09c3a",
+  "metadata_kind": "legacy_capture_with_reconstructed_file_metadata",
+  "reconstruction_note": "P2/fixture file hashes and completed frame count reconstructed from retained artifacts; omitted launch environment/options were not captured and are not invented.",
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 900,
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

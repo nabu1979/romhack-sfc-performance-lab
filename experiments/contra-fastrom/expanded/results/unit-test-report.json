@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "...................\n----------------------------------------------------------------------\nRan 19 tests in 0.358s\n\nOK\n",
+  "owner_source_structural_test_enabled": true,
+  "pass": true
+}

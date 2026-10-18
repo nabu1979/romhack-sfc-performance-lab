@@ -1,0 +1,43 @@
+{
+  "name": "stage4-heli-grab-fast",
+  "frames": 600,
+  "rom_kind": "fast",
+  "rom_sha256": "d39cd7fa8a5f89f2f65a7b6adf7fcbede07549de2cf6399e0852cf80a1a531e0",
+  "input": "stage4-heli-grab-fast.txt",
+  "input_sha256": "dab5f031f37d6ee749ebcf06319936dac78bf602274a3fc1d53ce5ceb8bf72c1",
+  "input_state": "fixture-stage4-finisher-original.state",
+  "input_state_sha256": "b3de363501b83ce8a18e77e05c9d13842317d92c9aeaf11096fc56379286b178",
+  "memsel_override": 1,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "5e3d1257fbeb01a58466fdf597a561df912be571a69b97308390ff5e3f6cfa97",
+  "options": {
+    "name": "stage4-heli-grab-fast",
+    "frames": 600,
+    "rom": "fast",
+    "state": "fixture-stage4-finisher-original.state",
+    "fixture_note": null,
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "1"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 600,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/64ae7804791cf100d593832883112ac4eeb02aea838ac9980dad990aacec04fc.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

@@ -1,0 +1,43 @@
+{
+  "name": "hard-ceiling-route-original",
+  "frames": 360,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "hard-ceiling-route-original.txt",
+  "input_sha256": "7928914e7b7ee77f83bdc233d8888085e5de40b06d9b25fbae958a32bf589164",
+  "input_state": "hard-kimkou-exit-climb.state",
+  "input_state_sha256": "62d277782c3310e5cbfd6ee91b060ca599e080c4d79e6b2ddb2ce70e981aaf6f",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "d1caf4dc1dd9fa48013dcc49b355251a6c4f7c97d3b819ef041bf31ad2e1a090",
+  "options": {
+    "name": "hard-ceiling-route-original",
+    "frames": 360,
+    "rom": "original",
+    "state": "hard-kimkou-exit-climb.state",
+    "fixture_note": null,
+    "snap": 60,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "60",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 360,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/dca659045c98c412c1214c7ed876e3cd3555741f00bf0f3912aae30404040b51.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

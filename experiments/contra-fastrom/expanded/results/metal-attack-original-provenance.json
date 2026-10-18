@@ -1,0 +1,43 @@
+{
+  "name": "metal-attack-original",
+  "frames": 480,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "metal-attack-original.txt",
+  "input_sha256": "8db3613ae5be7562bfd53fb88ce4e0f9c274037fc5064be3d9c336e453c49d12",
+  "input_state": "hard-metal-arrival-original.state",
+  "input_state_sha256": "e7ba6787a9d96a746c403c51292682dee5ced9b62306b991273a506ed39bce3a",
+  "memsel_override": 0,
+  "state_injection": null,
+  "exit_code": 0,
+  "output_state_sha256": "f3d618017afea7bf0f647a97d77ea0e89767b61fca1008c796d3daede0f23284",
+  "options": {
+    "name": "metal-attack-original",
+    "frames": 480,
+    "rom": "original",
+    "state": "hard-metal-arrival-original.state",
+    "fixture_note": null,
+    "snap": 60,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "repeat": 17920,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "60",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": null,
+  "fixture_expected_records": [],
+  "fixture_applied_records": [],
+  "completed_video_frames": 480,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/dca659045c98c412c1214c7ed876e3cd3555741f00bf0f3912aae30404040b51.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}

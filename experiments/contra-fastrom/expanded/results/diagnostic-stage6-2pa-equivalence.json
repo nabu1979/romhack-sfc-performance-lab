@@ -1,0 +1,120 @@
+{
+  "case": "diagnostic-stage6-2pa",
+  "scope": "original vs same-patch MEMSEL0 control only",
+  "frames": [
+    1200,
+    1200
+  ],
+  "raw_frame_differences": {
+    "video": [],
+    "audio_samples": [],
+    "audio_hash": [],
+    "dma_events": [
+      398
+    ],
+    "dma_hash": [
+      398
+    ],
+    "frame_counter": [],
+    "mode": [],
+    "stage_index": [],
+    "lives_p1": [],
+    "lives_p2": []
+  },
+  "pcm_bytes": [
+    15337120,
+    15337120
+  ],
+  "pcm_sha256": [
+    "79f32409016c1b73e6b5f813a8da5f47c34f41cbf33c17637d8a32ffba3d9afb",
+    "79f32409016c1b73e6b5f813a8da5f47c34f41cbf33c17637d8a32ffba3d9afb"
+  ],
+  "pcm_byte_identical": true,
+  "dma_event_counts": [
+    8192,
+    8192
+  ],
+  "dma_ordered_address_value_direction_identical": true,
+  "dma_changed_frame_placement": [
+    {
+      "ordinal": 4483,
+      "original_frame": 399,
+      "control_frame": 398,
+      "master_clock_delta": -40
+    },
+    {
+      "ordinal": 4484,
+      "original_frame": 399,
+      "control_frame": 398,
+      "master_clock_delta": -40
+    },
+    {
+      "ordinal": 4485,
+      "original_frame": 399,
+      "control_frame": 398,
+      "master_clock_delta": -40
+    },
+    {
+      "ordinal": 4486,
+      "original_frame": 399,
+      "control_frame": 398,
+      "master_clock_delta": -40
+    },
+    {
+      "ordinal": 4487,
+      "original_frame": 399,
+      "control_frame": 398,
+      "master_clock_delta": -40
+    },
+    {
+      "ordinal": 4488,
+      "original_frame": 399,
+      "control_frame": 398,
+      "master_clock_delta": -40
+    },
+    {
+      "ordinal": 4489,
+      "original_frame": 399,
+      "control_frame": 398,
+      "master_clock_delta": -40
+    },
+    {
+      "ordinal": 4490,
+      "original_frame": 399,
+      "control_frame": 398,
+      "master_clock_delta": -40
+    },
+    {
+      "ordinal": 4491,
+      "original_frame": 399,
+      "control_frame": 398,
+      "master_clock_delta": -40
+    },
+    {
+      "ordinal": 4492,
+      "original_frame": 399,
+      "control_frame": 398,
+      "master_clock_delta": -40
+    }
+  ],
+  "prerequisite_gates": {
+    "complete_equal_frame_counts": true,
+    "equal_input_state_controller_and_fixture": true,
+    "complete_nonempty_pcm": true,
+    "matched_nonempty_recorded_dma_window": true,
+    "dma_window_event_count_matches_frame_counters": true,
+    "all_dma_cutpoints_and_following_frames_covered": true
+  },
+  "trace_windows": [
+    [
+      396,
+      401
+    ],
+    [
+      396,
+      401
+    ]
+  ],
+  "qualified_scope_pass": true,
+  "limitation": "DMA covers only the recorded diagnostic window; this does not waive other cases or timing differences against the accelerated ROM."
+}

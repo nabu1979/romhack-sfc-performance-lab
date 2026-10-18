@@ -1,0 +1,96 @@
+{
+  "name": "final-brain-finisher-original",
+  "frames": 1800,
+  "rom_kind": "original",
+  "rom_sha256": "61f42097ef04b8c0605fad8f994e8ed14a7a6408abf33a02b9a71b5049efca21",
+  "input": "final-brain-finisher-original.txt",
+  "input_sha256": "64f304bd0869114d5dcb482fb1bdc0ea79ce1d6b87e331c76387004949492e5a",
+  "input_state": "hard-final-heli-original.state",
+  "input_state_sha256": "1d3dea6a18bce46573b490d72ea220bdb91ab0ebe65860f895b19697aa886e65",
+  "memsel_override": 0,
+  "state_injection": {
+    "note": "Final HARD extra-boss spawned naturally from assisted Sarl defeat and native helicopter grab; only live type95 mainHP0906 reduced384\u21920; ordinary downward-shot hit required for defeat. Inherits all upstream checkpoint/HP/lives assistance.",
+    "patches": [
+      [
+        0,
+        2320,
+        2,
+        149,
+        149
+      ],
+      [
+        0,
+        2310,
+        2,
+        384,
+        0
+      ]
+    ]
+  },
+  "exit_code": 0,
+  "output_state_sha256": "d31ea1765a055fff599ed8913993ade6c678b17d16d6a1d5eff40aea929b9a45",
+  "options": {
+    "name": "final-brain-finisher-original",
+    "frames": 1800,
+    "rom": "original",
+    "memsel": "0",
+    "state": "hard-final-heli-original.state",
+    "fixture_note": "Final HARD extra-boss spawned naturally from assisted Sarl defeat and native helicopter grab; only live type95 mainHP0906 reduced384\u21920; ordinary downward-shot hit required for defeat. Inherits all upstream checkpoint/HP/lives assistance.",
+    "snap": 120,
+    "unique": true,
+    "apu": true,
+    "off": false,
+    "raw_audio": false,
+    "trace_window": null,
+    "snap_frames": "",
+    "repeat": 0,
+    "repeat2": 0
+  },
+  "sfc_environment": {
+    "SFC_SNAP_STEP": "120",
+    "SFC_TEST_WRAM_PATCHES": "final-brain-finisher-original-test-patches.txt",
+    "SFC_UNIQUE": "1",
+    "SFC_PPU_TRACE": "1",
+    "SFC_APU_ONLY": "1",
+    "SFC_TEST_MEMSEL": "0"
+  },
+  "p2_input": null,
+  "p2_input_sha256": null,
+  "fixture_file_sha256": "673211b51f55ae65401561537294a94b6ea3327e42a4624c3ce4b3810ecb72c9",
+  "fixture_expected_records": [
+    [
+      0,
+      2320,
+      2,
+      149,
+      149
+    ],
+    [
+      0,
+      2310,
+      2,
+      384,
+      0
+    ]
+  ],
+  "fixture_applied_records": [
+    [
+      0,
+      2320,
+      2,
+      149,
+      149
+    ],
+    [
+      0,
+      2310,
+      2,
+      384,
+      0
+    ]
+  ],
+  "completed_video_frames": 1800,
+  "metadata_kind": "captured_at_execution",
+  "build_metadata_file": "../builds/12be272410f5a03cdaa891a9b9ba74244ca50dc2ef2392bbf1173df69b54995b.json",
+  "publication_note": "Exact input text is encoded losslessly in inputs/index.json; redundant inline input options omitted; local paths reduced to filenames; build metadata deduplicated. Original execution and reconstruction labels preserved."
+}
