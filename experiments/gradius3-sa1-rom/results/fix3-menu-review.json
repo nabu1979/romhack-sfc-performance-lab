@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "candidate_sha256": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+  "targeted_tests": {
+    "run": 26,
+    "passed": 26,
+    "skipped": 0,
+    "files": [
+      "test_menu_navigation.py",
+      "test_menu_relocation.py",
+      "test_edited_weapon_relocation.py",
+      "test_post_boss_relocation.py"
+    ]
+  },
+  "binary_review": {
+    "baseline": "rebuilt-fix2.sfc",
+    "changed_bytes": 248,
+    "unexplained_bytes": 0,
+    "allowed_categories": [
+      "Reviewed menu/transition/edited-weapon/post-boss operand changes",
+      "SA1 graphics-bank read adapters at98C4 and98EE",
+      "Primary and copied header checksum bytes"
+    ]
+  },
+  "final_menu_status": "Passed final candidate4 1200-frame navigation, full effective-address audit, exact logical sequence and final equipment comparison",
+  "original_menu": {
+    "frames": 1200,
+    "observable_checks": 38,
+    "deviations": 0,
+    "equipment": [
+      17,
+      2,
+      6,
+      2,
+      2,
+      2
+    ]
+  },
+  "candidate_boot": {
+    "frames": 960,
+    "final_menu_state": 0,
+    "preset": 0,
+    "six_choices": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "limits": [
+    "1502 not logged",
+    "No full-framebuffer equality claim",
+    "No all-equipment/all-stage coverage claim",
+    "Fast guarded observation omits effective-address audit"
+  ],
+  "final_menu_comparison": {
+    "schema_version": 1,
+    "logical_navigation_passed": true,
+    "original": {
+      "passed": true,
+      "frames": 1200,
+      "observable_checks": 38,
+      "deviation_count": 0,
+      "deviations": [],
+      "unverified_fields": [
+        "1502"
+      ],
+      "equipment_checked_separately": true
+    },
+    "candidate": {
+      "passed": true,
+      "frames": 1200,
+      "observable_checks": 38,
+      "deviation_count": 0,
+      "deviations": [],
+      "unverified_fields": [
+        "1502"
+      ],
+      "equipment_checked_separately": true
+    },
+    "logical_sequence": {
+      "passed": true,
+      "end_frame_exclusive": 930,
+      "method": "Run-length-compressed observed logical states; repeated-frame duration may differ. Compare only before final confirmation; gameplay reuse of menu RAM excluded.",
+      "fields": [
+        "main",
+        "phase",
+        "menu_state",
+        "preset",
+        "shield",
+        "edit_column",
+        "edit_phase",
+        "loadout_words"
+      ],
+      "original_states": 38,
+      "candidate_states": 38
+    },
+    "final_equipment": {
+      "passed": true,
+      "offsets_hex": [
+        "00BA",
+        "00BC",
+        "00BE",
+        "00C0",
+        "00C2",
+        "00C4"
+      ],
+      "expected": [
+        17,
+        2,
+        6,
+        2,
+        2,
+        2
+      ],
+      "original": [
+        17,
+        2,
+        6,
+        2,
+        2,
+        2
+      ],
+      "candidate": [
+        17,
+        2,
+        6,
+        2,
+        2,
+        2
+      ],
+      "original_candidate_equal": true
+    },
+    "limitations": [
+      "1502 is not recorded and is not proven by this checker.",
+      "No screenshot/pixel equality or complete gameplay-transition claim.",
+      "Settling checks use three frames immediately before the next planned input; sequence comparison ignores repeated-frame duration."
+    ],
+    "sha256": {
+      "original_csv": "d0010c7ec3bf1436f1db2ab9c17d797a8f0aa71766b2c422be47a03302e8e249",
+      "candidate_csv": "33fbe2c509fdf0fd42c88f309f3609ebdcf8c1448fa9b87ab981eb15814553e2",
+      "original_memory": "09fa3c087e3c83f2de46ba00709feb7af18de12c20caf61c6e5fee6885037752",
+      "candidate_memory": "b2ad1d237d7d39cdf551233b04a2342b62eccee26093195d3175b4fb608ad5b3",
+      "intent": "79165790d1f926276a99c62eff691eabe5a03e9d4441ab6ac3fa8a09e3a5875c"
+    }
+  },
+  "final_menu_inputs": {
+    "files": {
+      "coldboot-resident-optimized-probe": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+      "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+      "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+      "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+      "menu-full-navigation.txt": "3226fb1932774dd2218bd5a68e4a5b20c37e891fcaff5a84e9ea5ece7344f9b6",
+      "candidate4-boot.state": "bd650a97093fcffbbdcb9fe9d48ae551671dcbd2e5adb71919a5de0581ef381d"
+    },
+    "frames": 1200,
+    "observer_off": false,
+    "fast_guarded": false,
+    "diagnostic_transition": false,
+    "assisted_player_death_inhibition": false
+  },
+  "final_menu_access_review": {
+    "audit": "candidate4-full-menu.audit.tsv",
+    "contexts": 5149,
+    "original_startup_contexts_exempted": 0,
+    "unexpected_wram_accesses": [],
+    "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+  },
+  "custom_gameplay_continuation": {
+    "ready_frames": 120,
+    "fire_frames": 600,
+    "ready_final_state": {
+      "main": 4,
+      "substate": 6,
+      "stage": 0
+    },
+    "fire_final_state": {
+      "main": 4,
+      "substate": 7,
+      "stage": 0
+    },
+    "scope": "Naturally reached gameplay then death lifecycle; no survival guarantee and no all-equipped-weapons firing claim.",
+    "ready_input_provenance": {
+      "files": {
+        "coldboot-resident-optimized-probe": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "idle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidate4-full-menu.state": "61ac889ad4b8ec788249e9dc9d8a2c7b2c8e5feda7d0a0d89a3ed17cc4cc3b78"
+      },
+      "frames": 120,
+      "observer_off": false,
+      "fast_guarded": false,
+      "diagnostic_transition": false,
+      "assisted_player_death_inhibition": false
+    },
+    "fire_input_provenance": {
+      "files": {
+        "coldboot-resident-optimized-probe": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "coldboot-inputs-fire600.txt": "125f18657a4e4d64a0e7c2cd7d0832b9d60de79fae77951e3e1c61aa2854b07b",
+        "candidate4-custom-ready.state": "b85e4e24db6bdfed2809f4bf87a953234c25844ea7cecea8f4a986bedd504b5a"
+      },
+      "frames": 600,
+      "observer_off": false,
+      "fast_guarded": false,
+      "diagnostic_transition": false,
+      "assisted_player_death_inhibition": false
+    },
+    "fire_access_review": {
+      "audit": "candidate4-custom-fire.audit.tsv",
+      "contexts": 4129,
+      "original_startup_contexts_exempted": 0,
+      "unexpected_wram_accesses": [],
+      "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+    }
+  },
+  "observer_equivalence": {
+    "scope": "One bounded paired run; does not prove all observer modes noninterfering universally.",
+    "full_provenance": {
+      "files": {
+        "coldboot-resident-optimized-probe": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "coldboot-inputs-fire600.txt": "125f18657a4e4d64a0e7c2cd7d0832b9d60de79fae77951e3e1c61aa2854b07b",
+        "candidate4-ready.state": "a692e9febf7d9f07d3c157ce6b46582b4efa8acd7ce3c480ac40ef1a4f235cac"
+      },
+      "frames": 600,
+      "observer_off": false,
+      "fast_guarded": false,
+      "diagnostic_transition": false,
+      "assisted_player_death_inhibition": false
+    },
+    "fast_provenance": {
+      "files": {
+        "coldboot-resident-optimized-probe": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "coldboot-inputs-fire600.txt": "125f18657a4e4d64a0e7c2cd7d0832b9d60de79fae77951e3e1c61aa2854b07b",
+        "candidate4-ready.state": "a692e9febf7d9f07d3c157ce6b46582b4efa8acd7ce3c480ac40ef1a4f235cac"
+      },
+      "frames": 600,
+      "observer_off": false,
+      "fast_guarded": true,
+      "diagnostic_transition": false,
+      "assisted_player_death_inhibition": false
+    },
+    "comparisons": {
+      ".state": {
+        "equal": true,
+        "full_sha256": "a532f8e0f110a85ca3b6eb026565933544642ef960fb7526507b8fbe0213b16d",
+        "fast_sha256": "a532f8e0f110a85ca3b6eb026565933544642ef960fb7526507b8fbe0213b16d"
+      },
+      ".bwram": {
+        "equal": true,
+        "full_sha256": "3909d5376946974d5ef397a02090f6e9695fc347abc63f6415992048abeebff5",
+        "fast_sha256": "3909d5376946974d5ef397a02090f6e9695fc347abc63f6415992048abeebff5"
+      },
+      ".iram": {
+        "equal": true,
+        "full_sha256": "31f05dca65dcdd68aec40be2413463b01a1c7baf9728d3bc5e6bac3ed4d66c06",
+        "fast_sha256": "31f05dca65dcdd68aec40be2413463b01a1c7baf9728d3bc5e6bac3ed4d66c06"
+      },
+      ".wram": {
+        "equal": true,
+        "full_sha256": "b693fe0692810daa652416016651d0076f2526ec747c299c3f1447af2b35c0f8",
+        "fast_sha256": "b693fe0692810daa652416016651d0076f2526ec747c299c3f1447af2b35c0f8"
+      },
+      ".ppm": {
+        "equal": true,
+        "full_sha256": "d651ba4789386e68ece77a0c669d590bc45826d2c4defa947a9d57bcfca12d2f",
+        "fast_sha256": "d651ba4789386e68ece77a0c669d590bc45826d2c4defa947a9d57bcfca12d2f"
+      },
+      ".scenes.csv": {
+        "equal": true,
+        "full_sha256": "c6e656cf071fb4744b0d7c284f38da215abb63309860ed5835d2836ab44e53a3",
+        "fast_sha256": "c6e656cf071fb4744b0d7c284f38da215abb63309860ed5835d2836ab44e53a3"
+      },
+      ".updates.csv": {
+        "equal": true,
+        "full_sha256": "b92b8ddf3c944ac42eb23970752cee95350afc29892b553cc76561cdf18c039e",
+        "fast_sha256": "b92b8ddf3c944ac42eb23970752cee95350afc29892b553cc76561cdf18c039e"
+      },
+      ".menu.csv": {
+        "equal": true,
+        "full_sha256": "43722d9e929c0983f228d09450ffffebb9805ca2b2d468c77276c24c30e14104",
+        "fast_sha256": "43722d9e929c0983f228d09450ffffebb9805ca2b2d468c77276c24c30e14104"
+      },
+      ".gameplay.csv": {
+        "equal": true,
+        "full_sha256": "c2a607a0db2c2307352aaea9da100841766c7c105c90cd8e3d23a94c936810de",
+        "fast_sha256": "c2a607a0db2c2307352aaea9da100841766c7c105c90cd8e3d23a94c936810de"
+      },
+      ".demo-starts.csv": {
+        "equal": true,
+        "full_sha256": "f5ed5cf3e6b025cd09108c9b09ed08dbcb65336319faf477fdf52e2fee512bb4",
+        "fast_sha256": "f5ed5cf3e6b025cd09108c9b09ed08dbcb65336319faf477fdf52e2fee512bb4"
+      },
+      ".demo-exits.csv": {
+        "equal": true,
+        "full_sha256": "b940a3b38accd85000cafce8dc1e1fea58407508857503f6c33a2026a6b2bbb0",
+        "fast_sha256": "b940a3b38accd85000cafce8dc1e1fea58407508857503f6c33a2026a6b2bbb0"
+      },
+      ".demo-consumes.csv": {
+        "equal": true,
+        "full_sha256": "ef4c4684142acb7bdc9af3abc1c0a9ca45b3af171c63d27dd840b45eee803341",
+        "fast_sha256": "ef4c4684142acb7bdc9af3abc1c0a9ca45b3af171c63d27dd840b45eee803341"
+      }
+    }
+  }
+}

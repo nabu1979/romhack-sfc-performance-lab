@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "frames": 1200,
+  "source_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "start_contract": {
+    "description": "Continue the same ROM own naturally reached ready preset state after fresh 960-frame boot/start sequence. Do not use original-ROM save on candidate.",
+    "logical_words": {
+      "0032": 4,
+      "0034": 0,
+      "1500": 0,
+      "1502": 1,
+      "1504": 0,
+      "1506": 0,
+      "1508": 0,
+      "150A_150C_150E_1510_1512_1514": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "candidate_state": "menu1-coldboot.state",
+    "frame_origin": "All event frames are relative to this continuation; initial full-run last frame was 959."
+  },
+  "button_masks": {
+    "up": 2048,
+    "down": 1024,
+    "left": 512,
+    "right": 256,
+    "A": 128,
+    "B": 32768
+  },
+  "control_evidence": {
+    "inputPoll": "source/coldboot-resident-harness.cpp: bits[]={0800,0400,0200,0100,8000,0080,4000,0040,0020,0010,2000,1000}; bsnes Gamepad enum determines up/down/left/right/B/A.",
+    "preset": "C468 BIT0100 enters edit; C481 BIT0800 decrements preset; C4AD BIT0400 increments; C4D9 BIT0080 confirms.",
+    "shield": "C53D BIT0300 toggles either horizontal direction; C56A BIT0080 confirms; C582 BIT8000 cancels.",
+    "edit": "C625 BIT0800 decrements option modulo4; C68E BIT0400 increments modulo4; C6DE BIT0200 returns to preset; C6FA BIT0080 confirms; C717 BIT8000 moves back one category.",
+    "timing": "A confirm sets1518=0028 (40); next-state blink decrements per menu update. 60 frames between category confirm and next row action allow transition. Horizontal screen transition moves scroll by8 until low byte reaches0 (up to32 updates), with60-frame separation.",
+    "final_equipment": "C842..C862 loops six categories; ROM01:A38D + category*8 + choice*2 gives words at BA..C4. Final choices [1,1,1,1,1,2] imply [17,2,6,2,2,2]."
+  },
+  "scope": "Finite 1200-frame interaction (~20 seconds); final confirm at930. Avoid holding buttons across transitions; 3-frame presses and explicit releases. This is an intended schedule, not observed success. If actual logical states diverge, stop and inspect rather than calling sequence passed.",
+  "events": [
+    {
+      "start_frame": 0,
+      "end_frame_exclusive": 3,
+      "button": "up",
+      "mask": 2048,
+      "intent": "Preset wrap 0 -> 3",
+      "expected_after_settling": {
+        "1504": 3
+      }
+    },
+    {
+      "start_frame": 12,
+      "end_frame_exclusive": 15,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Preset wrap 3 -> 0",
+      "expected_after_settling": {
+        "1504": 0
+      }
+    },
+    {
+      "start_frame": 24,
+      "end_frame_exclusive": 27,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Preset 0 -> 1",
+      "expected_after_settling": {
+        "1504": 1
+      }
+    },
+    {
+      "start_frame": 36,
+      "end_frame_exclusive": 39,
+      "button": "up",
+      "mask": 2048,
+      "intent": "Preset 1 -> 0",
+      "expected_after_settling": {
+        "1504": 0
+      }
+    },
+    {
+      "start_frame": 48,
+      "end_frame_exclusive": 51,
+      "button": "A",
+      "mask": 128,
+      "intent": "Confirm preset, wait through 40-update blink to shield selection",
+      "expected_after_settling": {
+        "1500": 0,
+        "1502": 3
+      }
+    },
+    {
+      "start_frame": 108,
+      "end_frame_exclusive": 111,
+      "button": "right",
+      "mask": 256,
+      "intent": "Shield 0 -> 1",
+      "expected_after_settling": {
+        "1506": 1
+      }
+    },
+    {
+      "start_frame": 120,
+      "end_frame_exclusive": 123,
+      "button": "left",
+      "mask": 512,
+      "intent": "Shield 1 -> 0",
+      "expected_after_settling": {
+        "1506": 0
+      }
+    },
+    {
+      "start_frame": 132,
+      "end_frame_exclusive": 135,
+      "button": "B",
+      "mask": 32768,
+      "intent": "Cancel shield selection back to preset",
+      "expected_after_settling": {
+        "1502": 1
+      }
+    },
+    {
+      "start_frame": 150,
+      "end_frame_exclusive": 153,
+      "button": "right",
+      "mask": 256,
+      "intent": "Enter edit screen; allow scroll transition",
+      "expected_after_settling": {
+        "1500": 1,
+        "1502": 1,
+        "1508": 0
+      }
+    },
+    {
+      "start_frame": 210,
+      "end_frame_exclusive": 213,
+      "button": "left",
+      "mask": 512,
+      "intent": "Return from edit screen to preset; allow scroll transition",
+      "expected_after_settling": {
+        "1500": 0,
+        "1502": 1
+      }
+    },
+    {
+      "start_frame": 270,
+      "end_frame_exclusive": 273,
+      "button": "right",
+      "mask": 256,
+      "intent": "Reenter edit screen; allow scroll transition",
+      "expected_after_settling": {
+        "1500": 1,
+        "1502": 1,
+        "1508": 0
+      }
+    },
+    {
+      "start_frame": 330,
+      "end_frame_exclusive": 333,
+      "button": "up",
+      "mask": 2048,
+      "intent": "Category0 choice wrap 0 -> 3",
+      "expected_after_settling": {
+        "150A": 3
+      }
+    },
+    {
+      "start_frame": 342,
+      "end_frame_exclusive": 345,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category0 choice wrap 3 -> 0",
+      "expected_after_settling": {
+        "150A": 0
+      }
+    },
+    {
+      "start_frame": 354,
+      "end_frame_exclusive": 357,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category0 choice 0 -> 1",
+      "expected_after_settling": {
+        "150A": 1
+      }
+    },
+    {
+      "start_frame": 366,
+      "end_frame_exclusive": 369,
+      "button": "A",
+      "mask": 128,
+      "intent": "Confirm category0; wait through blink to category1",
+      "expected_after_settling": {
+        "1508": 1
+      }
+    },
+    {
+      "start_frame": 426,
+      "end_frame_exclusive": 429,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category1 choice 0 -> 1",
+      "expected_after_settling": {
+        "150C": 1
+      }
+    },
+    {
+      "start_frame": 438,
+      "end_frame_exclusive": 441,
+      "button": "up",
+      "mask": 2048,
+      "intent": "Category1 choice 1 -> 0",
+      "expected_after_settling": {
+        "150C": 0
+      }
+    },
+    {
+      "start_frame": 450,
+      "end_frame_exclusive": 453,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category1 choice 0 -> 1",
+      "expected_after_settling": {
+        "150C": 1
+      }
+    },
+    {
+      "start_frame": 462,
+      "end_frame_exclusive": 465,
+      "button": "A",
+      "mask": 128,
+      "intent": "Confirm category1; wait through blink to category2",
+      "expected_after_settling": {
+        "1508": 2
+      }
+    },
+    {
+      "start_frame": 522,
+      "end_frame_exclusive": 525,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category2 choice 0 -> 1",
+      "expected_after_settling": {
+        "150E": 1
+      }
+    },
+    {
+      "start_frame": 534,
+      "end_frame_exclusive": 537,
+      "button": "up",
+      "mask": 2048,
+      "intent": "Category2 choice 1 -> 0",
+      "expected_after_settling": {
+        "150E": 0
+      }
+    },
+    {
+      "start_frame": 546,
+      "end_frame_exclusive": 549,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category2 choice 0 -> 1",
+      "expected_after_settling": {
+        "150E": 1
+      }
+    },
+    {
+      "start_frame": 558,
+      "end_frame_exclusive": 561,
+      "button": "A",
+      "mask": 128,
+      "intent": "Confirm category2; wait through blink to category3",
+      "expected_after_settling": {
+        "1508": 3
+      }
+    },
+    {
+      "start_frame": 618,
+      "end_frame_exclusive": 621,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category3 choice 0 -> 1",
+      "expected_after_settling": {
+        "1510": 1
+      }
+    },
+    {
+      "start_frame": 630,
+      "end_frame_exclusive": 633,
+      "button": "up",
+      "mask": 2048,
+      "intent": "Category3 choice 1 -> 0",
+      "expected_after_settling": {
+        "1510": 0
+      }
+    },
+    {
+      "start_frame": 642,
+      "end_frame_exclusive": 645,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category3 choice 0 -> 1",
+      "expected_after_settling": {
+        "1510": 1
+      }
+    },
+    {
+      "start_frame": 654,
+      "end_frame_exclusive": 657,
+      "button": "A",
+      "mask": 128,
+      "intent": "Confirm category3; wait through blink to category4",
+      "expected_after_settling": {
+        "1508": 4
+      }
+    },
+    {
+      "start_frame": 714,
+      "end_frame_exclusive": 717,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category4 choice 0 -> 1",
+      "expected_after_settling": {
+        "1512": 1
+      }
+    },
+    {
+      "start_frame": 726,
+      "end_frame_exclusive": 729,
+      "button": "up",
+      "mask": 2048,
+      "intent": "Category4 choice 1 -> 0",
+      "expected_after_settling": {
+        "1512": 0
+      }
+    },
+    {
+      "start_frame": 738,
+      "end_frame_exclusive": 741,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category4 choice 0 -> 1",
+      "expected_after_settling": {
+        "1512": 1
+      }
+    },
+    {
+      "start_frame": 750,
+      "end_frame_exclusive": 753,
+      "button": "A",
+      "mask": 128,
+      "intent": "Confirm category4; wait through blink to category5",
+      "expected_after_settling": {
+        "1508": 5
+      }
+    },
+    {
+      "start_frame": 810,
+      "end_frame_exclusive": 813,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category5 choice 0 -> 1",
+      "expected_after_settling": {
+        "1514": 1
+      }
+    },
+    {
+      "start_frame": 822,
+      "end_frame_exclusive": 825,
+      "button": "up",
+      "mask": 2048,
+      "intent": "Category5 choice 1 -> 0",
+      "expected_after_settling": {
+        "1514": 0
+      }
+    },
+    {
+      "start_frame": 834,
+      "end_frame_exclusive": 837,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category5 choice 0 -> 1",
+      "expected_after_settling": {
+        "1514": 1
+      }
+    },
+    {
+      "start_frame": 846,
+      "end_frame_exclusive": 849,
+      "button": "B",
+      "mask": 32768,
+      "intent": "Back from category5 to category4 without leaving edit mode",
+      "expected_after_settling": {
+        "1500": 1,
+        "1502": 1,
+        "1508": 4
+      }
+    },
+    {
+      "start_frame": 858,
+      "end_frame_exclusive": 861,
+      "button": "A",
+      "mask": 128,
+      "intent": "Reconfirm unchanged category4; wait through blink to category5",
+      "expected_after_settling": {
+        "1508": 5
+      }
+    },
+    {
+      "start_frame": 918,
+      "end_frame_exclusive": 921,
+      "button": "down",
+      "mask": 1024,
+      "intent": "Category5 choice 1 -> 2",
+      "expected_after_settling": {
+        "1514": 2
+      }
+    },
+    {
+      "start_frame": 930,
+      "end_frame_exclusive": 933,
+      "button": "A",
+      "mask": 128,
+      "intent": "Confirm final category, then allow natural menu exit and gameplay loading",
+      "expected_after_settling": {
+        "equipment_words_BA_BC_BE_C0_C2_C4": [
+          17,
+          2,
+          6,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "frame": 329,
+      "logical_words": {
+        "1500": 1,
+        "1502": 1,
+        "1508": 0
+      }
+    },
+    {
+      "frame": 929,
+      "logical_words": {
+        "1500": 1,
+        "1502": 1,
+        "1508": 5,
+        "150A_150C_150E_1510_1512_1514": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "frame": 1199,
+      "expected": "Normal menu exit/loading progression; equipment BA..C4 matches [17,2,6,2,2,2]. Exact gameplay entry timing must be observed."
+    }
+  ]
+}

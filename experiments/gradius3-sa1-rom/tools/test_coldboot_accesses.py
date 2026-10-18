@@ -22,5 +22,13 @@ class AccessTests(unittest.TestCase):
  def test_wrong_contexts_fail_closed(self):
   for args in [('0','0','10',False),('2','0','10',True),('4','0','10',True),('4','6000','2100',False),('2','6000','7e1234',False)]:
    with self.subTest(args=args):self.assertEqual(self.run_case(*args)[0],1)
+ def test_disabled_audit_is_not_a_pass(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   p=Path(tmp)/'case.audit.tsv';p.write_text('region\tpc\td\tdbr\tmode\targ\teffective\n')
+   for mode in ['fast_guarded','observer_off']:
+    p.with_name('case.inputs.json').write_text(json.dumps({mode:True}))
+    r=subprocess.run([sys.executable,str(Path(__file__).with_name('check_coldboot_accesses.py')),str(p)],capture_output=True,text=True)
+    self.assertEqual(r.returncode,1);self.assertFalse(json.loads(r.stdout)['passed'])
 if __name__=='__main__':unittest.main()
+
 

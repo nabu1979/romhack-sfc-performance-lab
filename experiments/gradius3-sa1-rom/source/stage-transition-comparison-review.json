@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "candidate": {
+    "status": "passed",
+    "rom_sha256": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+    "boss_initialized": {
+      "prefix": "candidate4-assisted2",
+      "frame": 2167,
+      "global_frame": 8366
+    },
+    "boss_hp_steps": [
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "boss_defeated": {
+      "prefix": "candidate4-boss",
+      "frame": 680,
+      "global_frame": 9279
+    },
+    "stage0_to1": {
+      "prefix": "candidate4-boss",
+      "frame": 934,
+      "global_frame": 9532
+    },
+    "stage1_advancing_updates": 863,
+    "required_stage1_advancing_updates": 600,
+    "max_stage1_stall_frames": 2,
+    "first_freeze": null,
+    "guard_failures": [],
+    "violations": []
+  },
+  "baseline": {
+    "status": "failed",
+    "rom_sha256": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+    "boss_initialized": {
+      "prefix": "fix2-assisted-fire6",
+      "frame": 2167,
+      "global_frame": 8366
+    },
+    "boss_hp_steps": [
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "boss_defeated": {
+      "prefix": "fix2-boss-transition",
+      "frame": 680,
+      "global_frame": 9279
+    },
+    "stage0_to1": {
+      "prefix": "fix2-boss-transition",
+      "frame": 934,
+      "global_frame": 9532
+    },
+    "stage1_advancing_updates": 2,
+    "required_stage1_advancing_updates": 600,
+    "max_stage1_stall_frames": 258,
+    "first_freeze": {
+      "prefix": "fix2-boss-transition",
+      "frame": 1061,
+      "global_frame": 9536
+    },
+    "guard_failures": [
+      {
+        "prefix": "fix2-boss-transition",
+        "returncode": 10,
+        "timed_out": false
+      }
+    ],
+    "violations": []
+  },
+  "coverage": [
+    {
+      "segment": "candidate4-boot",
+      "frames": 960,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "player_death_inhibition": false
+    },
+    {
+      "segment": "candidate4-ready",
+      "frames": 420,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "player_death_inhibition": false
+    },
+    {
+      "segment": "candidate4-power",
+      "frames": 600,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "player_death_inhibition": false
+    },
+    {
+      "segment": "candidate4-fire",
+      "frames": 1200,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "player_death_inhibition": false
+    },
+    {
+      "segment": "candidate4-before-hit",
+      "frames": 1080,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "player_death_inhibition": false
+    },
+    {
+      "segment": "candidate4-assisted1",
+      "frames": 2400,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "player_death_inhibition": true
+    },
+    {
+      "segment": "candidate4-assisted2",
+      "frames": 2400,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "player_death_inhibition": true
+    },
+    {
+      "segment": "candidate4-boss",
+      "frames": 1200,
+      "observer": "full",
+      "effective_address_coverage": true,
+      "player_death_inhibition": true
+    },
+    {
+      "segment": "candidate4-stage2",
+      "frames": 600,
+      "observer": "full",
+      "effective_address_coverage": true,
+      "player_death_inhibition": true
+    }
+  ],
+  "scope": "Finite stage1 boss defeat, transition, and at least600 advancing stage2 updates; not whole-game or real-hardware certification.",
+  "assistance": "During designated traversal segments the frontend sets only player death-inhibition wordD4/D5 to0001 while main4/substate6 is active. Original routine00:D808 reads D4 and returns without setting death state when nonzero. No boss HP, stage, or CE-clear fields are modified. The ROM itself is not altered by assistance.",
+  "control": "The old build completes the same observed16-to0 boss-hit sequence and then freezes under the same D4 assistance. Thus the assistance does not hide the reported transition defect in the control run.",
+  "provenance": "Input, executable and ROM hashes plus saved-state ancestry are checked. Fast-guarded segments retain lifecycle/publication/migration/mixed/escape checks but do not claim effective-address audit coverage. Full-audit segments are labeled separately.",
+  "ready_for_review": true,
+  "pre_defeat_boundary": {
+    "state": {
+      "candidate_file": "candidate4-assisted2.state",
+      "baseline_file": "fix2-assisted-fire6.state",
+      "candidate_sha256": "b085742ffadea27c25077386a4f031a6e4fddbe5a9a63e80c20d0880b442a8c4",
+      "baseline_sha256": "b085742ffadea27c25077386a4f031a6e4fddbe5a9a63e80c20d0880b442a8c4",
+      "bytes": 420939,
+      "exact_equal": true
+    },
+    "bwram": {
+      "candidate_file": "candidate4-assisted2.bwram",
+      "baseline_file": "fix2-assisted-fire6.bwram",
+      "candidate_sha256": "0b2cefedb2a21a34afa9cf89f9e9077fb58393b5e3d5b4d1f13485b108c6947a",
+      "baseline_sha256": "0b2cefedb2a21a34afa9cf89f9e9077fb58393b5e3d5b4d1f13485b108c6947a",
+      "bytes": 131072,
+      "exact_equal": true
+    }
+  },
+  "full_transition_access_checks": [
+    {
+      "audit": "candidate4-boss.audit.tsv",
+      "contexts": 6737,
+      "original_startup_contexts_exempted": 0,
+      "unexpected_wram_accesses": [],
+      "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff",
+      "passed": true,
+      "audit_sha256": "5b60128f7b203fe5c772ba65d0a7bd81f844d335fdc4f1393893e26dda31fa72"
+    },
+    {
+      "audit": "candidate4-stage2.audit.tsv",
+      "contexts": 4186,
+      "original_startup_contexts_exempted": 0,
+      "unexpected_wram_accesses": [],
+      "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff",
+      "passed": true,
+      "audit_sha256": "12f3cf9b121d5b6e8d587de9ff5e97e1a460db0b4cece0f23e7de14579d41ade"
+    }
+  ],
+  "baseline_full_ancestry": {
+    "status": "state_ancestry_verified_with_historical_telemetry_limits",
+    "segment_count": 11,
+    "starts_at_cold_boot": true,
+    "segment_prefixes": [
+      "fix2-boot",
+      "fix2-menu",
+      "fix2-gameplay",
+      "fix2-default-power",
+      "fix2-default-fire1",
+      "fix2-default-fire2",
+      "fix2-before-hit",
+      "fix2-assisted-fire4",
+      "fix2-assisted-fire5",
+      "fix2-assisted-fire6",
+      "fix2-boss-transition"
+    ],
+    "limitations": [
+      "fix2-boot: historical harness did not emit gameplay/boss telemetry; not accepted as a behavioral boss-verification segment.",
+      "fix2-menu: historical harness did not emit gameplay/boss telemetry; not accepted as a behavioral boss-verification segment.",
+      "fix2-gameplay: historical executable hash recorded but matching binary no longer available at its recorded path.",
+      "fix2-gameplay: historical harness did not emit gameplay/boss telemetry; not accepted as a behavioral boss-verification segment.",
+      "fix2-default-power: historical executable hash recorded but matching binary no longer available at its recorded path.",
+      "fix2-default-power: historical harness did not emit gameplay/boss telemetry; not accepted as a behavioral boss-verification segment.",
+      "fix2-default-fire1: historical executable hash recorded but matching binary no longer available at its recorded path.",
+      "fix2-default-fire1: historical harness did not emit gameplay/boss telemetry; not accepted as a behavioral boss-verification segment."
+    ],
+    "interpretation": "All 11 saved-state links and non-executable input hashes are verified back to cold boot on the fix2 ROM. Missing early telemetry and unavailable intermediate historical binaries are explicitly retained as limits. The final two segments independently pass strict provenance checks and demonstrate the boss-hit sequence followed by freeze; the identical pre-boss state/BW-RAM comparison with candidate4 remains the controlled behavioral evidence."
+  }
+}

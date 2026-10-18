@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "release": "Gradius III JP SA-1 Normal Fix3",
+  "date": "2026-10-18",
+  "source_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "rom_sha256": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+  "baseline_fix2_sha256": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+  "changed_rom_bytes_including_checksums": 248,
+  "sa1_acceleration_retained": true,
+  "rom_contains_test_assistance": false,
+  "menu": {
+    "checks": 38,
+    "logical_states_equal_to_original": 38,
+    "final_equipment_equal": true,
+    "full_audit_contexts": 5149,
+    "unexpected_accesses": 0
+  },
+  "boss_transition": {
+    "new_boot": true,
+    "test_assistance": "Separate validation frontend writes D4/D5=0001 only during active gameplay; no boss HP, CE-clear or stage writes; absent from distributed ROM. Not an unassisted full playthrough.",
+    "boss_hp_steps": [
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "boss_defeat_window_frame": 680,
+    "stage2_boundary_window_frame": 934,
+    "baseline_and_candidate_preboss_state_and_bwram_equal": true,
+    "fix2_stage2_advances": 4,
+    "fix2_longest_stall_frames": 258,
+    "fix3_stage2_advances": 863,
+    "fix3_longest_stall_frames": 2,
+    "full_audit_contexts": [
+      6737,
+      4186
+    ],
+    "unexpected_accesses": 0,
+    "original_source_comparison": "Own fresh boot, natural shot defeat16-to0 and912 completed stage2 updates; slower SCPU timing and earlier death inhibition, qualitative not whole-machine alignment.",
+    "old_early_provenance_limit": "All11 state/input ancestry links verified;3 intermediate historical binaries unavailable and5 initial segments lack boss telemetry; strict final boss evidence and exact preboss state equality retained."
+  },
+  "demo_regression": {
+    "frames": 45600,
+    "selectors": [
+      1,
+      2,
+      3,
+      0,
+      1
+    ],
+    "required_wrapped_updates": 600,
+    "complete": true,
+    "full_effective_address_audit": true,
+    "historical_fix2_lifecycle_outcomes_match": true,
+    "new_equal_update_scpu_lifecycle_controls": false
+  },
+  "tests": {
+    "passed": 191,
+    "skipped": 0,
+    "log_sha256": "c1b7ff297c03d32444ce3f0c28c24bf78c94a4e135b7f27505cfbf040cf0a58a"
+  },
+  "deterministic_rebuild_equal": true,
+  "patch_roundtrip": {
+    "source_read_bytes": 524257,
+    "target_literal_bytes": 1029199,
+    "source_copy_bytes": 0,
+    "target_copy_bytes": 2640848,
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "target_sha256": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+    "patch_sha256": "4c0bf38c4fc860f2fccecd15aa9d85c5c6e3297a8a1d3fa94864155972664cdd",
+    "patch_bytes": 1033731,
+    "clean_source_roundtrip_equal": true
+  },
+  "full_fast_observer_600_outputs_equal": true,
+  "o0_o2_fresh960_outputs_equal": true,
+  "limits": [
+    "No all-stage, all-weapon, two-player or hardware certification.",
+    "Menu RAM1502 and full pixel equality to original not established.",
+    "Start from power-on; old-version save states are not validated.",
+    "Fast-guarded traversal does not provide effective-address coverage; full audits cover menu, boss/transition and whole demo regression."
+  ]
+}

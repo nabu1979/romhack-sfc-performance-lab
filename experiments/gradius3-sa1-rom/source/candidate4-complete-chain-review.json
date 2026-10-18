@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "rom_sha256": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+  "segments": [
+    {
+      "prefix": "candidate4-boot",
+      "frames": 960,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "assisted_player_death_inhibition": false,
+      "input_state": null,
+      "checked_input_hashes": {
+        "coldboot-resident-optimized-probe": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "boot-menu960.txt": "1b05cabbb0883ceb497a30b1ac7f5e6eea63c8c706cb783fd9fcf1fec2b06264"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "7ed6260e4500bc590e8e4b51110ab0b3a87bca7bad6c5e86efbcc10104e178e2",
+        ".resources.json": "bc81d3e8cf089c179a319b8249ccae76daaa3d86e39e820fd4a0b21daa9d6fa9",
+        ".gameplay.csv": "674565b5dd18dbd120db837929dfa5cd8b0179f49099469990a6bfa7686b0260",
+        ".scenes.csv": "4c67ea19887703284aea49f7f016bd3fd9d61463b31561346d0261c41702a024"
+      }
+    },
+    {
+      "prefix": "candidate4-ready",
+      "frames": 420,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "assisted_player_death_inhibition": false,
+      "input_state": "candidate4-boot.state",
+      "checked_input_hashes": {
+        "coldboot-resident-optimized-probe": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "menu-confirm420.txt": "74903f2e361daaf3575ffb6d9e331f55128f738f8726b37db4d703272eaf0514",
+        "candidate4-boot.state": "bd650a97093fcffbbdcb9fe9d48ae551671dcbd2e5adb71919a5de0581ef381d"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "dadde0b427bcbc1e015f41b490ff43f9cd29e79e608ec68028876bbe949f244d",
+        ".resources.json": "cbb042b26189333da06204208af87ae94b7074a855a75d559d54f27c86967baa",
+        ".gameplay.csv": "d1b1f00ff86d04d1087a15eff5235327350ee647b062196a9020611cc6f899eb",
+        ".scenes.csv": "49c66d745aece733de89f769164f3a07d90b8f35c56bc2f93311fdc102577f87"
+      }
+    },
+    {
+      "prefix": "candidate4-power",
+      "frames": 600,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "assisted_player_death_inhibition": false,
+      "input_state": "candidate4-ready.state",
+      "checked_input_hashes": {
+        "coldboot-resident-optimized-probe": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "coldboot-inputs-power600.txt": "2790865af7ecf602f0aea0b1e1c9cbc207025ea02584365f836392ef3ec8eed4",
+        "candidate4-ready.state": "a692e9febf7d9f07d3c157ce6b46582b4efa8acd7ce3c480ac40ef1a4f235cac"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "6176f38bf9d4bc7b4a63d037f98016257f5f0187a027e3d2058523dbf3d192cd",
+        ".resources.json": "1b8e16f0b9582db29a1665d5324d64f678cdb7a89a43ddbea5f155ef9210b57d",
+        ".gameplay.csv": "51d80d0d32557d79d4f41948c2fc71a1abd223a36b20be579e58d9e8fe21d899",
+        ".scenes.csv": "9ac899db849ab2e13881a52f80045c14713fc1ec8a8223feaf4ec970cf05bfc2"
+      }
+    },
+    {
+      "prefix": "candidate4-fire",
+      "frames": 1200,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "assisted_player_death_inhibition": false,
+      "input_state": "candidate4-power.state",
+      "checked_input_hashes": {
+        "coldboot-resident-optimized-probe": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+        "candidate4-power.state": "792c77faca30f5eeb6639c4d3271879d85f3964a36b7b47b10250bb26504feaa"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "b0d9e4a10e40bb442aa6c0bd2f43d14d6703979064d7a5431eb6265425fa3baa",
+        ".resources.json": "3b5fbf9af1c182bbf626986d8f5f9e613e11dfcd5ea57ebac0e120b540c378cc",
+        ".gameplay.csv": "d632c1b7d852f89e9e1c222ee98769492a434449f76ace052241affeecbe2f66",
+        ".scenes.csv": "aa3331f2e3fc240b1cab0a0cb86a57b247dfd78eca9614c0699e6ef6ba6d8c27"
+      }
+    },
+    {
+      "prefix": "candidate4-before-hit",
+      "frames": 1080,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "assisted_player_death_inhibition": false,
+      "input_state": "candidate4-fire.state",
+      "checked_input_hashes": {
+        "coldboot-resident-optimized-probe": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+        "candidate4-fire.state": "8871753e5fa100272dc38481a9523f066fb0da00dbc407bacd567601b26779b9"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "97dac41230f63490caece6a6d806c1355e03a6d0b20d5df032ffd06f37ef0627",
+        ".resources.json": "0df88cdf5c67b39921fceeba1d179c7ea2a899c164c105c7c3ad2951f9d5c0b6",
+        ".gameplay.csv": "8249349981562afe83ccd5ae7aedac3c9c303d442e63266b8138b633e9a5d72a",
+        ".scenes.csv": "93e2851eb141630716eb119a3d2d29126fb51a839fe51048a526577a5cf66ad0"
+      }
+    },
+    {
+      "prefix": "candidate4-assisted1",
+      "frames": 2400,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "assisted_player_death_inhibition": true,
+      "input_state": "candidate4-before-hit.state",
+      "checked_input_hashes": {
+        "assisted-traversal-optimized-probe": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire2400.txt": "bac5080d26501471c724ae4483361b823a02d4f2c3544acfae755a55393458b4",
+        "candidate4-before-hit.state": "3077de8a8aac01698c177fd98a235464e8b0eaf3694ba9f7827da4c76c5bd8e8"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "c0fb7199d5fc895f226edf113b86264854393d15ff4596d09ec1d7773f947197",
+        ".resources.json": "0dcf209aa82467235645878d57ab50298ff2f47af68ff3a093d029a649e11e11",
+        ".gameplay.csv": "98ac2d0fa92ef04ae22e292a7799b32e58d995073c96ba1888798ba0ae8ca159",
+        ".scenes.csv": "0bd5f2bc2aa250ee4e11b2042150b30a05830344168b95860353b2fde612a51f"
+      }
+    },
+    {
+      "prefix": "candidate4-assisted2",
+      "frames": 2400,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "assisted_player_death_inhibition": true,
+      "input_state": "candidate4-assisted1.state",
+      "checked_input_hashes": {
+        "assisted-traversal-optimized-probe": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire2400.txt": "bac5080d26501471c724ae4483361b823a02d4f2c3544acfae755a55393458b4",
+        "candidate4-assisted1.state": "34c5c98a4a460d6c5db2ceefb9451d461f368ea4fc353c8a7efb354f7590c87e"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "3bda9ae30240dd9067a75e6813d645d49c9e2136c48a52d6efa3740d9bf2b54a",
+        ".resources.json": "669be8391981b20c45595102ed60ff5f471f5ebb3bbcc19130b704d21aad9322",
+        ".gameplay.csv": "ee2157e08c646a623fac6f8f2b969ffa78fbfae21e8fa689349e8f14f97c3bc0",
+        ".scenes.csv": "c72bdf9d88d8f6791e9a899b106784f4852959dcaa757ae3ecde97a6ba086f58"
+      }
+    },
+    {
+      "prefix": "candidate4-boss",
+      "frames": 1200,
+      "observer": "full",
+      "effective_address_coverage": true,
+      "assisted_player_death_inhibition": true,
+      "input_state": "candidate4-assisted2.state",
+      "checked_input_hashes": {
+        "assisted-traversal-optimized-probe": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+        "candidate4-assisted2.state": "b085742ffadea27c25077386a4f031a6e4fddbe5a9a63e80c20d0880b442a8c4"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "96c83571a07a159a3349f0c4161c29209028fecf5d31bf9affd272d8f75451da",
+        ".resources.json": "ca16a183aa62dca3e7e03af8adde9e4256d94f441abb857a10a4597f8e359a17",
+        ".gameplay.csv": "936969241cffb0b3a5c2a2f6f40e39cb5e309798e7f234c25eee3454f273fec0",
+        ".scenes.csv": "552f70807f8becd801b22103bbbd9ca5cc39a15957f8d18a494d904a5a97462e"
+      }
+    },
+    {
+      "prefix": "candidate4-stage2",
+      "frames": 600,
+      "observer": "full",
+      "effective_address_coverage": true,
+      "assisted_player_death_inhibition": true,
+      "input_state": "candidate4-boss.state",
+      "checked_input_hashes": {
+        "assisted-traversal-optimized-probe": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+        "candidate4.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "coldboot-inputs-fire600.txt": "125f18657a4e4d64a0e7c2cd7d0832b9d60de79fae77951e3e1c61aa2854b07b",
+        "candidate4-boss.state": "c3a296dff099c38e402cd3d4e93321c96a3b48eee1e04f4b914b36c5d0f917be"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "8708b11ae2452176f02ffebead5e989c9cd2f16a1cf2fdcccf42f2ed6f1dbd4f",
+        ".resources.json": "10b0b136ddd18e3cf94a339f23829a77645b1b3d1bf026f02b61aa675774a9bb",
+        ".gameplay.csv": "335402374c00535afe014f21546dad04f19985321dd783dddf5cd6fd04a0ebd5",
+        ".scenes.csv": "f7de2ac4e748e771a412bc62b520ab1a24113a62e0cbf4c152f6f35f8b8d1f00"
+      }
+    }
+  ],
+  "assistance_scope": "Only recorded SFC_ASSIST_INVULN player death inhibition (D4/D5) is allowed; no HP or transition pokes. This is assisted gameplay, not unassisted completion.",
+  "assistance_verification_limit": "Metadata and executable hashes are verified; the checker does not independently prove arbitrary executable behavior.",
+  "ancestry_scope": "Every provided continuation links to the preceding output state; ancestry before first provided segment is hash-anchored but not behaviorally rechecked.",
+  "boss_initialized": {
+    "prefix": "candidate4-assisted2",
+    "frame": 2167,
+    "global_frame": 8366
+  },
+  "boss_hp_steps": [
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "boss_defeated": {
+    "prefix": "candidate4-boss",
+    "frame": 680,
+    "global_frame": 9279
+  },
+  "stage0_to1": {
+    "prefix": "candidate4-boss",
+    "frame": 934,
+    "global_frame": 9532
+  },
+  "stage1_advancing_updates": 863,
+  "required_stage1_advancing_updates": 600,
+  "max_stage1_stall_frames": 2,
+  "first_freeze": null,
+  "guard_failures": [],
+  "violations": [],
+  "completion_claim": "Finite boss-hit sequence and stage2 advancement only; no whole-game claim."
+}

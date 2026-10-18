@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "rom_sha256": "0cbd3101d9f828329ac98101f3828164aa9016a1558d9e092e3e512821395525",
+  "segments": [
+    {
+      "prefix": "candidate3-assisted-fire5",
+      "frames": 2400,
+      "observer": "fast_guarded",
+      "effective_address_coverage": false,
+      "assisted_player_death_inhibition": true,
+      "input_state": "candidate3-assisted-fire4.state",
+      "checked_input_hashes": {
+        "assisted-traversal-optimized-probe": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+        "candidate3.sfc": "0cbd3101d9f828329ac98101f3828164aa9016a1558d9e092e3e512821395525",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire2400.txt": "bac5080d26501471c724ae4483361b823a02d4f2c3544acfae755a55393458b4",
+        "candidate3-assisted-fire4.state": "34c5c98a4a460d6c5db2ceefb9451d461f368ea4fc353c8a7efb354f7590c87e"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "2f8c82b1f1377369250e192f3cb3702f455b819768cd791117a94da63bf44006",
+        ".resources.json": "d5d36c17665ed0a92e3ea4810f4eab35529c6a87348231914763154bf87ca20c",
+        ".gameplay.csv": "ee2157e08c646a623fac6f8f2b969ffa78fbfae21e8fa689349e8f14f97c3bc0",
+        ".scenes.csv": "c72bdf9d88d8f6791e9a899b106784f4852959dcaa757ae3ecde97a6ba086f58"
+      }
+    },
+    {
+      "prefix": "candidate3-boss-transition",
+      "frames": 1200,
+      "observer": "full",
+      "effective_address_coverage": true,
+      "assisted_player_death_inhibition": true,
+      "input_state": "candidate3-assisted-fire5.state",
+      "checked_input_hashes": {
+        "assisted-traversal-optimized-probe": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+        "candidate3.sfc": "0cbd3101d9f828329ac98101f3828164aa9016a1558d9e092e3e512821395525",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+        "candidate3-assisted-fire5.state": "b085742ffadea27c25077386a4f031a6e4fddbe5a9a63e80c20d0880b442a8c4"
+      },
+      "artifact_hashes": {
+        ".inputs.json": "15a07355b2824dc35240ed7c376fd329c2ca73abc4a52d6cb59bad2fa77e4303",
+        ".resources.json": "ba4af57241cc0e0351292dbb0e6caef67d842013f72e46d0432fbefb9f62a8a7",
+        ".gameplay.csv": "936969241cffb0b3a5c2a2f6f40e39cb5e309798e7f234c25eee3454f273fec0",
+        ".scenes.csv": "46ccb6945fe96a88258993f7e6849ee54981974da85159b67bd0b9742a644fab"
+      }
+    }
+  ],
+  "assistance_scope": "Only recorded SFC_ASSIST_INVULN player death inhibition (D4/D5) is allowed; no HP or transition pokes. This is assisted gameplay, not unassisted completion.",
+  "assistance_verification_limit": "Metadata and executable hashes are verified; the checker does not independently prove arbitrary executable behavior.",
+  "ancestry_scope": "Every provided continuation links to the preceding output state; ancestry before first provided segment is hash-anchored but not behaviorally rechecked.",
+  "boss_initialized": {
+    "prefix": "candidate3-assisted-fire5",
+    "frame": 2167,
+    "global_frame": 8366
+  },
+  "boss_hp_steps": [
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "boss_defeated": {
+    "prefix": "candidate3-boss-transition",
+    "frame": 680,
+    "global_frame": 9279
+  },
+  "stage0_to1": {
+    "prefix": "candidate3-boss-transition",
+    "frame": 934,
+    "global_frame": 9532
+  },
+  "stage1_advancing_updates": 263,
+  "required_stage1_advancing_updates": 600,
+  "max_stage1_stall_frames": 2,
+  "first_freeze": null,
+  "guard_failures": [
+    {
+      "prefix": "candidate3-boss-transition",
+      "returncode": 10,
+      "timed_out": false
+    }
+  ],
+  "violations": [],
+  "completion_claim": "Finite boss-hit sequence and stage2 advancement only; no whole-game claim."
+}

@@ -93,8 +93,12 @@ def build(source,inventory,expanded,low_long_sites,plant_start=False):
   assert source[off(pc)+1]==0x7e;both(pc+1,[0x40])
  # Typed graphics-destination bank read. Carry/N/Z after LDA are preserved as needed.
  h=Code().emit(0x08).addr(0xbf,0x010000,3).imm(0xc9,0x7e).branch(0x90,'done').imm(0xc9,0x80).branch(0xb0,'done').emit(0x38).imm(0xe9,0x3e).label('done').emit(0x28).imm(0x09,0).emit(0x6b)
- put(0x118b00,h.finish(),0x100000)
- for pc in [0x98c4,0x98ee]:put(pc,[0x22,0,0x8b,0x11],0x100000)
+ bank_adapter=h.finish();assert len(bank_adapter)==0x14  # Exact shared observer range118B00..118B13.
+ put(0x118b00,bank_adapter,0x100000)
+ # Both producers share BW1A60..1A62; an SA1-created pointer can resume on SCPU.
+ for pc in [0x98c4,0x98ee]:
+  assert source[off(pc):off(pc)+4]==bytes([0xbf,0,0,1]),hex(pc)
+  both(pc,[0x22,0,0x8b,0x11])
  # Structurally verified RAM DBR constructors; exact opcode/stack pattern required.
  for pc,old in [(0xeed5,0x7f),(0xef59,0x7f)]+[(a,0x7e) for a in [0x0296f0,0x0297ff,0x029888,0x02a079,0x02b6c4,0x02c5a0,0x02c5f3,0x02cc42,0x02dfdc,0x02f061,0x02f088,0x02fc24,0x02fc89]]:
   assert source[off(pc):off(pc)+4]==bytes([0xa9,old,0x48,0xab]),hex(pc)
@@ -126,3 +130,4 @@ def main():
  a.output.parent.mkdir(parents=True,exist_ok=True);a.report.parent.mkdir(parents=True,exist_ok=True)
  a.output.write_bytes(rom);a.report.write_text(json.dumps(report,indent=2)+'\n')
 if __name__=='__main__':main()
+

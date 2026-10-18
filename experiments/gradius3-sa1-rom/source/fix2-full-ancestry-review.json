@@ -1,0 +1,274 @@
+{
+  "status": "state_ancestry_verified_with_historical_telemetry_limits",
+  "starts_at_cold_boot": true,
+  "rom_sha256": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+  "segments": [
+    {
+      "prefix": "fix2-boot",
+      "frames": 600,
+      "input_state": null,
+      "output_state_sha256": "39aef37e26a83e6975a3c67330edd980ce94a3a34b16e8227ad6b013d2b03c3f",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "coldboot-inputs-boot600.txt": "113ad1589af403a5a5f53c9e8c40d9ec529919997418f57aac6897e91bf52209"
+      },
+      "historical_executable_sha256": "fc6db62f7b9883c9c697b53d3f9e9ee1512a8bb6e74ea9c1cf57a79b669cad3e",
+      "verified_executable_file": "fix2-original-probe",
+      "gameplay_telemetry_available": false,
+      "observer": "full",
+      "recorded_environment": {},
+      "diagnostic_metadata_field_present": false,
+      "assistance_metadata_field_present": false,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "prefix": "fix2-menu",
+      "frames": 360,
+      "input_state": "fix2-boot.state",
+      "output_state_sha256": "bd650a97093fcffbbdcb9fe9d48ae551671dcbd2e5adb71919a5de0581ef381d",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "coldboot-inputs-stage2-select780.txt": "556f37c0f3f9f3a57331855e3c57522200c234db8c20988ffc20e9bae9205b59",
+        "fix2-boot.state": "39aef37e26a83e6975a3c67330edd980ce94a3a34b16e8227ad6b013d2b03c3f"
+      },
+      "historical_executable_sha256": "fc6db62f7b9883c9c697b53d3f9e9ee1512a8bb6e74ea9c1cf57a79b669cad3e",
+      "verified_executable_file": "fix2-original-probe",
+      "gameplay_telemetry_available": false,
+      "observer": "full",
+      "recorded_environment": {},
+      "diagnostic_metadata_field_present": false,
+      "assistance_metadata_field_present": false,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "prefix": "fix2-gameplay",
+      "frames": 420,
+      "input_state": "fix2-menu.state",
+      "output_state_sha256": "a692e9febf7d9f07d3c157ce6b46582b4efa8acd7ce3c480ac40ef1a4f235cac",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "menu-confirm420.txt": "74903f2e361daaf3575ffb6d9e331f55128f738f8726b37db4d703272eaf0514",
+        "fix2-menu.state": "bd650a97093fcffbbdcb9fe9d48ae551671dcbd2e5adb71919a5de0581ef381d"
+      },
+      "historical_executable_sha256": "aaf05cb953a459e6a34107a3d7ff1b62947e04d67d50964208f4d661a1ceb770",
+      "verified_executable_file": null,
+      "gameplay_telemetry_available": false,
+      "observer": "full",
+      "recorded_environment": {},
+      "diagnostic_metadata_field_present": false,
+      "assistance_metadata_field_present": false,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "prefix": "fix2-default-power",
+      "frames": 600,
+      "input_state": "fix2-gameplay.state",
+      "output_state_sha256": "792c77faca30f5eeb6639c4d3271879d85f3964a36b7b47b10250bb26504feaa",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "coldboot-inputs-power600.txt": "2790865af7ecf602f0aea0b1e1c9cbc207025ea02584365f836392ef3ec8eed4",
+        "fix2-gameplay.state": "a692e9febf7d9f07d3c157ce6b46582b4efa8acd7ce3c480ac40ef1a4f235cac"
+      },
+      "historical_executable_sha256": "aaf05cb953a459e6a34107a3d7ff1b62947e04d67d50964208f4d661a1ceb770",
+      "verified_executable_file": null,
+      "gameplay_telemetry_available": false,
+      "observer": "full",
+      "recorded_environment": {},
+      "diagnostic_metadata_field_present": false,
+      "assistance_metadata_field_present": false,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "prefix": "fix2-default-fire1",
+      "frames": 600,
+      "input_state": "fix2-default-power.state",
+      "output_state_sha256": "04cb81e0765cf64e35aaea443a096f90b15a63a9fbe4b1dcd4f3f146c0d38731",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "coldboot-inputs-fire600.txt": "125f18657a4e4d64a0e7c2cd7d0832b9d60de79fae77951e3e1c61aa2854b07b",
+        "fix2-default-power.state": "792c77faca30f5eeb6639c4d3271879d85f3964a36b7b47b10250bb26504feaa"
+      },
+      "historical_executable_sha256": "aaf05cb953a459e6a34107a3d7ff1b62947e04d67d50964208f4d661a1ceb770",
+      "verified_executable_file": null,
+      "gameplay_telemetry_available": false,
+      "observer": "full",
+      "recorded_environment": {},
+      "diagnostic_metadata_field_present": false,
+      "assistance_metadata_field_present": false,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "prefix": "fix2-default-fire2",
+      "frames": 1200,
+      "input_state": "fix2-default-fire1.state",
+      "output_state_sha256": "502b0062a8f7e9db0c2461a27c1ac4d07e11bac6ce7f9797af8cc94c9dee0c37",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+        "fix2-default-fire1.state": "04cb81e0765cf64e35aaea443a096f90b15a63a9fbe4b1dcd4f3f146c0d38731"
+      },
+      "historical_executable_sha256": "377dc8d319e9d7f3ae1e8e30c57948b08dc8eabb9ab331dcc9429825427650eb",
+      "verified_executable_file": "coldboot-resident-probe",
+      "gameplay_telemetry_available": true,
+      "observer": "fast_guarded",
+      "recorded_environment": {
+        "SFC_FAST_GUARDED": "1"
+      },
+      "diagnostic_metadata_field_present": true,
+      "assistance_metadata_field_present": false,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "prefix": "fix2-before-hit",
+      "frames": 480,
+      "input_state": "fix2-default-fire2.state",
+      "output_state_sha256": "3077de8a8aac01698c177fd98a235464e8b0eaf3694ba9f7827da4c76c5bd8e8",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+        "fix2-default-fire2.state": "502b0062a8f7e9db0c2461a27c1ac4d07e11bac6ce7f9797af8cc94c9dee0c37"
+      },
+      "historical_executable_sha256": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+      "verified_executable_file": "coldboot-resident-optimized-probe",
+      "gameplay_telemetry_available": true,
+      "observer": "fast_guarded",
+      "recorded_environment": {
+        "SFC_FAST_GUARDED": "1"
+      },
+      "diagnostic_metadata_field_present": true,
+      "assistance_metadata_field_present": false,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "prefix": "fix2-assisted-fire4",
+      "frames": 1200,
+      "input_state": "fix2-before-hit.state",
+      "output_state_sha256": "e99d2ac2b0b9175e95f8b930303468542effe80cd08c8354219fcfa1fb9ddac1",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+        "fix2-before-hit.state": "3077de8a8aac01698c177fd98a235464e8b0eaf3694ba9f7827da4c76c5bd8e8"
+      },
+      "historical_executable_sha256": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+      "verified_executable_file": "assisted-traversal-optimized-probe",
+      "gameplay_telemetry_available": true,
+      "observer": "fast_guarded",
+      "recorded_environment": {
+        "SFC_FAST_GUARDED": "1",
+        "SFC_ASSIST_INVULN": "1"
+      },
+      "diagnostic_metadata_field_present": true,
+      "assistance_metadata_field_present": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "prefix": "fix2-assisted-fire5",
+      "frames": 1200,
+      "input_state": "fix2-assisted-fire4.state",
+      "output_state_sha256": "34c5c98a4a460d6c5db2ceefb9451d461f368ea4fc353c8a7efb354f7590c87e",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+        "fix2-assisted-fire4.state": "e99d2ac2b0b9175e95f8b930303468542effe80cd08c8354219fcfa1fb9ddac1"
+      },
+      "historical_executable_sha256": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+      "verified_executable_file": "assisted-traversal-optimized-probe",
+      "gameplay_telemetry_available": true,
+      "observer": "fast_guarded",
+      "recorded_environment": {
+        "SFC_FAST_GUARDED": "1",
+        "SFC_ASSIST_INVULN": "1"
+      },
+      "diagnostic_metadata_field_present": true,
+      "assistance_metadata_field_present": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "prefix": "fix2-assisted-fire6",
+      "frames": 2400,
+      "input_state": "fix2-assisted-fire5.state",
+      "output_state_sha256": "b085742ffadea27c25077386a4f031a6e4fddbe5a9a63e80c20d0880b442a8c4",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire2400.txt": "bac5080d26501471c724ae4483361b823a02d4f2c3544acfae755a55393458b4",
+        "fix2-assisted-fire5.state": "34c5c98a4a460d6c5db2ceefb9451d461f368ea4fc353c8a7efb354f7590c87e"
+      },
+      "historical_executable_sha256": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+      "verified_executable_file": "assisted-traversal-optimized-probe",
+      "gameplay_telemetry_available": true,
+      "observer": "fast_guarded",
+      "recorded_environment": {
+        "SFC_FAST_GUARDED": "1",
+        "SFC_ASSIST_INVULN": "1"
+      },
+      "diagnostic_metadata_field_present": true,
+      "assistance_metadata_field_present": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "prefix": "fix2-boss-transition",
+      "frames": 1200,
+      "input_state": "fix2-assisted-fire6.state",
+      "output_state_sha256": "ea68a32a8a7748a278e723838a938d0484ab64e8fac4daf39f3a4e973bbc80c3",
+      "verified_input_hashes": {
+        "rebuilt-fix2.sfc": "c5e5f18fec629aad51e93cd5f21af62db8c20dc17e9bbcb23e50b709eb2b38ad",
+        "coldboot-sa1.bml": "16fa74a4d6338a5a6fed3c51d1956bf6aefdf41545c3397940561e8274455cd1",
+        "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+        "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+        "fix2-assisted-fire6.state": "b085742ffadea27c25077386a4f031a6e4fddbe5a9a63e80c20d0880b442a8c4"
+      },
+      "historical_executable_sha256": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+      "verified_executable_file": "assisted-traversal-optimized-probe",
+      "gameplay_telemetry_available": true,
+      "observer": "full",
+      "recorded_environment": {
+        "SFC_ASSIST_INVULN": "1"
+      },
+      "diagnostic_metadata_field_present": true,
+      "assistance_metadata_field_present": true,
+      "returncode": 10,
+      "timed_out": false
+    }
+  ],
+  "limitations": [
+    "fix2-boot: historical harness did not emit gameplay/boss telemetry; not accepted as a behavioral boss-verification segment.",
+    "fix2-menu: historical harness did not emit gameplay/boss telemetry; not accepted as a behavioral boss-verification segment.",
+    "fix2-gameplay: historical executable hash recorded but matching binary no longer available at its recorded path.",
+    "fix2-gameplay: historical harness did not emit gameplay/boss telemetry; not accepted as a behavioral boss-verification segment.",
+    "fix2-default-power: historical executable hash recorded but matching binary no longer available at its recorded path.",
+    "fix2-default-power: historical harness did not emit gameplay/boss telemetry; not accepted as a behavioral boss-verification segment.",
+    "fix2-default-fire1: historical executable hash recorded but matching binary no longer available at its recorded path.",
+    "fix2-default-fire1: historical harness did not emit gameplay/boss telemetry; not accepted as a behavioral boss-verification segment."
+  ],
+  "interpretation": "All 11 saved-state links and non-executable input hashes are verified back to cold boot on the fix2 ROM. Missing early telemetry and unavailable intermediate historical binaries are explicitly retained as limits. The final two segments independently pass strict provenance checks and demonstrate the boss-hit sequence followed by freeze; the identical pre-boss state/BW-RAM comparison with candidate4 remains the controlled behavioral evidence."
+}

@@ -1,0 +1,11 @@
+{
+  "source_read_bytes": 524257,
+  "target_literal_bytes": 1029199,
+  "source_copy_bytes": 0,
+  "target_copy_bytes": 2640848,
+  "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "target_sha256": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+  "patch_sha256": "4c0bf38c4fc860f2fccecd15aa9d85c5c6e3297a8a1d3fa94864155972664cdd",
+  "patch_bytes": 1033731,
+  "clean_source_roundtrip_equal": true
+}

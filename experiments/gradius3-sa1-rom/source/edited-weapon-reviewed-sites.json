@@ -1,0 +1,273 @@
+{
+  "low_absolute": [
+    56327,
+    56334
+  ],
+  "long_wram": [],
+  "indirect_jump": [],
+  "long_control": [
+    56359,
+    56376,
+    56396,
+    56422,
+    56438,
+    56442,
+    58402,
+    58424,
+    58446,
+    58468,
+    58498,
+    58520,
+    58549
+  ],
+  "review": {
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "scope": "Selected option handler00DC04 and shield handler00E41E, reached after edited equipment[17,2,6,2,2,2]. Static branch coverage includes collision-hit arms not necessarily observed.",
+    "disassembly_spans": [
+      {
+        "start": "00DC04",
+        "end_exclusive": "00DC81"
+      },
+      {
+        "start": "00E41E",
+        "end_exclusive": "00E4DA"
+      }
+    ],
+    "expected_sites": [
+      {
+        "pc": 56327,
+        "pc_hex": "00DC07",
+        "kind": "low_absolute",
+        "opcode": 185,
+        "operand": 10,
+        "expected_hex": "b9 0a 00",
+        "replacement_hex": "b9 0a 60",
+        "mnemonic": "lda",
+        "addressing": "absoluteY",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 56334,
+        "pc_hex": "00DC0E",
+        "kind": "low_absolute",
+        "opcode": 185,
+        "operand": 14,
+        "expected_hex": "b9 0e 00",
+        "replacement_hex": "b9 0e 60",
+        "mnemonic": "lda",
+        "addressing": "absoluteY",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 56359,
+        "pc_hex": "00DC27",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164695,
+        "expected_hex": "22 57 83 02",
+        "replacement_hex": "22 57 83 22",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 56376,
+        "pc_hex": "00DC38",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164145,
+        "expected_hex": "22 31 81 02",
+        "replacement_hex": "22 31 81 22",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 56396,
+        "pc_hex": "00DC4C",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164149,
+        "expected_hex": "22 35 81 02",
+        "replacement_hex": "22 35 81 22",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 56422,
+        "pc_hex": "00DC66",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 163967,
+        "expected_hex": "22 7f 80 02",
+        "replacement_hex": "22 7f 80 22",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 56438,
+        "pc_hex": "00DC76",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164034,
+        "expected_hex": "22 c2 80 02",
+        "replacement_hex": "22 c2 80 22",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 56442,
+        "pc_hex": "00DC7A",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 59169,
+        "expected_hex": "22 21 e7 00",
+        "replacement_hex": "22 21 e7 20",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 58402,
+        "pc_hex": "00E422",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 58952,
+        "expected_hex": "22 48 e6 00",
+        "replacement_hex": "22 48 e6 20",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 58424,
+        "pc_hex": "00E438",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164432,
+        "expected_hex": "22 50 82 02",
+        "replacement_hex": "22 50 82 22",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 58446,
+        "pc_hex": "00E44E",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164432,
+        "expected_hex": "22 50 82 02",
+        "replacement_hex": "22 50 82 22",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 58468,
+        "pc_hex": "00E464",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164432,
+        "expected_hex": "22 50 82 02",
+        "replacement_hex": "22 50 82 22",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 58498,
+        "pc_hex": "00E482",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164432,
+        "expected_hex": "22 50 82 02",
+        "replacement_hex": "22 50 82 22",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 58520,
+        "pc_hex": "00E498",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164432,
+        "expected_hex": "22 50 82 02",
+        "replacement_hex": "22 50 82 22",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 58549,
+        "pc_hex": "00E4B5",
+        "kind": "long_control",
+        "opcode": 92,
+        "operand": 36276,
+        "expected_hex": "5c b4 8d 00",
+        "replacement_hex": "5c b4 8d 20",
+        "mnemonic": "jml",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      }
+    ],
+    "observed_first_level_escape_edges": [
+      {
+        "from": "20dc27",
+        "to": "28357",
+        "count": 200
+      },
+      {
+        "from": "20dc38",
+        "to": "28131",
+        "count": 200
+      },
+      {
+        "from": "20dc4c",
+        "to": "28135",
+        "count": 200
+      },
+      {
+        "from": "20dc66",
+        "to": "2807f",
+        "count": 2000
+      },
+      {
+        "from": "20dc76",
+        "to": "280c2",
+        "count": 2000
+      },
+      {
+        "from": "20dc7a",
+        "to": "e721",
+        "count": 2000
+      },
+      {
+        "from": "20e422",
+        "to": "e648",
+        "count": 1
+      }
+    ],
+    "chronology_limitation": "escape-edges.csv is aggregated and sorted, not chronological. These are first-level exits from cloned code, not proof of earliest-in-time escape. CPU-only sampled trace does not establish first SA1 instruction escape time.",
+    "evidence": [
+      "Selector00DB90 loads DP10,X then DEC/ASL; ROM00DBA0 table entry1 atDBA2 selectsDC04 for type2.",
+      "DC04 LDY $26,X loads linked-object logical offset; DC07 LDA000A,Y andDC0E LDA000E,Y access coordinates. Observed Y0200..02C0 and DBR01, DP6000.",
+      "DC27/38/4C/66/76/7A are all genuine JSLs in the connectedDC04..DC80 handler.",
+      "E2B9 dispatches through00E2C7; second entryE2C9 isE41E. E422 initialization callsE648; five collision-hit branches call028250, with connected sound8753 and deletion8DB4.",
+      "028357..0283B7 uses DP scratch and ROM01:DBCA/DC0A lookup tables. No RAM-pointer constructor.",
+      "E648..E66A uses DP object fields and ROM01:A928/A92C/A92E. No low-absolute RAM or bank constructor.",
+      "028131/028135 existing cloned math helper routes through existing SA1 adapter; keeping old-bank calls re-enters SCPU-code MMIO assumptions.",
+      "02807F/0280C2 motion helpers,00E721 and028422 descriptor helper already have existing connected transforms."
+    ],
+    "exclusions": [
+      "Do not transform ROM DBCA/DC0A/DC0E table operands in bank02 math helpers merely because they resemble offending code PCs.",
+      "E4C4 LDAAA1C,Y is ROM descriptor.",
+      "DC81 is a different option-table entry andE4DA is a different shield-table entry; not included in this bounded selected-equipment repair.",
+      "DP and DP-indexed fields inheritD=6000 and their logical object indices must remain unchanged."
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "low_absolute": [
+    49092,
+    49095,
+    49098,
+    49104,
+    49107,
+    49110,
+    49113,
+    49119,
+    49155
+  ],
+  "long_wram": [],
+  "indirect_jump": [],
+  "long_control": [
+    49088,
+    49126,
+    49149
+  ],
+  "review": {
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "scope": "Positive CE stage-clear successor arm BCBE -> BFB7 -> C01B only. Read-only static proof, no emulator run or whole-game claim.",
+    "entry_context": "Gameplay main state4, substate70=6; dispatcher B973 establishes M16/X16. DBR=01 normal gameplay data bank; relocated D=6000.",
+    "control_flow": [
+      "BCAF LDA $0212; CMP #1; BCB7 LDA DP$CE; BCC1 handles negative CE, BCBE JMP BFB7 handles positive CE.",
+      "BFB7 LDA DP$86; ASL; TAY; BFBB LDA $A1A0,Y reads ROM bank01 successor table; BFBE STA DP$86.",
+      "Stage0 successor at ROM01:A1A0 is1. Table values 0..9: 1,2,3,5,7,6,4,8,9,0.",
+      "BFC0 JSL E78A; BFE6 JSL F74F; BFFD JSL BF67; C006 BRA C01B; C01B JSL C05A then records resumed stage state and RTL."
+    ],
+    "connected_helpers": [
+      "E78A..E7A6: copies bank01 ROM tables AA2A/AA48/AA66/AA84 to player state and DP; both low absolute stores E791/E797 already migrated. No missing sites.",
+      "F74F..F762: DP98/9A/CC initialization, ROM table AE48,Y; no missing sites.",
+      "BF67..BFB6: ROM difficulty/scroll tables; BF7C scalar1916 already migrated. Calls E7A7.",
+      "E7A7..E7B6: JSL8C95, ROM AA88,Y lookup, JSL9751. Both calls already migrated. 8C95 clear uses the existing typed long/MVN fix at8C9D/8CA9.",
+      "C01B..C064: player saved-state DP-indexed stores through logical X=1B00/1B80; low absolute128A/12CA at C033/C03F already migrated. Preserve logical object indices."
+    ],
+    "sites": [
+      {
+        "pc": 49092,
+        "pc_hex": "00BFC4",
+        "kind": "low_absolute",
+        "opcode": 156,
+        "operand": 4744,
+        "expected_hex": "9c 88 12",
+        "replacement_hex": "9c 88 72",
+        "mnemonic": "stz",
+        "addressing": "absolute",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 49095,
+        "pc_hex": "00BFC7",
+        "kind": "low_absolute",
+        "opcode": 156,
+        "operand": 4746,
+        "expected_hex": "9c 8a 12",
+        "replacement_hex": "9c 8a 72",
+        "mnemonic": "stz",
+        "addressing": "absolute",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 49098,
+        "pc_hex": "00BFCA",
+        "kind": "low_absolute",
+        "opcode": 173,
+        "operand": 4736,
+        "expected_hex": "ad 80 12",
+        "replacement_hex": "ad 80 72",
+        "mnemonic": "lda",
+        "addressing": "absolute",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 49104,
+        "pc_hex": "00BFD0",
+        "kind": "low_absolute",
+        "opcode": 141,
+        "operand": 4736,
+        "expected_hex": "8d 80 12",
+        "replacement_hex": "8d 80 72",
+        "mnemonic": "sta",
+        "addressing": "absolute",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 49107,
+        "pc_hex": "00BFD3",
+        "kind": "low_absolute",
+        "opcode": 156,
+        "operand": 4808,
+        "expected_hex": "9c c8 12",
+        "replacement_hex": "9c c8 72",
+        "mnemonic": "stz",
+        "addressing": "absolute",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 49110,
+        "pc_hex": "00BFD6",
+        "kind": "low_absolute",
+        "opcode": 156,
+        "operand": 4810,
+        "expected_hex": "9c ca 12",
+        "replacement_hex": "9c ca 72",
+        "mnemonic": "stz",
+        "addressing": "absolute",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 49113,
+        "pc_hex": "00BFD9",
+        "kind": "low_absolute",
+        "opcode": 173,
+        "operand": 4800,
+        "expected_hex": "ad c0 12",
+        "replacement_hex": "ad c0 72",
+        "mnemonic": "lda",
+        "addressing": "absolute",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 49119,
+        "pc_hex": "00BFDF",
+        "kind": "low_absolute",
+        "opcode": 141,
+        "operand": 4800,
+        "expected_hex": "8d c0 12",
+        "replacement_hex": "8d c0 72",
+        "mnemonic": "sta",
+        "addressing": "absolute",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 49155,
+        "pc_hex": "00C003",
+        "kind": "low_absolute",
+        "opcode": 156,
+        "operand": 6400,
+        "expected_hex": "9c 00 19",
+        "replacement_hex": "9c 00 79",
+        "mnemonic": "stz",
+        "addressing": "absolute",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 49088,
+        "pc_hex": "00BFC0",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 59274,
+        "expected_hex": "22 8a e7 00",
+        "replacement_hex": "22 8a e7 20",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 49126,
+        "pc_hex": "00BFE6",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 63311,
+        "expected_hex": "22 4f f7 00",
+        "replacement_hex": "22 4f f7 20",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 49149,
+        "pc_hex": "00BFFD",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 48999,
+        "expected_hex": "22 67 bf 00",
+        "replacement_hex": "22 67 bf 20",
+        "mnemonic": "jsl",
+        "addressing": "absoluteLong",
+        "apply_to": "SA1 clone only"
+      }
+    ],
+    "exclusions": [
+      "BFBB/BF81/BF96/BFA3/BFA8/BFAD and E78E/E794/E79A/E7A1/F75D are ROM table reads and must not be relocated.",
+      "DP accesses already inherit D6000; immediate X object indices remain logical.",
+      "Nearby negative-CE lifecycle roots BDD4/BE1C/BE45 have separate omissions, notably BE3A/BE53 scratch indirect JMP. They are not added here because positive stage1 successor path does not enter them."
+    ],
+    "diagnostic_only": [
+      "F8D1..F8D6 sets CE=1 in original stage-event dispatcher. Injecting CE=1 with player0212=1 reproduces stage-clear arm but is assisted, not normal-input boss evidence.",
+      "D808 reads D4 and skips player death transition when nonzero. It is a death-inhibition flag; timer behavior not established.",
+      "Stage1 boss: script pointer01:AE48=B9E2; descriptor01:BBCE=00 79 81 21 selects slot08C0/type21. Table01:B8A6=9329 maps type21 to029329. HP08C6 initialized0010 at02939D/93A0; object08D0 must be0021. Timeout08F6 initialized0400 at029379/937C, decremented0293FF. Child type22 occupies0900. Confirm current type/state before any assisted HP reduction.",
+      "Existing recipe0346=2,0350=2 concerns shield HP/type, not a verified invulnerability timer."
+    ]
+  }
+}

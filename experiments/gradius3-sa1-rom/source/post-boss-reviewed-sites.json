@@ -1,0 +1,122 @@
+{
+  "low_absolute": [
+    164992,
+    165000
+  ],
+  "long_wram": [],
+  "indirect_jump": [],
+  "long_control": [
+    36153,
+    36206,
+    164981,
+    165023
+  ],
+  "review": {
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "scope": "Observed post-boss extra-life score branch and scripted object spawning handler. No stage-wide certification.",
+    "expected_sites": [
+      {
+        "pc": 164992,
+        "pc_hex": "028480",
+        "kind": "low_absolute",
+        "opcode": 153,
+        "operand": 10,
+        "expected_hex": "99 0a 00",
+        "replacement_hex": "99 0a 60",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 165000,
+        "pc_hex": "028488",
+        "kind": "low_absolute",
+        "opcode": 153,
+        "operand": 14,
+        "expected_hex": "99 0e 00",
+        "replacement_hex": "99 0e 60",
+        "apply_to": "both resident copies"
+      },
+      {
+        "pc": 36153,
+        "pc_hex": "008D39",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 36190,
+        "expected_hex": "22 5e 8d 00",
+        "replacement_hex": "22 5e 8d 20",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 36206,
+        "pc_hex": "008D6E",
+        "kind": "long_control",
+        "opcode": 92,
+        "operand": 34660,
+        "expected_hex": "5c 64 87 00",
+        "replacement_hex": "5c 64 87 20",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 164981,
+        "pc_hex": "028475",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164241,
+        "expected_hex": "22 91 81 02",
+        "replacement_hex": "22 91 81 22",
+        "apply_to": "SA1 clone only"
+      },
+      {
+        "pc": 165023,
+        "pc_hex": "02849F",
+        "kind": "long_control",
+        "opcode": 92,
+        "operand": 34655,
+        "expected_hex": "5c 5f 87 00",
+        "replacement_hex": "5c 5f 87 20",
+        "apply_to": "SA1 clone only"
+      }
+    ],
+    "disassembly_spans": [
+      {
+        "start": "008CDF",
+        "end_exclusive": "008D72"
+      },
+      {
+        "start": "02842C",
+        "end_exclusive": "0284B8"
+      }
+    ],
+    "observed_first_level_escape_edges": [
+      {
+        "from": "208d39",
+        "to": "008d5e",
+        "count": 1
+      },
+      {
+        "from": "228475",
+        "to": "028191",
+        "count": 5
+      },
+      {
+        "from": "22849f",
+        "to": "00875f",
+        "count": 1
+      }
+    ],
+    "evidence": [
+      "008D39 extra-life branch calls008D5E; helper increments DP7C,X up to99 then JML008764 at008D6E. This connected tail must be cloned even though original escaped instruction execution is not proof it was yet reached in the clone.",
+      "02842C initializes a script task.02844E SEP20 and028450 LDA06/PHA/PLB establish DBR06;028456/02845E/028463/028468 read ROM descriptors throughY.",
+      "02846C SEP20,02846E LDA01/PHA/PLB,028472 REP20 restore DBR01 before028475 allocator028191. Successful allocation returns logical object indexY;028480/028488 store current object coordinates plus scratch18/1A into child000A/000E,Y. These operands become600A/600E.",
+      "02848D positive command sets object delay;028495..02849B restores DBR01 then02849F tailcalls00875F sound helper.",
+      "0284A3 zero-command branch also restores DBR01 and sets logical object fields2E/06/30. No new RAM-bank constructor.",
+      "00876F sound enqueue and008765/00877E RAM accesses already covered by existing inventories.028191 allocator is already covered."
+    ],
+    "exclusions": [
+      "008D6B LDA007E is sound command126, not a WRAM-bank constructor. Keep unchanged.",
+      "028450 immediate06 is ROM descriptor bank;02846E/028497/0284A5 immediate01 restores caller data bank. Preserve all four constructors.",
+      "028456/02845E/028463/028468 low absoluteY descriptor reads execute withDBR06 and must remain0000/0002/0004.",
+      "028435/02843A values08C0/1200 are logical object range parameters stored in DP98/9A; do not shift.",
+      "028422 is distinct existing descriptor-delay helper, and0284B8 next routine is outside this bounded script family."
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "scope": "Stage2 typed graphics-destination bank constructor. Narrow implementation completed; no descriptor edits or emulator runs by this reviewer.",
+  "cause": "Existing dynamic7E/7F->40/41 graphics-destination bank adapter is installed only in SCPU code. SA1 producer writes raw7E into shared decompressor context, then SCPU resumes it without reloading bank.",
+  "evidence": [
+    "Candidate2 audit2098C4: opcodeBF arg010000, X=AADE, D7A40, DBR01.",
+    "Original01:AADC descriptor begins00 A0 7E 3B AB 03, so typed bank byte01:AADE=7E.",
+    "2098C8 STA DP22 writes destination bank in shared BW1A62.",
+    "209910 STA[20] writes7EA000..7EA07F from shared pointerBW1A60..1A62.",
+    "SCPU9910 resumes and writes7EA080 onward; its own98C4 hook is correct but does not retroactively sanitize a pointer constructed by SA1."
+  ],
+  "proposal": {
+    "shared_helper": {
+      "pc_hex": "118B00",
+      "end_exclusive_hex": "118B14",
+      "bytes_hex": "08 bf 00 00 01 c9 7e 90 07 c9 80 b0 03 38 e9 3e 28 09 00 6b",
+      "mapping": "SA1 ROM readSA1 converts bank11:8B00 to088B00, readCPU cbmode/cb remaps to188B00. Same mapping as existing shared118400 math helper."
+    },
+    "hooks": [
+      {
+        "pc_hex": "0098C4",
+        "expected_source_hex": "bf 00 00 01",
+        "candidate2_scpu_hex": "22 00 8b 11",
+        "candidate2_sa1_hex": "bf 00 00 01",
+        "required_sa1_hex": "22 00 8b 11",
+        "apply_to": "SA1 copy; retain already-correct SCPU hook"
+      },
+      {
+        "pc_hex": "0098EE",
+        "expected_source_hex": "bf 00 00 01",
+        "candidate2_scpu_hex": "22 00 8b 11",
+        "candidate2_sa1_hex": "bf 00 00 01",
+        "required_sa1_hex": "22 00 8b 11",
+        "apply_to": "SA1 copy; retain already-correct SCPU hook"
+      }
+    ],
+    "builder_change": "Replace SCPU-only put for98C4/98EE with both(pc,[22,00,8B,11]); retain existing helper allocation.",
+    "harness_change": "Permit exact adapter code range118B00 <=pc<118B14 in SA1 code audit; do not broadly permit bank11.",
+    "preservation": "Helper PHP/LDA/CMP/conditionalSBC/PLP/ORA#0/RTL preserves original carry/overflow/etc and sets N/Z as the substituted LDA would. M8 is explicit at98C2/98EC; X stays16. Maps only7E/7F, leaving ROM banks unchanged. Do not rewrite descriptor data."
+  },
+  "confidence": "High: exact observed producer instruction, typed bank field, source descriptor and shared-context consumer all agree.",
+  "implementation": {
+    "builder": "tools/build_coldboot_resident.py: both-copy98C4/98EE hooks and source opcode assertions; adapter length asserted20 bytes",
+    "observers": [
+      "source/coldboot-resident-harness.cpp",
+      "source/transition-diagnostic-harness.cpp"
+    ],
+    "allowance": "118B00 <=pc<118B14 only",
+    "regression_test": "tools/test_transition_bank_adapter.py",
+    "test_result": "All8 transition-related unit tests passed with matching owner source. Runtime candidate3 validation remains with main worker."
+  }
+}

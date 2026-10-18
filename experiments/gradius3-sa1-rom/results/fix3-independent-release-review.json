@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "decision": "accept_reviewed_finite_release_scope",
+  "release_rom_sha256": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+  "independent_in_memory_build": {
+    "matches_candidate4_bytes": true,
+    "plant_start": false,
+    "written_rom": false
+  },
+  "test_record": {
+    "reported_passed": 191,
+    "reported_skipped": 0,
+    "independently_verified_source_hashes": 103,
+    "hash_mismatches": [],
+    "suite_rerun_by_this_reviewer": false
+  },
+  "code_review": {
+    "production_assist_injection_found": false,
+    "builder_assist_injection_found": false,
+    "assistance_isolated": "source/assisted-traversal-harness.cpp sets only D4/D5=0001 during main4/substate6 when explicitly enabled. Production frontend does not contain this write.",
+    "recipe_review": "run_fix3_stage_regression.py uses fresh output directory; clears inherited SFC_ flags; applies assistance only to explicit assisted segments; retains own-state ancestry; selects full address audit for boss/stage2; propagates subprocess/checker errors.",
+    "recipe_execution_by_this_reviewer": false,
+    "broad_relocation_found": false
+  },
+  "documentation_review": {
+    "reviewed": [
+      "README.md",
+      "docs/GRADIUS3_MENU_TRANSITION_FIX_2026-10-18.md",
+      "docs/GRADIUS3_FIX3_MENU_SECTION.md"
+    ],
+    "unsupported_completed_claim_blockers": [],
+    "qualifications_preserved": [
+      "Assisted boss route is not unassisted full clear",
+      "Original timing differs and original comparison is qualitative",
+      "Fast observation is not effective-address audit",
+      "Finite scopes do not guarantee all weapons, all stages, or hardware",
+      "1502 and original/full-framebuffer equality not proven",
+      "Portable build and stage recipe were not falsely claimed to create historical evidence"
+    ]
+  },
+  "pending_release_gate": {
+    "final_demo_complete": true,
+    "independently_recomputed_rotation": true,
+    "frames": 45600,
+    "segments": 38,
+    "segment_frames": 1200,
+    "all_segments_full_audit": true,
+    "summed_audit_contexts": 221895,
+    "all_segments_returncode_zero": true,
+    "all_segment_state_hashes_and_ancestry_verified": true,
+    "all_segments_zero_escape_records": true,
+    "intermediate_serialized_pending_updates": [
+      {
+        "end_frame": 21600,
+        "pending_updates": 1
+      },
+      {
+        "end_frame": 30000,
+        "pending_updates": 1
+      }
+    ],
+    "final_pending_updates": 0,
+    "selectors": [
+      1,
+      2,
+      3,
+      0,
+      1
+    ],
+    "wrapped_consumed_updates": 855,
+    "historical_fix2_outcomes_match": true,
+    "historical_lifecycle_selectors": [
+      0,
+      1
+    ],
+    "new_equal_update_scpu_controls_performed": false,
+    "rotation_json_sha256": "4bccc0846c8bc079055cedb8460ebbde21e248b64cbc5cc6918ccb2fbf4e6749",
+    "chain_json_sha256": "11a70675b41e0df25010940fe0a8e24033b1521ec5046024395fe1bded008bcf",
+    "prior_summary_sha256": "bb5be132c7d6e90f4a7bd9e18e49ebffffeb0fc42d41b8c67bd242a4daf245aa",
+    "scope": "Closes pending final-hash unattended rotation. Historical matching covers selector/stage/consumption and exit identity, not new SCPU equal-update controls, frame alignment, full machine equivalence or whole-game certification."
+  },
+  "reviewed_file_sha256": {
+    "README.md": "d34a1d59dfc7843a6c8cdb9c813b9bc99aaa40769813004248676f59afbd76c1",
+    "docs/GRADIUS3_MENU_TRANSITION_FIX_2026-10-18.md": "c2bf085a1cc539a75723e74b06ce454f7e8e4c3fadb5acd954608839d4e9a196",
+    "experiments/gradius3-sa1-rom/tools/run_fix3_stage_regression.py": "a9726e0b5b6a80d857370b0171bc9fd3aa83418aeb5178c76da3b9e0d5915d33",
+    "experiments/gradius3-sa1-rom/tools/build_coldboot_resident.py": "d76bb18f58ec02f673606fbd859f2c916e788103ac011b470706bd137c78cc51",
+    "experiments/gradius3-sa1-rom/source/coldboot-resident-harness.cpp": "cec9c28e89770e124c5841ad6be1af9de72f42ffebabe93cf9b060b1d733843b",
+    "experiments/gradius3-sa1-rom/source/assisted-traversal-harness.cpp": "5c77028c4cf231811e4b2450eda6d8c1ec106acec8bd94adf851c965dcb0534a"
+  },
+  "actions": "Read-only review and in-memory build; no emulator or publication; only this review output written."
+}

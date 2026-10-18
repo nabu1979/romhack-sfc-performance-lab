@@ -1,0 +1,7 @@
+{
+  "audit": "candidate4-boss.audit.tsv",
+  "contexts": 6737,
+  "original_startup_contexts_exempted": 0,
+  "unexpected_wram_accesses": [],
+  "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+}

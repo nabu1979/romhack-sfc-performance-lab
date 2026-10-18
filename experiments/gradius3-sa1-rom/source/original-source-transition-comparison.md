@@ -1,0 +1,7 @@
+# Original-source transition comparison
+
+A fresh, hash-linked chain using the unmodified source ROM (SHA256 47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043) shows the same initialized boss HP 16, unit hit decrements through 1, and death at HP 0 without changing boss HP or the CE/stage fields. The boss dies at original-final-fire06 frame 808; stage 1 to stage 2 occurs at frame 1180. The source continues for 912 completed stage 2 updates, with 912 distinct world-timer values, no freeze, and a maximum unchanged active-world interval of 6 frames. All runtime guards pass; SA1 dispatch remains 0 as expected.
+
+The original SCPU is slower: some world-timer increments and callback completions land on different video frames. The conservative frame-coincident checker therefore counts 610 advances, still above the 600 threshold. This explains the difference from the 912 completed-update count; it is not a missing-update claim.
+
+This is a qualitative behavioral reference. It uses the same controller power-code and firing patterns, but D4 death inhibition begins earlier in the original run than in fix2 / candidate4, and physical-frame timing differs. It does not establish world-aligned whole-machine equivalence. Original segments are fast guarded, so no effective-address audit coverage is claimed. The stronger controlled comparison is fix2 versus candidate4: their own pre-boss saved states and full BW-RAM are byte-identical; fix2 then freezes, while candidate4 advances 863 stage 2 updates with full boss/transition audits.
