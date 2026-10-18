@@ -1,4 +1,16 @@
-# Gradius III JP: live SA-1 OAM ROM v0.1
+# Gradius III JP SA-1 experiments
+
+## 最新の通常順プレイ版: Fix4（2026-10-18）
+
+[泡・2面ボス修正の記録](../../docs/GRADIUS3_BUBBLE_FIX_2026-10-18.md)を参照してください。Fix3の武器選択・1面→2面修正を引き継ぎ、2面の泡、上下のアニメーション帯、その直後のボス処理の移設漏れを修正しました。SA-1高速化を維持しています。
+
+通常順の再生成は `python3 tools/build_coldboot_resident.py --source SOURCE --output private/fix4.sfc --report private/fix4.json`。元の本人提供ROMが必要です。ROM、BPS、firmware、保存状態はこのrepoに含めません。
+
+新規起動から2面ボス撃破・3面入口までの検証は、専用frontendによるD4だけの被弾死抑止を含みます。補助は配布ROMに含まれず、無補助完走や全面・実機保証ではありません。各範囲・回帰結果は上記記録と `results/fix4-*.json` に明示しています。
+
+以下は初期OAM v0.1実験の歴史的記録です。最新の通常順版とビルダーを取り違えないでください。
+
+## 初期 Gradius III JP: live SA-1 OAM ROM v0.1
 
 2026-10-11。本人提供の headerless 日本版から、起動・通常入力で動作する SA-1 ROM を生成する独立実装です。毎回の実ゲーム状態を受け取り、OAM 生成ルーチン全体を SA-1 の I-RAM で動かします。ゲームロジック全体の移植ではありません。
 

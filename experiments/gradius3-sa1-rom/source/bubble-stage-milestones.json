@@ -1,0 +1,163 @@
+{
+  "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "scope": "Static stage2 bubble-field completion milestones; runtime pass/fail evidence is maintained separately by the replay owner.",
+  "script": {
+    "pointer_site": 110154,
+    "begin": 113640,
+    "end_exclusive": 114222,
+    "timer_ram_original": 4746,
+    "timer_ram_resident": 29322,
+    "cursor_original_dp": 204,
+    "cursor_resident_dp": 24780,
+    "dispatcher_begin": 63331,
+    "dispatcher_end_exclusive": 63382,
+    "expected_prefix_hex": "e2 20 a9 01 48 ab c2 20 18 ad 8a 12 69 28 01 0a 0a 0a 29 c0 ff 85 16 a4 cc b9 00 00 29 c0 ff c5 16 b0 10 84 fe 22 9f f7 00 18 a5 fe 69 04 00 85 cc 80 e4",
+    "timing": "Script entries fire when (script_word & FFC0) < (((128A + 0128) << 3) & FFC0). On the monotone aligned stage2 timeline the first timer is world_x - 296 + 8. Script cursor advances four bytes per consumed entry."
+  },
+  "last_direct_bubble_spawns": [
+    {
+      "pc": 113884,
+      "expected_hex": "8e 30 b0 38",
+      "type": 56,
+      "world_x": 1552,
+      "timer_threshold_exclusive": 1256,
+      "first_aligned_timer": 1264
+    },
+    {
+      "pc": 113936,
+      "expected_hex": "0a 39 d0 37",
+      "type": 55,
+      "world_x": 1824,
+      "timer_threshold_exclusive": 1528,
+      "first_aligned_timer": 1536
+    },
+    {
+      "pc": 114060,
+      "expected_hex": "88 5c 50 36",
+      "type": 54,
+      "world_x": 2960,
+      "timer_threshold_exclusive": 2664,
+      "first_aligned_timer": 2672
+    }
+  ],
+  "last_spawn_caveat": "Direct spawn timing is not the disappearance time: type36 creates type37, then38, then39; surviving descendants must also be absent.",
+  "animation_disable": {
+    "script_pc": 114172,
+    "expected_hex": "48 7a 23 00",
+    "first_aligned_timer": 3624,
+    "timer_threshold_exclusive": 3616,
+    "cursor_after": 48640,
+    "command": 8,
+    "descriptor_index": 0,
+    "slot_original": 5280,
+    "slot_resident": 29856,
+    "slot_length": 16,
+    "pointer_site": 110384,
+    "descriptor": 102317,
+    "descriptor_expected_hex": "00 00 00 00",
+    "handler": 63826,
+    "initializer": 40685,
+    "clear_helper": 40712,
+    "clear_helper_expected_hex": "74 00 74 02 74 04 74 06 74 08 74 0a 74 0c 74 0e 6b",
+    "semantics": "Command8 selects slot1480+(23&70)=14A0 and pointerAF30+0=8FAD. Zero descriptor forces9EED through9F08, clearing the16-byte slot, then writes zero descriptor fields.",
+    "visual_caveat": "Disabling animation does not itself erase VRAM tiles. Do not infer the blue boundaries vanished solely from a zero animation slot. Compare the original at matching progression and inspect actual rendered transition."
+  },
+  "enemy_slots": {
+    "begin": 2240,
+    "end_exclusive": 4608,
+    "stride": 64,
+    "count": 37,
+    "last": 4544,
+    "type_offset": 16,
+    "resident_dp": 24576,
+    "resident_type_addresses": [
+      26832,
+      26896,
+      26960,
+      27024,
+      27088,
+      27152,
+      27216,
+      27280,
+      27344,
+      27408,
+      27472,
+      27536,
+      27600,
+      27664,
+      27728,
+      27792,
+      27856,
+      27920,
+      27984,
+      28048,
+      28112,
+      28176,
+      28240,
+      28304,
+      28368,
+      28432,
+      28496,
+      28560,
+      28624,
+      28688,
+      28752,
+      28816,
+      28880,
+      28944,
+      29008,
+      29072,
+      29136
+    ],
+    "source_evidence": [
+      {
+        "pc": 62403,
+        "expected_hex": "a2 c0 08"
+      },
+      {
+        "pc": 62408,
+        "expected_hex": "18 8a 69 40 00 85 e2"
+      },
+      {
+        "pc": 62415,
+        "expected_hex": "b5 10"
+      },
+      {
+        "pc": 62495,
+        "expected_hex": "b5 10 22 00 80 02"
+      },
+      {
+        "pc": 62639,
+        "expected_hex": "a6 e2 e0 00 12 b0 03 4c c6 f3 6b"
+      }
+    ],
+    "semantics": "The original enemy update loop starts X=08C0, advances0040, dispatches slot+10, and exits on X>=1200.0200..<08C0 contains other work;1200+ contains stage/background state.13C0 is not an enemy slot and must not be interpreted as a bubble."
+  },
+  "recommended_stop": {
+    "timer_minimum": 3624,
+    "timer_before_boss": 3632,
+    "cursor": 48640,
+    "conditions": [
+      "Observe completion of an update that consumes scriptBDFC; timer3624 and cursorBE00 identify the pre-boss boundary.",
+      "All16 bytes of animation slot14A0 (resident74A0) are zero.",
+      "No type36,37,38,39 in the37 genuine enemy slots08C0..<1200 step40.",
+      "Updates continue, with clean access, execution-escape, DMA and publication checks.",
+      "Compare rendered output to original at matching timer/progression; state evidence alone does not prove that the last blue tiles disappeared."
+    ],
+    "qualification": "If descendants remain or rendered transition is not yet demonstrated, do not claim full visual bubble-field passage at this timer. Additional observation may enter the distinct boss scope."
+  },
+  "later_scope_boundaries": [
+    {
+      "pc": 114196,
+      "expected_hex": "80 7a 81 54",
+      "first_aligned_timer": 3632,
+      "meaning": "Forced type54 boss constructor0299E3, then029A85 creates composite types89/88/8C. Not required merely to fix the reported bubble entry and traverse its preceding field."
+    },
+    {
+      "pc": 114216,
+      "expected_hex": "01 7e 03 00",
+      "first_aligned_timer": 3744,
+      "meaning": "Command1 viaF8D1 sets stage-completion DPCE=1. Bubble-field verification is not a stage2-clear claim."
+    }
+  ]
+}

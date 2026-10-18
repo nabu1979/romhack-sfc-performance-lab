@@ -1,0 +1,41 @@
+{
+  "status": "bounded helper proposal; no production integration or runtime claim",
+  "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "site": 40907,
+  "expected_hex": "b9 08 00 9f 08 00 7e",
+  "replacement_scpu_hex": "22 00 94 11 ea ea ea",
+  "replacement_sa1_hex": "22 00 94 31 ea ea ea",
+  "helper_hex": "b9 08 00 08 48 29 fe 00 c9 7e 00 d0 06 68 49 3e 00 80 01 68 28 9f 08 00 40 6b",
+  "helper_length": 26,
+  "helper_pc_scpu": 1152000,
+  "helper_pc_sa1": 3249152,
+  "helper_file_offsets": [
+    1610752,
+    2659328
+  ],
+  "slot_check": "Both helper spans verified FF in exact rebuilt Fix3 72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35; installer rechecks before writing.",
+  "context": {
+    "M": 16,
+    "X": 16,
+    "DBR": 1,
+    "D": 24576,
+    "Y": "bank01 ROM DMA descriptor offset; reader accesses Y+8 and Y+9",
+    "X_meaning": "logical queue byte offset from DP4E, never +6000; long store is BW-RAM400008+X"
+  },
+  "translation": "Only low byte7E/7F changes to40/41. Every other bank and high length byte unchanged.",
+  "flags": "PHP executes after original LDA. PLP restores its full status after classification/translation, preserving original N/Z, C, V, D, I and MX. STA and RTL do not alter flags.",
+  "stack": "JSL/RTL add and remove return triple; PHP/PLP one byte, M16 PHA/PLA two bytes; net zero, max six bytes beyond original caller stack.",
+  "observer_changes_required": [
+    {
+      "file": "source/coldboot-resident-harness.cpp (and derived assisted/diagnostic/bubble observer variants)",
+      "change": "Permit SA1 instruction PCs319400 inclusive..31941A exclusive only; do not extend broad319000..319300 range. Audit all memory accesses normally."
+    },
+    {
+      "file": "source/coldboot-fixture-harness.cpp if used",
+      "change": "Permit SCPU helper PCs119400 inclusive..11941A exclusive only; existing observed-context allowlist may need exact caller context."
+    }
+  ],
+  "observer_context_guard": "At helper entry require M16/X16, DBR01, D6000; descriptor Y>=8000 and Y+9<=FFFF, queue X from DP4E within allocated queue bounds. Count violations, do not hide them.",
+  "remaining_validation": "Dynamic DMA descriptor/VRAM comparison for stage2 animated upper/lower artwork; helper observer noninterference; caller M/X/DBR/D/X/Y capture.",
+  "implementation_file": "tools/animation_bank_adapter.py"
+}

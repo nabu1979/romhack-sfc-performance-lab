@@ -11,7 +11,7 @@ historically validated binaries. See results/fix3-optimized-core-review.json.
 import argparse,hashlib,json,shlex,subprocess,sys
 from pathlib import Path
 COMMON=['-fno-strict-aliasing','-fwrapv','-Wno-multichar','-Wno-narrowing','-DGB_INTERNAL','-DGB_DISABLE_DEBUGGER','-DGB_DISABLE_CHEATS','-D_GNU_SOURCE','-DGB_VERSION="1.0.2"','-DNDEBUG']
-FRONTENDS={'production':'coldboot-resident','diagnostic':'transition-diagnostic','assisted':'assisted-traversal'}
+FRONTENDS={'production':'coldboot-resident','diagnostic':'transition-diagnostic','assisted':'assisted-traversal','bubble':'bubble-observation'}
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def units(bsnes,kernel,boundary):
  cpp=['emulator/emulator.cpp']+[f'sfc/{p}.cpp' for p in ['interface/interface','system/system','controller/controller','cartridge/cartridge','memory/memory','cpu/cpu','smp/smp','dsp/dsp','ppu/ppu','ppu-fast/ppu','expansion/expansion','coprocessor/coprocessor','slot/slot']]+[f'processor/{p}/{p}.cpp' for p in ['wdc65816','spc700','arm7tdmi']]
@@ -29,7 +29,7 @@ def plan(bsnes,kernel,boundary,output,source_dir,frontends):
   tasks.append({'name':f'compile-{i}','source':str(src),'output':str(obj),'dependency':str(dep),'argv':compile_command(src,inc,obj,dep,i==22)})
  for frontend in frontends:
   name=FRONTENDS[frontend];src=source_dir/f'{name}-harness.cpp';obj=output/'build'/f'{name}-harness.o';dep=output/'build'/f'{name}-harness.d';probe=output/f'{name}-optimized-probe'
-  tasks.append({'name':f'compile-{name}','source':str(src),'output':str(obj),'dependency':str(dep),'argv':compile_command(src,boundary/'upstream',obj,dep)})
+  tasks.append({'name':f'compile-{name}','source':str(src),'output':str(obj),'dependency':str(dep),'argv':compile_command(src,boundary/'upstream',obj,dep)+(['-fno-access-control'] if frontend=='bubble' else [])})
   tasks.append({'name':f'link-{name}','output':str(probe),'argv':['g++','-o',str(probe),*objects,str(obj),'-ldl','-lm','-pthread']})
  return tasks
 def main():

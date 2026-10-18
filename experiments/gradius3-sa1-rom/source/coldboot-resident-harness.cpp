@@ -109,9 +109,9 @@ static unsigned peek(SuperFamicom::SA1&c,unsigned a){a&=0xffffff;if((a&0xfe0000)
 static unsigned word(SuperFamicom::SA1&c,unsigned a){return peek(c,a)|(peek(c,a+1)<<8);}
 static unsigned lng(SuperFamicom::SA1&c,unsigned a){return word(c,a)|(peek(c,a+2)<<16);}
 static uint64_t mixed_context_bad=0;
-template<class C> static void checkMixed(C&c){unsigned pc=c.r.pc.d;for(unsigned bank:{0x11u,0x31u})for(unsigned operand:{0u,2u,3u})if(pc==(bank<<16|0x9200u+operand*0x20u)){unsigned address=c.r.y.w+operand;if(((uint8_t)c.r.p&0x30)||c.r.b!=1||address==0x1fff)mixed_context_bad++;}}
+template<class C> static void checkMixed(C&c){unsigned pc=c.r.pc.d;if((pc==0x119400||pc==0x319400)&&(((uint8_t)c.r.p&0x30)||c.r.b!=1||c.r.d.w!=0x6000))mixed_context_bad++;for(unsigned bank:{0x11u,0x31u})for(unsigned operand:{0u,2u,3u})if(pc==(bank<<16|0x9200u+operand*0x20u)){unsigned address=c.r.y.w+operand;if(((uint8_t)c.r.p&0x30)||c.r.b!=1||address==0x1fff)mixed_context_bad++;}}
 static bool resident_active=false;static std::map<unsigned,uint64_t> sa1_escape;static unsigned lastsa1pc=0;static std::map<std::pair<unsigned,unsigned>,uint64_t> escape_edges;
-static void auditSA1(SuperFamicom::SA1&c){if(!resident_active)return;checkMixed(c);unsigned pc=c.r.pc.d,p=(uint8_t)c.r.p,op=peek(c,pc),region=4;if(pc>=0x400&&pc<0x46e)return;if(!((pc>=0x208000&&pc<0x300000&&(pc&0x8000))||(pc>=0x118400&&pc<0x11841e)||(pc>=0x118b00&&pc<0x118b14)||(pc>=0x319000&&pc<0x319300))){sa1_escape[pc]++;escape_edges[{lastsa1pc,pc}]++;if(pc>=0x100000)return;}
+static void auditSA1(SuperFamicom::SA1&c){if(!resident_active)return;checkMixed(c);unsigned pc=c.r.pc.d,p=(uint8_t)c.r.p,op=peek(c,pc),region=4;if(pc>=0x400&&pc<0x46e)return;if(!((pc>=0x208000&&pc<0x300000&&(pc&0x8000))||(pc>=0x118400&&pc<0x11841e)||(pc>=0x118b00&&pc<0x118b14)||(pc>=0x319000&&pc<0x319300)||(pc>=0x319400&&pc<0x31941a))){sa1_escape[pc]++;escape_edges[{lastsa1pc,pc}]++;if(pc>=0x100000)return;}
  if(fast_guarded)return;
  unsigned n=lengths[op];n=n=='M'?(p&32?2:3):n=='X'?(p&16?2:3):n-'0';unsigned arg=0;for(unsigned i=1;i<n;i++)arg|=peek(c,(pc&0xff0000)|((pc+i)&0xffff))<<((i-1)*8);
  auto &v=sites[{region,pc,p,c.r.b,c.r.d.w}];v.count++;v.op=op;v.arg=arg;

@@ -1,0 +1,226 @@
+{
+  "rom_sha256": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+  "fresh_boot": true,
+  "fresh_chain_sha256": "359e07d33b0472ebd24a3c7db99a1fc8628a5f3b46aa2526ac5ed0d31228a2ed",
+  "before_bubble": {
+    "prefix": "fix3-bubble-1200",
+    "input_hashes": {
+      "bubble-observation-probe": "fa3ab984168ef4e049a47fa3870c4d0a694d7e1571f81e644a67f1328f1a5e3f",
+      "rebuilt-fix3.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+      "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+      "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+      "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+      "stage2.state": "9c6b110f4c4d0f3bce5031344008d6ecbd403d224d63675cae4f12f928c37f92"
+    },
+    "frames": 1200,
+    "assisted_player_death_inhibition": true,
+    "metrics": {
+      "fast_guarded": 0,
+      "effective_address_audit": 1,
+      "ops": 15112510,
+      "saops": 53416855,
+      "accepted": 1200,
+      "completed": 1200,
+      "dispatch": 1200,
+      "oam": 1200,
+      "sa1_escape_sites": 0,
+      "mixed_context_bad": 0,
+      "migration_checks": 0,
+      "migration_bad": 0,
+      "publications": 1200,
+      "publication_bad": 0,
+      "publication_byte_bad": 0,
+      "vram_bw_bytes": 387200,
+      "vram_bw_byte_bad": 0,
+      "vram_original_wram_bytes": 0,
+      "save_video_frames": 0,
+      "save_updates": 0,
+      "save_accepted": 0,
+      "save_audio_samples": 0,
+      "save_sa1_cycles": 4,
+      "audio_samples": 1916974,
+      "audio_hash_fnv64": 17228628474634480775,
+      "audio_energy": 20956.7
+    },
+    "returncode": 0,
+    "wall_seconds": 17.191438494999602,
+    "state_sha256": "53d7e9b61ba879a2c975a8bfa793efd61d2804b12a7fb7fafe7d4e7569676ac1",
+    "audit_sha256": "e410776eba628b5689e4c77934250de94eb849b73177d660e647bf7599a4cf1e"
+  },
+  "freeze": {
+    "prefix": "fix3-bubble-2400",
+    "input_hashes": {
+      "bubble-observation-probe": "fa3ab984168ef4e049a47fa3870c4d0a694d7e1571f81e644a67f1328f1a5e3f",
+      "rebuilt-fix3.sfc": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+      "coldboot-sa1.bml": "fee5beaad1390c55fb9e149b4a71172d05f73b2511240aa7925481e2571c656e",
+      "ipl.rom": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+      "fire1200.txt": "d8f20fe86085c5319770a1a457db63cce605dd53b38bd6d7a34c916ce9e8cbf9",
+      "fix3-bubble-1200.state": "53d7e9b61ba879a2c975a8bfa793efd61d2804b12a7fb7fafe7d4e7569676ac1"
+    },
+    "frames": 1200,
+    "assisted_player_death_inhibition": true,
+    "metrics": {
+      "fast_guarded": 0,
+      "effective_address_audit": 1,
+      "ops": 17583458,
+      "saops": 16548354,
+      "accepted": 369,
+      "completed": 368,
+      "dispatch": 369,
+      "oam": 368,
+      "sa1_escape_sites": 1384,
+      "mixed_context_bad": 0,
+      "migration_checks": 0,
+      "migration_bad": 0,
+      "publications": 369,
+      "publication_bad": 0,
+      "publication_byte_bad": 0,
+      "vram_bw_bytes": 115756,
+      "vram_bw_byte_bad": 0,
+      "vram_original_wram_bytes": 0,
+      "save_video_frames": 0,
+      "save_updates": 0,
+      "save_accepted": 0,
+      "save_audio_samples": 0,
+      "save_sa1_cycles": 0,
+      "audio_samples": 1916806,
+      "audio_hash_fnv64": 3694956970922095661,
+      "audio_energy": 18578.9
+    },
+    "returncode": 10,
+    "wall_seconds": 13.610501092998675,
+    "state_sha256": "34c10ce50a23570db44518fc378408ed48803b940c6da9698e697fd60b3d1b00",
+    "audit_sha256": "edd58e2de3a250649116c99fd2ae05d6300b327828fa38fbc3a61339356e5a66"
+  },
+  "failure": "At timer128A1216 the type38 indirect dispatch at22977D enters220000; blue animation bands absent. Both reported symptoms reproduced without foreign save states.",
+  "same_assistance": "D4/D5-only death inhibition does not mask this fault.",
+  "causal_diagnostics": [
+    {
+      "prefix": "candidate2-crossstate-diagnostic",
+      "cross_version_state": true,
+      "acceptance_evidence": false,
+      "result": "Restores boundary animation and passes first bubble entry, then exposes child39 indirect jump22979A."
+    },
+    {
+      "prefix": "candidate3-crossstate-diagnostic",
+      "cross_version_state": true,
+      "acceptance_evidence": false,
+      "result": "Child39 repair advances1200 updates without escape; not fresh-boot acceptance."
+    },
+    {
+      "prefix": "candidate4-bubble-6000",
+      "cross_version_state": false,
+      "acceptance_evidence": false,
+      "result": "Updates continue but type42 call228584 escapes to028324; final candidate adds exact long_control28584."
+    }
+  ],
+  "additional_boss_failure": {
+    "candidate5_rom_sha256": "af7f34da3bfff84a00563f00865c01aa2f8f36081921d6adc70b6450988abaa4",
+    "prefix": "candidate5-next-boss-400",
+    "parent_own_rom_bubble_state_sha256": "2d1651b88c5d83cc8aaa29c105ca04e3a17675fe06c2cfb7218f36539d04a551",
+    "timer128a": 3632,
+    "metrics": {
+      "fast_guarded": 0,
+      "effective_address_audit": 1,
+      "ops": 6302023,
+      "saops": 6957075,
+      "accepted": 1,
+      "completed": 0,
+      "dispatch": 1,
+      "oam": 0,
+      "sa1_escape_sites": 377,
+      "mixed_context_bad": 0,
+      "migration_checks": 0,
+      "migration_bad": 0,
+      "publications": 1,
+      "publication_bad": 0,
+      "publication_byte_bad": 0,
+      "vram_bw_bytes": 56,
+      "vram_bw_byte_bad": 0,
+      "vram_original_wram_bytes": 0,
+      "save_video_frames": 0,
+      "save_updates": 0,
+      "save_accepted": 0,
+      "save_audio_samples": 0,
+      "save_sa1_cycles": 20,
+      "audio_samples": 638950,
+      "audio_hash_fnv64": 1493434522336780907,
+      "audio_energy": 3773.42
+    },
+    "access_check": {
+      "audit": "candidate5-next-boss-400.audit.tsv",
+      "contexts": 1771,
+      "original_startup_contexts_exempted": 0,
+      "unexpected_wram_accesses": [
+        {
+          "pc": "229a39",
+          "mode": "absolute",
+          "d": "6000",
+          "dbr": "1",
+          "effective": "0x1092e"
+        },
+        {
+          "pc": "229a59",
+          "mode": "absolute",
+          "d": "6000",
+          "dbr": "1",
+          "effective": "0x10906"
+        },
+        {
+          "pc": "229a76",
+          "mode": "indirectPC",
+          "d": "6000",
+          "dbr": "1",
+          "effective": "0x220000"
+        }
+      ],
+      "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+    },
+    "result": "Immediate next update stalls at boss entry. This held the bubble-only candidate from release."
+  },
+  "boss_causal_diagnostics": {
+    "cross_version_state": true,
+    "acceptance_evidence": false,
+    "candidate6_initial_boss_motion": "84-site handler closure restores movement/defeat but SCPU animation and score audit still fail.",
+    "candidate6_access_failures": [
+      {
+        "audit": "candidate6-boss-crossstate-1200.audit.tsv",
+        "contexts": 5801,
+        "original_startup_contexts_exempted": 0,
+        "unexpected_wram_accesses": [
+          {
+            "pc": "a02e",
+            "mode": "absolute",
+            "d": "6000",
+            "dbr": "1",
+            "effective": "0x10910"
+          }
+        ],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      },
+      {
+        "audit": "candidate6-boss-crossstate-2400.audit.tsv",
+        "contexts": 6814,
+        "original_startup_contexts_exempted": 0,
+        "unexpected_wram_accesses": [
+          {
+            "pc": "208d47",
+            "mode": "absolute",
+            "d": "6000",
+            "dbr": "1",
+            "effective": "0x11f40"
+          },
+          {
+            "pc": "208d4a",
+            "mode": "absoluteY",
+            "d": "6000",
+            "dbr": "1",
+            "effective": "0x11f44"
+          }
+        ],
+        "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+      }
+    ],
+    "candidate7_result": "Additional animation type4 queue/bank conversion and score comparisons remove audit failures and left-edge graphics corruption. Final fresh-boot validation is separate."
+  }
+}

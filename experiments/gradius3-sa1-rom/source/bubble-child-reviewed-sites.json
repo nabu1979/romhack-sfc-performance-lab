@@ -1,0 +1,96 @@
+{
+  "low_absolute": [],
+  "long_wram": [],
+  "indirect_jump": [
+    169882
+  ],
+  "long_control": [],
+  "review": {
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "scope": "Type39 child dispatch reached by splitting type38; shared body97AB..99E2 already reviewed in bubble-reviewed-sites.json",
+    "expected_sites": [
+      {
+        "pc": 169882,
+        "pc_hex": "02979A",
+        "kind": "indirect_jump",
+        "opcode": 108,
+        "operand": 0,
+        "expected_hex": "6c 00 00",
+        "replacement_hex": "6c 00 60",
+        "apply_to": "both resident copies",
+        "reason": "Indirect dispatch scratch DP00 is6000 after migration; DBR01/M16/X16 verified dynamically"
+      }
+    ],
+    "dynamic_evidence": {
+      "audit": "private/candidate2-crossstate-diagnostic.audit.tsv",
+      "pc": "22979a",
+      "region": "4",
+      "p": "4",
+      "dbr": "1",
+      "d": "6000",
+      "count": 1,
+      "effective": "220000",
+      "pointer": "0",
+      "interpretation": "Unrelocated JMP($0000) escaped to220000; only unexpected RAM site in parent audit."
+    },
+    "closure": [
+      {
+        "type": 55,
+        "entry": 169812,
+        "descriptor": 123183,
+        "split_list": 123643,
+        "child_type": 56,
+        "child_count": 4,
+        "slot_begin": 3072,
+        "slot_end": 3328
+      },
+      {
+        "type": 56,
+        "entry": 169841,
+        "descriptor": 123191,
+        "split_list": 123667,
+        "child_type": 57,
+        "child_count": 4,
+        "slot_begin": 3328,
+        "slot_end": 3584
+      },
+      {
+        "type": 57,
+        "entry": 169870,
+        "descriptor": 123199,
+        "split_list": 123691,
+        "child_type": 0,
+        "child_count": 0
+      }
+    ],
+    "typed_exclusions": [
+      {
+        "pc": 169875,
+        "expected_hex": "bf 9d 97 02",
+        "reason": "ROM state dispatch table load stays bank02, not relocated as control operand"
+      },
+      {
+        "pc": 169893,
+        "expected_hex": "a0 3f e1",
+        "reason": "Y receives ROM descriptorE13F under DBR01, not RAM offset"
+      },
+      {
+        "pc": 169896,
+        "expected_hex": "4c ab 97",
+        "reason": "Near JMP automatically remains in current cloned bank22; do not add200000 or6000"
+      }
+    ],
+    "state_table": {
+      "address": 169885,
+      "targets": [
+        38821,
+        38903,
+        39218,
+        39356
+      ]
+    },
+    "split_semantics": "Shared9932 reads descriptor type/count/slot bounds, loops count+1 children, and calls shared8191/81B1. All shared calls/RAM sites already covered by24-site bubble inventory. Zero child type atE32B branches directly to999E; no type3A descendant.",
+    "not_included": "Type36 is a separate ancestor with its own graphics-queue constructor and bank7F word; not needed for37->38->39 split closure. Type3A dispatchE426 is not referenced by these child lists.",
+    "limits": "One observed child branch plus source-traced finite descendant closure; not every stage object or natural-playthrough claim."
+  }
+}

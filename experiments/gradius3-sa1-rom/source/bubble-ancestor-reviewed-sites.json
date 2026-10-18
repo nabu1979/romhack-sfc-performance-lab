@@ -1,0 +1,127 @@
+{
+  "low_absolute": [
+    169798
+  ],
+  "long_wram": [],
+  "indirect_jump": [
+    169780
+  ],
+  "long_control": [],
+  "review": {
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "scope": "Stage2 later type36 large-bubble ancestor; exact original script proves two entry events. Dynamic traversal pending.",
+    "expected_sites": [
+      {
+        "pc": 169780,
+        "pc_hex": "029734",
+        "kind": "indirect_jump",
+        "expected_hex": "6c 00 00",
+        "replacement_hex": "6c 00 60",
+        "apply_to": "both resident copies",
+        "reason": "State-dispatch scratch DP00 relocated to6000"
+      },
+      {
+        "pc": 169798,
+        "pc_hex": "029746",
+        "kind": "low_absolute",
+        "expected_hex": "8e f6 12",
+        "replacement_hex": "8e f6 72",
+        "apply_to": "both resident copies",
+        "reason": "Type36 records object slot in shared logical RAM12F6 after restoring DBR01"
+      }
+    ],
+    "typed_bank_constructor": {
+      "pc": 169741,
+      "pc_hex": "02970D",
+      "expected_hex": "a9 7f 00",
+      "replacement_hex": "a9 41 00",
+      "apply_to": "both resident copies",
+      "reason": "M16 source-bank word stored in DMA queue[Y+8]; source offset is ROM tableE331, bank must name migrated BW-RAM41",
+      "integration": "Add exact constructor to build_coldboot_resident.py typed queue-source-bank word list; no generic bank scan"
+    },
+    "spawn_events": [
+      {
+        "pc": 114028,
+        "expected_hex": "08 50 b1 36",
+        "kind": 1,
+        "type": 54,
+        "world_x": 2560,
+        "timer_threshold_exclusive": 2264,
+        "first_aligned_timer": 2272
+      },
+      {
+        "pc": 114060,
+        "expected_hex": "88 5c 50 36",
+        "kind": 0,
+        "type": 54,
+        "world_x": 2960,
+        "timer_threshold_exclusive": 2664,
+        "first_aligned_timer": 2672
+      }
+    ],
+    "dispatch": {
+      "table_site": 112848,
+      "handler": 169695,
+      "state_table": 169783,
+      "state_targets": [
+        38719,
+        38903,
+        39218,
+        39356
+      ]
+    },
+    "child_closure": {
+      "descriptor": 123175,
+      "split_list": 123619,
+      "child_type": 55,
+      "child_count": 4,
+      "slot_begin": 2816,
+      "slot_end": 3072,
+      "continuation": "37->38->39->zero, proven in bubble-child-reviewed-sites.json"
+    },
+    "already_translated_dbr": {
+      "pc": 169712,
+      "expected_hex": "a9 7e 48 ab",
+      "replacement_hex": "a9 40 48 ab"
+    },
+    "unchanged_queue_store_sites": [
+      169721,
+      169727,
+      169733,
+      169738,
+      169744,
+      169750
+    ],
+    "unchanged_queue_store_operands": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      9
+    ],
+    "typed_exclusions": [
+      {
+        "pc": 169703,
+        "expected_hex": "b9 31 e3",
+        "reason": "ROM source-offset tableE331 under DBR01"
+      },
+      {
+        "pc": 169773,
+        "expected_hex": "bf 37 97 02",
+        "reason": "ROM state table remains bank02"
+      },
+      {
+        "pc": 169806,
+        "expected_hex": "a0 27 e1",
+        "reason": "ROM descriptorE127, not lowRAM index"
+      },
+      {
+        "pc": 169809,
+        "expected_hex": "4c ab 97",
+        "reason": "Near control remains in cloned current bank22"
+      }
+    ],
+    "limits": "Verified source reachability and static instruction typing. Runtime progression through later type36 spawns and DMA output remain to be established."
+  }
+}

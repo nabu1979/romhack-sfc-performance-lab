@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "release": "Gradius III JP SA-1 Normal Fix4",
+  "date": "2026-10-18",
+  "source_rom_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+  "rom_sha256": "90556d1ad55a6a74338810bdc8b3705fc897edcfec3ea80a38043016abb30dd6",
+  "baseline_fix3_sha256": "72a72f8bae939941e367ab6b291055dfb5f9eeb49e233adc96c0177edca8ee35",
+  "changed_rom_bytes_including_checksums": 276,
+  "sa1_acceleration_retained": true,
+  "rom_contains_test_assistance": false,
+  "finite_validation_complete": true,
+  "menu": {
+    "checks": 38,
+    "logical_sequence_and_final_equipment_match_original": true,
+    "audit_contexts": 5149,
+    "unexpected_accesses": 0
+  },
+  "bubble": {
+    "fresh_boot_own_rom_chain": true,
+    "full_audit_frames": 6400,
+    "terminal": {
+      "timer128a": 3631,
+      "script_cursor_cc": 48640,
+      "animation_slot_zero": true,
+      "bubble_slots": []
+    },
+    "type36_presence_intervals": [
+      [
+        2272,
+        2316
+      ],
+      [
+        2672,
+        2721
+      ]
+    ],
+    "upper_lower_animation_and_green_bubbles_visually_verified": true,
+    "removal_event_and_band_disappearance_match_original": true
+  },
+  "stage2_boss": {
+    "full_audit_frames": 2400,
+    "vulnerable_hp_steps": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "normal_damage_death_effect_seen": true,
+    "natural_stage3_entry": true,
+    "stage3_observed_video_frames": 946,
+    "boss_graphics_compared_to_original": true
+  },
+  "traversal_assistance": "Separate frontend keeps only D4/D5=0001 during active play. Normal shots; no boss HP/CE/stage/timer writes. Not an unassisted full playthrough.",
+  "demo": {
+    "fresh_boot": true,
+    "frames": 45600,
+    "segments": 38,
+    "selector_order": [
+      1,
+      2,
+      3,
+      0,
+      1
+    ],
+    "wrapped_completed_updates": 855,
+    "full_audit": true,
+    "assistance": false,
+    "matches_historical_fix3_lifecycle_outcomes": true,
+    "new_equal_update_source_controls": false
+  },
+  "tests": {
+    "passed": 236,
+    "skipped": 0
+  },
+  "observer_noninterference": {
+    "frames": 120,
+    "state_ram_video_logs_audio_equal": true
+  },
+  "bps": {
+    "patch_sha256": "9048a56538029c3aa0c1215031d87cd8af6b61655e59f32053e3bc7848e58ff5",
+    "patch_bytes": 19530,
+    "target_sha256": "90556d1ad55a6a74338810bdc8b3705fc897edcfec3ea80a38043016abb30dd6",
+    "clean_source_roundtrip_equal": true,
+    "changed_rom_bytes_from_fix3": 276,
+    "source_read_bytes": 524257,
+    "target_literal_bytes": 7717,
+    "source_copy_bytes": 1044804,
+    "target_copy_bytes": 2617526
+  },
+  "report_sha256": {
+    "fix4-bps-review.json": "ca896f5bdbcedeb466454b895fc5ce43ff17263c8bc0ad139204f369ba2d59f0",
+    "fix4-bubble-review.json": "205ef46f5179de1632e9ec6850e19cad367e2cd82938457873d5b02a8bc75f04",
+    "fix4-demo-rotation-review.json": "3720884a211a752cb053e01431bcdf9010441d14bd5fbcfaf5e7ec3071ca1764",
+    "fix4-menu-review.json": "8b5bfbe17d7614f5a0505e7fe71f56898fb6d211823630515ba8426ad42d334b",
+    "fix4-negative-and-causal-review.json": "ef2cf662149e1f1b9d29113dbe41fca62d43f96cc8f688c6008f89cf93350ee6",
+    "fix4-observer-review.json": "a8b2ecba291f4205eea8d84ce5166067fb7f66e7b9a86a016cf919ae3e18b876",
+    "fix4-release-tests.json": "cb49db749aac4f95cc1b52e74382ce0e067217612cf2f329f1568269ded1b2a6",
+    "fix4-stage-transition-review.json": "82959dc689d93d64e3edc820d0ea2bf6eb1fbba5c7a650de86ab474084b8071e",
+    "fix4-stage2-boss-review.json": "8bb1a30b90983608e354a3598730b36fce40971fdb3366105f32e41e7274f86c"
+  },
+  "limitations": [
+    "Finite prepared-emulator validation, not hardware or whole-game certification.",
+    "Later stage3 beyond observed entry, later stages, all weapon combinations and two-player play are untested.",
+    "Reset/title-start required for initial use; cross-version save states used only for labelled causal diagnostics."
+  ]
+}

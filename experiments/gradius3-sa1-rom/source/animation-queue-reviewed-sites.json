@@ -1,0 +1,231 @@
+{
+  "low_absolute": [],
+  "long_wram": [
+    40882,
+    40889,
+    40896,
+    40903,
+    40910,
+    40917
+  ],
+  "indirect_jump": [],
+  "long_control": [],
+  "review": {
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "scope": "Only six typed destination stores in animation type2 ROM-descriptor copy loop; does not globally rewrite bank7E",
+    "expected_sites": [
+      {
+        "pc": 40882,
+        "pc_hex": "009FB2",
+        "kind": "long_wram",
+        "opcode": 159,
+        "operand": 8257536,
+        "expected_hex": "9f 00 00 7e",
+        "replacement_hex": "9f 00 00 40",
+        "apply_to": "both resident copies",
+        "reason": "Typed 11-byte queued DMA record destination; X remains logical queue offset from DP4E"
+      },
+      {
+        "pc": 40889,
+        "pc_hex": "009FB9",
+        "kind": "long_wram",
+        "opcode": 159,
+        "operand": 8257538,
+        "expected_hex": "9f 02 00 7e",
+        "replacement_hex": "9f 02 00 40",
+        "apply_to": "both resident copies",
+        "reason": "Typed 11-byte queued DMA record destination; X remains logical queue offset from DP4E"
+      },
+      {
+        "pc": 40896,
+        "pc_hex": "009FC0",
+        "kind": "long_wram",
+        "opcode": 159,
+        "operand": 8257540,
+        "expected_hex": "9f 04 00 7e",
+        "replacement_hex": "9f 04 00 40",
+        "apply_to": "both resident copies",
+        "reason": "Typed 11-byte queued DMA record destination; X remains logical queue offset from DP4E"
+      },
+      {
+        "pc": 40903,
+        "pc_hex": "009FC7",
+        "kind": "long_wram",
+        "opcode": 159,
+        "operand": 8257542,
+        "expected_hex": "9f 06 00 7e",
+        "replacement_hex": "9f 06 00 40",
+        "apply_to": "both resident copies",
+        "reason": "Typed 11-byte queued DMA record destination; X remains logical queue offset from DP4E"
+      },
+      {
+        "pc": 40910,
+        "pc_hex": "009FCE",
+        "kind": "long_wram",
+        "opcode": 159,
+        "operand": 8257544,
+        "expected_hex": "9f 08 00 7e",
+        "replacement_hex": "9f 08 00 40",
+        "apply_to": "both resident copies",
+        "reason": "Typed 11-byte queued DMA record destination; X remains logical queue offset from DP4E"
+      },
+      {
+        "pc": 40917,
+        "pc_hex": "009FD5",
+        "kind": "long_wram",
+        "opcode": 159,
+        "operand": 8257545,
+        "expected_hex": "9f 09 00 7e",
+        "replacement_hex": "9f 09 00 40",
+        "apply_to": "both resident copies",
+        "reason": "Typed 11-byte queued DMA record destination; X remains logical queue offset from DP4E"
+      }
+    ],
+    "unchanged_typed_reads": [
+      {
+        "pc": 40877,
+        "pc_hex": "009FAD",
+        "expected_hex": "b9 00 00",
+        "reason": "ROM descriptor source under DBR01, Y>=8000; do not relocate low absolute operand.9FCB is separately replaced by bank-word adapter."
+      },
+      {
+        "pc": 40886,
+        "pc_hex": "009FB6",
+        "expected_hex": "b9 02 00",
+        "reason": "ROM descriptor source under DBR01, Y>=8000; do not relocate low absolute operand.9FCB is separately replaced by bank-word adapter."
+      },
+      {
+        "pc": 40893,
+        "pc_hex": "009FBD",
+        "expected_hex": "b9 04 00",
+        "reason": "ROM descriptor source under DBR01, Y>=8000; do not relocate low absolute operand.9FCB is separately replaced by bank-word adapter."
+      },
+      {
+        "pc": 40900,
+        "pc_hex": "009FC4",
+        "expected_hex": "b9 06 00",
+        "reason": "ROM descriptor source under DBR01, Y>=8000; do not relocate low absolute operand.9FCB is separately replaced by bank-word adapter."
+      },
+      {
+        "pc": 40907,
+        "pc_hex": "009FCB",
+        "expected_hex": "b9 08 00",
+        "reason": "ROM descriptor source under DBR01, Y>=8000; do not relocate low absolute operand.9FCB is separately replaced by bank-word adapter."
+      },
+      {
+        "pc": 40914,
+        "pc_hex": "009FD2",
+        "expected_hex": "b9 09 00",
+        "reason": "ROM descriptor source under DBR01, Y>=8000; do not relocate low absolute operand.9FCB is separately replaced by bank-word adapter."
+      }
+    ],
+    "dynamic_evidence": {
+      "audit": "private/fix3-bubble-2400.audit.tsv",
+      "contexts": [
+        {
+          "region": "3",
+          "pc": "9fb2",
+          "p": "4",
+          "dbr": "1",
+          "d": "6000",
+          "count": "46",
+          "op": "9f",
+          "arg": "7e0000",
+          "mode": "absoluteLongX",
+          "xmin": "282c",
+          "xmax": "284d",
+          "ymin": "9017",
+          "ymax": "9058",
+          "effective": "7e282c,7e2837,7e2842,7e284d,"
+        },
+        {
+          "region": "3",
+          "pc": "9fb9",
+          "p": "4",
+          "dbr": "1",
+          "d": "6000",
+          "count": "46",
+          "op": "9f",
+          "arg": "7e0002",
+          "mode": "absoluteLongX",
+          "xmin": "282c",
+          "xmax": "284d",
+          "ymin": "9017",
+          "ymax": "9058",
+          "effective": "7e282e,7e2839,7e2844,7e284f,"
+        },
+        {
+          "region": "3",
+          "pc": "9fc0",
+          "p": "4",
+          "dbr": "1",
+          "d": "6000",
+          "count": "46",
+          "op": "9f",
+          "arg": "7e0004",
+          "mode": "absoluteLongX",
+          "xmin": "282c",
+          "xmax": "284d",
+          "ymin": "9017",
+          "ymax": "9058",
+          "effective": "7e2830,7e283b,7e2846,7e2851,"
+        },
+        {
+          "region": "3",
+          "pc": "9fc7",
+          "p": "4",
+          "dbr": "1",
+          "d": "6000",
+          "count": "46",
+          "op": "9f",
+          "arg": "7e0006",
+          "mode": "absoluteLongX",
+          "xmin": "282c",
+          "xmax": "284d",
+          "ymin": "9017",
+          "ymax": "9058",
+          "effective": "7e2832,7e283d,7e2848,7e2853,"
+        },
+        {
+          "region": "3",
+          "pc": "9fce",
+          "p": "4",
+          "dbr": "1",
+          "d": "6000",
+          "count": "46",
+          "op": "9f",
+          "arg": "7e0008",
+          "mode": "absoluteLongX",
+          "xmin": "282c",
+          "xmax": "284d",
+          "ymin": "9017",
+          "ymax": "9058",
+          "effective": "7e2834,7e283f,7e284a,7e2855,"
+        },
+        {
+          "region": "3",
+          "pc": "9fd5",
+          "p": "4",
+          "dbr": "1",
+          "d": "6000",
+          "count": "46",
+          "op": "9f",
+          "arg": "7e0009",
+          "mode": "absoluteLongX",
+          "xmin": "282c",
+          "xmax": "284d",
+          "ymin": "9017",
+          "ymax": "9058",
+          "effective": "7e2835,7e2840,7e284b,7e2856,"
+        }
+      ],
+      "interpretation": "All six stores execute with X pointing to logical queue locations; stale physical WRAM writes bypass migrated BW-RAM queue."
+    },
+    "integration_order": "Merge six long_wram entries before base resident builder; then install animation_bank_adapter after base relocation.9FCE is intentionally superseded by helper store400008+X.",
+    "helper_overlap": {
+      "site": 40910,
+      "final_behavior": "Caller9FCB..9FD1 becomesJSL+NOP3; helper performs migrated400008+X bank-word store"
+    },
+    "limits": "Source and audit verification only; runtime fix validation remains separate."
+  }
+}

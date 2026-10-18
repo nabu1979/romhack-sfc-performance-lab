@@ -1,0 +1,266 @@
+{
+  "low_absolute": [
+    36120,
+    36126,
+    36167,
+    36170,
+    36175,
+    36178,
+    36181,
+    36184,
+    41006,
+    41017
+  ],
+  "long_wram": [
+    41027,
+    41034,
+    41041,
+    41048,
+    41055,
+    41062
+  ],
+  "indirect_jump": [],
+  "long_control": [],
+  "review": {
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "expected_sites": [
+      {
+        "pc": 36120,
+        "pc_hex": "008D18",
+        "kind": "low_absolute",
+        "expected_hex": "99 44 1f",
+        "replacement_hex": "99 44 7f",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 36126,
+        "pc_hex": "008D1E",
+        "kind": "low_absolute",
+        "expected_hex": "99 46 1f",
+        "replacement_hex": "99 46 7f",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 36167,
+        "pc_hex": "008D47",
+        "kind": "low_absolute",
+        "expected_hex": "ad 40 1f",
+        "replacement_hex": "ad 40 7f",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 36170,
+        "pc_hex": "008D4A",
+        "kind": "low_absolute",
+        "expected_hex": "d9 44 1f",
+        "replacement_hex": "d9 44 7f",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 36175,
+        "pc_hex": "008D4F",
+        "kind": "low_absolute",
+        "expected_hex": "b9 44 1f",
+        "replacement_hex": "b9 44 7f",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 36178,
+        "pc_hex": "008D52",
+        "kind": "low_absolute",
+        "expected_hex": "8d 40 1f",
+        "replacement_hex": "8d 40 7f",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 36181,
+        "pc_hex": "008D55",
+        "kind": "low_absolute",
+        "expected_hex": "b9 46 1f",
+        "replacement_hex": "b9 46 7f",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 36184,
+        "pc_hex": "008D58",
+        "kind": "low_absolute",
+        "expected_hex": "8d 42 1f",
+        "replacement_hex": "8d 42 7f",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 41006,
+        "pc_hex": "00A02E",
+        "kind": "low_absolute",
+        "expected_hex": "ad 10 09",
+        "replacement_hex": "ad 10 69",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 41017,
+        "pc_hex": "00A039",
+        "kind": "low_absolute",
+        "expected_hex": "ad 3e 09",
+        "replacement_hex": "ad 3e 69",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 41027,
+        "pc_hex": "00A043",
+        "kind": "long_wram",
+        "expected_hex": "9f 00 00 7e",
+        "replacement_hex": "9f 00 00 40",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 41034,
+        "pc_hex": "00A04A",
+        "kind": "long_wram",
+        "expected_hex": "9f 02 00 7e",
+        "replacement_hex": "9f 02 00 40",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 41041,
+        "pc_hex": "00A051",
+        "kind": "long_wram",
+        "expected_hex": "9f 04 00 7e",
+        "replacement_hex": "9f 04 00 40",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 41048,
+        "pc_hex": "00A058",
+        "kind": "long_wram",
+        "expected_hex": "9f 06 00 7e",
+        "replacement_hex": "9f 06 00 40",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 41055,
+        "pc_hex": "00A05F",
+        "kind": "long_wram",
+        "expected_hex": "9f 08 00 7e",
+        "replacement_hex": "9f 08 00 40",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      },
+      {
+        "pc": 41062,
+        "pc_hex": "00A066",
+        "kind": "long_wram",
+        "expected_hex": "9f 09 00 7e",
+        "replacement_hex": "9f 09 00 40",
+        "apply_to": "both resident physical copies100000 and200000; leave pre-migration startup physical copy0 untouched"
+      }
+    ],
+    "typed_bank_constructor": {
+      "pc": 41052,
+      "expected_hex": "a9 7f 00",
+      "replacement_hex": "a9 41 00",
+      "reason": "M16 immediate DMA source bank for boss animation type4; not a ROM bank or general literal. Both resident copies only; add explicit guarded constructor patch to builder."
+    },
+    "typed_exclusions": [
+      {
+        "pc": 41045,
+        "expected_hex": "b9 06 92",
+        "reason": "ROM01:9206,Y source-offset table"
+      },
+      {
+        "pc": 41038,
+        "expected_hex": "a9 00 43",
+        "reason": "VRAM destination4300"
+      },
+      {
+        "pc": 41059,
+        "expected_hex": "a9 80 02",
+        "reason": "DMA length0280"
+      },
+      {
+        "pc": 41014,
+        "expected_hex": "4c 08 9f",
+        "reason": "Near JMP9F08 stays in mapped current bank"
+      },
+      {
+        "pc": 36084,
+        "expected_hex": "b9 92 80",
+        "reason": "ROM01:8092,Y score award table"
+      }
+    ],
+    "animation_entry": {
+      "type": 4,
+      "dispatch_table_site": 40787,
+      "target": 41006,
+      "descriptor": 102329,
+      "slot": 5264,
+      "owner_type": 137,
+      "owner_slot": 2304,
+      "producer": 170873,
+      "body_expected_hex": "ad 10 09 c9 89 00 f0 03 4c 08 9f ad 3e 09 0a a8 a6 4e a9 80 00 9f 00 00 7e a9 01 18 9f 02 00 7e a9 00 43 9f 04 00 7e b9 06 92 9f 06 00 7e a9 7f 00 9f 08 00 7e a9 80 02 9f 09 00 7e 8a 18 69 0b 00 85 4e a6 fc 6b",
+      "semantics": "Check owner slot0900 type89; use owner field093E to select ROM01:9206 source offset; append DMA mode80/1801, VRAM4300, source7F, length0280. Unrelocated0910 misreads owner and clears animation before queue production, plausibly explaining missing/garbled boss tile strip."
+    },
+    "score_semantics": "8CDF increments packed-BCD player score1F44/46,Y and saturates to09999999.8D3D..8D58 compares high score1F40/42 with player score. Equal high words reach observed8D47/4A; subsequent load/store sites and overflow clamp branches also require relocation. Existing8D01/04/09/0C/23/3D/40 and longcall8D39 are dependencies, not repeated additions.",
+    "mapping_evidence": {
+      "migration_register": 8736,
+      "value": 129,
+      "source": "tools/build_coldboot_resident.py IRAM worker before JML0081C2",
+      "scpu_pc": 41006,
+      "runtime_physical_offset": 1056814,
+      "interpretation": "PC00A02E after migration resolves through SA1 C-bank map to resident physical100000 copy. Ordinary low_absolute relocation patches this executing copy. Do not patch boot physical0 just because logged PC bank is00."
+    },
+    "dynamic_evidence": [
+      {
+        "file": "private/candidate6-boss-crossstate-1200.audit.tsv",
+        "pc": "00a02e",
+        "region": 3,
+        "p": "04",
+        "dbr": "01",
+        "d": "6000",
+        "count": 1,
+        "x": "1490",
+        "effective": "010910"
+      },
+      {
+        "file": "private/candidate6-boss-crossstate-2400.audit.tsv",
+        "pc": "208d47",
+        "region": 4,
+        "p": "07",
+        "dbr": "01",
+        "d": "6000",
+        "count": 13,
+        "y": "0000",
+        "effective": "011f40"
+      },
+      {
+        "file": "private/candidate6-boss-crossstate-2400.audit.tsv",
+        "pc": "208d4a",
+        "region": 4,
+        "p": "05",
+        "dbr": "01",
+        "d": "6000",
+        "count": 13,
+        "y": "0000",
+        "effective": "011f44"
+      }
+    ],
+    "dynamic_requirements": [
+      "A02E entryM16/X16 DBR01 D6000; afterfix verify owner check succeeds andA039 plus six queue stores actually run.",
+      "A05C M16 sourcebank mustbe0041, queueX unchanged logical offset; both residentcopies usebank40 destination.",
+      "8CDF explicitly REP10/REP20; score comparisons afterCLD, DBR01,D6000. Test equal-highword, greater-score and clamp branches."
+    ],
+    "already_reviewed_dependencies": {
+      "low_absolute": [
+        36097,
+        36100,
+        36105,
+        36108,
+        36131,
+        36157,
+        36160
+      ],
+      "long_control": [
+        36153
+      ]
+    },
+    "limits": "First A02E observed once because the wrong owner check clears its animation slot. Remaining body is source-traced closure, not yet dynamic coverage. Requires fresh/recovered pre-entry state after repair."
+  }
+}

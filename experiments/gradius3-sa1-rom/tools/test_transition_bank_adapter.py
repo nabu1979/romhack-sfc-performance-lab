@@ -45,7 +45,8 @@ class TransitionBankAdapterTests(unittest.TestCase):
     def test_exact_observer_allowance_without_generalized_bank(self):
         prior = ('(pc>=0x208000&&pc<0x300000&&(pc&0x8000))'
                  '||(pc>=0x118400&&pc<0x11841e)'
-                 '||(pc>=0x319000&&pc<0x319300)')
+                 '||(pc>=0x319000&&pc<0x319300)'
+                 '||(pc>=0x319400&&pc<0x31941a)')
         added = '||(pc>=0x118b00&&pc<0x118b14)'
         for name in ['coldboot-resident-harness.cpp', 'transition-diagnostic-harness.cpp']:
             text = (ROOT / 'source' / name).read_text()

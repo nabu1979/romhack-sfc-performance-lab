@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "logical_navigation_passed": true,
+  "original": {
+    "passed": true,
+    "frames": 1200,
+    "observable_checks": 38,
+    "deviation_count": 0,
+    "deviations": [],
+    "unverified_fields": [
+      "1502"
+    ],
+    "equipment_checked_separately": true
+  },
+  "candidate": {
+    "passed": true,
+    "frames": 1200,
+    "observable_checks": 38,
+    "deviation_count": 0,
+    "deviations": [],
+    "unverified_fields": [
+      "1502"
+    ],
+    "equipment_checked_separately": true
+  },
+  "logical_sequence": {
+    "passed": true,
+    "end_frame_exclusive": 930,
+    "method": "Run-length-compressed observed logical states; repeated-frame duration may differ. Compare only before final confirmation; gameplay reuse of menu RAM excluded.",
+    "fields": [
+      "main",
+      "phase",
+      "menu_state",
+      "preset",
+      "shield",
+      "edit_column",
+      "edit_phase",
+      "loadout_words"
+    ],
+    "original_states": 38,
+    "candidate_states": 38
+  },
+  "final_equipment": {
+    "passed": true,
+    "offsets_hex": [
+      "00BA",
+      "00BC",
+      "00BE",
+      "00C0",
+      "00C2",
+      "00C4"
+    ],
+    "expected": [
+      17,
+      2,
+      6,
+      2,
+      2,
+      2
+    ],
+    "original": [
+      17,
+      2,
+      6,
+      2,
+      2,
+      2
+    ],
+    "candidate": [
+      17,
+      2,
+      6,
+      2,
+      2,
+      2
+    ],
+    "original_candidate_equal": true
+  },
+  "limitations": [
+    "1502 is not recorded and is not proven by this checker.",
+    "No screenshot/pixel equality or complete gameplay-transition claim.",
+    "Settling checks use three frames immediately before the next planned input; sequence comparison ignores repeated-frame duration."
+  ],
+  "sha256": {
+    "original_csv": "d0010c7ec3bf1436f1db2ab9c17d797a8f0aa71766b2c422be47a03302e8e249",
+    "candidate_csv": "33fbe2c509fdf0fd42c88f309f3609ebdcf8c1448fa9b87ab981eb15814553e2",
+    "original_memory": "09fa3c087e3c83f2de46ba00709feb7af18de12c20caf61c6e5fee6885037752",
+    "candidate_memory": "b2ad1d237d7d39cdf551233b04a2342b62eccee26093195d3175b4fb608ad5b3",
+    "intent": "79165790d1f926276a99c62eff691eabe5a03e9d4441ab6ac3fa8a09e3a5875c"
+  },
+  "rom_sha256": "90556d1ad55a6a74338810bdc8b3705fc897edcfec3ea80a38043016abb30dd6",
+  "new_boot_own_rom_states": true,
+  "candidate_boot_state_sha256": "bd650a97093fcffbbdcb9fe9d48ae551671dcbd2e5adb71919a5de0581ef381d",
+  "original_boot_state_sha256": "c3f1e2b5a4b796e5c1b69ad474e83d65cd7216f724940ca6af16540f8e01c00d",
+  "access_check": {
+    "audit": "candidate7-menu-contract.audit.tsv",
+    "contexts": 5149,
+    "original_startup_contexts_exempted": 0,
+    "unexpected_wram_accesses": [],
+    "scope": "Resident SCPU and cloned SA1 observed memory accesses; optional original startup region with D<6000 is exempt; stack and non-WRAM block moves require separate typed review; SA1 system MMIO allowed only2200..23ff"
+  },
+  "invalid_initial_menu_attempt": "Earlier candidate5 reset invocation omitted the required960-frame menu-entry sequence; original and candidate both failed the start contract. Excluded from acceptance."
+}

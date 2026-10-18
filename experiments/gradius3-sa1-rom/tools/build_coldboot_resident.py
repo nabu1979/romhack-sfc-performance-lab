@@ -80,7 +80,7 @@ def build(source,inventory,expanded,low_long_sites,plant_start=False):
  # The type92 queued DMA item stores its source bank as a 16-bit word.
  # Its DBR constructor B6C4 is handled below; queue field offsets stay logical.
  # C8FD is the normal-start fixed-source VRAM fill queue, scratch2C00..2C43.
- for pc,old in [(0x02b6e1,0x7f),(0x933b,0x7e),(0xc8fd,0x7e)]:
+ for pc,old in [(0x02b6e1,0x7f),(0x933b,0x7e),(0xc8fd,0x7e),(0x02970d,0x7f),(0xa05c,0x7f)]:
   assert source[off(pc):off(pc)+3]==bytes([0xa9,old,0])
   both(pc+1,[old-0x3e,0])
  both(0x8172,[0,0x60])
@@ -118,6 +118,8 @@ def build(source,inventory,expanded,low_long_sites,plant_start=False):
   put(0x118c00,h.finish(),0x100000);put(0xb9e5,[0x22,0,0x8c,0x11,0xea],0x100000)
  from coldboot_mixed_pointer import install as install_mixed
  install_mixed(source,rom,put,off)
+ from animation_bank_adapter import install as install_animation_bank
+ install_animation_bank(source,rom,put,off)
  for base in [0,0x100000]:rom[base+0x7fd7]=12
  rom[0x7fdc:0x7fe0]=bytes([255,255,0,0]);check=sum(rom)&65535;rom[0x7fdc:0x7fe0]=struct.pack('<HH',check^65535,check)
  return bytes(rom),{'sha256':hashlib.sha256(rom).hexdigest(),'startup_bytes':len(c.b),'worker_bytes':len(s.b),'plant_start':plant_start,'scope':'normal stage order; full dispatch every stage in main state 4/substate 6 and attract state 2/phase 1/substate 6; finite validation, not whole-game certification'}

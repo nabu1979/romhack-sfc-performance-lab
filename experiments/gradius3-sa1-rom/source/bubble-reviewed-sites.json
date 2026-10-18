@@ -1,0 +1,533 @@
+{
+  "low_absolute": [
+    170072,
+    170079,
+    170332,
+    170365,
+    170373,
+    170385
+  ],
+  "long_wram": [],
+  "indirect_jump": [
+    169824,
+    169853
+  ],
+  "long_control": [
+    169939,
+    169956,
+    169971,
+    169977,
+    170062,
+    170114,
+    170126,
+    170205,
+    170269,
+    170279,
+    170347,
+    170359,
+    170417,
+    170424,
+    170430,
+    170436
+  ],
+  "review": {
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "status": "static candidate only; parent must correlate dynamic escapes before integration",
+    "scope": "Type37/38 stage2 bubble init, update, split/death and shared geometry helper; excludes type36 queued graphics constructor and type39 entry",
+    "stage2_script_pointer_site": 110154,
+    "stage2_script": 113640,
+    "type37_dispatch": 169812,
+    "type38_dispatch": 169841,
+    "known_spawn_descriptor_sites": [
+      113880,
+      113884,
+      113908,
+      113936
+    ],
+    "decoded_ranges": [
+      {
+        "start": 169812,
+        "end_exclusive": 169827
+      },
+      {
+        "start": 169835,
+        "end_exclusive": 169856
+      },
+      {
+        "start": 169864,
+        "end_exclusive": 169870
+      },
+      {
+        "start": 169899,
+        "end_exclusive": 170467
+      }
+    ],
+    "expected_sites": [
+      {
+        "pc": 169824,
+        "pc_hex": "029760",
+        "kind": "indirect_jump",
+        "opcode": 108,
+        "operand": 0,
+        "expected_hex": "6c 00 00",
+        "replacement_hex": "6c 00 60",
+        "apply_to": "both resident copies",
+        "reason": "Indirect dispatch scratch at relocated DP00"
+      },
+      {
+        "pc": 169853,
+        "pc_hex": "02977D",
+        "kind": "indirect_jump",
+        "opcode": 108,
+        "operand": 0,
+        "expected_hex": "6c 00 00",
+        "replacement_hex": "6c 00 60",
+        "apply_to": "both resident copies",
+        "reason": "Indirect dispatch scratch at relocated DP00"
+      },
+      {
+        "pc": 169939,
+        "pc_hex": "0297D3",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 170441,
+        "expected_hex": "22 c9 99 02",
+        "replacement_hex": "22 c9 99 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 169956,
+        "pc_hex": "0297E4",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164088,
+        "expected_hex": "22 f8 80 02",
+        "replacement_hex": "22 f8 80 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 169971,
+        "pc_hex": "0297F3",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164639,
+        "expected_hex": "22 1f 83 02",
+        "replacement_hex": "22 1f 83 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 169977,
+        "pc_hex": "0297F9",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164572,
+        "expected_hex": "22 dc 82 02",
+        "replacement_hex": "22 dc 82 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170062,
+        "pc_hex": "02984E",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 36063,
+        "expected_hex": "22 df 8c 00",
+        "replacement_hex": "22 df 8c 20",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170072,
+        "pc_hex": "029858",
+        "kind": "low_absolute",
+        "opcode": 173,
+        "operand": 4854,
+        "expected_hex": "ad f6 12",
+        "replacement_hex": "ad f6 72",
+        "apply_to": "both resident copies",
+        "reason": "Global logical RAM under restored DBR=01"
+      },
+      {
+        "pc": 170079,
+        "pc_hex": "02985F",
+        "kind": "low_absolute",
+        "opcode": 141,
+        "operand": 4854,
+        "expected_hex": "8d f6 12",
+        "replacement_hex": "8d f6 72",
+        "apply_to": "both resident copies",
+        "reason": "Global logical RAM under restored DBR=01"
+      },
+      {
+        "pc": 170114,
+        "pc_hex": "029882",
+        "kind": "long_control",
+        "opcode": 92,
+        "operand": 36276,
+        "expected_hex": "5c b4 8d 00",
+        "replacement_hex": "5c b4 8d 20",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170126,
+        "pc_hex": "02988E",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 170441,
+        "expected_hex": "22 c9 99 02",
+        "replacement_hex": "22 c9 99 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170205,
+        "pc_hex": "0298DD",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 163995,
+        "expected_hex": "22 9b 80 02",
+        "replacement_hex": "22 9b 80 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170269,
+        "pc_hex": "02991D",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 163995,
+        "expected_hex": "22 9b 80 02",
+        "replacement_hex": "22 9b 80 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170279,
+        "pc_hex": "029927",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164062,
+        "expected_hex": "22 de 80 02",
+        "replacement_hex": "22 de 80 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170332,
+        "pc_hex": "02995C",
+        "kind": "low_absolute",
+        "opcode": 185,
+        "operand": 16,
+        "expected_hex": "b9 10 00",
+        "replacement_hex": "b9 10 60",
+        "apply_to": "both resident copies",
+        "reason": "Object-slot RAM under restored DBR=01; Y is logical object-slot index"
+      },
+      {
+        "pc": 170347,
+        "pc_hex": "02996B",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164241,
+        "expected_hex": "22 91 81 02",
+        "replacement_hex": "22 91 81 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170359,
+        "pc_hex": "029977",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164273,
+        "expected_hex": "22 b1 81 02",
+        "replacement_hex": "22 b1 81 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170365,
+        "pc_hex": "02997D",
+        "kind": "low_absolute",
+        "opcode": 153,
+        "operand": 2,
+        "expected_hex": "99 02 00",
+        "replacement_hex": "99 02 60",
+        "apply_to": "both resident copies",
+        "reason": "Object-slot RAM under restored DBR=01; Y is logical object-slot index"
+      },
+      {
+        "pc": 170373,
+        "pc_hex": "029985",
+        "kind": "low_absolute",
+        "opcode": 153,
+        "operand": 10,
+        "expected_hex": "99 0a 00",
+        "replacement_hex": "99 0a 60",
+        "apply_to": "both resident copies",
+        "reason": "Object-slot RAM under restored DBR=01; Y is logical object-slot index"
+      },
+      {
+        "pc": 170385,
+        "pc_hex": "029991",
+        "kind": "low_absolute",
+        "opcode": 153,
+        "operand": 14,
+        "expected_hex": "99 0e 00",
+        "replacement_hex": "99 0e 60",
+        "apply_to": "both resident copies",
+        "reason": "Object-slot RAM under restored DBR=01; Y is logical object-slot index"
+      },
+      {
+        "pc": 170417,
+        "pc_hex": "0299B1",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 36276,
+        "expected_hex": "22 b4 8d 00",
+        "replacement_hex": "22 b4 8d 20",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170424,
+        "pc_hex": "0299B8",
+        "kind": "long_control",
+        "opcode": 92,
+        "operand": 34643,
+        "expected_hex": "5c 53 87 00",
+        "replacement_hex": "5c 53 87 20",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170430,
+        "pc_hex": "0299BE",
+        "kind": "long_control",
+        "opcode": 34,
+        "operand": 164572,
+        "expected_hex": "22 dc 82 02",
+        "replacement_hex": "22 dc 82 22",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      },
+      {
+        "pc": 170436,
+        "pc_hex": "0299C4",
+        "kind": "long_control",
+        "opcode": 92,
+        "operand": 36276,
+        "expected_hex": "5c b4 8d 00",
+        "replacement_hex": "5c b4 8d 20",
+        "apply_to": "SA1 clone only",
+        "reason": "SA1 call/jump stays in cloned instruction stream"
+      }
+    ],
+    "unchanged_typed_reads": [
+      {
+        "pc": 169899,
+        "pc_hex": "0297AB",
+        "expected_hex": "b9 00 00",
+        "reason": "ROM descriptor via Y in bank01; do not add 6000"
+      },
+      {
+        "pc": 169904,
+        "pc_hex": "0297B0",
+        "expected_hex": "b9 02 00",
+        "reason": "ROM descriptor via Y in bank01; do not add 6000"
+      },
+      {
+        "pc": 169909,
+        "pc_hex": "0297B5",
+        "expected_hex": "b9 04 00",
+        "reason": "ROM descriptor via Y in bank01; do not add 6000"
+      },
+      {
+        "pc": 169914,
+        "pc_hex": "0297BA",
+        "expected_hex": "b9 06 00",
+        "reason": "ROM descriptor via Y in bank01; do not add 6000"
+      },
+      {
+        "pc": 170017,
+        "pc_hex": "029821",
+        "expected_hex": "b9 00 c0",
+        "reason": "Background occupancy RAM uses logical C000+Y under explicitly translated DBR=40; operand stays C000"
+      },
+      {
+        "pc": 170027,
+        "pc_hex": "02982B",
+        "expected_hex": "99 00 c0",
+        "reason": "Background occupancy RAM uses logical C000+Y under explicitly translated DBR=40; operand stays C000"
+      },
+      {
+        "pc": 170158,
+        "pc_hex": "0298AE",
+        "expected_hex": "b9 00 c0",
+        "reason": "Background occupancy RAM uses logical C000+Y under explicitly translated DBR=40; operand stays C000"
+      },
+      {
+        "pc": 170173,
+        "pc_hex": "0298BD",
+        "expected_hex": "99 00 c0",
+        "reason": "Background occupancy RAM uses logical C000+Y under explicitly translated DBR=40; operand stays C000"
+      },
+      {
+        "pc": 170294,
+        "pc_hex": "029936",
+        "expected_hex": "b9 00 00",
+        "reason": "ROM descriptor via Y in bank01; do not add 6000"
+      },
+      {
+        "pc": 170303,
+        "pc_hex": "02993F",
+        "expected_hex": "b9 00 00",
+        "reason": "ROM descriptor via Y in bank01; do not add 6000"
+      },
+      {
+        "pc": 170310,
+        "pc_hex": "029946",
+        "expected_hex": "b9 00 00",
+        "reason": "ROM descriptor via Y in bank01; do not add 6000"
+      },
+      {
+        "pc": 170317,
+        "pc_hex": "02994D",
+        "expected_hex": "b9 00 00",
+        "reason": "ROM descriptor via Y in bank01; do not add 6000"
+      }
+    ],
+    "dispatch_table_ranges": [
+      {
+        "start": 169827,
+        "end_exclusive": 169835
+      },
+      {
+        "start": 169856,
+        "end_exclusive": 169864
+      }
+    ],
+    "already_translated_dbr_constructors": [
+      169983,
+      170120
+    ],
+    "call_closure": [
+      {
+        "target": 34643,
+        "target_hex": "008753",
+        "status": "existing shared helper; dynamic coverage still required",
+        "existing_relocated_callers": 12
+      },
+      {
+        "target": 36063,
+        "target_hex": "008CDF",
+        "status": "existing shared helper; dynamic coverage still required",
+        "existing_relocated_callers": 1
+      },
+      {
+        "target": 36276,
+        "target_hex": "008DB4",
+        "status": "existing shared helper; dynamic coverage still required",
+        "existing_relocated_callers": 40
+      },
+      {
+        "target": 163995,
+        "target_hex": "02809B",
+        "status": "existing shared helper; dynamic coverage still required",
+        "existing_relocated_callers": 3
+      },
+      {
+        "target": 164062,
+        "target_hex": "0280DE",
+        "status": "existing shared helper; dynamic coverage still required",
+        "existing_relocated_callers": 3
+      },
+      {
+        "target": 164088,
+        "target_hex": "0280F8",
+        "status": "existing shared helper; dynamic coverage still required",
+        "existing_relocated_callers": 17
+      },
+      {
+        "target": 164241,
+        "target_hex": "028191",
+        "status": "existing shared helper; dynamic coverage still required",
+        "existing_relocated_callers": 15
+      },
+      {
+        "target": 164273,
+        "target_hex": "0281B1",
+        "status": "existing shared helper; dynamic coverage still required",
+        "existing_relocated_callers": 22
+      },
+      {
+        "target": 164572,
+        "target_hex": "0282DC",
+        "status": "existing shared helper; dynamic coverage still required",
+        "existing_relocated_callers": 36
+      },
+      {
+        "target": 164639,
+        "target_hex": "02831F",
+        "status": "existing shared helper; dynamic coverage still required",
+        "existing_relocated_callers": 21
+      },
+      {
+        "target": 170441,
+        "target_hex": "0299C9",
+        "status": "inside reviewed bubble range",
+        "existing_relocated_callers": 0
+      }
+    ],
+    "limitations": [
+      "Static calls to shared helpers do not prove every helper branch has been relocated.",
+      "Upper/lower background artwork is a separate path; this inventory does not establish its cause or fix.",
+      "No runtime or full-playthrough claim."
+    ],
+    "separate_animation_candidate": {
+      "status": "source-traced, not included in relocation inventory",
+      "stage_script_event": 113840,
+      "event_kind": "command08, slot14A0, descriptor index04",
+      "descriptor_pointer_site": 110388,
+      "descriptor": 102325,
+      "animation_script": 102405,
+      "record_pointers": [
+        102423,
+        102436,
+        102449,
+        102462,
+        102475,
+        102488
+      ],
+      "bank_byte_sites": [
+        102431,
+        102444,
+        102457,
+        102470,
+        102483,
+        102496
+      ],
+      "source_bank": 127,
+      "migrated_source_bank": 65,
+      "source_offsets": [
+        23904,
+        24960,
+        26016,
+        27072,
+        28128,
+        29184
+      ],
+      "destination_vram": 20480,
+      "byte_count": 1056,
+      "reader_pc": 40907,
+      "reader_expected_hex": "b9 08 00 9f 08 00 7e",
+      "reader_semantics": "M16 bank-plus-length-low word copied verbatim from bank01 ROM descriptor; low byte alone is a typed source bank. Existing M8 graphics-destination helper is not width-compatible.",
+      "limitations": "Missing background symptom correspondence requires dynamic queue/VRAM comparison; do not infer pixel-level match from static data alone."
+    }
+  }
+}

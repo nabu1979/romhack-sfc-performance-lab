@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "frames": 120,
+  "source_state_sha256": "97b88a32c8396f62f0d0664fbc3e1c482bdf84b9db1a81336d18ea53809e5446",
+  "artifacts": {
+    ".state": {
+      "standard": "f4de8aa408d344c486b77fa988b3857dfb74a615c2d411d872d3bef1ee5fddc2",
+      "bubble": "f4de8aa408d344c486b77fa988b3857dfb74a615c2d411d872d3bef1ee5fddc2",
+      "equal": true
+    },
+    ".bwram": {
+      "standard": "ec2fb238048a47eaf40dc32af4c6592fb5486fedabe6e6518e48ba74dc5127f4",
+      "bubble": "ec2fb238048a47eaf40dc32af4c6592fb5486fedabe6e6518e48ba74dc5127f4",
+      "equal": true
+    },
+    ".wram": {
+      "standard": "0660085a477bbbb9eadeabb66b30a02c07d90a01c57e2c5ea8a7c427db0d45cd",
+      "bubble": "0660085a477bbbb9eadeabb66b30a02c07d90a01c57e2c5ea8a7c427db0d45cd",
+      "equal": true
+    },
+    ".ppm": {
+      "standard": "d0c1b16cc5b8df0de0075e2ef53a09799c4bea570fb515ae47fdca0416733926",
+      "bubble": "d0c1b16cc5b8df0de0075e2ef53a09799c4bea570fb515ae47fdca0416733926",
+      "equal": true
+    },
+    ".scenes.csv": {
+      "standard": "3a4abd8481b7414884bca55a04e1501b5aa07295e423d52af3302ca265ca7a0c",
+      "bubble": "3a4abd8481b7414884bca55a04e1501b5aa07295e423d52af3302ca265ca7a0c",
+      "equal": true
+    },
+    ".gameplay.csv": {
+      "standard": "0a49f70ba70e2f177f9b63103f030da1f4b289c0091e35584f1c9a4c46ac0363",
+      "bubble": "0a49f70ba70e2f177f9b63103f030da1f4b289c0091e35584f1c9a4c46ac0363",
+      "equal": true
+    },
+    ".menu.csv": {
+      "standard": "1654761cb33567ecb33d41645fb53a9f01a91ca4db1adcc8d8b047de7b7acce5",
+      "bubble": "1654761cb33567ecb33d41645fb53a9f01a91ca4db1adcc8d8b047de7b7acce5",
+      "equal": true
+    },
+    "audio": {
+      "audio_samples": "191500",
+      "audio_hash_fnv64": "14389888906727646669",
+      "audio_energy": "5989.5"
+    }
+  },
+  "optimized_build": {
+    "foundation": "Public portable recipe rebuilt prepared33-unit core. Before Fix4 changes, recovered Fix3 production/assisted probes were byte-identical to historical validated hashes.",
+    "baseline_production_probe_sha256": "3c48f4a0cff82a5f1dc106578640dcb02b73b7393fec94792a6f4ba26ee416c8",
+    "baseline_assisted_probe_sha256": "b7a63a0c1de6e06f9fde26b47291bd73475d42a5f744beb29116c06311bb900c",
+    "final_production_probe_sha256": "359c81750f594f86f2f512314c790dbb0c017833172e166c10fb3a79efed5dda",
+    "final_assisted_probe_sha256": "5b2e77f5f10b4d3ed5b9e54712f5313168cd8b4246d890959a22d37da88d6515",
+    "final_bubble_probe_sha256": "cb63079ab63d0dc36d24342cbe959e1164f1c6d3d4772ac56aa74427ad1fb4ad",
+    "core_objects_sha256": {
+      "0.o": "60831dfd1dba09ded15d118893c5902c101be3b0968cb2af31df5ec08995af47",
+      "1.o": "d320b8565fdd7597595c3b4e8452c39e899081111f6fd6bee81f0057023e7730",
+      "2.o": "98b37380ed2930b962d3935198d317aed1257085a25190e92a81b83245a38861",
+      "3.o": "2edf135ba3c62b7aacee8e0d75763656877c7a6572c3bd791db34b8824ab7dc3",
+      "4.o": "e9c7d6e8d526a6448502ff153ff4273f5822f12cff4c786fab9f91777693207e",
+      "5.o": "cc442f8be56e3746912ff7f59fb5c583313dbee6961a4e1bcd456400ee655337",
+      "6.o": "3c3f6702f71d48ae30e0921437aedf1282d8f0ee63f1cfa4d489559e4aef8db4",
+      "7.o": "a5c068b5e9f8f49345c9575b49242ac029ebfc1041da3b400c2863d55e644f30",
+      "8.o": "60e1bb29eb1ecf5e3c4c085644f94d9490ec592d278f552f45b6e363e8c4d05b",
+      "9.o": "eb2955ce030ae6a24b6c0d143d88f34b8d0625d3f2898224fa9d84900242e5e7",
+      "10.o": "54dac003c43fc7517e3cfb6d743c220bf45b20043754682312aa902f8844fdea",
+      "11.o": "9009d389f9f7eceef5ce035c6b9703ccf9503bda99b57af667d13ae93f30927f",
+      "12.o": "e0764c5ccf1b4dcdc2300c0384c0610d68bc5a3a5fccc78483ab017f753e01ec",
+      "13.o": "4078b735ea36515fe03c9d1032fabc78365b99169f703450f79d782ebe563620",
+      "14.o": "0cfce983b047e784a3d4790c4749cb03c376a78d1bf532344d90bcf81e5e2b28",
+      "15.o": "081f7953b7d5b196f1e8464ad8721fafc6d61e218f18bf2647e866c6d1f3df14",
+      "16.o": "73d82131015050089ece810eea05e94941b02a8d488e547e2b1dfa1bae57fd50",
+      "17.o": "6bec5ceab6fb1a9242a165f9fb6f26cf3c68d6d04e885c5ac29f41fb7231a363",
+      "18.o": "e0ea667e9e76b515a34dd5e26f5492a66d47dad2c90fe3c4db6a11cd28bba877",
+      "19.o": "303733db0659e3369bf740bfa08a74e1dac7629ffe503cb1a1c101871e5091fb",
+      "20.o": "999f4ad737bacbc860664c31a494da4a7d13bbcd38db42e9d4c6937dd1b462cc",
+      "21.o": "df7badf3181811d7a82cc6965d6969e5aa5e955ca552e92261b94f0767647877",
+      "22.o": "04b2d720999c305b5693f7fbcad1e2d8c61ad671bf5d90ab1a6e0a6e7a9d9bd0",
+      "23.o": "8f4edf1b09c5f2f9cd0570e261963017d95f90f73356a9204616d1cfccae1dfd",
+      "24.o": "da79266b6333e1ee44809fd644a8593aec7525ca59d41e76680ccddda7fe01e9",
+      "25.o": "fe09b96b5d210912a3e2a7a89de36640e7a682f33c73db00c8596e1763ee8ef5",
+      "26.o": "df3507b373d93cddfc19bbafed2cc7ec753f5d97a691b5c4a246a9049c3c65c9",
+      "27.o": "39f0a92be0c8bbe7d289a328389bfce72a6dfc070b856d4e2536018fbe4b029a",
+      "28.o": "9e691ea57506d2bb5de0e2cb689b7aef0d222922c230a9fc5cbca751ffe7e6aa",
+      "29.o": "80e072de40987c6e242f99cd7f03f6ea40fd31f64bdfcf6c6769be160f57d244",
+      "30.o": "af2117207ad1493eee04c51614012e3f474e8ed48b3140333cf1f27b75cad8e3",
+      "31.o": "8ab9a5ebddde34285b777f082193da05e7e46ba3da013fc92873e4354325ce70",
+      "32.o": "8d2958056e1775fce3b302c8a8a2ff739141012829e69fa98659af650aa07ad1"
+    },
+    "frontend_sources_sha256": {
+      "coldboot-resident-harness.cpp": "a482fc3a81500e8f07baabc41ff8080442266f0c62bc9827c56877b0910c1a56",
+      "assisted-traversal-harness.cpp": "82aeeff547360b3119e260c8f0df0092f9cb3a2ce04217ae0826559d8dd77c49",
+      "bubble-observation-harness.cpp": "8c14a09ac5a5d9914f630d258421ca16dca9c4ef0f78ca2dcfecb02bdc4010e0"
+    },
+    "production_has_assistance_switch": false,
+    "extra_observations": "Read-only PPU/RAM/VRAM and enemy slot capture. Compiler visibility flag permits reading private PPU registers; no runtime security/memory settings change."
+  }
+}

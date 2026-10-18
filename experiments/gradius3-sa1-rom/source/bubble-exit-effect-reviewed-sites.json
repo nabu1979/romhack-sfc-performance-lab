@@ -1,0 +1,137 @@
+{
+  "low_absolute": [],
+  "long_wram": [],
+  "indirect_jump": [],
+  "long_control": [
+    165252
+  ],
+  "review": {
+    "source_sha256": "47ddf3204dc99421f6029eaaed4eaa1a6660b5ddf2f07a5c2cd5879c70ca9043",
+    "scope": "Observed type42 initialization call and finite shared animation/effect closure; no other effect entrypoints are added speculatively.",
+    "expected_sites": [
+      {
+        "pc": 165252,
+        "pc_hex": "028584",
+        "kind": "long_control",
+        "expected_hex": "22 24 83 02",
+        "scpu_replacement_hex": "22 24 83 02",
+        "sa1_replacement_hex": "22 24 83 22",
+        "target": 164644
+      }
+    ],
+    "dynamic_evidence": {
+      "edges": "private/candidate4-bubble-6000.escape-edges.csv",
+      "audit": "private/candidate4-bubble-6000.audit.tsv",
+      "entry_from": "228584",
+      "entry_to": "028324",
+      "executions": 9,
+      "distinct_escape_edges": 17,
+      "p": "84",
+      "dbr": "01",
+      "d": "6000",
+      "xmin": "0c00",
+      "xmax": "0d80",
+      "entry_y": "dca2",
+      "helper_return_y": "0084",
+      "interpretation": "All 17 edges are the one entry plus 16 sequential helper edges, each observed nine times. Helper Y=type*2 identifies type42. No address violations were reported by parent."
+    },
+    "dispatch": [
+      {
+        "type": 65,
+        "handler": 165238
+      },
+      {
+        "type": 66,
+        "handler": 165233
+      },
+      {
+        "type": 67,
+        "handler": 165228
+      },
+      {
+        "type": 86,
+        "handler": 165223
+      },
+      {
+        "type": 87,
+        "handler": 165218
+      }
+    ],
+    "helper": {
+      "begin": 164644,
+      "end_exclusive": 164682,
+      "expected_hex": "b5 10 0a a8 b9 6c b2 95 00 b9 ea b3 95 2e b9 68 b5 29 ff 00 95 28 b9 69 b5 29 ff 00 95 2a b9 e6 b6 95 06 f6 12 6b",
+      "semantics": "Read slot+10 type via DP,X; ROM table reads under DBR01; write slot fields through DP,X; increment slot+12 state; RTL. No branches or nested calls."
+    },
+    "typed_exclusions": [
+      {
+        "pc": 165233,
+        "expected_hex": "a0 a2 dc",
+        "reason": "ROM animation descriptor DCA2 under DBR01"
+      },
+      {
+        "pc": 165256,
+        "expected_hex": "4c fc 84",
+        "reason": "Near JMP84FC automatically remains within resident bank"
+      },
+      {
+        "pc": 164648,
+        "expected_hex": "b9 6c b2",
+        "reason": "ROM table B26C,Y under DBR01"
+      },
+      {
+        "pc": 164653,
+        "expected_hex": "b9 ea b3",
+        "reason": "ROM table B3EA,Y under DBR01"
+      },
+      {
+        "pc": 164658,
+        "expected_hex": "b9 68 b5",
+        "reason": "ROM table B568,Y under DBR01"
+      },
+      {
+        "pc": 164666,
+        "expected_hex": "b9 69 b5",
+        "reason": "ROM table B569,Y under DBR01"
+      },
+      {
+        "pc": 164674,
+        "expected_hex": "b9 e6 b6",
+        "reason": "ROM table B6E6,Y under DBR01"
+      },
+      {
+        "pc": 164581,
+        "expected_hex": "b9 00 00",
+        "reason": "ROM descriptor-relative read0000,Y; Y is a ROM pointer, not low RAM"
+      },
+      {
+        "pc": 164590,
+        "expected_hex": "d9 02 00",
+        "reason": "ROM descriptor-relative read0002,Y"
+      },
+      {
+        "pc": 164599,
+        "expected_hex": "b9 04 00",
+        "reason": "ROM descriptor-relative read0004,Y"
+      }
+    ],
+    "already_relocated_closure": [
+      {
+        "pc": 165118,
+        "target": 164572,
+        "expected_hex": "22 dc 82 02"
+      },
+      {
+        "pc": 165133,
+        "target": 36276,
+        "expected_hex": "5c b4 8d 00"
+      },
+      {
+        "pc": 165187,
+        "target": 36292,
+        "expected_hex": "22 c4 8d 00"
+      }
+    ],
+    "closure_description": "28579 branches on state. Initial path2857D..8588 calls reviewed helper then near-jumps84FC. Active path at857B branches directly8588. Shared84FC calls282DC ROM animation sequencer (straightline with local branches, RTL); completion84FC..8561 either RTL, JML008DB4 object removal, or JSL008DC4 then changes slot type to05/06. Those three shared long calls already exist in coldboot-expanded-sites.json. Helper28324 is an exact straightline leaf. Adjacent2859A belongs to different entry28591 and is excluded from this bounded closure."
+  }
+}
