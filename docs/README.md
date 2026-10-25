@@ -3,6 +3,7 @@
 [repo入口](../README.md) / [歴史段階](history/RESEARCH_STAGES.md) / [結果](../results/README.md)
 
 ## 現在の案内
+- [SFCメモリ拡張の方式比較・一般エミュレータ対応](SFC_MEMORY_EXPANSION.md) — 通常SRAM・SA-1 BW-RAM・Super FX、容量と保存互換、実証水準。
 - [CURRENT_STATUS.md](CURRENT_STATUS.md)
 - [SA1_APPLICABILITY_MATRIX.md](SA1_APPLICABILITY_MATRIX.md)
 - [USAGE.md](USAGE.md)
