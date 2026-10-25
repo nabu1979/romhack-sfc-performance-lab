@@ -7,7 +7,7 @@
 
 - **RAM容量だけが必要なら、まず通常カートリッジSRAMを検討する。** S-CPUから直接参照でき、SA-1への全面移行が不要。ただし元セーブ領域との分割、ROMヘッダ・マッパ・エミュレータによる実装容量の一致が条件。
 - **SA-1にもRAM増設効果がある。** 既存の本体WRAM 128KiBを大きくするのではなく、カートリッジ上のBW-RAMと2KiB I-RAMを追加する。SA-1の仕様上BW-RAM上限は256KiBだが、SA-1 Packの実用配置は128KiB。これらを混同しない。
-- **Super FXのGame Pak RAMも存在するが、汎用RAM増設目的なら第一候補ではない。** ROMマッピングとS-CPU/GSU間のアクセス所有権の変更が大きい。
+- **Super FXはSA-1の下位互換ではない。** `PLOT`等のピクセル描画能力が固有の強み。独自描画エンジンの実装では候補だが、汎用RAM増設や通常2Dゲーム処理なら第一候補ではない。ROMマッピングとS-CPU/GSU間のアクセス所有権の変更が大きい。
 - **独自拡張マッパ／エミュレータ固有RAM**は任意容量を実装しやすくても、今回の「一般的なエミュレータで動作」条件と合わない。
 - **ROM容量の拡大、FastROM、SA-1の演算速度向上はRAM拡張と別の論点。** VRAM/OAM/APUや描画・DMAの帯域は増えない。
 
@@ -95,16 +95,42 @@ SA-1は10.74MHz級CPUを備えるだけでなく、**S-CPUも読書き可能なB
 
 一次情報：[SA-1 Hardware Behavior](https://sneslab.net/wiki/SA-1_Hardware_Behavior)、[SA-1詳細資料](https://github.com/VitorVilela7/SNES-SA-1-doc)、[bsnes BW-RAM read/write実装](https://github.com/bsnes-emu/bsnes/blob/master/bsnes/sfc/coprocessor/sa1/bwram.cpp)。
 
-## 4. 方式C：Super FXのGame Pak RAMを使う
+## 4. 方式C：Super FXはSA-1の下位互換ではなく、ピクセル描画専用の強みを持つ
 
-Super FX（GSU）のカートリッジRAMは、**GSUとS-CPUの共有対象が最大128KiB**。GSU向けコードとメモリマップを導入する場合に使える。
+**採用判定：一般的なゲームロジックの高速化はSA-1、ピクセル単位の独自レンダリングはSuper FXを候補とする。メモリ増設だけならSuper FXを優先しない。**
 
-- S-CPUの代表的な共有窓は`$70–$71`。Super FX独自のROM/SRAM配置となる。
-- GSUとS-CPUはRAMのアクセス所有権を調停する必要があり、無制御の同時共有領域ではない。
-- 技術資料にはCPU側で利用可能な最大256KiB構成や追加保存RAMの記述があるが、**128KiB超を一般エミュレータで自由な作業用RAMとして使える証明にはならない**。
-- RAM容量だけを増やしたい既存ゲームでは、専用チップ導入に伴うmapperや割込み影響に対して得られる便益が小さい場合がある。
+| 比較軸 | SA-1 | Super FX（GSU） |
+| --- | --- | --- |
+| CPU命令系 | S-CPUに近い65816系。既存65816ルーチンの移植・呼出し契約が比較的作りやすい | 独自16bit RISC。原則GSU向けコードを新規作成する |
+| 公称動作クロック | 約10.74MHz | 約10.74MHz / 約21.48MHzの系統。ただしメモリ待ち・命令差があるためMHzだけで優劣は判定できない |
+| 作業RAM | BW-RAM最大256KiB（実用的な配置は個別確認）、I-RAM 2KiB | Game Pak RAMのGSU・S-CPU共有領域は最大128KiB |
+| 独自の描画機能 | ビットマップからSFCタイル形式への文字変換DMAを搭載 | **`PLOT`・`RPIX`など、ピクセル操作を直接支援する命令と回路** |
+| 元ゲームへの後付け | RAM再配置・mapper・同期が必要。既存ゲームへの後付け事例と本repoでの限定実装がある | mapper、GSU向けコード、ROM/RAMバス所有、VRAM転送まで設計変更。一般的な既存ゲームの後付けは別途実証が必要 |
 
-一次情報：[SnesLab Super FX hardware and mapping](https://sneslab.net/wiki/Super_FX)。実際のROMへの後付けRAM拡張と3エミュレータでの互換性は本研究では未検証。
+### Super FX固有の有効な用途
+
+- **ソフトウェア描画エンジン**：`PLOT`命令は座標と色から1ピクセルをGame Pak RAMのSFC向けプレーナ形式へ描く。8ピクセル単位の描画キャッシュと`RPIX`による読み出し・フラッシュ挙動まで考慮する。
+- **ポリゴン、線画、疑似3Dなどのラスタライズ**：頂点変換や線分描画の結果をピクセルへ展開する場面。16bit RISCのレジスタ・512バイト命令キャッシュを用いた描画ループはSA-1の単純な65816移植と別の強みがある。
+- **ピクセル描画結果のタイル化**：一般にSFCはPPU向けタイル形式が必要。Super FXはその形式の描画を直接支援する。SA-1もキャラクタ変換DMAを持つため「SA-1で描画できない」わけではないが、**任意座標のピクセル描画を専用命令で行う点**はSuper FX固有。
+
+開発サンプルとして[OpenSNES SuperFX 3D Cube](https://k0b3n4irb.github.io/opensnes/examples_chips_superfx_3d.html)がある。頂点計算をS-CPU側、12本の辺のBresenham描画をGSUの`PLOT`で処理し、Game Pak RAMのフレームバッファをDMAでVRAMへ転送する。**これは開発用の新規プログラム例であり、非対応の市販ROMを後付け改造できた実証ではない。**
+
+### Super FXを通常の高速化に使いにくい理由
+
+- 元の65816コードはそのままGSUで実行できない。計算器だけを置き換えるにも入力・出力・ABI・同期を新設する。
+- GSUから本体WRAMやPPU/APUを直接アクセスできない。カートリッジ側のROM・RAMもS-CPUとのアクセス所有権を調停する必要がある。実装によってはGSU実行中のS-CPU側コードをWRAMへ移す設計になる。
+- `PLOT`の出力はそのままPPUへ現れず、適切な転送期間にSRAMからVRAMへ送る必要がある。PPUのVRAM容量や転送帯域は増えない。
+- Super FXの共有RAMはセーブ領域とフレームバッファが重なる場合もあるため、保存範囲を確保し、競合と再起動を検査する必要がある。
+- **一般的エミュレータ互換性**：チップの対応と「新規作成したSuper FX ROMが各コアで正しく認識される」ことは別。上記OpenSNESの3D Cubeは公開された検証表でbsnes成功、Snes9xでGSUを認識しないと報告している。これはそのサンプルの結果でありSnes9x全体のSuper FX非対応を意味しない。ROMヘッダ、拡張RAM宣言、mapper自動認識を組み合わせて確認する。
+
+**判断**：一般2Dゲームの当たり判定、AI、オブジェクト・OAM管理、ユニット計算ならSA-1を先に選ぶ。元のゲームを3D化する、独自ソフトウェアレンダラを作る、ピクセルを大量に描くなど、`PLOT`の恩恵が明確な場合だけSuper FXを候補に残す。両チップの併用や他チップとの組合せを、一般エミュレータの標準的なボード構成として前提にしない。
+
+一次情報・実装：
+- [Super FXの仕様とメモリ・バス](https://sneslab.net/wiki/Super_FX)
+- [Super FXのPLOTとキャッシュ、転送の実装チュートリアル](https://k0b3n4irb.github.io/opensnes/tutorial_superfx.html)
+- [SuperFX 3D Cubeの実装・エミュレータ検証表](https://k0b3n4irb.github.io/opensnes/examples_chips_superfx_3d.html)
+- [bsnes Super FXのROM/RAM読書きと命令キャッシュ](https://github.com/bsnes-emu/bsnes/blob/master/bsnes/sfc/coprocessor/superfx/memory.cpp)
+- [SA-1の文字変換DMA・共有RAM仕様](https://wiki.superfamicom.org/sa-1)
 
 ## 5. その他：RAM拡張と混同しやすい技術
 
@@ -151,6 +177,7 @@ ROMが大きければ常時参照する定数・圧縮データを置けるた�
 | 追加表/履歴/バッファで数KiB～数十KiB不足 | **通常SRAM** | 元ROMにSRAMがあるなら未使用領域・保存契約から優先確認 |
 | セーブを持つRPGの状態表を拡張 | SRAMまたはSA-1 BW-RAM | 既存セーブを保全し、増設分へのアドレス参照と永続化を別々に試験 |
 | CPU処理のボトルネックも解消 | **SA-1**、または先にFastROM | 効果は転送・同期込みの費用とgame updateを別に測る |
+| 新たなソフトウェア描画・ポリゴン描画・ピクセル単位の大量描画 | **Super FX**を個別比較 | `PLOT`の実益があるか、バス所有・描画転送・他エミュレータ動作まで検証。一般的な2D処理ならSA-1を優先 |
 | ROM容量不足だけを解消 | ROM mapperの拡張 | RAM拡張は不要 |
 | 大容量RAMのみを狙い、エミュレータ互換を優先 | 128KiB級の通常SRAM/SA-1 BW | 256KiB以上は個別実測前提。標準的な「MB級」の汎用SFC RAM拡張は本調査で確認できず |
 
@@ -174,6 +201,8 @@ ROMが大きければ常時参照する定数・圧縮データを置けるた�
 - SA-1 Packメモリ配置・128KiBの明記：<https://github.com/VitorVilela7/SMW-SA1-Pack/blob/master/docs/programming.md>
 - SA1-Root個別RAM再配置例：<https://github.com/VitorVilela7/SA1-Root/blob/master/Contra-III/README.md> / <https://github.com/VitorVilela7/SA1-Root/blob/master/Super-R-Type/README.md>
 - Super FX共有RAM/バス：<https://sneslab.net/wiki/Super_FX>
+- Super FX命令・専用描画・独立サンプル：<https://k0b3n4irb.github.io/opensnes/tutorial_superfx.html> / <https://k0b3n4irb.github.io/opensnes/examples_chips_superfx_3d.html>
+- bsnes Super FXキャッシュ・ROM/RAMバス実装：<https://github.com/bsnes-emu/bsnes/blob/master/bsnes/sfc/coprocessor/superfx/memory.cpp>
 - LoROMのカートリッジSRAMデコード：<https://mousebitelabs.com/2019/05/18/custom-pcb-explanation/comment-page-1/>
 - Snes9x 256KiB SRAM要望：<https://github.com/snes9xgit/snes9x/issues/714>
 - bsnes SA-1 RAM実装：<https://github.com/bsnes-emu/bsnes/blob/master/bsnes/sfc/coprocessor/sa1/bwram.cpp>
